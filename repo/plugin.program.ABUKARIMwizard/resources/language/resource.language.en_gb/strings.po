@@ -1696,3 +1696,10 @@ msgctxt "#30599"
 msgid "Bring back the skin settings the build came with."
 msgstr ""
 
+msgctxt "#30988"
+msgid "Could not switch to Estuary, so the build was not installed.[CR]Nothing was changed on this box. Restart Kodi and try again."
+msgstr ""
+
+msgctxt "#30989"
+msgid "The build did not extract correctly, so it was not marked as installed.[CR]Kodi will now close. Open the wizard again to repeat the update."
+msgstr ""

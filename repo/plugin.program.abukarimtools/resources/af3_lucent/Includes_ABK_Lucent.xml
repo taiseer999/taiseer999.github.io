@@ -44,11 +44,13 @@
          does not log a missing include. -->
     <include name="ABK_Lucent_GlassStats" />
 
-    <!-- Glyph icons (Fen Light / Red Light menu icons, the skin's own
-         extras/icons used by AB Tools nodes, the glass icons of AB Tools /
-         AB Wizard and Last Played's black and white menu icons): white line art that must turn
-         dark on the light Lucent focus tile, like the label does -->
-    <expression name="ABK_Lucent_GlyphTile">[Skin.HasSetting(abk.lucent) + [String.StartsWith(ListItem.Icon,special://skin/extras/icons/) | String.Contains(ListItem.Icon,/icons_glass/) | [String.Contains(ListItem.Icon,plugin.video.abukarim.lastplayed/resources/media/) + !String.EndsWith(ListItem.Icon,/icon.png)] | [String.IsEmpty(ListItem.DBType) + String.Contains(ListItem.Icon,i.imgur.com) + [String.Contains(ListItem.FolderPath,plugin.video.fenlight) | String.Contains(ListItem.FolderPath,plugin.video.redlight)]]]]</expression>
+    <!-- Glyph icons: 4.12.68 - the Lucent "glyph focus" is OFF. It tinted
+         the focused icon with ColorSelected (near black) for white line-art
+         icons on a light focus tile, but full-colour node tiles (TMDb Helper
+         trakt / collection nodes, skin extras/icons) were multiplied to black
+         as well. The expression never matches now: icons keep their own
+         colours on focus (stock AF3). The AF3 edits that use it stay harmless. -->
+    <expression name="ABK_Lucent_GlyphTile">false</expression>
     <variable name="ABK_Lucent_GlyphFocus">
         <value condition="$EXP[ABK_Lucent_GlyphTile]">$VAR[ColorSelected]</value>
         <value>FFFFFFFF</value>

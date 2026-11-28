@@ -104,6 +104,11 @@ def force_english(only_if_arabic=True):
                  % current)
             return False
 
+        try:
+            from resources.lib.settings_engine import close_pages   # 4.12.55: the switch reloads the skin
+            close_pages()
+        except Exception:
+            pass
         resp = _jsonrpc('Settings.SetSettingValue',
                         {'setting': _SETTING, 'value': _ENGLISH})
         if resp.get('result') is True:
@@ -138,6 +143,11 @@ def force_arabic():
             _log('UI language already Arabic - no change.')
             return False
 
+        try:
+            from resources.lib.settings_engine import close_pages   # 4.12.55: the switch reloads the skin
+            close_pages()
+        except Exception:
+            pass
         resp = _jsonrpc('Settings.SetSettingValue',
                         {'setting': _SETTING, 'value': _ARABIC})
         if resp.get('result') is True:

@@ -2167,6 +2167,48 @@ PATCHES = [
         'description': 'AF3 Lucent Look - keep the focus tile behind glyph icons',
     },
 
+    # 4.12.68: Lucent - the shortcut / widget editor (Layout_Shortcuts) darkens
+    # the WHOLE focused row (fadediffuse ff333333 on the row group), so on the
+    # light focus pill the item icon turned into a black circle. With Lucent
+    # on, the row group no longer darkens; only the text groups do (dark text
+    # on the light pill) and the icon keeps its own colours.
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Layouts.xml'),
+        'not_found_ok': True,
+        'old': 'end="ff333333" condition="!String.IsEqual(ListItem.Property(disabled),True) + $PARAM[selected] + !Skin.HasSetting(RevertSelectedText)">Conditional</animation>\n',
+        'new': 'end="ff333333" condition="!Skin.HasSetting(abk.lucent) + !String.IsEqual(ListItem.Property(disabled),True) + $PARAM[selected] + !Skin.HasSetting(RevertSelectedText)">Conditional</animation>  <!-- ABUKARIM: Lucent shortcut icon -->\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent shortcut icon -->',
+        'description': 'AF3 Lucent Look - shortcut editor: the focused row icon keeps its colours',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Layouts.xml'),
+        'not_found_ok': True,
+        'old': '                    <left>120</left>\n                    <right>0</right>\n                    <visible>![$PARAM[detailed]]</visible>\n',
+        'new': '                    <left>120</left>\n                    <right>0</right>\n                    <visible>![$PARAM[detailed]]</visible>\n' + '                    <animation effect="fadediffuse" start="ffffffff" end="ff333333" condition="Skin.HasSetting(abk.lucent) + !String.IsEqual(ListItem.Property(disabled),True) + $PARAM[selected] + !Skin.HasSetting(RevertSelectedText)">Conditional</animation>  <!-- ABUKARIM: Lucent shortcut text a -->\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent shortcut text a -->',
+        'description': 'AF3 Lucent Look - shortcut editor: dark text on the focus pill (a)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Layouts.xml'),
+        'not_found_ok': True,
+        'old': '                    <left>120</left>\n                    <right>200</right>\n                    <visible>$PARAM[detailed]</visible>\n',
+        'new': '                    <left>120</left>\n                    <right>200</right>\n                    <visible>$PARAM[detailed]</visible>\n' + '                    <animation effect="fadediffuse" start="ffffffff" end="ff333333" condition="Skin.HasSetting(abk.lucent) + !String.IsEqual(ListItem.Property(disabled),True) + $PARAM[selected] + !Skin.HasSetting(RevertSelectedText)">Conditional</animation>  <!-- ABUKARIM: Lucent shortcut text b -->\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent shortcut text b -->',
+        'description': 'AF3 Lucent Look - shortcut editor: dark text on the focus pill (b)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Layouts.xml'),
+        'not_found_ok': True,
+        'old': '                <control type="group">\n                    <visible>$PARAM[detailed]</visible>\n\n                    <right>20</right>\n',
+        'new': '                <control type="group">\n                    <visible>$PARAM[detailed]</visible>\n\n                    <right>20</right>\n' + '                    <animation effect="fadediffuse" start="ffffffff" end="ff333333" condition="Skin.HasSetting(abk.lucent) + !String.IsEqual(ListItem.Property(disabled),True) + $PARAM[selected] + !Skin.HasSetting(RevertSelectedText)">Conditional</animation>  <!-- ABUKARIM: Lucent shortcut text c -->\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent shortcut text c -->',
+        'description': 'AF3 Lucent Look - shortcut editor: dark text on the focus pill (c)',
+    },
+
     # ── AF3: Lucent Look, phase 2 (4.6.9) - the player ──
     # Thin glass progress bar, glass OSD buttons (white when focused, dark
     # icon), bold time / dimmed duration. Definitions live in our own
@@ -5500,6 +5542,24 @@ def _apply_patch(patch):
         # nothing had changed. Compare the content instead: identical file, nothing to do.
         if os.path.isfile(target) and _read(target) == inject_content:
             return True, '[%s] Already patched – skipping.' % patch['addon_id']
+        # 4.12.55: say WHAT changed the file since the last pass, so a file
+        # rewritten on every boot (TMDbHelper players/direct.fenlight.select.json,
+        # "1 written" each boot) shows who reverts it.
+        if os.path.isfile(target):
+            try:
+                cur = _read(target)
+                a, b = cur.splitlines(), inject_content.splitlines()
+                i = next((n for n in range(max(len(a), len(b)))
+                          if (a[n] if n < len(a) else None) != (b[n] if n < len(b) else None)), -1)
+                _log('[%s] %s differs at line %d (mtime %s): have %r, want %r'
+                     % (patch['addon_id'], os.path.basename(target), i + 1,
+                        time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(os.path.getmtime(target))),
+                        (a[i] if 0 <= i < len(a) else '<eof>')[:160],
+                        (b[i] if 0 <= i < len(b) else '<eof>')[:160]))
+            except Exception:
+                pass
+        else:
+            _log('[%s] %s missing - writing it' % (patch['addon_id'], os.path.basename(target)))
         os.makedirs(os.path.dirname(target), exist_ok=True)
         _write(target, inject_content)
         return True, '[%s] File injected OK: %s' % (patch['addon_id'], patch['description'])

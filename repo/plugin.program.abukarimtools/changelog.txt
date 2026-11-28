@@ -1,3 +1,44 @@
+v4.12.69  (2026-11-28)
+- AF3 Lucent: the shortcut / widget editor (Layout_Shortcuts in
+  Includes_Layouts.xml) darkened the whole focused row with fadediffuse
+  ff333333, so on the light focus pill the item icon turned into a black
+  circle. With Lucent on, the row no longer darkens; the three text groups
+  get the same darkening instead (dark text on the light pill) and the icon
+  keeps its own colours. Four patches, gated on Skin.HasSetting(abk.lucent);
+  stock AF3 look unchanged without Lucent.
+
+v4.12.68  (2026-11-28)
+- AF3 Lucent: the focus darkening is gone. The "glyph focus" tinted the
+  focused icon with ColorSelected (near black) - meant for white line-art
+  icons on a light focus tile, but the full-colour node tiles (TMDb Helper
+  trakt / collection / favourites nodes, skin extras/icons) turned black on
+  focus. ABK_Lucent_GlyphTile never matches now, so icons keep their own
+  colours on focus, as in stock AF3 (Includes_ABK_Lucent.xml, rewritten by
+  the next patch sweep).
+
+v4.12.67  (2026-11-28)
+- Re-applies the 4.12.55 fixes on top of 4.12.66:
+- Crash fix (Kodi 22 RC2, macOS: SIGSEGV in ControlList::getSelectedPosition
+  on thread abk-settings-page). A ReloadSkin() while an engine settings page
+  was open (the AB Wizard page, key "wizard") was not caught: the guard and
+  safe_reload_skin() only looked at the AB Tools page ("tools"), so the
+  page's worker kept using controls the reload had freed. Now:
+  - one shared heartbeat for every page on the engine; _page_open() with no
+    key means any page (the patcher's automatic reload uses it);
+  - close_pages(): closes whatever page is open and waits; safe_reload_skin()
+    uses it and reopens the same page (AB Tools or AB Wizard);
+  - called before every skin-reloading change too: language switch, skin
+    switch / Skin Installer swap, AF3 colour (skincolors) change, skin
+    profile apply, first-run setup pill reload;
+  - the page's worker touches its controls only while the page is visible
+    (not while the skin is reloading under it).
+- najd_subs: no more "EXCEPTION: Unknown addon id
+  'service.subtitles.dexworld'" on every boot when Dex Subtitles is not
+  installed.
+- Patcher: a sentinel-less file it has to rewrite now logs the first
+  differing line and the file's mtime, to find what reverts
+  players/direct.fenlight.select.json between boots ("1 written" each boot).
+
 v4.12.66  (2026-11-28)
 - AF3 55.12.29 (upstream 3.5.12): the info line setting is now the
   InfoTags.Style string (Pill / Text / empty = the new colour-flag style)

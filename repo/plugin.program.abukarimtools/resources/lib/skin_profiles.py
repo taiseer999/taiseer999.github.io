@@ -330,7 +330,8 @@ def restore_backup():
     ok = apply_from_bytes(skin_id, payload, source=path, ask=False)
     xbmcgui.Dialog().notification(TITLE, T(30532) if ok else T(30533))
     if ok and xbmc.getSkinDir() == skin_id:
-        xbmc.executebuiltin('ReloadSkin()')
+        from resources.lib.settings_engine import safe_reload_skin   # 4.12.55: never under a page
+        safe_reload_skin()
 
 
 # ---------------------------------------------------------------------------

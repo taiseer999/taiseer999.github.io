@@ -171,6 +171,11 @@ def sync_owner():
     najd = enabled() and is_default() and _najd_ext_sync()
     changed = False
     for aid in DEX_SYNCERS:
+        # 4.12.55: xbmcaddon.Addon() on an id that is not installed logs
+        # "EXCEPTION: Unknown addon id" C++-side on every boot
+        # (service.subtitles.dexworld is optional) - ask silently first.
+        if not xbmc.getCondVisibility('System.HasAddon(%s)' % aid):
+            continue
         try:
             addon = xbmcaddon.Addon(aid)
             cur = addon.getSetting('autosync_enabled')

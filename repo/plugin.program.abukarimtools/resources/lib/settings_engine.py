@@ -63,6 +63,20 @@ BEAT_STALE = 6.0                # s without a heartbeat = the page is gone
 # a reload calls safe_reload_skin(): the page closes first, the skin reloads,
 # then the page opens again on the same category.
 RELOAD_REQ = 'abk.page.reload_req'
+# 4.12.55: one shared heartbeat for EVERY page built on this engine (AB Tools
+# 'tools', AB Wizard 'wizard', ...). The guards above were per page and
+# _page_open() / safe_reload_skin() only looked at 'tools', so a ReloadSkin()
+# under the AB Wizard page went through and crashed Kodi (macOS Kodi 22 RC2,
+# 2026-11-28: SIGSEGV in ControlList::getSelectedPosition on thread
+# abk-settings-page). Kodi's Python Window keeps the old control wrappers
+# after a skin reload, so ANY control call afterwards uses freed memory.
+ANY_BEAT = 'abk.page.any.open'
+ANY_REOPEN = 'abk.page.any.reopen'
+ANY_CLOSING = 'abk.page.any.closing'   # set the moment the page stops touching its controls
+REOPEN = {
+    'tools': 'RunPlugin(plugin://%s/?mode=settings_window)' % TOOLS_ID,
+    'wizard': 'RunPlugin(plugin://plugin.program.ABUKARIMwizard/?mode=500)',
+}
 
 
 def _log(msg, level=xbmc.LOGINFO):
@@ -318,6 +332,10 @@ class Page(xbmcgui.WindowXML):
 
     def close(self):
         self.closing = True
+        try:
+            xbmcgui.Window(10000).setProperty(ANY_CLOSING, '1')
+        except Exception:
+            pass
         super().close()
 
     # ── running ───────────────────────────────────────────────────────────
@@ -378,6 +396,17 @@ class Page(xbmcgui.WindowXML):
             return False
         return bool(self.wid) and cur != self.wid and cur < PYTHON_WINDOWS
 
+    def _visible(self):
+        try:
+            if not self.wid:
+                return True
+            if xbmc.getCondVisibility('Window.IsActive(busydialog) | '
+                                      'Window.IsActive(busydialognocancel)'):
+                return False
+            return bool(xbmc.getCondVisibility('Window.IsVisible(%d)' % self.wid))
+        except Exception:
+            return False
+
     def _watch(self):
         monitor = xbmc.Monitor()
         home = xbmcgui.Window(10000)
@@ -386,7 +415,9 @@ class Page(xbmcgui.WindowXML):
         while not self.closing and not monitor.abortRequested():
             if monitor.waitForAbort(0.3) or self.closing:
                 break
-            home.setProperty(self.beat, '%.1f' % time.time())
+            stamp = '%.1f' % time.time()
+            home.setProperty(self.beat, stamp)
+            home.setProperty(ANY_BEAT, stamp)
             if home.getProperty(RELOAD_REQ):
                 _log('skin reload requested - closing the page first')
                 self.close()
@@ -401,6 +432,10 @@ class Page(xbmcgui.WindowXML):
                     break
                 continue
             away = 0.0
+            # 4.12.55: touch the controls only while Kodi really shows this
+            # page - not while the skin is unloading/reloading under it.
+            if not self._visible():
+                continue
             try:
                 if self.getFocusId() == self.cat_id:
                     self._follow_category()
@@ -456,7 +491,11 @@ def open_page(model, start_cat=None):
     if beat and time.time() - beat < BEAT_STALE:
         _log('already open')
         return
+    key = getattr(model, 'key', 'page')
     home.setProperty(guard, '%.1f' % time.time())
+    home.setProperty(ANY_BEAT, '%.1f' % time.time())
+    home.clearProperty(ANY_CLOSING)
+    home.setProperty(ANY_REOPEN, getattr(model, 'reopen', '') or REOPEN.get(key, ''))
     try:
         win = Page(XML, tools_path(), 'Default', '1080i', model=model, start_cat=start_cat)
         win.doModal()
@@ -466,34 +505,52 @@ def open_page(model, start_cat=None):
         del win
     finally:
         home.clearProperty(guard)
+        home.clearProperty(ANY_BEAT)
+        home.clearProperty(ANY_CLOSING)
 
 
-def _page_open(key='tools'):
+def _page_open(key=None):
+    """True while a page is open. key=None (4.12.55): ANY engine page -
+    AB Tools, AB Wizard, ... (it used to check 'tools' only)."""
+    prop = ANY_BEAT if key is None else 'abk.page.%s.open' % key
     try:
-        beat = float(xbmcgui.Window(10000).getProperty('abk.page.%s.open' % key) or 0)
+        beat = float(xbmcgui.Window(10000).getProperty(prop) or 0)
     except ValueError:
         beat = 0.0
     return bool(beat) and time.time() - beat < BEAT_STALE
 
 
-def safe_reload_skin(reopen=True, key='tools'):
-    """ReloadSkin() that never runs under the open AB Tools page (4.8.72).
-    Closes the page, waits until it is really gone, reloads, then opens the
-    page again (it comes back on the category it was showing)."""
+def close_pages(monitor=None):
+    """Close whatever engine page is open and wait until it is really gone.
+    Returns the builtin that reopens it ('' when none was open). Call it
+    before anything that reloads the skin (ReloadSkin, lookandfeel.*)."""
     home = xbmcgui.Window(10000)
+    monitor = monitor or xbmc.Monitor()
+    if not _page_open():
+        return ''
+    reopen = home.getProperty(ANY_REOPEN)
+    home.setProperty(RELOAD_REQ, '1')
+    # Gone, or at least closing (its worker has stopped; this also ends the
+    # wait when we are called from inside one of the page's own callbacks,
+    # where doModal cannot return before we do).
+    for _ in range(40):                 # up to 8 s
+        if not home.getProperty(ANY_BEAT) or home.getProperty(ANY_CLOSING) \
+                or monitor.waitForAbort(0.2):
+            break
+    monitor.waitForAbort(0.4)           # let doModal return and the window go
+    home.clearProperty(RELOAD_REQ)
+    return reopen or REOPEN['tools']
+
+
+def safe_reload_skin(reopen=True, key=None):
+    """ReloadSkin() that never runs under an open engine page (4.8.72; any
+    page since 4.12.55). Closes the page, waits until it is really gone,
+    reloads, then opens the same page again (on the category it showed)."""
     monitor = xbmc.Monitor()
-    was_open = _page_open(key)
-    if was_open:
-        home.setProperty(RELOAD_REQ, '1')
-        guard = 'abk.page.%s.open' % key
-        for _ in range(40):                 # up to 8 s
-            if not home.getProperty(guard) or monitor.waitForAbort(0.2):
-                break
-        monitor.waitForAbort(0.4)           # let doModal return and the window go
-        home.clearProperty(RELOAD_REQ)
-    _log('ReloadSkin (page was %s)' % ('open' if was_open else 'closed'))
+    again = close_pages(monitor)
+    _log('ReloadSkin (page was %s)' % ('open' if again else 'closed'))
     xbmc.executebuiltin('ReloadSkin()')
-    if was_open and reopen:
+    if again and reopen:
         for _ in range(30):                 # wait for the new skin's first window
             if monitor.waitForAbort(0.3):
                 return
@@ -501,4 +558,4 @@ def safe_reload_skin(reopen=True, key='tools'):
                     not xbmc.getCondVisibility('Window.IsActive(busydialog) | Window.IsActive(busydialognocancel)'):
                 break
         monitor.waitForAbort(1.0)
-        xbmc.executebuiltin('RunPlugin(plugin://%s/?mode=settings_window)' % TOOLS_ID)
+        xbmc.executebuiltin(again)

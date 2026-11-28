@@ -1,3 +1,40 @@
+v4.2.12
+- Patch GUI (Options 1 and 2): the log now says how many files the patch
+  really changed, how many were identical and lists the changed ones
+  ([AB Wizard BuildInstall]  changed: ...).
+
+v4.2.11
+- Maintenance > Reload Skin goes through ABUKARIM TOOLS 4.12.55's
+  safe_reload_skin(): the settings page closes first, the skin reloads, the
+  page opens again. A ReloadSkin() under the open page crashed Kodi 22 RC2.
+
+v4.2.10
+- Patch GUI (Option 1) fixed. It extracted every file into the Kodi home
+  folder (files meant for userdata, like addon_data/..., landed in the wrong
+  place) and then reloaded the skin with the wizard window open - Kodi
+  wrote the old skin settings back and on Kodi 22 RC2 (macOS) died a second
+  later, so the patch never stuck. It now takes the target folder from the
+  zip itself, like Option 2, marks the patch applied only after a good
+  extract, and closes Kodi so the patched files load on the next start.
+- Every wizard action logs "[AB Wizard] router mode=N".
+
+v4.2.9
+- Build update fix (4.2.8 + no live skin swap): when the switch to Estuary did not complete, the update
+  carried on without wiping, the extractor skipped every file that already
+  existed, and the new build version was still saved - so nothing changed
+  and the next start said "up to date". Now:
+  * no live skin swap on Linux/macOS/Android/CoreELEC: changing the skin
+    from the wizard reloaded AF3 and Kodi died before the wipe. Only Windows
+    still switches to Estuary first (it locks skin files) and stops with
+    "nothing was changed" if that fails;
+  * the build is extracted over existing files (only the wizard and your
+    whitelist are kept);
+  * the build version is saved only after the build extracted correctly;
+  * add-ons Kodi already ships (peripheral.joystick, TMDb scraper...) are
+    skipped from the build zip - Kodi ignored those copies anyway.
+- Every build-install step is logged as [AB Wizard BuildInstall].
+- Restore of saved data checked the wrong folder before replacing a file.
+
 v4.2.7
 - Accounts > Subtitles: OpenSubtitles removed (Account Manager 1.2.1h). The
   row now covers the SubDL and SubSource API keys only, synced to

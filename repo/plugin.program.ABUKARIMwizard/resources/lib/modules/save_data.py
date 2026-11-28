@@ -50,7 +50,7 @@ def restore(path, file):
     if os.path.exists(os.path.join(packages, file)):
         try:
             if os.path.isfile(os.path.join(packages, file)):
-                if os.path.exists(os.path.join(user_path, file)):
+                if os.path.exists(os.path.join(path, file)):
                     os.unlink(os.path.join(path, file))   # Remove Kodi specifics included with new install
                 shutil.move(os.path.join(packages, file), os.path.join(path, file))   # Restore your backed up Kodi specifics
             elif os.path.isdir(os.path.join(packages, file)):

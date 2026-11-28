@@ -580,6 +580,11 @@ def _answer_enable_prompt_once():
 def _set_skin_setting(addonid):
     """Set the active skin via JSON-RPC (same method the Skin Switcher uses)."""
     try:
+        from resources.lib.settings_engine import close_pages   # 4.12.55: never reload under a page
+        close_pages()
+    except Exception:
+        pass
+    try:
         query = ('{"jsonrpc":"2.0","method":"Settings.SetSettingValue",'
                  '"params":{"setting":"lookandfeel.skin","value":"%s"},"id":1}'
                  % addonid)

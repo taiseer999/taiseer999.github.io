@@ -25,7 +25,12 @@ COLOR2 = colors.color_text2
 addons_path = Path(xbmcvfs.translatePath('special://home/addons'))
 user_data = Path(xbmcvfs.translatePath('special://userdata'))
 
+def _blog(msg, level=xbmc.LOGINFO):
+    xbmc.log('[AB Wizard BuildInstall] %s' % msg, level)
+
+
 def build_install(name, name2, version, url):
+    _blog('start: build=%r version=%r url=%r' % (name, version, url))
     # Ready to install, Cancel, Continue
     if not dialog.yesno(
         COLOR2(name),
@@ -33,17 +38,37 @@ def build_install(name, name2, version, url):
         nolabel=local_string(30029),
         yeslabel=local_string(30030)
     ):
+        _blog('cancelled at the first prompt')
         return
 
     # Optional ABUKARIM TOOLS backup (Back up / Skip backup / Cancel install).
     if not offer_tools_backup():
+        _blog('cancelled at the backup prompt')
         return
 
+    _blog('downloading')
     if not download_build(name, url):
+        _blog('download failed - nothing changed', xbmc.LOGERROR)
         return          # nothing wiped - the box is untouched
+    _blog('download ok (%d bytes) - saving user data' % os.path.getsize(zippath))
     save_backup_restore('backup')
-    fresh_start()
-    extract_build()
+    _blog('wiping')
+    if not fresh_start():
+        # Nothing was wiped: drop the download and the data backup and stop
+        # BEFORE buildversion is touched, so the update is offered again.
+        try:
+            clean_backups()
+        except Exception:
+            pass
+        dialog.ok(addon_name, local_string(30988))
+        return
+    _blog('extracting')
+    if not extract_build():
+        # Box is wiped but the build did not land: do NOT mark the new
+        # version, so the next start offers the update again.
+        dialog.ok(addon_name, local_string(30989))
+        os._exit(1)
+    _blog('extract ok - restoring user data')
     xbmcgui.Dialog().notification(addon_name, 'Finalizing installation, please wait…', addon_icon, 5000)
     if name2 == setting('buildname'):
         save_backup_restore('restore_gui')
@@ -52,6 +77,7 @@ def build_install(name, name2, version, url):
     clean_backups()
     setting_set('buildname', name2)
     setting_set('buildversion', version)
+    _blog('buildversion saved: %s' % version)
     _mark_gui_current(name2)
     setting_set('update_passed', 'false')
     setting_set('firstrun', 'true')
@@ -62,6 +88,11 @@ def build_install(name, name2, version, url):
     xbmc.sleep(4000)
     xbmcgui.Dialog().notification(addon_name, 'Force Closing Kodi!', addon_icon, 3000)
     xbmc.sleep(4000)
+    try:
+        dp.close()
+    except Exception:
+        pass
+    _blog('done - force closing Kodi')
     os._exit(1)
 
 def _mark_gui_current(build_name=None):
@@ -75,7 +106,20 @@ def _mark_gui_current(build_name=None):
         pass
 
 def patch_gui(url, confirm=True):
-    if not url or url in ('', 'http://', None):
+    """Option 1 (Patch GUI). 4.2.9: same safe path as Option 2.
+
+    It used to extract every entry into special://home and then call
+    ReloadSkin() while the wizard's own window was open. Two problems:
+      * entries relative to userdata (addon_data/..., guisettings.xml)
+        landed in home/addon_data/... - the wrong place;
+      * Kodi writes the skin's in-memory settings back on a skin reload, and
+        on macOS Kodi 22 RC2 died a second after that reload - so the
+        patched settings never stuck.
+    Now the target folder is taken from the zip itself and Kodi is
+    force-closed; on the next start the skin and script.skinvariables load
+    the patched files fresh."""
+    _blog('patch_gui: url=%r' % url)
+    if not url or url in ('', 'http://', 'https://', None):
         dialog.ok(addon_name, local_string(30116))  # No GUI Patch Available For This Build!
         return
 
@@ -86,43 +130,25 @@ def patch_gui(url, confirm=True):
         nolabel=local_string(30029),
         yeslabel=local_string(30030)
     ):
+        _blog('patch_gui: cancelled')
         return
 
     if not download_build(local_string(30113), url):
+        _blog('patch_gui: download failed', xbmc.LOGERROR)
         return
-    extract_gui_patch()
+    _blog('patch_gui: download ok (%d bytes) - extracting' % os.path.getsize(zippath))
+    if not extract_userdata_patch():
+        _blog('patch_gui: extract failed - not marked as applied', xbmc.LOGERROR)
+        dialog.ok(addon_name, local_string(30989))
+        return
     _mark_gui_current()
-
-    # Some skins (e.g. Arctic Fuse 3, via script.skinvariables) only rebuild
-    # their home menu/widgets on skin load if this skin string has changed
-    # since they last processed it - exactly what happens when a user opens
-    # and exits that skin's own shortcuts/variables editor. Bumping it here
-    # mirrors that, so the rebuild fires automatically as part of ReloadSkin()
-    # below. Harmless no-op on skins that don't use this convention.
-    xbmc.executebuiltin('Skin.SetString(Shortcuts.RebuildDateTime,{0})'.format(datetime.now().strftime('%Y-%m-%d_%H:%M:%S')))
-    xbmc.executebuiltin('ReloadSkin()')
-
-    dialog.ok(addon_name, local_string(30117))  # GUI Patch Applied Successfully!
+    _blog('patch_gui: applied - force closing Kodi')
+    dialog.ok(addon_name, local_string(30119))  # Update applied. Kodi will now close - reopen it to finish.
+    os._exit(1)
 
 def extract_gui_patch():
-    if os.path.exists(zippath):
-        dp.create(addon_name, 'Patching GUI')
-        counter = 1
-        with ZipFile(zippath, 'r') as z:
-            files = z.infolist()
-            for file in files:
-                filename = file.filename
-                progress_percentage = int(counter/len(files)*100)
-                try:
-                    z.extract(file, home)
-                except Exception as e:
-                    xbmc.log(f'Error extracting {filename} - {e}', xbmc.LOGINFO)
-                dp.update(progress_percentage, f'Patching GUI...\n{progress_percentage}%\n{filename}')
-                counter += 1
-        dp.update(100, local_string(30035))  # Done Extracting
-        xbmc.sleep(500)
-        dp.close()
-        os.unlink(zippath)
+    # Kept for anything that still imports it; same safe extractor.
+    return extract_userdata_patch()
 
 def patch_gui_no_wipe(url, confirm=True):
     if not url or url in ('', 'http://', 'https://', None):
@@ -138,9 +164,14 @@ def patch_gui_no_wipe(url, confirm=True):
     ):
         return
 
+    _blog('patch_gui_no_wipe: url=%r' % url)
     if not download_build(local_string(30118), url):
+        _blog('patch_gui_no_wipe: download failed', xbmc.LOGERROR)
         return
-    extract_userdata_patch()
+    if not extract_userdata_patch():
+        _blog('patch_gui_no_wipe: extract failed - not marked as applied', xbmc.LOGERROR)
+        dialog.ok(addon_name, local_string(30989))
+        return
     _mark_gui_current()
 
     # Option 2 patches both the skin/menu templates (addons/skin.../shortcuts/)
@@ -153,7 +184,14 @@ def patch_gui_no_wipe(url, confirm=True):
     os._exit(1)
 
 def extract_userdata_patch():
-    if os.path.exists(zippath):
+    """Returns True when the patch landed."""
+    ok = failed = 0
+    changed = []          # 4.2.12: which files the patch really changed
+    same = new = 0
+    if not os.path.exists(zippath):
+        _blog('extract_userdata_patch: %s missing' % zippath, xbmc.LOGERROR)
+        return False
+    if True:
         dp.create(addon_name, 'Updating')
         counter = 1
         with ZipFile(zippath, 'r') as z:
@@ -190,16 +228,42 @@ def extract_userdata_patch():
                     counter += 1
                     continue
                 progress_percentage = int(counter/len(files)*100)
+                dest = os.path.join(target, filename)
+                if not filename.endswith('/'):
+                    try:
+                        if os.path.isfile(dest):
+                            with open(dest, 'rb') as _f:
+                                if _f.read() == z.read(file):
+                                    same += 1
+                                else:
+                                    changed.append(filename)
+                        else:
+                            new += 1
+                            changed.append(filename + ' (new)')
+                    except Exception:
+                        pass
                 try:
                     z.extract(file, target)
+                    ok += 1
                 except Exception as e:
-                    xbmc.log(f'Error extracting {filename} - {e}', xbmc.LOGINFO)
-                dp.update(progress_percentage, f'Updating...\\n{progress_percentage}%\\n{filename}')
+                    failed += 1
+                    xbmc.log(f'Error extracting {filename} - {e}', xbmc.LOGERROR)
+                dp.update(progress_percentage, f'Updating...\n{progress_percentage}%\n{filename}')
                 counter += 1
         dp.update(100, local_string(30035))  # Done Extracting
         xbmc.sleep(500)
         dp.close()
-        os.unlink(zippath)
+        try:
+            os.unlink(zippath)
+        except Exception:
+            pass
+        _blog('patch extracted=%d failed=%d | changed=%d (new %d) identical=%d'
+              % (ok, failed, len(changed), new, same))
+        for n in changed[:60]:
+            _blog('  changed: %s' % n)
+        if len(changed) > 60:
+            _blog('  ... and %d more' % (len(changed) - 60))
+        return ok > 0 and failed <= max(5, ok // 50)
 
 def download_build(name, url):
     """Download and VERIFY the zip. Returns True only for a complete, valid
@@ -232,27 +296,63 @@ def _zip_ok(path):
         xbmc.log('AB Wizard: downloaded file is not a valid zip: %s' % e, xbmc.LOGERROR)
         return False
 
+def _system_addon_ids():
+    """Add-ons Kodi already ships (special://xbmc/addons). A copy of one of
+    these inside a build is ignored by Kodi when the system copy is newer
+    (peripheral.joystick 1.0.0, metadata.themoviedb.org.python 3.2.1...),
+    so it is only dead weight - skip it."""
+    try:
+        return set(os.listdir(xbmcvfs.translatePath('special://xbmc/addons')))
+    except Exception:
+        return set()
+
+
 def extract_build():
-    if os.path.exists(zippath):
-        dp.create(addon_name, local_string(30034))  # Extracting files
-        counter = 1
-        with ZipFile(zippath, 'r') as z:
-            files = z.infolist()
-            for file in files:
-                filename = file.filename
-                filename_path = os.path.join(home, filename)
-                progress_percentage = int(counter/len(files)*100)
-                try:
-                    if not os.path.exists(filename_path) or 'Addons33.db' in filename:
-                        z.extract(file, home)
-                except Exception as e:
-                    xbmc.log(f'Error extracting {filename} - {e}', xbmc.LOGINFO)
-                dp.update(progress_percentage, f'{local_string(30034)}...\n{progress_percentage}%\n{filename}')
-                counter += 1
-        dp.update(100, local_string(30035))  # Done Extracting
-        xbmc.sleep(500)
-        dp.close()
+    """Extract the whole build over the wiped box. Returns True when the
+    build landed. 4.2.8: existing files are overwritten (it used to skip
+    every file that already existed, so anything fresh_start() left behind
+    was never updated). Only the wizard itself and the user's whitelist /
+    excludes are kept as they are."""
+    if not os.path.exists(zippath):
+        xbmc.log('AB Wizard: extract_build - %s missing' % zippath, xbmc.LOGERROR)
+        return False
+    from .whitelist import EXCLUDES_INSTALL
+    keep = set(EXCLUDES_INSTALL) - {'Addons33.db'}
+    system_ids = _system_addon_ids()
+    extracted = skipped = 0
+    failed = []
+    dp.create(addon_name, local_string(30034))  # Extracting files
+    with ZipFile(zippath, 'r') as z:
+        files = z.infolist()
+        total = len(files) or 1
+        for counter, file in enumerate(files, 1):
+            filename = file.filename
+            parts = [x for x in filename.replace('\\', '/').split('/') if x]
+            if (not parts or parts[0] == '__MACOSX' or any(x in keep for x in parts)
+                    or (len(parts) > 1 and parts[0] == 'addons' and parts[1] in system_ids)):
+                skipped += 1
+                continue
+            try:
+                z.extract(file, home)
+                extracted += 1
+            except Exception as e:
+                failed.append(filename)
+                xbmc.log(f'Error extracting {filename} - {e}', xbmc.LOGERROR)
+            if counter % 25 == 0 or counter == total:
+                pct = int(counter / total * 100)
+                dp.update(pct, f'{local_string(30034)}...\n{pct}%\n{filename}')
+    dp.update(100, local_string(30035))  # Done Extracting
+    xbmc.sleep(500)
+    dp.close()
+    try:
         os.unlink(zippath)
+    except Exception:
+        pass
+    xbmc.log('AB Wizard: build extracted=%d skipped=%d failed=%d' % (extracted, skipped, len(failed)),
+             xbmc.LOGINFO)
+    # A few unwritable files (a locked font on Windows...) are not fatal; a
+    # build where most files failed did not land.
+    return extracted > 0 and len(failed) <= max(5, extracted // 50)
 
 def check_binary():
     for folder in addons_path.iterdir():

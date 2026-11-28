@@ -29,9 +29,8 @@ def getOld(old):
         query = '{"jsonrpc":"2.0", "method":"Settings.GetSettingValue","params":{"setting":%s}, "id":1}' % (old)
         response = xbmc.executeJSONRPC(query)
         response = simplejson.loads(response)
-        if response.has_key('result'):
-            if response['result'].has_key('value'):
-                return response ['result']['value'] 
+        if 'result' in response and 'value' in response['result']:
+            return response['result']['value']
     except:
         pass
     return None

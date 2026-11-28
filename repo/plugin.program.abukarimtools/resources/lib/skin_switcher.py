@@ -146,6 +146,11 @@ def _swap_skin(addon_id):
     if current == addon_id:
         return
 
+    try:
+        from resources.lib.settings_engine import close_pages   # 4.12.55: never swap under a page
+        close_pages()
+    except Exception:
+        pass
     # Set the skin via JSON-RPC. This does not block, and Kodi begins loading
     # the new skin immediately; any confirm/revert dialog is answered below.
     _jsonrpc('Settings.SetSettingValue',

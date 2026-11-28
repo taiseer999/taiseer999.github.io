@@ -756,7 +756,11 @@ def _run_steps_inner(monitor, mode=None):
         _log('Skin Installer left Estuary active - setup stays in English.')
     if pill_written and not reloaded:
         _log('Reloading the skin once for the setup progress pill.')
-        xbmc.executebuiltin('ReloadSkin()')
+        try:
+            from resources.lib.settings_engine import safe_reload_skin   # 4.12.67: never under a page
+            safe_reload_skin(reopen=False)
+        except Exception:
+            xbmc.executebuiltin('ReloadSkin()')
         _wait_skin_settle(monitor)
         _wait_no_modal(monitor)
     setup_flow.banner(T(30770), T(30961), 0)

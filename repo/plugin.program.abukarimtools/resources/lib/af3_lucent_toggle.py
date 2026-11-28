@@ -64,6 +64,12 @@ def _colors():
 
 
 def _set_colors(value):
+    # 4.12.55: a colour change reloads the skin - close any open page first
+    try:
+        from resources.lib.settings_engine import close_pages
+        close_pages()
+    except Exception:
+        pass
     return _rpc('Settings.SetSettingValue', {'setting': COLORS_KEY, 'value': value}) is not None
 
 

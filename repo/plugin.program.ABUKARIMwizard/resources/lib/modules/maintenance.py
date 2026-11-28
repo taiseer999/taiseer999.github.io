@@ -85,24 +85,20 @@ def fresh_start(standalone=False):
         yesFresh = dialog.yesno(local_string(30012), local_string(30042), nolabel=local_string(30032), yeslabel=local_string(30012))  # Are you sure?
         if not yesFresh:
             quit()
-    if not currSkin() in ['skin.estuary']:
-        swapSkins('skin.estuary')
-        x = 0
-        xbmc.sleep(100)
-        while not xbmc.getCondVisibility("Window.isVisible(yesnodialog)") and x < 150:
-                x += 1
-                xbmc.sleep(100)
-                xbmc.executebuiltin('SendAction(Select)')
-        if xbmc.getCondVisibility("Window.isVisible(yesnodialog)"):
-                xbmc.executebuiltin('SendClick(11)')
-        else:
-                xbmc.log('Fresh Install: Skin Swap Timed Out!', xbmc.LOGINFO)
-                return False
-        xbmc.sleep(100)
-
-    if not currSkin() in ['skin.estuary']: # Abort if skin swap fails
-        xbmc.log('Fresh Install: Skin Swap failed.', xbmc.LOGINFO)
-        return False
+    if xbmc.getCondVisibility('System.Platform.Windows'):
+        # Windows locks the live skin's fonts/textures, so it must switch to
+        # Estuary before the wipe.
+        if not _swap_to_estuary():
+            xbmc.log('Fresh Install: skin swap failed on Windows - aborting.', xbmc.LOGERROR)
+            return False
+    else:
+        # 4.2.8: no live skin swap on Linux/macOS/Android. Changing the skin
+        # from a script while the wizard's own window is open reloaded AF3
+        # and Kodi died a second later, before anything was wiped or
+        # extracted. These systems let the files of the loaded skin be
+        # replaced (Kodi holds the XML in memory) and Kodi is force-closed
+        # right after the extract, so the swap is not needed.
+        xbmc.log('Fresh Install: wiping without a skin swap (skin=%s)' % currSkin(), xbmc.LOGINFO)
     dp.create(addon_name, local_string(30043))  # Deleting files and folders...
     xbmc.sleep(100)
     dp.update(30, local_string(30043))
@@ -164,8 +160,32 @@ def fresh_start(standalone=False):
         xbmcgui.Dialog().notification(addon_name, 'Force Closing Kodi!', addon_icon, 3000)
         xbmc.sleep(4000)
         os._exit(1)
-    else:
-        return
+    return True
+
+def _swap_to_estuary():
+    """Switch to Estuary and wait until Kodi really runs it.
+
+    The old loop sent SendAction(Select) up to 150 times while waiting for
+    the keep-skin dialog; those presses landed on whatever had focus and
+    could answer that dialog with 'No' (revert)."""
+    if currSkin() == 'skin.estuary':
+        return True
+    swapSkins('skin.estuary')
+    for _ in range(150):                       # up to 15 s for the dialog
+        if xbmc.getCondVisibility('Window.IsVisible(yesnodialog)'):
+            xbmc.sleep(300)
+            xbmc.executebuiltin('SendClick(yesnodialog,11)')   # 11 = Yes, keep
+            break
+        if currSkin() == 'skin.estuary' and not xbmc.getCondVisibility('Window.IsActive(busydialog)'):
+            break
+        xbmc.sleep(100)
+    for _ in range(100):                       # up to 10 s for the reload
+        if currSkin() == 'skin.estuary' and not xbmc.getCondVisibility('Window.IsVisible(yesnodialog)'):
+            xbmc.log('Fresh Install: now running skin.estuary', xbmc.LOGINFO)
+            return True
+        xbmc.sleep(100)
+    xbmc.log('Fresh Install: skin swap timed out (skin=%s)' % currSkin(), xbmc.LOGERROR)
+    return False
 
 def clean_backups():
     for filename in os.listdir(packages):

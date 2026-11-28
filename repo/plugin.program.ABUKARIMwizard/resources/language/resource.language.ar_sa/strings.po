@@ -1726,3 +1726,10 @@ msgctxt "#30599"
 msgid "Bring back the skin settings the build came with."
 msgstr "استعادة إعدادات السكن التي جاء بها البيلد."
 
+msgctxt "#30988"
+msgid "Could not switch to Estuary, so the build was not installed.[CR]Nothing was changed on this box. Restart Kodi and try again."
+msgstr "تعذّر التبديل إلى واجهة Estuary، لذلك لم يُثبَّت البيلد.[CR]لم يُغيَّر أي شيء على هذا الجهاز. أعد تشغيل Kodi ثم أعد المحاولة."
+
+msgctxt "#30989"
+msgid "The build did not extract correctly, so it was not marked as installed.[CR]Kodi will now close. Open the wizard again to repeat the update."
+msgstr "لم يُستخرَج البيلد استخراجًا صحيحًا، لذلك لم يُسجَّل على أنه مثبَّت.[CR]سيُغلَق Kodi الآن. افتح المعالج مرة أخرى لإعادة التحديث."

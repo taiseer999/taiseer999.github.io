@@ -25,6 +25,7 @@ except IndexError:
 def router(paramstring):
     p = Params(paramstring)
     xbmc.log(str(p.get_params()), xbmc.LOGDEBUG)
+    xbmc.log('[AB Wizard] router mode=%s' % p.get_mode(), xbmc.LOGINFO)
     
     name = p.get_name()
     name2 = p.get_name2()
@@ -227,7 +228,15 @@ def router(paramstring):
         elif mode == 240: mt.view_ip()
         elif mode == 241: mt.swap_unknown_sources()
         elif mode == 242: mt.toggle_addon_updates()
-        elif mode == 243: xbmc.executebuiltin('ReloadSkin()')
+        elif mode == 243:
+            # 4.2.11: never under the open settings page (AB Tools 4.12.55
+            # closes it first, reloads, then opens it again)
+            from . import settings_page
+            eng = settings_page.engine()
+            if eng and hasattr(eng, 'close_pages'):
+                eng.safe_reload_skin()
+            else:
+                xbmc.executebuiltin('ReloadSkin()')
         elif mode == 244: mt.reload_profile()
         elif mode == 245: mt.force_close()
         elif mode == 250: mt.check_sources()
