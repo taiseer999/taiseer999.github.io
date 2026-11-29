@@ -3696,3 +3696,31 @@ msgctxt "#32392"
 msgid "Retro pixel-art blocks"
 msgstr ""
 
+msgctxt "#32393"
+msgid "Choose your Usenet provider"
+msgstr ""
+
+msgctxt "#32394"
+msgid "Other server (type the details)"
+msgstr ""
+
+msgctxt "#32395"
+msgid "%s - Customer ID (premiumize.me > Account)"
+msgstr ""
+
+msgctxt "#32396"
+msgid "%s - API key (premiumize.me > Account)"
+msgstr ""
+
+msgctxt "#32397"
+msgid "%s - username"
+msgstr ""
+
+msgctxt "#32398"
+msgid "%s - password"
+msgstr ""
+
+msgctxt "#32399"
+msgid "From %s"
+msgstr ""
+

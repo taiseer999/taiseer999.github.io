@@ -1588,6 +1588,7 @@ def search(media, words_fn, match_fn):
     if errors and not found:
         raise ValueError('; '.join(errors))
     out, seen = [], set()
+    server = server_label()
     for idx in idxs:
         for it in found.get(idx['name']) or []:
             k = (it['title'].lower(), it['size'] // (1 << 20))
@@ -1601,6 +1602,8 @@ def search(media, words_fn, match_fn):
                    'quality': _quality(it['title'], it['size']), 'size': gb,
                    'size_label': ('%.2f GB' % gb) if gb else '', 'scrape_provider': 'external',
                    'source': idx['name'], 'debrid': 'Usenet',
+                   'abk_site': nice_name(idx['name']),  # 4.12.74: the indexer, shown on the row
+                   'abk_nn_server': server,             # 4.12.75: the news server it streams from
                    # 4.12.8: release tags first (badges), indexer + grabs after
                    'extraInfo': ' | '.join(x for x in (release_tags(it['title']), idx['name'],
                                                        ('%s grabs' % it['grabs']) if it['grabs'] else '')
@@ -1793,18 +1796,131 @@ def _easynews_login():
         return '', ''
 
 
+# 4.12.74: ready-made news servers - pick one, type only the login. host, port
+# (SSL), the connections we start with (well under each plan's limit; editable
+# afterwards), and how the login is asked. Premiumize: customer id + API key
+# (premiumize.me/plugins), read from Account Manager's Premiumize login when
+# that works.
+PRESETS = (
+    ('Premiumize', 'usenet.premiumize.me', 20, 'premiumize'),
+    ('Newshosting', 'news.newshosting.com', 20, ''),
+    ('Easynews', 'news.easynews.com', 20, 'easynews'),
+    ('Eweka', 'news.eweka.nl', 20, ''),
+    ('UsenetServer', 'news.usenetserver.com', 20, ''),
+    ('Tweaknews', 'news.tweaknews.eu', 20, ''),
+    ('NewsDemon', 'news.newsdemon.com', 20, ''),
+    ('Frugal Usenet', 'news.frugalusenet.com', 20, ''),
+    ('EasyUsenet', 'reader.easyusenet.com', 20, ''),
+    ('Giganews', 'news.giganews.com', 20, ''),
+)
+
+
+# 4.12.75: readable names - a news server / indexer saved as its address
+# (usenet.premiumize.me, api.nzbgeek.info) shows as Premiumize / NZBGeek.
+_NICE = {'nzbgeek': 'NZBGeek', 'nzbfinder': 'NZBFinder', 'drunkenslug': 'DrunkenSlug', 'nzbplanet': 'NZBPlanet',
+         'ninjacentral': 'NinjaCentral', 'dognzb': 'DOGnzb', 'althub': 'altHUB', 'nzbsu': 'NZB.su',
+         'nzb': 'NZB.su', 'usenet-crawler': 'Usenet Crawler', 'tabula-rasa': 'Tabula Rasa',
+         'nzbcat': 'NZBCat', 'scenenzbs': 'SceneNZBs', 'nzbhydra': 'NZBHydra', 'prowlarr': 'Prowlarr',
+         'premiumize': 'Premiumize', 'newshosting': 'Newshosting', 'easynews': 'Easynews', 'eweka': 'Eweka',
+         'usenetserver': 'UsenetServer', 'tweaknews': 'Tweaknews', 'newsdemon': 'NewsDemon',
+         'frugalusenet': 'Frugal Usenet', 'easyusenet': 'EasyUsenet', 'giganews': 'Giganews',
+         'torbox': 'TorBox', 'newsgroupdirect': 'NewsgroupDirect', 'usenetexpress': 'UsenetExpress',
+         'thecubenet': 'TheCubeNet', 'blocknews': 'BlockNews'}
+_HOST_PFX = re.compile(r'^(?:api|www|news\d*|nntp|reader|usenet|secure|ssl|us|eu|news-(?:us|eu|nl))\.', re.I)
+
+
+def nice_name(name):
+    """'api.nzbgeek.info' -> 'NZBGeek'; a real name stays as it is."""
+    name = str(name or '').strip()
+    low = name.lower()
+    if '.' not in low or ' ' in low:      # already a name (NZBGeek, NZB.su is kept below)
+        return _NICE.get(low.replace(' ', ''), name) if low in _NICE else name
+    host = re.sub(r'^[a-z]+://', '', low).split('/')[0].split(':')[0]
+    if re.match(r'^[\d.]+$', host) or host in ('localhost',):
+        return name
+    while _HOST_PFX.match(host) and host.count('.') > 1:
+        host = _HOST_PFX.sub('', host, count=1)
+    base = host.split('.')[0]
+    return _NICE.get(base) or base.replace('-', ' ').title()
+
+
+def server_label(servers=None):
+    """The news server(s) a pick streams from: the AIOStreams stream's own
+    servers when it carries them, else the providers set here (the first one
+    is asked first, the rest are fallbacks): 'Premiumize' / 'Premiumize +1'."""
+    names = []
+    for url in servers or []:
+        p = parse_server_url(url)
+        if p:
+            names.append(nice_name(p['host']))
+    if not names:
+        names = [nice_name(p['name']) or nice_name(p['host']) for p in providers()]
+    names = [n for i, n in enumerate(names) if n and n not in names[:i]]
+    if not names:
+        return ''
+    return names[0] + (' +%d' % (len(names) - 1) if len(names) > 1 else '')
+
+
+def _premiumize_login():
+    """(customer id, key) from Account Manager's Premiumize login, or ('', '')."""
+    try:
+        from resources.lib import disc_debrid
+        tok = disc_debrid.token('PM')
+        if not tok:
+            return '', ''
+        info = disc_debrid._call(disc_debrid.PM_API + '/account/info', tok, timeout=15)
+        cid = str((info or {}).get('customer_id') or '').strip()
+        return (cid, tok) if cid else ('', '')
+    except Exception as e:
+        _log('Premiumize account: %s' % e, xbmc.LOGDEBUG)
+        return '', ''
+
+
+def _preset_login(name, kind):
+    """(user, pass) for a preset; None when cancelled."""
+    from resources.lib.i18n import T
+    if kind == 'easynews':
+        user, pwd = _easynews_login()
+        if user and pwd:
+            return user, pwd
+    if kind == 'premiumize':
+        cid, key = _premiumize_login()
+        if cid and key and not test_provider({'host': 'usenet.premiumize.me', 'port': 563, 'ssl': True,
+                                              'user': cid, 'pass': key}):
+            _log('Premiumize: login from Account Manager works (customer %s)' % cid)
+            return cid, key
+        user = _input(T(32395) % name, cid)
+        if not user:
+            return None
+        pwd = _input(T(32396) % name, hidden=True)
+        return (user, pwd) if pwd else None
+    user = _input(T(32397) % name)
+    if not user:
+        return None
+    pwd = _input(T(32398) % name, hidden=True)
+    return (user, pwd) if pwd else None
+
+
 def _edit_provider(p=None):
     from resources.lib.i18n import T
     p = dict(p or {})
     if not p:
-        user, pwd = _easynews_login()
-        choices = [T(32320)] + ([T(32321)] if user and pwd else [])
-        c = xbmcgui.Dialog().select(T(32319), choices)
+        have = {(_norm_provider(x)['host'] or '').lower() for x in providers()}
+        rows = []
+        for name, host, conns, kind in PRESETS:
+            li = xbmcgui.ListItem(name + ('  [%s]' % T(32343) if host in have else ''), host)
+            rows.append(li)
+        rows.append(xbmcgui.ListItem(T(32394), T(32320)))
+        c = xbmcgui.Dialog().select(T(32393), rows, useDetails=True)
         if c < 0:
             return None
-        if c == 1:
-            p = {'name': 'Easynews', 'host': 'news.easynews.com', 'port': 563, 'ssl': True, 'user': user,
-                 'pass': pwd, 'conns': 20}
+        if c < len(PRESETS):
+            name, host, conns, kind = PRESETS[c]
+            login = _preset_login(name, kind)
+            if not login:
+                return None
+            return {'name': name, 'host': host, 'port': 563, 'ssl': True, 'user': login[0],
+                    'pass': login[1], 'conns': conns}
     if not p.get('host'):
         host = _input(T(32322), 'news.')
         if not host or host == 'news.':

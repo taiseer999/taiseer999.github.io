@@ -1,3 +1,38 @@
+v4.12.76  (2026-11-29)
+- Search All: news-server logos by name. A Usenet row looks for
+  resources/lucent/media/lucent/providers/<server>.png (the server's name
+  lower-case, no spaces: newshosting.png, eweka.png, frugalusenet.png ...)
+  and shows it on the card (in place of NN) and in the Service tile. Any logo
+  added there later works with no code change; without one the card keeps NN
+  and the tile writes the server's name. Premiumize and Easynews use their
+  existing logos. The expected file names are listed in that folder's
+  README.txt.
+
+v4.12.75  (2026-11-29)
+- Search All: a Usenet row now names the news server it streams from, not
+  only the indexer. Card line: "Premiumize · NZBGeek · 84.80 GB · ~67 Mbps"
+  (bitrate, then indexer, give way first when it is too long). Service tile:
+  the server's logo (Premiumize, Easynews) or its name (Newshosting, Eweka
+  ...), "From NZBGeek" under it. Several servers: the first one (asked first,
+  the rest are fallbacks) + count, e.g. "Premiumize +1". AIOStreams Usenet
+  rows played by AB Tools show the stream's own server when it carries one.
+- Indexers and servers saved as an address show by name: api.nzbgeek.info ->
+  NZBGeek, usenet.premiumize.me -> Premiumize (display only, settings kept).
+
+v4.12.74  (2026-11-29)
+- Search All: Usenet - "Add a news server" now lists ready-made providers:
+  Premiumize (usenet.premiumize.me), Newshosting (news.newshosting.com),
+  Easynews, Eweka, UsenetServer, Tweaknews, NewsDemon, Frugal Usenet,
+  EasyUsenet and Giganews - SSL on port 563, 20 connections (editable), only
+  the login is asked. Premiumize logs in with the customer ID and API key;
+  when Account Manager holds a Premiumize login that the server accepts it is
+  used with no typing. Easynews still takes AM's / EasyNews Video's login.
+  "Other server" keeps the manual entry.
+- Search All: a Usenet row names where its NZB came from - the Newznab
+  indexer (NZBGeek, DrunkenSlug ...) first on the card's detail line and
+  "From <indexer>" under "Usenet" in the stream tile. AIOStreams Usenet rows
+  use the indexer AIOStreams reports (its add-on name otherwise).
+
 v4.12.73  (2026-11-29)
 - AF3 ratings: the limit of six now applies to every ratings line - the
   library info line and the info dialog as well as the player OSD - with

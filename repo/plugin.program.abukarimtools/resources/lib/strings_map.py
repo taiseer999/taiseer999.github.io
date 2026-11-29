@@ -1203,4 +1203,12 @@ STRINGS = {
     32390: ('Bold text over a glowing colour line', 'نص عريض فوق خطٍّ ملوّن متوهّج'),
     32391: ('Pixel', 'بكسل'),
     32392: ('Retro pixel-art blocks', 'مكعبات بكسل بطابع الألعاب القديمة'),
+    # ---- 4.12.74: Usenet provider presets + the indexer on Search All rows (usenet_stream.py, ab_search.py) ----
+    32393: ('Choose your Usenet provider', 'اختر مزوّد يوزنت'),
+    32394: ('Other server (type the details)', 'خادم آخر (إدخال البيانات يدويًا)'),
+    32395: ('%s - Customer ID (premiumize.me > Account)', '%s - معرّف العميل (premiumize.me > الحساب)'),
+    32396: ('%s - API key (premiumize.me > Account)', '%s - مفتاح API (premiumize.me > الحساب)'),
+    32397: ('%s - username', '%s - اسم المستخدم'),
+    32398: ('%s - password', '%s - كلمة المرور'),
+    32399: ('From %s', 'من %s'),
 }

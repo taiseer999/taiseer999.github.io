@@ -795,6 +795,16 @@ def _aio_item(st):
             'hash': st.get('infoHash') or (sd.get('torrent') or {}).get('infoHash') or ''}
     if sid and svc.get('cached') is False:
         item['cache_provider'] = 'Uncached'
+    if st.get('nzbUrl'):                    # 4.12.74: where the NZB came from (the indexer)
+        try:
+            from resources.lib import usenet_stream
+            src = _clean(sd.get('indexer') or '') or _clean(sd.get('addon') or '')
+            if src:
+                item['abk_site'] = usenet_stream.nice_name(src)
+            if not sid:                     # 4.12.75: played here - the news server it streams from
+                item['abk_nn_server'] = usenet_stream.server_label(st.get('servers'))
+        except Exception:
+            pass
     if pf.get('seasonPack') or (pf.get('seasons') and not pf.get('episodes')):
         item['package'] = True
     return item
@@ -1173,6 +1183,12 @@ def _stream_specs(item, q, rate, provider, n_addons, pack=False):
     up_p = (provider or '').upper()
     out['abs.sp_svc'] = _PRETTY.get(up_p, provider if up_p not in ('N/A', 'NONE') else '')
     out['abs.sp_svc_sub'] = (T(32214) % n_addons) if n_addons else ''
+    if up_p == 'USENET':                    # 4.12.74/75: news server, indexer under it
+        server = _clean(item.get('abk_nn_server') or '')
+        if server:
+            out['abs.sp_svc'] = server
+        if _site(item):
+            out['abs.sp_svc_sub'] = T(32399) % _site(item)
     # languages
     langs = []
     for tok in text.split():
@@ -1208,6 +1224,19 @@ def _icon_exists(path):
     return ok
 
 
+def _news_icon(server):
+    """4.12.76: a news server's logo - lucent/providers/<name>.png, the name
+    lower-case with no spaces or signs (Premiumize +1 -> premiumize.png,
+    Frugal Usenet -> frugalusenet.png). Any logo dropped in that folder is
+    used from then on; '' when there is none (the tile writes the name)."""
+    name = re.sub(r'\s*\+\d+$', '', str(server or ''))
+    slug = re.sub(r'[^a-z0-9]', '', name.lower())
+    if not slug or slug == 'usenet':
+        return ''
+    path = MEDIA + 'lucent/providers/%s.png' % slug
+    return path if _icon_exists(path) else ''
+
+
 def _spec_icons(props, th, provider):
     out = {}
     for key, table in _SP_BADGE.items():
@@ -1222,6 +1251,12 @@ def _spec_icons(props, th, provider):
                     path = ''
         out['abs.sp_%s_icon' % key] = path
     out['abs.sp_svc_icon'] = _service_icon(_service_code(provider)) if props.get('abs.sp_svc') else ''
+    if (provider or '').upper() == 'USENET':
+        # 4.12.75: the news server's logo (Premiumize, Easynews); no logo ->
+        # no icon, so the tile writes the server's name; NN only with no server
+        svc = props.get('abs.sp_svc') or ''
+        out['abs.sp_svc_icon'] = (_news_icon(svc) if svc.upper() != 'USENET' else _own_icon('Usenet'))
+        return out
     if not out['abs.sp_svc_icon']:
         out['abs.sp_svc_icon'] = _own_icon(props.get('abs.sp_svc'))
     return out
@@ -2046,7 +2081,12 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         meta = []
         rate = self._mbps(row)
         rate = ('~%d Mbps' % round(rate)) if rate else ''
-        for part in (provider, size, rate, site):
+        # 4.12.74: a Usenet row names its indexer first (where the NZB came
+        # from); "Usenet" itself is the service icon and the left tile
+        usenet = (provider or '').upper() == 'USENET'
+        server = _clean(item.get('abk_nn_server') or '') if usenet else ''
+        # 4.12.75: news server first, then the indexer: "Premiumize · NZBGeek · 84 GB"
+        for part in ((server, site, size, rate) if usenet else (provider, size, rate, site)):
             if part and part.upper() not in ('N/A', 'NA', 'NONE') and \
                     not any(part.upper() in m.upper() or m.upper() in part.upper() for m in meta):
                 meta.append(part)
@@ -2060,7 +2100,8 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             try:
                 # too long: drop the site first, then the service name, keep
                 # size and the bitrate estimate longest
-                for drop in (site, provider, rate):
+                for drop in ((rate, site) if usenet and server else (rate,) if usenet
+                             else (site, provider, rate)):
                     if len(meta) <= 1 or th._px('  ·  '.join(meta).upper()) <= meta_px:
                         break
                     if drop in meta:
@@ -2076,6 +2117,8 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
                 # 4.11.2: the colour service logos (lucent/providers; B&W providers_bw since 4.8.58)
                 props['abs.svcicon'] = (MEDIA + icon.replace('/providers_bw/', '/providers/')) if icon else \
                     _own_icon(provider)                      # 4.12.28: Usenet / My folders
+                if (provider or '').upper() == 'USENET':      # 4.12.76: the news server's logo, NN without one
+                    props['abs.svcicon'] = _news_icon(item.get('abk_nn_server')) or _own_icon(provider)
                 found = self._badges(row)
             except Exception:
                 found = []

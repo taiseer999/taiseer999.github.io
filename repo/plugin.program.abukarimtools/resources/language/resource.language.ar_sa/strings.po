@@ -3696,3 +3696,31 @@ msgctxt "#32392"
 msgid "Retro pixel-art blocks"
 msgstr "مكعبات بكسل بطابع الألعاب القديمة"
 
+msgctxt "#32393"
+msgid "Choose your Usenet provider"
+msgstr "اختر مزوّد يوزنت"
+
+msgctxt "#32394"
+msgid "Other server (type the details)"
+msgstr "خادم آخر (إدخال البيانات يدويًا)"
+
+msgctxt "#32395"
+msgid "%s - Customer ID (premiumize.me > Account)"
+msgstr "%s - معرّف العميل (premiumize.me > الحساب)"
+
+msgctxt "#32396"
+msgid "%s - API key (premiumize.me > Account)"
+msgstr "%s - مفتاح API (premiumize.me > الحساب)"
+
+msgctxt "#32397"
+msgid "%s - username"
+msgstr "%s - اسم المستخدم"
+
+msgctxt "#32398"
+msgid "%s - password"
+msgstr "%s - كلمة المرور"
+
+msgctxt "#32399"
+msgid "From %s"
+msgstr "من %s"
+

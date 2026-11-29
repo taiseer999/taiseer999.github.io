@@ -2,14 +2,16 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "4.12.73",
+   "v": "4.12.76",
    "en": [
     "Lucent stays on after every Arctic Fuse 3 update: Lucent Look, Lucent Player, glass and colours come back by themselves.",
-    "Subtitle Look opens after one second on its button, and the info line and player show up to six ratings."
+    "Subtitle Look opens after one second on its button, and the info line and player show up to six ratings.",
+    "Usenet: choose Premiumize, Newshosting and other providers from a list; Search All shows the news server (with its logo) and the indexer of each Usenet link."
    ],
    "ar": [
     "تبقى واجهة لوسنت مفعّلة بعد كل تحديث لـArctic Fuse 3: تعود واجهة لوسنت ومشغّل لوسنت والزجاج والألوان تلقائيًا.",
-    "يُفتح مظهر الترجمة بعد ثانية واحدة على زرّه، ويعرض سطر المعلومات والمشغّل حتى ستة تقييمات."
+    "يُفتح مظهر الترجمة بعد ثانية واحدة على زرّه، ويعرض سطر المعلومات والمشغّل حتى ستة تقييمات.",
+    "يوزنت: اختر Premiumize أو Newshosting أو غيرهما من قائمة، ويعرض البحث الشامل خادم الأخبار (بشعاره) والمفهرس لكل رابط يوزنت."
    ],
    "from": "4.12.70"
   },
