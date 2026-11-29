@@ -1,3 +1,42 @@
+v4.12.73  (2026-11-29)
+- AF3 ratings: the limit of six now applies to every ratings line - the
+  library info line and the info dialog as well as the player OSD - with
+  ends-at / status kept on the line (AF3 itself allows six only with those
+  off). Lines patched by 4.12.71 / 4.12.72 are converted on the next pass.
+
+v4.12.72  (2026-11-29)
+- AF3 player OSD ratings: AF3's limit of six is kept. 4.12.71 showed every
+  available rating in the player; now the player always allows six (AF3's own
+  upper limit, normally only with ends-at / status off), and ends-at / status
+  stay on the line. Library and info-dialog lines keep AF3's three / six.
+  Lines patched by 4.12.71 are converted on the next patch pass.
+
+v4.12.71  (2026-11-29)
+- AF3 Subtitle Look button: the panel opens after the button keeps focus for
+  one second (AlarmClock 00:01) instead of two; buttons patched by
+  4.12.65-70 are updated (hover v3 -> v4).
+- AF3 player OSD: every available rating is shown on the ratings line, not
+  only the first three (six with ends-at / status off). Gated on
+  Window.IsActive(fullscreenvideo) in Info_Meta_Ratings_Item
+  (Includes_Info.xml), so the library and info-dialog lines keep AF3's
+  limit. Order and on/off per rating still come from Skin Settings >
+  Ratings.
+
+v4.12.70  (2026-11-29)
+- AF3 Lucent is re-applied after every AF3 update, like a patch. The patcher
+  already put the Lucent files back; now the Lucent state comes back too:
+  Lucent Look on/off, Lucent Player on/off (and its Back keymap), glass
+  transparency, own focus colour and the colour theme. An update removed
+  colors/Lucent Glass.xml for a moment and Kodi reset the colour theme to
+  the skin default, so Lucent came back half-done (glass frames, stock
+  colours). New lucent_keep.py: a snapshot of these settings tied to AF3's
+  version; when AF3 changes, whatever differs is restored in the same patch
+  pass (boot sweep, after-update pass, 30-min check, Apply Patches) and the
+  colour theme is set in place of the usual skin reload (one reload, same
+  safety checks). Changes you make yourself are kept, never undone. A box
+  where an earlier update already dropped the colours (Lucent on, stock
+  colours) is repaired once.
+
 v4.12.69  (2026-11-28)
 - AF3 Lucent: the shortcut / widget editor (Layout_Shortcuts in
   Includes_Layouts.xml) darkened the whole focused row with fadediffuse

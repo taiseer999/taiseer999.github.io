@@ -58,6 +58,15 @@ def _rpc(method, params):
     return out.get('result')
 
 
+def _keep(**values):
+    """4.12.70: tell lucent_keep the user's choice (restored after AF3 updates)."""
+    try:
+        from resources.lib import lucent_keep
+        lucent_keep.remember(**values)
+    except Exception as e:
+        _log('lucent_keep: %s' % e, xbmc.LOGWARNING)
+
+
 def _colors():
     res = _rpc('Settings.GetSettingValue', {'setting': COLORS_KEY})
     return (res or {}).get('value') or 'SKINDEFAULT'
@@ -118,6 +127,7 @@ def pick_glass():
     level = GLASS_LEVELS[pick]
     xbmc.executebuiltin('Skin.SetString(%s,%s)' % (GLASS, level) if level else 'Skin.Reset(%s)' % GLASS)
     _log('glass transparency: %s' % (level or '70'))
+    _keep(abk_lucent_glass=level)           # 4.12.70: survives AF3 updates
     xbmc.sleep(200)                         # the skin string is read back by glass()
     sync_ppi_glass()                        # 4.8.55: TinyPPI panels follow
     return True
@@ -132,6 +142,7 @@ def set_own_focus(on):
     """Live: the AF3 focus variables read the bool on every frame, no reload."""
     xbmc.executebuiltin('Skin.SetBool(%s)' % OWNFOCUS if on else 'Skin.Reset(%s)' % OWNFOCUS)
     _log('focus colour: %s' % ('own' if on else 'Lucent white'))
+    _keep(abk_lucent_ownfocus=bool(on))
 
 
 def focus_default():
@@ -269,6 +280,7 @@ def apply(mode):
         target = dict((m, c) for m, c, _l in MODES)[mode]
         msg = T(30854) % mode_label(mode)
     _log('mode %s: colours %s -> %s' % (mode, cur_colors, target))
+    _keep(abk_lucent=(mode != 'off'), colors=target)
     sync_ppi_glass(mode)                    # 4.8.55
     if target != cur_colors:
         if not _set_colors(target):          # Kodi reloads the skin itself on success

@@ -68,6 +68,11 @@ def set_on(on):
         raise RuntimeError('Lucent Player files are not in the skin')
     xbmc.executebuiltin(('Skin.SetBool(%s)' if on else 'Skin.Reset(%s)') % SETTING)
     _log('Lucent Player: %s' % ('ON' if on else 'OFF'))
+    try:                                    # 4.12.70: restored after AF3 updates
+        from resources.lib import lucent_keep
+        lucent_keep.remember(abk_lucentplayer=bool(on))
+    except Exception as exc:
+        _log('lucent_keep: %s' % exc)
     # 4.7.32: Back while skipping ends the skipping (keymap, Lucent 1.34.3)
     try:
         from resources.lib import lucent_back

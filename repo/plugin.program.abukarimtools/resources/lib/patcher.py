@@ -775,9 +775,15 @@ _AF3_SUBSTYLE_HOVER_V2 = (
     '                            <onfocus>RunPlugin(plugin://plugin.program.abukarimtools/?mode=subtitle_style)</onfocus>\n'
 )
 # 4.12.65: opens after the button keeps focus for two seconds
-_AF3_SUBSTYLE_HOVER = (
+_AF3_SUBSTYLE_HOVER_V3 = (
     '                            <!-- ABK subquick hover v3 -->\n'
     '                            <onfocus>AlarmClock(abk_subquick_hover,RunPlugin(plugin://plugin.program.abukarimtools/?mode=subtitle_style),00:02,silent)</onfocus>\n'
+    '                            <onunfocus>CancelAlarm(abk_subquick_hover,true)</onunfocus>\n'
+)
+# 4.12.71: opens after the button keeps focus for one second
+_AF3_SUBSTYLE_HOVER = (
+    '                            <!-- ABK subquick hover v4 -->\n'
+    '                            <onfocus>AlarmClock(abk_subquick_hover,RunPlugin(plugin://plugin.program.abukarimtools/?mode=subtitle_style),00:01,silent)</onfocus>\n'
     '                            <onunfocus>CancelAlarm(abk_subquick_hover,true)</onunfocus>\n'
 )
 _AF3_SUBSTYLE_HOVER_OLD = (
@@ -1692,6 +1698,40 @@ PATCHES = [
         'description': 'AF3 - combined view plot scrolls vertically (textbox)',
     },
 
+    # ── AF3: six ratings on every ratings line (4.12.71-4.12.73) ──
+    # AF3's ratings line shows the first three available ratings, six only
+    # with the line's ends-at / status turned off. Every line (player OSD,
+    # info overlays, library info line, info dialog) now always allows six -
+    # AF3's own upper limit - and ends-at / status stay on the line.
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '                <param name="visible">[$PARAM[visible]] + Integer.IsGreater($PARAM[info],0) + [!Control.IsVisible($PARAM[list]$PARAM[position]3) | [[$PARAM[extra_slots]] + !Control.IsVisible($PARAM[list]$PARAM[position]6)]]</param>\n',
+        'new': '                <param name="visible">[$PARAM[visible]] + Integer.IsGreater($PARAM[info],0) + [!Control.IsVisible($PARAM[list]$PARAM[position]3) | [[$PARAM[extra_slots]] + !Control.IsVisible($PARAM[list]$PARAM[position]6)] | !Control.IsVisible($PARAM[list]$PARAM[position]6)]</param>  <!-- ABUKARIM: six ratings in the OSD and info lines -->\n',
+        'already_patched_check': 'ratings in the OSD',
+        'fallback_pattern': r'(<param name="visible">\[\$PARAM\[visible\]\] \+ Integer\.IsGreater\(\$PARAM\[info\],0\) \+ \[!Control\.IsVisible\(\$PARAM\[list\]\$PARAM\[position\]3\)[^\n]*?)\]</param>(?![ \t]*<!-- ABUKARIM)',
+        'fallback_repl': r'\1 | !Control.IsVisible($PARAM[list]$PARAM[position]6)]</param>  <!-- ABUKARIM: six ratings in the OSD and info lines -->',
+        'description': 'AF3 - up to six ratings on every ratings line',
+    },
+    {   # 4.12.72/73: older AB Tools lines (all in the OSD 4.12.71, six in the OSD 4.12.72)
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '                <param name="visible">[$PARAM[visible]] + Integer.IsGreater($PARAM[info],0) + [!Control.IsVisible($PARAM[list]$PARAM[position]3) | [[$PARAM[extra_slots]] + !Control.IsVisible($PARAM[list]$PARAM[position]6)] | Window.IsActive(fullscreenvideo)]</param>  <!-- ABUKARIM: all ratings in the OSD -->\n',
+        'new': '                <param name="visible">[$PARAM[visible]] + Integer.IsGreater($PARAM[info],0) + [!Control.IsVisible($PARAM[list]$PARAM[position]3) | [[$PARAM[extra_slots]] + !Control.IsVisible($PARAM[list]$PARAM[position]6)] | !Control.IsVisible($PARAM[list]$PARAM[position]6)]</param>  <!-- ABUKARIM: six ratings in the OSD and info lines -->\n',
+        'already_patched_check': '<!-- ABUKARIM: six ratings in the OSD and info lines -->',
+        'description': 'AF3 - ratings: OSD-only all -> six everywhere',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '                <param name="visible">[$PARAM[visible]] + Integer.IsGreater($PARAM[info],0) + [!Control.IsVisible($PARAM[list]$PARAM[position]3) | [[$PARAM[extra_slots]] + !Control.IsVisible($PARAM[list]$PARAM[position]6)] | [Window.IsActive(fullscreenvideo) + !Control.IsVisible($PARAM[list]$PARAM[position]6)]]</param>  <!-- ABUKARIM: six ratings in the OSD -->\n',
+        'new': '                <param name="visible">[$PARAM[visible]] + Integer.IsGreater($PARAM[info],0) + [!Control.IsVisible($PARAM[list]$PARAM[position]3) | [[$PARAM[extra_slots]] + !Control.IsVisible($PARAM[list]$PARAM[position]6)] | !Control.IsVisible($PARAM[list]$PARAM[position]6)]</param>  <!-- ABUKARIM: six ratings in the OSD and info lines -->\n',
+        'already_patched_check': '<!-- ABUKARIM: six ratings in the OSD and info lines -->',
+        'description': 'AF3 - ratings: OSD-only six -> six everywhere',
+    },
     # ── AF3: Highlight Colour — Genre plotline + widget titles (by ABUKARIM TOOLS) ──
     # Paint the Genre plotline (the line above the plot when Plotline = Genre)
     # and every widget header title in the skin's own focus/highlight colour,
@@ -3746,8 +3786,8 @@ PATCHES = [
         'not_found_ok': True,
         'old': _AF3_SUBSTYLE_HOVER_V1,
         'new': _AF3_SUBSTYLE_HOVER,
-        'already_patched_check': '<!-- ABK subquick hover v3 -->',
-        'description': 'AF3 Subtitle Look - open the panel on focus (2 s)',
+        'already_patched_check': '<!-- ABK subquick hover v4 -->',
+        'description': 'AF3 Subtitle Look - open the panel on focus (1 s)',
     },
     {
         # 4.12.65: the at-once opening of 4.12.58-64 waits two seconds again
@@ -3757,8 +3797,19 @@ PATCHES = [
         'not_found_ok': True,
         'old': _AF3_SUBSTYLE_HOVER_V2,
         'new': _AF3_SUBSTYLE_HOVER,
-        'already_patched_check': '<!-- ABK subquick hover v3 -->',
-        'description': 'AF3 Subtitle Look - open the panel after 2 s on focus',
+        'already_patched_check': '<!-- ABK subquick hover v4 -->',
+        'description': 'AF3 Subtitle Look - open the panel on focus (1 s)',
+    },
+    {
+        # 4.12.71: the two-second wait of 4.12.65-70 becomes one second
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'VideoOSD.xml'),
+        'toggle': 'af3_substyle',
+        'not_found_ok': True,
+        'old': _AF3_SUBSTYLE_HOVER_V3,
+        'new': _AF3_SUBSTYLE_HOVER,
+        'already_patched_check': '<!-- ABK subquick hover v4 -->',
+        'description': 'AF3 Subtitle Look - open the panel after 1 s on focus',
     },
     {
         'addon_id': 'skin.arctic.fuse.3',
@@ -6737,6 +6788,17 @@ def reload_skin_if_pending():
         os.remove(_SKIN_RELOAD_MARKER)
         if waited:
             _log('script.skinvariables finished - reloading skin now.')
+        # 4.12.70: a Lucent colour theme to restore after an AF3 update -
+        # setting it reloads the skin, so it replaces our ReloadSkin().
+        try:
+            from resources.lib import lucent_keep
+            want = lucent_keep.take_pending_colors()
+            if want and lucent_keep.apply_colors(want):
+                _log('Patched files in the active skin changed - colour theme '
+                     'restored (%s), Kodi reloads the skin.' % want)
+                return True
+        except Exception as e:
+            _log('Lucent colour restore failed: %s' % e, xbmc.LOGWARNING)
         _log('Patched files in the active skin changed - reloading skin.')
         xbmc.executebuiltin('ReloadSkin()')
         return True
@@ -7057,6 +7119,24 @@ def _apply_set(group=None, addon_ids=None):
                 changed += 1
                 if _is_active_skin('skin.arctic.fuse.3'):
                     _mark_skin_reload()
+        else:
+            failed += 1
+
+    # 4.12.70: Lucent interface state (bools, glass, colour theme) back after
+    # an AF3 update, like a patch - see lucent_keep.py. After the AF3 entries
+    # above, so the colour theme files are in the skin before it is restored.
+    if not addon_ids or 'skin.arctic.fuse.3' in _scope:
+        try:
+            from resources.lib import lucent_keep
+            ok, msg, wrote = lucent_keep.reconcile()
+        except Exception as e:
+            ok, msg, wrote = False, '[skin.arctic.fuse.3] Lucent keep crashed: %s' % e, False
+        _log(msg)
+        results.append((ok, msg))
+        if ok:
+            succeeded += 1
+            if wrote:
+                changed += 1
         else:
             failed += 1
 
