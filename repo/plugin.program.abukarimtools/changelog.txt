@@ -1,3 +1,16 @@
+v4.12.80  (2026-11-29)
+- Subtitle Look panel (tools/gen_subquick.py):
+  - focused row is a light grey pill with dark text and icons, as in AF3's
+    OSD popups (was a faint fill with a white outline); new abk_sq_pill.png;
+  - rows a little tighter (84 -> 76);
+  - colour rows get their own taller layout (96) with the circles 8 px lower,
+    clear of the label (conditional item layouts on ListItem.Property(n)).
+
+v4.12.79  (2026-11-29)
+- AF3 55.12.32 (upstream 3.5.13): the OSD seek-bar info now also shows files /
+  music videos (include_other is no longer "false"), so the "OSD seek bar plot
+  scrolls vertically" regex fallback matches any include_other value.
+
 v4.12.78  (2026-11-29)
 - Search All: Usenet - news servers are asked in list order: the first for
   every article, the others only for articles it lacks (430). A server's

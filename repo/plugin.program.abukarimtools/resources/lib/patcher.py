@@ -1651,7 +1651,8 @@ PATCHES = [
                 '                    <param name="plottop">54</param>\n'
                 '                    <param name="plotboxh">80</param>'),
         'already_patched_check': '<!-- ABUKARIM: vertical plot (osd) -->',
-        'fallback_pattern': (r'([ \t]*)(<param name="include_other">false</param>\s*'
+        # 4.12.79: AF3 3.5.13 / 55.12.32 shows files / music videos there (include_other no longer false)
+        'fallback_pattern': (r'([ \t]*)(<param name="include_other">[^<]*</param>\s*'
                              r'<param name="override">true</param>)'),
         'fallback_repl': (r'\1\2\n\1<param name="use_textbox">true</param>  <!-- ABUKARIM: vertical plot (osd) -->'
                           r'\n\1<param name="plotfont">font_mini_plot</param>'
