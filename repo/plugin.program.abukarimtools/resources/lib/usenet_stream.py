@@ -1569,6 +1569,9 @@ def search(media, words_fn, match_fn):
     idxs = indexers()
     if not idxs:
         raise ValueError('no indexer')
+    desc = servers_desc()                    # 4.12.77: which news server will stream these rows
+    _log('news server(s): %s' % desc if desc else 'no news server set - Usenet rows cannot play',
+         xbmc.LOGINFO if desc else xbmc.LOGWARNING)
     found, errors, threads = {}, [], []
 
     def run(idx):
@@ -1697,6 +1700,8 @@ def play_nzb(link, media, title='', servers=None, meta=None):
     if not servers and not can_play():
         xbmcgui.Dialog().ok('AB Search All', T(32333))
         return False
+    _log('streaming from: %s%s' % (servers_desc(servers),
+                                   ' (sent with the stream)' if servers else ''))   # 4.12.77
     ep = media.get('media_type') == 'episode'
     result = {}
     dlg = xbmcgui.DialogProgress()
@@ -1861,6 +1866,18 @@ def server_label(servers=None):
     return names[0] + (' +%d' % (len(names) - 1) if len(names) > 1 else '')
 
 
+def servers_desc(servers=None):
+    """4.12.77: the news servers for kodi.log - name, host:port, SSL,
+    connections, whether a login is set (never the login itself)."""
+    provs = [p for p in (parse_server_url(u) for u in servers or []) if p] or providers()
+    if not provs:
+        return ''
+    return ', '.join('%s (%s:%d%s x%d%s)' % (nice_name(p['name']) or p['host'], p['host'], p['port'],
+                                             ' SSL' if p['ssl'] else '', p['conns'],
+                                             ', login set' if p['user'] else ', NO login')
+                     for p in provs)
+
+
 def _premiumize_login():
     """(customer id, key) from Account Manager's Premiumize login, or ('', '')."""
     try:
@@ -1968,7 +1985,8 @@ def run():
         rows = [xbmcgui.ListItem('[B]+ %s[/B]' % T(32319)), xbmcgui.ListItem('[B]+ %s[/B]' % T(32342))]
         for p in provs:
             pn = _norm_provider(p)
-            rows.append(xbmcgui.ListItem('%s  [%s]' % (pn['name'], T(32343)),
+            rows.append(xbmcgui.ListItem('%s  [%s]' % (pn['name'], T(32402) if p is provs[0] and len(provs) > 1
+                                                        else T(32343)),
                                          '%s:%d  %s  x%d' % (pn['host'], pn['port'], 'SSL' if pn['ssl'] else '',
                                                              pn['conns'])))
         for i in idxs:
@@ -2001,7 +2019,10 @@ def run():
         n = pick - 2
         if n < len(provs):
             p = provs[n]
-            act = xbmcgui.Dialog().select(_norm_provider(p)['name'], [T(32339), T(32327), T(32299), T(32298)])
+            acts = [T(32339), T(32327), T(32299), T(32298)]
+            if n > 0:                       # 4.12.78: the first server is asked first, the rest are fallbacks
+                acts.append(T(32400))
+            act = xbmcgui.Dialog().select(_norm_provider(p)['name'], acts)
             if act == 0:
                 _test('p', p)
             elif act == 1:
@@ -2017,6 +2038,12 @@ def run():
             elif act == 3:
                 provs.remove(p)
                 save_config(cfg)
+            elif act == 4:
+                provs.remove(p)
+                provs.insert(0, p)
+                save_config(cfg)
+                xbmcgui.Dialog().notification('AB Search All', T(32401) % _norm_provider(p)['name'],
+                                              xbmcgui.NOTIFICATION_INFO, 3000)
         else:
             i = idxs[n - len(provs)]
             act = xbmcgui.Dialog().select(i.get('name') or 'Newznab', [T(32339), T(32299), T(32298)])

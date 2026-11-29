@@ -1211,4 +1211,7 @@ STRINGS = {
     32397: ('%s - username', '%s - اسم المستخدم'),
     32398: ('%s - password', '%s - كلمة المرور'),
     32399: ('From %s', 'من %s'),
+    32400: ('Use first (primary server)', 'استخدامه أولًا (الخادم الأساسي)'),
+    32401: ('%s is now the primary news server', 'أصبح %s خادم الأخبار الأساسي'),
+    32402: ('Primary news server', 'خادم الأخبار الأساسي'),
 }

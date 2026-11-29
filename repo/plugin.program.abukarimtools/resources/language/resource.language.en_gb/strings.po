@@ -3724,3 +3724,15 @@ msgctxt "#32399"
 msgid "From %s"
 msgstr ""
 
+msgctxt "#32400"
+msgid "Use first (primary server)"
+msgstr ""
+
+msgctxt "#32401"
+msgid "%s is now the primary news server"
+msgstr ""
+
+msgctxt "#32402"
+msgid "Primary news server"
+msgstr ""
+

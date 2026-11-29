@@ -1,3 +1,18 @@
+v4.12.78  (2026-11-29)
+- Search All: Usenet - news servers are asked in list order: the first for
+  every article, the others only for articles it lacks (430). A server's
+  menu now has "Use first (primary server)" to move it to the top, and the
+  list marks the primary one when there are several. Found from kodi.log:
+  Easynews was first, so Premiumize only served as the fallback and the rows
+  read "Easynews +1".
+
+v4.12.77  (2026-11-29)
+- Usenet: kodi.log now names the news server(s). Each Search All logs
+  "[AbukarimTools Usenet] news server(s): Premiumize (usenet.premiumize.me:563
+  SSL x20, login set)" - or a warning when none is set (Usenet rows cannot
+  play) - and each pick logs "streaming from: ..." (the AIOStreams stream's own
+  server when it carries one). Logins are never written, only whether one is set.
+
 v4.12.76  (2026-11-29)
 - Search All: news-server logos by name. A Usenet row looks for
   resources/lucent/media/lucent/providers/<server>.png (the server's name
