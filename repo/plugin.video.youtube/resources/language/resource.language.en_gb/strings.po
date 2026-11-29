@@ -216,10 +216,6 @@ msgctxt "#30104"
 msgid "Related videos"
 msgstr ""
 
-msgctxt "#30105"
-msgid "Full details"
-msgstr ""
-
 msgctxt "#30106"
 msgid "Pin to main menu"
 msgstr ""
@@ -583,4 +579,224 @@ msgstr ""
 
 msgctxt "#30203"
 msgid "Seek past segments from the add-on rather than passing an EDL file to Kodi. Used anyway when Kodi does not support EDL for add-ons."
+msgstr ""
+
+msgctxt "#30204"
+msgid "New uploads"
+msgstr ""
+
+msgctxt "#30205"
+msgid "Network"
+msgstr ""
+
+msgctxt "#30206"
+msgid "Proxy"
+msgstr ""
+
+msgctxt "#30207"
+msgid "Send everything the add-on fetches from the internet (YouTube, sign-in, subtitles, thumbnails, SponsorBlock, and video unless turned off below) through a proxy, for example where YouTube is blocked."
+msgstr ""
+
+msgctxt "#30208"
+msgid "None"
+msgstr ""
+
+msgctxt "#30209"
+msgid "HTTP"
+msgstr ""
+
+msgctxt "#30210"
+msgid "SOCKS5"
+msgstr ""
+
+msgctxt "#30211"
+msgid "Proxy server"
+msgstr ""
+
+msgctxt "#30212"
+msgid "The proxy's host name or IP address. With SOCKS5, YouTube's addresses are looked up by the proxy."
+msgstr ""
+
+msgctxt "#30213"
+msgid "Proxy port"
+msgstr ""
+
+msgctxt "#30214"
+msgid "Proxy username"
+msgstr ""
+
+msgctxt "#30215"
+msgid "Proxy password"
+msgstr ""
+
+msgctxt "#30216"
+msgid "Leave empty when the proxy needs no sign-in."
+msgstr ""
+
+msgctxt "#30217"
+msgid "Send video through the proxy"
+msgstr ""
+
+msgctxt "#30218"
+msgid "Video is played by InputStream Adaptive, which can't use an add-on's proxy, so the add-on's background service fetches it through the proxy and passes it on. Turn off if video plays fine without the proxy: passing it on takes some of the device's processor."
+msgstr ""
+
+msgctxt "#30219"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#30220"
+msgid "Audio formats"
+msgstr ""
+
+msgctxt "#30221"
+msgid "Only the ticked formats are offered to the player. When a video has none of them, its AAC audio plays instead."
+msgstr ""
+
+msgctxt "#30222"
+msgid "AAC"
+msgstr ""
+
+msgctxt "#30223"
+msgid "Opus"
+msgstr ""
+
+msgctxt "#30224"
+msgid "AC-3 (Dolby Digital)"
+msgstr ""
+
+msgctxt "#30225"
+msgid "E-AC-3 (Dolby Digital Plus)"
+msgstr ""
+
+msgctxt "#30226"
+msgid "Preferred audio format"
+msgstr ""
+
+msgctxt "#30227"
+msgid "Allow surround sound"
+msgstr ""
+
+msgctxt "#30228"
+msgid "Turn off to offer only stereo audio."
+msgstr ""
+
+msgctxt "#30229"
+msgid "Subtitles to offer"
+msgstr ""
+
+msgctxt "#30230"
+msgid "Preferred languages are the translation language (or Kodi's language) and the more translation languages set below."
+msgstr ""
+
+msgctxt "#30231"
+msgid "All"
+msgstr ""
+
+msgctxt "#30232"
+msgid "Preferred languages"
+msgstr ""
+
+msgctxt "#30233"
+msgid "Preferred languages, else English"
+msgstr ""
+
+msgctxt "#30234"
+msgid "None"
+msgstr ""
+
+msgctxt "#30235"
+msgid "Subtitle format"
+msgstr ""
+
+msgctxt "#30236"
+msgid "Try TTML if WebVTT subtitles don't show or look wrong on this device."
+msgstr ""
+
+msgctxt "#30237"
+msgid "WebVTT"
+msgstr ""
+
+msgctxt "#30238"
+msgid "TTML"
+msgstr ""
+
+msgctxt "#30239"
+msgid "Version 7 settings carried over"
+msgstr ""
+
+msgctxt "#30240"
+msgid "Play (audio only)"
+msgstr ""
+
+msgctxt "#30241"
+msgid "Rate video after watching"
+msgstr ""
+
+msgctxt "#30242"
+msgid "When signed in, ask whether you like a video once it stops playing, unless you've already rated it."
+msgstr ""
+
+msgctxt "#30243"
+msgid "Rate videos in playlists"
+msgstr ""
+
+msgctxt "#30244"
+msgid "Rate this video"
+msgstr ""
+
+msgctxt "#30245"
+msgid "I like this"
+msgstr ""
+
+msgctxt "#30246"
+msgid "I dislike this"
+msgstr ""
+
+msgctxt "#30247"
+msgid "Liked video"
+msgstr ""
+
+msgctxt "#30248"
+msgid "Disliked video"
+msgstr ""
+
+msgctxt "#30249"
+msgid "Couldn't save your rating"
+msgstr ""
+
+msgctxt "#30250"
+msgid "Remove rating"
+msgstr ""
+
+msgctxt "#30251"
+msgid "Removed rating"
+msgstr ""
+
+msgctxt "#30252"
+msgid "Couldn't read this video's rating"
+msgstr ""
+
+msgctxt "#30253"
+msgid "Rate"
+msgstr ""
+
+msgctxt "#30254"
+msgid "Remove similar/duplicate streams"
+msgstr ""
+
+msgctxt "#30255"
+msgid "Offer each video quality and audio track once, in the preferred codec. Turn off to also offer the same quality or track in every other codec YouTube has."
+msgstr ""
+
+msgctxt "#30256"
+msgid "Audio only"
+msgstr ""
+
+msgctxt "#30257"
+msgid "Play videos without their picture. Live streams still play with video, and Play (with video) in a video's menu plays one with its picture."
+msgstr ""
+
+msgctxt "#30258"
+msgid "Play (with video)"
 msgstr ""

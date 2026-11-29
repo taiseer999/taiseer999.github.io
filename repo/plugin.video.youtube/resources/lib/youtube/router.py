@@ -28,6 +28,8 @@ from . import (
     parser,
     playback,
     qr,
+    rating,
+    relay,
     sponsorblock,
 )
 from .innertube import InnerTube, InnerTubeError
@@ -103,8 +105,8 @@ def channel_of(item):
 
 
 def video_plot(item, known, threshold):
-    """The info panel's text, laid out like Full details: channel, subscribers, age, views and likes,
-    then status, then the description."""
+    """The info panel's text: channel, subscribers, age, views and likes, then status, then the
+    description."""
     known = known or {}
     lines = [' • '.join(x for x in _plot_facts(item, known) if x), ' • '.join(_plot_status(item, threshold))]
     if known.get('d'):
@@ -227,7 +229,8 @@ def _folder_menu(item):
     menu = []
     if item['kind'] == 'channel' or browse_id.startswith('UC'):
         menu.append((kodi.string(30106), 'RunPlugin(%s)' % url_for(
-            'pin', id=browse_id or item.get('id'), title=item['title'], thumb=item.get('thumb'))))
+            'pin', id=browse_id or item.get('id'), params=target.get('params'), title=item['title'],
+            thumb=item.get('thumb'))))
     if item['kind'] == 'playlist':
         playlist_id = browse_id[2:] if browse_id.startswith('VL') else (target.get('playlist_id') or item.get('id'))
         menu.append((kodi.string(30126), 'RunPlugin(%s)' % url_for('play_playlist', list=playlist_id)))
@@ -291,7 +294,19 @@ def _proxy_subtitles(video_id, subs, ua, port):
     with open(kodi.temp_file('%s.subs.json' % video_id), 'w', encoding='utf-8') as handle:
         json.dump({'ua': ua, 'urls': [s['url'] for s in subs]}, handle)
     for index, sub in enumerate(subs):
-        sub['url'] = 'http://127.0.0.1:%s/sub/%s/%d.vtt' % (port, video_id, index)
+        extension = mpd.SUBTITLE_FORMATS[sub.get('format', 'vtt')][1]
+        sub['url'] = 'http://127.0.0.1:%s/sub/%s/%d.%s' % (port, video_id, index, extension)
+
+
+def _audio_codecs():
+    """The Audio formats setting, as codec families."""
+    return [c for c in kodi.setting('audio_codecs').split(',') if c in mpd.SUPPORTED_AUDIO]
+
+
+def _subtitles(resp, hl):
+    """The caption tracks the Subtitles settings ask for."""
+    return mpd.subtitle_tracks(resp, kodi.setting_bool('subs_asr'), _subtitle_languages(hl),
+                               mode=kodi.setting('subs_mode') or 'all', fmt=kodi.setting('subs_format') or 'vtt')
 
 
 # ISA's resolution caps (inputstream.adaptive.chooser_resolution_max), tallest first.
@@ -324,6 +339,14 @@ def _stream_item(path, mime, ua, live):
     if live:
         li.setProperty(ISA + '.play_timeshift_buffer', 'true')
     return li
+
+
+def _relayed(address, video_id):
+    """YouTube's HLS address, or the service's relay address for it when video goes through the proxy."""
+    port = xbmcgui.Window(10000).getProperty(http.PORT_PROPERTY)
+    if port and relay.enabled():
+        return relay.url(address, port, video_id)
+    return address
 
 
 def _cap_resolution(li):
@@ -406,18 +429,43 @@ def _sort_methods(items, dated):
     return methods
 
 
-def _video_menu(item, video_id, channel_id):
-    """A video's context menu: play at a chosen quality, its channel, related videos, details and chapters."""
+def audio_only():
+    """Whether the Audio only setting is on."""
+    return kodi.setting_bool('audio_only')
+
+
+def other_mode_label():
+    """The menu label for playing the other way round from the Audio only setting."""
+    return kodi.string(30258) if audio_only() else kodi.string(30240)
+
+
+def other_mode_params():
+    """The play parameters for playing the other way round from the Audio only setting."""
+    return {'video': 1} if audio_only() else {'audio': 1}
+
+
+def _other_mode_entry(video_id):
+    """'Play (audio only)', or 'Play (with video)' when the Audio only setting is on."""
+    return other_mode_label(), 'PlayMedia(%s)' % url_for('play', v=video_id, **other_mode_params())
+
+
+def _video_menu(item, video_id, channel_id, signed_in=False):
+    """A video's context menu: play at a chosen quality, audio only (or with video when audio only is the
+    setting), its channel, related videos, details,
+    chapters, and rating it when signed in."""
     menu = []
     if not item.get('upcoming'):
         menu.append((kodi.string(30184), 'PlayMedia(%s)' % url_for('play', v=video_id, choose=1)))
+    if not item.get('upcoming') and not item['live']:
+        menu.append(_other_mode_entry(video_id))
     if channel_id:
         menu.append((kodi.string(30103), 'Container.Update(%s)' % url_for(
             'browse', id=channel_id, title=item['channel'])))
     menu.append((kodi.string(30104), 'Container.Update(%s)' % url_for('related', v=video_id)))
-    menu.append((kodi.string(30105), 'RunPlugin(%s)' % url_for('details', v=video_id)))
     if not item['live'] and not item['short']:
         menu.append((kodi.string(30139), 'RunPlugin(%s)' % url_for('chapters', v=video_id)))
+    if signed_in and not item.get('upcoming'):
+        menu.append((kodi.string(30253), 'RunPlugin(%s)' % url_for('rate', v=video_id)))
     return menu
 
 
@@ -430,8 +478,14 @@ def _device_code_message(code):
 
 
 def url_for(route, **params):
+    """plugin://<id>/<route>/?<params>. The slash before the query matters: Kodi files a played item's
+    watched state and resume point under the URL up to the '?', with a slash added, and looks a listed
+    item up the same way but without adding one, so a video listed as .../play?v=... never shows its
+    progress or "Mark as watched"."""
     params = {k: v for k, v in params.items() if v not in (None, '')}
-    return BASE_URL + route + ('?' + urllib.parse.urlencode(params) if params else '')
+    if not params:
+        return BASE_URL + route
+    return BASE_URL + (route + '/' if route else '') + '?' + urllib.parse.urlencode(params)
 
 
 ROUTES = {
@@ -448,6 +502,7 @@ ROUTES = {
     'shorts': 'shorts',
     'details': 'details',
     'chapters': 'chapters',
+    'rate': 'rate',
     'pin': 'pin',
     'unpin': 'unpin',
     'accounts': 'accounts_menu',
@@ -474,6 +529,7 @@ class Plugin(pages.Pages):
         self.fanart = ''  # a channel page's banner, for everything listed on it
         self.dated = False  # a listed video's upload date is known, so sorting by date means something
         self.descriptions = descriptions.Descriptions()
+        self.signed_in = None  # read when first needed (see _signed_in)
 
     def dispatch(self):
         name = ROUTES.get(self.route)
@@ -485,7 +541,7 @@ class Plugin(pages.Pages):
         # dropping the query string, e.g. plugin://.../browse/. Show the main menu instead of failing.
         required = {'browse': 'id', 'shelf': 'src', 'page': 'ctoken', 'related': 'v', 'play': 'v',
                     'play_playlist': 'list', 'pin': 'id', 'unpin': 'id',
-                    'chapters': 'v', 'maintenance': 'what'}
+                    'chapters': 'v', 'rate': 'v', 'maintenance': 'what'}
         if self.route in required and not self.params.get(required[self.route]):
             kodi.log('route %s without %s, showing main menu' % (self.route, required[self.route]))
             handler = self.root
@@ -527,7 +583,7 @@ class Plugin(pages.Pages):
             for entry in channels:
                 self._add_menu_entry(entry)
         li = xbmcgui.ListItem(kodi.string(30167), offscreen=True)
-        li.setArt({'icon': icons.TV_INTERFACE, 'thumb': icons.TV_INTERFACE})
+        relay.set_art(li, {'icon': icons.TV_INTERFACE, 'thumb': icons.TV_INTERFACE})
         # Opens a window rather than listing anything, so not a folder (see _add_accounts_entry).
         self._add(url_for('tv'), li, self._browsed_from_outside())
         if kodi.setting_bool('show_accounts'):
@@ -542,7 +598,7 @@ class Plugin(pages.Pages):
         li.setLabel2(account.get('name') or '' if account else kodi.string(30123))
         li.getVideoInfoTag().setPlot(kodi.formatted(30112, account.get('name') or '') if account
                                      else kodi.string(30123))
-        li.setArt({'icon': icons.media('user.png'), 'thumb': icons.media('user.png')})
+        relay.set_art(li, {'icon': icons.media('user.png'), 'thumb': icons.media('user.png')})
         # Only opens a dialog: as a folder its failed listing made Kodi leave the add-on (and re-run it on Back).
         self._add(url_for('accounts'), li, self._browsed_from_outside())
 
@@ -568,14 +624,13 @@ class Plugin(pages.Pages):
             return
         li = xbmcgui.ListItem(entry['title'], offscreen=True)
         thumb = entry.get('thumb') or icons.menu_entry(entry, default)
-        li.setArt({'icon': thumb, 'thumb': thumb})
+        relay.set_art(li, {'icon': thumb, 'thumb': thumb})
         menu = []
-        if target['type'] == 'browse' and (target.get('browse_id') or '').startswith('UC'):
-            if entry.get('pinned'):
-                menu.append((kodi.string(30107), 'RunPlugin(%s)' % url_for('unpin', id=entry['id'])))
-            else:
-                menu.append((kodi.string(30106), 'RunPlugin(%s)' % url_for(
-                    'pin', id=entry['id'], title=entry['title'], thumb=entry.get('thumb'))))
+        if entry.get('pinned'):
+            menu.append((kodi.string(30107), 'RunPlugin(%s)' % url_for('unpin', id=entry['id'])))
+        elif target['type'] == 'browse' and (target.get('browse_id') or '').startswith('UC'):
+            menu.append((kodi.string(30106), 'RunPlugin(%s)' % url_for(
+                'pin', id=entry['id'], title=entry['title'], thumb=entry.get('thumb'))))
         menu.append((kodi.string(30011), 'RunPlugin(%s)' % url_for('menu/customise')))
         li.addContextMenuItems(menu)
         # Shorts starts playback rather than listing anything: as a folder its failed listing made Kodi
@@ -711,6 +766,8 @@ class Plugin(pages.Pages):
             # Like the TV app: show the selected tab ("All") and put the other tabs in one folder.
             self._add_channels_folder([t for t in tabs if not t.get('selected')], browse_id, desc.get('params'))
         shelves = self._listing_shelves(desc, page)
+        if pages.is_feed(browse_id):
+            shelves = self._feed_rows(desc, page, shelves)
         rendered = self._render_shelves(desc, page, shelves, browse_id)
         if not tabs and not shelves and not page['header']:
             self._notify(self._empty_message(page, browse_id))
@@ -729,10 +786,20 @@ class Plugin(pages.Pages):
     def _add_channels_folder(self, others, browse_id, params):
         label = kodi.string(30134)
         li = xbmcgui.ListItem('[B]%s[/B] (%d)' % (label, len(others)), offscreen=True)
-        li.setArt({'icon': icons.media('channels.png'), 'thumb': icons.media('channels.png')})
+        relay.set_art(li, {'icon': icons.media('channels.png'), 'thumb': icons.media('channels.png')})
         li.getVideoInfoTag().setPlot(', '.join(t['title'] for t in others[:40]))
         li.setProperty('SpecialSort', 'top')
         self._add(url_for('browse', id=browse_id, params=params, tabs=1), li, True)
+
+    def _feed_rows(self, desc, page, shelves):
+        """A feed's own rows, to list as one list of the newest uploads. Its side rows (Most relevant,
+        Shorts) become folders next to the channels folder, on the first page only."""
+        feed, side = pages.split_feed(shelves)
+        if not desc.get('ctoken'):
+            visible = pages.visible_shelves(page)
+            for shelf in side:
+                self._add_shelf_folder(desc, visible.index(shelf), shelf, top=True)
+        return feed
 
     @staticmethod
     def _listing_shelves(desc, page):
@@ -792,16 +859,18 @@ class Plugin(pages.Pages):
         """The Next page item, numbered so it's clear how far in the listing is."""
         number = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query).get('n', ['2'])[0]
         li = xbmcgui.ListItem('%s (%s)' % (kodi.string(30102), number), offscreen=True)
-        li.setArt({'icon': 'DefaultFolder.png'})
+        relay.set_art(li, {'icon': 'DefaultFolder.png'})
         li.setProperty('SpecialSort', 'bottom')
         self._add(url, li, True)
 
-    def _add_shelf_folder(self, desc, index, shelf):
+    def _add_shelf_folder(self, desc, index, shelf, top=False):
         title = shelf['title'] or kodi.string(30133) or shelf['items'][0]['title']
         li = xbmcgui.ListItem(title, offscreen=True)
+        if top:
+            li.setProperty('SpecialSort', 'top')
         first = shelf['items'][0]
         art = first.get('thumb') or 'DefaultFolder.png'
-        li.setArt({'icon': 'DefaultFolder.png', 'thumb': art, 'fanart': self.fanart or art})
+        relay.set_art(li, {'icon': 'DefaultFolder.png', 'thumb': art, 'fanart': self.fanart or art})
         tag = li.getVideoInfoTag()
         tag.setTitle(title)
         tag.setPlot('\n'.join('• ' + i['title'] for i in shelf['items'][:12]))
@@ -829,7 +898,7 @@ class Plugin(pages.Pages):
         tag.setPlot('\n\n'.join(line for line in header['plot_lines'] if line))
         art = {'thumb': header.get('thumb'), 'icon': header.get('thumb'),
                'fanart': header.get('fanart') or header.get('thumb')}
-        li.setArt({k: v for k, v in art.items() if v})
+        relay.set_art(li, {k: v for k, v in art.items() if v})
         li.setProperty('SpecialSort', 'top')
         li.setProperty('IsPlayable', 'false')
         self._add(url_for('details', header=json.dumps({'title': header['title'], 'plot': tag.getPlot(),
@@ -912,11 +981,11 @@ class Plugin(pages.Pages):
             # The upload date (YYYY-MM-DD) is what Kodi's Date sort orders by.
             li.setDateTime(known['p'] + 'T00:00:00Z')
             self.dated = True
-        li.setArt({'thumb': item['thumb'], 'icon': item['thumb'],
+        relay.set_art(li, {'thumb': item['thumb'], 'icon': item['thumb'],
                    'fanart': self._channel_fanart(channel_id) or item['thumb'], 'landscape': item['thumb']})
         li.setProperty('IsPlayable', 'true')
         li.setProperty('youtube.video_id', video_id)
-        li.addContextMenuItems(_video_menu(item, video_id, channel_id))
+        li.addContextMenuItems(_video_menu(item, video_id, channel_id, self._signed_in()))
         self._add(url_for('play', v=video_id), li, False)
 
     def _add_folder_item(self, item):
@@ -928,7 +997,7 @@ class Plugin(pages.Pages):
         tag.setTitle(item['title'])
         tag.setPlot(_folder_plot(item))
         thumb = item.get('thumb') or 'DefaultFolder.png'
-        li.setArt({'thumb': thumb, 'icon': thumb,
+        relay.set_art(li, {'thumb': thumb, 'icon': thumb,
                    'fanart': self._channel_fanart(channel_of(item)) or item.get('thumb') or ''})
         menu = _folder_menu(item)
         if menu:
@@ -943,13 +1012,13 @@ class Plugin(pages.Pages):
             self.render({'ep': 'search', 'q': query, 'params': self.params.get('params')})
             return
         li = xbmcgui.ListItem('[B]%s[/B]' % kodi.string(30101), offscreen=True)
-        li.setArt({'icon': icons.media('new_search.png'), 'thumb': icons.media('new_search.png')})
+        relay.set_art(li, {'icon': icons.media('new_search.png'), 'thumb': icons.media('new_search.png')})
         # Not a folder: Kodi runs it as a script, so the Container.Update to the results isn't
         # undone by Kodi going back from a failed folder.
         self._add(url_for('search/new'), li, False)
         for past in self._searches():
             li = xbmcgui.ListItem(past, offscreen=True)
-            li.setArt({'icon': icons.media('search.png'), 'thumb': icons.media('search.png')})
+            relay.set_art(li, {'icon': icons.media('search.png'), 'thumb': icons.media('search.png')})
             li.addContextMenuItems([(kodi.string(30128), 'RunPlugin(%s)' % url_for('search/remove', q=past))])
             self._add(url_for('search', q=past), li, True)
         self._add_sort_methods(_sort_methods([], False))
@@ -973,7 +1042,9 @@ class Plugin(pages.Pages):
             kodi.log('no streams for %s: %s' % (video_id, exc))
             return self._fail_resolve(_player_error_message(exc))
         live = _is_live(resp)
-        if self.params.get('choose'):
+        if self._wants_audio_only(live):
+            path, mime = self._audio_source(video_id, resp, client['ua'], live)
+        elif self.params.get('choose'):
             path, mime = self._chosen_source(video_id, resp, client['ua'], live)
             if path is False:  # the viewer cancelled the choice
                 xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem(offscreen=True))
@@ -991,9 +1062,19 @@ class Plugin(pages.Pages):
         if self.params.get('t'):  # start part way in (a chapter, or a start time in the path)
             li.setProperty('StartOffset', self.params['t'])
             playback.request(video_id, self.params['t'])
-        if self.api.signed_in() and kodi.setting_bool('report_history'):
-            history.publish(video_id, path)
+        report = kodi.setting_bool('report_history')
+        if self.api.signed_in() and (report or rating.enabled()):
+            history.publish(video_id, path, report=report)
         xbmcplugin.setResolvedUrl(self.handle, True, li)
+
+    def _wants_audio_only(self, live):
+        """Whether to play the sound only: when asked to, or by the Audio only setting unless this play asked
+        for the picture or for a quality. Live streams always play with their picture."""
+        if live:
+            return False
+        if self.params.get('audio'):
+            return True
+        return audio_only() and not self.params.get('video') and not self.params.get('choose')
 
     def _fail_resolve(self, message):
         self._notify(message, error=True)
@@ -1007,8 +1088,19 @@ class Plugin(pages.Pages):
                 return path, DASH_MIME
         hls = resp.get('streamingData', {}).get('hlsManifestUrl')
         if hls:
-            return hls, HLS_MIME
+            return _relayed(hls, video_id), HLS_MIME
         return None, None
+
+    def _audio_source(self, video_id, resp, ua, live):
+        """(path, mime) of a manifest with only the audio, else what _stream_source would play."""
+        manifest = mpd.build_audio(resp, audio_pref=kodi.setting('audio_track') or 'original', ui_lang=self.api.hl,
+                                   audio_codecs=_audio_codecs(), audio_codec=kodi.setting('audio_codec') or 'any',
+                                   surround=kodi.setting_bool('audio_surround'),
+                                   remove_similar=kodi.setting_bool('remove_similar_streams'))
+        path = self._write_manifest(video_id, manifest) if manifest else None
+        if path:
+            return path, DASH_MIME
+        return self._stream_source(video_id, resp, ua, live)
 
     def _chosen_source(self, video_id, resp, ua, live):
         """Like _stream_source, at a quality the viewer picks: a DASH manifest of only that quality, or a live
@@ -1022,7 +1114,7 @@ class Plugin(pages.Pages):
                 index = _select_quality([quality_label(height, fps, bitrate=rate) for height, fps, _, rate in options])
                 if index < 0:
                     return False, None
-                path = self._serve_hls(video_id, hls.keep_variant(playlist, url, options[index][2]))
+                path = self._serve_hls(video_id, hls.keep_variant(playlist, url, options[index][2]), url)
                 if path:
                     return path, HLS_MIME
         else:
@@ -1051,12 +1143,15 @@ class Plugin(pages.Pages):
         return body.decode('utf-8', 'replace')
 
     @staticmethod
-    def _serve_hls(video_id, playlist):
-        """Write an HLS master playlist for the local server and return its URL, or None without the server."""
+    def _serve_hls(video_id, playlist, base_url):
+        """Write an HLS master playlist for the local server and return its URL, or None without the server.
+        `base_url` is where the playlist came from, for its relative addresses."""
         port = xbmcgui.Window(10000).getProperty(http.PORT_PROPERTY)
         if not port:
             kodi.log('manifest server not running, playing every quality')
             return None
+        if relay.enabled():
+            playlist = relay.rewrite_playlist(playlist, base_url, port)
         with open(kodi.temp_file('%s.m3u8' % video_id), 'w', encoding='utf-8') as handle:
             handle.write(playlist)
         return 'http://127.0.0.1:%s/hls/%s.m3u8' % (port, video_id)
@@ -1066,18 +1161,29 @@ class Plugin(pages.Pages):
         mpd.quality_of() tuple) limits it to that quality; otherwise it holds every quality and codec, and
         the Maximum quality setting goes to ISA (see _cap_resolution)."""
         port = xbmcgui.Window(10000).getProperty(http.PORT_PROPERTY)
-        subs = mpd.subtitle_tracks(resp, kodi.setting_bool('subs_asr'), _subtitle_languages(self.api.hl))
+        subs = _subtitles(resp, self.api.hl)
         if subs and port:
             _proxy_subtitles(video_id, subs, ua, port)
         manifest = mpd.build(resp, max_height=0 if quality else manifest_height_cap(kodi.setting_int('max_quality')),
                              codec=kodi.setting('codec') or 'any', allow_hdr=kodi.setting_bool('allow_hdr'),
                              audio_pref=kodi.setting('audio_track') or 'original', ui_lang=self.api.hl,
-                             subtitles=subs, quality=quality, rate=_rate_kind(resp, ua) if port else None)
+                             subtitles=subs, quality=quality, rate=_rate_kind(resp, ua) if port else None,
+                             audio_codecs=_audio_codecs(), audio_codec=kodi.setting('audio_codec') or 'any',
+                             surround=kodi.setting_bool('audio_surround'),
+                             remove_similar=kodi.setting_bool('remove_similar_streams'))
         if not manifest:
             return None
+        return self._write_manifest(video_id, manifest)
+
+    @staticmethod
+    def _write_manifest(video_id, manifest):
+        """Write a DASH manifest for the local server and return its URL, or None without the server."""
+        port = xbmcgui.Window(10000).getProperty(http.PORT_PROPERTY)
         if not port:
             kodi.log('manifest server not running, falling back to HLS')
             return None
+        if relay.enabled():
+            manifest = relay.rewrite_mpd(manifest, port)
         with open(kodi.temp_file('%s.mpd' % video_id), 'w', encoding='utf-8') as handle:
             handle.write(manifest)
         return 'http://127.0.0.1:%s/mpd/%s.mpd' % (port, video_id)
@@ -1125,7 +1231,7 @@ class Plugin(pages.Pages):
         playlist.clear()
         for video_id, title, thumb in videos:
             li = xbmcgui.ListItem(title, offscreen=True)
-            li.setArt({'thumb': thumb, 'icon': thumb})
+            relay.set_art(li, {'thumb': thumb, 'icon': thumb})
             li.getVideoInfoTag().setTitle(title)
             li.setProperty('IsPlayable', 'true')
             playlist.add(url_for('play', v=video_id), li)
@@ -1136,8 +1242,18 @@ class Plugin(pages.Pages):
         self.descriptions.remember_details(info)
         _set_details_tag(li.getVideoInfoTag(), info)
         thumb = 'https://i.ytimg.com/vi/%s/maxresdefault.jpg' % info['video_id'] if info['video_id'] else info['thumb']
-        li.setArt({'thumb': info['thumb'] or thumb, 'icon': info['thumb'] or thumb,
+        relay.set_art(li, {'thumb': info['thumb'] or thumb, 'icon': info['thumb'] or thumb,
                    'fanart': self._channel_fanart(info.get('channel_id')) or thumb})
+
+    def _signed_in(self):
+        """Whether an account is signed in, read once per listing (it decides each video's Rate item)."""
+        if self.signed_in is None:
+            self.signed_in = self.api.signed_in()
+        return self.signed_in
+
+    def rate(self):
+        """Rate in a video's context menu."""
+        rating.from_menu(self.params['v'], self.api)
 
     def chapters(self):
         """Pick a chapter: seek to it when this video is playing, otherwise start the video there."""
@@ -1149,10 +1265,11 @@ class Plugin(pages.Pages):
         items = []
         for chapter in found:
             li = xbmcgui.ListItem(chapter['title'], format_time(chapter['start']), offscreen=True)
-            li.setArt({'thumb': chapter['thumb'], 'icon': chapter['thumb']})
+            relay.set_art(li, {'thumb': chapter['thumb'], 'icon': chapter['thumb']})
             items.append(li)
         player = xbmc.Player()
-        playing = player.isPlayingVideo() and video_id in player.getPlayingFile()
+        # isPlaying, not isPlayingVideo: a video played as audio only is still this video.
+        playing = player.isPlaying() and video_id in player.getPlayingFile()
         current = player.getTime() if playing else -1
         preselect = max([i for i, c in enumerate(found) if c['start'] <= current] or [0])
         choice = xbmcgui.Dialog().select(kodi.string(30139), items, preselect=preselect,
@@ -1169,42 +1286,22 @@ class Plugin(pages.Pages):
             player.play(url_for('play', v=video_id, t='%.3f' % start), li)
 
     def details(self):
+        """The info dialog for a channel or playlist page's header. Videos use Kodi's own Information,
+        whose list item already carries the watch page's details."""
         if self.params.get('header'):
             self._header_details(json.loads(self.params['header']))
-            return
-        video_id = self.params['v']
-        info = parser.video_details(*self._fetch_details(video_id))
-        info['video_id'] = info['video_id'] or video_id
-        li = xbmcgui.ListItem(info['title'], offscreen=True)
-        self._apply_details(li, info)
-        li.setPath(url_for('play', v=video_id))
-        li.setProperty('IsPlayable', 'true')
-        xbmcgui.Dialog().info(li)
 
     def _header_details(self, header):
         li = xbmcgui.ListItem(header['title'], offscreen=True)
         tag = li.getVideoInfoTag()
         tag.setTitle(header['title'])
         tag.setPlot(header['plot'])
-        li.setArt({k: v for k, v in (('thumb', header.get('thumb')), ('fanart', header.get('fanart'))) if v})
+        relay.set_art(li, {k: v for k, v in (('thumb', header.get('thumb')), ('fanart', header.get('fanart'))) if v})
         # The info dialog always has a Play button; without a path it fails with "One or more items
         # failed to play". On a playlist or channel page it plays everything, like "Play all".
         if self.params.get('list'):
             li.setPath(url_for('play_playlist', list=self.params['list']))
         xbmcgui.Dialog().info(li)
-
-    def _fetch_details(self, video_id):
-        """(player response, watch page) for a video, behind a busy dialog. The player response only
-        adds details (duration, tags), so the dialog still opens when YouTube refuses it."""
-        xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
-        try:
-            try:
-                player_resp, _ = self.api.player(video_id)
-            except InnerTubeError:
-                player_resp = None
-            return player_resp or {}, self.api.watch_page(video_id)
-        finally:
-            xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 
     def tv_interface(self):
         from .tv import open_window
@@ -1221,8 +1318,12 @@ class Plugin(pages.Pages):
         state = self._state()
         menu = state.setdefault('menu', {})
         pinned = [p for p in menu.get('pinned', []) if p['id'] != self.params['id']]
-        pinned.append({'id': self.params['id'], 'title': self.params.get('title', ''),
-                       'thumb': self.params.get('thumb', '')})
+        pin = {'id': self.params['id'], 'title': self.params.get('title', ''), 'thumb': self.params.get('thumb', '')}
+        if self.params.get('params'):
+            # Library's Featured tiles share a browse id with other pages; their params pick the page
+            # (Watch later is FEmy_youtube with params cAc=).
+            pin['params'] = self.params['params']
+        pinned.append(pin)
         menu['pinned'] = pinned
         self._save_state(state)
         self._notify(kodi.string(30119))

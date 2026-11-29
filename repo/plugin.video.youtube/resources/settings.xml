@@ -46,6 +46,24 @@
                     <default>true</default>
                     <control type="toggle"/>
                 </setting>
+                <setting id="rate_after_playback" type="boolean" label="30241" help="30242">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="rate_playlists" type="boolean" label="30243" parent="rate_after_playback">
+                    <level>0</level>
+                    <default>false</default>
+                    <dependencies>
+                        <dependency type="enable">
+                            <condition setting="rate_after_playback" operator="is">true</condition>
+                        </dependency>
+                        <dependency type="visible">
+                            <condition setting="rate_after_playback" operator="is">true</condition>
+                        </dependency>
+                    </dependencies>
+                    <control type="toggle"/>
+                </setting>
             </group>
         </category>
         <category id="menu" label="30010">
@@ -144,6 +162,11 @@
         </category>
         <category id="playback" label="30020">
             <group id="playback_video">
+                <setting id="audio_only" type="boolean" label="30256" help="30257">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="max_quality" type="integer" label="30021">
                     <level>0</level>
                     <default>0</default>
@@ -161,6 +184,9 @@
                             <option label="30057">144</option>
                         </options>
                     </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="audio_only">false</dependency>
+                    </dependencies>
                     <control type="list" format="integer"/>
                 </setting>
                 <setting id="codec" type="string" label="30022">
@@ -174,13 +200,26 @@
                             <option label="30060">avc1</option>
                         </options>
                     </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="audio_only">false</dependency>
+                    </dependencies>
                     <control type="list" format="string"/>
                 </setting>
                 <setting id="allow_hdr" type="boolean" label="30023">
                     <level>0</level>
                     <default>true</default>
+                    <dependencies>
+                        <dependency type="enable" setting="audio_only">false</dependency>
+                    </dependencies>
                     <control type="toggle"/>
                 </setting>
+                <setting id="remove_similar_streams" type="boolean" label="30254" help="30255">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+            </group>
+            <group id="playback_audio" label="30219">
                 <setting id="audio_track" type="string" label="30024">
                     <level>0</level>
                     <default>original</default>
@@ -192,11 +231,65 @@
                     </constraints>
                     <control type="list" format="string"/>
                 </setting>
+                <setting id="audio_codecs" type="list[string]" label="30220" help="30221">
+                    <level>0</level>
+                    <default>mp4a,opus,ac-3,ec-3</default>
+                    <constraints>
+                        <options>
+                            <option label="30222">mp4a</option>
+                            <option label="30223">opus</option>
+                            <option label="30224">ac-3</option>
+                            <option label="30225">ec-3</option>
+                        </options>
+                        <delimiter>,</delimiter>
+                    </constraints>
+                    <control type="list" format="string">
+                        <multiselect>true</multiselect>
+                    </control>
+                </setting>
+                <setting id="audio_codec" type="string" label="30226">
+                    <level>0</level>
+                    <default>any</default>
+                    <constraints>
+                        <options>
+                            <option label="30028">any</option>
+                            <option label="30222">mp4a</option>
+                            <option label="30223">opus</option>
+                            <option label="30224">ac-3</option>
+                            <option label="30225">ec-3</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string"/>
+                </setting>
+                <setting id="audio_surround" type="boolean" label="30227" help="30228">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
             </group>
             <group id="playback_subtitles" label="30030">
+                <setting id="subs_mode" type="string" label="30229" help="30230">
+                    <level>0</level>
+                    <default>all</default>
+                    <constraints>
+                        <options>
+                            <option label="30231">all</option>
+                            <option label="30232">preferred</option>
+                            <option label="30233">preferred_en</option>
+                            <option label="30234">off</option>
+                        </options>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="audio_only">false</dependency>
+                    </dependencies>
+                    <control type="list" format="string"/>
+                </setting>
                 <setting id="subs_asr" type="boolean" label="30031">
                     <level>0</level>
                     <default>true</default>
+                    <dependencies>
+                        <dependency type="enable" setting="audio_only">false</dependency>
+                    </dependencies>
                     <control type="toggle"/>
                 </setting>
                 <setting id="subs_translate" type="string" label="30032">
@@ -205,6 +298,9 @@
                     <constraints>
                         <allowempty>true</allowempty>
                     </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="audio_only">false</dependency>
+                    </dependencies>
                     <control type="edit" format="string">
                         <heading>30032</heading>
                     </control>
@@ -215,9 +311,26 @@
                     <constraints>
                         <allowempty>true</allowempty>
                     </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="audio_only">false</dependency>
+                    </dependencies>
                     <control type="edit" format="string">
                         <heading>30033</heading>
                     </control>
+                </setting>
+                <setting id="subs_format" type="string" label="30235" help="30236">
+                    <level>1</level>
+                    <default>vtt</default>
+                    <constraints>
+                        <options>
+                            <option label="30237">vtt</option>
+                            <option label="30238">ttml</option>
+                        </options>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="enable" setting="audio_only">false</dependency>
+                    </dependencies>
+                    <control type="list" format="string"/>
                 </setting>
             </group>
             <group id="playback_sponsorblock" label="30186">
@@ -331,6 +444,54 @@
         </category>
         <category id="advanced" label="30143">
             <group id="advanced_service">
+                <!-- Set once version 7's settings are carried over (see migrate.py); never shown. -->
+                <setting id="v7_migrated" type="boolean" label="30239">
+                    <level>4</level>
+                    <default>false</default>
+                    <visible>false</visible>
+                    <control type="toggle"/>
+                </setting>
+                <!-- Version 7's settings, under its ids and with its defaults, so the carry-over can read what the
+                     user chose (Kodi only reads settings this file declares); never shown. -->
+                <setting id="kodion.mpd.stream.features" type="string" label="30239">
+                    <level>4</level>
+                    <default>avc1,vp9,av01,hdr,hfr,3d,vr,prefer_dub,prefer_auto_dub,vorbis,mp4a,ssa,ac-3,ec-3,dts,vtt,filter</default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <visible>false</visible>
+                    <control type="edit" format="string"/>
+                </setting>
+                <setting id="kodion.mpd.quality.selection" type="integer" label="30239">
+                    <level>4</level>
+                    <default>4</default>
+                    <visible>false</visible>
+                    <control type="edit" format="integer"/>
+                </setting>
+                <setting id="kodion.subtitle.languages.num" type="integer" label="30239">
+                    <level>4</level>
+                    <default>0</default>
+                    <visible>false</visible>
+                    <control type="edit" format="integer"/>
+                </setting>
+                <setting id="youtube.post.play.rate" type="boolean" label="30239">
+                    <level>4</level>
+                    <default>false</default>
+                    <visible>false</visible>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="youtube.post.play.rate.playlists" type="boolean" label="30239">
+                    <level>4</level>
+                    <default>false</default>
+                    <visible>false</visible>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="kodion.audio_only" type="boolean" label="30239">
+                    <level>4</level>
+                    <default>false</default>
+                    <visible>false</visible>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="service_port" type="integer" label="30144" help="30145">
                     <level>3</level>
                     <default>61152</default>
@@ -341,6 +502,92 @@
                     <control type="edit" format="integer">
                         <heading>30144</heading>
                     </control>
+                </setting>
+            </group>
+            <group id="advanced_network" label="30205">
+                <setting id="proxy_type" type="integer" label="30206" help="30207">
+                    <level>2</level>
+                    <default>0</default>
+                    <constraints>
+                        <options>
+                            <option label="30208">0</option>
+                            <option label="30209">1</option>
+                            <option label="30210">2</option>
+                        </options>
+                    </constraints>
+                    <control type="spinner" format="string"/>
+                </setting>
+                <setting id="proxy_host" type="string" label="30211" help="30212">
+                    <level>2</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <condition operator="!is" setting="proxy_type">0</condition>
+                        </dependency>
+                    </dependencies>
+                    <control type="edit" format="string">
+                        <heading>30211</heading>
+                    </control>
+                </setting>
+                <setting id="proxy_port" type="integer" label="30213">
+                    <level>2</level>
+                    <default>1080</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <maximum>65535</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <condition operator="!is" setting="proxy_type">0</condition>
+                        </dependency>
+                    </dependencies>
+                    <control type="edit" format="integer">
+                        <heading>30213</heading>
+                    </control>
+                </setting>
+                <setting id="proxy_username" type="string" label="30214" help="30216">
+                    <level>2</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <condition operator="!is" setting="proxy_type">0</condition>
+                        </dependency>
+                    </dependencies>
+                    <control type="edit" format="string">
+                        <heading>30214</heading>
+                    </control>
+                </setting>
+                <setting id="proxy_password" type="string" label="30215" help="30216">
+                    <level>2</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <condition operator="!is" setting="proxy_type">0</condition>
+                        </dependency>
+                    </dependencies>
+                    <control type="edit" format="string">
+                        <heading>30215</heading>
+                        <hidden>true</hidden>
+                    </control>
+                </setting>
+                <setting id="proxy_video" type="boolean" label="30217" help="30218">
+                    <level>2</level>
+                    <default>true</default>
+                    <dependencies>
+                        <dependency type="visible">
+                            <condition operator="!is" setting="proxy_type">0</condition>
+                        </dependency>
+                    </dependencies>
+                    <control type="toggle"/>
                 </setting>
             </group>
         </category>
