@@ -11,7 +11,7 @@ import traceback
 import xbmc
 import xbmcgui
 
-from .. import art, auth, describe, descriptions, http, kodi, maintenance, pages, parser, relay, router
+from .. import art, auth, describe, descriptions, http, kodi, maintenance, pages, parser, playback, relay, router
 from ..innertube import InnerTubeError
 from . import items, model
 
@@ -384,9 +384,10 @@ class TVWindow(xbmcgui.WindowXML):
             if choice < 0:
                 return
             start = resume_at if choice == 0 else 0
+        if other_mode:
+            playback.request_mode(video_id, router.other_mode())
         xbmc.executebuiltin('PlayMedia(%s)' % router.url_for('play', v=video_id, t=start or None,
-                                                              choose=1 if choose else None,
-                                                              **(router.other_mode_params() if other_mode else {})))
+                                                              choose=1 if choose else None))
         if item['live'] or item.get('upcoming'):
             return  # a stream keeps no progress: its position is only where the live edge was
         threading.Thread(target=self._follow_playback, args=(video_id,), name='youtube-tv-progress').start()
@@ -468,6 +469,9 @@ class TVWindow(xbmcgui.WindowXML):
             if auth.active_account()[0] and not item.get('upcoming'):
                 choices.append((kodi.string(30253),
                                 lambda: xbmc.executebuiltin('RunPlugin(%s)' % router.url_for('rate', v=video_id))))
+            if auth.active_account()[0]:
+                choices.append((kodi.string(30259), lambda: xbmc.executebuiltin(
+                    'RunPlugin(%s)' % router.url_for('watch_later', v=video_id))))
         if channel_id and channel_id != (self.screen.desc.get('id') if self.screen else None):
             choices.append((kodi.string(30103),
                             lambda: self._open_browse(channel_id, None, item['channel'] or item['title'])))
