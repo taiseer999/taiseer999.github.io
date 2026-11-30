@@ -67,6 +67,106 @@ _MAIN_TITLE = 2                               # Kodi disc.playback: Play main mo
 
 _lock = threading.Lock()
 _server = [None]
+
+# 4.12.89: the small files of a debrid disc (Java JARs, .bdmv, playlists,
+# clip info, fonts, pictures) are fetched once and served from here; only
+# the video streams (.m2ts / .ssif) stay a redirect to the debrid link.
+# A Java (BD-J) menu reads its JARs in many small random reads - each one a
+# new request to the debrid CDN through a 302 - and the menu took ~50 s to
+# show (kodi.log 2026-11-30 18:34:00 -> 18:34:49, John Wick 4 UHD, PM).
+_SMALL_MAX = 24 << 20                          # one file
+_SMALL_TOTAL = 160 << 20                       # all discs together
+_SMALL_STREAM = ('.m2ts', '.ssif', '.mts')
+_small = {}                                    # (disc key, rel) -> bytes
+_small_busy = {}                               # (disc key, rel) -> Event while fetching
+_small_lock = threading.Lock()
+
+
+def _small_ok(rel, entry):
+    size = int(entry.get('size') or 0)
+    return 0 < size <= _SMALL_MAX and not rel.lower().endswith(_SMALL_STREAM)
+
+
+def _small_url(disc, entry):
+    url = entry.get('url') or ''
+    if not url:
+        from resources.lib import disc_debrid
+        url = entry['url'] = disc_debrid.resolve(disc.get('svc'), entry.get('ref'))
+    return url
+
+
+def small_bytes(key, disc, rel, entry, wait=45):
+    """The whole small file, fetched once (other askers wait for that fetch).
+    None when it cannot be had - the caller redirects instead."""
+    ck = (key, rel)
+    with _small_lock:
+        data = _small.get(ck)
+        if data is not None:
+            return data
+        ev = _small_busy.get(ck)
+        mine = ev is None
+        if mine:
+            ev = _small_busy[ck] = threading.Event()
+    if not mine:
+        ev.wait(wait)
+        return _small.get(ck)
+    try:
+        url = _small_url(disc, entry)
+        req = urllib.request.Request(url, headers={'User-Agent': 'Kodi'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = r.read(_SMALL_MAX + 1)
+        if len(data) > _SMALL_MAX:
+            return None
+        with _small_lock:
+            total = sum(len(v) for v in _small.values())
+            while _small and total + len(data) > _SMALL_TOTAL:
+                old = next(iter(_small))               # oldest first
+                total -= len(_small.pop(old))
+            _small[ck] = data
+        return data
+    except Exception as e:
+        _log('small file %s: %s' % (rel, e), xbmc.LOGWARNING)
+        return None
+    finally:
+        with _small_lock:
+            _small_busy.pop(ck, None)
+        ev.set()
+
+
+def prefetch(key, workers=4):
+    """Right after a debrid disc is listed: its small files, several at a
+    time, so Kodi / Java read them from here at once."""
+    disc = disc_for(key)
+    if not disc:
+        return
+    files = disc.get('files') or {}
+    todo = sorted((rel for rel, e in files.items() if not e.get('dir') and _small_ok(rel, e)),
+                  key=lambda r: (0 if r.lower().endswith(('.bdmv', '.mpls', '.clpi', '.bdjo')) else 1,
+                                 int(files[r].get('size') or 0)))
+    if not todo:
+        return
+    lock = threading.Lock()
+    started = time.time()
+
+    def work():
+        while True:
+            with lock:
+                if not todo:
+                    return
+                rel = todo.pop(0)
+            small_bytes(key, disc, rel, files[rel])
+
+    count = len(todo)
+    threads = [threading.Thread(target=work, name='abk-disc-prefetch', daemon=True) for _ in range(workers)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(180)
+    with _small_lock:
+        have = sum(1 for (k, _r) in _small if k == key)
+        size = sum(len(v) for (k, _r), v in _small.items() if k == key)
+    _log('debrid disc %s: %d of %d small files ready here (%.1f MB) in %.1fs'
+         % (key, have, count, size / 1048576.0, time.time() - started))
 _registry = {'mtime': -1, 'data': {}}
 
 
@@ -411,6 +511,10 @@ def _handler():
                         break
             if entry is not None and not entry.get('dir'):
                 if disc.get('kind') == 'debrid':
+                    if _small_ok(name, entry):          # 4.12.89: served from here
+                        data = small_bytes(parts[1], disc, name, entry)
+                        if data is not None:
+                            return self._file(disc, {'size': len(data), 'raw': data}, head)
                     return self._redirect(disc, entry, head)
                 return self._file(disc, entry, head)
             prefix = name if not name or name.endswith('/') else name + '/'
@@ -470,6 +574,12 @@ def _handler():
                 self.send_header('Content-Range', 'bytes %d-%d/%d' % (first, last, size))
             self.end_headers()
             if head or size <= 0:
+                return
+            if entry.get('raw') is not None:
+                try:
+                    self.wfile.write(entry['raw'][first:last + 1])
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
                 return
             if entry.get('data') is not None:
                 self.wfile.write(bytes.fromhex(entry['data'])[first:last + 1])

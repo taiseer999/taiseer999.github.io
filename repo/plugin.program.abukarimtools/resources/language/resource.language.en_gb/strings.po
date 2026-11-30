@@ -3820,3 +3820,7 @@ msgctxt "#32423"
 msgid "Show disc images again (ISO, full Blu-ray)"
 msgstr ""
 
+msgctxt "#32424"
+msgid "The disc menu did not start - back to the movie"
+msgstr ""
+

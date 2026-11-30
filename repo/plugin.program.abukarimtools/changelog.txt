@@ -1,3 +1,21 @@
+v4.12.89  (2026-11-30)
+- Debrid disc menus (Disc Menu button on a whole disc's .m2ts, PM / AD /
+  TB): the disc's small files - Java JARs, .bdmv, playlists, clip info,
+  fonts, pictures (up to 24 MB each, 160 MB in all) - are fetched once, 4 at
+  a time right after the listing, and served from the box; only the video
+  streams stay a redirect to the debrid link. A Java menu reads its JARs in
+  many small random reads, each a new trip to the debrid CDN, and took ~50 s
+  to show (kodi.log 2026-11-30 18:34:00 -> 18:34:49, John Wick 4 UHD, PM).
+  The log says how many were ready and how fast.
+- Disc menu that never starts (second try, 18:37:45: stopped at "Creating
+  Demuxer", no picture for minutes): after 2 minutes with no progress it
+  goes back to the film where it was left, with a notice.
+- The film played from the disc menu stopped after a few seconds: Kodi went
+  back to the playlist item the stream came from (TMDb Helper's play link),
+  resolved it again and closed the disc (18:35:33 "Playlist Player:
+  skipping unplayable item: 0"). The video playlist is cleared before the
+  disc (or the movie again) is played.
+
 v4.12.88  (2026-11-30)
 - AF3 Disc Menu button did not show on a whole disc's .m2ts from a debrid
   torrent: the source add-on's header follows the name in the path Kodi

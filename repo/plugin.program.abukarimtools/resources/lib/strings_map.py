@@ -1239,4 +1239,6 @@ STRINGS = {
     32421: ('%d disc images hidden', 'أُخفيت %d من صور الأقراص'),
     32422: ('Always hide disc images (ISO, full Blu-ray)', 'إخفاء صور الأقراص دائمًا (ISO وأقراص Blu-ray الكاملة)'),
     32423: ('Show disc images again (ISO, full Blu-ray)', 'إظهار صور الأقراص مجددًا (ISO وأقراص Blu-ray الكاملة)'),
+    # ---- 4.12.89: disc menu that never starts (disc_menu.py) ----
+    32424: ('The disc menu did not start - back to the movie', 'لم تبدأ قائمة القرص - العودة إلى الفيلم'),
 }

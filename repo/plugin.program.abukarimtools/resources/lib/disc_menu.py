@@ -25,6 +25,7 @@ path into something else again (ApplicationPlay GetMenuDecisions).
 import hashlib
 import os
 import stat
+import time
 from urllib.parse import unquote
 
 import xbmc
@@ -186,7 +187,58 @@ def _main_playlist(base):
 
 def _play(path, li):
     xbmc.executebuiltin('Dialog.Close(videoosd,true)')
+    # 4.12.89: the stream came through a playlist item (TMDb Helper's play
+    # link); left there, Kodi went back to it when the disc title changed,
+    # resolved it again and stopped the film (kodi.log 2026-11-30 18:35:33
+    # "Playlist Player: skipping unplayable item: 0")
+    try:
+        xbmc.PlayList(xbmc.PLAYLIST_VIDEO).clear()
+    except Exception:
+        pass
     xbmc.Player().play(path, li)
+
+
+# 4.12.89: a disc menu that never starts (the second try at 18:37:45 stopped
+# at "Creating Demuxer" with no picture for minutes) goes back to the film.
+_MENU_WAIT = 120
+
+
+def _menu_watch(iso, playing, path, started):
+    player = xbmc.Player()
+    mon = xbmc.Monitor()
+    first = None
+    try:
+        while not mon.abortRequested() and time.time() - started < _MENU_WAIT:
+            if mon.waitForAbort(2):
+                return
+            try:
+                now_path = player.getPlayingFile() if player.isPlaying() else ''
+            except Exception:
+                now_path = ''
+            if now_path and now_path != path and 'bluray://' not in now_path:
+                return                          # something else plays now
+            try:
+                t = player.getTime() if player.isPlayingVideo() else None
+            except Exception:
+                t = None
+            if t is not None:
+                if first is None:
+                    first = t
+                elif t - first >= 1.0:
+                    _log('disc menu running after %.0fs' % (time.time() - started))
+                    return
+        if mon.abortRequested():
+            return
+        _log('disc menu did not start in %ds - back to the movie' % _MENU_WAIT, xbmc.LOGWARNING)
+        xbmcgui.Dialog().notification(TITLE, T(32424), xbmcgui.NOTIFICATION_WARNING, 5000)
+        try:
+            player.stop()
+            xbmc.sleep(1500)
+        except Exception:
+            pass
+        _to_normal(iso, playing)
+    finally:
+        del mon
 
 
 def _busy(on):
@@ -383,6 +435,7 @@ def _to_menu(iso, playing=''):
     _log('to disc menu (left the main movie at %.0fs): %s' % (pos, path))
     xbmcgui.Dialog().notification(TITLE, T(32107), xbmcgui.NOTIFICATION_INFO, 2500)
     _play(path, _listitem(path))
+    _menu_watch(iso, playing, path, time.time())
 
 
 def _to_normal(iso, playing=''):
