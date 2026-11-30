@@ -1,3 +1,15 @@
+v4.12.86  (2026-11-30)
+- Search All: the disc image filter (filter menu - RIGHT on the list or the
+  Filter chip) also knows whole Blu-ray discs that are not .iso images -
+  "COMPLETE.UHD.BLURAY", "BD25/50/66/100", "BDMV" (the add-ons play only
+  their largest .m2ts, without menus). Remux / encode names and season packs
+  ("Complete Series ... x265") are not discs. Labels: "Hide disc images (ISO,
+  full Blu-ray)" / "Disc images only".
+- Search All: new "Always hide disc images" in the filter menu, kept for
+  every search until switched off there (ab_search_view.json "hide_iso");
+  every tab and count leaves them out, the heading says how many were
+  hidden. A search that found only disc images still shows them.
+
 v4.12.85  (2026-11-30)
 - AF3 add-on tabs (YouTube 1975 / Dex Hub 1976): how they open, one setting
   for both, in either tab's dialog (Mods > Tabs): "Opening: quick" (0.35 s

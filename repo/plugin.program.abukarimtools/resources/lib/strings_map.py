@@ -667,8 +667,8 @@ STRINGS = {
     30845: ('Season %d  ·  Episode %d', 'الموسم %d  ·  الحلقة %d'),
     30846: ('Episode %d', 'الحلقة %d'),
     # ---- 4.7.25 / 4.7.39: Search All ISO filter ----
-    30847: ('Hide ISO (disc images)', 'إخفاء ملفات ISO (صور الأقراص)'),
-    30848: ('ISO only (disc images)', 'ملفات ISO فقط (صور الأقراص)'),
+    30847: ('Hide disc images (ISO, full Blu-ray)', 'إخفاء صور الأقراص (ISO وأقراص Blu-ray الكاملة)'),
+    30848: ('Disc images only (ISO, full Blu-ray)', 'صور الأقراص فقط (ISO وأقراص Blu-ray الكاملة)'),
     # ---- 4.6.8: AF3 Lucent Look (30850-30859) ----
     30849: ('Glass transparency: %s', 'شفافية الزجاج: %s'),
     30875: ('Glass transparency - how much of the screen shows through dialogs and the Options panel', 'شفافية الزجاج - مقدار ما يظهر من الشاشة خلف النوافذ ولوحة الخيارات'),
@@ -1235,4 +1235,8 @@ STRINGS = {
     32418: ('Opening: quick', 'الفتح: سريع'),
     32419: ('Opening: after 2 seconds', 'الفتح: بعد ثانيتين'),
     32420: ('For both tabs, YouTube and Dex Hub', 'للتبويبين معًا: يوتيوب وDex Hub'),
+    # ---- 4.12.86: Search All - disc images hidden in every search (ab_search.py) ----
+    32421: ('%d disc images hidden', 'أُخفيت %d من صور الأقراص'),
+    32422: ('Always hide disc images (ISO, full Blu-ray)', 'إخفاء صور الأقراص دائمًا (ISO وأقراص Blu-ray الكاملة)'),
+    32423: ('Show disc images again (ISO, full Blu-ray)', 'إظهار صور الأقراص مجددًا (ISO وأقراص Blu-ray الكاملة)'),
 }

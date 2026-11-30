@@ -1761,12 +1761,12 @@ msgid "Episode %d"
 msgstr "الحلقة %d"
 
 msgctxt "#30847"
-msgid "Hide ISO (disc images)"
-msgstr "إخفاء ملفات ISO (صور الأقراص)"
+msgid "Hide disc images (ISO, full Blu-ray)"
+msgstr "إخفاء صور الأقراص (ISO وأقراص Blu-ray الكاملة)"
 
 msgctxt "#30848"
-msgid "ISO only (disc images)"
-msgstr "ملفات ISO فقط (صور الأقراص)"
+msgid "Disc images only (ISO, full Blu-ray)"
+msgstr "صور الأقراص فقط (ISO وأقراص Blu-ray الكاملة)"
 
 msgctxt "#30849"
 msgid "Glass transparency: %s"
@@ -3807,4 +3807,16 @@ msgstr "الفتح: بعد ثانيتين"
 msgctxt "#32420"
 msgid "For both tabs, YouTube and Dex Hub"
 msgstr "للتبويبين معًا: يوتيوب وDex Hub"
+
+msgctxt "#32421"
+msgid "%d disc images hidden"
+msgstr "أُخفيت %d من صور الأقراص"
+
+msgctxt "#32422"
+msgid "Always hide disc images (ISO, full Blu-ray)"
+msgstr "إخفاء صور الأقراص دائمًا (ISO وأقراص Blu-ray الكاملة)"
+
+msgctxt "#32423"
+msgid "Show disc images again (ISO, full Blu-ray)"
+msgstr "إظهار صور الأقراص مجددًا (ISO وأقراص Blu-ray الكاملة)"
 

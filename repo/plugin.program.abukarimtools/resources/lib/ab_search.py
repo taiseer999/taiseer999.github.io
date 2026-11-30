@@ -1314,9 +1314,18 @@ _BITRATES = ((40, 1e9, 30837), (20, 40, 30838), (10, 20, 30839), (0, 10, 30840))
 _ISO_RE = re.compile(r'(?<![A-Za-z0-9])(?:(?i:bd|uhd|dvd)(?i:iso)|ISO)(?![A-Za-z0-9])|(?i:\.iso)\s*$')
 
 
+# 4.12.86: whole discs that are not .iso images - the BDMV folder of a full
+# Blu-ray ("COMPLETE.UHD.BLURAY", "BD50", "BD66", "BDMV"): the add-ons play
+# only its largest .m2ts, without menus (see disc_debrid.py). Remux / encode
+# names ("BluRay.Remux", "BluRay.x265") are not discs.
+_DISC_RE = re.compile(r'(?<![A-Za-z0-9])(?:COMPLETE[ ._-]*(?:UHD[ ._-]*)?BLU[ ._-]?RAY|BD(?:25|50|66|100)|BDMV)'
+                      r'(?![A-Za-z0-9])', re.I)
+
+
 def _is_iso(item):
-    text = ' '.join(str(item.get(k) or '') for k in ('name', 'display_name', 'filename', 'title', 'extraInfo'))
-    return bool(_ISO_RE.search(_clean(text)))
+    """A disc image: .iso / BDISO ... or a whole Blu-ray disc folder."""
+    text = _clean(' '.join(str(item.get(k) or '') for k in ('name', 'display_name', 'filename', 'title', 'extraInfo')))
+    return bool(_ISO_RE.search(text) or _DISC_RE.search(text))
 
 
 def _size(item):
@@ -1413,21 +1422,37 @@ def merge(session):
 
 # ───────────────────────── the window ─────────────────────────
 
-def _load_expanded():
+def _view_get(key):
     try:
         with open(_VIEW_FILE, 'r', encoding='utf-8') as f:
-            return bool(json.load(f).get('expanded'))
+            return bool(json.load(f).get(key))
     except Exception:
         return False
 
 
-def _save_expanded(on):
+def _view_set(key, on):
+    try:
+        with open(_VIEW_FILE, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            data = {}
+    except Exception:
+        data = {}
+    data[key] = bool(on)
     try:
         os.makedirs(os.path.dirname(_VIEW_FILE), exist_ok=True)
         with open(_VIEW_FILE, 'w', encoding='utf-8') as f:
-            json.dump({'expanded': bool(on)}, f)
+            json.dump(data, f)
     except Exception as e:
         _log('view not saved: %s' % e, xbmc.LOGWARNING)
+
+
+def _load_expanded():
+    return _view_get('expanded')
+
+
+def _save_expanded(on):
+    _view_set('expanded', on)       # 4.12.86: merged - 'hide_iso' lives in the same file
 
 
 class SearchWindow(xbmcgui.WindowXMLDialog):
@@ -1450,6 +1475,8 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         self._badge_cache = {}
         self._props_cache = {}         # 4.11.3: a row's card properties, built once
         self.expanded = _load_expanded()   # 4.6.7: last view is kept
+        self.hide_iso = _view_get('hide_iso')   # 4.12.86: disc images always hidden (filter menu)
+        self.hidden_iso = 0           # how many the switch hides in this search
         self._dirty = False           # 4.6.13: new data waiting for the dialog thread
         self._dirty_at = 0.0
         self._pending_meta = None     # TMDb meta fetched by the meta thread
@@ -1658,7 +1685,7 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         if not self.ready or self.session.closed:
             return
         with self.ui_lock:
-            self.rows = merge(self.session)
+            self.rows = self._without_discs(merge(self.session))
             self._status()
             self._sources()
             self.tick()
@@ -1667,6 +1694,19 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         if not self._finished and self.session.done():
             self._finished = True
             self._focus_all()
+
+    def _without_discs(self, rows):
+        """4.12.86: "Always hide disc images" - every count and tab then leaves
+        them out. When a search found nothing else they stay (an empty list
+        would read as "no results")."""
+        self.hidden_iso = 0
+        if not self.hide_iso or not rows:
+            return rows
+        keep = [r for r in rows if not _is_iso(r['item'])]
+        if not keep:
+            return rows
+        self.hidden_iso = len(rows) - len(keep)
+        return keep
 
     def _focus_all(self):
         """Dialog thread, once: every add-on has finished - the All tab, and the
@@ -1735,6 +1775,8 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             sub = T(30823) % (len(self.rows), active, int(time.time() - self.session.started))
             if self.filters:
                 sub += '  ·  ' + T(30836) % ' + '.join(f['label'] for f in self.filters)
+            if self.hidden_iso:
+                sub += '  ·  ' + T(32421) % self.hidden_iso
             self.setProperty('abs.subhead', sub)
             self.setProperty('abs.waitmsg', T(30824))
             self.setProperty('abs.empty', 'true')
@@ -1969,11 +2011,22 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             counted('site', s, _t('Source: %s') % s.title())
         choices.append((_t('Filter by title...'), 'title', None, None))
         choices.append((_t('Filter by info (HDR, Atmos ...)...'), 'info', None, None))
+        # 4.12.86: kept for every search, until switched off here
+        choices.append((T(32423) if self.hide_iso else T(32422), 'iso_always', None,
+                        self.hidden_iso or None))
         pick = th.lucent_select(_t('Filter results'), [c[0] for c in choices], _t('%s results') % len(base),
                                 counts=[c[3] for c in choices])
         if pick is None or pick < 0:
             return
         label, kind, value, _n = choices[pick]
+        if kind == 'iso_always':
+            self.hide_iso = not self.hide_iso
+            _view_set('hide_iso', self.hide_iso)
+            _log('disc images: %s in every search' % ('hidden' if self.hide_iso else 'shown'))
+            self.filters = [f for f in self.filters if f['kind'] != 'iso']
+            with self.ui_lock:
+                self.rows = self._without_discs(merge(self.session))
+            return self._apply_filters()
         if kind == 'clear':
             self.filters = []
             return self._apply_filters()

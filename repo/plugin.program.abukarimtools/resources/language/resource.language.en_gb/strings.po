@@ -1761,11 +1761,11 @@ msgid "Episode %d"
 msgstr ""
 
 msgctxt "#30847"
-msgid "Hide ISO (disc images)"
+msgid "Hide disc images (ISO, full Blu-ray)"
 msgstr ""
 
 msgctxt "#30848"
-msgid "ISO only (disc images)"
+msgid "Disc images only (ISO, full Blu-ray)"
 msgstr ""
 
 msgctxt "#30849"
@@ -3806,5 +3806,17 @@ msgstr ""
 
 msgctxt "#32420"
 msgid "For both tabs, YouTube and Dex Hub"
+msgstr ""
+
+msgctxt "#32421"
+msgid "%d disc images hidden"
+msgstr ""
+
+msgctxt "#32422"
+msgid "Always hide disc images (ISO, full Blu-ray)"
+msgstr ""
+
+msgctxt "#32423"
+msgid "Show disc images again (ISO, full Blu-ray)"
 msgstr ""
 
