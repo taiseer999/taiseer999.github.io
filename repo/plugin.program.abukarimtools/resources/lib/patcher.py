@@ -7123,6 +7123,47 @@ def _apply_set(group=None, addon_ids=None):
         else:
             failed += 1
 
+    # 4.12.81: the add-on tab hubs (1975 YouTube / 1976 Dex Hub) back in AF3
+    # after a skin update, like a patch - see addon_tabs.py.
+    if not addon_ids or 'skin.arctic.fuse.3' in _scope:
+        try:
+            from resources.lib import addon_tabs
+            ok, msg, wrote = addon_tabs.patcher_entry()
+        except Exception as e:
+            ok, msg, wrote = False, '[skin.arctic.fuse.3] add-on tabs crashed: %s' % e, False
+        _log(msg)
+        results.append((ok, msg))
+        if ok:
+            succeeded += 1
+            if wrote:
+                changed += 1
+                try:
+                    from resources.lib import skin_rebuild
+                    skin_rebuild.force('skin.arctic.fuse.3')
+                except Exception:
+                    pass
+                if _is_active_skin('skin.arctic.fuse.3'):
+                    _mark_skin_reload()
+        else:
+            failed += 1
+
+    # 4.12.83: Dex Hub's DexWorld tab back in after a Dex Hub update, like a
+    # patch, while its switch is on - see dexhub_dexworld_tab.py.
+    if not addon_ids or 'plugin.video.dexhub' in _scope:
+        try:
+            from resources.lib import dexhub_dexworld_tab
+            ok, msg, wrote = dexhub_dexworld_tab.patcher_entry()
+        except Exception as e:
+            ok, msg, wrote = False, '[plugin.video.dexhub] DexWorld tab crashed: %s' % e, False
+        _log(msg)
+        results.append((ok, msg))
+        if ok:
+            succeeded += 1
+            if wrote:
+                changed += 1
+        else:
+            failed += 1
+
     # 4.12.70: Lucent interface state (bools, glass, colour theme) back after
     # an AF3 update, like a patch - see lucent_keep.py. After the AF3 entries
     # above, so the colour theme files are in the skin before it is restored.

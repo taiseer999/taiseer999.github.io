@@ -1,3 +1,49 @@
+v4.12.83  (2026-11-30)
+- New Mods > Tabs switch "Dex Hub: DexWorld Tab": the DexWorld tab of
+  skin.dexhub's bar inside the Dex Hub interface on other skins (Arctic
+  Fuse 3 / 2, Estuary). Its top bar had home, movies, series, servers, IPTV,
+  library and add-ons only, though the DexWorld page is there
+  (dexworld_page.py). dexhub_dexworld_tab.py adds, in plugin.video.dexhub:
+  the Add-ons tab's four controls copied for DexWorld (9077 / 9017 / 9037 /
+  9057) in dexhub_browse(_l/_xl).xml of Default, AF2 and AF3; 'dexworld' in
+  window.py's tab lists and its click -> open_dexworld(app), Back returns to
+  the bar; skin.dexhub's DexWorld icons in media/homeui/nav. Between abk-dw
+  markers, byte-exact out again; the patcher puts it back after a Dex Hub
+  update while the switch is on. Shows the next time Dex Hub opens.
+
+v4.12.82  (2026-11-30)
+- AF3 add-on tabs: moving straight from one add-on tab to the next (YouTube
+  1975 -> Dex Hub 1976) never opened the second one - the engine left its
+  "done" state and recorded the new tab in the same look, so the arrival was
+  lost (kodi.log 2026-11-30 08:33:38 and 08:33:56). The arrival is now checked
+  after the state changes.
+- AF3 add-on tabs: the hubs menu is compared as data, not text, and the tab
+  entry keeps whatever skinvariables / the AF3 editor stored (no guid key of
+  ours): it was rewritten - and AF3 rebuilt and reloaded - on every boot
+  ("boot: written" at 08:33:44).
+
+v4.12.81  (2026-11-30)
+- Arctic Fuse 3 accepts new hubs: two hub windows of AB Tools' own, 1975 and
+  1976 (slots 75/76), are added next to hub 1109 (addon_tabs.py): the hub
+  window (copy of Custom_1109_Hub.xml), Hub_Onload_Window, the 197xwidgets /
+  197xsubmenu generator lists, TMDbHelper.UseLocalWindowIDs, the overlay
+  widget container and the "a hub is on show" conditions of the submenu,
+  top-menu overlay and startup dialogs. AF3 shows hubs at menu positions
+  0-7 only; positions 8 and 9 are added (home_hubs.xml). Every piece sits
+  between <!--abk-tabs--> markers and comes out byte-exact; the patcher puts
+  the hubs back after an AF3 update. Your own hubs 1101-1109 are not touched.
+- New Mods > Tabs entries "AF3: YouTube Tab" and "AF3: Dex Hub Tab": the
+  tab opens the add-on's full interface - YouTube's TV interface
+  (RunScript(plugin.video.youtube)) / the Dex Hub Home windows
+  (RunPlugin(...?action=home_ui)); Back returns to the tab you came from.
+  Opens once per visit; playback, and Dex Hub's own Videos pages, do not
+  close it. Engine thread started by the service, idles while both are off;
+  turning both off takes the hubs out of the skin again.
+- Hub widgets that open an add-on window instead of listing
+  (plugin://plugin.video.youtube/tv, Dex Hub ?action=home_ui) are removed:
+  the tab stayed empty and each load ended in ReplaceWindow(Home) - kodi.log
+  2026-11-30 "GetDirectory - Error getting plugin://plugin.video.youtube/tv".
+
 v4.12.80  (2026-11-29)
 - Subtitle Look panel (tools/gen_subquick.py):
   - focused row is a light grey pill with dark text and icons, as in AF3's

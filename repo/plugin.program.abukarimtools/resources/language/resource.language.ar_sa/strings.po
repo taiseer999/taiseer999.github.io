@@ -3736,3 +3736,63 @@ msgctxt "#32402"
 msgid "Primary news server"
 msgstr "خادم الأخبار الأساسي"
 
+msgctxt "#32403"
+msgid "AF3: YouTube Tab"
+msgstr "AF3: تبويب يوتيوب"
+
+msgctxt "#32404"
+msgid "A tab of its own in the Arctic Fuse 3 top menu that shows the YouTube add-on interface; Back returns to the previous tab."
+msgstr "تبويب مستقل في القائمة العلوية لـ Arctic Fuse 3 يعرض واجهة إضافة يوتيوب، ويعيدك زر الرجوع إلى التبويب السابق."
+
+msgctxt "#32405"
+msgid "%s (%s) is not installed or is disabled. Install it first."
+msgstr "إضافة %s (%s) غير مثبّتة أو معطّلة. ثبّتها أولًا."
+
+msgctxt "#32406"
+msgid "Arctic Fuse 3 is not installed."
+msgstr "واجهة Arctic Fuse 3 غير مثبّتة."
+
+msgctxt "#32407"
+msgid "Show the %s tab"
+msgstr "إظهار تبويب %s"
+
+msgctxt "#32408"
+msgid "Remove the %s tab"
+msgstr "إزالة تبويب %s"
+
+msgctxt "#32409"
+msgid "Arctic Fuse 3 could not take the new tab:[CR]%s"
+msgstr "تعذّر إضافة التبويب الجديد إلى Arctic Fuse 3:[CR]%s"
+
+msgctxt "#32410"
+msgid "Tab \\"%s\\" added - the skin reloads"
+msgstr "أُضيف التبويب \\"%s\\" - ستُعاد تهيئة الواجهة"
+
+msgctxt "#32411"
+msgid "AF3: Dex Hub Tab"
+msgstr "AF3: تبويب Dex Hub"
+
+msgctxt "#32412"
+msgid "Tab \\"%s\\" removed"
+msgstr "أُزيل التبويب \\"%s\\""
+
+msgctxt "#32413"
+msgid "A tab of its own in the Arctic Fuse 3 top menu that shows the Dex Hub interface; Back returns to the previous tab."
+msgstr "تبويب مستقل في القائمة العلوية لـ Arctic Fuse 3 يعرض واجهة Dex Hub، ويعيدك زر الرجوع إلى التبويب السابق."
+
+msgctxt "#32414"
+msgid "Dex Hub: DexWorld Tab"
+msgstr "Dex Hub: تبويب DexWorld"
+
+msgctxt "#32415"
+msgid "Adds the DexWorld tab of the Dex Hub skin to the Dex Hub interface top bar on other skins (Arctic Fuse 3 ...)."
+msgstr "يضيف تبويب DexWorld الموجود في سكين Dex Hub إلى الشريط العلوي لواجهة Dex Hub على السكينات الأخرى (Arctic Fuse 3 ...)."
+
+msgctxt "#32416"
+msgid "The DexWorld tab could not be added:[CR]%s"
+msgstr "تعذّرت إضافة تبويب DexWorld:[CR]%s"
+
+msgctxt "#32417"
+msgid "DexWorld tab added - it shows the next time Dex Hub opens"
+msgstr "أُضيف تبويب DexWorld - يظهر في المرة القادمة التي تفتح فيها Dex Hub"
+

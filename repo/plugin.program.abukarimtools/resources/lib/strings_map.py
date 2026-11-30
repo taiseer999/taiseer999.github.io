@@ -1214,4 +1214,21 @@ STRINGS = {
     32400: ('Use first (primary server)', 'استخدامه أولًا (الخادم الأساسي)'),
     32401: ('%s is now the primary news server', 'أصبح %s خادم الأخبار الأساسي'),
     32402: ('Primary news server', 'خادم الأخبار الأساسي'),
+    # ---- 4.12.81: AF3 add-on tabs - YouTube / Dex Hub (addon_tabs.py) ----
+    32403: ('AF3: YouTube Tab', 'AF3: تبويب يوتيوب'),
+    32404: ('A tab of its own in the Arctic Fuse 3 top menu that shows the YouTube add-on interface; Back returns to the previous tab.', 'تبويب مستقل في القائمة العلوية لـ Arctic Fuse 3 يعرض واجهة إضافة يوتيوب، ويعيدك زر الرجوع إلى التبويب السابق.'),
+    32405: ('%s (%s) is not installed or is disabled. Install it first.', 'إضافة %s (%s) غير مثبّتة أو معطّلة. ثبّتها أولًا.'),
+    32406: ('Arctic Fuse 3 is not installed.', 'واجهة Arctic Fuse 3 غير مثبّتة.'),
+    32407: ('Show the %s tab', 'إظهار تبويب %s'),
+    32408: ('Remove the %s tab', 'إزالة تبويب %s'),
+    32409: ('Arctic Fuse 3 could not take the new tab:[CR]%s', 'تعذّر إضافة التبويب الجديد إلى Arctic Fuse 3:[CR]%s'),
+    32410: ('Tab "%s" added - the skin reloads', 'أُضيف التبويب "%s" - ستُعاد تهيئة الواجهة'),
+    32411: ('AF3: Dex Hub Tab', 'AF3: تبويب Dex Hub'),
+    32412: ('Tab "%s" removed', 'أُزيل التبويب "%s"'),
+    32413: ('A tab of its own in the Arctic Fuse 3 top menu that shows the Dex Hub interface; Back returns to the previous tab.', 'تبويب مستقل في القائمة العلوية لـ Arctic Fuse 3 يعرض واجهة Dex Hub، ويعيدك زر الرجوع إلى التبويب السابق.'),
+    # ---- 4.12.83: Dex Hub - DexWorld tab inside its interface (dexhub_dexworld_tab.py) ----
+    32414: ('Dex Hub: DexWorld Tab', 'Dex Hub: تبويب DexWorld'),
+    32415: ('Adds the DexWorld tab of the Dex Hub skin to the Dex Hub interface top bar on other skins (Arctic Fuse 3 ...).', 'يضيف تبويب DexWorld الموجود في سكين Dex Hub إلى الشريط العلوي لواجهة Dex Hub على السكينات الأخرى (Arctic Fuse 3 ...).'),
+    32416: ('The DexWorld tab could not be added:[CR]%s', 'تعذّرت إضافة تبويب DexWorld:[CR]%s'),
+    32417: ('DexWorld tab added - it shows the next time Dex Hub opens', 'أُضيف تبويب DexWorld - يظهر في المرة القادمة التي تفتح فيها Dex Hub'),
 }

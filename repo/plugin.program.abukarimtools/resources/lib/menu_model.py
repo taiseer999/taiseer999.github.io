@@ -73,7 +73,9 @@ CATEGORIES = [
 
 # 4.9.3: groups inside a category - key: (label id, description id, entries)
 GROUPS = {
-    'grp_tabs':   (32277, 32281, [('dplex_toggle', 30010), ('korean_toggle', 30011)]),
+    'grp_tabs':   (32277, 32281, [('dplex_toggle', 30010), ('korean_toggle', 30011),
+                                  ('youtube_tab', 32403), ('dexhub_tab', 32411),     # 4.12.81
+                                  ('dexhub_dexworld', 32414)]),                 # 4.12.83
     'grp_af3':    (32278, 32282, [('af3_flagstyle', 32230),
                                   ('af3_plotsize', 32113), ('af3_discmenu', 32102),
                                   ('af3_defaultosd', 32309), ('af3_percent', 32368),
@@ -102,6 +104,9 @@ ICON_FILES = {
     'first_run':      'resources/icons/first_run.png',
     'dplex_toggle':   'resources/icons/dplex_toggle.png',
     'korean_toggle':  'resources/icons/korean_toggle.png',
+    'youtube_tab':    'resources/icons/grp_tabs.png',
+    'dexhub_tab':     'resources/icons/grp_tabs.png',
+    'dexhub_dexworld': 'resources/icons/grp_tabs.png',
     'icons_toggle':   'resources/icons/icons_toggle.png',
     'ab_glass':       'resources/icons/lucent_theme.png',
     'lucent_theme':   'resources/icons/lucent_theme.png',
@@ -169,7 +174,7 @@ DESC = {
     'old_thumbs': 32164, 'build_cleanup': 32165, 'rebuild_addons33': 32166,
     'settings_v4': 32167, 'speedtest': 32168, 'cpu_benchmark': 32169,
     'log_share': 32170, 'menu_reconcile': 32171, 'skin_switch': 32172,
-    'dplex_toggle': 32173, 'korean_toggle': 32174, 'icons_toggle': 32175,
+    'dplex_toggle': 32173, 'korean_toggle': 32174, 'youtube_tab': 32404, 'dexhub_tab': 32413, 'dexhub_dexworld': 32415, 'icons_toggle': 32175,
     'lucent_theme': 32176, 'af3_trailers': 32177, 'af3_waves': 32178,
     'af3_lucent': 32179, 'af3_lucentplayer': 32180, 'lucent_from_af3': 32181,
     'af3_plotsize': 32183, 'af3_discmenu': 32184,
@@ -229,6 +234,12 @@ def switch_state(mode):
         if mode == 'af3_trailers':
             from resources.lib.af3_trailers import config as _tcfg
             return bool(_tcfg.load()['enabled'])
+        if mode == 'dexhub_dexworld':
+            from resources.lib import dexhub_dexworld_tab
+            return dexhub_dexworld_tab.is_on()
+        if mode in ('youtube_tab', 'dexhub_tab'):
+            from resources.lib import addon_tabs
+            return addon_tabs.is_on(mode[:-4])
         if mode in ('dplex_toggle', 'korean_toggle'):
             from resources.lib import tab_toggle
             st = tab_toggle._current_state('1104' if mode == 'dplex_toggle' else '1103')

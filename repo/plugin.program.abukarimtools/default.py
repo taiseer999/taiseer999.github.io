@@ -55,6 +55,10 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'ab_glass',
                 # 4.8.12: Seek Preview (options page)
                 'seek_preview',
+                # 4.12.81: AF3 YouTube / Dex Hub Tab (dialogs only)
+                'youtube_tab', 'dexhub_tab',
+                # 4.12.83: Dex Hub: DexWorld tab (dialogs only)
+                'dexhub_dexworld',
                 # 4.10.0: Search All - My folders (dialogs only)
                 'search_folders',
                 # 4.11.0: Search All - Usenet (dialogs only)
@@ -566,6 +570,16 @@ def router():
         _end_directory()
         from resources.lib import korean_toggle
         korean_toggle.run()
+
+    elif mode == 'dexhub_dexworld':                 # 4.12.83
+        _end_directory()
+        from resources.lib import dexhub_dexworld_tab
+        dexhub_dexworld_tab.run()
+
+    elif mode in ('youtube_tab', 'dexhub_tab'):     # 4.12.81
+        _end_directory()
+        from resources.lib import addon_tabs
+        addon_tabs.run(mode[:-4])
 
     elif mode == 'ab_glass':
         from resources.lib import glass_look

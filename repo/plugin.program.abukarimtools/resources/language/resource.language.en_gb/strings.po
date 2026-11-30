@@ -3736,3 +3736,63 @@ msgctxt "#32402"
 msgid "Primary news server"
 msgstr ""
 
+msgctxt "#32403"
+msgid "AF3: YouTube Tab"
+msgstr ""
+
+msgctxt "#32404"
+msgid "A tab of its own in the Arctic Fuse 3 top menu that shows the YouTube add-on interface; Back returns to the previous tab."
+msgstr ""
+
+msgctxt "#32405"
+msgid "%s (%s) is not installed or is disabled. Install it first."
+msgstr ""
+
+msgctxt "#32406"
+msgid "Arctic Fuse 3 is not installed."
+msgstr ""
+
+msgctxt "#32407"
+msgid "Show the %s tab"
+msgstr ""
+
+msgctxt "#32408"
+msgid "Remove the %s tab"
+msgstr ""
+
+msgctxt "#32409"
+msgid "Arctic Fuse 3 could not take the new tab:[CR]%s"
+msgstr ""
+
+msgctxt "#32410"
+msgid "Tab \\"%s\\" added - the skin reloads"
+msgstr ""
+
+msgctxt "#32411"
+msgid "AF3: Dex Hub Tab"
+msgstr ""
+
+msgctxt "#32412"
+msgid "Tab \\"%s\\" removed"
+msgstr ""
+
+msgctxt "#32413"
+msgid "A tab of its own in the Arctic Fuse 3 top menu that shows the Dex Hub interface; Back returns to the previous tab."
+msgstr ""
+
+msgctxt "#32414"
+msgid "Dex Hub: DexWorld Tab"
+msgstr ""
+
+msgctxt "#32415"
+msgid "Adds the DexWorld tab of the Dex Hub skin to the Dex Hub interface top bar on other skins (Arctic Fuse 3 ...)."
+msgstr ""
+
+msgctxt "#32416"
+msgid "The DexWorld tab could not be added:[CR]%s"
+msgstr ""
+
+msgctxt "#32417"
+msgid "DexWorld tab added - it shows the next time Dex Hub opens"
+msgstr ""
+

@@ -1425,6 +1425,15 @@ def main():
         _log('Seek Preview failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 4.12.81: AF3 add-on tabs (YouTube / Dex Hub) - hubs of their own; reaching
+    # one opens the add-on's interface, Back returns to the previous tab.
+    try:
+        from resources.lib import addon_tabs
+        addon_tabs.start(monitor)
+    except Exception:
+        _log('Add-on tabs failed to start (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # After an Addons33 rebuild (or whenever the repo listing cache is still
     # empty) the plain boot linking above cannot match anything: restore the
     # phase-1 origin snapshot and refresh the repositories, retrying for up to
