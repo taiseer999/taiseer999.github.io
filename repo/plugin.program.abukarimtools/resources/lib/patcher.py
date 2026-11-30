@@ -4639,6 +4639,34 @@ PATCHES += [
 ]
 
 
+# ── DexHub: $EXP[dhs_legacy] outside skin.dexhub (4.12.87, always on) ──
+# The Dex Hub interface on other skins (dexhub_browse*.xml in Default / AF2 /
+# AF3) uses $EXP[dhs_legacy] in 16 focus animations per file, but that
+# expression lives in skin.dexhub's includes only: elsewhere it is empty, so
+# Kodi logs "Misplaced ]" / "Missing operand" for every row and the cards'
+# focus zoom never runs (kodi.log 2026-11-30 18:01:35, CoreELEC + AF3). Its
+# main term is put in its place - the "legacy" layout of the Dex Hub
+# interface (home_preferences.py: homeui_layout_mode -> dhs.home.layout).
+_DHS_LEGACY = '[String.IsEqual(Window(Home).Property(dhs.home.layout),legacy)]'
+
+PATCHES += [
+    {
+        'addon_id': 'plugin.video.dexhub',
+        'rel_path': os.path.join('resources', 'skins', _skin, '1080i', _xml),
+        'old': '',
+        'new': _DHS_LEGACY,
+        'already_patched_check': _DHS_LEGACY,
+        'fallback_pattern': re.escape('$EXP[dhs_legacy]'),
+        'fallback_repl': lambda _m: _DHS_LEGACY,
+        'count': 0,
+        'not_found_ok': True,
+        'description': 'DexHub %s/%s - $EXP[dhs_legacy] (skin.dexhub only) -> its layout condition' % (_skin, _xml),
+    }
+    for _skin in ('Default', 'skin.arctic.fuse.2', 'skin.arctic.fuse.3')
+    for _xml in ('dexhub_browse.xml', 'dexhub_browse_l.xml', 'dexhub_browse_xl.xml')
+]
+
+
 # ── DexHub: Without Skin (4.12.49, toggle 'dexhub_noskin') ──
 # Dex Hub 5.10.6xx opens its add-on icon as a "temporary skin session":
 # temporary_skin.enter() switches Kodi to skin.dexhub (installing it from

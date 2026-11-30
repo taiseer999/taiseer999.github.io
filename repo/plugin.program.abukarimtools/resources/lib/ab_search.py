@@ -1685,12 +1685,20 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         if not self.ready or self.session.closed:
             return
         with self.ui_lock:
+            t0 = time.time()
             self.rows = self._without_discs(merge(self.session))
+            t1 = time.time()
             self._status()
             self._sources()
             self.tick()
             self._chips()
+            t2 = time.time()
             self._rows()
+            t3 = time.time()
+        if t3 - t0 > 1.0:       # 4.12.87: where a slow refresh spends its time
+            _log('refresh %.1fs: merge %.1fs, heads %.1fs, cards %.1fs (%d rows, %d shown, %d built)'
+                 % (t3 - t0, t1 - t0, t2 - t1, t3 - t2, len(self.rows), len(self.shown),
+                    len(self._props_cache)), xbmc.LOGINFO)
         if not self._finished and self.session.done():
             self._finished = True
             self._focus_all()
@@ -2114,18 +2122,65 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         same add-ons, same running time) and reused by every later refresh -
         with 4000 streams Search All rebuilt every card each time an add-on
         answered (kodi.log 2026-11-19: "refresh ran 11.5s after the data arrived")."""
-        item = row['item']
-        ck = (id(item), tuple(k for k, _i in row['refs'][:4]), len(row['refs']), self.runtime)
-        props = self._props_cache.get(ck)
-        if props is None:
-            props = self._card_props(row)
-            self._props_cache[ck] = props
+        props = self._row_props(row)
         # offscreen: a new row, filled before addItems and never changed after
         li = xbmcgui.ListItem(props.get('lucent.title_full') or '', offscreen=True)
         li.setProperties(props)
         return li
 
+    def _row_props(self, row):
+        """4.12.87: the card in two parts. What depends on the release only
+        (badges, icons, title fit, stream details - the slow part) is built once
+        per release; what depends on the add-ons that found it (their tags, the
+        width left for the meta line, "found by N") is cheap and done per row.
+        The cache was keyed by the add-ons too, so each add-on that answered
+        rebuilt every card it shared with an earlier one - Umbrella, Fen Light
+        and Red Light share most releases (kodi.log 2026-11-30 18:02:52:
+        "refresh ran 8.8s after the data arrived", 1119 + 411 + 356 streams)."""
+        item = row['item']
+        bk = (id(item), self.runtime)
+        base = self._props_cache.get(bk)
+        if base is None:
+            base = self._card_props(row)
+            self._props_cache[bk] = base
+        ntags = min(len(row['refs']), 4)
+        props = dict(base['props'])
+        fits = base['fits']
+        meta = fits.get(ntags)
+        if meta is None:
+            meta = fits[ntags] = self._fit_meta(base, 680 - ntags * 74)   # 4.7.8: 22 px font
+        props['lucent.meta'] = meta
+        n = len(row['refs'])
+        if base['svc_count']:               # "in N add-ons" (a Usenet row names its indexer instead)
+            props['abs.sp_svc_sub'] = T(32214) % n
+        for i in range(4):
+            key = row['refs'][i][0] if i < n else ''
+            props['abs.tag_%d' % (i + 1)] = key
+            props['abs.tagtxt_%d' % (i + 1)] = self.tags.get(key, ('', ''))[1] if key else ''
+        return props
+
+    def _fit_meta(self, base, meta_px):
+        th = _theme()
+        meta = list(base['meta'])
+        if not th:
+            return '  ·  '.join(meta)
+        try:
+            # too long: drop the site first, then the service name, keep
+            # size and the bitrate estimate longest
+            for drop in base['drops']:
+                if len(meta) <= 1 or th._px('  ·  '.join(meta).upper()) <= meta_px:
+                    break
+                if drop in meta:
+                    meta.remove(drop)
+            while len(meta) > 1 and th._px('  ·  '.join(meta).upper()) > meta_px:
+                meta.pop()
+            return th._fit('  ·  '.join(meta), meta_px)
+        except Exception:
+            return '  ·  '.join(meta)
+
     def _card_props(self, row):
+        """The release-only part of a card: {'props', 'meta', 'drops', 'fits',
+        'svc_count'} (see _row_props)."""
         th = _theme()
         item, q = row['item'], row['q']
         provider = _provider(item)
@@ -2143,27 +2198,15 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             if part and part.upper() not in ('N/A', 'NA', 'NONE') and \
                     not any(part.upper() in m.upper() or m.upper() in part.upper() for m in meta):
                 meta.append(part)
-        ntags = min(len(row['refs']), 4)
-        meta_px = 680 - ntags * 74      # 4.7.8: 22 px font (was 610 - 70 per tag)
+        drops = (rate, site) if usenet and server else (rate,) if usenet else (site, provider, rate)
         title = _clean(item.get('display_name') or item.get('name'))
         props = {'lucent.quality': q, 'lucent.lowq': 'true' if q in ('CAM', 'SCR', 'TELE', 'HC') else '',
                  'lucent.uncached': '', 'lucent.res': '', 'lucent.icon': '',
                  'abs.svc': _service_code(provider), 'abs.svcicon': ''}
         if th:
             try:
-                # too long: drop the site first, then the service name, keep
-                # size and the bitrate estimate longest
-                for drop in ((rate, site) if usenet and server else (rate,) if usenet
-                             else (site, provider, rate)):
-                    if len(meta) <= 1 or th._px('  ·  '.join(meta).upper()) <= meta_px:
-                        break
-                    if drop in meta:
-                        meta.remove(drop)
-                while len(meta) > 1 and th._px('  ·  '.join(meta).upper()) > meta_px:
-                    meta.pop()
                 props['lucent.title'] = th._fit(title, _TITLE_PX)
                 props['lucent.title_full'] = title
-                props['lucent.meta'] = th._fit('  ·  '.join(meta), meta_px)
                 # 4.6.1: no resolution flags; service icon (AB Wizard
                 # artwork, lucent/providers) under the quality pill
                 icon = th._provider_icon(provider, site)
@@ -2176,11 +2219,12 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             except Exception:
                 found = []
         else:
-            props['lucent.title'], props['lucent.meta'], found = title, '  ·  '.join(meta), []
+            props['lucent.title'], found = title, []
             props['lucent.title_full'] = title
         # 4.8.25: details of this stream for the left-column tiles
         try:
-            props.update(_stream_specs(item, q, self._mbps(row), provider, len(row['refs']),
+            # n_addons 1: only abs.sp_svc_sub depends on it - set per row (_row_props)
+            props.update(_stream_specs(item, q, self._mbps(row), provider, 1,
                                        pack=bool(item.get('package') or item.get('pack'))))
             props.update(_spec_icons(props, th, provider))
         except Exception as e:
@@ -2195,11 +2239,8 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
                 props['lucent.badgepath_%d' % (n + 1)] = (MEDIA + 'lucent/flags/%s.png' % name) if name else ''
         dim = th.badge_diffuse() if th is not None and hasattr(th, 'badge_diffuse') else ('99FFFFFF', 'E6FFFFFF')
         props['lucent.badgedim'], props['lucent.badgelit'] = dim
-        for n in range(4):
-            key = row['refs'][n][0] if n < len(row['refs']) else ''
-            props['abs.tag_%d' % (n + 1)] = key
-            props['abs.tagtxt_%d' % (n + 1)] = self.tags.get(key, ('', ''))[1] if key else ''
-        return props
+        return {'props': props, 'meta': meta, 'drops': drops, 'fits': {},
+                'svc_count': props.get('abs.sp_svc_sub') == T(32214) % 1}
 
     # ---- input ----
     def onClick(self, cid):
