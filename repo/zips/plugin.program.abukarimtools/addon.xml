@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.program.abukarimtools"
        name="AB Tools"
-       version="4.12.93"
+       version="4.12.94"
        provider-name="Abukarim">
 
   <requires>
@@ -40,7 +40,7 @@
     <summary lang="ar_SA">أدوات أبوكريم - حزمة متكاملة لصيانة كودي وإدارة الواجهات</summary>
     <description lang="ar_SA">أدوات أبوكريم هي أداة شاملة لإدارة نظام كودي لديك. تجمع بين مثبّت الواجهات ومبدّل الواجهات، والنسخ الاحتياطي الكامل لبيانات المستخدم واستعادتها، ووصولاً سريعاً إلى معالج أبوكريم وأدوات الصيانة فيه (التنظيف الشامل وحذف الصور المصغّرة القديمة). كما تتضمّن أداة ترقيع مدمجة تُبقي الإضافات الشائعة (Seren وTinyPPI وArctic Fuse 3 وTMDbHelper وRedLight وغيرها) تعمل بشكل صحيح على CoreELEC وكودي، وتعيد تطبيق إصلاحاتها تلقائياً بعد تحديث تلك الإضافات. وتشمل أيضاً أدوات صيانة مفيدة مثل اختبار السرعة واختبار أداء المعالج وإعادة بناء قاعدة بيانات الإضافات.</description>
     <license>LicenseRef-ABTools (personal use only, no redistribution - see LICENSE.txt)</license>
-    <news>v4.12.93: A film started from a Java disc menu moves to the normal player - OSD, pause and stop work. v4.12.92: Disc Menu button works again on debrid discs. v4.12.91: Disc menus - the disc server runs as its own process (no minute-long stall after a stop), small disc files kept where they are served, a film started from the menu is no longer stopped. v4.12.90: Search All refreshes faster while results arrive; a disc menu that never starts returns to the movie after 90 s; no disc-server traceback in kodi.log. v4.12.89: Debrid disc menus - small disc files served from the box (faster Java menus), a menu that never starts returns to the movie, the film no longer stops after the menu. v4.12.88: AF3 Disc Menu button shows on disc .m2ts streams with a header after the link. v4.12.87: Search All refreshes faster while results arrive; Dex Hub focus zoom on AF3 (dhs_legacy fix). v4.12.86: Search All - disc image filter covers full Blu-ray folders; "Always hide disc images" kept for every search. v4.12.85: YouTube / Dex Hub tabs - choose quick opening or after 2 seconds.</news>
+    <news>v4.12.94: Disc menu opened again no longer asks "Resume?" (Yes hung the player). v4.12.93: A film started from a Java disc menu moves to the normal player - OSD, pause and stop work. v4.12.92: Disc Menu button works again on debrid discs. v4.12.91: Disc menus - the disc server runs as its own process (no minute-long stall after a stop), small disc files kept where they are served, a film started from the menu is no longer stopped. v4.12.90: Search All refreshes faster while results arrive; a disc menu that never starts returns to the movie after 90 s; no disc-server traceback in kodi.log. v4.12.89: Debrid disc menus - small disc files served from the box (faster Java menus), a menu that never starts returns to the movie, the film no longer stops after the menu. v4.12.88: AF3 Disc Menu button shows on disc .m2ts streams with a header after the link. v4.12.87: Search All refreshes faster while results arrive; Dex Hub focus zoom on AF3 (dhs_legacy fix). v4.12.86: Search All - disc image filter covers full Blu-ray folders; "Always hide disc images" kept for every search. v4.12.85: YouTube / Dex Hub tabs - choose quick opening or after 2 seconds.</news>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>

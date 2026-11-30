@@ -472,6 +472,39 @@ def _on_coreelec():
     return disc_stream.on_coreelec()
 
 
+# 4.12.94: Java discs keep a "Resume?" bookmark in BD-J persistent storage
+# when they are left; on the next menu, Yes hangs Kodi's Blu-ray player
+# (kodi.log 2026-11-30 19:34:30 -> 19:35:57: no picture, no new stream). The
+# place in the film is kept by AB Tools itself (Disc Menu button = back to
+# where you were), so the disc's own bookmark is cleared before each menu.
+_BDJ_STORES = ('special://userdata/cache/bluray/persistent/',
+               'special://masterprofile/cache/bluray/persistent/',
+               'special://envhome/.local/share/bluray/dvb.persistent.root/')
+
+
+def _forget_disc_resume():
+    import shutil
+    for store in _BDJ_STORES:
+        gone = []
+        root = xbmcvfs.translatePath(store)
+        try:
+            names = os.listdir(root)
+        except OSError:
+            continue
+        for n in names:
+            p = os.path.join(root, n)
+            try:
+                if os.path.isdir(p) and not os.path.islink(p):
+                    shutil.rmtree(p)
+                else:
+                    os.remove(p)
+                gone.append(n)
+            except OSError as e:
+                _log('BD-J storage %s: %s' % (p, e), xbmc.LOGWARNING)
+        if gone:
+            _log('disc bookmarks cleared in %s (%s)' % (root, ', '.join(gone)))
+
+
 def _to_menu(iso, playing=''):
     player = xbmc.Player()
     try:
@@ -497,6 +530,7 @@ def _to_menu(iso, playing=''):
             return
         path = disc['base'] + 'menu'
     xbmcgui.Window(_HOME).setProperty(_POS_PROP % _key(iso), '%.3f' % pos)
+    _forget_disc_resume()
     _log('to disc menu (left the main movie at %.0fs): %s' % (pos, path))
     xbmcgui.Dialog().notification(TITLE, T(32107), xbmcgui.NOTIFICATION_INFO, 2500)
     _play(path, _listitem(path))

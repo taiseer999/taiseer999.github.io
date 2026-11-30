@@ -1,3 +1,11 @@
+v4.12.94  (2026-11-30)
+- Disc menus: a Java disc opened a second time asked "Resume?" (its own
+  bookmark in BD-J persistent storage); Yes hung Kodi's Blu-ray player - no
+  picture until the 90 s watchdog (kodi.log 2026-11-30 19:34:30 ->
+  19:35:57). The disc's bookmarks are cleared before each menu; the place in
+  the film is kept by AB Tools (Disc Menu button in the menu = back to where
+  you were). kodi.log names the folder that was cleared.
+
 v4.12.93  (2026-11-30)
 - Disc menus: a film started from a Java (BD-J) menu played in Kodi's menu
   mode - the disc keeps a graphics layer, so OK / Back / arrows went to the
