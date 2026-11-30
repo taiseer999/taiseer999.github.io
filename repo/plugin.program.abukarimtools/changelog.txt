@@ -1,3 +1,13 @@
+v4.12.84  (2026-11-30)
+- Apply Patches: the results open in a text viewer, so a long list scrolls
+  (the OK dialog cut it off). Each line keeps the add-on's name in bold
+  (it was cut away, so the list read "Already patched - skipping." over and
+  over) and the marks are plain OK / X (the check marks showed as NO GLYPH
+  boxes in the skin's font). "Disabled:" lists only switches still offered.
+- "DexHub: Plugin Entry Fix (Kodi 22)" is no longer in "choose what to
+  patch": the fix is always on now (Dex Hub's screensaver entry stays off).
+- Mods > Tabs: the "DPlex tab on/off" switch is removed.
+
 v4.12.83  (2026-11-30)
 - New Mods > Tabs switch "Dex Hub: DexWorld Tab": the DexWorld tab of
   skin.dexhub's bar inside the Dex Hub interface on other skins (Arctic

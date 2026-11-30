@@ -73,7 +73,7 @@ CATEGORIES = [
 
 # 4.9.3: groups inside a category - key: (label id, description id, entries)
 GROUPS = {
-    'grp_tabs':   (32277, 32281, [('dplex_toggle', 30010), ('korean_toggle', 30011),
+    'grp_tabs':   (32277, 32281, [('korean_toggle', 30011),   # 4.12.84: DPlex switch removed
                                   ('youtube_tab', 32403), ('dexhub_tab', 32411),     # 4.12.81
                                   ('dexhub_dexworld', 32414)]),                 # 4.12.83
     'grp_af3':    (32278, 32282, [('af3_flagstyle', 32230),

@@ -4625,7 +4625,7 @@ PATCHES += [
     {
         'addon_id': 'plugin.video.dexhub',
         'rel_path': 'addon.xml',
-        'toggle': 'dexhub_entry',
+        # 4.12.84: always on - no longer listed in "choose what to patch"
         'old': _DEXHUB_SS_STOCK,
         'new': _DEXHUB_SS_OFF,
         'already_patched_check': 'ABK dexhub-ss-off',
@@ -5866,7 +5866,6 @@ TOGGLE_GROUPS = [
     ('a4ksubs_quiet',    'a4kSubtitles: Hide Account/API-Key Nags'),
     ('af3_subtools',     'AF3: Subtitle Buttons (DexSubtitles Sync & Cycler)'),
     ('af3_substyle',     'AF3: Subtitle Look Button (Dex Hub look: font, size, colour, delay, sync...)'),
-    ('dexhub_entry',     'DexHub: Plugin Entry Fix (Kodi 22)'),
     ('dexhub_noskin',    'DexHub: Without Skin (opens in the skin in use, no skin.dexhub)'),
     # 4.8.17: no patch entries - the state of the Toggles menu switch
     # "AF3: Classic OSD Flags" (af3_classicflags_toggle.py); listed so the
@@ -7356,10 +7355,14 @@ def run(group=None, addon_ids=None):
 
     succeeded, failed, _changed, results = apply_set(group, addon_ids=addon_ids)
 
+    # 4.12.84: the add-on's name stays on each line (it was cut, so the list
+    # read "Already patched - skipping." over and over), plain marks the skin
+    # fonts have (the check marks showed as NO GLYPH boxes)
     lines = []
     for ok, msg in results:
-        icon    = '[COLOR lime]\u2714[/COLOR]' if ok else '[COLOR red]\u2718[/COLOR]'
-        display = re.sub(r'^\[.*?\]\s*', '', msg)
+        icon = '[COLOR lime]OK[/COLOR]' if ok else '[COLOR red]X[/COLOR]'
+        m = re.match(r'^\[(.*?)\]\s*(.*)$', msg, re.S)
+        display = ('[B]%s[/B]  %s' % (m.group(1), m.group(2))) if m else msg
         lines.append('%s  %s' % (icon, display))
 
     disabled = _load_disabled()
@@ -7367,9 +7370,11 @@ def run(group=None, addon_ids=None):
     summary += '[CR][CR]%d succeeded,  %d failed.' % (succeeded, failed)
     if disabled:
         labels = dict(_toggle_groups())
-        off = ', '.join(labels.get(t, t) for t in sorted(disabled))
-        summary += '[CR]Disabled: %s' % off
+        off = ', '.join(labels[t] for t in sorted(disabled) if t in labels)
+        if off:
+            summary += '[CR]Disabled: %s' % off
 
-    DIALOG.ok(ADDON_NAME, summary)
+    # 4.12.84: a text viewer, so a long list scrolls (DIALOG.ok cut it off)
+    DIALOG.textviewer(ADDON_NAME, summary)
     reload_skin_if_pending()
 
