@@ -4,7 +4,7 @@ zip="url.to.wizard"
 
 
 name="Build your setup - ابني البيلد كما تشاء"
-version="3.0"
+version="3.1"
 url="https://abukarimbuilds.tashouri.workers.dev/download.aspx?file=L%2BjGfKh9Dx4zv0no%2BFewwNtL1v3vbr8WSDL%2BUIpUkYAzVioYp3jQ%2BF2UYKdEtjvj&expiry=AJVOWczXUpBRZxWif9ozMQ%3D%3D&mac=8d55a9cf5910511249dccd970e4edd041a87bfa8872e6020167fa68460c6fe98"
 minor="http://"
 gui="https://abukarimbuilds.tashouri.workers.dev/download.aspx?file=xgHQ7zQhgyHoApSg61bkMq0FUUS4pzPq%2F5w7CIdXCi0gskxdPVjoJjuzNiE4%2Fha6&expiry=DVSrkYsKrufmfBI6aXzJYg%3D%3D&mac=a58726ac49320823e82db43b59667096696a45914005127cea4fca7979575cbd"
