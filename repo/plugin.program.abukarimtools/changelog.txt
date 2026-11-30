@@ -1,3 +1,14 @@
+v4.12.93  (2026-11-30)
+- Disc menus: a film started from a Java (BD-J) menu played in Kodi's menu
+  mode - the disc keeps a graphics layer, so OK / Back / arrows went to the
+  disc and the OSD, pause and stop could not be reached (kodi.log
+  2026-11-30 19:23:49). Once a film-length title (40 min or more) has run
+  for a few seconds, it moves to the normal player at the same place, with a
+  notice; the Disc Menu button in the OSD opens the menu again.
+- Back to the normal player picks the playlist as long as the title that was
+  playing (the menu's film can be another playlist than the disc's longest:
+  John Wick 4 plays 00800, the longest is 00003).
+
 v4.12.92  (2026-11-30)
 - Disc Menu button: "the disc image could not be read from this link" on
   every debrid disc - 4.12.91 lost the disc list's cache variable

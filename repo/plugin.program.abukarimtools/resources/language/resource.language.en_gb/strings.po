@@ -3824,3 +3824,7 @@ msgctxt "#32424"
 msgid "The disc menu did not start - back to the movie"
 msgstr ""
 
+msgctxt "#32425"
+msgid "The film started - normal player, the OSD works again"
+msgstr ""
+

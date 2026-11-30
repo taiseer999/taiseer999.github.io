@@ -26,6 +26,7 @@ import hashlib
 import os
 import stat
 import time
+import urllib.request
 from urllib.parse import unquote
 
 import xbmc
@@ -235,6 +236,7 @@ def _menu_watch(iso, playing, path, started):
             prev = t
             if moving >= 2:
                 _log('disc menu running after %.0fs' % (time.time() - started))
+                _film_handover(iso, playing, path, player, mon)
                 return
         if mon.abortRequested():
             return
@@ -248,6 +250,60 @@ def _menu_watch(iso, playing, path, started):
         _to_normal(iso, playing)
     finally:
         del mon
+
+
+def _film_handover(iso, playing, path, player, mon):
+    """4.12.93: the film started from a Java (BD-J) menu plays in Kodi's menu
+    mode - the disc keeps a graphics layer, Kodi thinks the menu is still on
+    and sends OK / Back / arrows to the disc: no OSD, no pause, no stop
+    (kodi.log 2026-11-30 19:23:49). Once a film-length title runs, it goes to
+    the normal player at the same place - same title, full OSD; the Disc Menu
+    button there opens the menu again."""
+    moving, prev = 0, None
+    while not mon.abortRequested():
+        if mon.waitForAbort(2):
+            return
+        try:
+            if not player.isPlayingVideo():
+                return
+            now_path = player.getPlayingFile()
+            t, total = player.getTime(), player.getTotalTime()
+        except Exception:
+            return
+        if now_path != path:
+            return                              # something else plays now
+        if total >= _MAIN_MIN and prev is not None and 0.5 <= t - prev <= 10:
+            moving += 1
+        else:
+            moving = 0
+        prev = t
+        if moving >= 3:
+            _log('film from the disc menu (%.0f of %.0f min) - to the normal player for the OSD'
+                 % (t / 60.0, total / 60.0))
+            xbmcgui.Dialog().notification(TITLE, T(32425), xbmcgui.NOTIFICATION_INFO, 4000)
+            _to_normal(iso, playing, total)
+            return
+
+
+def _title_by_length(disc, total):
+    """The disc's playlist as long as the title that plays (within 3 s), or ''."""
+    try:
+        from resources.lib import disc_stream
+        number = disc_stream.port()
+        info = disc_stream.disc_for(disc.get('key') or '') or {}
+        names = [k.rsplit('/', 1)[-1] for k, v in (info.get('files') or {}).items()
+                 if k.lower().startswith('bdmv/playlist/') and k.lower().endswith('.mpls') and not v.get('dir')]
+        best = ('', 3.0)
+        for n in names:
+            url = 'http://127.0.0.1:%d/abkdisc/%s/BDMV/PLAYLIST/%s' % (number, disc['key'], n)
+            with urllib.request.urlopen(url, timeout=10) as r:
+                secs = disc_stream.playlist_seconds(r.read())
+            if abs(secs - total) < best[1]:
+                best = (n, abs(secs - total))
+        return best[0]
+    except Exception as e:
+        _log('title by length: %s' % e, xbmc.LOGWARNING)
+        return ''
 
 
 def _busy(on):
@@ -447,7 +503,7 @@ def _to_menu(iso, playing=''):
     _menu_watch(iso, playing, path, time.time())
 
 
-def _to_normal(iso, playing=''):
+def _to_normal(iso, playing='', title_len=0.0):
     player = xbmc.Player()
     win = xbmcgui.Window(_HOME)
     key = _POS_PROP % _key(iso)
@@ -475,7 +531,13 @@ def _to_normal(iso, playing=''):
             _busy(False)
     else:
         disc = _served(iso, playing)
-        path = (disc['base'] + 'BDMV/PLAYLIST/' + disc['main']) if disc and disc.get('main') else ''
+        # 4.12.93: the film the menu started may be another playlist than the
+        # disc's longest one (John Wick 4: menu plays 00800, longest is 00003)
+        name = _title_by_length(disc, title_len) if disc and title_len else ''
+        if name:
+            _log('title of %.0f min: %s' % (title_len / 60.0, name))
+        name = name or (disc.get('main') if disc else '')
+        path = (disc['base'] + 'BDMV/PLAYLIST/' + name) if name else ''
         if not path and iso.startswith('debrid:'):
             xbmcgui.Dialog().notification(TITLE, T(32109), xbmcgui.NOTIFICATION_WARNING, 4000)
             return
