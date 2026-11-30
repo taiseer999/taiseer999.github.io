@@ -1,3 +1,9 @@
+v4.12.85  (2026-11-30)
+- AF3 add-on tabs (YouTube 1975 / Dex Hub 1976): how they open, one setting
+  for both, in either tab's dialog (Mods > Tabs): "Opening: quick" (0.35 s
+  on the tab, as before) or "Opening: after 2 seconds" - passing over a tab
+  to the next one then opens nothing. addon_tabs.json "delay": quick | wait.
+
 v4.12.84  (2026-11-30)
 - Apply Patches: the results open in a text viewer, so a long list scrolls
   (the OK dialog cut it off). Each line keeps the add-on's name in bold

@@ -43,7 +43,9 @@ stayed empty and each widget load ended in ReplaceWindow(Home) - kodi.log
    add-on's interface; leaving it with Back returns to the tab you came from.
    Edge-triggered - it opens once per arrival, never on its own return.
 
-Saved to addon_data addon_tabs.json {"youtube": true, "dexhub": false}.
+Saved to addon_data addon_tabs.json {"youtube": true, "dexhub": false,
+"delay": "quick" | "wait"} - quick opens after 0.35 s on the tab, wait after
+2 s (so passing over a tab to the next one opens nothing); both tabs.
 """
 import hashlib
 import json
@@ -112,7 +114,9 @@ THE_HUB = '1109'
 WINDOW_HOME = 10000
 PY_FIRST, PY_LAST = 13000, 13099          # Kodi's python window ids
 POLL = 0.15
-SETTLE = 0.35
+SETTLE = 0.35                              # "quick": on the tab this long, then open
+SETTLE_WAIT = 2.0                          # "wait": 4.12.85, both tabs
+DELAYS = ('quick', 'wait')
 
 _WORKER = {'thread': None}
 _LOCK = threading.Lock()
@@ -148,9 +152,20 @@ def load_config():
         if isinstance(data, dict):
             for a in ORDER:
                 cfg[a] = bool(data.get(a))
+            if data.get('delay') in DELAYS:
+                cfg['delay'] = data['delay']
     except Exception:
         pass
+    cfg.setdefault('delay', 'quick')
     return cfg
+
+
+def _any_on(cfg):
+    return any(cfg.get(a) for a in ORDER)
+
+
+def settle_time(cfg):
+    return SETTLE_WAIT if cfg.get('delay') == 'wait' else SETTLE
 
 
 def _save_config(cfg):
@@ -610,7 +625,7 @@ def sync(cfg=None, rebuild=True):
     """Make skin + menu match the config. Returns (ok, message)."""
     cfg = cfg or load_config()
     wrote = False
-    if any(cfg.values()):
+    if _any_on(cfg):
         ok, msg, w = skin_apply()
         if not ok:
             return False, msg
@@ -620,7 +635,7 @@ def sync(cfg=None, rebuild=True):
     except PatchError as e:
         return False, str(e)
     wrote = bool(_drop_dead_widgets()) or wrote
-    if not any(cfg.values()) and skin_status() == 'in':
+    if not _any_on(cfg) and skin_status() == 'in':
         wrote = bool(skin_revert()) or wrote
     _skin_strings(cfg)
     if wrote and rebuild:
@@ -636,7 +651,7 @@ def ensure():
         if app and not cfg.get(app):
             cfg[app] = True
             _save_config(cfg)
-        if not any(cfg.values()):
+        if not _any_on(cfg):
             return False
         ok, msg = sync(cfg)
         _log('boot: %s' % msg, xbmc.LOGINFO if ok else xbmc.LOGWARNING)
@@ -650,7 +665,7 @@ def patcher_entry():
     """For patcher.apply_set: after an AF3 update, the hubs back in the skin
     (only while a tab is on). (ok, msg, wrote)."""
     cfg = load_config()
-    if not any(cfg.values()):
+    if not _any_on(cfg):
         return True, '[%s] add-on tabs off - nothing to do.' % AF3_ID, False
     return skin_apply()
 
@@ -673,9 +688,19 @@ def run(app):
         return
     cfg = load_config()
     from resources.lib import toggle_ui
-    rows = [toggle_ui.item(T(32407) % name, True, ''), toggle_ui.item(T(32408) % name, False, '')]
+    # 4.12.85: rows 2/3 - how the tab opens; one setting for both tabs
+    wait = cfg['delay'] == 'wait'
+    rows = [toggle_ui.item(T(32407) % name, True, ''), toggle_ui.item(T(32408) % name, False, ''),
+            toggle_ui.item(T(32418), not wait, T(32420)), toggle_ui.item(T(32419), wait, T(32420))]
     choice = dialog.select(T(a['label_id']), rows, preselect=1 if cfg[app] else 0, useDetails=True)
     if choice < 0:
+        return
+    if choice >= 2:
+        cfg['delay'] = DELAYS[choice - 2]
+        _save_config(cfg)
+        _log('tabs open: %s (%.2fs)' % (cfg['delay'], settle_time(cfg)))
+        dialog.notification(TITLE, T(32418 if cfg['delay'] == 'quick' else 32419),
+                            xbmcgui.NOTIFICATION_INFO, 2500)
         return
     want = choice == 0
     if want == cfg[app] and not want:
@@ -745,7 +770,7 @@ def _run(monitor):
         now = time.time()
         if now - cfg_at > 1.0:
             cfg, cfg_at = load_config(), now
-        if not any(cfg.values()) or xbmc.getSkinDir() != AF3_ID:
+        if not _any_on(cfg) or xbmc.getSkinDir() != AF3_ID:
             state = 'idle'
             if monitor.waitForAbort(1.0):
                 break
@@ -762,7 +787,7 @@ def _run(monitor):
         if state == 'settle':
             if cur != target:
                 state = 'idle'
-            elif now - since >= SETTLE and not _modal():
+            elif now - since >= settle_time(cfg) and not _modal():
                 if installed(app):
                     _log('tab %s reached - opening %s' % (APPS[app]['window'], APPS[app]['addon']))
                     xbmc.executebuiltin(APPS[app]['launch'])

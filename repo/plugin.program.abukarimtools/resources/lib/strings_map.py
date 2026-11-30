@@ -1231,4 +1231,8 @@ STRINGS = {
     32415: ('Adds the DexWorld tab of the Dex Hub skin to the Dex Hub interface top bar on other skins (Arctic Fuse 3 ...).', 'يضيف تبويب DexWorld الموجود في سكين Dex Hub إلى الشريط العلوي لواجهة Dex Hub على السكينات الأخرى (Arctic Fuse 3 ...).'),
     32416: ('The DexWorld tab could not be added:[CR]%s', 'تعذّرت إضافة تبويب DexWorld:[CR]%s'),
     32417: ('DexWorld tab added - it shows the next time Dex Hub opens', 'أُضيف تبويب DexWorld - يظهر في المرة القادمة التي تفتح فيها Dex Hub'),
+    # ---- 4.12.85: add-on tabs - how they open (addon_tabs.py) ----
+    32418: ('Opening: quick', 'الفتح: سريع'),
+    32419: ('Opening: after 2 seconds', 'الفتح: بعد ثانيتين'),
+    32420: ('For both tabs, YouTube and Dex Hub', 'للتبويبين معًا: يوتيوب وDex Hub'),
 }

@@ -3796,3 +3796,15 @@ msgctxt "#32417"
 msgid "DexWorld tab added - it shows the next time Dex Hub opens"
 msgstr "أُضيف تبويب DexWorld - يظهر في المرة القادمة التي تفتح فيها Dex Hub"
 
+msgctxt "#32418"
+msgid "Opening: quick"
+msgstr "الفتح: سريع"
+
+msgctxt "#32419"
+msgid "Opening: after 2 seconds"
+msgstr "الفتح: بعد ثانيتين"
+
+msgctxt "#32420"
+msgid "For both tabs, YouTube and Dex Hub"
+msgstr "للتبويبين معًا: يوتيوب وDex Hub"
+
