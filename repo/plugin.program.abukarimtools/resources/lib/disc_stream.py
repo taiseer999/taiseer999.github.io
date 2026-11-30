@@ -707,7 +707,14 @@ def _explain_disc_button(path):
     parts = {'toggle on': cond('Skin.HasSetting(abk.discmenu)'),
              'disc pick': bool(_home().getProperty('abk.disc.pick')),
              'iso path': '.iso' in low,
-             'skin buttons v5': _skin_has_buttons()}
+             'skin buttons v6': _skin_has_buttons()}
+    # 4.12.87: and what the skin itself makes of its condition - the line
+    # said yes while the skin hid the button (a header after the .m2ts)
+    try:
+        from resources.lib.patcher import _AF3_DISCMENU_VIS
+        parts['skin shows it'] = cond(_AF3_DISCMENU_VIS)
+    except Exception:
+        pass
     _log('Disc Menu button for %s: %s' % (low.rsplit('/', 1)[-1][:60],
                                          ', '.join('%s=%s' % kv for kv in parts.items())))
 
@@ -716,7 +723,7 @@ def _skin_has_buttons():
     try:
         p = xbmcvfs.translatePath('special://skin/1080i/VideoOSD.xml')
         with open(p, 'r', encoding='utf-8') as f:
-            return '<!-- ABUKARIM: AF3 disc menu buttons v5 -->' in f.read()
+            return '<!-- ABUKARIM: AF3 disc menu buttons v6 -->' in f.read()
     except Exception:
         return None
 
