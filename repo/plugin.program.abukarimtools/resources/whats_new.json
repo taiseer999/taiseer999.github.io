@@ -2,21 +2,21 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "4.12.90",
+   "v": "4.12.91",
    "from": "4.12.81",
    "en": [
     "Arctic Fuse 3 takes tabs of its own: AF3: YouTube Tab and AF3: Dex Hub Tab (Mods > Tabs) open the add-on's full interface, Back returns to the previous tab; choose quick opening or after 2 seconds.",
     "Dex Hub: DexWorld Tab (Mods > Tabs) adds the DexWorld tab inside the Dex Hub interface; Dex Hub focus zoom works on Arctic Fuse 3.",
     "Patch results scroll and name each add-on.",
     "Search All: refreshes faster while results arrive; the disc image filter covers full Blu-ray folders and can be kept for every search.",
-    "Disc menus from debrid: the Disc Menu button shows on disc streams, Java menus open faster, a menu that never starts returns to the movie, and the film no longer stops after the menu."
+    "Disc menus from debrid: the Disc Menu button shows on disc streams, Java menus open faster, the disc server runs on its own so Kodi no longer stands still after a stop, a menu that never starts returns to the movie, and a film started from the menu keeps playing."
    ],
    "ar": [
     "يقبل Arctic Fuse 3 تبويبات خاصة به: تبويب يوتيوب وتبويب Dex Hub (التعديلات > التبويبات) يفتحان الواجهة الكاملة للإضافة، ويعيدك زر الرجوع إلى التبويب السابق؛ مع خيار الفتح السريع أو بعد ثانيتين.",
     "Dex Hub: يضيف تبويب DexWorld (التعديلات > التبويبات) تبويب DexWorld داخل واجهة Dex Hub؛ ويعمل تكبير التركيز في Dex Hub على Arctic Fuse 3.",
     "صارت نتائج التصحيحات قابلة للتمرير وتذكر اسم كل إضافة.",
     "البحث في كل المصادر: يُحدَّث أسرع أثناء وصول النتائج؛ ويشمل مرشح صور الأقراص مجلدات Blu-ray الكاملة، ويمكن إبقاؤه لكل بحث.",
-    "قوائم الأقراص من خدمات الديبريد: يظهر زر قائمة القرص على بثّ الأقراص، وتفتح قوائم Java أسرع، وتعود القائمة التي لا تبدأ إلى الفيلم، ولم يعد الفيلم يتوقف بعد القائمة."
+    "قوائم الأقراص من خدمات الديبريد: يظهر زر قائمة القرص على بثّ الأقراص، وتفتح قوائم Java أسرع، ويعمل خادم الأقراص مستقلًا فلا يتوقف Kodi بعد الإيقاف، وتعود القائمة التي لا تبدأ إلى الفيلم، ويستمر الفيلم الذي يبدأ من القائمة."
    ]
   },
   {

@@ -204,9 +204,13 @@ _MENU_WAIT = 90                       # 4.12.90: was 120
 
 
 def _menu_watch(iso, playing, path, started):
+    """4.12.90: "running" = the play time moves on in two samples in a row.
+    4.12.89 compared with the FIRST time read - the film left at 515 s, then
+    the menu at 0 s: never "1 s later" - and stopped a film started from the
+    menu 45 s into it (kodi.log 2026-11-30 18:54:43 -> 18:55:28)."""
     player = xbmc.Player()
     mon = xbmc.Monitor()
-    first = None
+    prev, moving, idle = None, 0, 0
     try:
         while not mon.abortRequested() and time.time() - started < _MENU_WAIT:
             if mon.waitForAbort(2):
@@ -217,16 +221,21 @@ def _menu_watch(iso, playing, path, started):
                 now_path = ''
             if now_path and now_path != path and 'bluray://' not in now_path:
                 return                          # something else plays now
+            idle = 0 if now_path else idle + 1
+            if idle >= 3:
+                return                          # stopped (by the user) - leave it so
             try:
                 t = player.getTime() if player.isPlayingVideo() else None
             except Exception:
                 t = None
-            if t is not None:
-                if first is None:
-                    first = t
-                elif t - first >= 1.0:
-                    _log('disc menu running after %.0fs' % (time.time() - started))
-                    return
+            if t is not None and prev is not None and 0.5 <= t - prev <= 10:
+                moving += 1
+            else:
+                moving = 0
+            prev = t
+            if moving >= 2:
+                _log('disc menu running after %.0fs' % (time.time() - started))
+                return
         if mon.abortRequested():
             return
         _log('disc menu did not start in %ds - back to the movie' % _MENU_WAIT, xbmc.LOGWARNING)

@@ -37,7 +37,6 @@ Kodi's own Settings > Player > Discs > "Blu-ray playback mode" = Play main
 movie is followed everywhere.
 """
 import hashlib
-import html
 import json
 import os
 import re
@@ -68,106 +67,25 @@ _MAIN_TITLE = 2                               # Kodi disc.playback: Play main mo
 _lock = threading.Lock()
 _server = [None]
 
-# 4.12.89: the small files of a debrid disc (Java JARs, .bdmv, playlists,
-# clip info, fonts, pictures) are fetched once and served from here; only
-# the video streams (.m2ts / .ssif) stay a redirect to the debrid link.
-# A Java (BD-J) menu reads its JARs in many small random reads - each one a
-# new request to the debrid CDN through a 302 - and the menu took ~50 s to
-# show (kodi.log 2026-11-30 18:34:00 -> 18:34:49, John Wick 4 UHD, PM).
-_SMALL_MAX = 24 << 20                          # one file
-_SMALL_TOTAL = 160 << 20                       # all discs together
-_SMALL_STREAM = ('.m2ts', '.ssif', '.mts')
-_small = {}                                    # (disc key, rel) -> bytes
-_small_busy = {}                               # (disc key, rel) -> Event while fetching
-_small_lock = threading.Lock()
 
 
-def _small_ok(rel, entry):
-    size = int(entry.get('size') or 0)
-    return 0 < size <= _SMALL_MAX and not rel.lower().endswith(_SMALL_STREAM)
-
-
-def _small_url(disc, entry):
-    url = entry.get('url') or ''
-    if not url:
-        from resources.lib import disc_debrid
-        url = entry['url'] = disc_debrid.resolve(disc.get('svc'), entry.get('ref'))
-    return url
-
-
-def small_bytes(key, disc, rel, entry, wait=45):
-    """The whole small file, fetched once (other askers wait for that fetch).
-    None when it cannot be had - the caller redirects instead."""
-    ck = (key, rel)
-    with _small_lock:
-        data = _small.get(ck)
-        if data is not None:
-            return data
-        ev = _small_busy.get(ck)
-        mine = ev is None
-        if mine:
-            ev = _small_busy[ck] = threading.Event()
-    if not mine:
-        ev.wait(wait)
-        return _small.get(ck)
+def prefetch(key, tokens=None):
+    """Right after a debrid disc is listed: the disc server fetches its small
+    files (JARs, .bdmv, playlists, fonts, pictures), several at a time, and
+    keeps them (4.12.90: in the server itself - 4.12.89 kept them in the
+    script that listed the disc, where the server could not see them)."""
+    number = port()
+    if not number:
+        return False
+    body = json.dumps({'key': key, 'tokens': tokens or {}}).encode('utf-8')
     try:
-        url = _small_url(disc, entry)
-        req = urllib.request.Request(url, headers={'User-Agent': 'Kodi'})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = r.read(_SMALL_MAX + 1)
-        if len(data) > _SMALL_MAX:
-            return None
-        with _small_lock:
-            total = sum(len(v) for v in _small.values())
-            while _small and total + len(data) > _SMALL_TOTAL:
-                old = next(iter(_small))               # oldest first
-                total -= len(_small.pop(old))
-            _small[ck] = data
-        return data
+        req = urllib.request.Request('http://%s:%d/abkctl/prefetch' % (HOST, number), data=body,
+                                     headers={'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return r.status == 200
     except Exception as e:
-        _log('small file %s: %s' % (rel, e), xbmc.LOGWARNING)
-        return None
-    finally:
-        with _small_lock:
-            _small_busy.pop(ck, None)
-        ev.set()
-
-
-def prefetch(key, workers=4):
-    """Right after a debrid disc is listed: its small files, several at a
-    time, so Kodi / Java read them from here at once."""
-    disc = disc_for(key)
-    if not disc:
-        return
-    files = disc.get('files') or {}
-    todo = sorted((rel for rel, e in files.items() if not e.get('dir') and _small_ok(rel, e)),
-                  key=lambda r: (0 if r.lower().endswith(('.bdmv', '.mpls', '.clpi', '.bdjo')) else 1,
-                                 int(files[r].get('size') or 0)))
-    if not todo:
-        return
-    lock = threading.Lock()
-    started = time.time()
-
-    def work():
-        while True:
-            with lock:
-                if not todo:
-                    return
-                rel = todo.pop(0)
-            small_bytes(key, disc, rel, files[rel])
-
-    count = len(todo)
-    threads = [threading.Thread(target=work, name='abk-disc-prefetch', daemon=True) for _ in range(workers)]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join(180)
-    with _small_lock:
-        have = sum(1 for (k, _r) in _small if k == key)
-        size = sum(len(v) for (k, _r), v in _small.items() if k == key)
-    _log('debrid disc %s: %d of %d small files ready here (%.1f MB) in %.1fs'
-         % (key, have, count, size / 1048576.0, time.time() - started))
-_registry = {'mtime': -1, 'data': {}}
+        _log('prefetch not started: %s' % e, xbmc.LOGWARNING)
+        return False
 
 
 def _log(msg, level=xbmc.LOGINFO):
@@ -471,168 +389,122 @@ def udf_path(link):
 
 # ───────────────────────── the server ─────────────────────────
 
-def _handler():
-    from http.server import BaseHTTPRequestHandler
+# 4.12.90: the server itself is disc_server.py, run as its own python3
+# process (inside Kodi only when the system has no python3) - see there why.
 
-    class Handler(BaseHTTPRequestHandler):
-        protocol_version = 'HTTP/1.1'
+def _python():
+    import shutil
+    import subprocess
+    import sys
+    if sys.platform == 'darwin':
+        cands = ['/opt/homebrew/bin/python3', '/usr/local/bin/python3',
+                 '/Library/Developer/CommandLineTools/usr/bin/python3']
+    else:
+        cands = ['/usr/bin/python3', '/usr/local/bin/python3', shutil.which('python3') or '']
+    for c in cands:
+        if not c or not os.path.isfile(c) or not os.access(c, os.X_OK):
+            continue
+        try:
+            out = subprocess.run([c, '-I', '-c', 'import ssl, http.server, json; print(1)'],
+                                 capture_output=True, timeout=20)
+            if out.returncode == 0 and out.stdout.strip() == b'1':
+                return c
+        except Exception:
+            continue
+    return ''
 
-        def log_message(self, *args):
+
+class _External(object):
+    def __init__(self, proc):
+        self.proc = proc
+
+    def stop(self):
+        try:
+            self.proc.terminate()
+            self.proc.wait(5)
+        except Exception:
+            try:
+                self.proc.kill()
+            except Exception:
+                pass
+
+
+class _Inside(object):
+    def __init__(self, srv):
+        self.srv = srv
+
+    def stop(self):
+        try:
+            self.srv.shutdown()
+            self.srv.server_close()
+        except Exception:
             pass
 
-        def do_HEAD(self):
-            self._serve(True)
 
-        def do_GET(self):
-            self._serve(False)
+def _start_external():
+    import subprocess
+    py = _python()
+    if not py:
+        return 0
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'disc_server.py')
+    proc = subprocess.Popen([py, '-I', script, '--serve', _data_file()], stdin=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            env=dict(os.environ, PYTHONUNBUFFERED='1'), close_fds=True)
+    first = {}
 
-        def _plain(self, code, body=b'', ctype='text/html; charset=utf-8', head=False):
-            self.send_response(code)
-            self.send_header('Content-Type', ctype)
-            self.send_header('Content-Length', str(len(body)))
-            self.end_headers()
-            if body and not head:
-                self.wfile.write(body)
-
-        def _serve(self, head):
-            parts = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/').split('/', 2)
-            if len(parts) < 2 or parts[0] != PATH_MARK:
-                return self._plain(404, head=head)
-            disc = disc_for(parts[1])
-            if not disc:
-                return self._plain(404, head=head)
-            files = disc.get('files') or {}
-            name = parts[2] if len(parts) > 2 else ''
-            entry = files.get(name)
-            if entry is None:                               # Kodi may change the case
-                for k, v in files.items():
-                    if k.lower() == name.lower():
-                        name, entry = k, v
-                        break
-            if entry is not None and not entry.get('dir'):
-                if disc.get('kind') == 'debrid':
-                    if _small_ok(name, entry):          # 4.12.89: served from here
-                        data = small_bytes(parts[1], disc, name, entry)
-                        if data is not None:
-                            return self._file(disc, {'size': len(data), 'raw': data}, head)
-                    return self._redirect(disc, entry, head)
-                return self._file(disc, entry, head)
-            prefix = name if not name or name.endswith('/') else name + '/'
-            kids = set()
-            for k in files:
-                if k.startswith(prefix) and k != prefix:
-                    rest = k[len(prefix):]
-                    kids.add(rest.split('/', 1)[0] + ('/' if '/' in rest else ''))
-            if not kids:
-                return self._plain(404, head=head)
-            page = ('<html><head><title>Index of /%s</title></head><body><pre>\n' % html.escape(prefix)
-                    + ''.join('<a href="%s">%s</a>\n' % (urllib.parse.quote(k), html.escape(k))
-                              for k in sorted(kids))
-                    + '</pre></body></html>\n').encode('utf-8')
-            return self._plain(200, page, head=head)
-
-        def _redirect(self, disc, entry, head):
-            url = entry.get('url') or ''
-            if not url:
+    def reader():
+        for raw in proc.stdout:
+            line = raw.decode('utf-8', 'replace').rstrip('\n')
+            if line.startswith('PORT '):
+                first['port'] = int(line[5:])
+            elif line.startswith('LOG '):
                 try:
-                    from resources.lib import disc_debrid
-                    url = disc_debrid.resolve(disc.get('svc'), entry.get('ref'))
-                except Exception as e:
-                    _log('debrid link: %s' % e, xbmc.LOGWARNING)
-                    return self._plain(502, head=head)
-            self.send_response(302)
-            self.send_header('Location', url)
-            self.send_header('Content-Length', '0')
-            self.end_headers()
-
-        def _file(self, disc, entry, head):
-            size = int(entry.get('size') or 0)
-            first, last, partial = 0, size - 1, False
-            want = str(self.headers.get('Range') or '').strip()
-            if want.startswith('bytes=') and ',' not in want:
-                lo, _d, hi = want[6:].partition('-')
-                try:
-                    if lo.strip():
-                        first = int(lo)
-                        last = min(int(hi), size - 1) if hi.strip() else size - 1
-                    elif hi.strip():
-                        first, last = max(0, size - int(hi)), size - 1
-                    partial = True
+                    lvl, msg = line[4:].split(' ', 1)
+                    xbmc.log(msg, int(lvl))
                 except ValueError:
-                    first, last, partial = 0, size - 1, False
-            if size and first > last:
-                self.send_response(416)
-                self.send_header('Content-Range', 'bytes */%d' % size)
-                self.send_header('Content-Length', '0')
-                self.end_headers()
-                return
-            self.send_response(206 if partial else 200)
-            self.send_header('Content-Type', 'application/octet-stream')
-            self.send_header('Accept-Ranges', 'bytes')
-            self.send_header('Content-Length', str(max(0, last - first + 1)))
-            if partial:
-                self.send_header('Content-Range', 'bytes %d-%d/%d' % (first, last, size))
-            self.end_headers()
-            if head or size <= 0:
-                return
-            if entry.get('raw') is not None:
-                try:
-                    self.wfile.write(entry['raw'][first:last + 1])
-                except (BrokenPipeError, ConnectionResetError):
-                    pass
-                return
-            if entry.get('data') is not None:
-                self.wfile.write(bytes.fromhex(entry['data'])[first:last + 1])
-                return
-            pos = 0                                           # file offset of this extent
-            try:
-                for offset, length in entry.get('x') or []:
-                    lo, hi = max(first, pos), min(last, pos + length - 1)
-                    if lo <= hi:
-                        if offset < 0:
-                            self.wfile.write(b'\0' * (hi - lo + 1))
-                        else:
-                            with _open_range(disc['link'], offset + lo - pos, hi - lo + 1, 60) as r:
-                                while True:
-                                    block = r.read(256 * 1024)
-                                    if not block:
-                                        break
-                                    self.wfile.write(block)
-                    pos += length
-                    if pos > last:
-                        break
-            except (BrokenPipeError, ConnectionResetError):
-                pass                                          # Kodi seeked / stopped
-            except Exception as e:
-                _log('read failed: %s' % e, xbmc.LOGWARNING)
-                self.close_connection = True
+                    _log(line)
+            elif line.strip():
+                _log('server: %s' % line, xbmc.LOGWARNING)
+        code = proc.wait()
+        if _server[0] is not None and getattr(_server[0], 'proc', None) is proc:
+            _log('disc server process ended (%s) - restarting it inside Kodi' % code, xbmc.LOGWARNING)
+            _server[0] = None
+            _home().clearProperty(PORT_PROP)
+            _start_inside()
 
-    return Handler
+    threading.Thread(target=reader, name='abk-disc-proc', daemon=True).start()
+    for _ in range(100):
+        if 'port' in first or proc.poll() is not None:
+            break
+        time.sleep(0.1)
+    if 'port' not in first:
+        _log('disc server process did not start (%s)' % py, xbmc.LOGWARNING)
+        try:
+            proc.kill()
+        except Exception:
+            pass
+        return 0
+    _server[0] = _External(proc)
+    _log('disc server on %s:%d (own process, %s, pid %d)' % (HOST, first['port'], py, proc.pid))
+    return first['port']
+
+
+def _start_inside():
+    from resources.lib import disc_server
+    srv = disc_server.make_server(_data_file(), lambda msg, level=xbmc.LOGINFO: _log(msg, level))
+    threading.Thread(target=srv.serve_forever, name='abk-disc-server', daemon=True).start()
+    _server[0] = _Inside(srv)
+    _home().setProperty(PORT_PROP, str(srv.server_address[1]))
+    _log('disc server on %s:%d (inside Kodi - no python3 found)' % (HOST, srv.server_address[1]))
+    return srv.server_address[1]
 
 
 def start_server():
     if _server[0] is not None:
         return True
     try:
-        from http.server import ThreadingHTTPServer
-
-        class _Server(ThreadingHTTPServer):
-            # 4.12.90: the player closes connections it no longer wants (a
-            # seek, a stop) - one log line, not a traceback each time
-            def handle_error(self, request, client_address):
-                import sys
-                e = sys.exc_info()[1]
-                if isinstance(e, (ConnectionError, TimeoutError)):
-                    _log('disc server: player closed the connection (%s)' % type(e).__name__, xbmc.LOGDEBUG)
-                    return
-                super().handle_error(request, client_address)
-
-        srv = _Server((HOST, 0), _handler())
-        srv.daemon_threads = True
-        threading.Thread(target=srv.serve_forever, name='abk-disc-server', daemon=True).start()
-        _server[0] = srv
-        _home().setProperty(PORT_PROP, str(srv.server_address[1]))
-        _log('disc server on %s:%d' % (HOST, srv.server_address[1]))
+        number = _start_external() or _start_inside()
+        _home().setProperty(PORT_PROP, str(number))
         return True
     except Exception as e:
         _log('disc server not started: %s' % e, xbmc.LOGERROR)
@@ -644,11 +516,7 @@ def stop_server():
     _server[0] = None
     _home().clearProperty(PORT_PROP)
     if srv is not None:
-        try:
-            srv.shutdown()
-            srv.server_close()
-        except Exception:
-            pass
+        srv.stop()
 
 
 # ───────────────────────── the rescue ─────────────────────────

@@ -574,9 +574,10 @@ def open_disc(pick, playing):
     main, seconds = disc_stream.main_playlist(names, lambda n: small('BDMV/PLAYLIST/' + n))
     sid = source_id(dict(pick, hash=hsh))
     key = disc_stream.remember_debrid(sid, code, tree, java, main)
-    # 4.12.89: its small files (JARs, .bdmv, playlists) to the box at once
-    threading.Thread(target=disc_stream.prefetch, args=(key,), name='abk-disc-prefetch-run',
-                     daemon=True).start()
+    # 4.12.89: its small files (JARs, .bdmv, playlists) to the box at once -
+    # 4.12.90: fetched and kept by the disc server itself (the token goes with
+    # the request: AllDebrid / TorBox links are unlocked there)
+    disc_stream.prefetch(key, {code: tok})
     _log('%s disc: %d files in %.1fs, %s menus, main %s (%.0f min)'
          % (SERVICES[code], len(tree), time.time() - started, 'Java' if java else 'HDMV',
             main or '?', seconds / 60.0))
