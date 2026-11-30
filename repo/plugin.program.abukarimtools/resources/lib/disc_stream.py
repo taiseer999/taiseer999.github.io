@@ -615,7 +615,19 @@ def start_server():
         return True
     try:
         from http.server import ThreadingHTTPServer
-        srv = ThreadingHTTPServer((HOST, 0), _handler())
+
+        class _Server(ThreadingHTTPServer):
+            # 4.12.90: the player closes connections it no longer wants (a
+            # seek, a stop) - one log line, not a traceback each time
+            def handle_error(self, request, client_address):
+                import sys
+                e = sys.exc_info()[1]
+                if isinstance(e, (ConnectionError, TimeoutError)):
+                    _log('disc server: player closed the connection (%s)' % type(e).__name__, xbmc.LOGDEBUG)
+                    return
+                super().handle_error(request, client_address)
+
+        srv = _Server((HOST, 0), _handler())
         srv.daemon_threads = True
         threading.Thread(target=srv.serve_forever, name='abk-disc-server', daemon=True).start()
         _server[0] = srv

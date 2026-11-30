@@ -85,7 +85,20 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from resources.lib.i18n import T
+from resources.lib.i18n import T as _T_kodi
+
+# 4.12.90: T() asks Kodi (getLocalizedString) on every call - ~10 calls a card
+# in _stream_specs, each one giving up Python's lock to the busy search
+# threads and waiting to get it back. The strings do not change while
+# Search All is open.
+_T_CACHE = {}
+
+
+def T(string_id):
+    s = _T_CACHE.get(string_id)
+    if s is None:
+        s = _T_CACHE[string_id] = _T_kodi(string_id)
+    return s
 
 ADDON_ID = 'plugin.program.abukarimtools'
 ADDON_PATH = xbmcvfs.translatePath('special://home/addons/%s/' % ADDON_ID)
@@ -1457,6 +1470,46 @@ def _save_expanded(on):
 
 class SearchWindow(xbmcgui.WindowXMLDialog):
 
+    # 4.12.90: every window / list item call waits for Kodi's GUI lock (about
+    # one drawn frame) on top of Python's - the status, source grid and tabs
+    # set ~150 unchanged values each refresh ("heads 1.1-2.9s" with 0 rows,
+    # kodi.log 2026-11-30 18:46:46). Only a change is sent now.
+    def setProperty(self, key, value):
+        value = '' if value is None else str(value)
+        cache = self.__dict__.setdefault('_wprops', {})
+        if cache.get(key) == value:
+            return
+        cache[key] = value
+        super().setProperty(key, value)
+
+    def clearProperty(self, key):
+        self.__dict__.setdefault('_wprops', {}).pop(key, None)
+        super().clearProperty(key)
+
+    def _li_set(self, cid, n, li, values):
+        """A list item's label / label2 / properties, only what changed since
+        this item was last written (cache dropped with the list: _li_reset)."""
+        cache = self.__dict__.setdefault('_liprops', {}).setdefault((cid, n), {})
+        props = {}
+        for k, v in values.items():
+            v = '' if v is None else str(v)
+            if cache.get(k) == v:
+                continue
+            cache[k] = v
+            if k == '__label':
+                li.setLabel(v)
+            elif k == '__label2':
+                li.setLabel2(v)
+            else:
+                props[k] = v
+        if props:
+            li.setProperties(props)
+
+    def _li_reset(self, cid):
+        cache = self.__dict__.setdefault('_liprops', {})
+        for k in [k for k in cache if k[0] == cid]:
+            del cache[k]
+
     def __init__(self, *args, **kwargs):
         super().__init__()
         self.session = kwargs['session']
@@ -1820,22 +1873,24 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         names = [(d[0], d[1]) for d in defs]
         if names != self.src_names:
             ctl.reset()
+            self._li_reset(SRC_GRID)
             items = []
-            for name, key, state, count in defs:
-                li = xbmcgui.ListItem(name)
+            for n, (name, key, state, count) in enumerate(defs):
+                li = xbmcgui.ListItem(name, offscreen=True)
                 li.setLabel2(count)
-                li.setProperty('abs.key', key)
-                li.setProperty('abs.state', state)
+                li.setProperties({'abs.key': key, 'abs.state': state})
+                self.__dict__.setdefault('_liprops', {})[(SRC_GRID, n)] = {
+                    '__label2': str(count), 'abs.state': state}
                 items.append(li)
             ctl.addItems(items)
             self.src_names = names
             return
+        prev = self.__dict__.setdefault('_liprops', {})
         for n, (_name, _key, state, count) in enumerate(defs):
-            li = ctl.getListItem(n)
-            if li.getLabel2() != count:
-                li.setLabel2(count)
-            if li.getProperty('abs.state') != state:
-                li.setProperty('abs.state', state)
+            had = prev.get((SRC_GRID, n), {})
+            if had.get('__label2') == str(count) and had.get('abs.state') == state:
+                continue                         # 4.12.90: no getListItem for nothing
+            self._li_set(SRC_GRID, n, ctl.getListItem(n), {'__label2': count, 'abs.state': state})
 
     def _chip_defs(self):
         st = self.session.state
@@ -1870,27 +1925,30 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         defs = self._chip_defs()
         ctl = self.getControl(self._cid())
         same = [(d[0], d[1]) for d in defs] == [(d[0], d[1]) for d in self.chips]
+        cid = self._cid()
         if not same:
             pos = ctl.getSelectedPosition()
             ctl.reset()
-            for _d in defs:
-                ctl.addItem(xbmcgui.ListItem(''))
+            self._li_reset(cid)
+            ctl.addItems([xbmcgui.ListItem('', offscreen=True) for _d in defs])
             if 0 <= pos < len(defs):
                 ctl.selectItem(pos)
         self.chips = defs
+        prev = self.__dict__.setdefault('_liprops', {})
         for n, (kind, value, label, count, key, loading) in enumerate(defs):
-            li = ctl.getListItem(n)
-            li.setLabel(label)
-            li.setLabel2('' if loading else str(count))
-            li.setProperty('abs.key', key)
-            li.setProperty('abs.loading', 'true' if loading else '')
-            li.setProperty('abs.chipicon', _service_icon(value) if kind == 'service' else '')
             active = (kind == 'all' and not self.f_addon and not self.f_quality and not self.f_service
                       and not self.filters) or \
                      (kind == 'addon' and value == self.f_addon) or (kind == 'quality' and value == self.f_quality) or \
                      (kind == 'service' and value == self.f_service) or \
                      (kind == 'filter' and bool(self.filters))
-            li.setProperty('abs.active', 'true' if active else '')
+            want = {'__label': label, '__label2': '' if loading else str(count), 'abs.key': key,
+                    'abs.loading': 'true' if loading else '',
+                    'abs.chipicon': _service_icon(value) if kind == 'service' else '',
+                    'abs.active': 'true' if active else ''}
+            had = prev.get((cid, n), {})
+            if all(had.get(k) == ('' if v is None else str(v)) for k, v in want.items()):
+                continue                         # 4.12.90: nothing changed - no Kodi call
+            self._li_set(cid, n, ctl.getListItem(n), want)
 
     def _chip_rows(self):
         out = []

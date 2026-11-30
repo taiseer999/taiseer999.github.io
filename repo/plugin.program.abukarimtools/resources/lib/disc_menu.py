@@ -200,7 +200,7 @@ def _play(path, li):
 
 # 4.12.89: a disc menu that never starts (the second try at 18:37:45 stopped
 # at "Creating Demuxer" with no picture for minutes) goes back to the film.
-_MENU_WAIT = 120
+_MENU_WAIT = 90                       # 4.12.90: was 120
 
 
 def _menu_watch(iso, playing, path, started):
