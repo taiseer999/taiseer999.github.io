@@ -255,6 +255,9 @@ def kodi_disc_mode():
 
 # ───────────────────────── the registry (plugin call <-> service) ─────────────────────────
 
+_registry = {'mtime': -1, 'data': {}}       # 4.12.92: lost in 4.12.91
+
+
 def _load():
     path = _data_file()
     try:

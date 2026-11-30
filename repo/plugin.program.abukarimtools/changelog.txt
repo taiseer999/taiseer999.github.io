@@ -1,3 +1,8 @@
+v4.12.92  (2026-11-30)
+- Disc Menu button: "the disc image could not be read from this link" on
+  every debrid disc - 4.12.91 lost the disc list's cache variable
+  (kodi.log 2026-11-30 19:11:20 "name '_registry' is not defined").
+
 v4.12.91  (2026-11-30)
 - Disc server (debrid / ISO disc menus) runs as its own python3 process, like
   the NZB server: inside Kodi it shared Python's lock with every add-on, so
