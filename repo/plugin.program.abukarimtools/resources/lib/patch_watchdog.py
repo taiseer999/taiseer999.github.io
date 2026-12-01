@@ -53,12 +53,12 @@ PROFILE     = _paths.PROFILE
 STATE_FILE  = os.path.join(PROFILE, 'patch_state.json')
 ADDONS_DIR  = os.path.join(xbmcvfs.translatePath('special://home/'), 'addons')
 
-POLL_SECONDS        = 15      # signature check — stat() only
-SETTLE_SECONDS      = 5       # gap between stability probes after a change
+POLL_SECONDS        = 5       # signature check — stat() only (4.12.101: was 15)
+SETTLE_SECONDS      = 2       # gap between stability probes after a change (4.12.101: was 5)
 SETTLE_MAX_SECONDS  = 120     # give up waiting for a folder to go quiet
 WATCHDOG_PROP       = 'abukarimtools.watchdog.alive'
 FULL_VERIFY_SECONDS = 1800    # 30 min belt-and-braces sweep
-BOOT_DELAY_SECONDS  = 20      # let Kodi's own startup add-on updates finish
+BOOT_DELAY_SECONDS  = 8       # let Kodi's own startup add-on updates finish (4.12.101: was 20)
 
 
 def _log(msg, level=xbmc.LOGINFO):

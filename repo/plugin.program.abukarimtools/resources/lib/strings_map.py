@@ -1241,5 +1241,14 @@ STRINGS = {
     32423: ('Show disc images again (ISO, full Blu-ray)', 'إظهار صور الأقراص مجددًا (ISO وأقراص Blu-ray الكاملة)'),
     # ---- 4.12.89: disc menu that never starts (disc_menu.py) ----
     32424: ('The disc menu did not start - back to the movie', 'لم تبدأ قائمة القرص - العودة إلى الفيلم'),
+    32431: ('UHD', 'UHD'),
+    32432: ('today', 'اليوم'),
+    32433: ('%d days', '%d يومًا'),
+    32434: ('Languages', 'اللغات'),
+    32435: ('Posted', 'عمر النشر'),
+    32436: ('Grabs', 'مرات التنزيل'),
+    32437: ('Best so far', 'الأفضل حتى الآن'),
+    32438: ('File name', 'اسم الملف'),
+    32426: ('The add-on started the sample clip - opening the whole disc...', 'بدأت الإضافة المقطع التجريبي - جارٍ فتح القرص كاملًا...'),
     32425: ('The film started - normal player, the OSD works again', 'بدأ الفيلم - الانتقال إلى المشغّل العادي لتعمل لوحة التحكم'),
 }

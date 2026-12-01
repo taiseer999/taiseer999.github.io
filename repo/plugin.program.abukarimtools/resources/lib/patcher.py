@@ -6503,9 +6503,11 @@ def _ensure_ppi_fonts():
 # with THAT fontset's own regular font file (Inter in AF3, the Arabic font in
 # an Arabic fontset), so the typeface does not change - only the size.
 # A skin update wipes them; every patch sweep puts them back.
-_SRCH_FONTS = (('abk_srch_s', '22'),    # cards, rows, chips, info lines
-               ('abk_srch_m', '26'),    # headings, episode title, wait message
-               ('abk_srch_l', '32'),    # show title without clearlogo
+# 4.12.99: Search All a size smaller (16 / 20 / 24 / 30, were 18 / 22 / 26 / 32)
+_SRCH_FONTS = (('abk_srch_xs', '16'),   # 4.12.98: card info line, tile names / notes
+               ('abk_srch_s', '20'),    # cards, rows, chips, info lines
+               ('abk_srch_m', '24'),    # headings, episode title, wait message
+               ('abk_srch_l', '30'),    # show title without clearlogo
                # 4.8.23: settings window (abk_settings.xml)
                ('abk_set_s', '24'),     # values, description, version
                ('abk_set_m', '30'),     # rows, categories, category title
@@ -6593,7 +6595,11 @@ def _ensure_search_fonts():
                                 % re.escape(name), new_inner)
                 if cur:
                     have_file = re.search(r'<filename>\s*([^<]*?)\s*</filename>', cur.group(0))
-                    if have_file and have_file.group(1) == fname:
+                    # 4.12.99: its own size (before a Font Size scaling, kept in
+                    # <!--abk-fs:N-->) must be ours too - sizes changed
+                    have_size = re.search(r'<size>\s*(\d+)\s*</size>(?:<!--abk-fs:(\d+)-->)?', cur.group(0))
+                    orig = (have_size.group(2) or have_size.group(1)) if have_size else ''
+                    if have_file and have_file.group(1) == fname and orig == size:
                         continue        # keep it: Font Size may have scaled its <size>
                     new_inner = new_inner[:cur.start()] + new_inner[cur.end():]
                 new_inner = block + new_inner

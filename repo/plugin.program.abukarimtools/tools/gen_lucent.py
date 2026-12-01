@@ -1833,6 +1833,7 @@ AB_SRC_PANEL_W = 700                  # 4.12.28: full column again - icon + name
 AB_SRC_W = AB_SRC_PANEL_W // AB_SRC_COLS - 12    # 338
 AB_SRC_H = 36
 AB_SRC_CNT = 80                       # count column (4.12.28: 80, 4-digit counts)
+AB_SRC_TOOK = 0                       # 4.12.97: no time column (read as a second count)
 # 4.7.40: left column all the way up (logo / title from y 48, was 96 + a
 # 220 px logo box), the plot right under the pills and the add-on list under
 # the plot (was y 736).
@@ -1840,7 +1841,10 @@ AB_TOP = 48
 AB_LOGO_H = 150                       # logo box / title line (title bottom-aligned in it)
 AB_PLOT_TOP = AB_TOP + AB_LOGO_H + 18 + 44 + 22        # 282: under the pills
 # 4.8.6: the plot in abk_srch_m (26 px, was 22) and down to the add-on list
-AB_PLOT_H = 266                       # movies: ~8 lines, ends 16 px above the list heading (was 232)
+AB_PLOT_H = 160                       # movies: 4 lines (4.12.96, was 266 - ~8 lines): the summary /
+                                      # file name of the focused stream below it
+AB_SUM_TOP = AB_PLOT_TOP + AB_PLOT_H + 12              # 454
+AB_PLOT_H_DONE = 266                  # search done: the whole height again (4.12.97)
 AB_PLOT_H_EP = 140                    # episodes: 4 lines, then the episode name (was 130)
 AB_EP_TOP = AB_PLOT_TOP + AB_PLOT_H_EP + 18            # 440
 AB_LIST_TOP = 566                     # heading; 7 lines of 54 end at 566 + 56 + 378 = 1000
@@ -1943,6 +1947,13 @@ def ab_card(state):
         xml = xml.replace(old, '                            <scroll>true</scroll>\n'
                                '                            <scrollspeed>45</scrollspeed>\n'
                                '                            <label>[B]$INFO[ListItem.Property(lucent.title_full)][/B]</label>')
+    # 4.12.98: the info line (service · size · bitrate) in the small font -
+    # at 22 px it ran under the add-on tags at the right
+    meta = ('                            <font>font12</font>\n'
+            '                            <textcolor>')
+    i = xml.index('[UPPERCASE]$INFO[ListItem.Property(lucent.meta)]')
+    j = xml.rindex(meta, 0, i)
+    xml = xml[:j] + meta.replace('font12', 'font10') + xml[j + len(meta):]
     marker = '\n                    <!-- Full search -->'
     assert marker in xml
     # 4.6.1: service icon (RD / AD / PM ..., AB Wizard artwork) under the quality;
@@ -2058,7 +2069,7 @@ def ab_chip(focused):
                          re-ordered and cut from the start with Kodi in Arabic -->
                     <control type="label">
                         <left>38</left>
-                        <width>148</width>
+                        <width>122</width>
                         <height>52</height>
                         <font>font12</font>
                         <align>left</align>
@@ -2068,8 +2079,8 @@ def ab_chip(focused):
                         <visible>!%(hasicon)s</visible>
                     </control>
                     <control type="label">
-                        <left>186</left>
-                        <width>50</width>
+                        <left>160</left>
+                        <width>76</width>
                         <height>52</height>
                         <font>font12</font>
                         <align>right</align>
@@ -2265,7 +2276,7 @@ def ab_source_chip():
                          AB_SRC_W - 14 - 28, (AB_SRC_H - 28) // 2)            # 4.12.30: busy, in the count's place
     return '''
                 <control type="group">
-                    <animation effect="fade" start="100" end="40" time="0" condition="String.IsEqual(ListItem.Property(abs.state),off)">Conditional</animation>
+                    <animation effect="fade" start="100" end="40" time="0" condition="String.IsEqual(ListItem.Property(abs.state),off) | String.IsEqual(ListItem.Property(abs.state),empty)">Conditional</animation>
 %(dots)s
                     <control type="image">
                         <left>14</left>
@@ -2334,9 +2345,10 @@ def ab_source_chip():
                         <visible>String.IsEqual(ListItem.Property(abs.state),failed)</visible>
                     </control>
                 </control>''' % {'w': AB_SRC_W, 'h': AB_SRC_H, 'dots': dots, 't': (AB_SRC_H - 14) // 2,
-                               'nw': AB_SRC_W - 36 - AB_SRC_CNT - 12, 'cl': AB_SRC_W - AB_SRC_CNT - 14,
+                               'nw': AB_SRC_W - 36 - AB_SRC_CNT - 12 - AB_SRC_TOOK, 'cl': AB_SRC_W - AB_SRC_CNT - 14,
                                'cw': AB_SRC_CNT, 'hasicon': _ab_has_icon('abs.key'),
-                               'inw': AB_SRC_W - 48 - AB_SRC_CNT - 24}
+                               'inw': AB_SRC_W - 48 - AB_SRC_CNT - 24 - AB_SRC_TOOK,
+                               'tl': AB_SRC_W - AB_SRC_CNT - 14 - AB_SRC_TOOK - 8, 'tw': AB_SRC_TOOK}
 
 
 def ab_search_window():
@@ -2395,8 +2407,12 @@ def ab_search_window():
     done = ('String.IsEqual(Window.Property(abs.empty),true) + '
             'Integer.IsGreater(Container(2000).NumItems,0)')
     sp = 'Container(2000).ListItem.Property(abs.sp_%s)'
+    tp = 'Container(2000).ListItem.Property(abs.%s)'
     tiles = []
-    for n, (key, _x) in enumerate(AB_SPEC_TILES):
+    # 4.12.96: slots filled in order by ab_search._tiles (abs.t<n>_l/v/s/i):
+    # only what is known about the stream - no "—" tiles
+    for n in range(len(AB_SPEC_TILES)):
+        key = 't%d' % (n + 1)
         col, row = n % AB_SPEC_COLS, n // AB_SPEC_COLS
         tiles.append('''
                 <control type="group">
@@ -2404,6 +2420,7 @@ def ab_search_window():
                     <top>%(t)d</top>
                     <width>%(w)d</width>
                     <height>%(h)d</height>
+                    <visible>!String.IsEmpty(%(lab)s)</visible>
                     <control type="image">
                         <texture border="32">lucent/card.png</texture>
                         <colordiffuse>17FFFFFF</colordiffuse>
@@ -2417,18 +2434,18 @@ def ab_search_window():
                         <top>10</top>
                         <width>%(iw)d</width>
                         <height>28</height>
-                        <font>font12</font>
+                        <font>font10</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>FF8F9BA6</textcolor>
-                        <label>$INFO[Window.Property(abs.sl_%(k)s)]</label>
+                        <label>$INFO[%(lab)s]</label>
                     </control>
                     <control type="label">
                         <left>12</left>
-                        <top>38</top>
+                        <top>44</top>
                         <width>%(iw)d</width>
-                        <height>38</height>
-                        <font>font27</font>
+                        <height>36</height>
+                        <font>font12</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
@@ -2438,19 +2455,19 @@ def ab_search_window():
                     <!-- 4.12.24: the badge (or service logo) in place of the text -->
                     <control type="image">
                         <left>12</left>
-                        <top>36</top>
+                        <top>44</top>
                         <width>%(iw)d</width>
-                        <height>42</height>
+                        <height>36</height>
                         <aspectratio>keep</aspectratio>
                         <texture>$INFO[%(icon)s]</texture>
                         <visible>!String.IsEmpty(%(icon)s)</visible>
                     </control>
                     <control type="label">
                         <left>12</left>
-                        <top>38</top>
+                        <top>44</top>
                         <width>%(iw)d</width>
-                        <height>38</height>
-                        <font>font27</font>
+                        <height>36</height>
+                        <font>font12</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>4DFFFFFF</textcolor>
@@ -2459,10 +2476,10 @@ def ab_search_window():
                     </control>
                     <control type="label">
                         <left>12</left>
-                        <top>76</top>
+                        <top>80</top>
                         <width>%(iw)d</width>
                         <height>28</height>
-                        <font>font12</font>
+                        <font>font10</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>FFBDC8D1</textcolor>
@@ -2470,7 +2487,8 @@ def ab_search_window():
                     </control>
                 </control>''' % {'l': col * (AB_SPEC_W + AB_SPEC_GAP), 't': row * (AB_SPEC_H + AB_SPEC_GAP),
                                  'w': AB_SPEC_W, 'h': AB_SPEC_H, 'iw': AB_SPEC_W - 24, 'k': key,
-                                 'v': sp % key, 'sub': sp % (key + '_sub'), 'icon': sp % (key + '_icon')})
+                                 'v': tp % (key + '_v'), 'sub': tp % (key + '_s'), 'icon': tp % (key + '_i'),
+                                 'lab': tp % (key + '_l')})
     specs = '''
         <!-- ============ Left, search done: details of the focused stream (4.8.25) ============ -->
         <control type="group">
@@ -2494,7 +2512,7 @@ def ab_search_window():
                 <font>font12</font>
                 <align>right</align>
                 <textcolor>FFBDC8D1</textcolor>
-                <label>[B]$INFO[%(lang)s][/B]</label>
+                <label></label>
             </control>
             <control type="image">
                 <top>44</top>
@@ -2603,8 +2621,42 @@ def ab_search_window():
                          'orig': E % 'orig', 'ep_top': AB_EP_TOP}
     plot = (plot_block('$INFO[Window.Property(lucent.plot)]', top=AB_PLOT_TOP, height=AB_PLOT_H_EP, visible=has_ep,
                        font='font27')
-            + plot_block('$INFO[Window.Property(lucent.plot)]', top=AB_PLOT_TOP, height=AB_PLOT_H, visible='!' + has_ep,
-                         font='font27'))
+            + plot_block('$INFO[Window.Property(lucent.plot)]', top=AB_PLOT_TOP, height=AB_PLOT_H,
+                         visible='!%s + ![%s]' % (has_ep, done), font='font27')
+            + plot_block('$INFO[Window.Property(lucent.plot)]', top=AB_PLOT_TOP, height=AB_PLOT_H_DONE,
+                         visible='!%s + [%s]' % (has_ep, done), font='font27'))
+    # 4.12.96/97: movies, while searching - streams per resolution under the
+    # (shorter) plot: one plain line, no boxes; the full plot returns when done
+    cols = ''.join('''
+            <control type="image">
+                <left>%(l)d</left>
+                <top>4</top>
+                <width>72</width>
+                <height>32</height>
+                <aspectratio align="left">keep</aspectratio>
+                <texture>$INFO[%(icon)s]</texture>
+            </control>
+            <control type="label">
+                <left>%(cl)d</left>
+                <width>90</width>
+                <height>40</height>
+                <font>font12</font>
+                <aligny>center</aligny>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>[B]$INFO[%(cnt)s][/B]</label>
+            </control>''' % {'l': i * 176, 'cl': i * 176 + 80, 'icon': W % ('sumicon_' + prop),
+                                  'cnt': W % ('sum_' + prop)}
+                   for i, prop in enumerate(('4k', '1080', '720', 'sd')))
+    summary = '''
+        <!-- ============ Left, searching (movies): streams per resolution (4.12.96) ============ -->
+        <control type="group">
+            <visible>%(movie)s + ![%(done)s]</visible>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <left>96</left>
+            <top>%(top)d</top>
+            <width>700</width>%(cols)s
+        </control>''' % {'movie': '!' + has_ep, 'done': done, 'top': AB_SUM_TOP + 20, 'cols': cols}
+    plot += summary
     body = ab_panel(False, xp, W) + ab_panel(True, xx, W)
     xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- AB Tools - Search All (streams from every add-on). Generated by tools/gen_lucent.py. -->
@@ -2629,7 +2681,8 @@ def ab_search_window():
 # 4.7.7: Search All uses its own font names with fixed sizes (patcher
 # _SRCH_FONTS registers them in every fontset of the active skin), so the
 # window looks the same whatever sizes the skin gives font12 / 27 / 37.
-AB_FONTS = (('font12', 'abk_srch_s'),     # 22 px: cards, rows, chips, info lines
+AB_FONTS = (('font10', 'abk_srch_xs'),    # 18 px (4.12.98): card info line, tile names / notes
+            ('font12', 'abk_srch_s'),     # 22 px: cards, rows, chips, info lines
             ('font27', 'abk_srch_m'),     # 26 px: headings, episode title, wait message
             ('font37', 'abk_srch_l'))     # 32 px: show title without clearlogo
 

@@ -1564,6 +1564,15 @@ def release_tags(name):
         return ''
 
 
+def _age_days(date):
+    try:
+        from email.utils import parsedate_to_datetime
+        posted = parsedate_to_datetime(date)
+        return max(0, int((time.time() - posted.timestamp()) // 86400))
+    except Exception:
+        return None
+
+
 def search(media, words_fn, match_fn):
     """Rows for Search All from every indexer (one thread each)."""
     idxs = indexers()
@@ -1612,6 +1621,15 @@ def search(media, words_fn, match_fn):
                                                        ('%s grabs' % it['grabs']) if it['grabs'] else '')
                                            if x),
                    'abk_nn': {'nzb': it['link']}}
+            # 4.12.96: post age and grabs for the Search All tiles
+            age = _age_days(it.get('date'))
+            if age is not None:
+                row['abk_nn_age'] = age
+            try:
+                if int(it.get('grabs') or 0) > 0:
+                    row['abk_nn_grabs'] = int(it['grabs'])
+            except ValueError:
+                pass
             if pack:
                 row['package'] = True
             out.append(row)

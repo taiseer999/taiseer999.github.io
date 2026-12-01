@@ -909,26 +909,14 @@ def recommend_restart(message=None, title='ABUKARIM TOOLS',
     dialog and restarts ONLY if the user agrees. Returns True only if the user
     accepted and a restart was triggered.
     """
-    if message is None:
-        message = ('A restart is recommended so the changes take effect.\n'
-                   'يُنصح بإعادة التشغيل حتى تصبح التغييرات فعّالة.')
-    if yeslabel is None:
-        yeslabel = 'Restart now / أعد التشغيل الآن'
-    if nolabel is None:
-        nolabel = 'Later / لاحقاً'
-    try:
-        agreed = xbmcgui.Dialog().yesno(title, message,
-                                        yeslabel=yeslabel, nolabel=nolabel)
-    except Exception as e:
-        _log('recommend_restart dialog failed: %s' % e)
-        return False
-    if not agreed:
-        _log('Restart recommended — user chose Later.')
-        return False
-    _log('Restart recommended — user accepted.')
-    xbmc.sleep(300)
-    _restart_kodi()
-    return True
+    # 4.12.101: no dialog any more - it held the service (and with it the
+    # patches) until it was answered: 95 s on the Mac after an update
+    # (kodi.log 2026-12-01 06:02:18 -> 06:03:53). Everything it waited for is
+    # already on disk and is used at the user's next restart; the repository
+    # links are applied again on every boot.
+    _log('Restart not asked (takes effect at the next restart): %s'
+         % (message or '').split('\n', 1)[0])
+    return False
 
 
 def run():

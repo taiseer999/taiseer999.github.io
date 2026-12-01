@@ -3828,3 +3828,39 @@ msgctxt "#32425"
 msgid "The film started - normal player, the OSD works again"
 msgstr ""
 
+msgctxt "#32426"
+msgid "The add-on started the sample clip - opening the whole disc..."
+msgstr ""
+
+msgctxt "#32431"
+msgid "UHD"
+msgstr ""
+
+msgctxt "#32432"
+msgid "today"
+msgstr ""
+
+msgctxt "#32433"
+msgid "%d days"
+msgstr ""
+
+msgctxt "#32434"
+msgid "Languages"
+msgstr ""
+
+msgctxt "#32435"
+msgid "Posted"
+msgstr ""
+
+msgctxt "#32436"
+msgid "Grabs"
+msgstr ""
+
+msgctxt "#32437"
+msgid "Best so far"
+msgstr ""
+
+msgctxt "#32438"
+msgid "File name"
+msgstr ""
+

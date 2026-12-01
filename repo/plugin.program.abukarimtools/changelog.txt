@@ -1,3 +1,74 @@
+v4.12.101  (2026-12-01)
+- No "restart recommended" window any more (after an AB Tools update, a
+  skin / add-on install, repository linking). It held the service - and with
+  it the patches and the repository linking - until it was answered: 95 s on
+  the Mac (kodi.log 2026-12-01 06:02:18 -> 06:03:53). The changes are on disk
+  and are used at the next restart; repository linking runs by itself on
+  every boot.
+- Patches sooner: first sweep 8 s after boot (was 20), add-on folders checked
+  every 5 s (was 15), 2 s between "has the update finished unpacking" checks
+  (was 5); after an AB Tools update its new patches run within 5 s (was 20 s,
+  and only once playback / dialogs had ended).
+
+v4.12.100  (2026-12-01)
+- Search All opened with the old font sizes after an update: the patch run
+  wrote the new sizes into Font.xml but its skin reload was still waiting
+  (a dialog was up), and Kodi only reads fonts when the skin loads (Mac
+  kodi.log 2026-12-01 06:04:08 fonts written, 06:04:20 Search All, no reload
+  between). A waiting skin reload is now done when Search All opens.
+
+v4.12.99  (2026-12-01)
+- Search All a size smaller: its fonts are 16 / 20 / 24 / 30 px (were
+  18 / 22 / 26 / 32). The skin's entries are rewritten when their own size
+  (before a Font Size scaling) is not ours - they were kept as they were.
+- The fonts are checked when Search All opens and registered at once (one
+  skin reload) - the 4.12.98 small font was unknown to the skin until the
+  next patch run, so Kodi drew it in its default size (screenshot
+  2026-12-01 05:54: info line and tile notes larger than before).
+
+v4.12.98  (2026-12-01)
+- Search All, smaller type where things ran into each other (screenshots
+  2026-12-01 05:44 / 05:45): a new 18 px font (abk_srch_xs, registered in the
+  skin with the others) for the card info line (service · size · bitrate ran
+  under the add-on tags) and for the tile names / notes; tile values 22 px
+  (were 26 - "~81 Mbps" ran out of its tile).
+- Card titles are fitted to 690 px (were 760 in a 740 px label: with Kodi in
+  Arabic the label was cut from the start and showed the end of the name).
+- Tab counts 76 px wide (were 50: "480" showed as "...").
+- Streams per resolution while searching: the resolution flags (chosen flags
+  style) in place of the words "4K / 1080p / 720p / SD".
+- The inferred-codec note under HEVC is "UHD" (was "Blu-ray UHD", cut).
+
+v4.12.97  (2026-12-01)
+- Search All, left column - less on it, nothing overlapping (screenshots
+  2026-12-01 05:39): the per-resolution line is plain text (4K 0  1080p 16
+  ...), no boxes; "best so far" is gone (the top card is the best); no time
+  next to the add-on counts (read as a second count); no file-name box -
+  the whole plot comes back when the search is done; languages only in
+  their tile (not also in the heading); tile badges a little lower (the
+  tile name ran into them); no "1920 x 1080" under the 1080p badge, no
+  "Dolby Digital Plus" under DD+; "season pack" no longer on movies.
+
+v4.12.96  (2026-12-01)
+- Search All, left column while searching (movies): the plot is 4 lines and
+  under it the streams per resolution (4K / 1080p / 720p / SD) and the best
+  stream found so far. The add-on lines show how long each add-on took; the
+  ones with streams come first (most first), then the ones still searching,
+  then the ones that found nothing (dimmed, at the bottom).
+- Search All, left column when done: the tiles hold only what is known about
+  the focused stream - no "—" tiles; free places show its languages, and for
+  Usenet the post age and grabs. A 4K Blu-ray / Remux without a codec in its
+  name is HEVC (UHD Blu-ray standard). Movies show the focused file's whole
+  name under the plot.
+
+v4.12.95  (2026-12-01)
+- Search All: a whole-disc release (COMPLETE UHD BLURAY) picked, and the
+  add-on started its sample clip instead (kodi.log 2026-12-01 05:17:41 and
+  05:18:56: "...complete.uhd.bluray-surcode.sample..m2ts" - 10 s, then the
+  TMDb Helper item came back and asked for a player). The sample is stopped
+  and the whole disc is opened through the disc server and played from its
+  main movie playlist (Disc Menu button available there).
+
 v4.12.94  (2026-11-30)
 - Disc menus: a Java disc opened a second time asked "Resume?" (its own
   bookmark in BD-J persistent storage); Yes hung Kodi's Blu-ray player - no

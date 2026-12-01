@@ -566,6 +566,11 @@ class _Rescue(xbmc.Player):
             path = self.getPlayingFile()
         except Exception:
             path = ''
+        pick = _sample_of_disc(path)
+        if pick:
+            threading.Thread(target=_play_whole_disc, args=(pick, path),
+                             name='abk-disc-sample', daemon=True).start()
+            return
         try:
             from resources.lib import disc_debrid
             disc_debrid.bind_playing(path)
@@ -642,6 +647,59 @@ class _Rescue(xbmc.Player):
             xbmc.executebuiltin('Dialog.Close(busydialognocancel,true)')
             home.clearProperty(BUSY_PROP)
             self.busy = False
+
+
+# 4.12.95: a whole-disc release picked in Search All, and the add-on starts
+# the release's sample clip instead of the disc (kodi.log 2026-12-01 05:17:41:
+# "the.odyssey.2026.complete.uhd.bluray-surcode.sample..m2ts", 10 s, then the
+# TMDb Helper item again). The disc itself is opened and its main movie played.
+_SAMPLE = re.compile(r'(?:^|[._\-\s\[(])sample(?:[._\-\s\])]|$)', re.I)
+
+
+def _sample_of_disc(path):
+    low = str(path or '').split('|', 1)[0]
+    if not low.lower().startswith(('http://', 'https://')):
+        return None
+    name = urllib.parse.unquote(urllib.parse.urlsplit(low).path).rsplit('/', 1)[-1]
+    if not _SAMPLE.search(name):
+        return None
+    try:
+        from resources.lib import disc_debrid
+        pick = disc_debrid.current_pick()
+    except Exception:
+        return None
+    if not pick.get('hash') or pick.get('file') or time.time() - float(pick.get('ts') or 0) > 180:
+        return None
+    return pick
+
+
+def _play_whole_disc(pick, sample):
+    from resources.lib import disc_debrid, disc_menu
+    from resources.lib.i18n import T
+    name = urllib.parse.unquote(urllib.parse.urlsplit(sample.split('|', 1)[0]).path).rsplit('/', 1)[-1]
+    _log('the pick started its sample clip (%s) - opening the whole disc' % name, xbmc.LOGWARNING)
+    li = disc_menu._listitem('', 0.0)            # title / art / ids of what plays now
+    try:
+        xbmc.PlayList(xbmc.PLAYLIST_VIDEO).clear()   # no TMDb Helper item after it
+    except Exception:
+        pass
+    xbmc.Player().stop()
+    xbmcgui.Dialog().notification('ABUKARIM TOOLS', T(32426), xbmcgui.NOTIFICATION_INFO, 4000)
+    xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+    try:
+        disc = disc_debrid.open_disc(pick, sample)
+        if not disc or not disc.get('main'):
+            raise disc_debrid.DebridError('no main movie playlist')
+        path = disc['base'] + 'BDMV/PLAYLIST/' + disc['main']
+        li.setPath(path)
+        li.setProperty('playlist_chosen', 'true')
+        _log('whole disc instead of the sample: %s' % path)
+        xbmc.executebuiltin('Dialog.Close(busydialognocancel,true)')
+        disc_menu._play(path, li)
+    except Exception as e:
+        _log('whole disc for the sample: %s' % e, xbmc.LOGWARNING)
+        xbmc.executebuiltin('Dialog.Close(busydialognocancel,true)')
+        xbmcgui.Dialog().notification('ABUKARIM TOOLS', T(32274), xbmcgui.NOTIFICATION_WARNING, 5000)
 
 
 def _clear_stream_badges():

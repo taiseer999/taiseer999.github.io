@@ -1142,6 +1142,12 @@ def _stream_specs(item, q, rate, provider, n_addons, pack=False):
     out['abs.sp_video'] = _sp_first(_SP_VIDEO, text)
     m = re.search(r'\b(10|12)[- ]?BITS?\b|\bHI10P?\b', text)
     out['abs.sp_video_sub'] = ('%s-bit' % (m.group(1) or '10')) if m else ''
+    # 4.12.96: a 4K Blu-ray / Remux is HEVC by the UHD Blu-ray standard - the
+    # name often leaves the codec out ("UHD BluRay REMUX DV HDR10+")
+    if not out['abs.sp_video'] and q in ('4K', '2160P') and \
+            re.search(r'\bREMUX\b|\bBLU[- ]?RAY\b|\bBDREMUX\b|\bUHD[- ]?BD\b|\bBD(?:25|50|66|100)\b', text):
+        out['abs.sp_video'] = 'HEVC'
+        out['abs.sp_video_sub'] = out['abs.sp_video_sub'] or T(32431)
     # HDR: Dolby Vision (+ profile) and the HDR layer under it
     dv = re.search(r'\b(?:DV|DOVI|DOLBY[- ]?VISION|DOLBYVISION)(?:[- ]?P?([4578]))?\b', text)
     dv2 = re.search(r'\b(?:DV2|DOVI2|DOLBY[- ]?VISION[- ]?2)\b', text)
@@ -1209,6 +1215,51 @@ def _stream_specs(item, q, rate, provider, n_addons, pack=False):
         if code and code not in langs:
             langs.append(code)
     out['abs.sp_lang'] = '  ·  '.join(langs[:5])
+    out['abs.sp_langs'] = langs
+    # 4.12.96: Usenet post age / grabs, and the whole name (left column)
+    age = item.get('abk_nn_age')
+    out['abs.sp_age'] = (T(32432) if age == 0 else T(32433) % age) if isinstance(age, int) else ''
+    grabs = item.get('abk_nn_grabs')
+    out['abs.sp_grabs'] = str(grabs) if grabs else ''
+    out['abs.sp_file'] = name
+    return out
+
+
+# 4.12.96: the left tiles are filled in order with what is known about the
+# stream - no empty "—" tiles; Languages / Posted / Grabs take the free places.
+_TILE_KEYS = (('res', 32201), ('size', 32202), ('rate', 32203), ('video', 32204), ('hdr', 32205),
+              ('audio', 32206), ('ch', 32207), ('rel', 32208), ('svc', 32209))
+_TILE_SLOTS = 9
+
+
+def _tiles(props):
+    out, n = {}, 0
+    for key, sid in _TILE_KEYS:
+        v, icon = props.get('abs.sp_%s' % key) or '', props.get('abs.sp_%s_icon' % key) or ''
+        if not (v or icon) or n >= _TILE_SLOTS:
+            continue
+        n += 1
+        s = props.get('abs.sp_%s_sub' % key) or ''
+        if key == 'res' and icon:
+            s = ''                          # "1920 × 1080" under the 1080p badge says it twice
+        elif key == 'audio' and s != 'Dolby Atmos':
+            s = ''                          # "Dolby Digital Plus" under DD+: too long, same thing
+        out.update({'abs.t%d_l' % n: T(sid), 'abs.t%d_v' % n: v, 'abs.t%d_i' % n: icon, 'abs.t%d_s' % n: s})
+    langs = props.get('abs.sp_langs') or []
+    extra = []
+    if langs:
+        extra.append((T(32434), ' · '.join(langs[:2]), ('+%d' % (len(langs) - 2)) if len(langs) > 2 else ''))
+    if props.get('abs.sp_age'):
+        extra.append((T(32435), props['abs.sp_age'], ''))
+    if props.get('abs.sp_grabs'):
+        extra.append((T(32436), props['abs.sp_grabs'], ''))
+    for label, v, s in extra:
+        if n >= _TILE_SLOTS:
+            break
+        n += 1
+        out.update({'abs.t%d_l' % n: label, 'abs.t%d_v' % n: v, 'abs.t%d_i' % n: '', 'abs.t%d_s' % n: s})
+    for k in range(n + 1, _TILE_SLOTS + 1):
+        out.update({'abs.t%d_l' % k: '', 'abs.t%d_v' % k: '', 'abs.t%d_i' % k: '', 'abs.t%d_s' % k: ''})
     return out
 
 
@@ -1312,7 +1363,7 @@ def _pretty(name):
 # width = 0.865 x _px at 22 px; the label is 740 wide; a 16:10 screen (Mac)
 # draws the 1080i window ~11 % wider-per-height -> 740 / 0.865 / 1.11 = 770.
 # The FOCUSED card shows the whole title (lucent.title_full, scrolling).
-_TITLE_PX = 760
+_TITLE_PX = 690                    # 4.12.98: was 760 - wider than the 740 px label
 
 # size buckets in the filter menu (GB, string id)
 _SIZES = ((0, 5, 30830), (5, 15, 30831), (15, 40, 30832), (40, 1e9, 30833))
@@ -1466,6 +1517,46 @@ def _load_expanded():
 
 def _save_expanded(on):
     _view_set('expanded', on)       # 4.12.86: merged - 'hide_iso' lives in the same file
+
+
+def _fonts_ready():
+    """4.12.99: Search All's fonts (abk_srch_*) in the skin at their current
+    sizes before the window opens - a font the skin does not know is drawn in
+    the skin's default size (the 4.12.98 small font looked big until the next
+    patch run). Registers them and reloads the skin once when needed."""
+    try:
+        path = xbmcvfs.translatePath('special://skin/1080i/Font.xml')
+        with open(path, 'r', encoding='utf-8') as f:
+            text = f.read()
+        m = re.search(r'<name>\s*abk_srch_xs\s*</name>[\s\S]*?<size>\s*(\d+)\s*</size>(?:<!--abk-fs:(\d+)-->)?',
+                      text)
+        ok = bool(m and (m.group(2) or m.group(1)) == '16')
+    except Exception:
+        return                                  # not AF3's layout: the patch run handles it
+    marker = os.path.join(_DATA, ADDON_ID, 'skin_reload.pending')       # patcher._SKIN_RELOAD_MARKER
+    if ok and not os.path.exists(marker):
+        return
+    try:
+        from resources.lib import patcher
+        wrote = False
+        if not ok:
+            _present, wrote = patcher._ensure_search_fonts()
+        # 4.12.100: written but not loaded yet - a patch run wrote Font.xml and
+        # its skin reload was still waiting (a dialog was up), so Kodi drew
+        # Search All with the fonts of the last load (Mac kodi.log 2026-12-01
+        # 06:04:08 written, search 06:04:20, no reload in between)
+        if not wrote and os.path.exists(patcher._SKIN_RELOAD_MARKER):
+            try:
+                os.remove(patcher._SKIN_RELOAD_MARKER)
+            except OSError:
+                pass
+            wrote = True
+        if wrote:
+            _log('Search All fonts updated in the skin - reloading it')
+            xbmc.executebuiltin('ReloadSkin()')
+            xbmc.sleep(1500)
+    except Exception as e:
+        _log('Search All fonts: %s' % e, xbmc.LOGWARNING)
 
 
 class SearchWindow(xbmcgui.WindowXMLDialog):
@@ -1828,6 +1919,7 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             self.setProperty('abs.s%d.status' % n, text)
         searching = sum(1 for s in st.values() if s['state'] == 'searching')
         active = len({k for r in self.rows for k, _i in r['refs']})
+        self._summary()
         if searching:
             self.setProperty('abs.subhead', T(30822) % searching)
             self.setProperty('abs.waitmsg', T(30828))
@@ -1842,25 +1934,47 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             self.setProperty('abs.waitmsg', T(30824))
             self.setProperty('abs.empty', 'true')
 
+    def _summary(self):
+        """4.12.96: under the plot while searching - streams per resolution and
+        the best one found so far."""
+        counts = {'4K': 0, '1080P': 0, '720P': 0, 'SD': 0}
+        for r in self.rows:
+            counts[r['group'] if r['group'] in counts else 'SD'] += 1
+        th = _theme()
+        for key, prop in (('4K', '4k'), ('1080P', '1080'), ('720P', '720'), ('SD', 'sd')):
+            self.setProperty('abs.sum_%s' % prop, str(counts[key]))
+            # 4.12.98: the resolution flag (chosen flags style) in place of the text
+            icon = MEDIA + 'lucent/flags/%s.png' % key
+            if th is not None and hasattr(th, 'badge_path'):
+                try:
+                    icon = th.badge_path(key, MEDIA + 'lucent/flags/') or icon
+                except Exception:
+                    pass
+            self.setProperty('abs.sumicon_%s' % prop, icon)
+
     def _source_defs(self):
-        """(name, key, state, count) per chip: add-ons in their own order, then
-        scrapers / sites with the most streams first."""
+        """(name, key, state, count, took) per line: 4.12.96 - add-ons with
+        streams first (most first), then the ones still searching, then the
+        ones that found nothing / failed / are not set up (dimmed)."""
         st = self.session.state
         defs = []
-        for key, _aid, name, _tag, ok in self.session.addons:
+        for idx, (key, _aid, name, _tag, ok) in enumerate(self.session.addons):
             s = st[key]['state']
+            took = ''        # 4.12.97: the time next to the count read as a second count - gone
             if s == 'searching':
-                defs.append((name, key, 'searching', ''))
+                defs.append(((1, 0, idx), (name, key, 'searching', '', '')))
             elif s == 'done':
                 count = sum(1 for r in self.rows if any(k == key for k, _i in r['refs']))
-                defs.append((name, key, 'done', str(count)))
+                defs.append(((0, -count, idx) if count else (2, 0, idx),
+                             (name, key, 'done' if count else 'empty', str(count), took)))
             elif s == 'failed':
-                defs.append((name, key, 'failed', '×'))
+                defs.append(((2, 0, idx), (name, key, 'failed', '×', took)))
             else:
-                defs.append((name, key, 'off', '—'))
+                defs.append(((3, 0, idx), (name, key, 'off', '—', '')))
         # 4.11.3: add-ons only - the scraper / site chips (Torrentio, Comet ...)
         # crowded the grid with 1000s of streams and are left out
-        return defs[:_SRC_SLOTS]
+        defs.sort(key=lambda d: d[0])
+        return [d for _r, d in defs][:_SRC_SLOTS]
 
     def _sources(self):
         """Dialog thread: fill / update the source grid (rebuilt only when the
@@ -1875,22 +1989,22 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             ctl.reset()
             self._li_reset(SRC_GRID)
             items = []
-            for n, (name, key, state, count) in enumerate(defs):
+            for n, (name, key, state, count, took) in enumerate(defs):
                 li = xbmcgui.ListItem(name, offscreen=True)
                 li.setLabel2(count)
-                li.setProperties({'abs.key': key, 'abs.state': state})
+                li.setProperties({'abs.key': key, 'abs.state': state, 'abs.took': took})
                 self.__dict__.setdefault('_liprops', {})[(SRC_GRID, n)] = {
-                    '__label2': str(count), 'abs.state': state}
+                    '__label2': str(count), 'abs.state': state, 'abs.took': took}
                 items.append(li)
             ctl.addItems(items)
             self.src_names = names
             return
         prev = self.__dict__.setdefault('_liprops', {})
-        for n, (_name, _key, state, count) in enumerate(defs):
+        for n, (_name, _key, state, count, took) in enumerate(defs):
             had = prev.get((SRC_GRID, n), {})
-            if had.get('__label2') == str(count) and had.get('abs.state') == state:
+            if had.get('__label2') == str(count) and had.get('abs.state') == state and had.get('abs.took') == took:
                 continue                         # 4.12.90: no getListItem for nothing
-            self._li_set(SRC_GRID, n, ctl.getListItem(n), {'__label2': count, 'abs.state': state})
+            self._li_set(SRC_GRID, n, ctl.getListItem(n), {'__label2': count, 'abs.state': state, 'abs.took': took})
 
     def _chip_defs(self):
         st = self.session.state
@@ -2209,8 +2323,14 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             meta = fits[ntags] = self._fit_meta(base, 680 - ntags * 74)   # 4.7.8: 22 px font
         props['lucent.meta'] = meta
         n = len(row['refs'])
+        tiles = props.pop('abs.tiles', None) or {}
+        props.update(tiles)
         if base['svc_count']:               # "in N add-ons" (a Usenet row names its indexer instead)
             props['abs.sp_svc_sub'] = T(32214) % n
+            for k in range(1, _TILE_SLOTS + 1):           # 4.12.96: and in its tile
+                if tiles.get('abs.t%d_l' % k) == T(32209):
+                    props['abs.t%d_s' % k] = props['abs.sp_svc_sub']
+                    break
         for i in range(4):
             key = row['refs'][i][0] if i < n else ''
             props['abs.tag_%d' % (i + 1)] = key
@@ -2283,8 +2403,11 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         try:
             # n_addons 1: only abs.sp_svc_sub depends on it - set per row (_row_props)
             props.update(_stream_specs(item, q, self._mbps(row), provider, 1,
-                                       pack=bool(item.get('package') or item.get('pack'))))
+                                       pack=bool(item.get('package') or item.get('pack'))
+                                       and self.session.media.get('media_type') == 'episode'))
             props.update(_spec_icons(props, th, provider))
+            props['abs.tiles'] = _tiles(props)
+            props.pop('abs.sp_langs', None)
         except Exception as e:
             _log('stream details: %s' % e, xbmc.LOGDEBUG)
         for n in range(7):
@@ -2646,6 +2769,7 @@ def run(params):
             session.closed = False
             pump = _Pump(session.rid)
             watch = _PlayWatch() if restore else None
+            _fonts_ready()
             win = SearchWindow('ab_search.xml', ADDON_PATH, 'Default', '1080i', session=session, meta=meta,
                                restore=restore)
             pump.win = win

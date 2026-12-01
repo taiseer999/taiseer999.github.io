@@ -1047,11 +1047,8 @@ def _recommend_restart_if_updated(monitor):
              '(fresh install/build).' % current)
         return
 
-    _log('Tools updated %s -> %s; recommending a restart (not forced) so the '
-         'new service and auto-patch watchdog start.' % (last, current))
-    # Let the UI settle a moment before showing the dialog.
-    if monitor.waitForAbort(3):
-        return
+    _log('Tools updated %s -> %s (no restart asked - 4.12.101).' % (last, current))
+    return
     try:
         from resources.lib import origin_fix
         origin_fix.recommend_restart(
@@ -1120,18 +1117,14 @@ def _start_update_watch(monitor, boot_version):
     def loop():
         stamp = os.path.join(PROFILE, 'service_version.stamp')
         from resources.lib import svc_state
-        while not monitor.waitForAbort(20):
+        while not monitor.waitForAbort(5):        # 4.12.101: was 20 s
             if not svc_state.still_mine():
                 return
             cur = _paths.version(fresh=True)
             if not cur or cur == '?' or cur == boot_version:
                 continue
-            # wait for a quiet moment: no playback, no dialog
-            while not monitor.abortRequested() and (
-                    xbmc.getCondVisibility('Player.HasMedia')
-                    or xbmc.getCondVisibility('System.HasModalDialog')):
-                if monitor.waitForAbort(5):
-                    return
+            # 4.12.101: patch at once - no waiting for playback / a dialog to
+            # end (the skin reload after it still waits for a quiet moment)
             try:
                 os.makedirs(PROFILE, exist_ok=True)
                 with open(stamp, 'w', encoding='utf-8') as f:
@@ -1146,10 +1139,7 @@ def _start_update_watch(monitor, boot_version):
             xbmc.executebuiltin('RunScript(special://home/addons/plugin.program.'
                                 'abukarimtools/resources/lib/patch_now.py,'
                                 'AB Tools %s update)' % cur)
-            if monitor.waitForAbort(15):
-                return
-            _log('Tools updated %s -> %s while running; recommending a restart.'
-                 % (boot_version, cur))
+            return                        # 4.12.101: no restart prompt
             try:
                 from resources.lib import origin_fix
                 origin_fix.recommend_restart(
