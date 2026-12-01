@@ -907,12 +907,16 @@ def _af3_discmenu_button(cid, gid, vis, icon, arg):
 
 
 _AF3_DISCMENU_XML = (
-    '\n\n                        <!-- ABUKARIM: AF3 disc menu buttons v6 -->'
-    + _af3_discmenu_button(6015, 6115, _AF3_DISCMENU_VIS + ' + !VideoPlayer.HasMenu',
+    '\n\n                        <!-- ABUKARIM: AF3 disc menu buttons v7 -->'
+    # 4.12.107 (v7): which button by the path, not VideoPlayer.HasMenu - the
+    # main movie after a disc menu plays as bluray://.../BDMV/PLAYLIST/x.mpls
+    # and Kodi opens that "with menus" too, so HasMenu was true, the Disc Menu
+    # button hid and only Normal Player showed (kodi.log 2026-12-01 07:11:31)
+    + _af3_discmenu_button(6015, 6115, _AF3_DISCMENU_VIS + ' + !String.EndsWith(Player.Filenameandpath,/menu)',
                            '$VAR[ABK_LucentIcon_discmenu]', 'menu')
-    + _af3_discmenu_button(6016, 6116, _AF3_DISCMENU_VIS + ' + VideoPlayer.HasMenu',
+    + _af3_discmenu_button(6016, 6116, _AF3_DISCMENU_VIS + ' + String.EndsWith(Player.Filenameandpath,/menu)',
                            '$VAR[ABK_LucentIcon_normalplayer]', 'normal')
-    + '                        <!-- /ABUKARIM: AF3 disc menu buttons v6 -->'
+    + '                        <!-- /ABUKARIM: AF3 disc menu buttons v7 -->'
 )
 # Icons: Lucent Look line icons while abk.lucent is on, AF3's own otherwise.
 # Own variable block (not the Lucent one), so it exists on every AF3.
@@ -3725,6 +3729,18 @@ PATCHES = [
         'fallback_repl': r'\1',
         'description': 'AF3 Disc Menu - remove the 4.8.79-4.8.80 buttons (v4)',
     },
+    # 4.12.107: v6 out; v7 picks the button by the path (see _AF3_DISCMENU_XML)
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'VideoOSD.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': None,
+        'fallback_pattern': r'(</include>)\n\n {24}<!-- ABUKARIM: AF3 disc menu buttons v6 -->[\s\S]*?<!-- /ABUKARIM: AF3 disc menu buttons v6 -->',
+        'fallback_repl': r'\1',
+        'description': 'AF3 Disc Menu - remove the 4.12.87-4.12.106 buttons (v6)',
+    },
     # 4.12.87: v5 out; v6 finds the .m2ts with a header after it (|User-Agent=...)
     {
         'addon_id': 'skin.arctic.fuse.3',
@@ -3743,7 +3759,7 @@ PATCHES = [
         'not_found_ok': True,
         'old': _AF3_DISCMENU_ANCHOR,
         'new': _AF3_DISCMENU_ANCHOR + _AF3_DISCMENU_XML,
-        'already_patched_check': '<!-- ABUKARIM: AF3 disc menu buttons v6 -->',
+        'already_patched_check': '<!-- ABUKARIM: AF3 disc menu buttons v7 -->',
         'description': 'AF3 Disc Menu - OSD buttons (disc menu / normal player) for ISO streams',
     },
     {

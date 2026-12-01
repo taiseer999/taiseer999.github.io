@@ -1,3 +1,11 @@
+v4.12.107  (2026-12-01)
+- AF3 Disc Menu button missing in the normal player after a disc menu
+  (kodi.log 2026-12-01 07:11:31 -> 07:13:09, 00800.mpls): that main movie
+  plays as bluray://.../BDMV/PLAYLIST/00800.mpls and Kodi opens it "with
+  menus" as well, so VideoPlayer.HasMenu was true - the Disc Menu button hid
+  and only Normal Player was left. The buttons (v7) now go by the path: the
+  menu itself (.../menu) shows Normal Player, anything else Disc Menu.
+
 v4.12.106  (2026-12-01)
 - What's New on screen by itself after an update. Until now it only came when
   the add-on was next opened, so an update passed unseen. The service

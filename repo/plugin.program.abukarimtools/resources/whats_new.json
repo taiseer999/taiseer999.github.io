@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.107",
+   "en": [
+    "The Disc Menu button shows again in the player after you start the film from a disc menu."
+   ],
+   "ar": [
+    "يظهر زر «قائمة القرص» من جديد في المشغّل بعد تشغيل الفيلم من قائمة القرص."
+   ]
+  },
+  {
    "v": "4.12.106",
    "en": [
     "What's New comes up on screen by itself right after AB Tools updates - when nothing is playing and no window is open - showing what is new since your last version. It shows once; the menu entry still shows the last 10 versions."
