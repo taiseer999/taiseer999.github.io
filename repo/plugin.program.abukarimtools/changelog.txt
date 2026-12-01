@@ -1,3 +1,14 @@
+v4.12.110  (2026-12-01)
+- Kodi crashed twice with the AB Tools settings page open (crash logs
+  2026-12-01 08:35:12 SIGABRT and 08:36:30 SIGSEGV, both in
+  ControlList::getSelectedPosition). script.skinvariables rebuilt its
+  includes after the Lucent Player switch ("update_xml: 61 sec", again
+  53 s at the next start) and reloaded the skin by itself; Kodi put the
+  page back, but its Python control wrappers pointed at freed controls.
+  Our own reloads already close the page first; a reload by anything else
+  is now noticed in the log ("Unloaded skin") before a control is touched
+  - the page closes and opens again once the new skin is up.
+
 v4.12.109  (2026-12-01)
 - AF3 OSD Panel Background: the box is also behind the player's settings
   dialogs (Audio settings / Subtitle settings / Video settings -

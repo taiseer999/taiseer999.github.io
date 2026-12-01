@@ -83,6 +83,43 @@ def _log(msg, level=xbmc.LOGINFO):
     xbmc.log('[AB Settings Page] %s' % msg, level)
 
 
+class _SkinReloadWatch(object):
+    """4.12.110: a ReloadSkin that is NOT ours (script.skinvariables reloads
+    the skin by itself after rebuilding its includes - "update_xml: 61 sec")
+    crashed Kodi under the open page twice (crash logs 2026-12-01 08:35:12
+    SIGABRT and 08:36:30 SIGSEGV, both in ControlList::getSelectedPosition):
+    Kodi put the page back after the reload, but its Python control
+    wrappers still pointed at the freed controls. Kodi tells no add-on about
+    a skin reload, so the page watches its own log for "Unloaded skin" and
+    stops touching its controls at once."""
+
+    MARK = b'Unloaded skin'
+
+    def __init__(self):
+        self.path = xbmcvfs.translatePath('special://logpath/kodi.log')
+        try:
+            self.pos = os.path.getsize(self.path)
+        except OSError:
+            self.pos = -1
+
+    def reloaded(self):
+        if self.pos < 0:
+            return False
+        try:
+            size = os.path.getsize(self.path)
+            if size < self.pos:            # a new log: look from its start
+                self.pos = 0
+            if size == self.pos:
+                return False
+            with open(self.path, 'rb') as f:
+                f.seek(max(0, self.pos - len(self.MARK)))
+                chunk = f.read(size - self.pos + len(self.MARK))
+            self.pos = size
+            return self.MARK in chunk
+        except OSError:
+            return False
+
+
 def tools_path():
     """AB Tools folder: the window file lives there (any add-on's page)."""
     p = xbmcvfs.translatePath(xbmcaddon.Addon(TOOLS_ID).getAddonInfo('path'))
@@ -132,6 +169,9 @@ class Page(xbmcgui.WindowXML):
         self.slow_due = 0.0
         self.worker = None
         self.wid = 0
+        self.skin_reloaded = False
+        self.reload_watch = _SkinReloadWatch()
+        self.reload_lock = threading.Lock()
         key = getattr(self.model, 'key', 'page')
         self.home_cat = 'abk.page.%s.cat' % key
         self.beat = 'abk.page.%s.open' % key
@@ -292,7 +332,30 @@ class Page(xbmcgui.WindowXML):
             self.worker.daemon = True
             self.worker.start()
 
+    def _gone(self):
+        """True once the controls must not be touched (closing / skin reloaded)."""
+        if self.closing or self.skin_reloaded:
+            return True
+        with self.reload_lock:              # GUI callbacks and the worker both ask
+            if not self.skin_reloaded and self.reload_watch.reloaded():
+                self.skin_reloaded = True
+                hit = True
+            else:
+                hit = False
+        if hit:
+            _log('the skin was reloaded under the page (not by AB Tools) - closing it, then opening it again',
+                 xbmc.LOGWARNING)
+            self.close()
+        return self.skin_reloaded or self.closing
+
     def onAction(self, action):
+        if self._gone():
+            if action.getId() in (ACTION_PREVIOUS_MENU, ACTION_NAV_BACK):
+                try:
+                    super().close()
+                except Exception:
+                    pass
+            return
         if action.getId() in (ACTION_PREVIOUS_MENU, ACTION_NAV_BACK):
             if self.sub:                    # 4.9.3: Back leaves the group first
                 self._close_group()
@@ -303,10 +366,14 @@ class Page(xbmcgui.WindowXML):
         self._follow_category()
 
     def onFocus(self, control_id):
+        if self._gone():
+            return
         if control_id == self.item_id:
             self._follow_category()
 
     def onClick(self, control_id):
+        if self._gone():
+            return
         if control_id == self.cat_id:
             pos = self.getControl(self.cat_id).getSelectedPosition()
             cat = self.cats[pos] if 0 <= pos < len(self.cats) else None
@@ -415,6 +482,8 @@ class Page(xbmcgui.WindowXML):
         while not self.closing and not monitor.abortRequested():
             if monitor.waitForAbort(0.3) or self.closing:
                 break
+            if self._gone():
+                break
             stamp = '%.1f' % time.time()
             home.setProperty(self.beat, stamp)
             home.setProperty(ANY_BEAT, stamp)
@@ -502,7 +571,23 @@ def open_page(model, start_cat=None):
         win.closing = True
         if win.worker is not None:
             win.worker.join(2)
+        reloaded = win.skin_reloaded
         del win
+        if reloaded:
+            # 4.12.110: the page again, once the new skin is up
+            monitor = xbmc.Monitor()
+            for _ in range(40):
+                if monitor.waitForAbort(0.3):
+                    return
+                if xbmcgui.getCurrentWindowId() != 9999 and not xbmc.getCondVisibility(
+                        'Window.IsActive(busydialog) | Window.IsActive(busydialognocancel)'):
+                    break
+            monitor.waitForAbort(1.0)
+            again = home.getProperty(ANY_REOPEN) or REOPEN.get(key, '')
+            home.clearProperty(guard)
+            home.clearProperty(ANY_BEAT)
+            if again:
+                xbmc.executebuiltin(again)
     finally:
         home.clearProperty(guard)
         home.clearProperty(ANY_BEAT)
