@@ -2,6 +2,30 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.109",
+   "en": [
+    "Lucent Player is on by default.",
+    "The panel background now also sits behind the player's audio, subtitle and video settings.",
+    "New: choose how see-through the round player buttons are (Toggles > AF3: OSD Panel Background).",
+    "An extra started from a disc menu opens in the normal player, so pause, stop and the OSD work."
+   ],
+   "ar": [
+    "مشغّل لوسنت مفعّل افتراضيًا.",
+    "خلفية اللوحات تظهر الآن أيضًا خلف إعدادات الصوت والترجمة والفيديو في المشغّل.",
+    "جديد: اختر درجة شفافية أزرار المشغّل الدائرية (التبديلات > AF3: خلفية لوحات المشغّل).",
+    "المادة الإضافية التي تُشغَّل من قائمة القرص تُفتح في المشغّل العادي، فيعمل الإيقاف المؤقت والإيقاف وشريط التحكم."
+   ]
+  },
+  {
+   "v": "4.12.108",
+   "en": [
+    "A Blu-ray ISO picked from Usenet in Search All now opens as a disc instead of freezing Kodi."
+   ],
+   "ar": [
+    "صورة قرص Blu-ray (ISO) المختارة من Usenet في «البحث الشامل» تُفتح الآن كقرص بدل أن تُجمّد Kodi."
+   ]
+  },
+  {
    "v": "4.12.107",
    "en": [
     "The Disc Menu button shows again in the player after you start the film from a disc menu."

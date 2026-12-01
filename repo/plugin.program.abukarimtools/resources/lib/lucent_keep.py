@@ -176,6 +176,28 @@ def reconcile():
         sig = _signature()
         now = current()
         state = _load()
+        # 4.12.109: the Lucent Player is on by default - turned on once on
+        # every box (the user's later choice in Toggles stays: one time only)
+        if not state.get('lp_default'):
+            state['lp_default'] = 1
+            done = False
+            if not now['abk.lucentplayer']:
+                try:
+                    from resources.lib import af3_lucentplayer_toggle
+                    if af3_lucentplayer_toggle._files_present():
+                        xbmc.executebuiltin('Skin.SetBool(abk.lucentplayer)')
+                        from resources.lib import lucent_back
+                        lucent_back.sync_keymap(True)
+                        if state.get('snap'):
+                            state['snap']['abk.lucentplayer'] = True
+                        done = True
+                except Exception as e:
+                    _log('Lucent Player default: %s' % e, xbmc.LOGWARNING)
+            _save(state)
+            if done:
+                from resources.lib import patcher
+                patcher._mark_skin_reload()
+                return True, '%s Patched OK: Lucent Player turned on (the default from 4.12.109)' % tag, True
         snap = state.get('snap')
         if not snap:
             # First run: take the box as it is. One repair: the Lucent Look

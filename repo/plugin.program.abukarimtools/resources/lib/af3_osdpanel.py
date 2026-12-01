@@ -23,6 +23,9 @@ All of it is AF3 skin settings, read live (no skin reload):
     abk.osdpanel.colour / abk.osdspeed.colour AARRGGBB strings
     abk.osdpanel.pct / abk.osdspeed.pct / abk.osdpanel.tint  the choices
     abk.speedflags                            bool: keep the flags
+    abk.osdbutton.pct / abk.osdbutton.colour  4.12.109: the round OSD buttons'
+                                              background (white, AARRGGBB);
+                                              empty = the look's own
 The always-on patches in patcher.py ("AF3 OSD panel background") draw the
 boxes; the first use applies them and reloads the skin once.
 """
@@ -41,6 +44,9 @@ SPEED_COLOUR = 'abk.osdspeed.colour'
 PANEL_PCT = 'abk.osdpanel.pct'
 SPEED_PCT = 'abk.osdspeed.pct'
 TINT = 'abk.osdpanel.tint'
+BUTTON_PCT = 'abk.osdbutton.pct'
+BUTTON_COLOUR = 'abk.osdbutton.colour'
+BUTTON_PCTS = (0, 10, 15, 20, 30, 40, 50, 60, 80)
 DEFAULT_PCT = 60
 PCTS = (10, 20, 30, 40, 50, 60, 70, 80, 90)
 TINTS = (('black', '000000', 32451), ('grey', '1C1C1E', 32452),
@@ -105,6 +111,37 @@ def _write_colours():
     _do('Skin.SetString(%s,%s)' % (SPEED_COLOUR, colour(_pct(SPEED_PCT), tint)))
 
 
+def _button_pct():
+    """The buttons' opacity in %, or None for the look's own."""
+    try:
+        v = int(_str(BUTTON_PCT))
+        return v if v in BUTTON_PCTS else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _button_label():
+    v = _button_pct()
+    return T(32461) if v is None else '%d%%' % v
+
+
+def _pick_button_pct():
+    cur = _button_pct()
+    labels = [T(32461)] + ['%d%%' % p for p in BUTTON_PCTS]
+    pre = 0 if cur is None else BUTTON_PCTS.index(cur) + 1
+    pick = xbmcgui.Dialog().select(T(32460), labels, preselect=pre)
+    if pick < 0:
+        return False
+    if pick == 0:
+        _do('Skin.Reset(%s)' % BUTTON_PCT)
+        _do('Skin.Reset(%s)' % BUTTON_COLOUR)
+    else:
+        p = BUTTON_PCTS[pick - 1]
+        _do('Skin.SetString(%s,%d)' % (BUTTON_PCT, p))
+        _do('Skin.SetString(%s,%02XFFFFFF)' % (BUTTON_COLOUR, int(round(p * 2.55))))
+    return True
+
+
 def mode_label():
     parts = []
     if panel_on():
@@ -167,6 +204,7 @@ def run():
             ('speed_pct', '%s: %d%%' % (T(32446), _pct(SPEED_PCT))),
             ('tint', '%s: %s' % (T(32447), T(_TINT_LABEL[_tint()]))),
             ('flags', '%s: %s' % (T(32448), _onoff(not _has(FLAGS)))),
+            ('buttons', '%s: %s' % (T(32460), _button_label())),
         ]
         pick = xbmcgui.Dialog().select(T(32441), [label for _k, label in rows], preselect=pos)
         if pick < 0:
@@ -179,6 +217,9 @@ def run():
             _do('Skin.ToggleSetting(%s)' % SPEED)
         elif key == 'flags':
             _do('Skin.ToggleSetting(%s)' % FLAGS)
+        elif key == 'buttons':
+            if not _pick_button_pct():
+                continue
         elif key in ('panel_pct', 'speed_pct'):
             name = PANEL_PCT if key == 'panel_pct' else SPEED_PCT
             value = _pick_pct(rows[pick][1].split(':')[0], _pct(name))
@@ -198,9 +239,9 @@ def run():
         changed = True
     if changed:
         _write_colours()
-        _log('panels: %s %d%%, speed bar: %s %d%%, colour %s, flags under the ruler: %s'
+        _log('panels: %s %d%%, speed bar: %s %d%%, colour %s, flags under the ruler: %s, buttons %s'
              % ('on' if panel_on() else 'off', _pct(PANEL_PCT), 'on' if speed_on() else 'off',
-                _pct(SPEED_PCT), _tint(), 'kept' if _has(FLAGS) else 'hidden'))
+                _pct(SPEED_PCT), _tint(), 'kept' if _has(FLAGS) else 'hidden', _button_label()))
         xbmcgui.Dialog().notification(TITLE, '%s: %s' % (T(32441), mode_label()),
                                       xbmcgui.NOTIFICATION_INFO, 3000)
     if reload_needed:

@@ -3877,7 +3877,7 @@ msgid "AF3: OSD Panel Background"
 msgstr ""
 
 msgctxt "#32442"
-msgid "A see-through background behind the audio, subtitle and video lists of the player, the subtitle look panel and the playback speed bar, sized to what they show. Choose the opacity of each and the colour. The flags row under the player hides while the speed bar is open."
+msgid "A see-through background behind the audio, subtitle and video lists and settings of the player, the subtitle look panel and the playback speed bar, sized to what they show. Choose the opacity of each, the colour, and the opacity of the round player buttons. The flags row under the player hides while the speed bar is open."
 msgstr ""
 
 msgctxt "#32443"
@@ -3934,5 +3934,17 @@ msgstr ""
 
 msgctxt "#32459"
 msgid "The AF3 files could not be changed - run Apply Patches and try again."
+msgstr ""
+
+msgctxt "#32460"
+msgid "Player buttons background"
+msgstr ""
+
+msgctxt "#32461"
+msgid "As the look"
+msgstr ""
+
+msgctxt "#32462"
+msgid "Disc extra - opening it in the normal player so the controls work"
 msgstr ""
 

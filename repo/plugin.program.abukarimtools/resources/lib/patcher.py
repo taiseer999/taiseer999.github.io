@@ -5881,6 +5881,70 @@ PATCHES += [
     },
 ]
 
+# 4.12.109: the same box behind the OSD settings dialogs (audio / subtitle /
+# video settings: DialogSettings over fullscreen video, DialogSettings_OSD -
+# the box was only behind the stream lists, the user saw the film's plot
+# through "Audio settings"), and the opacity of the round OSD buttons:
+# Skin.String(abk.osdbutton.colour) (AARRGGBB, white), empty = the look's own
+# (Lucent Look 15 % white, stock AF3 none). Both read live.
+_OSDPANEL_EXTRA_INCLUDES = (
+    '    <!-- ABUKARIM: OSD settings panel + button opacity (4.12.109) -->\n'
+    '    <variable name="ABK_OSDButton_Colour">\n'
+    '        <value condition="!String.IsEmpty(Skin.String(abk.osdbutton.colour))">$INFO[Skin.String(abk.osdbutton.colour)]</value>\n'
+    '        <value condition="Skin.HasSetting(abk.lucent)">26FFFFFF</value>\n'
+    '        <value>00FFFFFF</value>\n'
+    '    </variable>\n'
+    '    <include name="ABK_OSD_ButtonBack">\n'
+    '        <texturenofocus colordiffuse="$VAR[ABK_OSDButton_Colour]">common/circle.png</texturenofocus>\n'
+    '    </include>\n'
+    '    <!-- Behind DialogSettings_OSD: heading (top 120) + five 80px rows (grouplist 5) + margins -->\n'
+    '    <include name="ABK_OSD_SettingsPanelBg">\n'
+    '        <control type="image">\n'
+    '            <right>-72</right>\n'
+    '            <width>832</width>\n'
+    '            <top>100</top>\n'
+    '            <height>500</height>\n'
+    '            <texture border="28" colordiffuse="$VAR[ABK_OSDPanel_Colour]">' + _OSDPANEL_TEX + '</texture>\n'
+    '            <visible>Skin.HasSetting(abk.osdpanel)</visible>\n'
+    '        </control>\n'
+    '    </include>\n'
+    '\n')
+PATCHES += [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_u3k.xml'),
+        'not_found_ok': True,
+        'old': '    <include name="ABK_OSD_DimLeft">',
+        'new': _OSDPANEL_EXTRA_INCLUDES + '    <include name="ABK_OSD_DimLeft">',
+        'already_patched_check': '<include name="ABK_OSD_SettingsPanelBg">',
+        'description': 'AF3 OSD panel background - settings panel / button opacity includes',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Dialog_DialogSettings.xml'),
+        'not_found_ok': True,
+        'old': ('            <include>DialogSettings_OSD_Heading</include>\n'
+                '            <include>DialogSettings_OSD_List</include>'),
+        'new': ('            <include>ABK_OSD_SettingsPanelBg</include>  <!-- ABUKARIM: OSD settings panel -->\n'
+                '            <include>DialogSettings_OSD_Heading</include>\n'
+                '            <include>DialogSettings_OSD_List</include>'),
+        'already_patched_check': '<!-- ABUKARIM: OSD settings panel -->',
+        'description': 'AF3 OSD panel background - audio / subtitle / video settings',
+    },
+    {   # first texturenofocus wins: placed before the Lucent Look one
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Defaults.xml'),
+        'not_found_ok': True,
+        'old': ('<include condition="Skin.HasSetting(abk.lucent)">ABK_Lucent_OSD_Button_Textures</include>'
+                '  <!-- ABUKARIM: Lucent OSD buttons -->'),
+        'new': ('<include>ABK_OSD_ButtonBack</include>  <!-- ABUKARIM: OSD button opacity -->\n            '
+                '<include condition="Skin.HasSetting(abk.lucent)">ABK_Lucent_OSD_Button_Textures</include>'
+                '  <!-- ABUKARIM: Lucent OSD buttons -->'),
+        'already_patched_check': '<!-- ABUKARIM: OSD button opacity -->',
+        'description': 'AF3 OSD buttons - opacity of the round button background',
+    },
+]
+
 # ---------------------------------------------------------------------------
 # Toggle groups
 # ---------------------------------------------------------------------------

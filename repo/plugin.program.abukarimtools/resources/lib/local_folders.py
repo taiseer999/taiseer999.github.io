@@ -233,7 +233,7 @@ def search(media, words_fn, match_fn):
     return out
 
 
-def play(item, media, meta=None):
+def play(item, media, meta=None, props=None):
     """Play the picked file with the title / ids on its ListItem."""
     path = ((item or {}).get('abk_loc') or {}).get('path')
     if not path:
@@ -276,6 +276,8 @@ def play(item, media, meta=None):
                         '.ts': 'video/mp2t', '.m2ts': 'video/mp2t', '.webm': 'video/webm',
                         '.mov': 'video/quicktime'}.get(ext, 'video/x-matroska'))
         li.setContentLookup(False)
+    for k, v in (props or {}).items():
+        li.setProperty(k, v)
     _log('play: %s' % path)
     xbmc.Player().play(path, li)
     return True

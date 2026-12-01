@@ -1214,7 +1214,19 @@ class Server(object):
 
     def start(self):
         from http.server import ThreadingHTTPServer
-        srv = ThreadingHTTPServer((HOST, 0), self.handler())
+
+        class _Quiet(ThreadingHTTPServer):
+            # 4.12.108: Kodi closes connections it no longer wants (a probe,
+            # a seek, a stop) - no traceback per closed connection (kodi.log
+            # 2026-12-01 07:50:55: dozens of ConnectionResetError blocks)
+            def handle_error(self, request, client_address):
+                import sys as _sys
+                e = _sys.exc_info()[1]
+                if isinstance(e, (ConnectionError, TimeoutError, socket.timeout)):
+                    return
+                _log('request failed: %r' % (e,), xbmc.LOGWARNING)
+
+        srv = _Quiet((HOST, 0), self.handler())
         srv.daemon_threads = True
         threading.Thread(target=srv.serve_forever, name='abk-nzb-server', daemon=True).start()
         self.srv = srv
@@ -1778,7 +1790,11 @@ def play_nzb(link, media, title='', servers=None, meta=None):
     from resources.lib import local_folders
     item = {'abk_loc': {'path': url}, 'display_name': title or result.get('name'), 'name': result.get('name')}
     try:
-        ok = local_folders.play(item, media, meta)
+        ok = None
+        if _ext(result.get('name') or '') in ('.iso', '.img'):
+            ok = _play_image(url, int(result.get('size') or 0), item, media, meta)
+        if ok is None:
+            ok = local_folders.play(item, media, meta)
     finally:
         home.clearProperty(BUSY_PROP)
     if own:
@@ -1787,6 +1803,40 @@ def play_nzb(link, media, title='', servers=None, meta=None):
         else:
             own.stop()
     return ok
+
+
+# 4.12.108: a Blu-ray image from Usenet (kodi.log 2026-12-01 07:51:36:
+# "sLdx.iso", 85.71 GB) was given to Kodi as a plain http file - Kodi stayed
+# at "Creating InputStream" for 4 minutes and the box had to be restarted:
+# its own disc reader asks for hundreds of scattered small reads, and each one
+# is a whole Usenet article (~3.6 MB) fetched and decoded. The image is now
+# opened by AB Tools (a few reads for the UDF file system) and played from the
+# disc server like a debrid disc: main movie first, Disc Menu from the OSD.
+
+def _play_image(url, size, item, media, meta):
+    """True = playing, False = failed and said so, None = play it as a file."""
+    from resources.lib import disc_stream, local_folders
+    from resources.lib.i18n import T
+    if not disc_stream.port():
+        _log('disc image, but the disc server is not running - plain file', xbmc.LOGWARNING)
+        return None
+    xbmcgui.Dialog().notification('AB Search All', T(32269), xbmcgui.NOTIFICATION_INFO, 3000)
+    xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+    try:
+        disc = disc_stream.open_image(url, size)
+    finally:
+        xbmc.executebuiltin('Dialog.Close(busydialognocancel,true)')
+    if not disc or not disc.get('main'):
+        # not handed to Kodi as a plain file: that is what hung
+        _log('Usenet disc image: %s' % ('no main movie playlist' if disc else 'not readable as a Blu-ray'),
+             xbmc.LOGWARNING)
+        xbmcgui.Dialog().notification('AB Search All', T(32271), xbmcgui.NOTIFICATION_WARNING, 5000)
+        return False
+    path = disc['base'] + 'BDMV/PLAYLIST/' + disc['main']
+    _home().setProperty(disc_stream.SOURCE_PROP, url)
+    _log('disc image from Usenet - main movie from the disc server: %s' % path)
+    return local_folders.play(dict(item, abk_loc={'path': path}), media, meta,
+                              props={'playlist_chosen': 'true'})
 
 
 def play(item, media, meta=None):

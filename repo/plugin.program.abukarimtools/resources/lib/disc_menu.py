@@ -40,6 +40,7 @@ _HOME = 10000
 _POS_PROP = 'abk.discmenu.pos.%s'
 _RFC1738 = '-._!()'                 # what Kodi's URIUtils::URLEncode leaves alone
 _MAIN_MIN = 40 * 60                 # a title this long is the movie, not a menu loop
+_EXTRA_MIN = 3 * 60                 # 4.12.109: a disc extra (featurette) - longer than a menu loop
 
 
 def _log(msg, level=xbmc.LOGINFO):
@@ -260,6 +261,7 @@ def _film_handover(iso, playing, path, player, mon):
     the normal player at the same place - same title, full OSD; the Disc Menu
     button there opens the menu again."""
     moving, prev = 0, None
+    menu_total, xmoving, tried = None, 0, set()
     while not mon.abortRequested():
         if mon.waitForAbort(2):
             return
@@ -280,17 +282,50 @@ def _film_handover(iso, playing, path, player, mon):
             chans = int(xbmc.getInfoLabel('VideoPlayer.AudioChannels') or 0)
         except ValueError:
             chans = 0
-        if total >= _MAIN_MIN and chans >= 6 and prev is not None and 0.5 <= t - prev <= 10:
+        advancing = prev is not None and 0.5 <= t - prev <= 10
+        film = total >= _MAIN_MIN and chans >= 6
+        if film and advancing:
             moving += 1
         else:
             moving = 0
+        # 4.12.109: an extra started from the menu (kodi.log 2026-12-01
+        # 08:10:14, John Wick 4 special features: H.264, 2.0) plays in menu
+        # mode too - no OSD. A title of another length than the menu's own
+        # loop, 3 min and longer, goes to the normal player like the film.
+        if menu_total is None and total > 0:
+            menu_total = total
+        extra = (not film and menu_total is not None and total >= _EXTRA_MIN
+                 and abs(total - menu_total) > 3 and round(total) not in tried)
+        xmoving = xmoving + 1 if extra and advancing else 0
         prev = t
+        if xmoving >= 3:
+            tried.add(round(total))
+            if _extra_to_normal(iso, playing, total, t):
+                return
+            xmoving = 0
+            continue
         if moving >= 3:
             _log('film from the disc menu (%.0f of %.0f min) - to the normal player for the OSD'
                  % (t / 60.0, total / 60.0))
             xbmcgui.Dialog().notification(TITLE, T(32425), xbmcgui.NOTIFICATION_INFO, 4000)
             _to_normal(iso, playing, total)
             return
+
+
+def _extra_to_normal(iso, playing, total, at):
+    """4.12.109: the disc extra that plays now, in the normal player at the
+    same place. False = its playlist was not found (left in the menu)."""
+    disc = _served(iso, playing)
+    name = _title_by_length(disc, total) if disc else ''
+    if not name:
+        _log('disc extra of %.0f min: no playlist of that length - left in the menu' % (total / 60.0))
+        return False
+    path = disc['base'] + 'BDMV/PLAYLIST/' + name
+    _log('disc extra from the menu (%.0f of %.0f min, %s) - to the normal player for the OSD'
+         % (at / 60.0, total / 60.0, name))
+    xbmcgui.Dialog().notification(TITLE, T(32462), xbmcgui.NOTIFICATION_INFO, 4000)
+    _play(path, _listitem(path, at))
+    return True
 
 
 def _title_by_length(disc, total):
@@ -475,6 +510,13 @@ def _served(iso, playing=''):
         _busy(False)
 
 
+def _kodi_reads(iso):
+    """CoreELEC opens a streamed image itself (udf://) - but not one from
+    AB Tools' Usenet server: every scattered read there is a whole article,
+    and Kodi hung for minutes (4.12.108). Those go through the disc server."""
+    return _on_coreelec() and not iso.startswith('debrid:') and '/abknzb/' not in iso
+
+
 def _on_coreelec():
     from resources.lib import disc_stream
     return disc_stream.on_coreelec()
@@ -558,7 +600,7 @@ def _to_menu(iso, playing=''):
         pos = player.getTime()
     except Exception:
         pos = 0.0
-    if _on_coreelec() and not iso.startswith('debrid:'):
+    if _kodi_reads(iso):
         _ensure_jre()
         path = _bluray_base(iso) + 'menu'
     else:
@@ -604,7 +646,7 @@ def _to_normal(iso, playing='', title_len=0.0):
         except ValueError:
             start = 0.0
     win.clearProperty(key)
-    if _on_coreelec() and not iso.startswith('debrid:'):
+    if _kodi_reads(iso):
         base = _bluray_base(iso)
         _busy(True)
         try:

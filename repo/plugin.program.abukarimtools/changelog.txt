@@ -1,3 +1,32 @@
+v4.12.109  (2026-12-01)
+- AF3 OSD Panel Background: the box is also behind the player's settings
+  dialogs (Audio settings / Subtitle settings / Video settings -
+  DialogSettings over the film); before, the film's plot showed through
+  "Audio settings" (screen recording 2026-12-01 08:13).
+- AF3 OSD Panel Background menu: new row "Player buttons background" - the
+  opacity of the round OSD buttons (as the look / 0-80 %), read live.
+- Lucent Player is on by default: turned on once on every AF3 box (a later
+  Off in Toggles is kept).
+- Disc menus: an extra (featurette) started from a Java disc menu played in
+  Kodi's menu mode - no OSD (kodi.log 2026-12-01 08:10:14, John Wick 4,
+  H.264 2.0). A title of another length than the menu loop, 3 min and
+  longer, now moves to the normal player at the same place, like the film;
+  the Disc Menu button goes back to the menu.
+
+v4.12.108  (2026-12-01)
+- Search All: a Blu-ray image from Usenet hung Kodi (kodi.log 2026-12-01
+  07:50:39 -> 07:55:51: "sLdx.iso", 85.71 GB, VideoPlayer stayed at
+  "Creating InputStream" for 4+ minutes until the box was restarted). The
+  .iso was handed to Kodi as a plain http file - with a Matroska MIME type -
+  and Kodi's own disc reader makes hundreds of scattered reads, each one a
+  whole Usenet article (~3.6 MB) fetched and decoded. A Usenet .iso/.img is
+  now opened by AB Tools (UDF file system in a few reads) and its main movie
+  plays from the disc server, like a debrid disc; Disc Menu from the OSD
+  goes through the disc server too (never udf:// on a Usenet link). An image
+  that is not a readable Blu-ray is refused with a notice instead of hanging.
+- Usenet server: no traceback for each connection Kodi closes
+  (ConnectionResetError blocks filled the log).
+
 v4.12.107  (2026-12-01)
 - AF3 Disc Menu button missing in the normal player after a disc menu
   (kodi.log 2026-12-01 07:11:31 -> 07:13:09, 00800.mpls): that main movie
