@@ -6826,6 +6826,134 @@ def _ensure_search_fonts():
     return all_present, wrote
 
 
+# ── YouTube TV window fonts (4.12.111) ──
+# plugin.video.youtube 8's TV interface is an add-on window, so it draws with
+# the active skin's fonts: it picked the closest AF3 fonts by size and weight,
+# Inter had no Arabic, and every Arabic letter dropped to Kodi's global
+# fallback (resources/fonts/Noto-*.ttf - Amazon Ember V2 *Bold* in both files),
+# with Kodi's synthetic bold on top for the bold roles (screenshots 2026-12-01
+# on the AM9: blobby headings, two Arabic faces in one screen). The window
+# (8.0.0~beta8) now uses abk_yt_<role> when the skin defines all of them, so
+# they are registered here in every fontset of the active skin with one family
+# that has both scripts: IBM Plex Sans Arabic (SIL OFL), real weights.
+_YT_FONT_DIR = 'special://home/addons/plugin.program.abukarimtools/resources/fonts/'
+_YT_FONTS = (  # (name, file, size, linespacing) - sizes at 1080 lines
+    ('abk_yt_hero_title',   'IBMPlexSansArabic-SemiBold.ttf', '44', '0.9'),
+    ('abk_yt_hero_plot',    'IBMPlexSansArabic-Regular.ttf',  '25', '0.9'),
+    ('abk_yt_screen_title', 'IBMPlexSansArabic-SemiBold.ttf', '27', ''),
+    ('abk_yt_row_title',    'IBMPlexSansArabic-SemiBold.ttf', '31', ''),
+    ('abk_yt_tile_title',   'IBMPlexSansArabic-Medium.ttf',   '23', '0.9'),
+    ('abk_yt_tile_meta',    'IBMPlexSansArabic-Regular.ttf',  '20', ''),
+    ('abk_yt_rail',         'IBMPlexSansArabic-Regular.ttf',  '28', ''),
+    ('abk_yt_badge',        'IBMPlexSansArabic-SemiBold.ttf', '19', ''),
+)
+
+
+# 4.12.111: the YouTube TV window fix as a permanent patch - for every YouTube
+# 8.x, whatever its version. Nothing inside YouTube's code is edited: one file
+# is injected (resources/youtube_tv/abk_tvfix.py, applied at run time, every
+# part optional) and a hook is appended to the end of tv/__init__.py; both come
+# back after each YouTube update. A YouTube with the fixes built in (text.py,
+# 8.0.0~beta8 from repository.taiseer) is skipped.
+_YT_TVFIX_HOOK = (
+    '\n\n# -- ABK TV fix (by ABUKARIM TOOLS) --\n'
+    'try:\n'
+    '    from . import abk_tvfix as _abk_tvfix\n'
+    '    open_window = _abk_tvfix.wrap(open_window)\n'
+    'except Exception as _abk_exc:  # never keep the window from opening\n'
+    '    import xbmc as _abk_xbmc\n'
+    "    _abk_xbmc.log('[plugin.video.youtube] ABK TV fix not loaded: %s' % _abk_exc, _abk_xbmc.LOGWARNING)\n")
+PATCHES += [
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'tv', 'abk_tvfix.py'),
+        'old': '', 'new': '',
+        'inject_file': True,
+        'inject_source': os.path.join('resources', 'youtube_tv', 'abk_tvfix.py'),
+        'not_found_ok': True,
+        'requires_addon': 'plugin.video.youtube',
+        'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
+        'description': 'YouTube TV - Arabic fonts / emoji / bidi / layout fix (abk_tvfix.py)',
+    },
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'tv', '__init__.py'),
+        'old': '', 'new': '',
+        'already_patched_check': '# -- ABK TV fix (by ABUKARIM TOOLS) --',
+        'fallback_pattern': r'\s*\Z',
+        'fallback_repl': _YT_TVFIX_HOOK.replace('\\', '\\\\'),
+        'not_found_ok': True,
+        'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
+        'description': 'YouTube TV - hook for abk_tvfix (end of tv/__init__.py)',
+    },
+]
+
+
+def _ensure_youtube_fonts():
+    """Register / update abk_yt_* in every fontset of the active skin.
+    Returns (all_present, wrote). Never raises."""
+    paths = _skin_font_xmls()
+    if not paths:
+        return False, False
+    all_present, wrote = True, False
+    for path in paths:
+        try:
+            with open(path, 'rb') as f:
+                text = f.read().decode('utf-8')
+        except Exception:
+            all_present = False
+            continue
+        if not re.search(r'<fontset\b', text):
+            all_present = False
+            continue
+        nl = '\r\n' if '\r\n' in text else '\n'
+
+        def _fix(m):
+            open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
+            new_inner = inner
+            for name, fname, size, spacing in _YT_FONTS:
+                fname = _YT_FONT_DIR + fname
+                block = ('%s        <font>%s            <name>%s</name>%s'
+                         '            <filename>%s</filename>%s'
+                         '            <size>%s</size>%s'
+                         % (nl, nl, name, nl, fname, nl, size, nl))
+                if spacing:
+                    block += '            <linespacing>%s</linespacing>%s' % (spacing, nl)
+                block += '        </font>'
+                cur = re.search(r'[ \t]*\r?\n?[ \t]*<font>\s*<name>\s*%s\s*</name>[\s\S]*?</font>'
+                                r'(?:<!--abk-fs:[0-9.]+-->)?' % re.escape(name), new_inner)
+                if cur:
+                    have_file = re.search(r'<filename>\s*([^<]*?)\s*</filename>', cur.group(0))
+                    have_size = re.search(r'<size>\s*([0-9.]+)\s*</size>(?:<!--abk-fs:([0-9.]+)-->)?',
+                                          cur.group(0))
+                    have_ls = re.search(r'<linespacing>\s*([^<]*?)\s*</linespacing>', cur.group(0))
+                    orig = (have_size.group(2) or have_size.group(1)) if have_size else ''
+                    if (have_file and have_file.group(1) == fname and orig == size
+                            and (have_ls.group(1) if have_ls else '') == spacing):
+                        continue        # keep it: Font Size may have scaled its <size>
+                    new_inner = new_inner[:cur.start()] + new_inner[cur.end():]
+                new_inner = block + new_inner
+            return open_tag + new_inner + close_tag
+
+        new = re.sub(r'(<fontset\b[^>]*>)(.*?)(</fontset>)', _fix, text, flags=re.S)
+        for name, _f, _s, _l in _YT_FONTS:
+            if len(re.findall(r'<name>\s*%s\s*</name>' % name, new)) < \
+                    len(re.findall(r'<fontset\b', new)):
+                all_present = False
+        if new != text:
+            try:
+                tmp = path + '.abk_tmp'
+                with open(tmp, 'wb') as f:
+                    f.write(new.encode('utf-8'))
+                os.replace(tmp, path)
+                wrote = True
+                _log('YouTube TV fonts registered in %s' % path)
+            except Exception as e:
+                _log('YouTube TV fonts: cannot write %s: %s' % (path, e), xbmc.LOGWARNING)
+                all_present = False
+    return all_present, wrote
+
+
 def _cleanup_retired_tinyppi(addon_path):
     """Remove what retired TinyPPI patches left in the add-on: the PPI AF3 Home
     publisher (home_publish.py + its monitor.py hook, <=3.2.39).
@@ -7493,6 +7621,23 @@ def _apply_set(group=None, addon_ids=None):
                    '[Search All fonts] not registered (skin fonts not writable) - skin sizes used.')
         except Exception as e:
             present, wrote, msg = False, False, '[Search All fonts] %s' % e
+        _log(msg)
+        if wrote:
+            changed += 1
+            _mark_skin_reload()
+
+    # 4.12.111: the YouTube TV window's own fonts (Arabic + Latin, real weights),
+    # also before the Font Size pass.
+    if (not addon_ids or any(_is_active_skin(a) for a in _scope)
+            or 'plugin.video.youtube' in (addon_ids or ())) \
+            and xbmc.getCondVisibility('System.HasAddon(plugin.video.youtube)'):
+        try:
+            present, wrote = _ensure_youtube_fonts()
+            msg = ('[YouTube TV fonts] registered in the active skin.' if wrote else
+                   '[YouTube TV fonts] present.' if present else
+                   '[YouTube TV fonts] not registered (skin fonts not writable) - skin fonts used.')
+        except Exception as e:
+            present, wrote, msg = False, False, '[YouTube TV fonts] %s' % e
         _log(msg)
         if wrote:
             changed += 1

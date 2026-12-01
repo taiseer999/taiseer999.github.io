@@ -1,3 +1,26 @@
+v4.12.111  (2026-12-01)
+- YouTube TV interface: the Arabic looked bad on the AM9 (screenshots
+  2026-12-01: heavy, blobby headings and two different Arabic faces on one
+  screen). The window uses the active skin's fonts; AF3's Inter has no
+  Arabic, so every Arabic letter dropped to Kodi's global fallback - our
+  resources/fonts/Noto-Regular.ttf, which is Amazon Ember V2 *Bold* (both
+  Noto files are the same bold file) - with Kodi's synthetic bold on top for
+  the bold roles. AB Tools now registers abk_yt_* fonts in every fontset of
+  the active skin with IBM Plex Sans Arabic (Regular / Medium / SemiBold, SIL
+  OFL: Arabic and Latin in one family); YouTube 8.0.0~beta8 uses them.
+  Skin reloads once after the sweep.
+- YouTube TV fix is a permanent patch now, for every YouTube 8.x version
+  (no rework after a YouTube update): resources/lib/youtube/tv/abk_tvfix.py
+  is injected and one hook is appended to tv/__init__.py; both come back
+  after every update. At run time it gives the window the abk_yt_* fonts,
+  removes emoji (they showed as boxes), keeps the facts line in order
+  ("116 ألف مشترك" was split, "likes" drifted), puts titles on two lines
+  aligned right when Arabic (Kodi cut the start of an Arabic line), aligns
+  an Arabic plot right and writes views / watching / likes in Arabic. Each
+  part is optional: one that a new YouTube version breaks is skipped and
+  logged ("ABK TV fix: ... skipped"), the window still opens. A YouTube with
+  the fixes built in (8.0.0~beta8) is left alone.
+
 v4.12.110  (2026-12-01)
 - Kodi crashed twice with the AB Tools settings page open (crash logs
   2026-12-01 08:35:12 SIGABRT and 08:36:30 SIGSEGV, both in

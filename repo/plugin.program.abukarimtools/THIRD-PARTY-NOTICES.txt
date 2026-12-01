@@ -130,6 +130,11 @@ resources/skins/Default/fonts/NotoSans-Regular.ttf, NotoSans-Bold.ttf
     https://github.com/erikdkennedy/figtree
     SIL Open Font License 1.1 (the font files stay under the OFL)
 
+resources/fonts/IBMPlexSansArabic-Regular.ttf, -Medium.ttf, -SemiBold.ttf
+    IBM Plex Sans Arabic, Copyright 2017 IBM Corp.
+    https://github.com/IBM/plex
+    SIL Open Font License 1.1 (resources/fonts/IBMPlexSansArabic-OFL.txt)
+
 resources/fonts/Noto-Regular.ttf, Noto-Bold.ttf
     These files are Amazon Ember V2, Copyright 2014-2019 Amazon.com, Inc. or
     its affiliates. They are NOT under the AB Tools licence or any free
