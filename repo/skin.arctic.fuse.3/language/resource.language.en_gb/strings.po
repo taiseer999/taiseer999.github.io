@@ -3248,13 +3248,13 @@ msgid "Movies, TV and next aired hubs with trending, popular and new items from 
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
-msgctxt "#31803"
-msgid "Review"
+msgctxt "#31802"
+msgid "Home screen preset"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
-msgctxt "#31802"
-msgid "Home screen preset"
+msgctxt "#31803"
+msgid "Review"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3386,7 +3386,6 @@ msgstr ""
 msgctxt "#31837"
 msgid "Choose the icon shown for this item."
 msgstr ""
-
 
 #: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31843"
@@ -3553,7 +3552,7 @@ msgid "Adjust"
 msgstr ""
 
 msgctxt "#31881"
-msgid "Select whether the item details are shown as plain text or as pills."
+msgid "Select whether the item details are shown as flags with text, as pills with text, or as pills."
 msgstr ""
 
 msgctxt "#31882"
@@ -3837,4 +3836,26 @@ msgstr ""
 #: /1080i/Dialog_InfoLine.xml
 msgctxt "#31939"
 msgid "of 10 units used"
+msgstr ""
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31940"
+msgid "Process Info"
+msgstr ""
+
+#: /1080i/DialogPlayerProcessInfo.xml
+msgctxt "#31941"
+msgid "Change"
+msgstr ""
+
+msgctxt "#31942"
+msgid "Flag"
+msgstr ""
+
+msgctxt "#31943"
+msgid "Rated"
+msgstr ""
+
+msgctxt "#31944"
+msgid "Runtime"
 msgstr ""
