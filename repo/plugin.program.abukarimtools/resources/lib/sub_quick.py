@@ -35,6 +35,9 @@ import xbmcgui
 ADDON_ID = 'plugin.program.abukarimtools'
 XML = 'abk_subquick.xml'
 LIST = 100
+PANEL_BG = 90                  # 4.12.105: the panel background image (abk_subquick.xml)
+PANEL_TOP, PANEL_LIST, PANEL_PAD = 80, 780, 12   # title band, list height, bottom margin
+PANEL_ROW, PANEL_ROW_COLOUR = 76, 96             # row heights (tools/gen_subquick.py H / HS)
 
 LEFT, RIGHT = 1, 2
 CLOSE = (9, 10, 92, 110, 216, 247, 257, 275, 61448, 61467)
@@ -413,6 +416,23 @@ class SubLookWindow(xbmcgui.WindowXMLDialog):
         self.list.addItems([self._item(r) for r in self.rows])
         self.list.selectItem(position)
         self.setFocusId(LIST)
+        self._size_panel()
+
+    def _size_panel(self):
+        """4.12.105: "AF3: OSD Panel Background" - a see-through box behind the
+        title and the rows (76 px, colour rows 96), at most the 780 px list."""
+        try:
+            from resources.lib import af3_osdpanel
+            colour = af3_osdpanel.panel_colour()
+        except Exception:
+            colour = ''
+        if colour:
+            rows = sum(PANEL_ROW_COLOUR if r.get('swatches') else PANEL_ROW for r in self.rows)
+            try:
+                self.getControl(PANEL_BG).setHeight(PANEL_TOP + min(rows, PANEL_LIST) + PANEL_PAD)
+            except Exception as exc:
+                _log('panel background not sized: %s' % exc, xbmc.LOGDEBUG)
+        self.setProperty('sq.bg', colour)
 
     def refresh(self, index):
         """The values again; the whole list when a change shows or hides rows."""

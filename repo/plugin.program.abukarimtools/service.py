@@ -1592,6 +1592,18 @@ def main():
         _log('Flag style skin string sync failed (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 4.12.105: What's New on screen by itself after an AB Tools update (once
+    # the screen is quiet) - not only when the add-on is next opened. Its own
+    # thread: it may wait out a whole film, the watchdog below must not.
+    try:
+        from resources.lib import whats_new
+        if whats_new.pending():
+            threading.Thread(target=whats_new.auto_show, args=(monitor,),
+                             name='abk-whats-new', daemon=True).start()
+    except Exception:
+        _log('What\'s New after the update failed (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # From here the service stays alive for the rest of the Kodi session and
     # watches the patch targets: a Kodi add-on update replaces the add-on
     # folder wholesale, which silently wipes every patch we applied to it.

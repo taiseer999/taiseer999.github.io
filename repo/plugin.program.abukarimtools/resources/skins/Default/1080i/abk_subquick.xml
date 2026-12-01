@@ -18,7 +18,10 @@
             <left>1254</left><top>110</top><width>600</width><height>880</height>
             <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="180"/><effect type="slide" start="240,0" end="0,0" tween="cubic" easing="out" time="220"/></animation>
             <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160"/><effect type="slide" start="0,0" end="240,0" tween="cubic" easing="in" time="180"/></animation>
-            <!-- 4.12.55: no panel background (as AF3's OSD popups) -->
+            <!-- 4.12.55: no panel background (as AF3's OSD popups) - 4.12.105: unless
+                 "AF3: OSD Panel Background" is on: sub_quick.py sets the colour (sq.bg)
+                 and sizes image 90 to the title + the rows -->
+            <control type="image" id="90"><left>0</left><top>0</top><width>600</width><height>880</height><texture border="28" colordiffuse="$INFO[Window.Property(sq.bg)]">abk_sq_panelbg.png</texture><visible>!String.IsEmpty(Window.Property(sq.bg))</visible></control>
             <control type="label"><left>34</left><top>16</top><width>532</width><height>44</height><font>font_mini_bold</font><textcolor>8CFFFFFF</textcolor><aligny>center</aligny><shadowcolor>FF000000</shadowcolor><label>[UPPERCASE]$INFO[Window.Property(sq.title)][/UPPERCASE]</label></control>
             <control type="image"><left>24</left><top>68</top><width>552</width><height>1</height><texture colordiffuse="1AFFFFFF">white.png</texture></control>
             <control type="list" id="100">

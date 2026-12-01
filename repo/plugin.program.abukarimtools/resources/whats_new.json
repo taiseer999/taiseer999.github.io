@@ -2,6 +2,26 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.106",
+   "en": [
+    "What's New comes up on screen by itself right after AB Tools updates - when nothing is playing and no window is open - showing what is new since your last version. It shows once; the menu entry still shows the last 10 versions."
+   ],
+   "ar": [
+    "تظهر شاشة \"ما الجديد\" تلقائيًا بعد تحديث أدوات أبوكريم مباشرةً - حين لا يُعرض شيء ولا توجد نافذة مفتوحة - وتعرض ما استجدّ منذ إصدارك السابق. تظهر مرة واحدة، ويبقى عنصر القائمة يعرض آخر 10 إصدارات."
+   ]
+  },
+  {
+   "v": "4.12.105",
+   "en": [
+    "AF3: OSD Panel Background (Mods > AF3 changes): a see-through background, sized to the list, behind the audio, subtitle and video lists of the player and the subtitle look panel, and one behind the playback speed bar - each with its own opacity (10-90 %), one colour for both.",
+    "The flags row under the player (WEB, 4K, Dolby Vision ...) steps aside while the speed bar is open, so the bar no longer draws over it; an option keeps it."
+   ],
+   "ar": [
+    "AF3: خلفية لوحات المشغّل (التعديلات > تغييرات AF3): خلفية شفافة بحجم القائمة خلف قوائم الصوت والترجمة والفيديو في المشغّل ولوحة مظهر الترجمة، وأخرى خلف شريط سرعة التشغيل - لكلٍّ منهما درجة عتامة خاصة (10-90 %) ولون واحد لهما.",
+    "يختفي صف الشارات أسفل المشغّل (WEB و4K وDolby Vision ...) ما دام شريط السرعة مفتوحًا، فلا يتداخل الشريط معه؛ ويمكن إبقاؤه من الخيارات."
+   ]
+  },
+  {
    "v": "4.12.104",
    "from": "4.12.81",
    "en": [

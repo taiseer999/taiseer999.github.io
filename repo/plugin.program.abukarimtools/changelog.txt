@@ -1,3 +1,31 @@
+v4.12.106  (2026-12-01)
+- What's New on screen by itself after an update. Until now it only came when
+  the add-on was next opened, so an update passed unseen. The service
+  (whats_new.auto_show, its own thread) waits for a quiet screen - nothing
+  playing, no modal dialog / busy spinner / screensaver / start-up screen, the
+  update's patch run and skin reload done (at most 120 s of that) - and shows
+  it once. A restart before then shows it on the next start (recorded only
+  when shown). After an update it lists only the versions new since the last
+  one seen; the menu entry keeps the last 10. Opening the add-on at the same
+  moment never shows it twice (Home property abk.whatsnew.open).
+
+v4.12.105  (2026-12-01)
+- New: Toggles > Mods > AF3 changes > "AF3: OSD Panel Background". A see-through
+  rounded box behind the player's popups, sized to what they show:
+  - the audio / subtitle / video lists (AF3 1146 / 1147 / 1148): one box per
+    row count (1-4, 5+ = the full list), moving with the list when it is short;
+  - AB Tools' Subtitle look panel: sub_quick.py sizes the box to the title and
+    its rows (76 px, colour rows 96);
+  - the playback speed ruler (1149) and the audio / subtitle offset rulers.
+  Panels and speed bar each have their own on/off and opacity (10-90 %), one
+  colour for both (black, dark grey, navy, deep purple). AF3 skin settings,
+  read live; always-on patches draw the boxes (inert while off).
+- Lucent Player: the flags row (WEB / 4K / Dolby Vision ...) hid nothing when
+  the speed ruler opened - the ruler drew straight over it. The row now fades
+  out while the speed or an offset ruler is open (option in the same menu keeps
+  it: skin bool abk.speedflags). tools/lucent_player/af3_layout.py does the same
+  on a re-port.
+
 v4.12.104  (2026-12-01)
 - After an AB Tools update, a notice that the patches were checked -
   "all in place" when nothing had to be re-applied (no notice came before,

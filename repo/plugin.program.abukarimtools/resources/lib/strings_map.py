@@ -53,6 +53,7 @@ ID ranges:
   32220-32229  AF3 player - focused button names (4.8.65)
   32230-32268  AF3 OSD Flags Style (4.8.68, FR-Badges; Lucent + samples 4.8.69; all sets 4.8.75)
   32269-32276  Blu-ray disc images / folders from a stream (4.8.79, 4.8.81, 4.8.87)
+  32441-32459  AF3 OSD Panel Background (4.12.105)
 """
 
 STRINGS = {
@@ -1253,4 +1254,21 @@ STRINGS = {
     32440: ('AB Tools %s - patches checked, %d failed (see the log)', 'أدوات أبوكريم %s - فُحصت التعديلات، وفشل %d منها (راجع السجل)'),
     32426: ('The add-on started the sample clip - opening the whole disc...', 'بدأت الإضافة المقطع التجريبي - جارٍ فتح القرص كاملًا...'),
     32425: ('The film started - normal player, the OSD works again', 'بدأ الفيلم - الانتقال إلى المشغّل العادي لتعمل لوحة التحكم'),
+    # ---- 4.12.105: AF3 OSD Panel Background (af3_osdpanel.py) ----
+    32441: ('AF3: OSD Panel Background', 'AF3: خلفية لوحات المشغّل'),
+    32442: ('A see-through background behind the audio, subtitle and video lists of the player, the subtitle look panel and the playback speed bar, sized to what they show. Choose the opacity of each and the colour. The flags row under the player hides while the speed bar is open.', 'خلفية شفافة خلف قوائم الصوت والترجمة والفيديو في المشغّل، ولوحة مظهر الترجمة، وشريط سرعة التشغيل، بحجم ما تعرضه. اختر درجة العتامة لكلٍّ منها واللون. ويختفي صف الشارات أسفل المشغّل ما دام شريط السرعة مفتوحًا.'),
+    32443: ('Panel background (audio, subtitles, video, subtitle look)', 'خلفية اللوحات (الصوت، الترجمة، الفيديو، مظهر الترجمة)'),
+    32444: ('Panel opacity', 'عتامة اللوحات'),
+    32445: ('Speed bar background', 'خلفية شريط السرعة'),
+    32446: ('Speed bar opacity', 'عتامة شريط السرعة'),
+    32447: ('Colour', 'اللون'),
+    32448: ('Hide the flags while the speed bar is open', 'إخفاء الشارات أثناء فتح شريط السرعة'),
+    32449: ('On', 'مفعّل'),
+    32451: ('Black', 'أسود'),
+    32452: ('Dark grey', 'رمادي داكن'),
+    32453: ('Navy', 'كحلي'),
+    32454: ('Deep purple', 'بنفسجي داكن'),
+    32457: ('Panels', 'اللوحات'),
+    32458: ('Speed', 'السرعة'),
+    32459: ('The AF3 files could not be changed - run Apply Patches and try again.', 'تعذّر تعديل ملفات AF3 - شغّل تطبيق التعديلات ثم أعد المحاولة.'),
 }

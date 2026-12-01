@@ -5744,6 +5744,127 @@ def _apply_patch(patch):
     return False, '[%s] Patch string not found in %s' % (patch['addon_id'], patch['rel_path'])
 
 
+# 4.12.105: AF3 OSD panel background (Toggles > "AF3: OSD Panel Background",
+# af3_osdpanel.py). Always-on and inert until the skin bools are set:
+#  - abk.osdpanel     a see-through rounded box behind the audio / subtitle /
+#                     video lists of the OSD (Custom_1146/1147/1148, all built
+#                     from OSD_Stream_Row). The box is sized to the list: one
+#                     image per row count (1-4, 5+ = the full 5-row list), and
+#                     it moves with the list's own short-list slide.
+#  - abk.osdspeedbg   the same box behind the playback speed ruler (1149) and
+#                     the DialogSlider ruler (audio / subtitle offset).
+#  - colours          Skin.String abk.osdpanel.colour / abk.osdspeed.colour
+#                     (AARRGGBB, the opacity in the alpha byte).
+# The Lucent Player flags row hides while a ruler is open (unless the skin
+# bool abk.speedflags is set) - that is in Includes_ABK_LucentPlayer.xml.
+_OSDPANEL_TEX = 'abk_osd/panel_round.png'
+_OSDPANEL_ROWS = ''.join(
+    '                <control type="image">\n'
+    '                    <right>-72</right>\n'
+    '                    <width>832</width>\n'
+    '                    <top>100</top>\n'
+    '                    <height>%d</height>\n'
+    '                    <texture border="28" colordiffuse="$VAR[ABK_OSDPanel_Colour]">%s</texture>\n'
+    '                    <visible>%s</visible>\n'
+    '                </control>\n' % (100 + 80 * n, _OSDPANEL_TEX, cond)
+    for n, cond in ((1, 'Integer.IsEqual(Container($PARAM[id]).NumItems,1)'),
+                    (2, 'Integer.IsEqual(Container($PARAM[id]).NumItems,2)'),
+                    (3, 'Integer.IsEqual(Container($PARAM[id]).NumItems,3)'),
+                    (4, 'Integer.IsEqual(Container($PARAM[id]).NumItems,4)'),
+                    (5, 'Integer.IsGreater(Container($PARAM[id]).NumItems,4)')))
+_OSDPANEL_INCLUDES = (
+    '    <!-- ABUKARIM: OSD panel background (AB Tools "AF3: OSD Panel Background") -->\n'
+    '    <variable name="ABK_OSDPanel_Colour">\n'
+    '        <value condition="!String.IsEmpty(Skin.String(abk.osdpanel.colour))">$INFO[Skin.String(abk.osdpanel.colour)]</value>\n'
+    '        <value>99000000</value>\n'
+    '    </variable>\n'
+    '    <variable name="ABK_OSDSpeed_Colour">\n'
+    '        <value condition="!String.IsEmpty(Skin.String(abk.osdspeed.colour))">$INFO[Skin.String(abk.osdspeed.colour)]</value>\n'
+    '        <value>99000000</value>\n'
+    '    </variable>\n'
+    '    <!-- Behind an OSD_Stream_Row list: heading (top 120) + one 80px row per item + 20px margins,\n'
+    '         sliding with the list (OSD_Stream_ListSlide) when it has fewer than five rows -->\n'
+    '    <include name="ABK_OSD_StreamPanelBg">\n'
+    '        <definition>\n'
+    '            <control type="group">\n'
+    '                <visible>Skin.HasSetting(abk.osdpanel)</visible>\n'
+    '                <include content="OSD_Stream_ListSlide">\n'
+    '                    <param name="id">$PARAM[id]</param>\n'
+    '                </include>\n'
+    + _OSDPANEL_ROWS +
+    '            </control>\n'
+    '        </definition>\n'
+    '    </include>\n'
+    '    <!-- Behind a DialogSlider ruler (DialogSlider_RulerGroup: 720 x 200, baseline at 140) -->\n'
+    '    <include name="ABK_OSD_SpeedBg">\n'
+    '        <control type="image">\n'
+    '            <left>-60</left>\n'
+    '            <right>-60</right>\n'
+    '            <top>40</top>\n'
+    '            <height>150</height>\n'
+    '            <texture border="28" colordiffuse="$VAR[ABK_OSDSpeed_Colour]">' + _OSDPANEL_TEX + '</texture>\n'
+    '            <visible>Skin.HasSetting(abk.osdspeedbg)</visible>\n'
+    '        </control>\n'
+    '    </include>\n'
+    '\n')
+_OSDPANEL_ROW_ANCHOR = ('            <control type="group">\n'
+                        '                <include content="OSD_Stream_ListSlide">\n'
+                        '                    <param name="id">$PARAM[id]</param>\n'
+                        '                </include>\n'
+                        '                <include content="DialogSettings_OSD_Heading">')
+PATCHES += [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('media', 'abk_osd', 'panel_round.png'),
+        'inject_file': True,
+        'binary': True,
+        'replace': True,
+        'not_found_ok': True,
+        'inject_source': os.path.join('resources', 'af3_osdpanel', 'panel_round.png'),
+        'description': 'AF3 OSD panel background - texture',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_u3k.xml'),
+        'not_found_ok': True,
+        'old': '    <include name="ABK_OSD_DimLeft">',
+        'new': _OSDPANEL_INCLUDES + '    <include name="ABK_OSD_DimLeft">',
+        'already_patched_check': '<include name="ABK_OSD_StreamPanelBg">',
+        'description': 'AF3 OSD panel background - includes',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_OSD.xml'),
+        'not_found_ok': True,
+        'old': _OSDPANEL_ROW_ANCHOR,
+        'new': ('            <include content="ABK_OSD_StreamPanelBg">  <!-- ABUKARIM: OSD panel background -->\n'
+                '                <param name="id">$PARAM[id]</param>\n'
+                '            </include>\n' + _OSDPANEL_ROW_ANCHOR),
+        'already_patched_check': '<!-- ABUKARIM: OSD panel background -->',
+        'description': 'AF3 OSD panel background - audio / subtitle / video lists',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Custom_1149_OSD_PlaybackSpeed.xml'),
+        'not_found_ok': True,
+        'old': '            <include content="DialogSlider_RulerGroup">\n',
+        'new': ('            <include content="DialogSlider_RulerGroup">\n'
+                '                <include>ABK_OSD_SpeedBg</include>  <!-- ABUKARIM: speed bar background -->\n'),
+        'already_patched_check': '<!-- ABUKARIM: speed bar background -->',
+        'description': 'AF3 OSD panel background - playback speed ruler',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Dialog_DialogSlider.xml'),
+        'not_found_ok': True,
+        'old': '    <include name="DialogSlider_Ruler">\n        <include content="DialogSlider_RulerGroup">\n',
+        'new': ('    <include name="DialogSlider_Ruler">\n        <include content="DialogSlider_RulerGroup">\n'
+                '            <include>ABK_OSD_SpeedBg</include>  <!-- ABUKARIM: speed bar background -->\n'),
+        'already_patched_check': '<!-- ABUKARIM: speed bar background -->',
+        'description': 'AF3 OSD panel background - offset sliders ruler',
+    },
+]
+
 # ---------------------------------------------------------------------------
 # Toggle groups
 # ---------------------------------------------------------------------------

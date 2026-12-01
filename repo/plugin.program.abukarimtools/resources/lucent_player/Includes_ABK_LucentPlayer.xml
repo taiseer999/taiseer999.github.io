@@ -269,7 +269,9 @@
                     <height>41</height>
                     <orientation>horizontal</orientation>
                     <itemgap>10</itemgap>
-                    <visible>true</visible>
+                    <visible>Skin.HasSetting(abk.speedflags) | ![Window.IsVisible(1149) | Window.IsVisible(DialogSlider.xml)]</visible>  <!-- ABK_LP_SPEEDFLAGS: out of the way of the speed / offset ruler -->
+                    <animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+                    <animation effect="fade" start="0" end="100" time="200">Visible</animation>
                 <!-- ABK_LP_ROW_499 -->
 <!-- ABK_LP_EXTRAS -->
                 <!-- 4.9.9 order: source, resolution, HDR, bit depth, audio, DTS core, video codec, container, channels, aspect, language, multi audio, subtitles -->

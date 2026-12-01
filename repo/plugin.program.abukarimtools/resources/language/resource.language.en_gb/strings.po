@@ -3872,3 +3872,67 @@ msgctxt "#32440"
 msgid "AB Tools %s - patches checked, %d failed (see the log)"
 msgstr ""
 
+msgctxt "#32441"
+msgid "AF3: OSD Panel Background"
+msgstr ""
+
+msgctxt "#32442"
+msgid "A see-through background behind the audio, subtitle and video lists of the player, the subtitle look panel and the playback speed bar, sized to what they show. Choose the opacity of each and the colour. The flags row under the player hides while the speed bar is open."
+msgstr ""
+
+msgctxt "#32443"
+msgid "Panel background (audio, subtitles, video, subtitle look)"
+msgstr ""
+
+msgctxt "#32444"
+msgid "Panel opacity"
+msgstr ""
+
+msgctxt "#32445"
+msgid "Speed bar background"
+msgstr ""
+
+msgctxt "#32446"
+msgid "Speed bar opacity"
+msgstr ""
+
+msgctxt "#32447"
+msgid "Colour"
+msgstr ""
+
+msgctxt "#32448"
+msgid "Hide the flags while the speed bar is open"
+msgstr ""
+
+msgctxt "#32449"
+msgid "On"
+msgstr ""
+
+msgctxt "#32451"
+msgid "Black"
+msgstr ""
+
+msgctxt "#32452"
+msgid "Dark grey"
+msgstr ""
+
+msgctxt "#32453"
+msgid "Navy"
+msgstr ""
+
+msgctxt "#32454"
+msgid "Deep purple"
+msgstr ""
+
+msgctxt "#32457"
+msgid "Panels"
+msgstr ""
+
+msgctxt "#32458"
+msgid "Speed"
+msgstr ""
+
+msgctxt "#32459"
+msgid "The AF3 files could not be changed - run Apply Patches and try again."
+msgstr ""
+

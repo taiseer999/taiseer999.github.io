@@ -69,6 +69,20 @@ def main(path):
             e = etree.Element(tag)
             flags.insert(0, e)
         e.text = val
+    # 4.12.105: out of the way of the speed / offset ruler (AF3 1149 /
+    # DialogSlider draw over this band) unless the skin bool abk.speedflags
+    # keeps them (Toggles > "AF3: OSD Panel Background")
+    vis = flags.find('visible')
+    if vis is None:
+        vis = etree.SubElement(flags, 'visible')
+    vis.text = ('Skin.HasSetting(abk.speedflags) | '
+                '![Window.IsVisible(1149) | Window.IsVisible(DialogSlider.xml)]')
+    vis.tail = '  '
+    vis.addnext(etree.Comment(' ABK_LP_SPEEDFLAGS: out of the way of the speed / offset ruler '))
+    for kind, start, end, ms in (('Hidden', '100', '0', '150'), ('Visible', '0', '100', '200')):
+        anim = etree.Element('animation', effect='fade', start=start, end=end, time=ms)
+        anim.text = kind
+        flags.insert(flags.index(vis) + 2, anim)
     host = logo.getparent()
     host.insert(host.index(logo) + 1, flags)
     flags.addprevious(etree.Comment(' %s: format flags (Lucent pause card) ' % MARK))

@@ -79,6 +79,7 @@ GROUPS = {
     'grp_af3':    (32278, 32282, [('af3_flagstyle', 32230),
                                   ('af3_plotsize', 32113), ('af3_discmenu', 32102),
                                   ('af3_defaultosd', 32309), ('af3_percent', 32368),
+                                  ('af3_osdpanel', 32441),          # 4.12.105
                                   ('af3_trailers', 30430)]),
     'grp_lucent': (32279, 32283, [('af3_lucent', 30850), ('af3_lucentplayer', 32080),
                                   ('lucent_from_af3', 32089), ('lucent_theme', 30800),
@@ -119,6 +120,7 @@ ICON_FILES = {
     'af3_discmenu':   'resources/icons/af3_discmenu.png',
     'af3_defaultosd': 'resources/icons/af3_lucentplayer.png',
     'af3_percent': 'resources/icons/af3_lucentplayer.png',
+    'af3_osdpanel': 'resources/icons/af3_lucentplayer.png',
     'af3_flagstyle':  'resources/icons/af3_flagstyle.png',
     'seek_preview':   'resources/icons/seek_preview.png',
     'search_folders': 'resources/icons/sources.png',
@@ -181,7 +183,7 @@ DESC = {
     'seek_preview': 32186, 'font_scale': 32187, 'search_folders': 32294,
     'search_usenet': 32315, 'najd_subs': 32349,
     'profile_export': 32188, 'profile_restore': 32189,
-    'ab_glass': 32217, 'af3_flagstyle': 32240, 'af3_defaultosd': 32310, 'af3_percent': 32372,
+    'ab_glass': 32217, 'af3_flagstyle': 32240, 'af3_defaultosd': 32310, 'af3_percent': 32372, 'af3_osdpanel': 32442,
     'grp_tabs': 32281, 'grp_af3': 32282, 'grp_lucent': 32283, 'grp_fonts': 32284,
 }
 
@@ -271,6 +273,9 @@ def mode_label2(mode):
         if mode == 'af3_percent':
             from resources.lib import af3_percent_toggle
             return af3_percent_toggle.mode_label()
+        if mode == 'af3_osdpanel':
+            from resources.lib import af3_osdpanel
+            return af3_osdpanel.mode_label()
         if mode == 'af3_flagstyle':
             from resources.lib import af3_flagstyle
             return af3_flagstyle.mode_label()

@@ -3872,3 +3872,67 @@ msgctxt "#32440"
 msgid "AB Tools %s - patches checked, %d failed (see the log)"
 msgstr "أدوات أبوكريم %s - فُحصت التعديلات، وفشل %d منها (راجع السجل)"
 
+msgctxt "#32441"
+msgid "AF3: OSD Panel Background"
+msgstr "AF3: خلفية لوحات المشغّل"
+
+msgctxt "#32442"
+msgid "A see-through background behind the audio, subtitle and video lists of the player, the subtitle look panel and the playback speed bar, sized to what they show. Choose the opacity of each and the colour. The flags row under the player hides while the speed bar is open."
+msgstr "خلفية شفافة خلف قوائم الصوت والترجمة والفيديو في المشغّل، ولوحة مظهر الترجمة، وشريط سرعة التشغيل، بحجم ما تعرضه. اختر درجة العتامة لكلٍّ منها واللون. ويختفي صف الشارات أسفل المشغّل ما دام شريط السرعة مفتوحًا."
+
+msgctxt "#32443"
+msgid "Panel background (audio, subtitles, video, subtitle look)"
+msgstr "خلفية اللوحات (الصوت، الترجمة، الفيديو، مظهر الترجمة)"
+
+msgctxt "#32444"
+msgid "Panel opacity"
+msgstr "عتامة اللوحات"
+
+msgctxt "#32445"
+msgid "Speed bar background"
+msgstr "خلفية شريط السرعة"
+
+msgctxt "#32446"
+msgid "Speed bar opacity"
+msgstr "عتامة شريط السرعة"
+
+msgctxt "#32447"
+msgid "Colour"
+msgstr "اللون"
+
+msgctxt "#32448"
+msgid "Hide the flags while the speed bar is open"
+msgstr "إخفاء الشارات أثناء فتح شريط السرعة"
+
+msgctxt "#32449"
+msgid "On"
+msgstr "مفعّل"
+
+msgctxt "#32451"
+msgid "Black"
+msgstr "أسود"
+
+msgctxt "#32452"
+msgid "Dark grey"
+msgstr "رمادي داكن"
+
+msgctxt "#32453"
+msgid "Navy"
+msgstr "كحلي"
+
+msgctxt "#32454"
+msgid "Deep purple"
+msgstr "بنفسجي داكن"
+
+msgctxt "#32457"
+msgid "Panels"
+msgstr "اللوحات"
+
+msgctxt "#32458"
+msgid "Speed"
+msgstr "السرعة"
+
+msgctxt "#32459"
+msgid "The AF3 files could not be changed - run Apply Patches and try again."
+msgstr "تعذّر تعديل ملفات AF3 - شغّل تطبيق التعديلات ثم أعد المحاولة."
+
