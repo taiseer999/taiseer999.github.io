@@ -65,6 +65,35 @@ def _log(msg, level=xbmc.LOGINFO):
     xbmc.log('[AbukarimTools AutoPatch] %s' % msg, level)
 
 
+def _notify_after_update(changed, failed):
+    """4.12.104: after an AB Tools update, one notice that the patches were
+    checked - also when every patch was already in place (no notice came, so
+    an update looked like it had done nothing; kodi.log 2026-12-01 06:39:13)."""
+    stamp = os.path.join(PROFILE, 'patch_notice.version')
+    try:
+        cur = _paths.version() or ''
+    except Exception:
+        return
+    try:
+        with open(stamp, 'r', encoding='utf-8') as f:
+            last = f.read().strip()
+    except OSError:
+        last = ''
+    if not cur or cur == last:
+        return
+    try:
+        os.makedirs(PROFILE, exist_ok=True)
+        with open(stamp, 'w', encoding='utf-8') as f:
+            f.write(cur)
+    except OSError:
+        return
+    if not last:
+        return                          # first run of this feature / fresh install: stamp only
+    if changed:
+        return                          # _run_pass already said "re-applied"
+    _notify(T(32440) % (cur, failed) if failed else T(32439) % cur)
+
+
 def _notify(message, seconds=6000):
     try:
         xbmcgui.Dialog().notification(ADDON_NAME, message, ADDON_ICON, seconds)
@@ -312,6 +341,7 @@ def _watch(monitor, targets):
         changed, failed = _run_pass(reason='boot sweep')
         if not changed and not failed:
             _log('Boot sweep: all patches already in place (nothing to do).')
+    _notify_after_update(changed, failed)
     state = _signatures(targets)
     _save_state(state)
     last_verify = time.time()

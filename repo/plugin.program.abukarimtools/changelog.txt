@@ -1,3 +1,25 @@
+v4.12.104  (2026-12-01)
+- After an AB Tools update, a notice that the patches were checked -
+  "all in place" when nothing had to be re-applied (no notice came before,
+  so the update looked as if it had done nothing; kodi.log 2026-12-01
+  06:39:13 "all patches already in place"), the number that failed if any.
+  "Patches re-applied" stays as it was when something was written.
+
+v4.12.103  (2026-12-01)
+- Search All, streams per resolution while searching: bigger flags (48 px
+  high, were 32) and counts (24 px, were 20).
+
+v4.12.102  (2026-12-01)
+- Disc menu left by itself: the disc's menu background (a 238 min playlist
+  with 2.0 sound, John Wick 4 00003) was taken for the film and handed to
+  the normal player 8 s after the menu showed (kodi.log 2026-12-01 06:31:20
+  and 06:32:16 "0 of 238 min"). The film now also needs film sound (5.1 and
+  up) before it moves to the normal player.
+- No OSD under a title played from a Java menu that is not the film (extras,
+  trailers - Kodi stays in menu mode, OK goes to the disc; 06:33:54): a long
+  press of OK opens the OSD (keymap abk-discmenu-osd.xml, written with the
+  first disc menu).
+
 v4.12.101  (2026-12-01)
 - No "restart recommended" window any more (after an AB Tools update, a
   skin / add-on install, repository linking). It held the service - and with

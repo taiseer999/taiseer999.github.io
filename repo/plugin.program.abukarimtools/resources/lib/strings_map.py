@@ -1249,6 +1249,8 @@ STRINGS = {
     32436: ('Grabs', 'مرات التنزيل'),
     32437: ('Best so far', 'الأفضل حتى الآن'),
     32438: ('File name', 'اسم الملف'),
+    32439: ('AB Tools %s - patches checked, all in place', 'أدوات أبوكريم %s - فُحصت التعديلات، وكلها مطبّقة'),
+    32440: ('AB Tools %s - patches checked, %d failed (see the log)', 'أدوات أبوكريم %s - فُحصت التعديلات، وفشل %d منها (راجع السجل)'),
     32426: ('The add-on started the sample clip - opening the whole disc...', 'بدأت الإضافة المقطع التجريبي - جارٍ فتح القرص كاملًا...'),
     32425: ('The film started - normal player, the OSD works again', 'بدأ الفيلم - الانتقال إلى المشغّل العادي لتعمل لوحة التحكم'),
 }

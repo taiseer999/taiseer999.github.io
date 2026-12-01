@@ -3864,3 +3864,11 @@ msgctxt "#32438"
 msgid "File name"
 msgstr ""
 
+msgctxt "#32439"
+msgid "AB Tools %s - patches checked, all in place"
+msgstr ""
+
+msgctxt "#32440"
+msgid "AB Tools %s - patches checked, %d failed (see the log)"
+msgstr ""
+

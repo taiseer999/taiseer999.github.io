@@ -272,7 +272,15 @@ def _film_handover(iso, playing, path, player, mon):
             return
         if now_path != path:
             return                              # something else plays now
-        if total >= _MAIN_MIN and prev is not None and 0.5 <= t - prev <= 10:
+        # 4.12.102: and with film sound (5.1 and up) - the disc's menu
+        # background is a 238 min playlist with 2.0 AC3 (00003, John Wick 4):
+        # it was taken for the film and the menu was left by itself
+        # (kodi.log 2026-12-01 06:31:20 "0 of 238 min")
+        try:
+            chans = int(xbmc.getInfoLabel('VideoPlayer.AudioChannels') or 0)
+        except ValueError:
+            chans = 0
+        if total >= _MAIN_MIN and chans >= 6 and prev is not None and 0.5 <= t - prev <= 10:
             moving += 1
         else:
             moving = 0
@@ -482,6 +490,45 @@ _BDJ_STORES = ('special://userdata/cache/bluray/persistent/',
                'special://envhome/.local/share/bluray/dvb.persistent.root/')
 
 
+# 4.12.102: a title played from a Java menu (extras, trailers - not handed
+# to the normal player) keeps Kodi in menu mode: OK / Back go to the disc and
+# the OSD never opens. A long press of OK opens it (Kodi runs a keymap's
+# built-in before the player's menu handling).
+_OSD_KEYMAP = 'special://profile/keymaps/abk-discmenu-osd.xml'
+_OSD_KEYMAP_XML = '''<keymap>
+    <!-- AB Tools - disc menus: a long press of OK opens the OSD (Kodi's menu
+         mode sends a short press to the disc) -->
+    <FullscreenVideo>
+        <keyboard>
+            <return mod="longpress">ActivateWindow(VideoOSD)</return>
+            <enter mod="longpress">ActivateWindow(VideoOSD)</enter>
+        </keyboard>
+        <remote>
+            <select mod="longpress">ActivateWindow(VideoOSD)</select>
+        </remote>
+    </FullscreenVideo>
+</keymap>
+'''
+
+
+def _osd_keymap():
+    path = xbmcvfs.translatePath(_OSD_KEYMAP)
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            if f.read() == _OSD_KEYMAP_XML:
+                return
+    except OSError:
+        pass
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(_OSD_KEYMAP_XML)
+        xbmc.executebuiltin('Action(reloadkeymaps)')
+        _log('disc menus: long press of OK opens the OSD (%s)' % path)
+    except OSError as e:
+        _log('OSD keymap: %s' % e, xbmc.LOGWARNING)
+
+
 def _forget_disc_resume():
     import shutil
     for store in _BDJ_STORES:
@@ -531,6 +578,7 @@ def _to_menu(iso, playing=''):
         path = disc['base'] + 'menu'
     xbmcgui.Window(_HOME).setProperty(_POS_PROP % _key(iso), '%.3f' % pos)
     _forget_disc_resume()
+    _osd_keymap()
     _log('to disc menu (left the main movie at %.0fs): %s' % (pos, path))
     xbmcgui.Dialog().notification(TITLE, T(32107), xbmcgui.NOTIFICATION_INFO, 2500)
     _play(path, _listitem(path))

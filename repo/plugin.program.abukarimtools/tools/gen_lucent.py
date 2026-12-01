@@ -2630,21 +2630,21 @@ def ab_search_window():
     cols = ''.join('''
             <control type="image">
                 <left>%(l)d</left>
-                <top>4</top>
-                <width>72</width>
-                <height>32</height>
+                <top>0</top>
+                <width>104</width>
+                <height>48</height>
                 <aspectratio align="left">keep</aspectratio>
                 <texture>$INFO[%(icon)s]</texture>
             </control>
             <control type="label">
                 <left>%(cl)d</left>
-                <width>90</width>
-                <height>40</height>
-                <font>font12</font>
+                <width>64</width>
+                <height>48</height>
+                <font>font27</font>
                 <aligny>center</aligny>
                 <textcolor>FFFFFFFF</textcolor>
                 <label>[B]$INFO[%(cnt)s][/B]</label>
-            </control>''' % {'l': i * 176, 'cl': i * 176 + 80, 'icon': W % ('sumicon_' + prop),
+            </control>''' % {'l': i * 176, 'cl': i * 176 + 110, 'icon': W % ('sumicon_' + prop),
                                   'cnt': W % ('sum_' + prop)}
                    for i, prop in enumerate(('4k', '1080', '720', 'sd')))
     summary = '''
