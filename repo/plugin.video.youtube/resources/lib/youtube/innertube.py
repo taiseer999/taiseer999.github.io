@@ -261,6 +261,14 @@ class InnerTube:
             body['params'] = params
         return self._post(RATE_ENDPOINTS[status], body, TV)
 
+    def subscribe(self, channel_id):
+        """Subscribe the signed-in account to a channel, as the TV app's Subscribe button does. The button
+        also sends params, but they only record where it was pressed (channel page or watch page)."""
+        return self._post('subscription/subscribe', {'channelIds': [channel_id]}, TV)
+
+    def unsubscribe(self, channel_id):
+        return self._post('subscription/unsubscribe', {'channelIds': [channel_id]}, TV)
+
     def add_to_playlist(self, playlist_id, video_id):
         """Add a video to one of the signed-in account's playlists (WATCH_LATER for Watch later)."""
         return self._edit_playlist(playlist_id, {'action': 'ACTION_ADD_VIDEO', 'addedVideoId': video_id})
@@ -268,6 +276,16 @@ class InnerTube:
     def remove_from_playlist(self, playlist_id, video_id):
         return self._edit_playlist(playlist_id, {'action': 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID',
                                                  'removedVideoId': video_id})
+
+    def remove_playlist_entry(self, playlist_id, set_video_id):
+        """Take one entry off a playlist by its setVideoId, as the TV app's "Remove from" menu item does
+        (the same video can be in a playlist more than once)."""
+        return self._edit_playlist(playlist_id, {'action': 'ACTION_REMOVE_VIDEO', 'setVideoId': set_video_id})
+
+    def playlist_options(self, video_id):
+        """The signed-in account's playlists, and which of them hold the video, as the TV app's
+        "Save to playlist" dialog lists them."""
+        return self._post('playlist/get_add_to_playlist', {'videoIds': [video_id]}, TV)
 
     def _edit_playlist(self, playlist_id, action):
         return self._post('browse/edit_playlist', {'playlistId': playlist_id, 'actions': [action]}, TV)
@@ -341,7 +359,7 @@ class InnerTube:
                 resp, status = self._player_on(api, video_id, cpn, client)
                 if resp:
                     return resp, client
-        reason = _unplayable_reason(status)
+        reason = unplayable_reason(status)
         raise InnerTubeError(reason or 'unplayable', bot_check=_is_bot_check(status))
 
     def _player_on(self, api, video_id, cpn, client):
@@ -358,7 +376,7 @@ class InnerTube:
             kodi.log('player: %s ok (%d direct formats, hls=%s)'
                      % (client['key'], len(direct), bool(data.get('hlsManifestUrl'))))
             return resp, None
-        kodi.log('player: %s gave %s (%s)' % (client['key'], status.get('status'), _unplayable_reason(status)))
+        kodi.log('player: %s gave %s (%s)' % (client['key'], status.get('status'), unplayable_reason(status)))
         return None, status
 
 
@@ -375,7 +393,7 @@ def _player_body(video_id, cpn, client):
     return body
 
 
-def _unplayable_reason(status):
+def unplayable_reason(status):
     """YouTube's reason a player response has no streams, as plain text."""
     subreason = status.get('errorScreen', {}).get('playerErrorMessageRenderer', {}).get('subreason')
     return status.get('reason') or text(subreason) or status.get('status')

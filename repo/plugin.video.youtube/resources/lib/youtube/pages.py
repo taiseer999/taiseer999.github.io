@@ -3,7 +3,7 @@
 """Fetching YouTube's pages and the main menu, shared by the plugin's listings and the TV interface."""
 import json
 
-from . import auth, kodi, parser
+from . import auth, icons, kodi, parser
 from .innertube import InnerTube, InnerTubeError
 
 PAGE_TTL = 600
@@ -13,6 +13,9 @@ NO_WATCHED_FILTER = ('FEhistory', 'FElibrary', 'FEmy_youtube', 'FEplaylist_aggre
 # Pages whose untitled rows are one feed, newest first, cut into rows of three, with titled side rows
 # (Most relevant, Shorts) mixed in among them.
 FEEDS = ('FEsubscriptions',)
+# How a channel's Videos row points at its web Videos tab: the tab 'videos', newest first, uploads only.
+# Its Popular videos and Past live streams rows point at the same tab, sorted or filtered otherwise.
+VIDEOS_ROW_PARAMS = 'EgZ2aWRlb3MYAyAA'
 
 
 def watched_threshold():
@@ -53,6 +56,30 @@ def split_feed(shelves):
     return feed, side
 
 
+def split_search(shelves):
+    """(results, side rows) of a search page: the row of results, which is the one that pages (else the
+    first row), and the rows beside it such as Shorts, Recently uploaded and Shows, each in page order."""
+    paged = [s for s in shelves if s['continuation']]
+    results = paged[:1] if len(paged) == 1 else shelves[:1]
+    return results, [s for s in shelves if s not in results]
+
+
+def videos_row(shelves, channel_id):
+    """A channel page's Videos row (its uploads, newest first), or None."""
+    for shelf in shelves:
+        endpoint = shelf.get('endpoint') or {}
+        if endpoint.get('browse_id') == channel_id and (endpoint.get('params') or '').startswith(VIDEOS_ROW_PARAMS):
+            return shelf
+    return None
+
+
+def split_channel(shelves, channel_id):
+    """(Videos row, side rows) of a channel page that has a Videos row: its uploads, and the rows
+    beside it such as For You, Shorts and Playlists, each in page order."""
+    videos = videos_row(shelves, channel_id)
+    return [videos], [s for s in shelves if s is not videos]
+
+
 def paged_token(shelves, page):
     """The token that continues these rows as one list: the one row that pages, else the page's own."""
     paged = [s for s in shelves if s['continuation']]
@@ -67,6 +94,12 @@ def continued_rows(page):
         return shelves
     paged = [s for s in shelves if s['continuation']]
     return paged[:1] if len(paged) == 1 else shelves[:1]
+
+
+def local_subscriptions_entry():
+    """The main menu's Local subscriptions, after YouTube's own entries."""
+    return {'id': icons.LOCAL_SUBSCRIPTIONS, 'title': kodi.string(30283), 'thumb': '', 'target': {'type': 'local'},
+            'channel': False}
 
 
 def list_batch(page):
@@ -134,18 +167,30 @@ class Pages:
             kodi.Cache.set(key, entries)
         return entries
 
+    def subscribed(self):
+        """Ids of the channels the signed-in account subscribes to. The Subscriptions page has a tab for
+        each (the TV guide lists none); only the ids are kept, for as long as the guide."""
+        key = 'subscriptions:' + self._account_key()
+        ids = kodi.Cache.get(key, GUIDE_TTL)
+        if ids is None:
+            page = parser.parse_page(self.fetch({'ep': 'browse', 'id': 'FEsubscriptions'}))
+            ids = [tab['channel_id'] for tab in page['tabs'] if tab.get('channel_id')]
+            kodi.Cache.set(key, ids)
+        return set(ids)
+
     def menu_entries(self, include_hidden=False):
         """Sidebar entries after the user's customisation (order, hidden, pinned channels)."""
         state = self._state().get('menu', {})
         guide = self.guide()
-        entries = [e for e in guide if not e['channel']]
+        entries = [e for e in guide if not e['channel']] + [local_subscriptions_entry()]
         channels = [e for e in guide if e['channel']]
         for pin in state.get('pinned', []):
             if not any(e['id'] == pin['id'] for e in entries):
+                target = {'type': 'browse', 'browse_id': pin.get('browse_id') or pin['id'], 'params': pin.get('params')}
+                if pin.get('tabs'):
+                    target['tabs'] = 1  # opens the page's tabs (Subscriptions' channels)
                 entries.append({'id': pin['id'], 'title': pin['title'], 'thumb': pin.get('thumb', ''),
-                                'target': {'type': 'browse', 'browse_id': pin['id'], 'params': pin.get('params')},
-                                'channel': False,
-                                'pinned': True})
+                                'target': target, 'channel': False, 'pinned': True})
         order = state.get('order', [])
         if order:
             rank = {entry_id: index for index, entry_id in enumerate(order)}

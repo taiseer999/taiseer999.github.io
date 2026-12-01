@@ -46,6 +46,24 @@
                     <default>true</default>
                     <control type="toggle"/>
                 </setting>
+                <setting id="watch_later_remove_watched" type="boolean" label="30273" help="30274">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="watch_later_remove_anywhere" type="boolean" label="30275" help="30276" parent="watch_later_remove_watched">
+                    <level>0</level>
+                    <default>false</default>
+                    <dependencies>
+                        <dependency type="enable">
+                            <condition setting="watch_later_remove_watched" operator="is">true</condition>
+                        </dependency>
+                        <dependency type="visible">
+                            <condition setting="watch_later_remove_watched" operator="is">true</condition>
+                        </dependency>
+                    </dependencies>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="rate_after_playback" type="boolean" label="30241" help="30242">
                     <level>0</level>
                     <default>false</default>
@@ -103,6 +121,11 @@
                     <control type="toggle"/>
                 </setting>
                 <setting id="fetch_descriptions" type="boolean" label="30161" help="30162">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="content_fanart" type="boolean" label="30264" help="30265">
                     <level>0</level>
                     <default>true</default>
                     <control type="toggle"/>
@@ -392,6 +415,18 @@
                             </and>
                         </dependency>
                     </dependencies>
+                    <control type="toggle"/>
+                </setting>
+            </group>
+            <group id="playback_external" label="30294">
+                <setting id="external_menu" type="boolean" label="30295" help="30296">
+                    <level>1</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="external_default" type="boolean" label="30297" help="30298">
+                    <level>2</level>
+                    <default>false</default>
                     <control type="toggle"/>
                 </setting>
             </group>

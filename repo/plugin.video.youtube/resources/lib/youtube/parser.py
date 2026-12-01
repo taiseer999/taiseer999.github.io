@@ -184,6 +184,13 @@ def _item_base(kind, title, thumb='', target=None):
             'published': '', 'watched_pct': 0, 'short': False, 'live': False, 'upcoming': '', 'badges': []}
 
 
+def channel_item(channel_id, title, thumb=''):
+    """A channel tile for a channel known only by id and name (a local subscription)."""
+    item = _item_base('channel', title, thumb, {'type': 'browse', 'browse_id': channel_id})
+    item['id'] = channel_id
+    return item
+
+
 def _resolve_kind(kind, target):
     """The item kind from its content type, or from where it leads when the type is unknown."""
     if not kind:
@@ -262,6 +269,20 @@ def _long_press_line(tile):
     return text(menu.get('title')), line if subtitle else None
 
 
+def _playlist_entry(tile):
+    """{'playlist_id', 'set_video_id'} when the tile's long-press menu can take it off the playlist it's
+    listed in, which YouTube offers only in the account's own playlists; otherwise None."""
+    menu = (tile.get('onLongPressCommand') or {}).get('showMenuCommand', {})
+    for value in walk_dicts(menu):
+        edit = value.get('playlistEditEndpoint')
+        if not isinstance(edit, dict):
+            continue
+        for action in edit.get('actions') or []:
+            if action.get('action') == 'ACTION_REMOVE_VIDEO' and action.get('setVideoId'):
+                return {'playlist_id': edit.get('playlistId'), 'set_video_id': action['setVideoId']}
+    return None
+
+
 def parse_tile(tile):
     header = tile.get('header', {}).get('tileHeaderRenderer', {})
     meta = tile.get('metadata', {}).get('tileMetadataRenderer', {})
@@ -278,7 +299,21 @@ def parse_tile(tile):
         if line and not lines:
             lines.append(line)
     _apply_lines(item, lines)
+    if kind == 'video':
+        item['playlist_entry'] = _playlist_entry(tile)
     return item
+
+
+def add_to_playlist_options(resp):
+    """The account's playlists from playlist/get_add_to_playlist: [{'id', 'title', 'contains'}], where
+    `contains` says the asked-about video is already in it."""
+    options = []
+    for value in walk_dicts(resp):
+        option = value.get('playlistAddToOptionRenderer')
+        if isinstance(option, dict) and option.get('playlistId'):
+            options.append({'id': option['playlistId'], 'title': text(option.get('title')),
+                            'contains': option.get('containsSelectedVideos') == 'ALL'})
+    return options
 
 
 LOCKUP_KINDS = {
@@ -773,6 +808,13 @@ def channel_banner(resp):
         if url:
             return url
     return (parse_page(resp).get('header') or {}).get('fanart', '')
+
+
+def channel_avatar(resp):
+    """The avatar from a channel page, the largest offered; '' when it has none."""
+    header = _find_renderer(resp, 'c4TabbedHeaderRenderer') or {}
+    url = best_thumb(header.get('avatar', {}).get('thumbnails'))
+    return url or (parse_page(resp).get('header') or {}).get('thumb', '')
 
 
 def description_text(node):
