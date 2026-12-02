@@ -1,3 +1,19 @@
+v4.12.119  (2026-12-02)
+- AF3 landscape widgets: a node's own image instead of TMDbHelper's
+  fallback. TMDbHelper gives every folder / custom-node item
+  (basedir_item.py, basedir_nodes.py) art landscape = its own fanart.jpg
+  and icon = the node's icon; AF3's Image_Landscape takes landscape first,
+  so every card of a node widget showed the same purple TMDbHelper picture
+  and the icon set in the node was never used. New always-on patcher
+  entries add one <value> before the landscape line: landscape is
+  TMDbHelper's fanart.jpg and the icon is the item's own (not under
+  plugin.video.themoviedb.helper, not Default*) -> the icon. TMDbHelper's
+  own menus keep their look. Applied to 1080i/script-skinvariables-images-
+  includes.xml (all 105 landscape variables, Container(450) variants
+  included) and to shortcuts/skinvariables-images.xml, the template
+  skinvariables rebuilds them from. Checked on AF3 55.12.40 (XML valid,
+  second run skips).
+
 v4.12.118  (2026-12-02)
 - Lucent badges in colour here too. frbadges 1.0.19 coloured its lucent/
   set, but kodi.log 14:21 shows flag style "lucent", and for Lucent the

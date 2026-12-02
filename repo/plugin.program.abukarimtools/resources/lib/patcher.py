@@ -3541,6 +3541,35 @@ PATCHES = [
         'not_found_ok': True,
         'description': 'TMDbHelper userdata settings.xml – trakt_nextepisodesort = recentlywatched',
     },
+    # ── AF3: landscape widgets show a node's own icon (4.12.119) ──
+    # TMDbHelper gives every folder / custom-node item its own fanart.jpg as
+    # "landscape" art (basedir_item.py / basedir_nodes.py) and the item's icon
+    # as "icon". AF3's Image_Landscape takes landscape first, so a horizontal
+    # widget of nodes (genres, "My movies" ...) showed the same purple
+    # TMDbHelper picture on every card and never the icon. One <value> before
+    # the landscape line: TMDbHelper's fanart.jpg + an icon of the node's own
+    # (not TMDbHelper's, not a Default* icon) -> the icon. TMDbHelper's own
+    # menus (TMDbHelper icons) look as before. Both the generated includes and
+    # the skinvariables template they are built from (so a rebuild keeps it).
+] + [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': _rp,
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '.Art(landscape),plugin.video.themoviedb.helper) + String.EndsWith(',
+        'fallback_pattern': (r'([ \t]*)(<value condition="!String\.IsEmpty\(((?:[^"()]|\([^"()]*\))*?)'
+                             r'\.Art\(landscape\)\) \+ !Skin\.HasSetting\(DisableLandscapeArt\)">)'),
+        'fallback_repl': (r'\1<value condition="String.Contains(\3.Art(landscape),plugin.video.themoviedb.helper) + '
+                          r'String.EndsWith(\3.Art(landscape),fanart.jpg) + !String.IsEmpty(\3.Icon) + '
+                          r'!String.Contains(\3.Icon,plugin.video.themoviedb.helper) + '
+                          r'!String.StartsWith(\3.Icon,Default)">$INFO[\3.Icon]</value>\n\1\2'),
+        'count': 0,
+        'description': 'AF3 %s - landscape widgets use a node icon over TMDbHelper fanart.jpg' % _rp,
+    } for _rp in (os.path.join('1080i', 'script-skinvariables-images-includes.xml'),
+                  os.path.join('shortcuts', 'skinvariables-images.xml'))
+] + [
     # ── Last Played: capture engine for TMDbHelper / Fen Light playback (3.2.11) ──
     # Stock 6.4.0 never recorded TMDbHelper -> player add-on playback on Kodi 21/22:
     # the dummy.mp4 splash fired the stop callback with empty data, the real stream
