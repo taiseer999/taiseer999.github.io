@@ -1,3 +1,29 @@
+v4.12.120  (2026-12-02)
+- AB Tools page: no crash when the skin reloads under it. Crash log
+  2026-12-01 23:35:52 (AM9 Pro, 4.12.111): SIGSEGV in
+  ControlList::getSelectedPosition on the page's worker. "youtube off"
+  started a SkinRebuild, script.skinvariables reloaded the skin 35 s later
+  under the open page, and the 4.12.110 log watch did not stop it: the
+  worker checked once at the top of its loop, then read the menu entries
+  and touched the list afterwards. Now every control call goes through
+  Page._ctl(), which checks for a reload right before the call; _fill()
+  builds its rows first and touches the list last; a second onInit
+  (Kodi puts the page back after ReloadSkin - the crash dump shows it
+  running) counts as a reload: the page touches nothing, closes and opens
+  again on the same category.
+- script.skinvariables: no crash at the end of the multisearch window.
+  Crash log 2026-12-02 15:31:00: SIGSEGV in __dynamic_cast <-
+  CGUIControlLookup::RemoveLookup <- ~CGUIListItem <- PyGC_Collect <-
+  CPythonInvoker::onExecutionDone. SkinVariables 2.3.15 keeps each
+  result's ListItem (filterdir/jsonrpc/items.py self._listitem), Kodi
+  frees it in the exit GC after the list is gone. Upstream fixed it after
+  2.3.15 (jurialmunkey d3ac1b2, issue #103, not released yet); three
+  patcher entries apply that fix (items.py, viewtypes/window.py, and
+  viewtypes/preview.py only when it is exactly 2.3.15 - the files are in
+  resources/skinvariables_fix, GPL v3 as upstream) and skip once the
+  installed copy has it. Checked against 2.3.15 (applies, 2nd run skips,
+  compiles) and current upstream (skips as obsolete).
+
 v4.12.119  (2026-12-02)
 - AF3 landscape widgets: a node's own image instead of TMDbHelper's
   fallback. TMDbHelper gives every folder / custom-node item

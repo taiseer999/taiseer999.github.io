@@ -83,6 +83,11 @@ def _log(msg, level=xbmc.LOGINFO):
     xbmc.log('[AB Settings Page] %s' % msg, level)
 
 
+class _PageGone(Exception):
+    """4.12.120: raised by Page._ctl() once the page's controls must not be
+    touched any more (closing, or the skin was reloaded under it)."""
+
+
 class _SkinReloadWatch(object):
     """4.12.110: a ReloadSkin that is NOT ours (script.skinvariables reloads
     the skin by itself after rebuilding its includes - "update_xml: 61 sec")
@@ -170,11 +175,25 @@ class Page(xbmcgui.WindowXML):
         self.worker = None
         self.wid = 0
         self.skin_reloaded = False
+        self.inited = False             # 4.12.120: a 2nd onInit = the skin was reloaded
         self.reload_watch = _SkinReloadWatch()
         self.reload_lock = threading.Lock()
         key = getattr(self.model, 'key', 'page')
         self.home_cat = 'abk.page.%s.cat' % key
         self.beat = 'abk.page.%s.open' % key
+
+    # ── controls ──────────────────────────────────────────────────────────
+    def _ctl(self, control_id):
+        """4.12.120: getControl() that checks for a skin reload right before
+        every use. Crash log 2026-12-01 23:35:52 (AM9 Pro, 4.12.111): the
+        worker checked once at the top of its loop, then read the menu
+        entries (slow while AddonTabs/SkinRebuild was rewriting the skin),
+        the skin was reloaded meanwhile, and the next getSelectedPosition()
+        used the freed list - SIGSEGV. Checking right before each control
+        call leaves a window of milliseconds instead of seconds."""
+        if self._gone():
+            raise _PageGone()
+        return self.getControl(control_id)
 
     # ── building ──────────────────────────────────────────────────────────
     def _cat_items(self):
@@ -209,9 +228,11 @@ class Page(xbmcgui.WindowXML):
             li.setLabel2(value)
 
     def _fill(self, entries, keep_pos=False):
-        lst = self.getControl(self.item_id)
-        pos = lst.getSelectedPosition() if keep_pos else 0
+        # 4.12.120: the rows first - _entry_item() reads the model and can
+        # take a while - then the control, checked right before it is used.
         rows = [(e, self._entry_item(e)) for e in entries]
+        lst = self._ctl(self.item_id)
+        pos = lst.getSelectedPosition() if keep_pos else 0
         with self.lock:
             self.rows = rows
         lst.reset()
@@ -257,7 +278,7 @@ class Page(xbmcgui.WindowXML):
         self.sub_pos = pos
         self._title()
         self._fill(self._current_entries())
-        lst = self.getControl(self.item_id)
+        lst = self._ctl(self.item_id)
         if lst.size() > 1:
             lst.selectItem(1)
         self.setFocusId(self.item_id)
@@ -266,7 +287,7 @@ class Page(xbmcgui.WindowXML):
         self.sub = None
         self._title()
         self._fill(self._current_entries())
-        lst = self.getControl(self.item_id)
+        lst = self._ctl(self.item_id)
         if lst.size():
             lst.selectItem(min(self.sub_pos, lst.size() - 1))
 
@@ -295,10 +316,11 @@ class Page(xbmcgui.WindowXML):
             self.cats = list(self.model.categories() or [])
         except Exception:
             return
-        cl = self.getControl(self.cat_id)
+        items = self._cat_items()
+        cl = self._ctl(self.cat_id)
         pos = max(0, cl.getSelectedPosition())
         cl.reset()
-        cl.addItems(self._cat_items())
+        cl.addItems(items)
         cl.selectItem(min(pos, len(self.cats) - 1))
         cat = self.cats[self.cat_pos] if 0 <= self.cat_pos < len(self.cats) else None
         if cat and not cat.get('run'):
@@ -306,6 +328,19 @@ class Page(xbmcgui.WindowXML):
 
     # ── Kodi callbacks ────────────────────────────────────────────────────
     def onInit(self):
+        # 4.12.120: Kodi runs onInit again when it puts the page back after
+        # a ReloadSkin (crash log 2026-12-01 23:35:52: a 2nd onInit was
+        # rebuilding the lists while the worker crashed on the freed one).
+        # The Python control wrappers still point at the old controls, so
+        # touch nothing: close, open_page() opens a fresh page.
+        if self.inited or self._gone():
+            if not self.skin_reloaded:
+                self.skin_reloaded = True
+                _log('the page was set up again (skin reload) - closing it, then opening it again',
+                     xbmc.LOGWARNING)
+            self._close_quiet()
+            return
+        self.inited = True
         try:
             self.wid = xbmcgui.getCurrentWindowId()
         except Exception:
@@ -319,14 +354,20 @@ class Page(xbmcgui.WindowXML):
         except Exception as e:
             _log('categories: %s' % e, xbmc.LOGWARNING)
             self.cats = []
-        cl = self.getControl(self.cat_id)
-        cl.reset()
-        cl.addItems(self._cat_items())
         want = self.start_cat or xbmcgui.Window(10000).getProperty(self.home_cat)
         pos = next((i for i, c in enumerate(self.cats) if c.get('key') == want and not c.get('run')), 0)
-        cl.selectItem(pos)
-        self._show_category(pos)
-        self.setFocusId(self.cat_id)
+        try:
+            items = self._cat_items()
+            cl = self._ctl(self.cat_id)
+            cl.reset()
+            cl.addItems(items)
+            cl.selectItem(pos)
+            self._show_category(pos)
+            if self._gone():
+                return
+            self.setFocusId(self.cat_id)
+        except _PageGone:
+            return
         if self.worker is None:
             self.worker = threading.Thread(target=self._watch, name='abk-settings-page')
             self.worker.daemon = True
@@ -358,8 +399,12 @@ class Page(xbmcgui.WindowXML):
             return
         if action.getId() in (ACTION_PREVIOUS_MENU, ACTION_NAV_BACK):
             if self.sub:                    # 4.9.3: Back leaves the group first
-                self._close_group()
-                self.setFocusId(self.item_id)
+                try:
+                    self._close_group()
+                except _PageGone:
+                    return
+                if not self._gone():
+                    self.setFocusId(self.item_id)
                 return
             self.close()
             return
@@ -374,18 +419,24 @@ class Page(xbmcgui.WindowXML):
     def onClick(self, control_id):
         if self._gone():
             return
+        try:
+            self._on_click(control_id)
+        except _PageGone:
+            pass
+
+    def _on_click(self, control_id):
         if control_id == self.cat_id:
-            pos = self.getControl(self.cat_id).getSelectedPosition()
+            pos = self._ctl(self.cat_id).getSelectedPosition()
             cat = self.cats[pos] if 0 <= pos < len(self.cats) else None
             if cat and cat.get('run'):
                 self._run(cat['run'])
                 return
             self._follow_category()
-            if self.getControl(self.item_id).size():
+            if self._ctl(self.item_id).size():
                 self.setFocusId(self.item_id)
             return
         if control_id == self.item_id:
-            pos = self.getControl(self.item_id).getSelectedPosition()
+            pos = self._ctl(self.item_id).getSelectedPosition()
             with self.lock:
                 row = self.rows[pos] if 0 <= pos < len(self.rows) else None
             if row and row[0].get('back'):
@@ -404,6 +455,13 @@ class Page(xbmcgui.WindowXML):
         except Exception:
             pass
         super().close()
+
+    def _close_quiet(self):
+        """close() that never raises (called from callbacks after a reload)."""
+        try:
+            self.close()
+        except Exception:
+            self.closing = True
 
     # ── running ───────────────────────────────────────────────────────────
     def _run(self, run):
@@ -429,11 +487,14 @@ class Page(xbmcgui.WindowXML):
 
     def _follow_category(self):
         try:
-            pos = self.getControl(self.cat_id).getSelectedPosition()
-        except Exception:
+            pos = self._ctl(self.cat_id).getSelectedPosition()
+        except Exception:               # _PageGone included
             return
         if pos != self.cat_pos and 0 <= pos < len(self.cats):
-            self._show_category(pos)
+            try:
+                self._show_category(pos)
+            except _PageGone:
+                pass
 
     def _refresh(self, slow):
         # entries that come and go (a sub-option of a switch)
@@ -505,6 +566,8 @@ class Page(xbmcgui.WindowXML):
             # page - not while the skin is unloading/reloading under it.
             if not self._visible():
                 continue
+            if self._gone():                # 4.12.120: again, right before the controls
+                break
             try:
                 if self.getFocusId() == self.cat_id:
                     self._follow_category()
@@ -521,6 +584,8 @@ class Page(xbmcgui.WindowXML):
                 if now < self.refresh_until and now - last >= 1.0:
                     last = now
                     self._refresh(False)
+            except _PageGone:
+                break
             except Exception:
                 pass
 

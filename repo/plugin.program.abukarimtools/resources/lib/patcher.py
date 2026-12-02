@@ -4495,6 +4495,82 @@ PATCHES += [
 ]
 
 
+# ── script.skinvariables: ListItems kept after their window closes (4.12.120) ──
+# Crash log 2026-12-02 15:31:00 (AM9 Pro, friend's box): SIGSEGV in
+# __dynamic_cast <- CGUIControlLookup::RemoveLookup <- ~CGUIListItem <-
+# ListItem::~ListItem <- PyGC_Collect <- CPythonInvoker::onExecutionDone, on the
+# thread of the multisearch window (opened 15:05, closed 15:31). SkinVariables
+# 2.3.15 keeps every result's ListItem on the item (self._listitem / _info_tag
+# in filterdir/jsonrpc/items.py). They outlive the window; Kodi frees them in the
+# exit GC, and the layout the list rendered on them still points at the freed
+# list. Upstream fixed it after 2.3.15 (jurialmunkey d3ac1b2, issue #103,
+# 2026-11-29, no new version yet) - these entries are that fix, and step aside
+# once the installed copy has it (obsolete_if_contains).
+def _abk_fix_text(name):
+    try:
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        with open(os.path.join(root, 'resources', 'skinvariables_fix', name), 'r', encoding='utf-8') as f:
+            return f.read()
+    except Exception:
+        return ''
+
+
+PATCHES += [
+    {
+        'addon_id': 'script.skinvariables',
+        'rel_path': os.path.join('resources', 'lib', 'filterdir', 'jsonrpc', 'items.py'),
+        'not_found_ok': True,
+        'old': ('        self._listitem = ListItem(label=self.label, label2=self.label2, path=self.path, offscreen=True)\n'
+                '        self._listitem.setLabel2(self.label2)\n'
+                '        self._listitem.setArt(self.artwork)\n'
+                '        library = self.library_adapter\n'
+                '        self._info_tag = library.get_info_tag(self._listitem)\n'
+                '        library.set_info(self._info_tag, self)\n'
+                '        self._listitem.setProperties(self.infoproperties)\n'
+                '        return self._listitem\n'),
+        'new': ('        # ABUKARIM: no kept ListItem (upstream #103) - the list owns it, nothing left for the exit GC\n'
+                '        listitem = ListItem(label=self.label, label2=self.label2, path=self.path, offscreen=True)\n'
+                '        listitem.setLabel2(self.label2)\n'
+                '        listitem.setArt(self.artwork)\n'
+                '        library = self.library_adapter\n'
+                '        library.set_info(library.get_info_tag(listitem), self)\n'
+                '        listitem.setProperties(self.infoproperties)\n'
+                '        return listitem\n'),
+        'already_patched_check': '# ABUKARIM: no kept ListItem (upstream #103)',
+        'obsolete_if_contains': 'library.set_info(library.get_info_tag(listitem), self)',
+        'description': 'SkinVariables - no ListItems kept after the window closes (multisearch exit crash)',
+    },
+    {
+        # works with both preview.py versions: value objects get a new
+        # ListItem per fill, plain ListItems (unpatched file) go in as before
+        'addon_id': 'script.skinvariables',
+        'rel_path': os.path.join('resources', 'lib', 'viewtypes', 'window.py'),
+        'not_found_ok': True,
+        'old': ('        for view_id, listitems in self.previews.items():\n'
+                '            self.getControl(int(view_id)).addItems(list(listitems))\n'),
+        'new': ('        # ABUKARIM: new ListItems for each fill (upstream #103)\n'
+                '        for view_id, items in self.previews.items():\n'
+                '            self.getControl(int(view_id)).addItems(\n'
+                '                [i.get_listitem() if hasattr(i, \'get_listitem\') else i for i in items])\n'),
+        'already_patched_check': '# ABUKARIM: new ListItems for each fill (upstream #103)',
+        'obsolete_if_contains': 'New ListItems for each fill so the lists own them',
+        'description': 'SkinVariables viewtypes - new ListItems for each fill',
+    },
+    {
+        # whole file: 2.3.15 exactly -> the upstream fixed file (any other
+        # content is left alone)
+        'addon_id': 'script.skinvariables',
+        'rel_path': os.path.join('resources', 'lib', 'viewtypes', 'preview.py'),
+        'not_found_ok': True,
+        'old': _abk_fix_text('preview_2.3.15.py'),
+        'new': _abk_fix_text('preview_fixed.py'),
+        'already_patched_check': '# ABUKARIM: upstream fix #103',
+        'obsolete_if_contains': 'class PreviewListItem:',
+        'description': 'SkinVariables viewtypes - preview values instead of kept ListItems',
+    },
+]
+
+
 
 # ── AB Scrapers support for Fenlight & Umbrella (3.4.16) ──
 # script.module.abscrapers merges CocoScrapers + Gears + Magneto behind one
