@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.121",
+   "en": [
+    "Arctic Fuse 3 New Look (Customizations > Look): landscape section icons, new TMDb Helper nodes and home menus in one step. Your previous look is kept and can be restored."
+   ],
+   "ar": [
+    "المظهر الجديد لـ Arctic Fuse 3 (التخصيصات > المظهر العام): أيقونات أقسام أفقية وعُقد TMDb Helper وقوائم رئيسية جديدة بخطوة واحدة. يُحفظ مظهرك السابق ويمكن استعادته."
+   ]
+  },
+  {
    "v": "4.12.120",
    "en": [
     "No more Kodi crash when the skin reloads while the AB Tools page is open (turning an add-on tab on or off, for example).",

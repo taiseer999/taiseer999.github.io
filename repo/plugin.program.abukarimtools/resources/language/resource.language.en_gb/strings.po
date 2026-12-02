@@ -3969,7 +3969,7 @@ msgid "Look"
 msgstr ""
 
 msgctxt "#32468"
-msgid "The overall look of Arctic Fuse 3 and AB Tools: Lucent colours, font size, section icons, the loading waves and the AB Tools glass look."
+msgid "The overall look of Arctic Fuse 3 and AB Tools: the New Look, Lucent colours, font size, section icons, the loading waves and the AB Tools glass look."
 msgstr ""
 
 msgctxt "#32469"
@@ -4070,5 +4070,65 @@ msgstr ""
 
 msgctxt "#32493"
 msgid "When the stream you pick does not play, Search All tries the next one by itself - in the filtered list when a tab or filter is on, otherwise in All - up to 5 streams, then shows the results again."
+msgstr ""
+
+msgctxt "#32494"
+msgid "New Look"
+msgstr ""
+
+msgctxt "#32495"
+msgid "The new Arctic Fuse 3 look: landscape section icons, the TMDb Helper nodes and the home menus and widgets, then a skin reload. Your current files are backed up first and can be restored."
+msgstr ""
+
+msgctxt "#32496"
+msgid "This replaces the Arctic Fuse 3 section icons, the TMDb Helper nodes and the home menus and widgets with the New Look, then reloads the skin.[CR]Your current files are backed up first. Continue?"
+msgstr ""
+
+msgctxt "#32497"
+msgid "Apply the New Look"
+msgstr ""
+
+msgctxt "#32498"
+msgid "Restore the previous look"
+msgstr ""
+
+msgctxt "#32499"
+msgid "Arctic Fuse 3 is not installed."
+msgstr ""
+
+msgctxt "#32500"
+msgid "%s could not be installed, so the icons will be skipped.[CR]Apply the nodes and menus anyway?"
+msgstr ""
+
+msgctxt "#32501"
+msgid "Installing the landscape icons..."
+msgstr ""
+
+msgctxt "#32502"
+msgid "Applied: %d icons, %d nodes, %d menus"
+msgstr ""
+
+msgctxt "#32503"
+msgid "Previous look restored (%d files)"
+msgstr ""
+
+msgctxt "#32505"
+msgid "It will show the next time Arctic Fuse 3 loads."
+msgstr ""
+
+msgctxt "#32506"
+msgid "The New Look files were not found - nothing to copy."
+msgstr ""
+
+msgctxt "#32507"
+msgid "Your current files could not be backed up.[CR]Apply the New Look without a backup?"
+msgstr ""
+
+msgctxt "#32508"
+msgid "The previous look could not be restored."
+msgstr ""
+
+msgctxt "#32509"
+msgid "Put back the icons, nodes and menus you had before the New Look?"
 msgstr ""
 

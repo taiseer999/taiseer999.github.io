@@ -1,0 +1,26 @@
+{
+  "name": "Hubs",
+  "icon": "",
+  "list": [
+    {
+      "name": "Sorting-التصنيف",
+      "icon": "special://skin/extras/icons/moviesl.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=moviessort.json&info=dir_custom_node"
+    },
+    {
+      "name": "Lists-\u0627\u0644\u0642\u0648\u0627\u0626\u0645",
+      "icon": "special://skin/extras/icons/moviesl.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=list4.json&info=dir_custom_node"
+    },
+    {
+      "name": "Rotten Tomatoes",
+      "icon": "special://skin/extras/icons/rt.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=RT.json&info=dir_custom_node"
+    },
+    {
+      "name": "Arabic movies",
+      "icon": "special://skin/extras/icons/ma.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=Arabic%20movies.json&info=dir_custom_node&plugin_category=Arabic%20movies"
+    }
+  ]
+}

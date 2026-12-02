@@ -1,0 +1,101 @@
+{
+    "name": "الاصناف",
+    "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/genre.png",
+    "list": [
+        {
+            "name": "حركة",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=action&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Action.png"
+        },
+        {
+            "name": "مغامرات",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=adventure&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Adventure.png"
+        },
+        {
+            "name": "رسموم متحركة",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=animation&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Animation.png"
+        },
+        {
+            "name": "انمي",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=anime&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Anime.png"
+        },
+        {
+            "name": "كوميديا",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=comedy&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Comedy.png"
+        },
+        {
+            "name": "جريمة",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=crime&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Crime.png"
+        },
+        {
+            "name": "وثائقي",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=documentary&info=trakt_trending&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Documentary.png"
+        },
+        {
+            "name": "دراما",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=drama&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Drama.png"
+        },
+        {
+            "name": "عائلي",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=family&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Family.png"
+        },
+        {
+            "name": "خيال",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=fantasy&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Fantasy.png"
+        },
+        {
+            "name": "تاريخ",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=history&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/History.png"
+        },
+        {
+            "name": "رعب",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=horror&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Horror.png"
+        },
+        {
+            "name": "غموض",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=mystery&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Mystery.png"
+        },
+        {
+            "name": "رومانسي",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=romance&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Romance.png"
+        },
+        {
+            "name": "خيال علمي",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=science-fiction&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Science Fiction.png"
+        },
+        {
+            "name": "ابطال خارقون",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=superhero&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Superhero.png"
+        },
+        {
+            "name": "اثارة",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=thriller&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Thriller.png"
+        },
+        {
+            "name": "حربي",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=war&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/War.png"
+        },
+        {
+            "name": "الغرب الأمريكي",
+            "path": "plugin://plugin.video.themoviedb.helper/?genres=western&info=trakt_mostplayed&tmdb_type=movie",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Western.png"
+        }
+    ]
+}

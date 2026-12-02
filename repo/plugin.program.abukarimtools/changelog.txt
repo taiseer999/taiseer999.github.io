@@ -1,3 +1,18 @@
+v4.12.121  (2026-12-02)
+- AF3: New Look (Customizations > Look). New af3_newlook.py: copies
+  resource.images.abk.landscape/resources/* into
+  skin.arctic.fuse.3/extras/icons/ (pack installed from AF3's repo, else
+  Kodi's installer, when missing), the shipped TMDb Helper nodes
+  (resources/af3_newlook/tmdbhelper_nodes, 30 files) into
+  addon_data/plugin.video.themoviedb.helper/nodes/ and the shipped AF3
+  menus (resources/af3_newlook/skinvariables/skin.arctic.fuse.3, 18 files)
+  into addon_data/script.skinvariables/nodes/skin.arctic.fuse.3/. Copy,
+  never wipe. Files it overwrites are zipped first to
+  af3_newlook_backup/ (3 kept, with the list of files it created), so
+  "Restore the previous look" puts the box back. Then: cached textures of
+  the icons dropped, menu_reconcile, skin_rebuild.force(AF3), wait for
+  skinvariables, ReloadSkin. Strings 32494-32509.
+
 v4.12.120  (2026-12-02)
 - AB Tools page: no crash when the skin reloads under it. Crash log
   2026-12-01 23:35:52 (AM9 Pro, 4.12.111): SIGSEGV in

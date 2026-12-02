@@ -1,0 +1,21 @@
+{
+  "name": "Arabic movies",
+  "icon": "",
+  "list": [
+    {
+      "name": "Arabic movies",
+      "icon": "special://skin/extras/icons/ma.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=153368&list_name=Arabic%20movies&plugin_category=Arabic%20movies"
+    },
+    {
+      "name": "ArabicMovies",
+      "icon": "special://skin/extras/icons/ma.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=145160&list_name=ArabicMovies&plugin_category=ArabicMovies"
+    },
+    {
+      "name": "arabic",
+      "icon": "special://skin/extras/icons/ma.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=110084&list_name=arabic&plugin_category=arabic"
+    }
+  ]
+}

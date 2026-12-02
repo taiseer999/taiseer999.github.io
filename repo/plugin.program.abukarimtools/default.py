@@ -55,6 +55,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'af3_flagstyle',
                 # 4.8.57: AB Tools glass look (on/off switch, test)
                 'ab_glass',
+                # 4.12.121: AF3 New Look (dialogs only)
+                'af3_newlook',
                 # 4.8.12: Seek Preview (options page)
                 'seek_preview',
                 # 4.12.81: AF3 YouTube / Dex Hub Tab (dialogs only)
@@ -589,6 +591,11 @@ def router():
         from resources.lib import glass_look
         glass_look.toggle()
         xbmc.executebuiltin('Container.Refresh')
+
+    elif mode == 'af3_newlook':               # 4.12.121
+        _end_directory()
+        from resources.lib import af3_newlook
+        af3_newlook.run()
 
     elif mode == 'icons_toggle':
         _end_directory()

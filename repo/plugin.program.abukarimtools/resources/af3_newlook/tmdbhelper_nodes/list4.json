@@ -1,0 +1,56 @@
+{
+  "name": "قوائم مصنفة",
+  "icon": "",
+  "list": [
+    {
+      "name": "البقاء على قيد الحياة",
+      "icon": "special://skin/extras/icons/Survival.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Survival&list_slug=survival&plugin_category=Survival&user_slug=rizreflects"
+    },
+    {
+      "name": "أفلام الطرقات",
+      "icon": "special://skin/extras/icons/road-movies.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Road%20Movies&list_slug=road-movies&plugin_category=Road%20Movies&user_slug=rizreflects"
+    },
+    {
+      "name": "عشاق الطعام",
+      "icon": "special://skin/extras/icons/Foodie.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Foodie%20Movies&list_slug=foodie-movies&plugin_category=Foodie%20Movies&user_slug=rizreflects"
+    },
+    {
+      "name": "جيش من شخص واحد",
+      "icon": "special://skin/extras/icons/army.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=One-person%20Army&list_slug=one-person-army&plugin_category=One-person%20Army&user_slug=rizreflects"
+    },
+    {
+      "name": "سينما بريطانية",
+      "icon": "special://skin/extras/icons/british.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=British%20Cinema&list_slug=british-cinema&plugin_category=British%20Cinema&user_slug=rizreflects"
+    },
+    {
+      "name": "كوري",
+      "icon": "special://skin/extras/icons/korean.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Cinema&list_slug=korean-cinema&plugin_category=Korean%20Cinema&user_slug=rizreflects"
+    },
+    {
+      "name": "هندي",
+      "icon": "special://skin/extras/icons/Bollywood.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Bollywood%20Movies&list_slug=bollywood-movies&plugin_category=Bollywood%20Movies&user_slug=rizreflects"
+    },
+    {
+      "name": "طاقم النجوم",
+      "icon": "special://skin/extras/icons/Ensemble.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Ensemble%20Cast&list_slug=ensemble-cast&plugin_category=Ensemble%20Cast&user_slug=rizreflects"
+    },
+    {
+      "name": "ساعة ونص",
+      "icon": "special://skin/extras/icons/quick-hits.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Quick%20Hits&list_slug=quick-hits&plugin_category=Quick%20Hits&user_slug=rizreflects"
+    },
+    {
+      "name": "التحقيقات",
+      "icon": "special://skin/extras/icons/Detective.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Detective%20Movies&list_slug=detective-movies&plugin_category=Detective%20Movies&user_slug=rizreflects"
+    }
+  ]
+}

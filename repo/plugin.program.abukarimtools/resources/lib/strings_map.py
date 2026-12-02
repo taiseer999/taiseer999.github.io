@@ -57,6 +57,7 @@ ID ranges:
   32460-32462  OSD buttons opacity, disc extras (4.12.109)
   32463-32488  Customizations regrouped by screen, Skins category, short menu labels (4.12.112)
   32489-32493  Search All - next stream on failure (4.12.115)
+  32494-32509  AF3 New Look (4.12.121)
 """
 
 STRINGS = {
@@ -1284,7 +1285,7 @@ STRINGS = {
     32465: ('Home screen', 'الصفحة الرئيسية'),
     32466: ('The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, your lists, streaming services rows, the Korean media, YouTube, Dex Hub and DexWorld tabs, plot text size, watched percentage and auto trailers.', 'الصفحة الرئيسية في Arctic Fuse 3 وصفحات الأفلام والمسلسلات: ترتيب الودجات، وقوائمي، وصفوف خدمات البث، وتبويبات المحتوى الكوري ويوتيوب وDex Hub وDexWorld، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.'),
     32467: ('Look', 'المظهر العام'),
-    32468: ('The overall look of Arctic Fuse 3 and AB Tools: Lucent colours, font size, section icons, the loading waves and the AB Tools glass look.', 'المظهر العام لـ Arctic Fuse 3 ولأدوات AB: ألوان لوسنت، وحجم الخط، وأيقونات الأقسام، وأمواج التحميل، والمظهر الزجاجي لأدوات AB.'),
+    32468: ('The overall look of Arctic Fuse 3 and AB Tools: the New Look, Lucent colours, font size, section icons, the loading waves and the AB Tools glass look.', 'المظهر العام لـ Arctic Fuse 3 ولأدوات AB: المظهر الجديد، وألوان لوسنت، وحجم الخط، وأيقونات الأقسام، وأمواج التحميل، والمظهر الزجاجي لأدوات AB.'),
     32469: ('Content pages', 'صفحات المحتوى'),
     32470: ('Movie and show pages in Arctic Fuse 3: plot text size, watched percentage and auto trailers.', 'صفحات الأفلام والمسلسلات في Arctic Fuse 3: حجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.'),
     32471: ('Sources and subtitles', 'المصادر والترجمة'),
@@ -1311,4 +1312,20 @@ STRINGS = {
     32491: ('Next stream on failure: on', 'الانتقال للوصلة التالية عند الفشل: مفعّل'),
     32492: ('Next stream on failure: off', 'الانتقال للوصلة التالية عند الفشل: متوقف'),
     32493: ('When the stream you pick does not play, Search All tries the next one by itself - in the filtered list when a tab or filter is on, otherwise in All - up to 5 streams, then shows the results again.', 'إذا لم تعمل الوصلة المختارة جرّب البحث الشامل الوصلة التالية تلقائياً - في القائمة المفلترة إن كان هناك تبويب أو فلتر، وإلا في قائمة الكل - حتى 5 وصلات، ثم تعود النتائج.'),
+    # 4.12.121: AF3 New Look (af3_newlook.py)
+    32494: ('New Look', 'المظهر الجديد'),
+    32495: ('The new Arctic Fuse 3 look: landscape section icons, the TMDb Helper nodes and the home menus and widgets, then a skin reload. Your current files are backed up first and can be restored.', 'المظهر الجديد لـ Arctic Fuse 3: أيقونات أقسام أفقية، وعُقد TMDb Helper، وقوائم الصفحة الرئيسية وودجاتها، ثم إعادة تحميل الواجهة. تُحفظ ملفاتك الحالية أولاً ويمكن استعادتها.'),
+    32496: ('This replaces the Arctic Fuse 3 section icons, the TMDb Helper nodes and the home menus and widgets with the New Look, then reloads the skin.[CR]Your current files are backed up first. Continue?', 'سيستبدل هذا أيقونات أقسام Arctic Fuse 3 وعُقد TMDb Helper وقوائم الصفحة الرئيسية وودجاتها بالمظهر الجديد، ثم يعيد تحميل الواجهة.[CR]تُحفظ ملفاتك الحالية أولاً. هل تريد المتابعة؟'),
+    32497: ('Apply the New Look', 'تطبيق المظهر الجديد'),
+    32498: ('Restore the previous look', 'استعادة المظهر السابق'),
+    32499: ('Arctic Fuse 3 is not installed.', 'واجهة Arctic Fuse 3 غير مثبّتة.'),
+    32500: ('%s could not be installed, so the icons will be skipped.[CR]Apply the nodes and menus anyway?', 'تعذّر تثبيت %s، لذا ستُتخطّى الأيقونات.[CR]هل تريد تطبيق العُقد والقوائم رغم ذلك؟'),
+    32501: ('Installing the landscape icons...', 'جارٍ تثبيت الأيقونات الأفقية...'),
+    32502: ('Applied: %d icons, %d nodes, %d menus', 'تم التطبيق: %d أيقونة، %d عقدة، %d قائمة'),
+    32503: ('Previous look restored (%d files)', 'استُعيد المظهر السابق (%d ملف)'),
+    32505: ('It will show the next time Arctic Fuse 3 loads.', 'سيظهر في المرة القادمة التي تُحمَّل فيها Arctic Fuse 3.'),
+    32506: ('The New Look files were not found - nothing to copy.', 'لم يُعثر على ملفات المظهر الجديد - لا شيء لنسخه.'),
+    32507: ('Your current files could not be backed up.[CR]Apply the New Look without a backup?', 'تعذّر حفظ ملفاتك الحالية.[CR]هل تريد تطبيق المظهر الجديد دون نسخة احتياطية؟'),
+    32508: ('The previous look could not be restored.', 'تعذّرت استعادة المظهر السابق.'),
+    32509: ('Put back the icons, nodes and menus you had before the New Look?', 'هل تريد إرجاع الأيقونات والعُقد والقوائم التي كانت قبل المظهر الجديد؟'),
 }

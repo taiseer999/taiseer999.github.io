@@ -1,0 +1,71 @@
+{
+    "name": "الاستوديوهات",
+    "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/movie-icon.png",
+    "list": [
+        {
+            "name": "Netflix",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=8",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/netflix1.png"
+        },
+        {
+            "name": "Apple TV",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=350",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Aptv.png"
+        },
+        {
+            "name": "Prime",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=119",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/prime.png"
+        },
+        {
+            "name": "OSN",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=629",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/OSN.png"
+        },
+        {
+            "name": "Disney+",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_watch_providers=629",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/disney.png"
+        },
+        {
+            "name": "Paramount+",
+            "path": "plugin://plugin.video.fenlight/?mode=build_movie_list&action=tmdb_movies_providers&key_id=531",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/paramount.png"
+        },
+        {
+            "name": "Hulu",
+            "path": "plugin://plugin.video.fenlight/?mode=build_movie_list&action=tmdb_movies_providers&key_id=15",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/hulu.png"
+        },
+        {
+            "name": "Magellan TV",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=551",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/mag.png"
+        },
+        {
+            "name": "Rakuten Viki",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=344",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/Rakuten.png"
+        },
+        {
+            "name": "STARZPLAY",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=630",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/starz.png"
+        },
+        {
+            "name": "Shahid VIP",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1715",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/SHAHID.png"
+        },
+        {
+            "name": "TOD",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1750",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/tod.png"
+        },
+        {
+            "name": "AD tv",
+            "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1958",
+            "icon": "special://home/addons/skin.arctic.fuse.3/extras/icons/ADTV.png"
+        }
+    ]
+}

@@ -85,7 +85,8 @@ GROUPS = {
                                    # 4.12.114: from the old Content pages group
                                    ('af3_plotsize', 32478), ('af3_percent', 32481),
                                    ('af3_trailers', 32483)]),
-    'grp_look':    (32467, 32468, [('af3_lucent', 32484), ('font_scale', 30740),
+    # 4.12.121: New Look (landscape icons + nodes + menus), first in Look
+    'grp_look':    (32467, 32468, [('af3_newlook', 32494), ('af3_lucent', 32484), ('font_scale', 30740),
                                    ('icons_toggle', 30020), ('af3_waves', 32486),
                                    ('ab_glass', 32216)]),
     'grp_sources': (32471, 32472, [('search_autonext', 32489),          # 4.12.115
@@ -114,6 +115,7 @@ ICON_FILES = {
     'dexhub_tab':     'resources/icons/grp_tabs.png',
     'dexhub_dexworld': 'resources/icons/grp_tabs.png',
     'icons_toggle':   'resources/icons/icons_toggle.png',
+    'af3_newlook':    'resources/icons/icons_toggle.png',
     'ab_glass':       'resources/icons/lucent_theme.png',
     'lucent_theme':   'resources/icons/lucent_theme.png',
     'af3_trailers':   'resources/icons/af3_trailers.png',
@@ -191,7 +193,7 @@ DESC = {
     'profile_export': 32188, 'profile_restore': 32189,
     'ab_glass': 32217, 'af3_flagstyle': 32240, 'af3_defaultosd': 32310, 'af3_percent': 32372, 'af3_osdpanel': 32442,
     'grp_player': 32464, 'grp_home': 32466, 'grp_look': 32468,
-    'grp_sources': 32472,
+    'grp_sources': 32472, 'af3_newlook': 32495,
 }
 
 
