@@ -1,3 +1,17 @@
+v4.12.118  (2026-12-02)
+- Lucent badges in colour here too. frbadges 1.0.19 coloured its lucent/
+  set, but kodi.log 14:21 shows flag style "lucent", and for Lucent the
+  AF3 Lucent Player / footer pills come from AB Tools' own copy
+  (resources/lucent_player/media/flags -> AF3 media/abk_lp/flags,
+  Skin.String(abk.flagstyle) empty -> ABK_LP_FlagDir = abk_lp/flags), so
+  the screen stayed grey. Same tint on those 41 pills and on Search All's
+  lucent/flags (50): the grey glass fill takes the colour of its kind
+  (resolution green, source cyan, video codec blue, audio codec indigo,
+  channels violet, container pink, bit depth lime...), see-through as
+  before; the white pills (4K, 8K, ISO, REMUX, TrueHD, DTS-HD MA) become
+  that colour with white text. The patcher's byte-compare replaces the
+  AF3 copies on the next sweep; textures show after a skin reload.
+
 v4.12.117  (2026-12-02)
 - Patcher: TMDbHelper trakt_nextepisodesort airdate -> recentlywatched
   (Next episodes sorted by the show watched most recently). Two always-on

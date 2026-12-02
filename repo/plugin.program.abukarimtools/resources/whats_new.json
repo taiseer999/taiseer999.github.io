@@ -2,13 +2,16 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "4.12.117",
+   "v": "4.12.118",
    "en": [
-    "TMDbHelper: Next episodes are sorted by the show you watched most recently."
+    "TMDbHelper: Next episodes are sorted by the show you watched most recently.",
+    "Lucent badges are now in colour, by kind, and still see-through."
    ],
    "ar": [
-    "TMDbHelper: ترتيب الحلقات التالية حسب المسلسل الذي شاهدته مؤخراً."
-   ]
+    "TMDbHelper: ترتيب الحلقات التالية حسب المسلسل الذي شاهدته مؤخراً.",
+    "أصبحت شارات لوسنت ملوّنة حسب نوعها مع بقاء شفافيتها."
+   ],
+   "from": "4.12.117"
   },
   {
    "v": "4.12.116",
