@@ -1,3 +1,16 @@
+v4.12.117  (2026-12-02)
+- Patcher: TMDbHelper trakt_nextepisodesort airdate -> recentlywatched
+  (Next episodes sorted by the show watched most recently). Two always-on
+  entries, as the 4.8.10 playback settings: the default in
+  resources/settings.xml (sentinel "<!-- ABK trakt_nextepisodesort=
+  recentlywatched -->", for a box with no saved value) and the saved value
+  in userdata/addon_data/plugin.video.themoviedb.helper/settings.xml (a
+  default / empty / airdate row becomes recentlywatched). "todays" or
+  "lastweek" picked in TMDbHelper is kept. Checked against TMDbHelper
+  master settings.xml (option values airdate / recentlywatched / todays /
+  lastweek). Kodi holds add-on settings in memory: the new order shows
+  after the next Kodi start.
+
 v4.12.116  (2026-12-02)
 - Search All window, from the 4.12.115 screenshot: the two halves swapped -
   the glass stream panel on the left (x 56, was 880; it slides in from the

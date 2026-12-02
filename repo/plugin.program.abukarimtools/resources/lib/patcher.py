@@ -3511,6 +3511,36 @@ PATCHES = [
         'not_found_ok': True,
         'description': 'TMDbHelper userdata settings.xml – Resolve delay = 1.5',
     },
+    # ── TMDbHelper: Next episodes sorted by most recently watched (4.12.117) ──
+    # Always on. trakt_nextepisodesort airdate -> recentlywatched: the default
+    # in resources/settings.xml (a box with no saved value) and the saved
+    # value in userdata. Only airdate / an empty or default row is rewritten -
+    # "todays" / "lastweek" picked in TMDbHelper's settings are kept.
+    {
+        'addon_id': 'plugin.video.themoviedb.helper',
+        'rel_path': os.path.join('resources', 'settings.xml'),
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK trakt_nextepisodesort=recentlywatched -->',
+        'fallback_pattern': (r'(<setting id="trakt_nextepisodesort"[^>]*>'
+                             r'(?:(?!</setting>)[\s\S])*?<default>)\s*airdate\s*(</default>)'),
+        'fallback_repl': r'<!-- ABK trakt_nextepisodesort=recentlywatched -->\g<1>recentlywatched\g<2>',
+        'not_found_ok': True,
+        'description': 'TMDbHelper settings.xml – Next episodes sort default recentlywatched',
+    },
+    {
+        'addon_id': 'plugin.video.themoviedb.helper',
+        'base': 'addon_data',
+        'rel_path': 'settings.xml',
+        'old': '',
+        'new': '',
+        'already_patched_check': '<setting id="trakt_nextepisodesort">recentlywatched</setting>',
+        'fallback_pattern': (r'<setting id="trakt_nextepisodesort"(?: default="true")?\s*'
+                             r'(?:/>|>\s*(?:airdate)?\s*</setting>)'),
+        'fallback_repl': '<setting id="trakt_nextepisodesort">recentlywatched</setting>',
+        'not_found_ok': True,
+        'description': 'TMDbHelper userdata settings.xml – trakt_nextepisodesort = recentlywatched',
+    },
     # ── Last Played: capture engine for TMDbHelper / Fen Light playback (3.2.11) ──
     # Stock 6.4.0 never recorded TMDbHelper -> player add-on playback on Kodi 21/22:
     # the dummy.mp4 splash fired the stop callback with empty data, the real stream
