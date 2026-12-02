@@ -151,6 +151,9 @@ def source_id(pick):
 
 def token(code):
     try:
+        from resources.lib import paths
+        if not paths.has_addon(AM_ID):
+            return ''
         import xbmcaddon
         return (xbmcaddon.Addon(AM_ID).getSetting(_TOKEN_KEY[code]) or '').strip()
     except Exception:

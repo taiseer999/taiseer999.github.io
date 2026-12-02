@@ -22,6 +22,38 @@ ICON = os.path.join(ADDON_PATH, 'icon.png')
 _version = None
 
 
+def has_addon(aid):
+    """4.12.122: True when `aid` is installed AND enabled. Ask before
+    xbmcaddon.Addon(aid): for a missing add-on Kodi logs
+    "EXCEPTION: Unknown addon id" on the C++ side even when Python catches it."""
+    try:
+        import xbmc
+        return bool(xbmc.getCondVisibility('System.HasAddon(%s)' % aid))
+    except Exception:
+        return False
+
+
+def ensure_tempdir():
+    """4.12.122: Android (Shield, Fire TV) has no /tmp and no TMPDIR, so every
+    bare tempfile call failed ("No usable temporary directory found", Najd
+    install on a Shield). Point Python's tempfile at Kodi's special://temp."""
+    import tempfile
+    try:
+        cur = tempfile.tempdir
+        if cur and os.path.isdir(cur):
+            return cur
+    except Exception:
+        pass
+    d = xbmcvfs.translatePath('special://temp/')
+    try:
+        os.makedirs(d, exist_ok=True)
+    except Exception:
+        pass
+    tempfile.tempdir = d
+    os.environ.setdefault('TMPDIR', d)
+    return d
+
+
 def version(fresh=False):
     global _version
     if _version is None or fresh:

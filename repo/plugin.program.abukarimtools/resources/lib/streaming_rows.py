@@ -100,6 +100,9 @@ def _save(data):
 # ───────────────────────── TMDb ─────────────────────────
 
 def _tmdbh():
+    from resources.lib import paths
+    if not paths.has_addon(TMDBH):
+        return None
     try:
         return xbmcaddon.Addon(TMDBH)
     except Exception:

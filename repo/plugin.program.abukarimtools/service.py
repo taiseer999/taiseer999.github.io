@@ -55,6 +55,7 @@ import xbmcvfs
 from resources.lib.i18n import T
 
 from resources.lib import paths as _paths
+_paths.ensure_tempdir()      # 4.12.122: Android has no /tmp
 
 
 class _LazyAddon(object):
@@ -1621,6 +1622,18 @@ if __name__ == '__main__':
     try:
         main()
     finally:
+        # 4.12.122: name the threads that still hold the interpreter open.
+        # kodi.log 2026-12-02 13:41 (Shield, 4.12.94 -> 4.12.116): "script
+        # didn't stop in 5 seconds - let's kill it" after the watchdog had
+        # already stopped - a non-daemon thread was still running.
+        try:
+            _left = [t.name for t in threading.enumerate()
+                     if t is not threading.main_thread() and t.is_alive() and not t.daemon]
+            if _left:
+                xbmc.log('[AbukarimTools Service] still running at exit: %s'
+                         % ', '.join(_left), xbmc.LOGWARNING)
+        except Exception:
+            pass
         # 3.2.16: free the heartbeat when this copy stops (add-on update /
         # shutdown) so the next copy is not turned away as a duplicate
         if _OWNS_HEARTBEAT:

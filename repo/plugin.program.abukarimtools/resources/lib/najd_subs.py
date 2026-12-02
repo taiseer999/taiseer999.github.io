@@ -261,7 +261,9 @@ def install_bundled(force=False):
         _log('installing %s %s (installed: %s)' % (NAJD_ID, zver, have or '-'))
         # _extract_zip_silent deletes the zip it is given (made for downloads):
         # hand it a temporary copy so the bundled one stays in AB Tools
-        fd, tmp = tempfile.mkstemp(suffix='.zip', prefix='abk_najd_')
+        from resources.lib import paths as _p
+        fd, tmp = tempfile.mkstemp(suffix='.zip', prefix='abk_najd_',
+                                   dir=_p.ensure_tempdir())
         os.close(fd)
         shutil.copyfile(zpath, tmp)
         try:

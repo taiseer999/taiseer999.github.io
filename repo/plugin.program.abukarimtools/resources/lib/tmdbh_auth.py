@@ -46,6 +46,9 @@ def _log(msg, level=xbmc.LOGINFO):
 
 
 def _addon(aid=TMDBH):
+    from resources.lib import paths
+    if not paths.has_addon(aid):
+        return None
     try:
         return xbmcaddon.Addon(aid)
     except Exception:

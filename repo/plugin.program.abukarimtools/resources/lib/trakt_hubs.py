@@ -205,7 +205,9 @@ def _token_info():
     except Exception:
         pass
     try:
-        sources.append(('setting', xbmcaddon.Addon(TMDBH).getSetting('trakt_token')))
+        from resources.lib import paths
+        if paths.has_addon(TMDBH):
+            sources.append(('setting', xbmcaddon.Addon(TMDBH).getSetting('trakt_token')))
     except Exception as e:
         _log('TMDb Helper setting not readable: %s' % e, xbmc.LOGWARNING)
     state = 'missing'

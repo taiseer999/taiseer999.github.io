@@ -458,6 +458,9 @@ _EN_WORD = re.compile(r'[a-z0-9]+')
 
 
 def _en_addon(aid=_EN_ID):
+    from resources.lib import paths
+    if not paths.has_addon(aid):
+        raise RuntimeError('%s not installed' % aid)
     import xbmcaddon
     return xbmcaddon.Addon(aid)
 

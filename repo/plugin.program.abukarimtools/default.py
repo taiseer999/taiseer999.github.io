@@ -24,6 +24,8 @@ if not ADDON_PATH.endswith('/') and not ADDON_PATH.endswith('\\'):
 FANART = ADDON_PATH + 'fanart.jpg'
 # 4.8.23: icons, categories, on/off states and values live in menu_model.py,
 # shared with the settings window (settings_window.py).
+from resources.lib import paths as _abk_paths
+_abk_paths.ensure_tempdir()  # 4.12.122: Android has no /tmp
 from resources.lib.menu_model import (CATEGORIES, GROUPS, ICON_FILES, icon_rel as _icon_rel,
                                       switch_state as _switch_state,
                                       mode_label2 as _mode_label2)

@@ -1,3 +1,20 @@
+v4.12.122  (2026-12-02)
+- Android (Shield / Fire TV): no more "No usable temporary directory found
+  in ['/tmp', '/var/tmp', '/usr/tmp', '/']". Friend's Shield log: Najd never
+  installed (4.12.94 and 4.12.116). Android has no /tmp and no TMPDIR, so a
+  bare tempfile call fails. paths.ensure_tempdir() points tempfile at
+  special://temp; called first thing in service.py and default.py, and
+  najd_subs passes it as dir= too.
+- No more "EXCEPTION: Unknown addon id" for add-ons that are not installed:
+  paths.has_addon() (System.HasAddon) before xbmcaddon.Addon() in
+  disc_debrid.token (script.module.acctmgr - 5 lines while the settings
+  page was open), ab_search EasyNews (acctmgr), tmdbh_sync / streaming_rows /
+  tmdbh_auth / trakt_hubs (plugin.video.themoviedb.helper - at every boot).
+  Kodi logs it on the C++ side even when Python catches the error.
+- Service exit: names the non-daemon threads still alive when main() ends
+  (the Shield log had "script didn't stop in 5 seconds - let's kill it"
+  after the watchdog stopped), so the next log shows which one holds it.
+
 v4.12.121  (2026-12-02)
 - AF3: New Look (Customizations > Look). New af3_newlook.py: copies
   resource.images.abk.landscape/resources/* into
