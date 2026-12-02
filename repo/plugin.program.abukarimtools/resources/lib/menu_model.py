@@ -25,9 +25,6 @@ CATEGORIES = [
         ('backup',         30002),
         ('skin_install',   30003),
         ('addon_portal',   30021),
-        ('af3_shortcuts',  30630),
-        ('trakt_hubs',     30660),
-        ('streaming_rows', 30860),
         ('binary_install', 30004),
         ('bootstrap',      30590),
         ('hw_tuning',      30591),
@@ -51,41 +48,48 @@ CATEGORIES = [
         ('log_share',      30593),
         ('menu_reconcile', 30595),
     ]),
-    # 4.9.3: "Mods" (was Toggles); like entries are grouped - a group opens
-    # in place on the settings page (settings_engine) or as a folder in the
-    # classic list (default.py ?cat=<group>)
+    # 4.12.112: Customizations grouped by the screen a change shows on
+    # (player / home / look / content pages / sources); nothing loose. A
+    # group opens in place on the settings page (settings_engine) or as a
+    # folder in the classic list (default.py ?cat=<group>)
     ('toggle', 30017, 'cat_toggle', [
-        ('skin_switch',    30009),
-        ('grp_af3',        32278),
-        ('grp_lucent',     32279),
-        ('grp_tabs',       32277),
-        ('grp_fonts',      32280),
-        ('seek_preview',   30024),
-        ('search_folders', 32293),        # 4.10.0
-        ('search_usenet',  32314),        # 4.11.0
-        ('najd_subs',      32348),        # 4.12.1
+        # 4.12.114: Look, Home screen, Player, Sources; Content pages folded
+        # into Home screen
+        ('grp_look',       32467),
+        ('grp_home',       32465),
+        ('grp_player',     32463),
+        ('grp_sources',    32471),
     ]),
-    ('profiles', 30598, 'cat_profiles', [
+    # 4.12.112: "Skin Profiles" -> "Skins": the skin-level tools (switch,
+    # Lucent widgets from AF3, profiles) moved here out of Customizations
+    ('profiles', 32473, 'cat_profiles', [
+        ('skin_switch',     30009),
+        ('lucent_from_af3', 32089),
         ('profile_export',  30596),
         ('profile_restore', 30597),
     ]),
 ]
 
 # 4.9.3: groups inside a category - key: (label id, description id, entries)
+# 4.12.112: regrouped by screen; menu labels without the "AF3:" prefix
+# (32475-32487) - the dialogs keep their full titles
 GROUPS = {
-    'grp_tabs':   (32277, 32281, [('korean_toggle', 30011),   # 4.12.84: DPlex switch removed
-                                  ('youtube_tab', 32403), ('dexhub_tab', 32411),     # 4.12.81
-                                  ('dexhub_dexworld', 32414)]),                 # 4.12.83
-    'grp_af3':    (32278, 32282, [('af3_flagstyle', 32230),
-                                  ('af3_plotsize', 32113), ('af3_discmenu', 32102),
-                                  ('af3_defaultosd', 32309), ('af3_percent', 32368),
-                                  ('af3_osdpanel', 32441),          # 4.12.105
-                                  ('af3_trailers', 30430)]),
-    'grp_lucent': (32279, 32283, [('af3_lucent', 30850), ('af3_lucentplayer', 32080),
-                                  ('lucent_from_af3', 32089), ('lucent_theme', 30800),
-                                  ('ab_glass', 32216)]),
-    'grp_fonts':  (32280, 32284, [('font_scale', 30740), ('af3_waves', 30603),
-                                  ('icons_toggle', 30020)]),
+    'grp_player':  (32463, 32464, [('af3_lucentplayer', 32485), ('af3_defaultosd', 32480),
+                                   ('af3_flagstyle', 32477), ('af3_osdpanel', 32482),
+                                   ('seek_preview', 30024), ('af3_discmenu', 32479)]),
+    # 4.12.113: the home-screen setups (widgets layout, my lists, streaming
+    # services) moved here from Setup & Install, beside the tabs
+    'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('trakt_hubs', 30660),
+                                   ('streaming_rows', 32488), ('korean_toggle', 32487), ('youtube_tab', 32475),
+                                   ('dexhub_tab', 32476), ('dexhub_dexworld', 32414),
+                                   # 4.12.114: from the old Content pages group
+                                   ('af3_plotsize', 32478), ('af3_percent', 32481),
+                                   ('af3_trailers', 32483)]),
+    'grp_look':    (32467, 32468, [('af3_lucent', 32484), ('font_scale', 30740),
+                                   ('icons_toggle', 30020), ('af3_waves', 32486),
+                                   ('ab_glass', 32216)]),
+    'grp_sources': (32471, 32472, [('search_folders', 32293), ('search_usenet', 32314),
+                                   ('najd_subs', 32348), ('lucent_theme', 30800)]),
 }
 
 
@@ -155,16 +159,16 @@ ICON_FILES = {
     'cat_maint':      'resources/icons/maintenance.png',
     'cat_toggle':     'resources/icons/cat_toggle.png',
     'support':        'resources/icons/support.png',
-    'grp_tabs':       'resources/icons/grp_tabs.png',
-    'grp_af3':        'resources/icons/grp_af3.png',
-    'grp_lucent':     'resources/icons/lucent_theme.png',
-    'grp_fonts':      'resources/icons/grp_fonts.png',
+    'grp_player':     'resources/icons/af3_lucentplayer.png',
+    'grp_home':       'resources/icons/grp_tabs.png',
+    'grp_look':       'resources/icons/grp_fonts.png',
+    'grp_sources':    'resources/icons/sources.png',
 }
 
 # Settings-window description of each entry / category (strings 32140-32199).
 CATEGORY_DESC = {
     'setup': 32140, 'patch': 32141, 'maint': 32142, 'toggle': 32143,
-    'profiles': 32144, 'support': 32145,
+    'profiles': 32474, 'support': 32145,
 }
 DESC = {
     'first_run': 32146, 'phone_setup': 32147, 'backup': 32148,
@@ -184,7 +188,8 @@ DESC = {
     'search_usenet': 32315, 'najd_subs': 32349,
     'profile_export': 32188, 'profile_restore': 32189,
     'ab_glass': 32217, 'af3_flagstyle': 32240, 'af3_defaultosd': 32310, 'af3_percent': 32372, 'af3_osdpanel': 32442,
-    'grp_tabs': 32281, 'grp_af3': 32282, 'grp_lucent': 32283, 'grp_fonts': 32284,
+    'grp_player': 32464, 'grp_home': 32466, 'grp_look': 32468,
+    'grp_sources': 32472,
 }
 
 

@@ -2,6 +2,22 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.114",
+   "from": "4.12.111",
+   "en": [
+    "Customizations is tidier: four groups by screen - Look, Home screen, Player, Sources and subtitles.",
+    "Home screen holds everything for the AF3 home and its pages: Widgets Layout, My Lists, Streaming Services, the tabs, Plot Text Size, Watched percentage and Auto Trailers.",
+    "Skin Switcher and Lucent widgets from AF3 moved to the new Skins section (was Skin Profiles).",
+    "YouTube TV interface: clean, consistent Arabic fonts, titles and plots aligned right; the fixes stay after YouTube updates."
+   ],
+   "ar": [
+    "أصبح قسم التخصيصات أوضح: أربع مجموعات حسب الشاشة - المظهر العام، والصفحة الرئيسية، والمشغّل، والمصادر والترجمة.",
+    "تضم مجموعة الصفحة الرئيسية كل ما يخص الصفحة الرئيسية لـ AF3 وصفحاتها: ترتيب الودجات، وقوائمي، وخدمات البث، والتبويبات، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.",
+    "انتقل مبدّل الواجهات وودجات لوسنت من AF3 إلى قسم الواجهات الجديد (كان ملفات الواجهات).",
+    "واجهة يوتيوب التلفزيونية: خطوط عربية واضحة ومتناسقة، والعناوين والقصة بمحاذاة اليمين، وتبقى الإصلاحات بعد تحديث يوتيوب."
+   ]
+  },
+  {
    "v": "4.12.110",
    "en": [
     "No more crash when another add-on reloads the skin while the AB Tools page is open."

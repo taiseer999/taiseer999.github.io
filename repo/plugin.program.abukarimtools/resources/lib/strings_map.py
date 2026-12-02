@@ -55,6 +55,7 @@ ID ranges:
   32269-32276  Blu-ray disc images / folders from a stream (4.8.79, 4.8.81, 4.8.87)
   32441-32459  AF3 OSD Panel Background (4.12.105)
   32460-32462  OSD buttons opacity, disc extras (4.12.109)
+  32463-32488  Customizations regrouped by screen, Skins category, short menu labels (4.12.112)
 """
 
 STRINGS = {
@@ -1276,4 +1277,31 @@ STRINGS = {
     32460: ('Player buttons background', 'خلفية أزرار المشغّل'),
     32461: ('As the look', 'حسب المظهر'),
     32462: ('Disc extra - opening it in the normal player so the controls work', 'مادة إضافية من القرص - تُفتح في المشغّل العادي ليعمل شريط التحكم'),
+    # 4.12.112: Customizations regrouped by screen
+    32463: ('Player', 'المشغّل'),
+    32464: ('Everything on the playback screen: the Lucent player, the default Arctic Fuse 3 player look, badges, panel background, seek preview and the disc menu for ISO streams.', 'كل ما يظهر في شاشة التشغيل: مشغّل لوسنت، والواجهة الافتراضية لمشغّل Arctic Fuse 3، والشارات، وخلفية اللوحات، ومعاينة التقديم، وقائمة القرص لملفات ISO.'),
+    32465: ('Home screen', 'الصفحة الرئيسية'),
+    32466: ('The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, your lists, streaming services rows, the Korean media, YouTube, Dex Hub and DexWorld tabs, plot text size, watched percentage and auto trailers.', 'الصفحة الرئيسية في Arctic Fuse 3 وصفحات الأفلام والمسلسلات: ترتيب الودجات، وقوائمي، وصفوف خدمات البث، وتبويبات المحتوى الكوري ويوتيوب وDex Hub وDexWorld، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.'),
+    32467: ('Look', 'المظهر العام'),
+    32468: ('The overall look of Arctic Fuse 3 and AB Tools: Lucent colours, font size, section icons, the loading waves and the AB Tools glass look.', 'المظهر العام لـ Arctic Fuse 3 ولأدوات AB: ألوان لوسنت، وحجم الخط، وأيقونات الأقسام، وأمواج التحميل، والمظهر الزجاجي لأدوات AB.'),
+    32469: ('Content pages', 'صفحات المحتوى'),
+    32470: ('Movie and show pages in Arctic Fuse 3: plot text size, watched percentage and auto trailers.', 'صفحات الأفلام والمسلسلات في Arctic Fuse 3: حجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.'),
+    32471: ('Sources and subtitles', 'المصادر والترجمة'),
+    32472: ('Where streams and subtitles come from, and how the source windows look: your folders and Usenet in Search All, Najd Smart Subtitles and the glass source windows.', 'مصادر الروابط والترجمة وشكل نوافذ المصادر: مجلداتك ويوزنت في البحث الشامل، وترجمة نجد الذكية، ونوافذ المصادر الزجاجية.'),
+    32473: ('Skins', 'الواجهات'),
+    32474: ('Switch to another installed skin, build the Lucent menu from Arctic Fuse 3, and save or bring back a skin profile.', 'التبديل إلى واجهة مثبّتة أخرى، وبناء قائمة لوسنت من Arctic Fuse 3، وحفظ ملف الواجهة أو استعادته.'),
+    32475: ('YouTube Tab', 'تبويب يوتيوب'),
+    32476: ('Dex Hub Tab', 'تبويب Dex Hub'),
+    32477: ('Flags Style', 'نمط شارات التشغيل'),
+    32478: ('Plot Text Size', 'حجم خط القصة'),
+    32479: ('Disc Menu for ISO Streams', 'قائمة القرص لملفات ISO المبثوثة'),
+    32480: ('Default OSD', 'الواجهة الافتراضية للمشغّل'),
+    32481: ('Watched percentage', 'نسبة المشاهدة'),
+    32482: ('Panel Background', 'خلفية لوحات المشغّل'),
+    32483: ('Auto Trailers', 'التريلرات التلقائية'),
+    32484: ('Lucent Look', 'مظهر لوسنت'),
+    32485: ('Lucent Player', 'مشغّل لوسنت'),
+    32486: ('Waves While Loading', 'الأمواج أثناء التحميل'),
+    32487: ('Korean Media Tab', 'تبويب المحتوى الكوري'),
+    32488: ('Streaming Services', 'خدمات البث'),
 }

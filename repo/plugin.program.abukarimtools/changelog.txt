@@ -1,3 +1,37 @@
+v4.12.114  (2026-12-02)
+- Customizations, from the 4.12.113 screenshot: groups now in the order
+  Look, Home screen, Player, Sources and subtitles. The Content pages group
+  is gone - Plot Text Size, Watched percentage and Auto Trailers moved to
+  the end of Home screen (its description updated). Strings 32469/32470
+  left unused.
+
+v4.12.113  (2026-12-02)
+- Customizations > Home screen now also holds the three home-screen setups
+  that sat in Setup & Install: Widgets Layout, My Lists and Streaming
+  Services (menu label without "AF3:", string 32488). Order: Widgets
+  Layout, My Lists, Streaming Services, then the Korean / YouTube / Dex Hub
+  / DexWorld tabs. The Installation Wizard still runs them as its own
+  steps; only the menu place changed.
+
+v4.12.112  (2026-12-02)
+- Customizations reorganized: it mixed groups by technology (Lucent), a
+  catch-all group (Fonts and waves), search/subtitle features and a tool
+  (Skin Switcher) on one level, and player settings sat in three places.
+  Now five groups by the screen a change shows on, nothing loose:
+    Player          - Lucent Player, Default OSD, Flags Style, Panel
+                      Background, Seek Preview, Disc Menu for ISO Streams
+    Home screen     - Korean Media, YouTube, Dex Hub, DexWorld tabs
+    Look            - Lucent Look, Font Size, Node Icons, Waves While
+                      Loading, AB Tools Glass Look
+    Content pages   - Plot Text Size, Watched percentage, Auto Trailers
+    Sources and subtitles - Search All: my folders / Usenet, Najd Smart
+                      Subtitles, Glass Theme (Source Windows)
+- "Skin Profiles" is now "Skins" and also holds Skin Switcher and
+  "Lucent: Widgets from AF3".
+- Menu labels inside the groups drop the "AF3:" prefix (new strings
+  32475-32487); the dialogs keep their full titles. Only menu_model.py and
+  strings changed - every entry runs exactly as before.
+
 v4.12.111  (2026-12-01)
 - YouTube TV interface: the Arabic looked bad on the AM9 (screenshots
   2026-12-01: heavy, blobby headings and two different Arabic faces on one

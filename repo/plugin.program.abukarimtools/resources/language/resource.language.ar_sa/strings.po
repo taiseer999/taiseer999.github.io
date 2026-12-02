@@ -3948,3 +3948,107 @@ msgctxt "#32462"
 msgid "Disc extra - opening it in the normal player so the controls work"
 msgstr "مادة إضافية من القرص - تُفتح في المشغّل العادي ليعمل شريط التحكم"
 
+msgctxt "#32463"
+msgid "Player"
+msgstr "المشغّل"
+
+msgctxt "#32464"
+msgid "Everything on the playback screen: the Lucent player, the default Arctic Fuse 3 player look, badges, panel background, seek preview and the disc menu for ISO streams."
+msgstr "كل ما يظهر في شاشة التشغيل: مشغّل لوسنت، والواجهة الافتراضية لمشغّل Arctic Fuse 3، والشارات، وخلفية اللوحات، ومعاينة التقديم، وقائمة القرص لملفات ISO."
+
+msgctxt "#32465"
+msgid "Home screen"
+msgstr "الصفحة الرئيسية"
+
+msgctxt "#32466"
+msgid "The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, your lists, streaming services rows, the Korean media, YouTube, Dex Hub and DexWorld tabs, plot text size, watched percentage and auto trailers."
+msgstr "الصفحة الرئيسية في Arctic Fuse 3 وصفحات الأفلام والمسلسلات: ترتيب الودجات، وقوائمي، وصفوف خدمات البث، وتبويبات المحتوى الكوري ويوتيوب وDex Hub وDexWorld، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية."
+
+msgctxt "#32467"
+msgid "Look"
+msgstr "المظهر العام"
+
+msgctxt "#32468"
+msgid "The overall look of Arctic Fuse 3 and AB Tools: Lucent colours, font size, section icons, the loading waves and the AB Tools glass look."
+msgstr "المظهر العام لـ Arctic Fuse 3 ولأدوات AB: ألوان لوسنت، وحجم الخط، وأيقونات الأقسام، وأمواج التحميل، والمظهر الزجاجي لأدوات AB."
+
+msgctxt "#32469"
+msgid "Content pages"
+msgstr "صفحات المحتوى"
+
+msgctxt "#32470"
+msgid "Movie and show pages in Arctic Fuse 3: plot text size, watched percentage and auto trailers."
+msgstr "صفحات الأفلام والمسلسلات في Arctic Fuse 3: حجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية."
+
+msgctxt "#32471"
+msgid "Sources and subtitles"
+msgstr "المصادر والترجمة"
+
+msgctxt "#32472"
+msgid "Where streams and subtitles come from, and how the source windows look: your folders and Usenet in Search All, Najd Smart Subtitles and the glass source windows."
+msgstr "مصادر الروابط والترجمة وشكل نوافذ المصادر: مجلداتك ويوزنت في البحث الشامل، وترجمة نجد الذكية، ونوافذ المصادر الزجاجية."
+
+msgctxt "#32473"
+msgid "Skins"
+msgstr "الواجهات"
+
+msgctxt "#32474"
+msgid "Switch to another installed skin, build the Lucent menu from Arctic Fuse 3, and save or bring back a skin profile."
+msgstr "التبديل إلى واجهة مثبّتة أخرى، وبناء قائمة لوسنت من Arctic Fuse 3، وحفظ ملف الواجهة أو استعادته."
+
+msgctxt "#32475"
+msgid "YouTube Tab"
+msgstr "تبويب يوتيوب"
+
+msgctxt "#32476"
+msgid "Dex Hub Tab"
+msgstr "تبويب Dex Hub"
+
+msgctxt "#32477"
+msgid "Flags Style"
+msgstr "نمط شارات التشغيل"
+
+msgctxt "#32478"
+msgid "Plot Text Size"
+msgstr "حجم خط القصة"
+
+msgctxt "#32479"
+msgid "Disc Menu for ISO Streams"
+msgstr "قائمة القرص لملفات ISO المبثوثة"
+
+msgctxt "#32480"
+msgid "Default OSD"
+msgstr "الواجهة الافتراضية للمشغّل"
+
+msgctxt "#32481"
+msgid "Watched percentage"
+msgstr "نسبة المشاهدة"
+
+msgctxt "#32482"
+msgid "Panel Background"
+msgstr "خلفية لوحات المشغّل"
+
+msgctxt "#32483"
+msgid "Auto Trailers"
+msgstr "التريلرات التلقائية"
+
+msgctxt "#32484"
+msgid "Lucent Look"
+msgstr "مظهر لوسنت"
+
+msgctxt "#32485"
+msgid "Lucent Player"
+msgstr "مشغّل لوسنت"
+
+msgctxt "#32486"
+msgid "Waves While Loading"
+msgstr "الأمواج أثناء التحميل"
+
+msgctxt "#32487"
+msgid "Korean Media Tab"
+msgstr "تبويب المحتوى الكوري"
+
+msgctxt "#32488"
+msgid "Streaming Services"
+msgstr "خدمات البث"
+
