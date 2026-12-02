@@ -4052,3 +4052,23 @@ msgctxt "#32488"
 msgid "Streaming Services"
 msgstr "خدمات البث"
 
+msgctxt "#32489"
+msgid "Search All: next stream on failure"
+msgstr "البحث الشامل: الانتقال للوصلة التالية عند الفشل"
+
+msgctxt "#32490"
+msgid "Did not play - trying the next stream (%d of %d)"
+msgstr "لم تعمل الوصلة - تجربة الوصلة التالية (%d من %d)"
+
+msgctxt "#32491"
+msgid "Next stream on failure: on"
+msgstr "الانتقال للوصلة التالية عند الفشل: مفعّل"
+
+msgctxt "#32492"
+msgid "Next stream on failure: off"
+msgstr "الانتقال للوصلة التالية عند الفشل: متوقف"
+
+msgctxt "#32493"
+msgid "When the stream you pick does not play, Search All tries the next one by itself - in the filtered list when a tab or filter is on, otherwise in All - up to 5 streams, then shows the results again."
+msgstr "إذا لم تعمل الوصلة المختارة جرّب البحث الشامل الوصلة التالية تلقائياً - في القائمة المفلترة إن كان هناك تبويب أو فلتر، وإلا في قائمة الكل - حتى 5 وصلات، ثم تعود النتائج."
+

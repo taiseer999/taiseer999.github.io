@@ -1,3 +1,22 @@
+v4.12.115  (2026-12-02)
+- Search All: next stream when a pick does not play (kodi.log 2026-12-02
+  09:11-09:14: Top Gun: Maverick, disc-image filter then All - Usenet #0,
+  #1, #3, #4, #5, #6, #7, #11 each "not playable: incomplete", the results
+  came back after every one and the next had to be picked by hand; #13
+  played). Now the next rows of the list on screen are tried by themselves:
+  the filtered list when a tab / chip / filter is on, All otherwise; through
+  the tab's add-on when an add-on tab is on, as a pick of the row would be.
+  At most 5 (ab_search._AUTO_NEXT_MAX), a notice for each ("did not play -
+  trying the next stream (2 of 5)"); when none plays the results come back
+  focused on the last one tried. A failure is what the existing check
+  already sees: our own Usenet / EasyNews / AIOStreams / folders paths
+  refusing the pick, or an add-on showing nothing / giving up (an add-on's
+  own source window closed with Back counts as that too).
+- Switch "Search All: next stream on failure" - Customizations > Sources
+  and subtitles, first entry; on by default. New module
+  resources/lib/search_autonext.py (is_on / toggle) reads Search All's view
+  file (key auto_next_off) without loading Search All. Strings 32489-32493.
+
 v4.12.114  (2026-12-02)
 - Customizations, from the 4.12.113 screenshot: groups now in the order
   Look, Home screen, Player, Sources and subtitles. The Content pages group

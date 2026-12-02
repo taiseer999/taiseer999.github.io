@@ -56,6 +56,7 @@ ID ranges:
   32441-32459  AF3 OSD Panel Background (4.12.105)
   32460-32462  OSD buttons opacity, disc extras (4.12.109)
   32463-32488  Customizations regrouped by screen, Skins category, short menu labels (4.12.112)
+  32489-32493  Search All - next stream on failure (4.12.115)
 """
 
 STRINGS = {
@@ -1304,4 +1305,10 @@ STRINGS = {
     32486: ('Waves While Loading', 'الأمواج أثناء التحميل'),
     32487: ('Korean Media Tab', 'تبويب المحتوى الكوري'),
     32488: ('Streaming Services', 'خدمات البث'),
+    # 4.12.115: Search All - next stream when a pick does not play
+    32489: ('Search All: next stream on failure', 'البحث الشامل: الانتقال للوصلة التالية عند الفشل'),
+    32490: ('Did not play - trying the next stream (%d of %d)', 'لم تعمل الوصلة - تجربة الوصلة التالية (%d من %d)'),
+    32491: ('Next stream on failure: on', 'الانتقال للوصلة التالية عند الفشل: مفعّل'),
+    32492: ('Next stream on failure: off', 'الانتقال للوصلة التالية عند الفشل: متوقف'),
+    32493: ('When the stream you pick does not play, Search All tries the next one by itself - in the filtered list when a tab or filter is on, otherwise in All - up to 5 streams, then shows the results again.', 'إذا لم تعمل الوصلة المختارة جرّب البحث الشامل الوصلة التالية تلقائياً - في القائمة المفلترة إن كان هناك تبويب أو فلتر، وإلا في قائمة الكل - حتى 5 وصلات، ثم تعود النتائج.'),
 }

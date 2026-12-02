@@ -1519,6 +1519,19 @@ def _save_expanded(on):
     _view_set('expanded', on)       # 4.12.86: merged - 'hide_iso' lives in the same file
 
 
+# 4.12.115: a pick that does not play moves on to the next stream by itself -
+# the next rows of the list on screen (the filtered list when a tab, chip or
+# filter is on, else All), at most _AUTO_NEXT_MAX of them, then the results
+# come back as before. Switch in Customizations > Sources and subtitles; on
+# unless turned off (stored as 'auto_next_off' in the view file).
+_AUTO_NEXT_MAX = 5
+
+
+def auto_next_on():
+    from resources.lib import search_autonext
+    return search_autonext.is_on()
+
+
 def _fonts_ready():
     """4.12.99: Search All's fonts (abk_srch_*) in the skin at their current
     sizes before the window opens - a font the skin does not know is drawn in
@@ -1611,6 +1624,7 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         self.f_service = None         # 4.5.9: service chip (RD / AD / PM ...)
         self.chips = []
         self.picked = None
+        self.next_picks = []          # 4.12.115: the streams after the pick, for "next stream on failure"
         self.ui_lock = threading.RLock()
         self.ready = False
         self.focused_key = None
@@ -2498,7 +2512,30 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             refs = [refs[pick]]
         self.picked = refs[0]
         self.focused_key = _row_key(row['item'])     # 4.8.6: back on this row if it does not play
+        self.next_picks = self._next_picks(row)
         self.close()
+
+    def _next_picks(self, row):
+        """4.12.115: the rows after the pick in the list on screen - the
+        filtered one when a tab / chip / filter is on, All otherwise - each as
+        {'key', 'ref'}, played through the tab's add-on when one is on (as a
+        pick of the row would be)."""
+        if not auto_next_on():
+            return []
+        out = []
+        try:
+            pos = next(n for n, r in enumerate(self.shown) if r is row)
+        except StopIteration:
+            return []
+        for r in self.shown[pos + 1:]:
+            refs = list(r['refs'])
+            if self.f_addon:
+                refs = [x for x in refs if x[0] == self.f_addon] or refs
+            if refs:
+                out.append({'key': _row_key(r['item']), 'ref': refs[0]})
+            if len(out) >= _AUTO_NEXT_MAX:
+                break
+        return out
 
 
 # ───────────────────────── entry ─────────────────────────
@@ -2781,6 +2818,7 @@ def run(params):
             if watch:
                 watch.win = None
             picked, played = win.picked, win.played
+            next_picks = list(getattr(win, 'next_picks', None) or [])
             meta_threads.append(getattr(win, '_meta_thread', None))
             meta = getattr(win, 'meta', None) or meta
             restore = win.snapshot()
@@ -2790,6 +2828,19 @@ def run(params):
                 return
             if _after_pick(session, addons, media, picked) and _wait_playback():
                 return
+            # 4.12.115: the next stream of the list, until one plays
+            tried, total = 0, len(next_picks)
+            while next_picks and auto_next_on() and not xbmc.Monitor().abortRequested():
+                nxt = next_picks.pop(0)
+                tried += 1
+                _log('pick did not play - next stream %d of %d' % (tried, total))
+                xbmcgui.Dialog().notification('AB Search All', T(32490) % (tried, total),
+                                              xbmcgui.NOTIFICATION_INFO, 3000)
+                restore['focused_key'] = nxt['key']      # results come back on the last one tried
+                if _after_pick(session, addons, media, nxt['ref']) and _wait_playback():
+                    return
+            if tried:
+                _log('none of the next %d stream(s) played - back to the results' % tried)
             xbmcgui.Dialog().notification('AB Search All', T(30989), xbmcgui.NOTIFICATION_INFO, 3000)
     finally:
         _settle(session, meta_threads)

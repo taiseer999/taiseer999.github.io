@@ -63,6 +63,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'dexhub_dexworld',
                 # 4.10.0: Search All - My folders (dialogs only)
                 'search_folders',
+                # 4.12.115: Search All - next stream on failure (on/off switch)
+                'search_autonext',
                 # 4.11.0: Search All - Usenet (dialogs only)
                 'search_usenet',
                 # 4.12.1: Najd Smart Subtitles (dialogs only)
@@ -612,6 +614,10 @@ def router():
     elif mode == 'search_folders':
         from resources.lib import local_folders
         local_folders.run()
+    elif mode == 'search_autonext':          # 4.12.115
+        from resources.lib import search_autonext
+        search_autonext.toggle()
+        xbmc.executebuiltin('Container.Refresh')
     elif mode == 'search_usenet':           # 4.11.0
         from resources.lib import usenet_stream
         usenet_stream.run()

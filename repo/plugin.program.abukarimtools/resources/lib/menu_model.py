@@ -88,7 +88,8 @@ GROUPS = {
     'grp_look':    (32467, 32468, [('af3_lucent', 32484), ('font_scale', 30740),
                                    ('icons_toggle', 30020), ('af3_waves', 32486),
                                    ('ab_glass', 32216)]),
-    'grp_sources': (32471, 32472, [('search_folders', 32293), ('search_usenet', 32314),
+    'grp_sources': (32471, 32472, [('search_autonext', 32489),          # 4.12.115
+                                   ('search_folders', 32293), ('search_usenet', 32314),
                                    ('najd_subs', 32348), ('lucent_theme', 30800)]),
 }
 
@@ -128,6 +129,7 @@ ICON_FILES = {
     'af3_flagstyle':  'resources/icons/af3_flagstyle.png',
     'seek_preview':   'resources/icons/seek_preview.png',
     'search_folders': 'resources/icons/sources.png',
+    'search_autonext': 'resources/icons/sources.png',
     'search_usenet':  'resources/icons/sources.png',
     'najd_subs':      'resources/icons/najd_subs.png',
     'font_scale':     'resources/icons/font_scale.png',
@@ -185,7 +187,7 @@ DESC = {
     'af3_lucent': 32179, 'af3_lucentplayer': 32180, 'lucent_from_af3': 32181,
     'af3_plotsize': 32183, 'af3_discmenu': 32184,
     'seek_preview': 32186, 'font_scale': 32187, 'search_folders': 32294,
-    'search_usenet': 32315, 'najd_subs': 32349,
+    'search_usenet': 32315, 'search_autonext': 32493, 'najd_subs': 32349,
     'profile_export': 32188, 'profile_restore': 32189,
     'ab_glass': 32217, 'af3_flagstyle': 32240, 'af3_defaultosd': 32310, 'af3_percent': 32372, 'af3_osdpanel': 32442,
     'grp_player': 32464, 'grp_home': 32466, 'grp_look': 32468,
@@ -241,6 +243,9 @@ def switch_state(mode):
         if mode == 'af3_trailers':
             from resources.lib.af3_trailers import config as _tcfg
             return bool(_tcfg.load()['enabled'])
+        if mode == 'search_autonext':
+            from resources.lib import search_autonext
+            return search_autonext.is_on()
         if mode == 'dexhub_dexworld':
             from resources.lib import dexhub_dexworld_tab
             return dexhub_dexworld_tab.is_on()
