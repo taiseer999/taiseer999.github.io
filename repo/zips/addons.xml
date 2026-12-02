@@ -2379,7 +2379,7 @@ By using or contributing to this repository, you agree that the developer is not
             <icon>icon.png</icon>
         </assets>
     </extension>
-</addon><addon id="resource.images.abk.landscape" name="AB Landscape Icons" version="1.0.0" provider-name="ABUKARIM">
+</addon><addon id="resource.images.abk.landscape" name="AB Landscape Icons" version="1.0.1" provider-name="ABUKARIM">
     <requires>
         <import addon="kodi.resource" version="1.0.0" />
     </requires>
