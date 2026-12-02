@@ -2,13 +2,16 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "4.12.115",
+   "v": "4.12.116",
    "en": [
-    "Search All: when the stream you pick does not play, the next one is tried by itself - in the filtered list, otherwise in All (up to 5). Switch: Customizations > Sources and subtitles."
+    "Search All: when the stream you pick does not play, the next one is tried by itself - in the filtered list, otherwise in All (up to 5). Switch: Customizations > Sources and subtitles.",
+    "Search All: the stream list is on the left and the title and plot on the right; Filter is now a button at the top of the list."
    ],
    "ar": [
-    "البحث الشامل: إذا لم تعمل الوصلة المختارة تُجرَّب الوصلة التالية تلقائياً - في القائمة المفلترة، وإلا في قائمة الكل (حتى 5 وصلات). المفتاح في: التخصيصات > المصادر والترجمة."
-   ]
+    "البحث الشامل: إذا لم تعمل الوصلة المختارة تُجرَّب الوصلة التالية تلقائياً - في القائمة المفلترة، وإلا في قائمة الكل (حتى 5 وصلات). المفتاح في: التخصيصات > المصادر والترجمة.",
+    "البحث الشامل: قائمة الوصلات على اليسار والعنوان والقصة على اليمين، وأصبحت التصفية زراً أعلى القائمة."
+   ],
+   "from": "4.12.115"
   },
   {
    "v": "4.12.114",

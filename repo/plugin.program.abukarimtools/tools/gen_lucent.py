@@ -2097,18 +2097,26 @@ def ab_panel(expanded, visible, W):
     if expanded:
         gl, gt, gw, gh = 12, 112, 1896, 952
         geo = {'what': 'Expanded: streams over the whole page', 'cid': '2310', 'lid': '2002', 'sid': '2003',
-               'bid': '2410', 'ltype': 'panel', 'll': 12, 'lw': 1872, 'lh': 740, 'lextra': '', 'sbl': 1880}
+               'bid': '2410', 'fid': '2430', 'ltype': 'panel', 'll': 12, 'lw': 1872, 'lh': 740, 'lextra': '', 'sbl': 1880}
     else:
-        gl, gt, gw, gh = 880, 56, 984, 968
-        geo = {'what': 'Right: glass stream panel', 'cid': '2300', 'lid': '2000', 'sid': '2001',
-               'bid': '2400', 'ltype': 'list', 'll': 24, 'lw': 936, 'lh': 768,
+        # 4.12.116: the stream panel on the left, the title / plot on the right
+        # (was 880: panel right, details left)
+        gl, gt, gw, gh = AB_PANEL_LEFT, 56, 984, 968
+        geo = {'what': 'Left: glass stream panel', 'cid': '2300', 'lid': '2000', 'sid': '2001',
+               'bid': '2400', 'fid': '2420', 'ltype': 'list', 'll': 24, 'lw': 936, 'lh': 768,
                'lextra': '\n                <focusposition>1</focusposition>\n                <movement>2</movement>',
                'sbl': 962}
     iw = gw - 80                                   # inner width (40 px margins)
     bw = 180                                       # Expand / Collapse button
+    cw = 160                                       # 4.12.116: "n / N" (was 320 wide)
+    fw = 170                                       # 4.12.116: Filter button, between heading and count
+    cntl = 40 + iw - bw - 16 - cw
+    fl = cntl - 16 - fw
     geo.update({'vis': visible, 'gl': gl, 'gt': gt, 'gw': gw, 'gh': gh, 'iw': iw,
-                'bw': bw, 'bl': 40 + iw - bw, 'cntl': 40 + iw - bw - 16 - 320,
-                'headw': iw - bw - 16 - 320, 'dotl': 40 + iw // 2 - 16,
+                'bw': bw, 'bl': 40 + iw - bw, 'cntl': cntl, 'cw': cw, 'fl': fl, 'fw': fw,
+                'flabel': W % 'filterlabel', 'fon': W % 'filteron',
+                'sin': '120,0' if expanded else '-120,0', 'sout': '200,0' if expanded else '-200,0',
+                'headw': fl - 16 - 40, 'dotl': 40 + iw // 2 - 16,
                 'vlabel': W % 'viewlabel', 'bgc': BG,
                 'glass': glass(0, 0, gw, gh), 'head': W % 'heading', 'sub': W % 'subhead',
                 'chip': ab_chip(False), 'chipf': ab_chip(True), 'empty': W % 'empty', 'waitmsg': W % 'waitmsg',
@@ -2118,8 +2126,8 @@ def ab_panel(expanded, visible, W):
         <control type="group">
             <visible>%(vis)s</visible>
             <animation effect="fade" start="0" end="100" time="350" delay="150">WindowOpen</animation>
-            <animation effect="slide" start="120,0" end="0,0" time="400" delay="150" tween="cubic" easing="out">WindowOpen</animation>
-            <animation effect="slide" end="200,0" time="300" tween="cubic" easing="in">WindowClose</animation>
+            <animation effect="slide" start="%(sin)s" end="0,0" time="400" delay="150" tween="cubic" easing="out">WindowOpen</animation>
+            <animation effect="slide" end="%(sout)s" time="300" tween="cubic" easing="in">WindowClose</animation>
             <animation effect="fade" end="0" time="300">WindowClose</animation>
             <left>%(gl)d</left>
             <top>%(gt)d</top>
@@ -2137,7 +2145,7 @@ def ab_panel(expanded, visible, W):
             <control type="label">
                 <left>%(cntl)d</left>
                 <top>26</top>
-                <width>320</width>
+                <width>%(cw)d</width>
                 <height>50</height>
                 <font>font12</font>
                 <align>right</align>
@@ -2169,7 +2177,36 @@ def ab_panel(expanded, visible, W):
                 <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturenofocus>
                 <texturefocus border="22" colordiffuse="FFFFFFFF">lucent/pill44.png</texturefocus>
                 <label>[B]$INFO[%(vlabel)s][/B]</label>
+                <onleft>%(fid)s</onleft>
                 <ondown>%(cid)s</ondown>
+            </control>
+            <!-- 4.12.116: Filter (was the last chip) - in the header, before the count -->
+            <control type="button" id="%(fid)s">
+                <left>%(fl)d</left>
+                <top>29</top>
+                <width>%(fw)d</width>
+                <height>44</height>
+                <font>font12</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFDCE2E7</textcolor>
+                <focusedcolor>FF%(bgc)s</focusedcolor>
+                <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturenofocus>
+                <texturefocus border="22" colordiffuse="FFFFFFFF">lucent/pill44.png</texturefocus>
+                <label>[B]$INFO[%(flabel)s][/B]</label>
+                <onright>%(bid)s</onright>
+                <ondown>%(cid)s</ondown>
+                <visible>!String.IsEmpty(%(flabel)s)</visible>
+            </control>
+            <!-- active filter: outlined, as an active chip -->
+            <control type="image">
+                <left>%(fl)d</left>
+                <top>29</top>
+                <width>%(fw)d</width>
+                <height>44</height>
+                <texture border="22,0,22,0">lucent/pill52_edge.png</texture>
+                <colordiffuse>99FFFFFF</colordiffuse>
+                <visible>!String.IsEmpty(%(fon)s) + !Control.HasFocus(%(fid)s)</visible>
             </control>
             <!-- Filter chips: All, each add-on, each quality -->
             <control type="list" id="%(cid)s">
@@ -2349,6 +2386,26 @@ def ab_source_chip():
                                'cw': AB_SRC_CNT, 'hasicon': _ab_has_icon('abs.key'),
                                'inw': AB_SRC_W - 48 - AB_SRC_CNT - 24 - AB_SRC_TOOK,
                                'tl': AB_SRC_W - AB_SRC_CNT - 14 - AB_SRC_TOOK - 8, 'tw': AB_SRC_TOOK}
+
+
+# 4.12.116: stream panel left, title / plot / add-ons right (they were the
+# other way round): the panel at x 56, the 700 px column at 1920 - 96 - 700
+AB_PANEL_LEFT = 56
+AB_INFO_SHIFT = 1920 - 96 - 700 - 96          # 1028: added to the old x 96
+
+
+def _ab_backdrop():
+    """The shared backdrop with its dark gradient on the right (where the
+    text column now is) instead of the left."""
+    xml = backdrop('$INFO[Window.Property(lucent.fanart)]')
+    old = """            <control type="image">
+                <width>1500</width>
+                <texture>lucent/grad_left.png</texture>"""
+    assert xml.count(old) == 1
+    return xml.replace(old, """            <control type="image">
+                <left>420</left>
+                <width>1500</width>
+                <texture flipx="true">lucent/grad_left.png</texture>""")
 
 
 def ab_search_window():
@@ -2535,10 +2592,12 @@ def ab_search_window():
     xx = '!String.IsEmpty(%s)' % (W % 'expanded')      # expanded: streams over the whole page
 
     def hide_left(xml):
+        # 4.12.116: the title / plot / add-ons column moved to the right side
         return '''
         <control type="group">
+            <left>%d</left>
             <visible>%s</visible>%s
-        </control>''' % (xp, xml)
+        </control>''' % (AB_INFO_SHIFT, xp, xml)
     top_title = '''
         <!-- ============ Expanded: title only, on top ============ -->
         <control type="group">
@@ -2671,7 +2730,7 @@ def ab_search_window():
     <controls>%(bg)s%(title)s%(plot)s%(episode)s%(status)s%(top)s%(body)s
     </controls>
 </window>
-''' % {'bg': backdrop('$INFO[Window.Property(lucent.fanart)]'), 'title': hide_left(title_block(ep_title=False, top=AB_TOP, logo_h=AB_LOGO_H,
+''' % {'bg': _ab_backdrop(), 'title': hide_left(title_block(ep_title=False, top=AB_TOP, logo_h=AB_LOGO_H,
                                                                           pills_top=AB_LOGO_H + 18)),
        'plot': hide_left(plot), 'episode': hide_left(episode),
        'status': hide_left(status + specs), 'top': top_title, 'body': body}

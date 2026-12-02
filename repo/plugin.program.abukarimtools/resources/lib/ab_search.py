@@ -132,6 +132,7 @@ SRC_GRID, _SRC_SLOTS = 2500, 21
 # 4.6.7: expanded view - the same streams over the whole page (two columns)
 LIST_X, CHIPS_X = 2002, 2310
 VIEW_BTN, VIEW_BTN_X = 2400, 2410
+FILTER_BTN, FILTER_BTN_X = 2420, 2430     # 4.12.116: Filter in the panel header (was the last chip)
 _VIEW_FILE = os.path.join(_DATA, ADDON_ID, 'ab_search_view.json')
 _QUALITIES = ('4K', '1080P', '720P', 'SD')
 _QRANK = {'4K': 0, '1080P': 1, '720P': 2, 'SD': 3}
@@ -2045,11 +2046,22 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
             for code in _SERVICE_ORDER:
                 if code in svc:
                     chips.append(('service', code, code, svc[code], '', False))
-        if self.rows:
-            chips.append(('filter', None, T(30835), len(self.filters) or '', '', False))
         return chips
 
+    def _filter_button(self):
+        """4.12.116: the header's Filter button - its label (with the number
+        of filters on), hidden until there are streams."""
+        label = ''
+        if self.rows:
+            label = T(30835) + ('  %d' % len(self.filters) if self.filters else '')
+        on = 'true' if self.filters else ''
+        if (label, on) != getattr(self, '_filter_btn', None):
+            self._filter_btn = (label, on)
+            self.setProperty('abs.filterlabel', label)
+            self.setProperty('abs.filteron', on)
+
     def _chips(self):
+        self._filter_button()
         defs = self._chip_defs()
         ctl = self.getControl(self._cid())
         same = [(d[0], d[1]) for d in defs] == [(d[0], d[1]) for d in self.chips]
@@ -2441,6 +2453,8 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
     def onClick(self, cid):
         if cid in (VIEW_BTN, VIEW_BTN_X):
             return self._toggle_view()
+        if cid in (FILTER_BTN, FILTER_BTN_X):
+            return self._menu(self._filter_menu)
         if cid in (CHIPS, CHIPS_X):
             pos = self.getControl(cid).getSelectedPosition()
             if 0 <= pos < len(self.chips):

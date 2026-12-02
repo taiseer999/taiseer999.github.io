@@ -21,8 +21,9 @@
                 <texture background="true">$INFO[Window.Property(lucent.fanart)]</texture>
             </control>
             <control type="image">
+                <left>420</left>
                 <width>1500</width>
-                <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/grad_left.png</texture>
+                <texture flipx="true">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/grad_left.png</texture>
                 <colordiffuse>F50B1119</colordiffuse>
             </control>
             <control type="image">
@@ -43,6 +44,7 @@
         </control>
 
         <control type="group">
+            <left>1028</left>
             <visible>String.IsEmpty(Window.Property(abs.expanded))</visible>
         <!-- ============ Left column: logo / title / meta ============ -->
         <control type="group">
@@ -151,6 +153,7 @@
 
         </control>
         <control type="group">
+            <left>1028</left>
             <visible>String.IsEmpty(Window.Property(abs.expanded))</visible>
         <control type="group">
             <animation effect="fade" start="0" end="100" time="350" delay="150">WindowOpen</animation>
@@ -278,6 +281,7 @@
         </control>
         </control>
         <control type="group">
+            <left>1028</left>
             <visible>String.IsEmpty(Window.Property(abs.expanded))</visible>
         <!-- ============ Left: episode name under the plot ============ -->
         <control type="group">
@@ -337,6 +341,7 @@
         </control>
         </control>
         <control type="group">
+            <left>1028</left>
             <visible>String.IsEmpty(Window.Property(abs.expanded))</visible>
         <!-- ============ Left: one line per add-on (searching / N streams) ============ -->
         <control type="group">
@@ -1431,14 +1436,14 @@
                 <label>[B]$INFO[Window.Property(lucent.show_title)][/B]$INFO[Window.Property(lucent.ep_code),   [COLOR FFBDC8D1],[/COLOR]]</label>
             </control>
         </control>
-        <!-- ============ Right: glass stream panel ============ -->
+        <!-- ============ Left: glass stream panel ============ -->
         <control type="group">
             <visible>String.IsEmpty(Window.Property(abs.expanded))</visible>
             <animation effect="fade" start="0" end="100" time="350" delay="150">WindowOpen</animation>
-            <animation effect="slide" start="120,0" end="0,0" time="400" delay="150" tween="cubic" easing="out">WindowOpen</animation>
-            <animation effect="slide" end="200,0" time="300" tween="cubic" easing="in">WindowClose</animation>
+            <animation effect="slide" start="-120,0" end="0,0" time="400" delay="150" tween="cubic" easing="out">WindowOpen</animation>
+            <animation effect="slide" end="-200,0" time="300" tween="cubic" easing="in">WindowClose</animation>
             <animation effect="fade" end="0" time="300">WindowClose</animation>
-            <left>880</left>
+            <left>56</left>
             <top>56</top>
             <width>984</width>
             <height>968</height>
@@ -1465,16 +1470,16 @@
             <control type="label">
                 <left>40</left>
                 <top>26</top>
-                <width>388</width>
+                <width>346</width>
                 <height>50</height>
                 <font>abk_srch_m</font>
                 <textcolor>FFFFFFFF</textcolor>
                 <label>[B]$INFO[Window.Property(abs.heading)][/B]</label>
             </control>
             <control type="label">
-                <left>428</left>
+                <left>588</left>
                 <top>26</top>
-                <width>320</width>
+                <width>160</width>
                 <height>50</height>
                 <font>abk_srch_s</font>
                 <align>right</align>
@@ -1506,7 +1511,36 @@
                 <texturenofocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
                 <texturefocus border="22" colordiffuse="FFFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
                 <label>[B]$INFO[Window.Property(abs.viewlabel)][/B]</label>
+                <onleft>2420</onleft>
                 <ondown>2300</ondown>
+            </control>
+            <!-- 4.12.116: Filter (was the last chip) - in the header, before the count -->
+            <control type="button" id="2420">
+                <left>402</left>
+                <top>29</top>
+                <width>170</width>
+                <height>44</height>
+                <font>abk_srch_s</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFDCE2E7</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <texturenofocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
+                <texturefocus border="22" colordiffuse="FFFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
+                <label>[B]$INFO[Window.Property(abs.filterlabel)][/B]</label>
+                <onright>2400</onright>
+                <ondown>2300</ondown>
+                <visible>!String.IsEmpty(Window.Property(abs.filterlabel))</visible>
+            </control>
+            <!-- active filter: outlined, as an active chip -->
+            <control type="image">
+                <left>402</left>
+                <top>29</top>
+                <width>170</width>
+                <height>44</height>
+                <texture border="22,0,22,0">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill52_edge.png</texture>
+                <colordiffuse>99FFFFFF</colordiffuse>
+                <visible>!String.IsEmpty(Window.Property(abs.filteron)) + !Control.HasFocus(2420)</visible>
             </control>
             <!-- Filter chips: All, each add-on, each quality -->
             <control type="list" id="2300">
@@ -3929,16 +3963,16 @@
             <control type="label">
                 <left>40</left>
                 <top>26</top>
-                <width>1300</width>
+                <width>1258</width>
                 <height>50</height>
                 <font>abk_srch_m</font>
                 <textcolor>FFFFFFFF</textcolor>
                 <label>[B]$INFO[Window.Property(abs.heading)][/B]</label>
             </control>
             <control type="label">
-                <left>1340</left>
+                <left>1500</left>
                 <top>26</top>
-                <width>320</width>
+                <width>160</width>
                 <height>50</height>
                 <font>abk_srch_s</font>
                 <align>right</align>
@@ -3970,7 +4004,36 @@
                 <texturenofocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
                 <texturefocus border="22" colordiffuse="FFFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
                 <label>[B]$INFO[Window.Property(abs.viewlabel)][/B]</label>
+                <onleft>2430</onleft>
                 <ondown>2310</ondown>
+            </control>
+            <!-- 4.12.116: Filter (was the last chip) - in the header, before the count -->
+            <control type="button" id="2430">
+                <left>1314</left>
+                <top>29</top>
+                <width>170</width>
+                <height>44</height>
+                <font>abk_srch_s</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFDCE2E7</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <texturenofocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
+                <texturefocus border="22" colordiffuse="FFFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
+                <label>[B]$INFO[Window.Property(abs.filterlabel)][/B]</label>
+                <onright>2410</onright>
+                <ondown>2310</ondown>
+                <visible>!String.IsEmpty(Window.Property(abs.filterlabel))</visible>
+            </control>
+            <!-- active filter: outlined, as an active chip -->
+            <control type="image">
+                <left>1314</left>
+                <top>29</top>
+                <width>170</width>
+                <height>44</height>
+                <texture border="22,0,22,0">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill52_edge.png</texture>
+                <colordiffuse>99FFFFFF</colordiffuse>
+                <visible>!String.IsEmpty(Window.Property(abs.filteron)) + !Control.HasFocus(2430)</visible>
             </control>
             <!-- Filter chips: All, each add-on, each quality -->
             <control type="list" id="2310">

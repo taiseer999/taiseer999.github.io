@@ -1,3 +1,18 @@
+v4.12.116  (2026-12-02)
+- Search All window, from the 4.12.115 screenshot: the two halves swapped -
+  the glass stream panel on the left (x 56, was 880; it slides in from the
+  left now), the title / pills / plot / resolution counts / add-on list and
+  the stream-detail tiles on the right (x 1124, was 96; one group offset,
+  gen_lucent AB_INFO_SHIFT). The backdrop's dark gradient is mirrored to the
+  right (grad_left.png flipx) so the text stays readable. The expanded view
+  (streams over the whole page) is unchanged.
+- Filter moved out of the chip row into the panel header, between the
+  heading and the "n / N" count (the empty space marked 1): a button
+  (ids 2420 / 2430 expanded), "Filter" plus the number of filters on,
+  outlined while filters are on, hidden until there are streams. LEFT from
+  Expand reaches it, DOWN goes to the chips. RIGHT on the list still opens
+  the filter menu.
+
 v4.12.115  (2026-12-02)
 - Search All: next stream when a pick does not play (kodi.log 2026-12-02
   09:11-09:14: Top Gun: Maverick, disc-image filter then All - Usenet #0,
