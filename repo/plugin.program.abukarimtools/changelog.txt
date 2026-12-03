@@ -1,3 +1,15 @@
+v4.12.123  (2026-12-03)
+- Lucent Player: the format flags row hides while a lower panel is open.
+  Video 2026-12-03 (Project Hail Mary): pressing down into chapters /
+  bookmarks (videobookmarks), cast and crew (1141) left the flags row
+  drawn across the posters. Includes_ABK_LucentPlayer.xml: the row
+  (ABK_LP_SPEEDFLAGS grouplist) gets a second visible -
+  ![Window.IsVisible(1140) | Window.IsVisible(1141) |
+  Window.IsVisible(videobookmarks)] - with the same fade out / in; the
+  generator tools/lucent_player/af3_layout.py writes it too. Comes back
+  when the panel closes. Shipped by the patcher (byte-compare), skin
+  reload on the next sweep.
+
 v4.12.122  (2026-12-02)
 - Android (Shield / Fire TV): no more "No usable temporary directory found
   in ['/tmp', '/var/tmp', '/usr/tmp', '/']". Friend's Shield log: Najd never

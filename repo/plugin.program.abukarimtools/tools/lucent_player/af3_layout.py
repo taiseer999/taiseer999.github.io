@@ -79,6 +79,13 @@ def main(path):
                 '![Window.IsVisible(1149) | Window.IsVisible(DialogSlider.xml)]')
     vis.tail = '  '
     vis.addnext(etree.Comment(' ABK_LP_SPEEDFLAGS: out of the way of the speed / offset ruler '))
+    # 4.12.123: hidden while a lower panel (chapters / bookmarks / cast / crew) is open
+    pvis = etree.Element('visible')
+    pvis.text = ('![Window.IsVisible(1140) | Window.IsVisible(1141) | '
+                 'Window.IsVisible(videobookmarks)]')
+    pvis.tail = '  '
+    flags.insert(flags.index(vis) + 2, pvis)
+    pvis.addnext(etree.Comment(' ABK_LP_PANELFLAGS: hidden while a lower panel is open '))
     for kind, start, end, ms in (('Hidden', '100', '0', '150'), ('Visible', '0', '100', '200')):
         anim = etree.Element('animation', effect='fade', start=start, end=end, time=ms)
         anim.text = kind
