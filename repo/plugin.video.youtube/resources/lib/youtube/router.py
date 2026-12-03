@@ -777,9 +777,18 @@ class Plugin(pages.Pages):
         li.addContextMenuItems(list(menu) + [_refresh_entry()])
         xbmcplugin.addDirectoryItem(self.handle, url, li, isFolder=folder)
 
+    def _opens_tv_interface(self):
+        """True when launching the add-on should open the TV interface instead of listing the main menu. Only the
+        add-on's own address counts: the fallback to the main menu (see dispatch) keeps its listing, and so does
+        a read from outside a media window (a widget or a skin's shortcut picker), which needs the items."""
+        return (self.route == '' and kodi.setting_bool('open_tv_on_launch')
+                and not self._browsed_from_outside())
+
     def root(self):
         kodi.Cache.prune()
         self._maybe_whos_watching()
+        if self._opens_tv_interface():
+            return self.tv_interface()
         entries, channels = self.menu_entries()
         for entry in entries:
             self._add_menu_entry(entry)
@@ -1500,6 +1509,7 @@ class Plugin(pages.Pages):
     def _play_videos(videos, position=0, watch_later=False):
         """Play (video_id, title, thumb) entries as Kodi's video playlist, from the one at `position`
         (watch_later: they are Watch later's, so watched ones can be taken off it)."""
+        videos = list(videos)
         playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
         playlist.clear()
         for video_id, title, thumb in videos:
@@ -1508,12 +1518,17 @@ class Plugin(pages.Pages):
             li.getVideoInfoTag().setTitle(title)
             li.setProperty('IsPlayable', 'true')
             playlist.add(url_for('play', v=video_id, wl=1 if watch_later else None), li)
+        if 0 <= position < len(videos):
+            playback.request_fullscreen(videos[position][0])
         xbmc.Player().play(playlist, startpos=position)
 
     def _apply_details(self, li, info):
         # Keep the description, so the video's plot in listings has it from now on.
         self.descriptions.remember_details(info)
         _set_details_tag(li.getVideoInfoTag(), info)
+        # The label too: played by its URL (a remote, JSON-RPC Player.Open), Kodi would otherwise name the
+        # item after the URL's last part, "play".
+        li.setLabel(info['title'])
         thumb = 'https://i.ytimg.com/vi/%s/maxresdefault.jpg' % info['video_id'] if info['video_id'] else info['thumb']
         self._set_art(li, {'thumb': info['thumb'] or thumb, 'icon': info['thumb'] or thumb,
                    'fanart': self._channel_fanart(info.get('channel_id')) or thumb})
