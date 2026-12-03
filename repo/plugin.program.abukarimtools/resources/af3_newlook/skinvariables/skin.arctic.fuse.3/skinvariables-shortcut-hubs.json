@@ -60,6 +60,16 @@
         "guid": "guid-4bf6c8f2"
     },
     {
+        "label": "$LOCALIZE[31639]",
+        "icon": "special://skin/extras/icons/earth-oceania.png",
+        "path": "",
+        "target": "",
+        "window": "1109",
+        "slot": "09",
+        "disabled": "",
+        "guid": "guid-cce76171"
+    },
+    {
         "label": "الإضافات",
         "icon": "special://skin/extras/icons/addon.png",
         "path": "",
@@ -68,16 +78,6 @@
         "slot": "08",
         "disabled": "",
         "guid": "guid-ac647ea7"
-    },
-    {
-        "label": "$LOCALIZE[31639]",
-        "icon": "special://skin/extras/icons/shapes.png",
-        "path": "",
-        "target": "",
-        "window": "1109",
-        "slot": "09",
-        "disabled": "True",
-        "guid": "guid-cce76171"
     },
     {
         "label": "يوتيوب",

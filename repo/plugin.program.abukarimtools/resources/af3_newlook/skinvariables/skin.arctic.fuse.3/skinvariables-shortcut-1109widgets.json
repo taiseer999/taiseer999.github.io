@@ -1,1 +1,60 @@
-[]
+[
+    {
+        "label": "Shahid  vip",
+        "icon": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.tmdbhelper.sync.mdblist%2f%2fresources%2ficons%2fmdblist%2fmdblist.png/",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=200632&list_name=Shahid++vip&plugin_category=Shahid++vip&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos",
+        "submenu": [],
+        "widgets": [],
+        "guid": "guid-53700a5a"
+    },
+    {
+        "label": "Arabic movies",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=153368&list_name=Arabic%20movies&plugin_category=Arabic%20movies",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fma.png/",
+        "target": "videos",
+        "guid": "guid-9364227f"
+    },
+    {
+        "label": "ArabicMovies",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=145160&list_name=ArabicMovies&plugin_category=ArabicMovies",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fma.png/",
+        "target": "videos",
+        "guid": "guid-a23816ae"
+    },
+    {
+        "label": "arabic",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=110084&list_name=arabic&plugin_category=arabic",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fma.png/",
+        "target": "videos",
+        "guid": "guid-b1033414"
+    },
+    {
+        "label": "Arabic Top Shows1",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=136092&list_name=Arabic%20Top%20Shows1&plugin_category=Arabic%20Top%20Shows1",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftva.png/",
+        "target": "videos",
+        "guid": "guid-52ccf48b"
+    },
+    {
+        "label": "good arabic series",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=174250&list_name=good%20arabic%20series&plugin_category=good%20arabic%20series",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftva.png/",
+        "target": "videos",
+        "guid": "guid-450a5fec"
+    },
+    {
+        "label": "Arabic series",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=150970&list_name=Arabic%20series&plugin_category=Arabic%20series",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftva.png/",
+        "target": "videos",
+        "guid": "guid-07cfa702"
+    },
+    {
+        "label": "Shahid  vip",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=200631&list_name=Shahid++vip&plugin_category=Shahid++vip&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "icon": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.tmdbhelper.sync.mdblist%2f%2fresources%2ficons%2fmdblist%2fmdblist.png/",
+        "target": "videos",
+        "guid": "guid-8c8e1755"
+    }
+]

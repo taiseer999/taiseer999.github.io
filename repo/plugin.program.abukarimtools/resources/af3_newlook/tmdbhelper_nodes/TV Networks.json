@@ -58,11 +58,6 @@
       "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=119"
     },
     {
-      "name": "Shahid VIP",
-      "icon": "special://skin/extras/icons/SHAHID.png",
-      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=1715"
-    },
-    {
       "name": "TOD",
       "icon": "special://skin/extras/icons/tod.png",
       "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=1750"

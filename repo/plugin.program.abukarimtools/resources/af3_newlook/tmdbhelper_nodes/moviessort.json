@@ -38,11 +38,6 @@
       "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=147571&list_name=Latest%20FHD%20REMUX%20Releases&plugin_category=Latest%20FHD%20REMUX%20Releases"
     },
     {
-      "name": "D.Atmos DTS:X",
-      "icon": "special://skin/extras/icons/dd.png",
-      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Dolby%20Atmos%20and%20DTS%3aX&list_slug=dolby-atmos-and-dts-x&plugin_category=Dolby%20Atmos%20and%20DTS%3aX&tmdb_type=both&user_slug=1nd1ana"
-    },
-    {
       "name": "The 100 Best Dolby Atmos Movies",
       "icon": "special://skin/extras/icons/dd.png",
       "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=210267&list_name=The%20100%20Best%20Dolby%20Atmos%20Movies&plugin_category=The%20100%20Best%20Dolby%20Atmos%20Movies"
@@ -101,11 +96,6 @@
       "name": "Great Movies",
       "icon": "special://skin/extras/icons/unkownmovies.png",
       "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Great%20Movies%20You%20May%20Have%20Never%20Heard%20Of&list_slug=great-movies-you-may-have-never-heard-of&plugin_category=Great%20Movies%20You%20May%20Have%20Never%20Heard%20Of&tmdb_type=both&user_slug=_aenema"
-    },
-    {
-      "name": "Psychological Thrillers",
-      "icon": "special://skin/extras/icons/Thriller.png",
-      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=121077&list_name=Psychological%20Thrillers&plugin_category=Psychological%20Thrillers"
     },
     {
       "name": "Popular 2000s Movies",

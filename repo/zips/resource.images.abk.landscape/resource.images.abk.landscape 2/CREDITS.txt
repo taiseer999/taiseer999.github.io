@@ -1,0 +1,11 @@
+AB Landscape Icons (resource.images.abk.landscape)
+
+Genre and streaming-service cards (Action, Adventure, Animation, Anime, Comedy, Crime,
+Documentary, Drama, Family, Fantasy, History, Horror, Mystery, Romance, Science Fiction,
+Superhero, Thriller, War, Western, Aptv, disney, hbo, hulu, netflix1, paramount, prime,
+kdramaw, pea): Fusion Starter Kit community packs, github.com/itsrenoria/fusion-starter-kit
+(genres/wide/dannyrutledge, streaming/wide/rdnoni/color). Credit belongs to the original creators.
+
+Cards built from the square icons_color set: ABUKARIM.
+Other cards (4k, awardbp, boxsets1, kdrama, kmovies, new, oscars and any replaced by hand):
+artwork chosen by ABUKARIM; rights remain with their owners.

@@ -1,3 +1,11 @@
+v4.12.131  (2026-12-03)
+- AF3 New Look: shipped files refreshed from the user's box.
+  tmdbhelper_nodes: Movies Networks, TV Networks, movies section,
+  moviessort, my movies changed; shahid.json added; list2-5.json kept
+  (the new 1101submenu and movies section still open them).
+  skinvariables/skin.arctic.fuse.3: 1101widgets, 1102widgets,
+  1109widgets, hubs changed; 1109submenu added (19 files).
+
 v4.12.130  (2026-12-03)
 - BetterPOV question: a stray key no longer answers it. kodi.log 07:57
   (Mac): DialogConfirm.xml loaded at 07:57:04.118, "declined" logged at
