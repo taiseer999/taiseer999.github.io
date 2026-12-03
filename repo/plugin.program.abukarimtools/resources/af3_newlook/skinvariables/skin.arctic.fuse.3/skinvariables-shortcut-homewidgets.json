@@ -15,7 +15,7 @@
         "icon": "special://home/addons/plugin.video.themoviedb.helper/resources/icons/themoviedb/default.png",
         "target": "videos",
         "guid": "guid-fa755c53",
-        "widget_style": "Square"
+        "widget_style": "Landscape"
     },
     {
         "label": "Stacked Folder",
@@ -56,7 +56,7 @@
         "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
         "target": "videos",
         "guid": "guid-ee901122",
-        "widget_style": "Square"
+        "widget_style": "Landscape"
     },
     {
         "label": "Stacked Folder",

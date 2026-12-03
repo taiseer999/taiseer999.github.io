@@ -21,7 +21,7 @@
         "icon": "image://%2fstorage%2f.kodi%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
         "target": "videos",
         "guid": "guid-8febf260",
-        "widget_style": "Square"
+        "widget_style": "Landscape"
     },
     {
         "label": "Stacked Folder",
@@ -29,7 +29,7 @@
         "icon": "special://skin/extras/icons/list-ol.png",
         "target": "",
         "guid": "guid-123096f8",
-        "widget_style": "Square"
+        "widget_style": "Landscape"
     },
     {
         "label": "tv genres",

@@ -1,3 +1,7 @@
+v4.12.132  (2026-12-03)
+- AF3 New Look: skinvariables menus refreshed again (1101widgets,
+  1102widgets, homewidgets, hubs).
+
 v4.12.131  (2026-12-03)
 - AF3 New Look: shipped files refreshed from the user's box.
   tmdbhelper_nodes: Movies Networks, TV Networks, movies section,
