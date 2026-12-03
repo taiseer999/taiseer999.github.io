@@ -525,6 +525,15 @@ def _run(monitor):
 
 def start(monitor):
     """Called once by the AB Tools service. Idles while Seek Preview is off."""
+    # 4.12.134: not on Android. Kodi there cannot start a program such as
+    # ffmpeg (Android blocks running files an app writes), so there is
+    # nothing to do. kodi.log 2026-12-03 (NVIDIA Shield): a build restored
+    # from CoreELEC brought seek_preview.json (on) and tools.ffmpeg-tools,
+    # and every boot logged "install FFmpeg Tools", which cannot help there.
+    if xbmc.getCondVisibility('System.Platform.Android'):
+        if load_config()['enabled']:
+            _log('not available on Android (Kodi cannot run ffmpeg there) - engine not started')
+        return
     th = _WORKER['thread']
     if th is not None and th.is_alive():
         return

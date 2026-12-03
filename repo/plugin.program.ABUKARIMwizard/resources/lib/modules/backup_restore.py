@@ -11,7 +11,8 @@ from .addonvar import (home, addon_profile, addon_path, setting,
 from .utils import add_dir
 
 p = Path(home)
-backup_path = Path(translatePath(setting('backupfolder')))
+# 4.2.13: an empty setting gave Path('.') - fall back to the default folder
+backup_path = Path(translatePath(setting('backupfolder') or 'special://home/backups'))
 backups = p / 'backups'
 addons = p / 'addons'
 media = p / 'media'
@@ -120,7 +121,15 @@ def reset_backup_folder():
     xbmcgui.Dialog().ok('Backup Folder', 'Backup Folder Location\nSet to Default')
 
 def restore_menu():
-    build_backups = ([x for x in backup_path.iterdir() if x.is_file() and str(x).endswith('.zip')])
+    # 4.2.13: the folder does not exist until the first backup (log 2026-12-03,
+    # NVIDIA Shield: FileNotFoundError on .kodi/backups) - say it is empty instead
+    try:
+        build_backups = sorted(x for x in backup_path.iterdir() if x.is_file() and x.suffix.lower() == '.zip')
+    except OSError:
+        build_backups = []
+    if not build_backups:
+        xbmcgui.Dialog().notification(addon_name, local_string(30365), addon_icon, 4000)  # Backup folder is empty
+        return
     for build in build_backups:
         add_dir(str(build.stem), str(build), 15, addon_icon, addon_fanart, str(build.name), isFolder=False)
 

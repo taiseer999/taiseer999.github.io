@@ -1,3 +1,15 @@
+v4.12.134  (2026-12-03)
+- Seek Preview on Android: not started, and shown off in the menu.
+  kodi.log 2026-12-03 (NVIDIA Shield, 4.12.130): a build restored from
+  CoreELEC carried seek_preview.json (on) and tools.ffmpeg-tools, so every
+  boot started the engine and logged "ffmpeg: none found (install FFmpeg
+  Tools)". On Android Kodi cannot start a program it wrote to storage
+  (app-data files are not executable for apps targeting API 29+), so no
+  ffmpeg can run there whatever is installed; the toggle already refused
+  to turn it on (string 30046). The engine now returns at start on Android
+  (one log line if the saved setting is on), and menu_model reports the
+  toggle off there.
+
 v4.12.133  (2026-12-03)
 - AF3 New Look: TMDb Helper nodes Movies Networks and TV Networks
   refreshed (list2-5.json still kept - menus open them).

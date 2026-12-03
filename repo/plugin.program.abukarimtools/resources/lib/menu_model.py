@@ -238,7 +238,9 @@ def switch_state(mode):
             return af3_defaultosd_toggle.default_osd_on()
         if mode == 'seek_preview':
             from resources.lib.seek_preview import engine as _sp
-            return bool(_sp.load_config()['enabled'])
+            # 4.12.134: shown off on Android - it cannot run there
+            return (bool(_sp.load_config()['enabled'])
+                    and not xbmc.getCondVisibility('System.Platform.Android'))
         if mode == 'af3_lucentplayer':
             from resources.lib import af3_lucentplayer_toggle
             return af3_lucentplayer_toggle.player_on()

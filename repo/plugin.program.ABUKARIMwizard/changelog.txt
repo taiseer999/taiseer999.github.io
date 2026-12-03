@@ -1,3 +1,10 @@
+v4.2.13
+- Restore Build: no error when there is no backup yet. kodi.log 2026-12-03
+  14:47:48 (NVIDIA Shield): restore_menu() listed .kodi/backups before the
+  first backup had made it -> FileNotFoundError. An empty or missing folder
+  now shows "Backup folder is empty" (string 30365). An empty Backup Folder
+  setting falls back to special://home/backups (it was Path('.')).
+
 v4.2.12
 - Patch GUI (Options 1 and 2): the log now says how many files the patch
   really changed, how many were identical and lists the changed ones
