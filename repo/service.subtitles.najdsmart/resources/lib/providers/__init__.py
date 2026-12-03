@@ -71,17 +71,83 @@ def episode_fit(item, video):
     return ''
 
 
+# words of a release name that say nothing about its timing (picture size, codec, audio,
+# HDR): 1080p and 2160p of the same WEB release share one timeline
+_NO_TIMING = set('''
+360p 480p 540p 576p 720p 1080p 1080i 2160p 4320p 4k 8k uhd hd sd fhd
+x264 x265 h264 h265 hevc avc av1 vp9 xvid divx 8bit 10bit 12bit hdr hdr10 hdr10plus hdr10p dv dovi sdr hlg
+aac aac2 ac3 eac3 dd dd2 dd5 ddp ddp2 ddp5 ddpa5 dts dtshd dts-hd ma truehd atmos flac opus mp3 lpcm
+1 0 2 5 7 51 71 20 ch 6ch 8ch dual multi multisub subs sub ar ara arabic en eng english mkv mp4 srt
+'''.split())
+_WEB = {'web', 'webdl', 'webrip', 'amzn', 'nf', 'dsnp', 'atvp', 'hmax', 'max', 'hulu', 'pcok', 'pmtp',
+        'ma', 'stan', 'cr', 'it', 'itunes', 'ip', 'dcu', 'roku', 'sho', 'shout', 'bcore'}
+_PLATFORMS = {'amzn', 'nf', 'dsnp', 'atvp', 'hmax', 'max', 'hulu', 'pcok', 'pmtp', 'stan', 'itunes', 'sho'}
+_BLURAY = {'bluray', 'blu', 'bdrip', 'brrip', 'bdremux', 'remux', 'bd', 'bdmv', 'bd25', 'bd50', 'uhdbd'}
+_DVD = {'dvdrip', 'dvd', 'dvd5', 'dvd9', 'dvdscr'}
+_TV = {'hdtv', 'pdtv', 'sdtv', 'tvrip', 'dsr', 'dsrip', 'satrip'}
+_CAM = {'cam', 'camrip', 'hdcam', 'ts', 'hdts', 'telesync', 'tc', 'telecine', 'scr', 'screener', 'hdtc'}
+
+
+def _source(tokens):
+    """'web' / 'bluray' / 'dvd' / 'tv' / 'cam' / '' — the kind of copy, which decides the timeline."""
+    t = set(tokens)
+    if t & _CAM:
+        return 'cam'
+    if t & _BLURAY:
+        return 'bluray'
+    if t & {'web', 'webdl', 'webrip'} or ({'web', 'dl'} <= t) or (t & _PLATFORMS):
+        return 'web'
+    if t & _DVD:
+        return 'dvd'
+    if t & _TV:
+        return 'tv'
+    return ''
+
+
+def _group(name):
+    """Release group: the last '-NAME' of a release name (FLUX, NTb, Kitsune...)."""
+    import os
+    base = os.path.splitext(os.path.basename(name or ''))[0]
+    base = re.sub(r'\[[^\]]*\]$', '', base).strip()
+    m = re.search(r'-([A-Za-z0-9]{2,15})$', base)
+    g = m.group(1).lower() if m else ''
+    return '' if g in ('dl', 'rip', 'ar', 'ara', 'arabic', 'en', 'eng') else g
+
+
 def score(item, video):
     s = 0.0
     if item.get('hash_match'):
         s += 100
-    vt = release_tokens(video.get('filename'))
+    vname = video.get('release') or video.get('filename') or ''
+    vt_all = release_tokens(vname)
+    vt = vt_all - _NO_TIMING
+    v_src, v_grp = _source(vt_all) or video.get('src_hint', ''), _group(vname)
+    v_plat = vt_all & _PLATFORMS
     best = 0.0
+    kind = None
     for rel in item.get('releases') or [item.get('release', '')]:
-        st = release_tokens(rel)
+        st_all = release_tokens(rel)
+        st = st_all - _NO_TIMING
         if vt and st:
             best = max(best, len(vt & st) / float(len(vt | st)))
-    s += best * 50
+        # same kind of copy = same timeline (WEB with WEB, BluRay with BluRay)
+        k = 0.0
+        r_src = _source(st_all)
+        if v_src and r_src:
+            if r_src == v_src:
+                k += 20
+                if v_plat and (st_all & v_plat):
+                    k += 8           # the same streaming service
+            else:
+                k -= 10
+        if v_grp and _group(rel) == v_grp:
+            k += 12                  # the same release group
+        if r_src == 'cam' and v_src != 'cam':
+            k -= 60                  # a copy filmed in a cinema: last resort only
+        kind = k if kind is None else max(kind, k)     # the best-fitting name of the item counts
+    s += best * 50 + (kind or 0.0)
+    if item.get('provider') == 'subsource':
+        s += 3                       # Arab translators are most active there: wins a tie
     # Piers edition: a subtitle made for another cut (Director's Cut vs Theatrical...) has
     # another timeline; prefer the same cut as the video, and never call it a release match
     try:
@@ -133,6 +199,11 @@ def search_all(video, langs, enabled=None):
         except Exception as e:
             LAST['failed'] += 1
             log('%s search failed: %s' % (name, e))
+    try:
+        from ..media import release_info
+        release_info(video)          # which copy is playing (BluRay / WEB), also for random links
+    except Exception as e:
+        log('release info: %s' % e)
     kept, dropped = [], 0
     for it in results:
         it['fit'] = episode_fit(it, video)
@@ -146,17 +217,22 @@ def search_all(video, langs, enabled=None):
     if dropped:
         log('dropped %d results for other episodes/seasons' % dropped)
     results = kept
-    if not (video.get('imdb') or video.get('show_imdb')):
-        # searched by name only: 'Prisoner 951' must not take 'Prison Break', nor
-        # 'Ripper Street S05' take 'Stargate SG-1 S05'
-        words = title_words(video.get('tvshow') or video.get('title') or '')
-        # only Latin titles: an Arabic title would never appear in the release names
-        if words and all(re.match(r'^[a-z0-9]+$', w) for w in words):
+    words = title_words(video.get('tvshow') or video.get('title') or '')
+    # only Latin titles: an Arabic title would never appear in the release names
+    if words and all(re.match(r'^[a-z0-9]+$', w) for w in words):
+        if not (video.get('imdb') or video.get('show_imdb')):
+            # searched by name only: 'Prisoner 951' must not take 'Prison Break', nor
+            # 'Ripper Street S05' take 'Stargate SG-1 S05'
             fit = [it for it in results if names_have(it, words)]
-            if len(fit) < len(results):
-                log('dropped %d results for another title (wanted: %s)'
-                    % (len(results) - len(fit), ' '.join(words)))
-            results = fit
+        else:
+            # searched by id, but a site can still answer with a look-alike title
+            # ('The West Wing' for 'How the West Was Won'): drop a result only when its
+            # name clearly carries another title
+            fit = [it for it in results if not other_title(it, words)]
+        if len(fit) < len(results):
+            log('dropped %d results for another title (wanted: %s)'
+                % (len(results) - len(fit), ' '.join(words)))
+        results = fit
     results.sort(key=lambda x: -x['score'])
     return results
 
@@ -180,6 +256,33 @@ def names_have(it, words):
         if toks and all(w in toks for w in words):
             return True
     return False
+
+
+def _title_part(name):
+    """The words before the season/episode or the year of a release name ('' if none)."""
+    toks = _norm(name)
+    out = []
+    for t in toks:
+        if re.match(r'^s\d{1,2}(e\d{1,3})?$', t) or re.match(r'^(19|20)\d{2}$', t) or \
+                re.match(r'^\d{3,4}p$', t) or t in ('season', 'complete'):
+            break
+        out.append(t)
+    return [t for t in out if t not in _STOP]
+
+
+def other_title(it, words):
+    """True when every Latin name of the result starts with a title that is not this one."""
+    if it.get('provider') == 'najdindex' or it.get('hash_match'):
+        return False
+    names = [n for n in (list(it.get('releases') or []) + [it.get('release') or ''])
+             if n and re.search(r'[A-Za-z]{3}', n)]
+    if not names:
+        return False
+    for n in names:
+        tp = _title_part(n)
+        if not tp or all(t in words for t in tp) or ''.join(tp) in ''.join(words):
+            return False         # no title in it, or this title (shortened, or 'Mob.Land'): keep
+    return True
 
 
 NAMES = {'najdindex': 'فهرس نجد', 'subdl': 'SubDL', 'subsource': 'SubSource', 'opensubtitles': 'OpenSubtitles'}
@@ -246,3 +349,19 @@ def download(item):
             _note_limit(prov, t)
             raise DailyLimit('%s: نفد حد التنزيل المجاني اليوم' % NAMES.get(prov, prov))
         raise
+
+
+def same_kind(item, video):
+    """The subtitle was made for the same kind of copy as the video (BluRay with BluRay,
+    WEB with WEB): its timing already fits, nothing needs checking on the sound."""
+    try:
+        from ..media import release_info
+        _rel, v_src = release_info(video)
+    except Exception:
+        return False
+    if not v_src:
+        return False
+    for rel in item.get('releases') or [item.get('release', '')]:
+        if rel and _source(release_tokens(rel)) == v_src:
+            return True
+    return False

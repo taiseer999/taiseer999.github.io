@@ -196,8 +196,35 @@ def _arabic_punctuation(line):
     return line.strip()
 
 
+# words that describe a sound or an action (hearing-impaired notes), never a name
+_HI_WORDS = set('''
+موسيقى موسيقي ضحك يضحك تضحك يضحكون ضحكات صراخ يصرخ تصرخ يصرخون تنهد يتنهد تتنهد بكاء يبكي تبكي
+همس يهمس تهمس طرق يطرق رنين يرن تصفيق يصفقون تصفق لهاث يلهث تلهث سعال يسعل تسعل صوت أصوات
+انفجار طلقات إطلاق نار صفير يصفر هاتف باب يغني تغني غناء غمغمة يغمغم تغمغم يتأوه تتأوه أنين
+بالإنجليزية بالفرنسية بالإسبانية بالألمانية بالغيلية بالروسية بالعربية بلغة تتابع يتابع
+'''.split())
+
+
+def _hi_or_name(m):
+    """Arabic subtitles put character and place names in round brackets inside the
+    sentence: «أنا آسف يا (مورتاغ)». Those stay; sound notes like «(يضحك)» and anything in
+    square brackets go."""
+    whole = m.group(0)
+    if whole[0] != '(' and whole[0] != '（':
+        return ''
+    inner = whole[1:-1].strip()
+    words = inner.split()
+    line_before = m.string[:m.start()].rsplit('\n', 1)[-1].strip(' -')
+    if (line_before and 1 <= len(words) <= 3 and len(inner) <= 25
+            and re.match(r'^[\u0600-\u06FFA-Za-z\'\- .]+$', inner)
+            and not any(w.strip('.') in _HI_WORDS for w in words)):
+        return whole
+    return ''
+
+
 def _strip_hi(text):
-    text = re.sub(r'[\[\(（][^\]\)）]{1,60}[\]\)）]', '', text)
+    text = re.sub(r'[\[\(（][^\]\)）]{1,60}[\]\)）]', _hi_or_name, text)
+    text = re.sub(r'^(\s*-?\s*):\s*', r'\1', text, flags=re.M)   # a removed speaker label's colon
     text = re.sub(r'♪+[^♪\n]*♪+|^\s*♪.*$', '', text, flags=re.M)
     text = re.sub(r'^\s*(?:-\s*)?[A-Z][A-Z .\'-]{1,25}:\s*', lambda m: '- ' if m.group(0).lstrip().startswith('-') else '', text, flags=re.M)
     text = re.sub(r'^\s*(?:-\s*)?[؀-ۿ]{2,15}(?: [؀-ۿ]{2,15})?\s*:\s+', '', text, flags=re.M)

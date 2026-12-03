@@ -336,6 +336,60 @@ def _run_ffmpeg_once(ffmpeg, src, args, start, dur, track, timeout, abort, pre):
     return data
 
 
+_PROBE = {}
+
+
+def probe(ffmpeg, src, args, timeout=45):
+    """One short header read: {'chapters': [(start_ms, end_ms)], 'title': the file's own title
+    tag (often the release name), 'audio': the first audio codec ('dts (DTS-HD MA)', 'eac3'...)}.
+    Empty values when it can't be read."""
+    if src in _PROBE:
+        return _PROBE[src]
+    info = {'chapters': [], 'title': '', 'audio': ''}
+    if not ffmpeg or ffmpeg == MF:
+        return info
+    cmd = [ffmpeg, '-nostdin', '-hide_banner'] + list(args) + ['-i', src]
+    kw = {}
+    if sys.platform.startswith('win'):
+        kw['creationflags'] = 0x08000000  # CREATE_NO_WINDOW
+    try:
+        import tempfile
+        errf = tempfile.TemporaryFile()
+        try:
+            proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=errf, **kw)
+            try:
+                proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+            errf.seek(0)
+            text = errf.read()[:200000].decode('utf-8', 'replace')
+        finally:
+            errf.close()
+        out = []
+        for m in re.finditer(r'Chapter #\d+[:.]\d+: start (-?[\d.]+), end ([\d.]+)', text):
+            a, b = int(float(m.group(1)) * 1000), int(float(m.group(2)) * 1000)
+            if b > a >= 0:
+                out.append((a, b))
+        info['chapters'] = sorted(out)
+        head = text.split('Stream #', 1)[0]
+        m = re.search(r'(?m)^\s{2,6}title\s*:\s*(.+?)\s*$', head)
+        if m:
+            info['title'] = m.group(1)[:200]
+        m = re.search(r'Stream #\d+:\d+[^:]*: Audio: ([^,\n]+)', text)
+        if m:
+            info['audio'] = m.group(1).strip()[:60]
+    except Exception:
+        pass
+    _PROBE[src] = info
+    return info
+
+
+def chapters(ffmpeg, src, args, timeout=45):
+    """The video's chapters [(start_ms, end_ms)] from its header, or []."""
+    return probe(ffmpeg, src, args, timeout)['chapters']
+
+
 CLIP_FORMATS = [  # (ffmpeg output args, mime) — first one that works is used
     (['-ar', '16000', '-c:a', 'libmp3lame', '-b:a', '32k', '-f', 'mp3'], 'audio/mp3'),
     (['-ar', '16000', '-c:a', 'aac', '-b:a', '40k', '-f', 'adts'], 'audio/aac'),

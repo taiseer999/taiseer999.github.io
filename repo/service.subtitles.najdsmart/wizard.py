@@ -201,6 +201,26 @@ def _subtitle_files_summary():
 
 def report():
     """Collect this add-on's log lines (keys/links hidden) into a file on the Desktop."""
+    import xbmcvfs
+    text = build_report_text()
+    desk = os.path.join(os.environ.get('USERPROFILE', os.path.expanduser('~')), 'Desktop')
+    if not os.path.isdir(desk):
+        desk = xbmcvfs.translatePath('special://profile')   # CoreELEC/LibreELEC: \\<box>\Userdata
+    out = os.path.join(desk, 'najd-report.txt')
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(text)
+    try:
+        from resources.lib import sharereport
+        if sharereport.share(text, out):
+            return
+    except Exception as e:
+        log('report QR failed: %s' % e)
+    DLG.ok(ADDON_NAME, 'أُنشئ التقرير ✓ (بلا مفاتيح أو روابط)\n[B]%s[/B]\n'
+                       'أرسل هذا الملف في المحادثة.' % out)
+
+
+def build_report_text():
+    """The report text (keys and links hidden): the same one the problem report sends."""
     import re
     import time
     import xbmcvfs
@@ -272,21 +292,7 @@ def report():
             tail = ['', '==== sync data (for replay) ====', b, '==== end sync data ====']
     except Exception as e:
         head.append('trace failed: %s' % e)
-    text = '\n'.join(head + lines[-4500:] + tail)
-    desk = os.path.join(os.environ.get('USERPROFILE', os.path.expanduser('~')), 'Desktop')
-    if not os.path.isdir(desk):
-        desk = xbmcvfs.translatePath('special://profile')   # CoreELEC/LibreELEC: \\<box>\Userdata
-    out = os.path.join(desk, 'najd-report.txt')
-    with open(out, 'w', encoding='utf-8') as f:
-        f.write(text)
-    try:
-        from resources.lib import sharereport
-        if sharereport.share(text, out):
-            return
-    except Exception as e:
-        log('report QR failed: %s' % e)
-    DLG.ok(ADDON_NAME, 'أُنشئ التقرير ✓ (بلا مفاتيح أو روابط)\n[B]%s[/B]\n'
-                       'أرسل هذا الملف في المحادثة.' % out)
+    return '\n'.join(head + lines[-4500:] + tail)
 
 
 def menu():

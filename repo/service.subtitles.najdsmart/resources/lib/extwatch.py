@@ -213,6 +213,55 @@ def najd_own(st, video_path):
     return False
 
 
+def _norm_digest(path):
+    """Content fingerprint that ignores the BOM and line endings (Kodi's copy of a file)."""
+    try:
+        if os.path.isfile(path):
+            with open(path, 'rb') as f:
+                data = f.read()
+        else:
+            with xbmcvfs.File(path) as f:
+                data = f.readBytes()
+    except Exception:
+        return ''
+    data = bytes(data)
+    if data.startswith(b'\xef\xbb\xbf'):
+        data = data[3:]
+    data = data.replace(b'\r\n', b'\n').strip()
+    return hashlib.sha1(data).hexdigest() if data else ''
+
+
+_OWN_CACHE = {}
+
+
+def najd_copy(path):
+    """Is this file (e.g. Kodi's TempSubtitle.ar.srt) a copy of one of Najd's own subtitles?
+    When Najd hands a subtitle to Kodi from its subtitle list, Kodi copies it to its temp
+    folder under another name; the name tells nothing, the content does."""
+    want = _norm_digest(path)
+    if not want:
+        return False
+    since = time.time() - 2 * 86400
+    for root, _dirs, files in os.walk(PROFILE):
+        for f in files:
+            if not f.lower().endswith(SUB_EXTS):
+                continue
+            full = os.path.join(root, f)
+            try:
+                mt = os.path.getmtime(full)
+            except OSError:
+                continue
+            if mt < since:
+                continue
+            key = (full, mt)
+            d = _OWN_CACHE.get(key)
+            if d is None:
+                d = _OWN_CACHE[key] = _norm_digest(full)
+            if d == want:
+                return True
+    return False
+
+
 def _digest(path):
     try:
         if os.path.isfile(path):
@@ -275,6 +324,12 @@ def watch(player, video_path, started):
         if not digest or digest in done:
             continue
         done.add(digest)
+        if najd_copy(path):
+            # Kodi's copy of a subtitle Najd itself made (e.g. part 1 of a translation that
+            # is still going on): leave it alone, or the background work is stopped
+            log('external sync: %s is Najd\'s own subtitle - left alone' % path)
+            stable = 9
+            continue
         stable = 9          # handled: no second try on this subtitle
         log('external sync: %s' % path)
         try:

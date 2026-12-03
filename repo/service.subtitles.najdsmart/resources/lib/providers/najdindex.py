@@ -25,11 +25,23 @@ def _h():
 
 
 def available():
+    """One switch for the whole index: on = receive and share, off = neither."""
+    if setting('share_index', 'true') == 'false':
+        # before 2.9.7.14 sharing had its own switch; whoever turned it off now has the index off
+        try:
+            import xbmcaddon
+            a = xbmcaddon.Addon('service.subtitles.najdsmart')
+            a.setSetting('use_index', 'false')
+            a.setSetting('share_index', 'true')
+        except Exception:
+            pass
+        return False
     return setting('use_index', 'true') == 'true'
 
 
 def sharing():
-    return setting('share_index', 'true') == 'true'
+    """Sharing follows the index switch: whoever receives from the index also shares."""
+    return available()
 
 
 def _int(x):
@@ -173,3 +185,31 @@ def share(video, cues, source='ai'):
         t.start()
     except Exception as e:
         log('index: share skipped: %s' % e)
+
+
+REPORT_MAX = 550 * 1024
+
+
+def send_report(video, text, verdict='', note='', count=1):
+    """A viewer's report on how the subtitles did → the Najd channel as a file with #تقرير.
+    It is not a subtitle and is not kept in the index. → True when it arrived."""
+    import xbmcaddon
+    raw = text.encode('utf-8')
+    if len(raw) > REPORT_MAX:
+        # keep the head (summary, last episodes) and the newest log lines
+        head, cut = raw[:REPORT_MAX // 2], raw[-(REPORT_MAX // 2):]
+        text = head.decode('utf-8', 'ignore') + '\n…(اختُصر)…\n' + cut.decode('utf-8', 'ignore')
+    ver = xbmcaddon.Addon('service.subtitles.najdsmart').getAddonInfo('version')
+    title = (video.get('tvshow') or video.get('title') or video.get('filename') or '').strip()
+    if title.startswith('tmdb:'):
+        title = (video.get('title') or title).strip()
+    body = {'title': title[:120], 'season': _int(video.get('season')), 'episode': _int(video.get('episode')),
+            'version': ver, 'verdict': verdict, 'note': (note or '')[:400], 'count': int(count),
+            'text': text}
+    hdr = dict(_h(), **{'X-Najd-Version': ver})
+    try:
+        res = http(BASE + '/v1/report', json_body=body, headers=hdr, timeout=40, retries=1)
+        return bool(res and res.get('ok'))
+    except Exception as e:
+        log('report not sent: %s' % e)
+        return False

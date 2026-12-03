@@ -101,25 +101,92 @@ class Player(xbmc.Player):
 
     def _after(self, ended):
         fb, self.fb = getattr(self, 'fb', None), None
-        if not fb or not setting_bool('ask_timing', True):
+        if not fb:
             return
         if not ended and (not fb.get('total') or fb.get('pos', 0) < 0.6 * fb['total']):
             return
-        threading.Thread(target=self._ask_timing, args=(fb['video'],), daemon=True).start()
+        threading.Thread(target=self._after_episode, args=(fb,), daemon=True).start()
+
+    def _after_episode(self, fb):
+        ans = None
+        if setting_bool('ask_timing', True):
+            ans = self._ask_timing(fb['video'])
+        try:
+            self._maybe_report(fb, ans)
+        except Exception as e:
+            log('report question failed: %s' % e)
+
+    def _maybe_report(self, fb, ans):
+        """Every few episodes (the viewer's choice, 1 to 6): offer to send a report on how the
+        subtitles did. 30 minutes or more = one episode; shorter videos count by their length,
+        so 3 = three episodes or three hours of short videos."""
+        from resources.lib.common import PROFILE, setting_int
+        if not setting_bool('ask_report', True):
+            return
+        video = fb['video']
+        total = float(fb.get('total') or video.get('duration') or 0)
+        if total < 120:
+            return
+        path = os.path.join(PROFILE, 'report_count.json')
+        try:
+            with open(path, encoding='utf-8') as f:
+                st = json.load(f)
+        except (OSError, ValueError):
+            st = {}
+        units = float(st.get('units') or 0) + (1.0 if total >= 1800 else total / 3600.0)
+        eps = int(st.get('eps') or 0) + 1
+        every = min(6, max(1, setting_int('report_every', 3)))
+
+        def save(u, n):
+            try:
+                with open(path, 'w', encoding='utf-8') as f:
+                    json.dump({'units': round(u, 3), 'eps': n}, f)
+            except OSError:
+                pass
+        if units + 1e-6 < every:
+            save(units, eps)
+            return
+        if MONITOR[0].waitForAbort(2) or self.isPlayingVideo():
+            save(units, eps)                 # the next episode started: ask after it instead
+            return
+        opts = ['أرسل: الترجمة ممتازة', 'أرسل: فيها مشكلة (مع ملاحظة)', 'ليس الآن']
+        head = 'ترجمة نجد — هل تريد إرسال تقرير عن أداء الترجمة%s؟' % (
+            ' في آخر %d حلقات' % eps if eps > 1 else '')
+        k = xbmcgui.Dialog().select(head, opts, autoclose=30000)
+        save(0, 0)                           # asked: counting starts again
+        if k not in (0, 1):
+            return
+        note = ''
+        if k == 1:
+            note = xbmcgui.Dialog().input('اكتب المشكلة باختصار (اختياري)') or ''
+        verdict = 'good' if k == 0 else 'bad'
+        if ans and ans not in ('ok', 'skip') and verdict == 'good':
+            verdict = ''
+        notify('جارٍ إرسال التقرير...', seconds=2)
+        import wizard
+        text = wizard.build_report_text()
+        if note:
+            text = 'وصف المشكلة:\n%s\n\n==== التقرير ====\n%s' % (note, text)
+        from resources.lib.providers import najdindex
+        if najdindex.send_report(video, text, verdict=verdict, note=note, count=eps):
+            notify('وصل التقرير ✓ شكراً لك', seconds=4)
+        else:
+            notify('تعذّر إرسال التقرير، سيُطلب لاحقاً', seconds=4)
+            save(every, eps)                 # ask again after the next episode
 
     def _ask_timing(self, video):
         try:
             from resources.lib import trace
             if not trace.has_sync(video):
-                return
+                return None
             if MONITOR[0].waitForAbort(3) or self.isPlayingVideo():
-                return          # next episode already started: don't interrupt
+                return None     # next episode already started: don't interrupt
             opts = ['مضبوط', 'تظهر قبل الكلام (متقدمة)', 'تظهر بعد الكلام (متأخرة)',
                     'جزء منها فقط غير مضبوط', 'لم أنتبه']
             codes = ['ok', 'early', 'late', 'part', 'skip']
             k = xbmcgui.Dialog().select('ترجمة نجد — كيف كان توقيت الترجمة؟', opts, autoclose=25000)
             if k < 0:
-                return
+                return None
             ans = codes[k]
             if ans == 'part':
                 w = xbmcgui.Dialog().select('أين تقريباً؟', ['البداية', 'المنتصف', 'النهاية', 'لا أدري'],
@@ -128,8 +195,10 @@ class Player(xbmc.Player):
             trace.feedback(video, ans)
             if ans != 'skip':
                 notify('شكراً، حُفظ في التقرير ✓', seconds=3)
+            return ans
         except Exception as e:
             log('timing question failed: %s' % e)
+        return None
 
     def onAVStarted(self):
         set_status('')
@@ -234,7 +303,7 @@ class Player(xbmc.Player):
                 return
             set_status('عُثر على ترجمة، جارٍ تجهيزها...')
             notify('عُثر على ترجمة، جارٍ التجهيز...', seconds=3)
-            for item in results[:3]:
+            for item in results[:5]:          # a broken or failed download: take the next one
                 try:
                     sub_path, summary = pipeline.process(item, video)
                 except Exception as e:

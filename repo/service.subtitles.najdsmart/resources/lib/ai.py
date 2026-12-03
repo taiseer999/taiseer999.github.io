@@ -3,6 +3,7 @@
 import concurrent.futures
 import hashlib
 import json
+import re
 
 from .common import http, log, cache_get, cache_put, setting, HttpError
 from . import arabic
@@ -19,7 +20,9 @@ SYSTEM_PROMPT = (
     'قواعد صارمة: لا تغير المعنى، لا تضف معلومات أو شرحاً، لا تدمج الأسطر ولا تقسمها، '
     'حافظ على نفس عدد الأسطر ونفس الأرقام، أبقِ رمز " | " كما هو لأنه فاصل سطر داخل نفس الترجمة، '
     'أبقِ وسوم <i> و <b> كما هي، أبقِ الأسماء والأرقام كما هي، واجعل الطول قريباً من الأصل. '
-    'إذا كان السطر سليماً أعده كما هو حرفياً.\n'
+    'أسماء الشخصيات والأماكن ممنوع حذفها أو تغييرها أو استبدالها بكلمة مثل «فلان» أو بضمير، '
+    'والكلمة التي بين قوسين داخل الجملة مثل (كيفن) أو (مورتاغ) أو (إدنبرة) اسم: أعدها كما هي حرفياً مع قوسيها. '
+    'صحح فقط السطر الذي فيه خطأ حقيقي، وإذا كان السطر سليماً أعده كما هو حرفياً.\n'
     'أعد JSON فقط بالشكل: [{"i": رقم, "t": "النص المصحح"}, ...]'
 )
 
@@ -50,9 +53,26 @@ def _call(api_key, model, items, context_title=''):
     return {int(d['i']): d['t'] for d in data if isinstance(d, dict) and 'i' in d and 't' in d}
 
 
+_PAREN_RE = re.compile(r'\(([^()]{1,25})\)')
+_PLACEHOLDERS = ('فلان', 'فلانة', 'فلاناً', 'فلانًا', 'علان')
+
+
+def _keeps_names(orig, new):
+    """Every name the line had in brackets must still be there, and no «فلان» may appear."""
+    for name in _PAREN_RE.findall(orig):
+        name = name.strip()
+        if name and name not in new:
+            return False
+    if any(p in new and p not in orig for p in _PLACEHOLDERS):
+        return False
+    return True
+
+
 def _sane(orig, new):
     """Reject AI output that drifted too far (hallucination guard)."""
     if not new or not new.strip():
+        return False
+    if not _keeps_names(orig, new):
         return False
     lo, ln = len(orig), len(new)
     if ln > lo * 1.8 + 15 or ln < lo * 0.4 - 5:
@@ -84,7 +104,7 @@ def proofread(cues, title='', progress=None, batch=150, workers=2, abort=None,
     from . import llm
     if not llm.any_available():
         raise AIError('no_key')
-    api_key, model = '', 'multi'
+    api_key, model = '', 'multi-names'      # the cache of older answers (that dropped names) is not reused
     if batch is None:
         batch = llm.batch_for(250, 150)      # fewer, bigger requests on Gemini
 
@@ -174,7 +194,7 @@ TRANSLATE_PROMPT = (
     '- الترجمة بالفصحى فقط، ولا تستخدم أي لهجة عامية حتى لو كان الكلام الأصلي عامياً.\n'
     '- جمل قصيرة سهلة القراءة على الشاشة، بدون ترجمة حرفية ركيكة.\n'
     '- افهم السياق من الأسطر المجاورة (من يتكلم، المذكر والمؤنث، المفرد والجمع).\n'
-    '- الأسماء تكتب بالعربي كما تنطق، والأرقام تبقى كما هي.\n'
+    '- الأسماء تكتب بالعربي كما تنطق ولا تحذف أبداً ولا تستبدل بكلمة مثل «فلان»، والأرقام تبقى كما هي.\n'
     '- الشتائم القوية خففها لما يناسب الترجمة العربية المعتادة.\n'
     '- أصوات ووصف للصم مثل [music] ترجمها بين قوسين [موسيقى].\n'
     'قواعد صارمة: سطر مقابل سطر بنفس الرقم، لا تدمج ولا تقسم ولا تحذف، '

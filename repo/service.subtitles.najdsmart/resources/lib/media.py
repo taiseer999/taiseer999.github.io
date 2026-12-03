@@ -251,6 +251,7 @@ def current():
     # ('Prisoner 951 S01E02 1080p BluRay x264-PRiSONER'): keep only the name
     for k in ('title', 'tvshow'):
         if v[k] and _RELEASE_RE.search(v[k]):
+            v.setdefault('release_hint', v[k])          # the release name, before it is cleaned
             clean = guess_from_name(v[k] + '.mkv')['title']
             if clean:
                 v[k] = clean
@@ -290,6 +291,10 @@ def current():
     if v['season'] in ('-1', '0') and not v['episode']:
         v['season'] = ''
 
+    try:
+        v['audio_codec'] = (il('VideoPlayer.AudioCodec') or '').lower()
+    except Exception:
+        v['audio_codec'] = ''
     # hash only for local / smb / nfs files
     if path and not path.startswith(('http', 'plugin://', 'pvr://', 'rtmp', 'stack://')):
         v['hash'], v['size'] = os_hash(path)
@@ -352,3 +357,117 @@ def enable_arabic_stream():
     log('arabic stream: switched to #%s (%s, forced=%s) -> %s'
         % (best.get('index'), best.get('name') or best.get('language'), best.get('isforced'), ok))
     return 'switched' if ok == 'OK' else ''
+
+
+_RANDOM_NAME = re.compile(r'^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,})$', re.I)
+
+
+def source_of_audio(codec):
+    """The kind of copy an audio codec gives away: lossless film audio (DTS-HD MA, TrueHD,
+    PCM) only comes from a Blu-ray; Dolby Digital Plus (EAC3) is what web shops stream."""
+    c = (codec or '').lower().replace('-', '').replace(' ', '')
+    if any(x in c for x in ('dtshdma', 'dtshd_ma', 'truehd', 'mlp', 'pcm')):
+        return 'bluray'
+    if 'eac3' in c or 'ddp' in c:
+        return 'web'
+    return ''
+
+
+def _picked_release():
+    """The release name the player add-on says it is playing. A player that picked a copy from
+    a list of sources (AB Tools, Red Light...) knows its full name; it can hand it to Najd as
+    Window(Home).Property(najd.release), with najd.release.time = the unix time it was picked."""
+    try:
+        name = xbmc.getInfoLabel('Window(Home).Property(najd.release)').strip()
+        if not name:
+            return ''
+        when = xbmc.getInfoLabel('Window(Home).Property(najd.release.time)').strip()
+        import time as _t
+        if when and abs(_t.time() - float(when)) > 6 * 3600:
+            return ''                          # left from an older play
+        return name[:200]
+    except Exception:
+        return ''
+
+
+_BADGES = {'BLURAY': 'bluray', 'REMUX': 'bluray', 'BDRIP': 'bluray', 'UHD': 'bluray',
+           'WEB': 'web', 'WEBDL': 'web', 'WEB-DL': 'web', 'WEBRIP': 'web',
+           'HDTV': 'tv', 'TV': 'tv', 'DVD': 'dvd', 'DVDRIP': 'dvd', 'CAM': 'cam', 'TS': 'cam'}
+
+
+def _picked_badge():
+    """AB Tools writes the kind of copy it picked to Kodi's log ("source badge for the pick:
+    BLURAY"): use it when that pick was made in the last few minutes."""
+    try:
+        import time as _t
+        p = os.path.join(xbmcvfs.translatePath('special://logpath'), 'kodi.log')
+        with open(p, 'rb') as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - 400000))
+            tail = f.read().decode('utf-8', 'replace')
+        hits = re.findall(r'(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\.\d+ .*?source badge for the pick: ([A-Za-z-]+)', tail)
+        if not hits:
+            return ''
+        stamp, badge = hits[-1]
+        age = _t.time() - _t.mktime(_t.strptime(stamp, '%Y-%m-%d %H:%M:%S'))
+        if age > 15 * 60:
+            return ''
+        return _BADGES.get(badge.upper(), '')
+    except Exception:
+        return ''
+
+
+def release_info(video):
+    """Which copy is playing, also for a stream whose link is a random id:
+    video['release'] (a release name, or '') and video['src_hint'] ('bluray' / 'web' / '').
+    From the file name, else the name the player shows, else the file's own title tag,
+    else its audio (DTS-HD MA / TrueHD → Blu-ray, EAC3 → web). Read once per video."""
+    if 'src_hint' in video:
+        return video.get('release', ''), video.get('src_hint', '')
+    from .providers import _source
+    fname = video.get('filename') or ''
+    rel = ''
+    picked = _picked_release()
+    if picked and _source(release_tokens(picked)):
+        rel = picked
+    if fname and not _RANDOM_NAME.match(os.path.splitext(fname)[0]) and _source(release_tokens(fname)):
+        rel = fname
+    if not rel and video.get('release_hint') and _source(release_tokens(video['release_hint'])):
+        rel = video['release_hint']
+    path = video.get('path') or ''
+    audio = video.get('audio_codec') or ''
+    if not rel and path:
+        from .common import cache_get, cache_put
+        import hashlib
+        import json as _json
+        key = 'probe_%s.json' % hashlib.sha1(path.split('|')[0].encode('utf-8')).hexdigest()[:16]
+        c = cache_get(key, 12 * 3600)
+        info = None
+        if c:
+            try:
+                info = _json.loads(c.decode('utf-8'))
+            except ValueError:
+                info = None
+        if info is None:
+            try:
+                from . import audiosync
+                from .pipeline import ffmpeg_path
+                src, args, _remote = audiosync.media_source(path)
+                info = audiosync.probe(ffmpeg_path(), src, args, timeout=12)
+                cache_put(key, _json.dumps(info))
+            except Exception as e:
+                log('release probe failed: %s' % e)
+                info = {}
+        t = (info or {}).get('title') or ''
+        if t and _source(release_tokens(t)):
+            rel = t
+        audio = audio or (info or {}).get('audio') or ''
+    src = _source(release_tokens(rel)) if rel else ''
+    if not src:
+        src = _picked_badge()
+    if not src:
+        src = source_of_audio(audio)
+    video['release'], video['src_hint'] = rel, src
+    if rel or src:
+        log('this copy: %s%s' % (rel or '(no name)', ' → %s' % src if src else ''))
+    return rel, src

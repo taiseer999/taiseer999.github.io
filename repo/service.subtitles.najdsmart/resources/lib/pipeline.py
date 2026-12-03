@@ -366,6 +366,28 @@ def get_reference(video, chosen, ar_cues=None, lang='en', timing=None, budget=No
     return None, None
 
 
+def subtitle_broken(cues, video):
+    """Why this subtitle cannot be the whole film / episode ('' when it looks complete):
+    far too few lines for the length of the video, it stops long before the end, or a
+    huge hole in the middle."""
+    try:
+        dur = float(video.get('duration') or 0)
+    except (TypeError, ValueError):
+        dur = 0
+    if dur < 600 or not cues:
+        return ''
+    minutes = dur / 60.0
+    if len(cues) < max(40, int(minutes * 2)):
+        return '%d سطراً فقط لفيديو مدته %d دقيقة' % (len(cues), int(minutes))
+    ends = sorted((c.start, c.end) for c in cues)
+    if ends[-1][1] / 1000.0 < dur * 0.6:
+        return 'تنتهي عند الدقيقة %d من %d' % (int(ends[-1][1] / 60000), int(minutes))
+    gap = max((b[0] - a[1]) for a, b in zip(ends, ends[1:])) / 1000.0 if len(ends) > 1 else 0
+    if gap > max(900, dur * 0.3):
+        return 'فراغ %d دقيقة في وسطها' % int(gap / 60)
+    return ''
+
+
 def process(item, video, progress=None):
     """Full pipeline. Returns (path, summary_lines)."""
     def step(pct, msg):
@@ -385,6 +407,13 @@ def process(item, video, progress=None):
     cues = subtitle.parse(text, video.get('fps') or 23.976)
     if not cues:
         raise Exception('ملف الترجمة فارغ أو بصيغة غير مدعومة')
+    broken = subtitle_broken(cues, video)
+    if broken:
+        log('subtitle looks broken: %s' % broken)
+        trace.event(video, 'broken: %s' % broken)
+        if not progress:                 # automatic: take the next result instead
+            raise Exception('ترجمة ناقصة: %s' % broken)
+        summary.append('تنبيه: يبدو أن هذه الترجمة ناقصة (%s)' % broken)
 
     is_ar = item.get('lang') == 'ar'
     if is_ar and setting_bool('fix_arabic', True):
@@ -406,6 +435,7 @@ def process(item, video, progress=None):
     gemini = is_ar and setting_bool('ai_fix', True) and _llm.any_available()
     emb_ok = False
     ref_used = False
+    trusted = False
     if setting_bool('auto_sync', True):
         if item.get('hash_match'):
             summary.append('مطابقة لملف الفيديو نفسه ✓')
@@ -432,6 +462,16 @@ def process(item, video, progress=None):
         elif method in ('smart', 'subtitle') and not item.get('hash_match'):
             step(45, 'البحث عن ترجمة إنجليزية مرجعية...')
             ref, how = get_reference(video, item, ar_cues=cues)
+            if ref and not emb_ok:
+                real = _ref_meta(video).get('how', '') if how == 'cache' else how
+                if real != 'hash':
+                    # no subtitle inside the video proves the English file is this very version:
+                    # an English file of another cut moved good subtitles by many seconds
+                    # (Rectify S02E06: +28.7 s). The film's own sound decides instead.
+                    log('English reference from the sites (%s) not used: nothing inside the video '
+                        'proves it is the same version; timing by the sound' % (real or how))
+                    trace.event(video, 'english reference skipped (%s): timing by the sound' % (real or how))
+                    ref, how = None, 'skipped'
             if ref and emb_ok:
                 # the film's own subtitles are the truth: put the English on that timeline too,
                 # then use it only for the line-by-line matching
@@ -480,8 +520,14 @@ def process(item, video, progress=None):
                 trace.event(video, 'no english reference with the same timing')
         # nothing that follows this video (no embedded subtitle, no English file of the same
         # release): let Whisper hear the film's own speech and build the timing from that
+        # the subtitle was made for this kind of copy (BluRay for a BluRay...): its timing
+        # fits as it is; listening to the sound only moved good lines (Rectify S02E06)
+        trusted = not emb_ok and not whisper_only and method != 'audio' and providers.same_kind(item, video)
+        if trusted:
+            log('timing kept: the subtitle is for the same kind of copy (%s)' % video.get('src_hint'))
+            trace.event(video, 'same kind of copy (%s): no listening' % video.get('src_hint'))
         if method in ('smart', 'audio') and not emb_ok and not ref_used and 'semantic' not in steps \
-                and (setting_bool('whisper_sync', True) or whisper_only):
+                and not trusted and (setting_bool('whisper_sync', True) or whisper_only):
             from . import whisper as _wsp
             if _wsp.available() and (finetune_possible(video) if is_stream(video) else audio_possible(video)):
                 steps.append('whisper')
@@ -493,7 +539,7 @@ def process(item, video, progress=None):
                 from .common import ADDON
                 ADDON.setSetting('whisper_hint', 'shown')
                 summary.append('لضبط أدق على كلام الفيلم: قائمة الإضافة ← ربط Whisper برمز QR (مجاني)')
-        listen = not emb_ok and 'whisper' not in steps and not whisper_only and \
+        listen = not emb_ok and not trusted and 'whisper' not in steps and not whisper_only and \
             (method == 'audio' or (setting_bool('listen_extra', False) and not steps))
         if listen and audio_possible(video):
             steps.append('audio')
@@ -514,7 +560,7 @@ def process(item, video, progress=None):
     if gemini and 'semantic' not in steps:
         steps.append('ai')
     if setting_bool('auto_sync', True) and setting_bool('auto_finetune', True) and not whisper_only and 'audio' not in steps \
-            and not emb_ok:
+            and not emb_ok and not trusted:
         if not is_stream(video) and audio_possible(video):
             steps.append('finetune')
         elif is_stream(video) and setting_bool('stream_finetune', True) and finetune_possible(video):
@@ -774,6 +820,7 @@ def _write_translated(video, cues, tag=''):
             return path
         with open(kept_path(video), 'w', encoding='utf-8-sig') as f:
             f.write(subtitle.to_srt(cues))
+        _kept_mark(video, 'video')
     except OSError as e:
         log('could not keep a copy: %s' % e)
     return path
@@ -1198,6 +1245,7 @@ def _emb_write(video, state):
         try:
             with open(kept_path(video), 'w', encoding='utf-8-sig') as f:
                 f.write(subtitle.to_srt(cues))
+            _kept_mark(video, 'embedded')
         except OSError as e:
             log('could not keep a copy: %s' % e)
     return path
@@ -1227,6 +1275,14 @@ def embedded_resume(video):
         try:
             from .common import PROFILE
             kept = kept_path(video)
+            km = _kept_meta(video)
+            if os.path.exists(kept) and not (km.get('src') in ('embedded', 'video')
+                                             and _same_length(video, km.get('dur'))):
+                # a subtitle from the sites kept under the same episode name, or a translation
+                # made for another version: it is not this video's built-in subtitle
+                log('embedded: the kept file is not a translation of this video (%s, %s s) - not used'
+                    % (km.get('src') or 'unknown', km.get('dur') or '?'))
+                return None
             if os.path.exists(kept):
                 # shown under the short name, like every subtitle Najd makes
                 shown = najd_sub_path(video, 'ar')
@@ -2033,22 +2089,47 @@ def section_offsets(cues, video, abort=None, progress=None):
         count, length = (8, 15000) if _is_4k(video) else (8, 20000)
     else:
         count, length = 12, 40000
-    # one busy-dialogue window inside each equal slice of the film
     starts = [c.start for c in cues]
-    wins = []
-    lo, hi = int(dur_ms * 0.03), int(dur_ms * 0.97)
-    slice_len = (hi - lo) // count
-    for k in range(count):
-        a0, a1 = lo + k * slice_len, lo + (k + 1) * slice_len - length
+
+    def busiest(a0, a1, need=5):
+        """The window start in [a0, a1] with the most subtitle lines, or None."""
         best = None
         t = a0
         while t <= a1:
             n = bisect.bisect_right(starts, t + length - 1500) - bisect.bisect_left(starts, t + 1500)
             if best is None or n > best[0]:
                 best = (n, t)
-            t += 10000
-        if best and best[0] >= 5:
-            wins.append(best[1])
+            t += 5000
+        return best[1] if best and best[0] >= need else None
+
+    # Khaled: a different cut differs at the chapter joins (a recap, an ad break, a scene
+    # added or cut). With chapters, listen at the start AND the end of every chapter and
+    # let each chapter take its own shift.
+    chaps = [(a, min(b, dur_ms)) for a, b in audiosync.chapters(eng, src, args)
+             if min(b, dur_ms) - a >= 120000]
+    if len(chaps) > 12:
+        chaps = []                                  # scene markers, not chapters: too many reads
+    wins = []
+    if len(chaps) >= 2:
+        edge = 180000
+        for a, b in chaps:
+            w = busiest(a + 2000, min(a + edge, b) - length, need=4)
+            if w is not None:
+                wins.append(w)
+            w = busiest(max(b - edge, a), b - 2000 - length, need=4)
+            if w is not None and (not wins or w - wins[-1] >= length):
+                wins.append(w)
+        log('sections: %d chapters → %d windows (start and end of each)' % (len(chaps), len(wins)))
+        if len(wins) < 3:
+            chaps, wins = [], []
+    if not chaps:
+        # one busy-dialogue window inside each equal slice of the film
+        lo, hi = int(dur_ms * 0.03), int(dur_ms * 0.97)
+        slice_len = (hi - lo) // count
+        for k in range(count):
+            w = busiest(lo + k * slice_len, lo + (k + 1) * slice_len - length)
+            if w is not None:
+                wins.append(w)
     if len(wins) < 3:
         return None
     def listen(w0, ln):
@@ -2097,6 +2178,9 @@ def section_offsets(cues, video, abort=None, progress=None):
     for i, (ts, shift) in enumerate(groups):
         if i == 0:
             start = 0
+        elif chaps and any(groups[i - 1][0][-1] < a <= ts[0] for a, _b in chaps):
+            # the change happens at a chapter join: cut there (the last join before the window)
+            start = max(a for a, _b in chaps if groups[i - 1][0][-1] < a <= ts[0])
         else:
             # find where the change happens: listen in between (halving the gap) ...
             a, b = groups[i - 1][0][-1], ts[0]
@@ -2272,6 +2356,36 @@ def kept_path(video):
     return os.path.join(keep, kept_name(video) + '.ar.srt')
 
 
+def _kept_mark(video, src):
+    """Note beside a kept file what it was made from and for which video length, so a kept
+    copy is only offered again as «the translation of the built-in subtitle» when it really is
+    one, for this same version."""
+    try:
+        with open(kept_path(video) + '.json', 'w', encoding='utf-8') as f:
+            json.dump({'src': src, 'dur': float(video.get('duration') or 0),
+                       'key': _video_key(video), 'time': int(time.time())}, f)
+    except (OSError, TypeError, ValueError):
+        pass
+
+
+def _kept_meta(video):
+    try:
+        with open(kept_path(video) + '.json', encoding='utf-8') as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _same_length(video, dur):
+    """Same version as far as the length tells: within 2 seconds (unknown → not proven)."""
+    try:
+        a, b = float(video.get('duration') or 0), float(dur or 0)
+    except (TypeError, ValueError):
+        return False
+    return a > 0 and b > 0 and abs(a - b) <= 2.0
+
+
 def _finals_file():
     from .common import PROFILE
     return os.path.join(PROFILE, 'finals.json')
@@ -2306,10 +2420,13 @@ def keep_final(video, path, item):
         dst = kept_path(video)
         if os.path.abspath(dst) != os.path.abspath(path):
             shutil.copyfile(path, dst)
+        prov = (item or {}).get('provider') or 'site'
+        _kept_mark(video, 'embedded' if prov == 'embedded' else prov)
         d = _finals()
         d[_video_key(video)] = {'file': dst, 'item': {k: item.get(k) for k in ('provider', 'id', 'lang', 'release',
                                                                                 'hash_match')},
-                                'name': kept_name(video), 'time': int(time.time())}
+                                'name': kept_name(video), 'time': int(time.time()),
+                                'dur': float(video.get('duration') or 0)}
         if len(d) > 400:                                  # keep the list short
             for k in sorted(d, key=lambda x: d[x].get('time', 0))[:len(d) - 400]:
                 d.pop(k, None)
@@ -2341,6 +2458,9 @@ def final_resume(video):
     try:
         d = _finals().get(_video_key(video))
         if not d or not os.path.exists(d.get('file', '')):
+            return None
+        if d.get('dur') and not _same_length(video, d.get('dur')):
+            log('kept subtitle was made for another length (%s s) - not used' % d.get('dur'))
             return None
         shown = najd_sub_path(video, 'ar')
         shutil.copyfile(d['file'], shown)
