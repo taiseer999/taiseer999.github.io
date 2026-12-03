@@ -1816,6 +1816,7 @@ def lucent_select():
 AB_MEDIA = 'special://home/addons/plugin.program.abukarimtools/resources/lucent/media/'
 # (key, colour) in ab_search.ADDONS order: the key picks the dot / tag colour
 AB_ADDONS = (('rl', 'FFE5484D'), ('fl', 'FF3E9BFF'), ('umb', 'FF9B6BFF'), ('pov', 'FF2BC48A'),
+             ('bpov', 'FF6FA8FF'),     # 4.12.124 BetterPOV (its eye-icon blue)
              ('aio', 'FFF5A524'),      # 4.6.32 AIOStreams (orange)
              ('dex', 'FFEC4899'),      # 4.7.13 Dex Hub (pink)
              ('en', 'FF22D3EE'),       # 4.7.16 EasyNews (cyan)
@@ -1860,7 +1861,7 @@ AB_TAGS = 4
 AB_TAG_W = 64
 # 4.12.23: add-on icons in place of the names (lucent/addons/<key>.png);
 # Usenet and My folders have no icon and keep their text
-AB_ICON_KEYS = ('rl', 'fl', 'umb', 'pov', 'aio', 'dex', 'en', 'nn', 'loc')   # 4.12.26: + Usenet, My folders
+AB_ICON_KEYS = ('rl', 'fl', 'umb', 'pov', 'bpov', 'aio', 'dex', 'en', 'nn', 'loc')   # 4.12.26: + Usenet, My folders
 _AB_HAS_ICON = ' | '.join('String.IsEqual(ListItem.Property(%%s),%s)' % k for k in AB_ICON_KEYS)
 
 

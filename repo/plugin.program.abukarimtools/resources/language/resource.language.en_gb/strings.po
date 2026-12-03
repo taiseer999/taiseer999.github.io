@@ -4132,3 +4132,23 @@ msgctxt "#32509"
 msgid "Put back the icons, nodes and menus you had before the New Look?"
 msgstr ""
 
+msgctxt "#32510"
+msgid "Setting up BetterPOV..."
+msgstr ""
+
+msgctxt "#32511"
+msgid "Importing your POV settings..."
+msgstr ""
+
+msgctxt "#32512"
+msgid "Updating the TMDb Helper players..."
+msgstr ""
+
+msgctxt "#32513"
+msgid "BetterPOV is ready. Restarting Kodi..."
+msgstr ""
+
+msgctxt "#32514"
+msgid "BetterPOV is not installed. Install it now?[CR][CR]Your POV settings are imported, the TMDb Helper players are updated, and Kodi restarts once."
+msgstr ""
+

@@ -131,6 +131,7 @@ REPO_NAMES = {
     'repository.kodifitzwell': 'kodifitzwell',
     'repository.redwizard':    'The Red Repo',
     'repository.umbrella':     'Umbrella',
+    'repository.betterpov':    'BetterPOV',     # 4.12.124: betterpov_setup.py
 }
 
 

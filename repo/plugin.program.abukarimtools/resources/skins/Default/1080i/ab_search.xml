@@ -437,6 +437,17 @@
                             <width>34</width>
                             <height>34</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                        <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="String.IsEqual(ListItem.Property(abs.state),searching)">Conditional</animation>
+                            <visible>String.IsEqual(ListItem.Property(abs.key),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>0</left>
+                            <top>1</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                         <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="String.IsEqual(ListItem.Property(abs.state),searching)">Conditional</animation>
@@ -514,7 +525,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- 4.12.28: the add-on name next to its icon -->
                     <control type="label">
@@ -525,7 +536,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>[String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>[String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>594</left>
@@ -536,7 +547,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFBDC8D1</textcolor>
                         <label>[B]$INFO[ListItem.Label2][/B]</label>
-                        <visible>!String.IsEqual(ListItem.Property(abs.state),failed) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEqual(ListItem.Property(abs.state),failed) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- 4.12.24: add-on with an icon - count at the right edge -->
                     <control type="label">
@@ -548,7 +559,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label2][/B]</label>
-                        <visible>!String.IsEqual(ListItem.Property(abs.state),failed) + [String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEqual(ListItem.Property(abs.state),failed) + [String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>594</left>
@@ -617,6 +628,17 @@
                             <width>34</width>
                             <height>34</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                        <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="String.IsEqual(ListItem.Property(abs.state),searching)">Conditional</animation>
+                            <visible>String.IsEqual(ListItem.Property(abs.key),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>0</left>
+                            <top>1</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                         <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="String.IsEqual(ListItem.Property(abs.state),searching)">Conditional</animation>
@@ -694,7 +716,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- 4.12.28: the add-on name next to its icon -->
                     <control type="label">
@@ -705,7 +727,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>[String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>[String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>594</left>
@@ -716,7 +738,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFBDC8D1</textcolor>
                         <label>[B]$INFO[ListItem.Label2][/B]</label>
-                        <visible>!String.IsEqual(ListItem.Property(abs.state),failed) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEqual(ListItem.Property(abs.state),failed) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- 4.12.24: add-on with an icon - count at the right edge -->
                     <control type="label">
@@ -728,7 +750,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label2][/B]</label>
-                        <visible>!String.IsEqual(ListItem.Property(abs.state),failed) + [String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEqual(ListItem.Property(abs.state),failed) + [String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>594</left>
@@ -1626,6 +1648,17 @@
                             <width>32</width>
                             <height>32</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                        <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
+                            <visible>String.IsEqual(ListItem.Property(abs.key),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>12</left>
+                            <top>10</top>
+                            <width>32</width>
+                            <height>32</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                         <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
@@ -1702,7 +1735,7 @@
                         <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/dot.png</texture>
                         <colordiffuse>FFBDC8D1</colordiffuse>
                         <animation effect="fade" start="100" end="15" time="500" pulse="true" condition="true">Conditional</animation>
-                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- name and count in separate labels: one mixed label was
                          re-ordered and cut from the start with Kodi in Arabic -->
@@ -1715,7 +1748,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>160</left>
@@ -1802,6 +1835,17 @@
                             <width>32</width>
                             <height>32</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                        <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
+                            <visible>String.IsEqual(ListItem.Property(abs.key),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>12</left>
+                            <top>10</top>
+                            <width>32</width>
+                            <height>32</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                         <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
@@ -1878,7 +1922,7 @@
                         <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/dot.png</texture>
                         <colordiffuse>FFBDC8D1</colordiffuse>
                         <animation effect="fade" start="100" end="15" time="500" pulse="true" condition="true">Conditional</animation>
-                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- name and count in separate labels: one mixed label was
                          re-ordered and cut from the start with Kodi in Arabic -->
@@ -1891,7 +1935,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>160</left>
@@ -1954,6 +1998,17 @@
                             <colordiffuse>FFFFFFFF</colordiffuse>
                         <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
                             <visible>String.IsEqual(ListItem.Property(abs.key),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>12</left>
+                            <top>10</top>
+                            <width>32</width>
+                            <height>32</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                        <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
+                            <visible>String.IsEqual(ListItem.Property(abs.key),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>12</left>
@@ -2037,7 +2092,7 @@
                         <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/dot.png</texture>
                         <colordiffuse>FF0B1119</colordiffuse>
                         <animation effect="fade" start="100" end="15" time="500" pulse="true" condition="true">Conditional</animation>
-                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- name and count in separate labels: one mixed label was
                          re-ordered and cut from the start with Kodi in Arabic -->
@@ -2050,7 +2105,7 @@
                         <aligny>center</aligny>
                         <textcolor>FF0B1119</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>160</left>
@@ -2315,6 +2370,16 @@
                             <width>34</width>
                             <height>34</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_1),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>835</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_1),aio)</visible>
@@ -2369,7 +2434,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_1)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),bpov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -2410,6 +2475,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_2),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>765</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_2),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -2471,7 +2546,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_2)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),bpov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -2512,6 +2587,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_3),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>695</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_3),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -2573,7 +2658,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_3)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),bpov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -2614,6 +2699,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_4),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>625</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_4),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -2675,7 +2770,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_4)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),bpov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
                         </control>
                     <!-- Full search -->
                     <control type="label">
@@ -2915,6 +3010,16 @@
                             <width>34</width>
                             <height>34</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_1),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>835</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_1),aio)</visible>
@@ -2969,7 +3074,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_1)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),bpov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -3010,6 +3115,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_2),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>765</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_2),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -3071,7 +3186,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_2)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),bpov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -3112,6 +3227,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_3),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>695</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_3),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -3173,7 +3298,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_3)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),bpov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -3214,6 +3339,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_4),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>625</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_4),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -3275,7 +3410,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_4)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),bpov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
                         </control>
                     <!-- Full search -->
                     <control type="label">
@@ -3526,6 +3661,16 @@
                             <width>34</width>
                             <height>34</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_1),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>835</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_1),aio)</visible>
@@ -3580,7 +3725,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_1)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),bpov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -3621,6 +3766,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_2),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>765</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_2),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -3682,7 +3837,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_2)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),bpov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -3723,6 +3878,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_3),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>695</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_3),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -3784,7 +3949,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_3)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),bpov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -3825,6 +3990,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_4),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>625</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_4),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -3886,7 +4061,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_4)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),bpov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
                         </control>
                     <!-- Full search -->
                     <control type="label">
@@ -4119,6 +4294,17 @@
                             <width>32</width>
                             <height>32</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                        <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
+                            <visible>String.IsEqual(ListItem.Property(abs.key),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>12</left>
+                            <top>10</top>
+                            <width>32</width>
+                            <height>32</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                         <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
@@ -4195,7 +4381,7 @@
                         <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/dot.png</texture>
                         <colordiffuse>FFBDC8D1</colordiffuse>
                         <animation effect="fade" start="100" end="15" time="500" pulse="true" condition="true">Conditional</animation>
-                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- name and count in separate labels: one mixed label was
                          re-ordered and cut from the start with Kodi in Arabic -->
@@ -4208,7 +4394,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>160</left>
@@ -4295,6 +4481,17 @@
                             <width>32</width>
                             <height>32</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                        <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
+                            <visible>String.IsEqual(ListItem.Property(abs.key),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>12</left>
+                            <top>10</top>
+                            <width>32</width>
+                            <height>32</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                         <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
@@ -4371,7 +4568,7 @@
                         <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/dot.png</texture>
                         <colordiffuse>FFBDC8D1</colordiffuse>
                         <animation effect="fade" start="100" end="15" time="500" pulse="true" condition="true">Conditional</animation>
-                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- name and count in separate labels: one mixed label was
                          re-ordered and cut from the start with Kodi in Arabic -->
@@ -4384,7 +4581,7 @@
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>160</left>
@@ -4447,6 +4644,17 @@
                             <colordiffuse>FFFFFFFF</colordiffuse>
                         <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
                             <visible>String.IsEqual(ListItem.Property(abs.key),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>12</left>
+                            <top>10</top>
+                            <width>32</width>
+                            <height>32</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                        <animation effect="fade" start="100" end="25" time="500" pulse="true" condition="!String.IsEmpty(ListItem.Property(abs.loading))">Conditional</animation>
+                            <visible>String.IsEqual(ListItem.Property(abs.key),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>12</left>
@@ -4530,7 +4738,7 @@
                         <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/dot.png</texture>
                         <colordiffuse>FF0B1119</colordiffuse>
                         <animation effect="fade" start="100" end="15" time="500" pulse="true" condition="true">Conditional</animation>
-                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>!String.IsEmpty(ListItem.Property(abs.loading)) + ![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <!-- name and count in separate labels: one mixed label was
                          re-ordered and cut from the start with Kodi in Arabic -->
@@ -4543,7 +4751,7 @@
                         <aligny>center</aligny>
                         <textcolor>FF0B1119</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
+                        <visible>![String.IsEqual(ListItem.Property(abs.key),rl) | String.IsEqual(ListItem.Property(abs.key),fl) | String.IsEqual(ListItem.Property(abs.key),umb) | String.IsEqual(ListItem.Property(abs.key),pov) | String.IsEqual(ListItem.Property(abs.key),bpov) | String.IsEqual(ListItem.Property(abs.key),aio) | String.IsEqual(ListItem.Property(abs.key),dex) | String.IsEqual(ListItem.Property(abs.key),en) | String.IsEqual(ListItem.Property(abs.key),nn) | String.IsEqual(ListItem.Property(abs.key),loc)]</visible>
                     </control>
                     <control type="label">
                         <left>160</left>
@@ -4806,6 +5014,16 @@
                             <width>34</width>
                             <height>34</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_1),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>835</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_1),aio)</visible>
@@ -4860,7 +5078,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_1)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),bpov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -4901,6 +5119,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_2),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>765</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_2),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -4962,7 +5190,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_2)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),bpov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -5003,6 +5231,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_3),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>695</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_3),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -5064,7 +5302,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_3)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),bpov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -5105,6 +5343,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_4),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>625</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_4),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -5166,7 +5414,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_4)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),bpov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
                         </control>
                     <!-- Full search -->
                     <control type="label">
@@ -5406,6 +5654,16 @@
                             <width>34</width>
                             <height>34</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_1),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>835</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_1),aio)</visible>
@@ -5460,7 +5718,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_1)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),bpov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -5501,6 +5759,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_2),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>765</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_2),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -5562,7 +5830,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_2)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),bpov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -5603,6 +5871,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_3),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>695</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_3),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -5664,7 +5942,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_3)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),bpov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -5705,6 +5983,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>A6FFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_4),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>625</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>A6FFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_4),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -5766,7 +6054,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_4)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),bpov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
                         </control>
                     <!-- Full search -->
                     <control type="label">
@@ -6017,6 +6305,16 @@
                             <width>34</width>
                             <height>34</height>
                             <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_1),bpov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>835</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/aio.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_1),aio)</visible>
@@ -6071,7 +6369,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_1)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_1),rl) | String.IsEqual(ListItem.Property(abs.tag_1),fl) | String.IsEqual(ListItem.Property(abs.tag_1),umb) | String.IsEqual(ListItem.Property(abs.tag_1),pov) | String.IsEqual(ListItem.Property(abs.tag_1),bpov) | String.IsEqual(ListItem.Property(abs.tag_1),aio) | String.IsEqual(ListItem.Property(abs.tag_1),dex) | String.IsEqual(ListItem.Property(abs.tag_1),en) | String.IsEqual(ListItem.Property(abs.tag_1),nn) | String.IsEqual(ListItem.Property(abs.tag_1),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -6112,6 +6410,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_2),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>765</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_2),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>765</left>
@@ -6173,7 +6481,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_2)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_2),rl) | String.IsEqual(ListItem.Property(abs.tag_2),fl) | String.IsEqual(ListItem.Property(abs.tag_2),umb) | String.IsEqual(ListItem.Property(abs.tag_2),pov) | String.IsEqual(ListItem.Property(abs.tag_2),bpov) | String.IsEqual(ListItem.Property(abs.tag_2),aio) | String.IsEqual(ListItem.Property(abs.tag_2),dex) | String.IsEqual(ListItem.Property(abs.tag_2),en) | String.IsEqual(ListItem.Property(abs.tag_2),nn) | String.IsEqual(ListItem.Property(abs.tag_2),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -6214,6 +6522,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_3),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>695</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_3),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>695</left>
@@ -6275,7 +6593,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_3)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_3),rl) | String.IsEqual(ListItem.Property(abs.tag_3),fl) | String.IsEqual(ListItem.Property(abs.tag_3),umb) | String.IsEqual(ListItem.Property(abs.tag_3),pov) | String.IsEqual(ListItem.Property(abs.tag_3),bpov) | String.IsEqual(ListItem.Property(abs.tag_3),aio) | String.IsEqual(ListItem.Property(abs.tag_3),dex) | String.IsEqual(ListItem.Property(abs.tag_3),en) | String.IsEqual(ListItem.Property(abs.tag_3),nn) | String.IsEqual(ListItem.Property(abs.tag_3),loc)]</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -6316,6 +6634,16 @@
                             <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/pov.png</texture>
                             <colordiffuse>FFFFFFFF</colordiffuse>
                             <visible>String.IsEqual(ListItem.Property(abs.tag_4),pov)</visible>
+                        </control>
+                        <control type="image">
+                            <left>625</left>
+                            <top>46</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture>special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/addons/bpov.png</texture>
+                            <colordiffuse>FFFFFFFF</colordiffuse>
+                            <visible>String.IsEqual(ListItem.Property(abs.tag_4),bpov)</visible>
                         </control>
                         <control type="image">
                             <left>625</left>
@@ -6377,7 +6705,7 @@
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(abs.tagtxt_4)][/B]</label>
-                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
+                            <visible>![String.IsEqual(ListItem.Property(abs.tag_4),rl) | String.IsEqual(ListItem.Property(abs.tag_4),fl) | String.IsEqual(ListItem.Property(abs.tag_4),umb) | String.IsEqual(ListItem.Property(abs.tag_4),pov) | String.IsEqual(ListItem.Property(abs.tag_4),bpov) | String.IsEqual(ListItem.Property(abs.tag_4),aio) | String.IsEqual(ListItem.Property(abs.tag_4),dex) | String.IsEqual(ListItem.Property(abs.tag_4),en) | String.IsEqual(ListItem.Property(abs.tag_4),nn) | String.IsEqual(ListItem.Property(abs.tag_4),loc)]</visible>
                         </control>
                     <!-- Full search -->
                     <control type="label">

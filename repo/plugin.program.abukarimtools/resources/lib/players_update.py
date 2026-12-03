@@ -203,6 +203,31 @@ def install(players):
     return new, updated, same
 
 
+def update_silent():
+    """4.12.124: the same download + install as the menu entry, without its
+    dialogs (BetterPOV setup). Returns (new, updated, same) or None on failure."""
+    if not os.path.isdir(os.path.join(HOME, 'addons', TMDBH_ID)):
+        _log('silent update: TMDb Helper not installed')
+        return None
+    try:
+        data = download(_drive_id(), _players_url())
+        players, skipped = read_players(data)
+    except Exception as e:
+        _log('silent update failed: %s' % e, xbmc.LOGERROR)
+        return None
+    if not players:
+        _log('silent update: no players in the pack', xbmc.LOGWARNING)
+        return None
+    try:
+        _backup()
+    except Exception as e:
+        _log('backup failed: %s' % e, xbmc.LOGWARNING)
+    new, updated, same = install(players)
+    _log('silent update: %d new %s, %d updated %s, %d unchanged, %d skipped'
+         % (len(new), new, len(updated), updated, len(same), len(skipped)))
+    return new, updated, same
+
+
 # ---------------------------------------------------------------------------
 # Menu entry
 # ---------------------------------------------------------------------------

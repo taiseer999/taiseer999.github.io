@@ -1,4 +1,71 @@
-v4.12.123  (2026-12-03)
+v4.12.130  (2026-12-03)
+- BetterPOV question: a stray key no longer answers it. kodi.log 07:57
+  (Mac): DialogConfirm.xml loaded at 07:57:04.118, "declined" logged at
+  .177 - 59 ms, the key that closed What's New landed on the question
+  and snoozed it for 7 days. Now: an answer under 1.5 s is not taken -
+  wait for a quiet screen and ask again (up to 3 times, then the next
+  boot); the question waits for What's New to be shown and closed; the
+  screen must stay quiet 6 s (was ~4 s in 2 s steps). A 4.12.129 "No"
+  (untimed) is dropped once, so this box is asked again; new declines
+  record how long the answer took (declined_after).
+- BetterPOV setup asks first, every time BetterPOV is missing. kodi.log
+  07:47 (Mac): BetterPOV and repository.betterpov deleted, restart, patch
+  run - nothing: the setup was once per box (betterpov_setup.json
+  "done") and skipped without a log line; the patcher never installs.
+  Now at boot, when BetterPOV is missing and the screen is quiet: a
+  yes/no question (string 32514, EN/AR). Yes runs the whole setup
+  (repo, BetterPOV, POV import, auto-start off, players, restart); No /
+  Back is remembered for 7 days, then asked again. Not asked while
+  repository.betterpov is published nowhere. The old "done" marker and
+  the 3-attempt limit are gone; every skip is logged.
+- BetterPOV no longer opens by itself when Kodi starts. kodi.log 07:37
+  (Mac): its AutoRun service (07:37:16) ran before AB Tools' patch run
+  (07:37:32), so the splash patch could only take effect a boot later,
+  and BetterPOV's Home opened over Arctic Fuse 3 anyway. Its own
+  migration had switched auto-start on. AB Tools now forces
+  auto_start_pov = false and migrated.autostart_on = true (so that
+  migration never switches it back) through Kodi's settings store -
+  patcher.BETTERPOV_FORCED_SETTINGS, applied with the TMDb Helper ones on
+  every patch run and after a BetterPOV update, and right after the
+  BetterPOV setup's POV import, before its restart. Settings survive
+  add-on updates, so the splash can no longer show once per update either.
+- BetterPOV: no splash screen. Its auto-start (modules/entry.py autoRun)
+  opened windows/splash.py over Kodi's Videos window until its Home was
+  up. Patcher entry (always on, kept after BetterPOV updates): the
+  splash block's "if" becomes "if False and ..."; exact match with a
+  regex fallback, sentinel "# ABK: BetterPOV splash off". Home opens as
+  before (release_splash finds no splash and returns at once).
+- BetterPOV setup: repository.betterpov is looked for in every ABUKARIM
+  repo listing (taiseer, Piers / KODI22, CE), then in a copy shipped in AB
+  Tools (resources/repos/repository.betterpov-<ver>.zip). kodi.log 07:24
+  (Mac): it was in none of them, "repo install failed", and the Add-on
+  Portal fell back to InstallAddon(plugin.video.betterpov) - no repo has
+  it, a 90 s wait for nothing. Now, with no copy anywhere, the setup only
+  logs "not published ... next boot": no dialog, not counted as one of
+  its 3 attempts. A repo that fails to install is a counted attempt and
+  BetterPOV itself is not tried.
+- BetterPOV setup: no longer waits for the Home window. kodi.log 07:20
+  (Mac, 4.12.124): repository.betterpov present, BetterPOV missing, and
+  not one line from the setup - it waited for "Home visible", false
+  while an AF3 hub (Custom_1101_Hub...) or What's New is on screen, for
+  up to an hour. Now: any screen with nothing playing and no dialog up.
+  Every wait is logged ("waiting: a dialog on screen" ... "screen
+  quiet"), and the start ("BetterPOV missing - setup in 40s").
+- Search All: BetterPOV (plugin.video.betterpov) joins the list, after POV
+  (own icon, blue). Bridge betterpov_search in lucent_sources.py: the POV
+  router hook in entry.py; in sources.py the pick hook goes before
+  get_sources() and the list hook right after it, ahead of BetterPOV's
+  cancel check. abk_device_select treats BetterPOV as POV. Patcher entry
+  (feature ab_search) keeps the bridge after BetterPOV updates; Search
+  All off removes it again.
+- BetterPOV setup on boxes that do not have it (once, from the service,
+  when Home is quiet): repository.betterpov from repository.taiseer, then
+  BetterPOV from repository.betterpov (Add-on Portal install), BetterPOV's
+  "Import your settings from POV" run and answered (only when POV is
+  installed; not asked again on its home screen), Update TMDb Helper
+  Players without dialogs (plus BetterPOV's own players if the pack lacks
+  them), then Kodi restarts. A failed install retries for 3 boots.
+  betterpov_setup.py.
 - Lucent Player: the format flags row hides while a lower panel is open.
   Video 2026-12-03 (Project Hail Mary): pressing down into chapters /
   bookmarks (videobookmarks), cast and crew (1141) left the flags row

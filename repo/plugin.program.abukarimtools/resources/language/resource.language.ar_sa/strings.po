@@ -4132,3 +4132,23 @@ msgctxt "#32509"
 msgid "Put back the icons, nodes and menus you had before the New Look?"
 msgstr "هل تريد إرجاع الأيقونات والعُقد والقوائم التي كانت قبل المظهر الجديد؟"
 
+msgctxt "#32510"
+msgid "Setting up BetterPOV..."
+msgstr "جارٍ إعداد BetterPOV..."
+
+msgctxt "#32511"
+msgid "Importing your POV settings..."
+msgstr "جارٍ استيراد إعدادات POV..."
+
+msgctxt "#32512"
+msgid "Updating the TMDb Helper players..."
+msgstr "جارٍ تحديث مشغّلات TMDb Helper..."
+
+msgctxt "#32513"
+msgid "BetterPOV is ready. Restarting Kodi..."
+msgstr "أصبح BetterPOV جاهزًا. جارٍ إعادة تشغيل Kodi..."
+
+msgctxt "#32514"
+msgid "BetterPOV is not installed. Install it now?[CR][CR]Your POV settings are imported, the TMDb Helper players are updated, and Kodi restarts once."
+msgstr "BetterPOV غير مثبّت. هل تريد تثبيته الآن؟[CR][CR]ستُستورد إعدادات POV، وتُحدَّث مشغّلات TMDb Helper، ثم يُعاد تشغيل Kodi مرة واحدة."
+

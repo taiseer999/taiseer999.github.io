@@ -1545,6 +1545,17 @@ def main():
         _log('Najd check failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 4.12.124: BetterPOV on every box that lacks it (once): repository.betterpov
+    # from repository.taiseer, BetterPOV from it, POV settings import, TMDb
+    # Helper players, restart. Background thread, waits out first-run,
+    # playback and dialogs. Fenced.
+    try:
+        from resources.lib import betterpov_setup
+        betterpov_setup.start_boot_ensure(monitor)
+    except Exception:
+        _log('BetterPOV setup failed to start (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # 4.7.22: Search All - when the episode it played ends by itself, Kodi's
     # replay of the launching TMDbHelper item searches the NEXT episode.
     try:

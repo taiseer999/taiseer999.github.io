@@ -3995,6 +3995,20 @@ PATCHES = [
     {'addon_id': 'plugin.video.pov', 'lucent': 'pov_search', 'feature': 'ab_search', 'not_found_ok': True,
      'rel_path': os.path.join('resources', 'lib', 'modules', 'entry.py'),
      'old': '', 'new': '', 'description': 'POV - Search All bridge (app_list_sources / app_play_source)'},
+    {'addon_id': 'plugin.video.betterpov', 'lucent': 'betterpov_search', 'feature': 'ab_search', 'not_found_ok': True,
+     'rel_path': os.path.join('resources', 'lib', 'modules', 'entry.py'),
+     'old': '', 'new': '', 'description': 'BetterPOV - Search All bridge (app_list_sources / app_play_source)'},
+    # 4.12.127: BetterPOV's auto-start loading screen (windows/splash.py) - off.
+    # It covers Kodi's Videos window while BetterPOV's Home opens at boot; Home
+    # itself (run_home -> release_splash) works the same without it.
+    {'addon_id': 'plugin.video.betterpov', 'not_found_ok': True,
+     'rel_path': os.path.join('resources', 'lib', 'modules', 'entry.py'),
+     'old': "\t\tif get_setting('home.enabled', 'true') == 'true':\n\t\t\ttry:\n\t\t\t\tfrom windows.splash import show_splash\n",
+     'new': "\t\tif False and get_setting('home.enabled', 'true') == 'true':  # ABK: BetterPOV splash off\n\t\t\ttry:\n\t\t\t\tfrom windows.splash import show_splash\n",
+     'already_patched_check': '# ABK: BetterPOV splash off',
+     'fallback_pattern': r"if get_setting\('home\.enabled', 'true'\) == 'true':(?=\s*\n\s*try:\s*\n\s*from windows\.splash import show_splash)",
+     'fallback_repl': "if False and get_setting('home.enabled', 'true') == 'true':  # ABK: BetterPOV splash off",
+     'description': 'BetterPOV entry.py - no auto-start splash screen'},
     {'addon_id': 'plugin.video.umbrella', 'lucent': 'umbrella_search', 'feature': 'ab_search', 'not_found_ok': True,
      'rel_path': os.path.join('resources', 'lib', 'modules', 'router.py'),
      'old': '', 'new': '', 'description': 'Umbrella - Search All bridge (app_list_sources / app_play_source)'},
@@ -7322,7 +7336,7 @@ def reload_skin_if_pending():
 
 def _revert_search(wanted=None):
     from resources.lib import lucent_sources
-    for profile in ('redlight_search', 'pov_search', 'umbrella_search', 'dexhub_search'):
+    for profile in ('redlight_search', 'pov_search', 'betterpov_search', 'umbrella_search', 'dexhub_search'):
         aid = lucent_sources.SPECS[profile]['addon_id']
         if wanted is not None and aid not in wanted:
             continue
@@ -7422,32 +7436,49 @@ TMDBH_FORCED_SETTINGS = (
 )
 
 
-def _force_tmdbh_settings():
-    """Set TMDBH_FORCED_SETTINGS through Kodi's own settings store.
+# 4.12.128: BetterPOV must not take over Kodi's start. Its auto-start (on by
+# default, and switched on once by its own migration) opened BetterPOV's Home
+# over the skin at every boot, with a splash in front. migrated.autostart_on
+# is set too, so that migration never switches it back on.
+BETTERPOV_FORCED_SETTINGS = (
+    ('auto_start_pov',        'false'),
+    ('migrated.autostart_on', 'true'),
+)
 
-    Yields (ok, msg, wrote). One xbmcaddon.Addon() call, made only when
-    TMDbHelper is installed in the standard addons/ folder (no registry
-    lookup), and setSetting only for values that differ.
+
+def _force_settings(aid, pairs):
+    """Set (id, value) pairs through Kodi's own settings store.
+
+    Yields (ok, msg, wrote). One xbmcaddon.Addon() call, made only when the
+    add-on is installed in the standard addons/ folder (no registry lookup),
+    and setSetting only for values that differ.
     """
-    aid = 'plugin.video.themoviedb.helper'
     if not os.path.isdir(os.path.join(ADDONS_DIR, aid)):
         return
     try:
         import xbmcaddon
-        tm = xbmcaddon.Addon(aid)
+        ad = xbmcaddon.Addon(aid)
     except Exception as e:
         yield False, '[%s] forced settings: %s' % (aid, e), False
         return
-    for sid, val in TMDBH_FORCED_SETTINGS:
+    for sid, val in pairs:
         try:
-            cur = (tm.getSetting(sid) or '').strip()
+            cur = (ad.getSetting(sid) or '').strip()
             if cur.lower() == val.lower():
                 yield True, '[%s] Setting %s already %s – skipping.' % (aid, sid, val), False
                 continue
-            tm.setSetting(sid, val)
+            ad.setSetting(sid, val)
             yield True, '[%s] Setting forced: %s = %s (was %s)' % (aid, sid, val, cur or 'empty'), True
         except Exception as e:
             yield False, '[%s] Setting %s: %s' % (aid, sid, e), False
+
+
+def _force_tmdbh_settings():
+    return _force_settings('plugin.video.themoviedb.helper', TMDBH_FORCED_SETTINGS)
+
+
+def force_betterpov_settings():
+    return _force_settings('plugin.video.betterpov', BETTERPOV_FORCED_SETTINGS)
 
 
 # 4.12.37: one patch run at a time across every AB Tools process. The boot
@@ -7698,8 +7729,13 @@ def _apply_set(group=None, addon_ids=None):
     # The settings.xml entries above fix the files, but Kodi already holds
     # TMDbHelper's settings in memory (its service starts before the boot
     # sweep) and writes them back over the file on its next save.
+    _forced = []
     if not addon_ids or 'plugin.video.themoviedb.helper' in _scope:
-        for ok, msg, wrote in _force_tmdbh_settings():
+        _forced.append(_force_tmdbh_settings())
+    if not addon_ids or 'plugin.video.betterpov' in _scope:
+        _forced.append(force_betterpov_settings())
+    for _gen in _forced:
+        for ok, msg, wrote in _gen:
             _log(msg)
             results.append((ok, msg))
             if ok:

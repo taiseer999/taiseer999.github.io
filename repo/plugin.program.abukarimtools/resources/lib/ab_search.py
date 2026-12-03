@@ -110,6 +110,7 @@ ADDONS = (('rl', 'plugin.video.redlight', 'Red Light', 'RL'),
           ('fl', 'plugin.video.fenlight', 'Fen Light', 'FL'),
           ('umb', 'plugin.video.umbrella', 'Umbrella', 'UM'),
           ('pov', 'plugin.video.pov', 'POV', 'POV'),
+          ('bpov', 'plugin.video.betterpov', 'BetterPOV', 'BPOV'),   # 4.12.124: POV fork
           ('aio', 'plugin.video.aiostreams', 'AIOStreams', 'AIO'),
           ('dex', 'plugin.video.dexhub', 'Dex Hub', 'DEX'),
           ('en', 'plugin.video.easynewsx', 'EasyNews', 'EN'),
@@ -121,9 +122,11 @@ _SUPPORT = {'fl': (os.path.join(_MODULES, 'router.py'), 'app_list_sources'),
             'rl': (os.path.join(_MODULES, 'router.py'), 'abk_device_select'),
             'umb': (os.path.join(_MODULES, 'router.py'), 'abk_device_select'),
             'pov': (os.path.join(_MODULES, 'entry.py'), 'abk_device_select'),
+            'bpov': (os.path.join(_MODULES, 'entry.py'), 'abk_device_select'),
             'dex': (os.path.join('resources', 'lib', 'plugin.py'), 'abk_dexhub_search')}
 # Search All bridge patch (lucent_sources.SPECS) per add-on; Fen Light has the modes natively
-_BRIDGE = {'rl': 'redlight_search', 'umb': 'umbrella_search', 'pov': 'pov_search', 'dex': 'dexhub_search'}
+_BRIDGE = {'rl': 'redlight_search', 'umb': 'umbrella_search', 'pov': 'pov_search',
+           'bpov': 'betterpov_search', 'dex': 'dexhub_search'}
 
 LIST, CHIPS = 2000, 2300
 # 4.10.6: source grid under the plot (Fen Light+ style), 3 x 7 chips - keep in

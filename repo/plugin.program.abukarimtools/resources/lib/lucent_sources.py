@@ -220,6 +220,26 @@ SPECS['pov_search'] = {
     ],
 }
 SPECS['pov_search']['cleanup'] = [os.path.join(_MOD, 'episode_tools.py')]
+# 4.12.124: BetterPOV (plugin.video.betterpov) - POV fork with POV's entry.py
+# route table, so the same router hook. Its source_select checks a cancel flag
+# between get_sources() and _process_post_results(), so the play hook goes in
+# front of get_sources() itself (a pick never scrapes again) and the list hook
+# right after it, before the cancel check.
+SPECS['betterpov_search'] = {
+    'addon_id': 'plugin.video.betterpov', 'label': 'BetterPOV', 'search': True,
+    'xml': (), 'media': False, 'helper': _HELPER_SEARCH,
+    'hooks': [
+        (os.path.join(_MOD, 'entry.py'), '\tif mode in POV_ROUTES: return POV_ROUTES[mode](params)\n',
+         "if mode in ('app_list_sources', 'app_play_source'):\n\tfrom modules.abk_device_select import app_mode\n\treturn app_mode(mode, params)\n",
+         'before'),
+        (os.path.join(_MOD, 'sources.py'), '\t\tresults = self.get_sources()\n\t\tif self.canceled: return self._canceled()\n',
+         "if self.params.get('play_selected'):\n\tself.progress_dialog = DialogProgress(getattr(self, 'full_screen', False))\n"
+         "\tfrom modules.abk_device_select import play_selected_source\n\treturn play_selected_source(self)\n", 'before'),
+        (os.path.join(_MOD, 'sources.py'), '\t\tresults = self.get_sources()\n',
+         "if self.params.get('device_list') == 'true':\n\tfrom modules.abk_device_select import output_sources_directory\n\treturn output_sources_directory(self, results)\n",
+         'after'),
+    ],
+}
 # Fen Light has the list / play modes natively: nothing to hook any more,
 # only the 4.7.18 next-episode hook to take out of modules/sources.py
 SPECS['fenlight_search'] = {

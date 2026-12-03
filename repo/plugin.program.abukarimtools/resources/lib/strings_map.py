@@ -58,6 +58,7 @@ ID ranges:
   32463-32488  Customizations regrouped by screen, Skins category, short menu labels (4.12.112)
   32489-32493  Search All - next stream on failure (4.12.115)
   32494-32509  AF3 New Look (4.12.121)
+  32510-32514  BetterPOV setup (4.12.124, install question 4.12.129)
 """
 
 STRINGS = {
@@ -1328,4 +1329,9 @@ STRINGS = {
     32507: ('Your current files could not be backed up.[CR]Apply the New Look without a backup?', 'تعذّر حفظ ملفاتك الحالية.[CR]هل تريد تطبيق المظهر الجديد دون نسخة احتياطية؟'),
     32508: ('The previous look could not be restored.', 'تعذّرت استعادة المظهر السابق.'),
     32509: ('Put back the icons, nodes and menus you had before the New Look?', 'هل تريد إرجاع الأيقونات والعُقد والقوائم التي كانت قبل المظهر الجديد؟'),
+    32510: ('Setting up BetterPOV...', 'جارٍ إعداد BetterPOV...'),
+    32511: ('Importing your POV settings...', 'جارٍ استيراد إعدادات POV...'),
+    32512: ('Updating the TMDb Helper players...', 'جارٍ تحديث مشغّلات TMDb Helper...'),
+    32513: ('BetterPOV is ready. Restarting Kodi...', 'أصبح BetterPOV جاهزًا. جارٍ إعادة تشغيل Kodi...'),
+    32514: ('BetterPOV is not installed. Install it now?[CR][CR]Your POV settings are imported, the TMDb Helper players are updated, and Kodi restarts once.', 'BetterPOV غير مثبّت. هل تريد تثبيته الآن؟[CR][CR]ستُستورد إعدادات POV، وتُحدَّث مشغّلات TMDb Helper، ثم يُعاد تشغيل Kodi مرة واحدة.'),
 }

@@ -2,6 +2,24 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.130",
+   "from": "4.12.122",
+   "en": [
+    "When BetterPOV is missing, AB Tools asks whether to install it once the screen is quiet: from its own repository, with your POV settings imported and the TMDb Helper players updated, then Kodi restarts once.",
+    "BetterPOV no longer opens by itself when Kodi starts, and its loading screen is gone.",
+    "Search All: BetterPOV joins the list.",
+    "Lucent Player: the format flags no longer cover the chapters or cast panel.",
+    "Najd Smart Subtitles now installs on Android boxes (Shield, Fire TV)."
+   ],
+   "ar": [
+    "عندما يكون BetterPOV غير مثبّت، يسألك AB Tools بعد أن تهدأ الشاشة إن كنت تريد تثبيته: من مستودعه الخاص، مع استيراد إعدادات POV وتحديث مشغّلات TMDb Helper، ثم يُعاد تشغيل Kodi مرة واحدة.",
+    "لم يعد BetterPOV يفتح تلقائيًا عند تشغيل Kodi، وأُزيلت شاشة التحميل الخاصة به.",
+    "البحث الشامل: أُضيف BetterPOV إلى القائمة.",
+    "مشغّل لوسنت: لم تعد شارات الصيغة تغطي لوحة الفصول أو طاقم العمل.",
+    "أصبحت ترجمة نجد الذكية تُثبَّت على أجهزة أندرويد (Shield وFire TV)."
+   ]
+  },
+  {
    "v": "4.12.121",
    "en": [
     "Arctic Fuse 3 New Look (Customizations > Look): landscape section icons, new TMDb Helper nodes and home menus in one step. Your previous look is kept and can be restored."

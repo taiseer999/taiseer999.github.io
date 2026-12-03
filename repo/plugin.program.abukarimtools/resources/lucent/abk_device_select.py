@@ -90,6 +90,10 @@ def app_mode(mode, params):
 	return _run(aid, 'play', p)
 
 
+# 4.12.124: BetterPOV is a POV fork - same Sources.source_select / play_file
+_POV_IDS = ('plugin.video.pov', 'plugin.video.betterpov')
+
+
 def _none(v):
 	return None if v in (None, '', 'None') else v
 
@@ -107,9 +111,9 @@ def _run(aid, kind, p):
 		finally:
 			if restore: restore()
 	from modules.sources import Sources
-	if aid == 'plugin.video.pov':
+	if aid in _POV_IDS:
 		_guard_pov_meta()
-	if aid == 'plugin.video.pov' and kind == 'list':
+	if aid in _POV_IDS and kind == 'list':
 		import modules.sources as pov
 		restore = _guard_pov(pov)
 		try:
@@ -121,7 +125,7 @@ def _run(aid, kind, p):
 		p.update({'device_list': 'true', 'background': 'true', 'autoplay': 'false', 'prescrape': 'false'})
 	else:
 		p.update({'play_selected': p.get('request_id', ''), 'autoplay': 'false'})
-	if aid == 'plugin.video.pov':
+	if aid in _POV_IDS:
 		return Sources().source_select(p)
 	return Sources().playback_prep(p)
 
@@ -147,8 +151,8 @@ def _guard_pov_meta():
 		from caches.meta_cache import MetaCache
 	except Exception:
 		return
-	orig = MetaCache.get_memory_cache
-	if getattr(orig, '_abk', False): return
+	orig = getattr(MetaCache, 'get_memory_cache', None)
+	if orig is None or getattr(orig, '_abk', False): return
 	def safe(self, *a, **k):
 		try:
 			return orig(self, *a, **k)
