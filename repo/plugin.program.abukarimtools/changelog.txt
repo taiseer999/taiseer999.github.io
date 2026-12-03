@@ -1,3 +1,7 @@
+v4.12.133  (2026-12-03)
+- AF3 New Look: TMDb Helper nodes Movies Networks and TV Networks
+  refreshed (list2-5.json still kept - menus open them).
+
 v4.12.132  (2026-12-03)
 - AF3 New Look: skinvariables menus refreshed again (1101widgets,
   1102widgets, homewidgets, hubs).

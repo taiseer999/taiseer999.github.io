@@ -56,11 +56,6 @@
       "name": "TOD",
       "icon": "special://skin/extras/icons/tod.png",
       "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1750"
-    },
-    {
-      "name": "AD tv",
-      "icon": "special://skin/extras/icons/ADTV.png",
-      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1958"
     }
   ]
 }

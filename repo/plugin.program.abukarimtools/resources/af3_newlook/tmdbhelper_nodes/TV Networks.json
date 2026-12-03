@@ -63,11 +63,6 @@
       "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=1750"
     },
     {
-      "name": "AD tv",
-      "icon": "special://skin/extras/icons/ADTV.png",
-      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=1958"
-    },
-    {
       "name": "History",
       "icon": "special://skin/extras/icons/his.png",
       "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=History&tmdb_type=tv&with_id=True&with_networks=65"
