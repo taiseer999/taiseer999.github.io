@@ -2484,7 +2484,7 @@ By using or contributing to this repository, you agree that the developer is not
 	</extension>
 </addon><addon id="resource.images.af3.classicflags" name="AF3 Classic OSD Flags" version="1.0.0" provider-name="ABUKARIM">
     <requires>
-        <import addon="kodi.resource" version="1.0.1" />
+        <import addon="kodi.resource" version="1.0.0" />
     </requires>
     <extension point="kodi.resource.images" compile="false" type="flags" />
     <extension point="xbmc.addon.metadata">
