@@ -1,3 +1,12 @@
+v4.12.140  (2026-12-04)
+- Player Style page (AM9 screenshot): 4.12.138 showed a single row
+  "AF3: Player Style: Lucent" - the three styles were one click deeper and
+  the Moonrise rows only appeared once Moonrise was on, so it looked as if
+  Moonrise was missing. The page now lists Arctic Fuse 3, Lucent and
+  Moonrise directly (the active one in bold, "current"), then "Moonrise
+  colours" and "Coloured ratings" (always shown). Picking a style applies
+  it; the skin reloads once when the page closes. String 32593.
+
 v4.12.139  (2026-12-04)
 - Moonrise Player: the audio / subtitle lists pass an expression NAME as a
   parameter (current = MROSD_AudioCurrent / SubCurrent / OffCurrent, read

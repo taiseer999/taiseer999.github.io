@@ -60,7 +60,7 @@ ID ranges:
   32494-32509  AF3 New Look (4.12.121)
   32510-32514  BetterPOV setup (4.12.124, install question 4.12.129)
   32539-32540  AF3 Arabic Section tab (4.12.135)
-  32550-32592  AF3 Moonrise Player + Player Style (4.12.136-138)
+  32550-32593  AF3 Moonrise Player + Player Style (4.12.136-140)
 """
 
 STRINGS = {
@@ -1378,6 +1378,7 @@ STRINGS = {
     32590: ('Day (evening colours)', 'نهاري (ألوان المساء)'),
     32591: ('Night (deep blue)', 'ليلي (أزرق داكن)'),
     32592: ('Coloured ratings', 'تقييمات ملوّنة'),
+    32593: ('current', 'الحالي'),
     32539: ('Arabic Section Tab', 'تبويب القسم العربي'),
     32540: ('Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden.', 'إظهار قسم «القسم العربي» في الصفحة الرئيسية لواجهة Arctic Fuse 3 أو إخفاؤه (شاهد VIP والأفلام والمسلسلات العربية). تبقى الودجات محفوظة أثناء إخفائه.'),
 }

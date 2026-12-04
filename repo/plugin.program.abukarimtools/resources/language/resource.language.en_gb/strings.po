@@ -4324,3 +4324,7 @@ msgctxt "#32592"
 msgid "Coloured ratings"
 msgstr ""
 
+msgctxt "#32593"
+msgid "current"
+msgstr ""
+

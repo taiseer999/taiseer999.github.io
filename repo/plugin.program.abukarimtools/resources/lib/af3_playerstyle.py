@@ -124,8 +124,10 @@ def _pick_colours():
 
 
 def run():
-    """4.12.138: a small page - the style, and with Moonrise its colours and
-    coloured ratings (both live, no reload)."""
+    """4.12.140: one page - the three player styles as rows (the active one
+    marked), then Moonrise's colours and coloured ratings (live, no reload).
+    4.12.138 showed only a single "Player Style" row, which read as if the
+    choices were missing."""
     if not xbmc.getCondVisibility('System.HasAddon(%s)' % SKIN_ID):
         xbmcgui.Dialog().ok(TITLE, T(30440))          # AF3 is not installed
         return
@@ -133,23 +135,36 @@ def run():
         xbmcgui.Dialog().ok(TITLE, T(30602))          # switch to AF3 first
         return
     _ensure_patch()
+    from resources.lib import af3_lucentplayer_toggle as lp
+    from resources.lib import moonrise_colours as mc
     reload_needed = False
-    pos = 0
+    pos = None
     while True:
         cur = current()
-        rows = [('style', '%s: %s' % (T(32581), T(_LABEL[cur])))]
-        if cur == 'moonrise':
-            from resources.lib import moonrise_colours as mc
-            on = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % RATINGS))
-            rows.append(('colours', '%s: %s' % (T(32587), T(_COLOUR_LABEL[mc.mode()]))))
-            rows.append(('ratings', '%s: %s' % (T(32592), T(32449) if on else T(30857))))
-        pick = xbmcgui.Dialog().select(TITLE, [r[1] for r in rows], preselect=min(pos, len(rows) - 1))
+        rows = [(s_, '[B]%s  (%s)[/B]' % (T(_LABEL[s_]), T(32593)) if s_ == cur else T(_LABEL[s_]))
+                for s_ in STYLES]
+        on = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % RATINGS))
+        rows.append(('colours', '%s: %s' % (T(32587), T(_COLOUR_LABEL[mc.mode()]))))
+        rows.append(('ratings', '%s: %s' % (T(32592), T(32449) if on else T(30857))))
+        if pos is None:
+            pos = STYLES.index(cur)
+        pick = xbmcgui.Dialog().select(T(32581), [r[1] for r in rows], preselect=pos)
         if pick < 0:
             break
         pos = pick
         what = rows[pick][0]
-        if what == 'style':
-            reload_needed = _pick_style(cur) or reload_needed
+        if what in STYLES:
+            if what == cur:
+                continue
+            if (what == 'lucent' and not lp._files_present()) or \
+                    (what == 'moonrise' and not moonrise_files_present()):
+                xbmcgui.Dialog().ok(TITLE, T(32586))  # run Apply Patches first
+                continue
+            set_style(what)
+            reload_needed = True
+            xbmc.sleep(250)                     # let the skin bools settle before re-reading
+            xbmcgui.Dialog().notification(TITLE, T(32585) % T(_LABEL[what]),
+                                          xbmcgui.NOTIFICATION_INFO, 2500)
         elif what == 'colours':
             _pick_colours()
         elif what == 'ratings':
