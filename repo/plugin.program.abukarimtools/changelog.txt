@@ -1,3 +1,14 @@
+v4.12.141  (2026-12-04)
+- Moonrise Player, from the AM9:
+  - full size again (port.py ZOOM 100, no zoom element): the panel spans
+    80-1840 as in Moonrise. The 4.12.137 "too wide" was the Mac window
+    cutting the right side of the GUI, not the OSD.
+  - with a next-up title on the info row the ratings had only 540 px and
+    the sixth rating showed its logo without the number; ratings now get
+    760 px and the next-up title at most 300 px (it scrolls).
+  - "Sleep after this" in Arabic shortened to "إيقاف بعده" / "سيتوقف بعده"
+    (it was cut in the button).
+
 v4.12.140  (2026-12-04)
 - Player Style page (AM9 screenshot): 4.12.138 showed a single row
   "AF3: Player Style: Lucent" - the three styles were one click deeper and

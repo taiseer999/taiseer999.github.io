@@ -4162,11 +4162,11 @@ msgstr "إظهار قسم «القسم العربي» في الصفحة الرئ
 
 msgctxt "#32550"
 msgid "Sleeping after this"
-msgstr "سيتوقف بعد هذا العرض"
+msgstr "سيتوقف بعده"
 
 msgctxt "#32551"
 msgid "Sleep after this"
-msgstr "إيقاف بعد هذا العرض"
+msgstr "إيقاف بعده"
 
 msgctxt "#32552"
 msgid "Director"

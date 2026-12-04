@@ -269,6 +269,14 @@ assert 'value="Action(PlayerProcessInfo)"' in defs
 defs = defs.replace('value="Action(PlayerProcessInfo)"', 'value="RunScript(script.tinyppi)"')
 defs = re.sub(r'(<include name="ABK_MR_MROSD_AwardsOnload">)[\s\S]*?(</include>)',
               lambda m: m.group(1) + '\n        ' + AWARDS_ONLOAD + '\n    ' + m.group(2), defs)
+# 4.12.141: with a next-up title on the info row the ratings only had 540 px
+# and the sixth rating lost its number; ratings 760, next-up title max 300
+assert '<param name="withnext_w" value="540"/>' in OSD_CONTROLS
+OSD_CONTROLS = OSD_CONTROLS.replace('<param name="withnext_w" value="540"/>', '<param name="withnext_w" value="760"/>')
+_i = defs.index('<include name="ABK_MR_MROSD_InfoRow">')
+_j = defs.index('</definition>', _i)
+assert defs.count('<width max="480">auto</width>', _i, _j) == 1
+defs = defs[:_i] + defs[_i:_j].replace('<width max="480">auto</width>', '<width max="300">auto</width>') + defs[_j:]
 osd_c = convert(OSD_CONTROLS)
 seek_c = convert(SEEK_CONTROLS)
 root_items = convert('\n'.join(OSD_ROOT))
@@ -297,9 +305,11 @@ win = ('    <include name="ABK_MR_VideoOSD_Window">\n'
 
 # 4.12.137: Moonrise draws its OSD 1760 px wide (80..1840); on AF3 it is
 # scaled down from the bottom centre so it sits narrower on the screen.
-ZOOM = 85
+# 4.12.141: back to full size on the AM9 (the 4.12.137 "too wide" came from
+# the Mac window cutting the GUI's right side); 100 = no zoom element
+ZOOM = 100
 ZOOM_ANIM = ('            <animation effect="zoom" start="%d" end="%d" center="960,1080" time="0" '
-             'condition="true">Conditional</animation>\n' % (ZOOM, ZOOM))
+             'condition="true">Conditional</animation>\n' % (ZOOM, ZOOM)) if ZOOM != 100 else ''
 
 
 def group(name, inner_xml, visible):

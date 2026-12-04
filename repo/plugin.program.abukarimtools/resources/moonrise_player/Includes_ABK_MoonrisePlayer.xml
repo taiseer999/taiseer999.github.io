@@ -5283,7 +5283,7 @@
 					<visible>$EXP[ABK_MR_OSD_HasNext]</visible>
 				<aspectratio>stretch</aspectratio></control>
 				<control type="label">
-					<width max="480">auto</width>
+					<width max="300">auto</width>
 					<height>40</height>
 					<font>abk_mr_ui_22_semibold</font>
 					<label>$ADDON[plugin.program.abukarimtools 32576]  ·  $VAR[ABK_MR_OSD_NextLabel]</label>
@@ -5573,7 +5573,6 @@
     <include name="ABK_MR_VideoOSD">
         <control type="group">
             <visible>!Pvr.IsPlayingTV</visible>
-            <animation effect="zoom" start="85" end="85" center="960,1080" time="0" condition="true">Conditional</animation>
 <include>ABK_MR_MROSD_RatingsList</include>
 		
 <control type="group">
@@ -5690,7 +5689,7 @@
 				<param name="top" value="780"/>
 				<param name="width" value="1440"/>
 				<param name="ratings_w" value="1060"/>
-				<param name="withnext_w" value="540"/>
+				<param name="withnext_w" value="760"/>
 				<param name="slide" value="true"/>
 				<param name="clock" value="true"/>
 			</include>
@@ -5776,7 +5775,6 @@
     <include name="ABK_MR_SeekBar">
         <control type="group">
             <visible>!Pvr.IsPlayingTV</visible>
-            <animation effect="zoom" start="85" end="85" center="960,1080" time="0" condition="true">Conditional</animation>
 <control type="group">
 			<visible>!$EXP[ABK_MR_OSD_SeekBarHidden]</visible>
 			<visible>!Player.HasGame</visible>

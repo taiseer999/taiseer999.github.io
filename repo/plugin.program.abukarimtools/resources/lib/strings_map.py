@@ -1337,8 +1337,8 @@ STRINGS = {
     32513: ('BetterPOV is ready. Restarting Kodi...', 'أصبح BetterPOV جاهزًا. جارٍ إعادة تشغيل Kodi...'),
     32514: ('BetterPOV is not installed. Install it now?[CR][CR]Your POV settings are imported, the TMDb Helper players are updated, and Kodi restarts once.', 'BetterPOV غير مثبّت. هل تريد تثبيته الآن؟[CR][CR]ستُستورد إعدادات POV، وتُحدَّث مشغّلات TMDb Helper، ثم يُعاد تشغيل Kodi مرة واحدة.'),
     # ---- 4.12.136: AF3 Moonrise Player (CE-Repo/skin.moonrise) - skin labels 32550-32577, Player Style 32580-32586 ----
-    32550: ('Sleeping after this', 'سيتوقف بعد هذا العرض'),
-    32551: ('Sleep after this', 'إيقاف بعد هذا العرض'),
+    32550: ('Sleeping after this', 'سيتوقف بعده'),
+    32551: ('Sleep after this', 'إيقاف بعده'),
     32552: ('Director', 'المخرج'),
     32553: ('Ends at', 'ينتهي في'),
     32554: ('past', 'بعد'),
