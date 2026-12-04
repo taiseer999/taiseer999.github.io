@@ -141,7 +141,7 @@ def is_generic_name(filename):
     return len(b) < 4 or b in GENERIC_NAMES or is_random_name(filename)
 
 
-_RANDOM_RE = re.compile(r'^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,})$', re.I)
+_RANDOM_RE = re.compile(r'^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,}|eyJ[A-Za-z0-9_-]{8,}(?:\.[A-Za-z0-9_-]*)*|[A-Za-z0-9_-]{40,})$', re.I)
 
 
 def is_random_name(filename):

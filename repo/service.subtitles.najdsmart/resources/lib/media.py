@@ -257,8 +257,10 @@ def current():
                 v[k] = clean
     # fill gaps from the file name
     g = guess_from_name(v['filename'])
+    # a link id, or a sign-in token used as the file name (eyJhbGci... from some debrid
+    # links): it is no title, never search with it
     fname_ok = bool(g['title']) and not re.match(
-        r'^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,})$',
+        r'^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,}|eyJ[A-Za-z0-9_-]{8,}(?:\.[A-Za-z0-9_-]*)*|[A-Za-z0-9_-]{40,})$',
         os.path.splitext(v['filename'])[0], re.I)
     # a film the player calls an episode ('Lupin III - The Mystery of Mamo (1978).mkv' sent
     # as season 20 episode 108): the file name has a year and no episode number, and Kodi's
@@ -277,7 +279,7 @@ def current():
             v[k + '_orig'] = v[k]
             v[k] = latin
             log('%s "%s" has no Latin letters: searching as "%s"' % (k, v[k + '_orig'], latin))
-    if not v['title'] and not v['tvshow']:
+    if not v['title'] and not v['tvshow'] and fname_ok:
         if g['season']:
             v['tvshow'] = g['title']
         else:
@@ -359,7 +361,7 @@ def enable_arabic_stream():
     return 'switched' if ok == 'OK' else ''
 
 
-_RANDOM_NAME = re.compile(r'^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,})$', re.I)
+_RANDOM_NAME = re.compile(r'^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,}|eyJ[A-Za-z0-9_-]{8,}(?:\.[A-Za-z0-9_-]*)*|[A-Za-z0-9_-]{40,})$', re.I)
 
 
 def source_of_audio(codec):

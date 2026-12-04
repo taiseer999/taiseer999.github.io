@@ -69,7 +69,7 @@ def start(video, item, how=''):
     it = item or {}
     d['version'] = ADDON.getAddonInfo('version')
     d['subtitle'] = {'source': it.get('source') or it.get('provider') or '', 'release': it.get('release') or '',
-                     'how': how}
+                     'how': how, 'provider': it.get('provider') or '', 'id': str(it.get('id') or '')}
     _save(video, d)
 
 

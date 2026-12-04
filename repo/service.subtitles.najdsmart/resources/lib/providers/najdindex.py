@@ -206,6 +206,14 @@ def send_report(video, text, verdict='', note='', count=1):
     body = {'title': title[:120], 'season': _int(video.get('season')), 'episode': _int(video.get('episode')),
             'version': ver, 'verdict': verdict, 'note': (note or '')[:400], 'count': int(count),
             'text': text}
+    # the subtitle came from the index: the verdict counts for or against it there
+    try:
+        from .. import trace
+        sub = (trace._load(video) or {}).get('subtitle') or {}
+        if sub.get('provider') == 'najdindex' and _int(sub.get('id')) is not None:
+            body['index_id'] = _int(sub.get('id'))
+    except Exception:
+        pass
     hdr = dict(_h(), **{'X-Najd-Version': ver})
     try:
         res = http(BASE + '/v1/report', json_body=body, headers=hdr, timeout=40, retries=1)
