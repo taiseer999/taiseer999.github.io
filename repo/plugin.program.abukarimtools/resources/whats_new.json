@@ -2,6 +2,42 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.139",
+   "en": [
+    "Moonrise Player: the current track is marked again in the audio and subtitle lists."
+   ],
+   "ar": [
+    "مشغّل مونرايز: عاد تمييز المسار الحالي في قائمتي الصوت والترجمة."
+   ]
+  },
+  {
+   "v": "4.12.138",
+   "en": [
+    "Moonrise Player: the player screen is centred again; its colours can follow the film poster or day / night, and the ratings can be in colour (Customizations > Player > Player Style)."
+   ],
+   "ar": [
+    "مشغّل مونرايز: عادت شاشة المشغّل إلى المنتصف، ويمكن أن تتبع ألوانها ملصق الفيلم أو النهار والليل، ويمكن عرض التقييمات بالألوان (التخصيصات > المشغّل > نمط المشغّل)."
+   ]
+  },
+  {
+   "v": "4.12.137",
+   "en": [
+    "Moonrise Player: the Arctic Fuse 3 info no longer shows over it, Stats opens TinyPPI, the codec logos row is hidden and the player screen is narrower."
+   ],
+   "ar": [
+    "مشغّل مونرايز: لم تعد معلومات Arctic Fuse 3 تظهر فوقه، وزر الإحصاءات يفتح TinyPPI، وأُخفي صف شعارات الترميز، وصارت شاشة المشغّل أضيق."
+   ]
+  },
+  {
+   "v": "4.12.136",
+   "en": [
+    "Customizations > Player: Player Style - choose the Arctic Fuse 3 player, Lucent or the new Moonrise player (OSD and pause screen from the Moonrise skin)."
+   ],
+   "ar": [
+    "التخصيصات > المشغّل: نمط المشغّل - اختر مشغّل Arctic Fuse 3 أو لوسنت أو مشغّل مونرايز الجديد (واجهة التحكم وشاشة الإيقاف المؤقت من واجهة مونرايز)."
+   ]
+  },
+  {
    "v": "4.12.135",
    "en": [
     "Customizations > Home screen: Arabic Section Tab - show or hide the Arctic Fuse 3 hub with the Arabic lists (Shahid VIP, Arabic movies and series), now named \"Arabic Section\"."

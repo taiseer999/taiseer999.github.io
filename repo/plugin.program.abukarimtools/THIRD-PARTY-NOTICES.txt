@@ -79,6 +79,22 @@ designs that follow Lucent's look (resources/af3_lucent/, the settings window,
 sub_list.py, streaming_rows.py) are AB Tools' own code and artwork.
 
 
+2b. Ports from Moonrise by jamal2362 (GPL-2.0-or-later)
+-------------------------------------------------------
+https://github.com/CE-Repo/skin.moonrise (based on work by Omar Kamel) -
+distributed here under GPL-3.0-or-later, as GPL-2.0-or-later allows
+(resources/licenses/GPL-3.0.txt; Moonrise's own notice is
+resources/moonrise_player/LICENSE-Moonrise.txt):
+
+    resources/moonrise_player/ (Includes_ABK_MoonrisePlayer.xml,
+        Custom_1187_ABK_MR_SleepAfter.xml, media/) - see its README.txt
+    tools/moonrise_player/ (the scripts that make those files from Moonrise)
+
+These are skin files that the patcher installs into Arctic Fuse 3. No
+Moonrise Python is shipped; resources/lib/af3_playerstyle.py is AB Tools'
+own code.
+
+
 3. Lucent theme for Seren by djdirty60
 --------------------------------------
 https://github.com/djdirty60/Seren-Thema

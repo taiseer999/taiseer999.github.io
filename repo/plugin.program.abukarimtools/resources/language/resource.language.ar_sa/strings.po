@@ -2873,8 +2873,8 @@ msgid "Navy glass colours for Arctic Fuse 3: off, Lucent Glass, or Lucent Glass 
 msgstr "ألوان زجاجية كحلية لـ Arctic Fuse 3: إيقاف، أو زجاج لوسنت، أو زجاج لوسنت على أسود تام."
 
 msgctxt "#32180"
-msgid "The Lucent player screen in Arctic Fuse 3: controls, seek bar, pause card and statistics."
-msgstr "شاشة مشغّل لوسنت في Arctic Fuse 3: أزرار التحكم وشريط التقديم وبطاقة الإيقاف المؤقت والإحصاءات."
+msgid "The player screen in Arctic Fuse 3: its own, Lucent or Moonrise."
+msgstr "شاشة المشغّل في Arctic Fuse 3: الأصلية، أو لوسنت، أو مونرايز."
 
 msgctxt "#32181"
 msgid "Build the side menu and widgets of the Lucent skin from your Arctic Fuse 3 menu."
@@ -4159,4 +4159,168 @@ msgstr "تبويب القسم العربي"
 msgctxt "#32540"
 msgid "Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden."
 msgstr "إظهار قسم «القسم العربي» في الصفحة الرئيسية لواجهة Arctic Fuse 3 أو إخفاؤه (شاهد VIP والأفلام والمسلسلات العربية). تبقى الودجات محفوظة أثناء إخفائه."
+
+msgctxt "#32550"
+msgid "Sleeping after this"
+msgstr "سيتوقف بعد هذا العرض"
+
+msgctxt "#32551"
+msgid "Sleep after this"
+msgstr "إيقاف بعد هذا العرض"
+
+msgctxt "#32552"
+msgid "Director"
+msgstr "المخرج"
+
+msgctxt "#32553"
+msgid "Ends at"
+msgstr "ينتهي في"
+
+msgctxt "#32554"
+msgid "past"
+msgstr "بعد"
+
+msgctxt "#32555"
+msgid "before"
+msgstr "قبل"
+
+msgctxt "#32556"
+msgid "right at midnight"
+msgstr "عند منتصف الليل تمامًا"
+
+msgctxt "#32557"
+msgid "right at your bedtime"
+msgstr "عند موعد نومك تمامًا"
+
+msgctxt "#32558"
+msgid "h"
+msgstr "س"
+
+msgctxt "#32559"
+msgid "min"
+msgstr "د"
+
+msgctxt "#32560"
+msgid "midnight"
+msgstr "منتصف الليل"
+
+msgctxt "#32561"
+msgid "your bedtime"
+msgstr "موعد نومك"
+
+msgctxt "#32562"
+msgid "Buffering"
+msgstr "جارٍ التخزين المؤقت"
+
+msgctxt "#32563"
+msgid "Go to"
+msgstr "انتقال إلى"
+
+msgctxt "#32564"
+msgid "Skip"
+msgstr "تخطٍّ"
+
+msgctxt "#32565"
+msgid "Forward"
+msgstr "تقديم"
+
+msgctxt "#32566"
+msgid "Rewind"
+msgstr "إرجاع"
+
+msgctxt "#32567"
+msgid "Paused"
+msgstr "متوقف مؤقتًا"
+
+msgctxt "#32568"
+msgid "Audio"
+msgstr "الصوت"
+
+msgctxt "#32569"
+msgid "Subtitles"
+msgstr "الترجمة"
+
+msgctxt "#32570"
+msgid "Video"
+msgstr "الفيديو"
+
+msgctxt "#32571"
+msgid "Chapters"
+msgstr "الفصول"
+
+msgctxt "#32572"
+msgid "Stats"
+msgstr "الإحصاءات"
+
+msgctxt "#32573"
+msgid "Off"
+msgstr "إيقاف"
+
+msgctxt "#32574"
+msgid "Cast"
+msgstr "طاقم التمثيل"
+
+msgctxt "#32575"
+msgid "Back"
+msgstr "رجوع"
+
+msgctxt "#32576"
+msgid "Next"
+msgstr "التالي"
+
+msgctxt "#32577"
+msgid "No description available"
+msgstr "لا يتوفر وصف"
+
+msgctxt "#32580"
+msgid "Player Style"
+msgstr "نمط المشغّل"
+
+msgctxt "#32581"
+msgid "AF3: Player Style"
+msgstr "AF3: نمط المشغّل"
+
+msgctxt "#32582"
+msgid "Arctic Fuse 3"
+msgstr "Arctic Fuse 3"
+
+msgctxt "#32583"
+msgid "Lucent"
+msgstr "لوسنت"
+
+msgctxt "#32584"
+msgid "Moonrise"
+msgstr "مونرايز"
+
+msgctxt "#32585"
+msgid "Player style: %s"
+msgstr "نمط المشغّل: %s"
+
+msgctxt "#32586"
+msgid "The player files are not in the skin yet - run Apply Patches first"
+msgstr "ملفات المشغّل ليست في الواجهة بعد؛ شغّل تطبيق التصحيحات أولًا"
+
+msgctxt "#32587"
+msgid "Moonrise colours"
+msgstr "ألوان مونرايز"
+
+msgctxt "#32588"
+msgid "From the film poster"
+msgstr "من ملصق الفيلم"
+
+msgctxt "#32589"
+msgid "Day and night by the clock"
+msgstr "نهار وليل حسب الساعة"
+
+msgctxt "#32590"
+msgid "Day (evening colours)"
+msgstr "نهاري (ألوان المساء)"
+
+msgctxt "#32591"
+msgid "Night (deep blue)"
+msgstr "ليلي (أزرق داكن)"
+
+msgctxt "#32592"
+msgid "Coloured ratings"
+msgstr "تقييمات ملوّنة"
 

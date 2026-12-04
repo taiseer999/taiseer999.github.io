@@ -74,7 +74,7 @@ CATEGORIES = [
 # 4.12.112: regrouped by screen; menu labels without the "AF3:" prefix
 # (32475-32487) - the dialogs keep their full titles
 GROUPS = {
-    'grp_player':  (32463, 32464, [('af3_lucentplayer', 32485), ('af3_defaultosd', 32480),
+    'grp_player':  (32463, 32464, [('af3_lucentplayer', 32580), ('af3_defaultosd', 32480),
                                    ('af3_flagstyle', 32477), ('af3_osdpanel', 32482),
                                    ('seek_preview', 30024), ('af3_discmenu', 32479)]),
     # 4.12.113: the home-screen setups (widgets layout, my lists, streaming
@@ -243,9 +243,8 @@ def switch_state(mode):
             # 4.12.134: shown off on Android - it cannot run there
             return (bool(_sp.load_config()['enabled'])
                     and not xbmc.getCondVisibility('System.Platform.Android'))
-        if mode == 'af3_lucentplayer':
-            from resources.lib import af3_lucentplayer_toggle
-            return af3_lucentplayer_toggle.player_on()
+        if mode == 'af3_lucentplayer':              # 4.12.136: Player Style - a value, not a switch
+            return None
         if mode == 'af3_trailers':
             from resources.lib.af3_trailers import config as _tcfg
             return bool(_tcfg.load()['enabled'])
@@ -295,6 +294,9 @@ def mode_label2(mode):
         if mode == 'af3_osdpanel':
             from resources.lib import af3_osdpanel
             return af3_osdpanel.mode_label()
+        if mode == 'af3_lucentplayer':              # 4.12.136
+            from resources.lib import af3_playerstyle
+            return af3_playerstyle.mode_label()
         if mode == 'af3_flagstyle':
             from resources.lib import af3_flagstyle
             return af3_flagstyle.mode_label()

@@ -6843,6 +6843,170 @@ def _ensure_ppi_fonts():
     return all_present, wrote
 
 
+# ── AF3: Moonrise Player (4.12.136) ──
+# jamal2362's Moonrise player (github.com/CE-Repo/skin.moonrise,
+# GPL-2.0-or-later), ported to AF3: the Video OSD (title row, plot, pills,
+# ratings, cast row, audio / subtitle lists, controls) and the seek bar /
+# pause screen, plus Moonrise's "Sleep after this" (custom window 1187).
+# Everything lives in our own files (Includes_ABK_MoonrisePlayer.xml,
+# Custom_1187_ABK_MR_SleepAfter.xml, media/abk_mr/); the AF3 edits only add
+# includes and wrap AF3's own OSD / seek bar controls in a group hidden while
+# the skin bool abk.moonriseplayer is set. Live TV keeps AF3's player. Always-
+# on install; af3_moonriseplayer_toggle flips the bool and reloads the skin.
+# Regenerate the skin files with tools/moonrise_player/port.py.
+_MR_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'moonrise_player')
+_MR_MEDIA = []
+for _r, _d, _fs in os.walk(os.path.join(_MR_DIR, 'media')):
+    for _f in _fs:
+        if _f.endswith('.png'):
+            _MR_MEDIA.append(os.path.relpath(os.path.join(_r, _f), os.path.join(_MR_DIR, 'media')).replace(os.sep, '/'))
+_MR_MEDIA.sort()
+_MR_ON = 'Skin.HasSetting(abk.moonriseplayer)'
+_MR_FONTS = '\n            <!-- ABK Moonrise Player fonts -->\n            <font><name>abk_mr_body_24</name><filename>$PARAM[font_regular]</filename><size>24</size><linespacing>1.25</linespacing></font>\n            <font><name>abk_mr_button_22</name><filename>$PARAM[font_bold]</filename><size>22</size></font>\n            <font><name>abk_mr_display_40</name><filename>$PARAM[font_bold]</filename><size>40</size><linespacing>1.0</linespacing></font>\n            <font><name>abk_mr_display_48</name><filename>$PARAM[font_bold]</filename><size>48</size><linespacing>0.98</linespacing></font>\n            <font><name>abk_mr_num_20</name><filename>$PARAM[font_regular]</filename><size>20</size></font>\n            <font><name>abk_mr_num_22</name><filename>$PARAM[font_bold]</filename><size>22</size></font>\n            <font><name>abk_mr_serif_28</name><filename>$PARAM[font_bold]</filename><size>28</size></font>\n            <font><name>abk_mr_small_20</name><filename>$PARAM[font_regular]</filename><size>20</size></font>\n            <font><name>abk_mr_small_20_bold</name><filename>$PARAM[font_bold]</filename><size>20</size></font>\n            <font><name>abk_mr_small_20_semibold</name><filename>$PARAM[font_bold]</filename><size>20</size></font>\n            <font><name>abk_mr_ui_22_semibold</name><filename>$PARAM[font_bold]</filename><size>22</size></font>\n            <font><name>abk_mr_ui_24</name><filename>$PARAM[font_regular]</filename><size>24</size></font>\n            <font><name>abk_mr_ui_24_semibold</name><filename>$PARAM[font_bold]</filename><size>24</size></font>\n            <font><name>abk_mr_ui_26_semibold</name><filename>$PARAM[font_bold]</filename><size>26</size></font>\n'
+PATCHES += [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', _f),
+        'inject_file': True,
+        'binary': True,
+        'replace': True,
+        'not_found_ok': True,
+        'inject_source': os.path.join('resources', 'moonrise_player', _f),
+        'description': 'AF3 Moonrise Player - %s' % _f,
+    } for _f in ('Includes_ABK_MoonrisePlayer.xml', 'Custom_1187_ABK_MR_SleepAfter.xml')
+]
+PATCHES += [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('media', 'abk_mr', *_m.split('/')),
+        'inject_file': True,
+        'binary': True,
+        'replace': True,
+        'not_found_ok': True,
+        'inject_source': os.path.join('resources', 'moonrise_player', 'media', *_m.split('/')),
+        'description': 'AF3 Moonrise Player - texture %s' % _m,
+    } for _m in _MR_MEDIA
+]
+PATCHES += [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': 'Includes_ABK_MoonrisePlayer.xml',
+        'fallback_pattern': r'(<include file="Includes_OSD.xml" ?/>)',
+        'fallback_repl': r'\1\n    <include file="Includes_ABK_MoonrisePlayer.xml" />  <!-- ABUKARIM: Moonrise Player -->',
+        'description': 'AF3 Moonrise Player - register Includes_ABK_MoonrisePlayer.xml',
+    },
+    {
+        # Moonrise's sizes, the active fontset's own font files (Arabic-safe).
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Font.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': 'ABK Moonrise Player fonts',
+        'fallback_pattern': r'(<include name="Font_Default">[\s\S]*?<definition>)',
+        'fallback_repl': r'\1' + _MR_FONTS,
+        'description': 'AF3 Moonrise Player - fonts (every fontset)',
+    },
+    {
+        # window level: onload / onunload / focus of the Moonrise OSD
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'VideoOSD.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': 'ABK_MR_VideoOSD_Window',
+        'fallback_pattern': r'(<window\b[^>]*>)',
+        'fallback_repl': r'\1\n    <include condition="' + _MR_ON + r'">ABK_MR_VideoOSD_Window</include>',
+        'description': 'AF3 Moonrise Player - OSD window actions',
+    },
+    {
+        # the Moonrise OSD, and AF3's own controls hidden while it is on
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'VideoOSD.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK_MR_WRAP -->',
+        'fallback_pattern': r'(<controls>)([\s\S]*)(</controls>)',
+        'fallback_repl': (r'\1\n        <!-- ABK_MR_WRAP -->\n'
+                          r'        <include condition="' + _MR_ON + r'">ABK_MR_VideoOSD</include>\n'
+                          r'        <control type="group">\n'
+                          r'            <visible>!' + _MR_ON + r' | Pvr.IsPlayingTV</visible>\2'
+                          r'        </control>\n    \3'),
+        'description': 'AF3 Moonrise Player - OSD',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'DialogSeekBar.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK_MR_WRAP -->',
+        'fallback_pattern': r'(<controls>)([\s\S]*)(</controls>)',
+        'fallback_repl': (r'\1\n        <!-- ABK_MR_WRAP -->\n'
+                          r'        <include condition="' + _MR_ON + r'">ABK_MR_SeekBar</include>\n'
+                          r'        <control type="group">\n'
+                          r'            <visible>!' + _MR_ON + r' | Pvr.IsPlayingTV</visible>\2'
+                          r'        </control>\n    \3'),
+        'description': 'AF3 Moonrise Player - seek bar / pause screen',
+    },
+    {
+        # 4.12.138: the pause screen takes the film's colour too
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'DialogSeekBar.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': 'ABK_MR_SeekBar_Window',
+        'fallback_pattern': r'(<window\b[^>]*>)',
+        'fallback_repl': r'\1\n    <include condition="' + _MR_ON + r'">ABK_MR_SeekBar_Window</include>',
+        'description': 'AF3 Moonrise Player - seek bar window actions',
+    },
+    # 4.12.137: AF3's own info overlays (1152 quick info, 1153 expanded
+    # info: logo, runtime, plot, ratings, ends at) drew over the Moonrise OSD
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Custom_1153_OSD_VideoInfoOverlayTop.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK_MR_HIDE -->',
+        'fallback_pattern': r'(<window\b[^>]*>)',
+        'fallback_repl': r'\1\n    <visible>!' + _MR_ON + r' | Pvr.IsPlayingTV</visible>  <!-- ABK_MR_HIDE -->',
+        'description': 'AF3 Moonrise Player - hide the AF3 expanded info',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Custom_1152_OSD_VideoInfoOverlay.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK_MR_HIDE -->',
+        'fallback_pattern': r'(<window\b[^>]*>)',
+        'fallback_repl': r'\1\n    <visible>!' + _MR_ON + r' | Pvr.IsPlayingTV</visible>  <!-- ABK_MR_HIDE -->',
+        'description': 'AF3 Moonrise Player - hide the AF3 quick info',
+    },
+    {
+        # 4.12.137: no AF3 codec-logo row (home widgets, info) with the
+        # Moonrise Player on - with Lucent the Lucent pills stand there
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Furniture.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'count': 0,
+        'already_patched_check': '!Skin.HasSetting(abk.moonriseplayer)',
+        'fallback_pattern': r'(!Skin\.HasSetting\(Furniture\.DisableCodecLogos\) \+ !Skin\.HasSetting\(abk\.lucentplayer\))(</visible>)',
+        'fallback_repl': r'\1 + !Skin.HasSetting(abk.moonriseplayer)\2',
+        'description': 'AF3 Moonrise Player - hide the AF3 codec logos row',
+    },
+]
+
+
 # ── Search All fonts (4.7.7) ──
 # ab_search.xml is an add-on window, so it can only use fonts of the ACTIVE
 # skin, and their sizes are the skin's: AF3's font10 is 21 px in the stock

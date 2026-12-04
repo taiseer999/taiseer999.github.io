@@ -2873,7 +2873,7 @@ msgid "Navy glass colours for Arctic Fuse 3: off, Lucent Glass, or Lucent Glass 
 msgstr ""
 
 msgctxt "#32180"
-msgid "The Lucent player screen in Arctic Fuse 3: controls, seek bar, pause card and statistics."
+msgid "The player screen in Arctic Fuse 3: its own, Lucent or Moonrise."
 msgstr ""
 
 msgctxt "#32181"
@@ -4158,5 +4158,169 @@ msgstr ""
 
 msgctxt "#32540"
 msgid "Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden."
+msgstr ""
+
+msgctxt "#32550"
+msgid "Sleeping after this"
+msgstr ""
+
+msgctxt "#32551"
+msgid "Sleep after this"
+msgstr ""
+
+msgctxt "#32552"
+msgid "Director"
+msgstr ""
+
+msgctxt "#32553"
+msgid "Ends at"
+msgstr ""
+
+msgctxt "#32554"
+msgid "past"
+msgstr ""
+
+msgctxt "#32555"
+msgid "before"
+msgstr ""
+
+msgctxt "#32556"
+msgid "right at midnight"
+msgstr ""
+
+msgctxt "#32557"
+msgid "right at your bedtime"
+msgstr ""
+
+msgctxt "#32558"
+msgid "h"
+msgstr ""
+
+msgctxt "#32559"
+msgid "min"
+msgstr ""
+
+msgctxt "#32560"
+msgid "midnight"
+msgstr ""
+
+msgctxt "#32561"
+msgid "your bedtime"
+msgstr ""
+
+msgctxt "#32562"
+msgid "Buffering"
+msgstr ""
+
+msgctxt "#32563"
+msgid "Go to"
+msgstr ""
+
+msgctxt "#32564"
+msgid "Skip"
+msgstr ""
+
+msgctxt "#32565"
+msgid "Forward"
+msgstr ""
+
+msgctxt "#32566"
+msgid "Rewind"
+msgstr ""
+
+msgctxt "#32567"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#32568"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#32569"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#32570"
+msgid "Video"
+msgstr ""
+
+msgctxt "#32571"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "#32572"
+msgid "Stats"
+msgstr ""
+
+msgctxt "#32573"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32574"
+msgid "Cast"
+msgstr ""
+
+msgctxt "#32575"
+msgid "Back"
+msgstr ""
+
+msgctxt "#32576"
+msgid "Next"
+msgstr ""
+
+msgctxt "#32577"
+msgid "No description available"
+msgstr ""
+
+msgctxt "#32580"
+msgid "Player Style"
+msgstr ""
+
+msgctxt "#32581"
+msgid "AF3: Player Style"
+msgstr ""
+
+msgctxt "#32582"
+msgid "Arctic Fuse 3"
+msgstr ""
+
+msgctxt "#32583"
+msgid "Lucent"
+msgstr ""
+
+msgctxt "#32584"
+msgid "Moonrise"
+msgstr ""
+
+msgctxt "#32585"
+msgid "Player style: %s"
+msgstr ""
+
+msgctxt "#32586"
+msgid "The player files are not in the skin yet - run Apply Patches first"
+msgstr ""
+
+msgctxt "#32587"
+msgid "Moonrise colours"
+msgstr ""
+
+msgctxt "#32588"
+msgid "From the film poster"
+msgstr ""
+
+msgctxt "#32589"
+msgid "Day and night by the clock"
+msgstr ""
+
+msgctxt "#32590"
+msgid "Day (evening colours)"
+msgstr ""
+
+msgctxt "#32591"
+msgid "Night (deep blue)"
+msgstr ""
+
+msgctxt "#32592"
+msgid "Coloured ratings"
 msgstr ""
 

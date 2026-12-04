@@ -67,6 +67,13 @@ def set_on(on):
     if on and not _files_present():
         raise RuntimeError('Lucent Player files are not in the skin')
     xbmc.executebuiltin(('Skin.SetBool(%s)' if on else 'Skin.Reset(%s)') % SETTING)
+    if on:                                  # 4.12.136: never with the Moonrise Player
+        xbmc.executebuiltin('Skin.Reset(abk.moonriseplayer)')
+        try:
+            from resources.lib import lucent_keep
+            lucent_keep.remember(abk_moonriseplayer=False)
+        except Exception:
+            pass
     _log('Lucent Player: %s' % ('ON' if on else 'OFF'))
     try:                                    # 4.12.70: restored after AF3 updates
         from resources.lib import lucent_keep
@@ -83,6 +90,12 @@ def set_on(on):
 
 
 def run():
+    # 4.12.136: the entry is now "Player Style" (AF3 / Lucent / Moonrise)
+    from resources.lib import af3_playerstyle
+    return af3_playerstyle.run()
+
+
+def _run_toggle_old():
     if not xbmc.getCondVisibility('System.HasAddon(%s)' % SKIN_ID):
         xbmcgui.Dialog().ok(TITLE, T(30440))          # AF3 is not installed
         return
