@@ -86,6 +86,13 @@ def paged_token(shelves, page):
     return paged[0]['continuation'] if len(paged) == 1 else page['continuation']
 
 
+def repeated(items, fresh):
+    """Whether a continuation page only brought items already shown. The account's Playlists page
+    (FEplaylist_aggregation) answers its continuation with the same playlists and yet another token, so
+    paging on would never end."""
+    return bool(items) and not fresh
+
+
 def continued_rows(page):
     """The rows a continuation page continues. A row's continuation (search results) comes back
     with side rows such as Songs repeated on every page; keep to the row being paged."""
@@ -94,6 +101,13 @@ def continued_rows(page):
         return shelves
     paged = [s for s in shelves if s['continuation']]
     return paged[:1] if len(paged) == 1 else shelves[:1]
+
+
+def pinned_title(pin):
+    """A pinned entry's title. One the add-on named keeps its string's id and is named afresh, so it follows
+    the add-on's language; Subscriptions' channels pinned before that kept only the text, and are known by id."""
+    label = pin.get('label') or (30134 if pin['id'] == icons.SUBSCRIBED_CHANNELS else None)
+    return kodi.string(label) or pin['title'] if label else pin['title']
 
 
 def local_subscriptions_entry():
@@ -189,7 +203,7 @@ class Pages:
                 target = {'type': 'browse', 'browse_id': pin.get('browse_id') or pin['id'], 'params': pin.get('params')}
                 if pin.get('tabs'):
                     target['tabs'] = 1  # opens the page's tabs (Subscriptions' channels)
-                entries.append({'id': pin['id'], 'title': pin['title'], 'thumb': pin.get('thumb', ''),
+                entries.append({'id': pin['id'], 'title': pinned_title(pin), 'thumb': pin.get('thumb', ''),
                                 'target': target, 'channel': False, 'pinned': True})
         order = state.get('order', [])
         if order:

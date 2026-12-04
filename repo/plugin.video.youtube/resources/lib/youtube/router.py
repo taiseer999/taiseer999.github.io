@@ -14,6 +14,7 @@ import xbmcplugin
 from . import (
     art,
     auth,
+    comments,
     compat,
     describe,
     descriptions,
@@ -507,7 +508,7 @@ def _video_menu(item, video_id, channel_id, signed_in=False, in_watch_later=Fals
                 local=None, external_player=False, kodi_player=False):
     """A video's context menu: play at a chosen quality, audio only (or with video when audio only is the
     setting), with an external player (when Kodi has one), with Kodi's own player (when the default player
-    is external), its channel, related videos, details, chapters,
+    is external), its channel, related videos, comments, details, chapters,
     and when signed in: rating it, saving it to (or, listed there, removing it from) Watch later, saving it
     to the account's playlists, removing it from the account's own playlist it's listed in, and subscribing
     to its channel or unsubscribing (`subscribed` is the account's channel ids); then adding its channel to
@@ -525,6 +526,8 @@ def _video_menu(item, video_id, channel_id, signed_in=False, in_watch_later=Fals
         menu.append((kodi.string(30103), 'Container.Update(%s)' % url_for(
             'browse', id=channel_id, title=item['channel'])))
     menu.append((kodi.string(30104), 'Container.Update(%s)' % url_for('related', v=video_id)))
+    if not item.get('upcoming'):
+        menu.append(comments_entry(video_id))
     if not item['live'] and not item['short']:
         menu.append((kodi.string(30139), 'RunPlugin(%s)' % url_for('chapters', v=video_id)))
     if signed_in and not item.get('upcoming'):
@@ -540,6 +543,33 @@ def _video_menu(item, video_id, channel_id, signed_in=False, in_watch_later=Fals
     if channel_id and local is not None:
         menu.append(local_subscription_entry(channel_id, item['channel'], channel_id in local))
     return menu
+
+
+def comment_line(comment):
+    """'@author • 149 likes • 3 days ago • 5 replies', leaving out what the comment hasn't got."""
+    return ' • '.join([comment['author']] + comment_details(comment))
+
+
+def comment_details(comment):
+    """['149 likes', '3 days ago', '5 replies'], leaving out what the comment hasn't got."""
+    parts = []
+    if comment['likes']:
+        parts.append(kodi.string(30317) % comment['likes'])
+    if comment['published']:
+        parts.append(comment['published'])
+    if comment['replies']:
+        parts.append(replies_label(comment['replies']))
+    return parts
+
+
+def replies_label(count):
+    """'1 reply' or '5 replies'."""
+    return kodi.string(30315) if count == 1 else kodi.string(30316) % count
+
+
+def comments_entry(video_id):
+    """'Comments': lists the video's comments."""
+    return kodi.string(30311), 'Container.Update(%s)' % url_for('comments', v=video_id)
 
 
 def external_player_entry(video_id):
@@ -691,6 +721,8 @@ ROUTES = {
     'shorts': 'shorts',
     'details': 'details',
     'chapters': 'chapters',
+    'comments': 'comments',
+    'comments/read': 'read_comment',
     'rate': 'rate',
     'watch_later': 'watch_later',
     'playlist/save': 'playlist_save',
@@ -744,8 +776,9 @@ class Plugin(pages.Pages):
         # dropping the query string, e.g. plugin://.../browse/. Show the main menu instead of failing.
         required = {'browse': 'id', 'shelf': 'src', 'page': 'ctoken', 'related': 'v', 'play': 'v', 'play_as': 'v',
                     'play_playlist': 'list', 'play_external': 'v', 'play_kodi': 'v', 'pin': 'id', 'unpin': 'id',
-                    'chapters': 'v', 'rate': 'v', 'watch_later': 'v', 'playlist/save': 'v', 'playlist/remove': 'sv',
-                    'subscribe': 'id', 'local/add': 'id', 'local/remove': 'id', 'maintenance': 'what'}
+                    'chapters': 'v', 'comments': 'v', 'rate': 'v', 'watch_later': 'v', 'playlist/save': 'v',
+                    'playlist/remove': 'sv', 'subscribe': 'id', 'local/add': 'id', 'local/remove': 'id',
+                    'maintenance': 'what'}
         if self.route in required and not self.params.get(required[self.route]):
             kodi.log('route %s without %s, showing main menu' % (self.route, required[self.route]))
             handler = self.root
@@ -922,7 +955,7 @@ class Plugin(pages.Pages):
             fresh = [i for i in more if not i.get('id') or i['id'] not in seen]
             seen.update(i['id'] for i in fresh if i.get('id'))
             items = items + fresh
-            token = next_token if next_token != token else None
+            token = next_token if next_token != token and not pages.repeated(more, fresh) else None
         return items, token
 
     def _more_rows(self, ep, token, titles):
@@ -1023,7 +1056,7 @@ class Plugin(pages.Pages):
         if browse_id == 'FEsubscriptions' and not params:
             # The subscribed channels can go in the main menu, apart from the Subscriptions feed.
             menu.append((kodi.string(30106), 'RunPlugin(%s)' % url_for(
-                'pin', id=icons.SUBSCRIBED_CHANNELS, browse=browse_id, tabs=1, title=label)))
+                'pin', id=icons.SUBSCRIBED_CHANNELS, browse=browse_id, tabs=1, title=label, label=30134)))
         self._add(url_for('browse', id=browse_id, params=params, tabs=1), li, True, menu)
 
     def _main_rows(self, desc, page, split):
@@ -1118,8 +1151,10 @@ class Plugin(pages.Pages):
             url = url_for('browse', id=browse_id, params=params, title=title)
             # A row with a page of its own (Library's Liked videos, Watch later, History) can go in the main menu,
             # without a picture: its first video's says nothing about the row, and the menu has icons for these.
+            # A row YouTube gave no title is named by the add-on ("Featured"): the pin keeps the string's id, so
+            # the main menu names it in the add-on's language of the moment.
             menu.append((kodi.string(30106), 'RunPlugin(%s)' % url_for(
-                'pin', id=browse_id, params=params, title=title)))
+                'pin', id=browse_id, params=params, title=title, label=None if shelf['title'] else 30133)))
         elif endpoint.get('type') == 'search' and endpoint.get('query'):
             url = url_for('search', q=endpoint['query'], params=endpoint.get('params'))
         else:
@@ -1708,6 +1743,62 @@ class Plugin(pages.Pages):
             li.setProperty('StartOffset', '%.3f' % start)
             player.play(url_for('play', v=video_id, t='%.3f' % start), li)
 
+    def comments(self):
+        """A video's comments a page at a time, Top first or ?sort=newest. ?parent= lists a comment's
+        replies (?ctoken=), starting with the comment itself."""
+        token = self.params.get('ctoken') or self._comments_token()
+        if not token:
+            self._notify(kodi.string(30314))
+            return self._end(False)
+        found, next_token = comments.parse_page(self.fetch({'ep': 'next', 'ctoken': token}))
+        if not self.params.get('ctoken'):
+            self._add_order_switch()
+        for comment in found:
+            self._add_comment(comment)
+        if next_token:
+            self._add_next_url(url_for('comments', v=self.params['v'], ctoken=next_token,
+                                       parent=self.params.get('parent'), n=self._page_number() + 1))
+        xbmcplugin.setContent(self.handle, 'files')
+        self._end()
+
+    def _comments_token(self):
+        """The token for the first page of the video's comments in the asked order, or None when they're off."""
+        tokens = comments.order_tokens(self.fetch({'ep': 'next', 'v': self.params['v']}))
+        return tokens.get(self.params.get('sort', comments.TOP)) or tokens.get(comments.TOP)
+
+    def _add_order_switch(self):
+        """The other order, at the top of the first page: Newest first on Top comments, and back."""
+        newest = self.params.get('sort') == comments.NEWEST
+        li = xbmcgui.ListItem(kodi.string(30312 if newest else 30313), offscreen=True)
+        relay.set_art(li, {'icon': 'DefaultFolder.png'})
+        li.setProperty('SpecialSort', 'top')
+        self._add(url_for('comments', v=self.params['v'], sort=None if newest else comments.NEWEST), li, True)
+
+    def _add_comment(self, comment):
+        """A comment: its text on one line, who wrote it and when beside it. One with replies opens them; any
+        other, and the comment heading its replies, shows its full text (see read_comment)."""
+        heading = comment['id'] == self.params.get('parent')
+        li = xbmcgui.ListItem(' '.join(comment['text'].split()), comment_line(comment), offscreen=True)
+        relay.set_art(li, {'thumb': comment['thumb'], 'icon': comment['thumb'] or 'DefaultUser.png'})
+        li.setProperty('comment', comment['text'])
+        li.setProperty('author', comment['author'])
+        if heading:
+            li.setProperty('SpecialSort', 'top')
+        opens_replies = bool(comment['replies_token']) and not heading
+        if opens_replies:
+            url = url_for('comments', v=self.params['v'], ctoken=comment['replies_token'], parent=comment['id'])
+        else:
+            url = url_for('comments/read', c=comment['id'])
+        self._add(url, li, opens_replies)
+
+    def read_comment(self):
+        """The chosen comment's full text in Kodi's text viewer, headed by its author. Read from the list item,
+        which is still the focused one when Kodi runs this."""
+        self._end(False)
+        text = xbmc.getInfoLabel('ListItem.Property(comment)')
+        if text:
+            xbmcgui.Dialog().textviewer(xbmc.getInfoLabel('ListItem.Property(author)'), text)
+
     def details(self):
         """The info dialog for a channel or playlist page's header. Videos use Kodi's own Information,
         whose list item already carries the watch page's details."""
@@ -1751,6 +1842,8 @@ class Plugin(pages.Pages):
             pin['browse_id'] = self.params['browse']
         if self.params.get('tabs'):
             pin['tabs'] = 1
+        if self.params.get('label', '').isdigit():
+            pin['label'] = int(self.params['label'])  # the add-on's own string for its title (see pinned_title)
         pinned.append(pin)
         menu['pinned'] = pinned
         self._save_state(state)

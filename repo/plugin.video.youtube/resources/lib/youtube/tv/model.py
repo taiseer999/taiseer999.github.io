@@ -139,11 +139,12 @@ class Screen:
     def _add_grid_items(self, items, token):
         grid = self.grid
         seen = {i.get('id') for i in grid['items'] if i.get('id')}
-        for item in items:
-            if self._keep(item) and not (item.get('id') and item['id'] in seen):
+        fresh = [i for i in items if not (i.get('id') and i['id'] in seen)]
+        for item in fresh:
+            if self._keep(item):
                 grid['items'].append(item)
                 seen.add(item.get('id'))
-        grid['token'] = token
+        grid['token'] = None if pages.repeated(items, fresh) else token
         # Rows already full keep their state; the last, part-filled one is cut again.
         start = grid['start']
         full = [r for r in self.rows[start:] if len(r.items) == GRID_COLUMNS]
@@ -165,11 +166,52 @@ class Screen:
         if row.grid or not token:
             return []
         items, next_token = pages.list_batch(self._load({'ep': self.ep, 'ctoken': token}))
-        row.token = next_token if next_token != token else None
         seen = {i.get('id') for i in row.items if i.get('id')}
-        fresh = [i for i in items if self._keep(i) and not (i.get('id') and i['id'] in seen)]
+        unseen = [i for i in items if not (i.get('id') and i['id'] in seen)]
+        row.token = next_token if next_token != token and not pages.repeated(items, unseen) else None
+        fresh = [i for i in unseen if self._keep(i)]
         row.items.extend(fresh)
         return fresh
+
+
+class CommentsScreen(Screen):
+    """A video's comments, or a comment's replies, GRID_COLUMNS to a row; the next page loads as the focus
+    nears the end. `load` is token -> ([comment, ...], next token). `first` is a tile on a row of its own
+    above the comments (the one that changes their order). A replies page starts with the comment replied
+    to, `parent`, which also gets a row of its own. Every tile's backdrop is `fanart`, the video's picture."""
+
+    def __init__(self, title, token, load, list_title='', first=None, parent=None, fanart=''):
+        super().__init__({'ep': None}, title, load=None)
+        self._token = token
+        self._load_comments = load
+        self._list_title = list_title
+        self._first = first
+        self.parent = parent
+        self.fanart = fanart
+
+    def open(self):
+        found, token = self._load_comments(self._token)
+        if self.parent and found and found[0]['id'] == self.parent:
+            self.rows.append(Row('', [self.comment_item(found.pop(0), heading=True)]))
+        if self._first:
+            self.rows.append(Row('', [self._first]))
+        self.grid = {'items': [], 'token': None, 'start': len(self.rows), 'title': self._list_title}
+        self._add_grid_items([self.comment_item(c) for c in found], token)
+        return self
+
+    def refresh(self):
+        """Nothing on it changes meanwhile: coming back keeps its rows (and the window its place)."""
+        return self
+
+    def _grow(self):
+        token = self.grid['token']
+        found, next_token = self._load_comments(token)
+        self._add_grid_items([self.comment_item(c) for c in found], next_token if next_token != token else None)
+
+    def comment_item(self, comment, heading=False):
+        """A comment as a tile's item; `heading` marks the comment a replies page starts with."""
+        return {'kind': 'comment', 'id': comment['id'], 'title': comment['author'], 'target': {},
+                'comment': comment, 'heading': heading, 'fanart': self.fanart}
 
 
 class LocalScreen(Screen):

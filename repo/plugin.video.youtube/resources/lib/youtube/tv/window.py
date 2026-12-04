@@ -14,6 +14,7 @@ import xbmcgui
 from .. import (
     art,
     auth,
+    comments,
     describe,
     descriptions,
     http,
@@ -23,6 +24,7 @@ from .. import (
     pages,
     parser,
     playback,
+    related,
     relay,
     router,
     watchlater,
@@ -35,6 +37,8 @@ ROWS = (200, 201)
 MORE_AT = 6  # load more of a row once the focus is this close to its end
 PLAY_WAIT = 60  # seconds to wait for a chosen video to start before giving up on following it
 PLAY_POLL = 2  # seconds between readings of the playback position
+ENDED_WAIT = 2  # seconds Kodi has, once the player stops, to say playback ended
+ENDED_STEP = 0.25
 PLOT_SCROLL = 'plot.scroll'  # set while the description may scroll (see _restart_plot_scroll)
 PLOT_SETTLE = 0.3  # seconds the description's scrolling stays off after a move
 
@@ -64,6 +68,7 @@ class PlayerWatcher(xbmc.Player):
     def __init__(self, changed):
         xbmc.Player.__init__(self)
         self.changed = changed
+        self.ends = 0  # times playback played to the end, for related videos after a video (see related)
 
     def onAVStarted(self):  # noqa: N802 (Kodi API)
         self.changed()
@@ -72,6 +77,7 @@ class PlayerWatcher(xbmc.Player):
         self.changed()
 
     def onPlayBackEnded(self):  # noqa: N802
+        self.ends += 1
         self.changed()
 
     def onPlayBackError(self):  # noqa: N802
@@ -378,6 +384,8 @@ class TVWindow(xbmcgui.WindowXML):
             item['watched_pct'] = self.watched[video_id]
 
     def _tile(self, row, item):
+        if item['kind'] == 'comment':
+            return items.comment_tile(item)
         self._apply_watched(item)
         known = self.descriptions.get(router.video_id_of(item))
         fanart = self.banners.get(self._banner_channel(item, known))
@@ -403,7 +411,11 @@ class TVWindow(xbmcgui.WindowXML):
     def _activate(self, item):
         target = item['target'] or {}
         kind = item['kind']
-        if kind == 'action':
+        if kind == 'comment':
+            self._open_comment(item)
+        elif kind == 'action' and target['type'] == 'comments_order':
+            self._switch_comment_order(target['order'])
+        elif kind == 'action':
             self._run_action(target['type'])
         elif kind == 'query':
             self._search(target['query'])
@@ -424,6 +436,61 @@ class TVWindow(xbmcgui.WindowXML):
         elif target.get('type') == 'search':
             self._push(model.Screen({'ep': 'search', 'q': target['query'], 'params': target.get('params')},
                                     target['query'], self._load_page, self._keep()))
+
+    def _open_comments(self, item):
+        """A video's comments as a screen of this window, Top first, or say the video has them turned off."""
+        tokens = comments.order_tokens(self.pages.fetch({'ep': 'next', 'v': router.video_id_of(item)}))
+        if not tokens:
+            xbmcgui.Dialog().notification(kodi.ADDON.getAddonInfo('name'), kodi.string(30314),
+                                          xbmcgui.NOTIFICATION_INFO, 3000)
+            return
+        self._push(self._comments_screen(item, tokens, comments.TOP))
+
+    def _comments_screen(self, item, tokens, order):
+        """The comments of a video (its tile's `item`) in `order`, headed by a tile for the other order when
+        YouTube offers it."""
+        if order not in tokens:
+            order = comments.TOP
+        other = comments.NEWEST if order == comments.TOP else comments.TOP
+        switch = None
+        if other in tokens:
+            newest = other == comments.NEWEST
+            switch = {'kind': 'action', 'title': kodi.string(30313 if newest else 30312),
+                      'icon': 'history' if newest else 'sports', 'fanart': item.get('thumb') or '',
+                      'target': {'type': 'comments_order', 'order': other}}
+        screen = model.CommentsScreen(item['title'], tokens[order], self._comments_page,
+                                      kodi.string(30312 if order == comments.TOP else 30313), switch,
+                                      fanart=item.get('thumb') or '')
+        screen.video, screen.tokens = item, tokens
+        return screen
+
+    def _switch_comment_order(self, order):
+        """Show the comments in the other order, in place of the screen showing them."""
+        screen = self._comments_screen(self.screen.video, self.screen.tokens, order)
+        self._busy(True)
+        try:
+            screen.open()
+            screen.ensure(0)
+        finally:
+            self._busy(False)
+        self.stack[-1] = screen
+        self.top = 0
+        self._show_rows()
+        self.setFocusId(ROWS[0])
+
+    def _open_comment(self, item):
+        """A comment with replies opens them, headed by the comment itself; any other comment (and that
+        heading) shows its whole text."""
+        comment = item['comment']
+        if comment['replies_token'] and not item['heading']:
+            self._push(model.CommentsScreen(self.screen.title, comment['replies_token'], self._comments_page,
+                                            router.replies_label(comment['replies']), parent=comment['id'],
+                                            fanart=item.get('fanart') or ''))
+        else:
+            xbmcgui.Dialog().textviewer(comment['author'], comment['text'])
+
+    def _comments_page(self, token):
+        return comments.parse_page(self.pages.fetch({'ep': 'next', 'ctoken': token}))
 
     def _search_rows(self):
         """The search screen: New search (and Clear when there is something to clear), then past searches."""
@@ -506,9 +573,10 @@ class TVWindow(xbmcgui.WindowXML):
                                                               wl=1 if in_watch_later else None))
         if item['live'] or item.get('upcoming'):
             return  # a stream keeps no progress: its position is only where the live edge was
-        threading.Thread(target=self._follow_playback, args=(video_id,), name='youtube-tv-progress').start()
+        threading.Thread(target=self._follow_playback, args=(video_id, item['title']),
+                         name='youtube-tv-progress').start()
 
-    def _follow_playback(self, video_id):
+    def _follow_playback(self, video_id, title):
         """Note how far into the video playback gets, then show it on its tiles. Kodi doesn't say where a
         video was stopped, so the position is read every couple of seconds while it plays."""
         player = xbmc.Player()
@@ -529,6 +597,7 @@ class TVWindow(xbmcgui.WindowXML):
                 return
         else:
             return
+        ends = self.watcher.ends
         position = total = 0
         while playing_this():
             try:
@@ -540,6 +609,29 @@ class TVWindow(xbmcgui.WindowXML):
         percent = model.watched_percent(position, total)
         if percent:
             self._mark_watched(video_id, percent)
+        if related.wanted() and self._ended_since(ends, monitor) and related.nothing_follows(monitor, player):
+            self._show_related_after(video_id, title)
+
+    def _ended_since(self, ends, monitor):
+        """Whether Kodi said playback ended (played to the end, not stopped) since the watcher counted `ends`.
+        Kodi may say so a moment after the player stops."""
+        for _ in range(int(ENDED_WAIT / ENDED_STEP)):
+            if self.watcher.ends > ends:
+                return True
+            if monitor.waitForAbort(ENDED_STEP):
+                return False
+        return self.watcher.ends > ends
+
+    def _show_related_after(self, video_id, title):
+        """The video's related videos, as its Related videos menu entry opens them, unless the window closed."""
+        if not related.tv_open():
+            return
+        kodi.log('TV interface: showing related videos of %s' % video_id)
+        self._guarded(self._open_related, video_id, title)
+
+    def _open_related(self, video_id, title):
+        """A video's related videos, as a screen titled after the video."""
+        self._push(model.Screen({'ep': 'next', 'v': video_id}, title, self._load_page, self._keep()))
 
     def _mark_watched(self, video_id, percent):
         """Show new progress on every tile of this video, in place: the tiles are the window's own items."""
@@ -583,8 +675,9 @@ class TVWindow(xbmcgui.WindowXML):
             if not item.get('upcoming') and router.offers_kodi_player():
                 label, kodi_action = router.kodi_player_entry(video_id)
                 choices.append((label, lambda: xbmc.executebuiltin(kodi_action)))
-            choices.append((kodi.string(30104), lambda: self._push(
-                model.Screen({'ep': 'next', 'v': video_id}, item['title'], self._load_page, self._keep()))))
+            choices.append((kodi.string(30104), lambda: self._open_related(video_id, item['title'])))
+            if not item.get('upcoming'):
+                choices.append((kodi.string(30311), lambda: self._open_comments(item)))
             if not item['live'] and not item['short']:
                 choices.append((kodi.string(30139),
                                 lambda: xbmc.executebuiltin('RunPlugin(%s)' % router.url_for('chapters', v=video_id))))
