@@ -63,6 +63,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'seek_preview',
                 # 4.12.81: AF3 YouTube / Dex Hub Tab (dialogs only)
                 'youtube_tab', 'dexhub_tab',
+                # 4.12.135: AF3 Arabic Section tab (dialogs only)
+                'arabic_hub',
                 # 4.12.83: Dex Hub: DexWorld tab (dialogs only)
                 'dexhub_dexworld',
                 # 4.10.0: Search All - My folders (dialogs only)
@@ -583,6 +585,11 @@ def router():
         _end_directory()
         from resources.lib import dexhub_dexworld_tab
         dexhub_dexworld_tab.run()
+
+    elif mode == 'arabic_hub':                      # 4.12.135
+        _end_directory()
+        from resources.lib import arabic_hub
+        arabic_hub.run()
 
     elif mode in ('youtube_tab', 'dexhub_tab'):     # 4.12.81
         _end_directory()

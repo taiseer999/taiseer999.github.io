@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.135",
+   "en": [
+    "Customizations > Home screen: Arabic Section Tab - show or hide the Arctic Fuse 3 hub with the Arabic lists (Shahid VIP, Arabic movies and series), now named \"Arabic Section\"."
+   ],
+   "ar": [
+    "التخصيصات > الصفحة الرئيسية: تبويب القسم العربي - إظهار قسم القوائم العربية في Arctic Fuse 3 (شاهد VIP والأفلام والمسلسلات العربية) أو إخفاؤه، وصار اسمه «القسم العربي»."
+   ]
+  },
+  {
    "v": "4.12.134",
    "en": [
     "Seek Preview is shown as off on Android and no longer starts there - Android does not let Kodi run ffmpeg."

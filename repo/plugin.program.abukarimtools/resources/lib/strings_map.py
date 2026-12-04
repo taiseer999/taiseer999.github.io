@@ -59,6 +59,7 @@ ID ranges:
   32489-32493  Search All - next stream on failure (4.12.115)
   32494-32509  AF3 New Look (4.12.121)
   32510-32514  BetterPOV setup (4.12.124, install question 4.12.129)
+  32539-32540  AF3 Arabic Section tab (4.12.135)
 """
 
 STRINGS = {
@@ -1284,7 +1285,7 @@ STRINGS = {
     32463: ('Player', 'المشغّل'),
     32464: ('Everything on the playback screen: the Lucent player, the default Arctic Fuse 3 player look, badges, panel background, seek preview and the disc menu for ISO streams.', 'كل ما يظهر في شاشة التشغيل: مشغّل لوسنت، والواجهة الافتراضية لمشغّل Arctic Fuse 3، والشارات، وخلفية اللوحات، ومعاينة التقديم، وقائمة القرص لملفات ISO.'),
     32465: ('Home screen', 'الصفحة الرئيسية'),
-    32466: ('The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, your lists, streaming services rows, the Korean media, YouTube, Dex Hub and DexWorld tabs, plot text size, watched percentage and auto trailers.', 'الصفحة الرئيسية في Arctic Fuse 3 وصفحات الأفلام والمسلسلات: ترتيب الودجات، وقوائمي، وصفوف خدمات البث، وتبويبات المحتوى الكوري ويوتيوب وDex Hub وDexWorld، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.'),
+    32466: ('The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, your lists, streaming services rows, the Korean media, Arabic section, YouTube, Dex Hub and DexWorld tabs, plot text size, watched percentage and auto trailers.', 'الصفحة الرئيسية في Arctic Fuse 3 وصفحات الأفلام والمسلسلات: ترتيب الودجات، وقوائمي، وصفوف خدمات البث، وتبويبات المحتوى الكوري والقسم العربي ويوتيوب وDex Hub وDexWorld، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.'),
     32467: ('Look', 'المظهر العام'),
     32468: ('The overall look of Arctic Fuse 3 and AB Tools: the New Look, Lucent colours, font size, section icons, the loading waves and the AB Tools glass look.', 'المظهر العام لـ Arctic Fuse 3 ولأدوات AB: المظهر الجديد، وألوان لوسنت، وحجم الخط، وأيقونات الأقسام، وأمواج التحميل، والمظهر الزجاجي لأدوات AB.'),
     32469: ('Content pages', 'صفحات المحتوى'),
@@ -1334,4 +1335,6 @@ STRINGS = {
     32512: ('Updating the TMDb Helper players...', 'جارٍ تحديث مشغّلات TMDb Helper...'),
     32513: ('BetterPOV is ready. Restarting Kodi...', 'أصبح BetterPOV جاهزًا. جارٍ إعادة تشغيل Kodi...'),
     32514: ('BetterPOV is not installed. Install it now?[CR][CR]Your POV settings are imported, the TMDb Helper players are updated, and Kodi restarts once.', 'BetterPOV غير مثبّت. هل تريد تثبيته الآن؟[CR][CR]ستُستورد إعدادات POV، وتُحدَّث مشغّلات TMDb Helper، ثم يُعاد تشغيل Kodi مرة واحدة.'),
+    32539: ('Arabic Section Tab', 'تبويب القسم العربي'),
+    32540: ('Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden.', 'إظهار قسم «القسم العربي» في الصفحة الرئيسية لواجهة Arctic Fuse 3 أو إخفاؤه (شاهد VIP والأفلام والمسلسلات العربية). تبقى الودجات محفوظة أثناء إخفائه.'),
 }

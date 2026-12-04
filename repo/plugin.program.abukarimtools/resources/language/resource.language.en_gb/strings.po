@@ -3961,7 +3961,7 @@ msgid "Home screen"
 msgstr ""
 
 msgctxt "#32466"
-msgid "The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, your lists, streaming services rows, the Korean media, YouTube, Dex Hub and DexWorld tabs, plot text size, watched percentage and auto trailers."
+msgid "The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, your lists, streaming services rows, the Korean media, Arabic section, YouTube, Dex Hub and DexWorld tabs, plot text size, watched percentage and auto trailers."
 msgstr ""
 
 msgctxt "#32467"
@@ -4150,5 +4150,13 @@ msgstr ""
 
 msgctxt "#32514"
 msgid "BetterPOV is not installed. Install it now?[CR][CR]Your POV settings are imported, the TMDb Helper players are updated, and Kodi restarts once."
+msgstr ""
+
+msgctxt "#32539"
+msgid "Arabic Section Tab"
+msgstr ""
+
+msgctxt "#32540"
+msgid "Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden."
 msgstr ""
 

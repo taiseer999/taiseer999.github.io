@@ -1,3 +1,14 @@
+v4.12.135  (2026-12-04)
+- Customizations > Home screen: "Arabic Section Tab" (arabic_hub.py, after
+  Korean Media Tab). Shows or hides AF3 hub 1109 (slot 09, the right-hand
+  custom hub with the Arabic lists) through its "disabled" flag in the
+  user's skinvariables-shortcut-hubs.json, and names it "القسم العربي"
+  ("Arabic Section" on an English Kodi). Its widgets and submenu stay
+  while it is hidden; nothing is written when nothing changed; AF3 is
+  rebuilt like the YouTube / Dex Hub tabs. Shown as a switch on the page.
+- AF3 New Look: hub 1109 is named "القسم العربي" in its hubs menu.
+- Strings 32539-32540; Home screen description mentions the Arabic section.
+
 v4.12.134  (2026-12-03)
 - Seek Preview on Android: not started, and shown off in the menu.
   kodi.log 2026-12-03 (NVIDIA Shield, 4.12.130): a build restored from

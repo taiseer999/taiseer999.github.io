@@ -80,7 +80,8 @@ GROUPS = {
     # 4.12.113: the home-screen setups (widgets layout, my lists, streaming
     # services) moved here from Setup & Install, beside the tabs
     'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('trakt_hubs', 30660),
-                                   ('streaming_rows', 32488), ('korean_toggle', 32487), ('youtube_tab', 32475),
+                                   ('streaming_rows', 32488), ('korean_toggle', 32487), ('arabic_hub', 32539),
+                                   ('youtube_tab', 32475),
                                    ('dexhub_tab', 32476), ('dexhub_dexworld', 32414),
                                    # 4.12.114: from the old Content pages group
                                    ('af3_plotsize', 32478), ('af3_percent', 32481),
@@ -112,6 +113,7 @@ ICON_FILES = {
     'dplex_toggle':   'resources/icons/dplex_toggle.png',
     'korean_toggle':  'resources/icons/korean_toggle.png',
     'youtube_tab':    'resources/icons/grp_tabs.png',
+    'arabic_hub':     'resources/icons/grp_tabs.png',
     'dexhub_tab':     'resources/icons/grp_tabs.png',
     'dexhub_dexworld': 'resources/icons/grp_tabs.png',
     'icons_toggle':   'resources/icons/icons_toggle.png',
@@ -184,7 +186,7 @@ DESC = {
     'old_thumbs': 32164, 'build_cleanup': 32165, 'rebuild_addons33': 32166,
     'settings_v4': 32167, 'speedtest': 32168, 'cpu_benchmark': 32169,
     'log_share': 32170, 'menu_reconcile': 32171, 'skin_switch': 32172,
-    'dplex_toggle': 32173, 'korean_toggle': 32174, 'youtube_tab': 32404, 'dexhub_tab': 32413, 'dexhub_dexworld': 32415, 'icons_toggle': 32175,
+    'dplex_toggle': 32173, 'korean_toggle': 32174, 'youtube_tab': 32404, 'arabic_hub': 32540, 'dexhub_tab': 32413, 'dexhub_dexworld': 32415, 'icons_toggle': 32175,
     'lucent_theme': 32176, 'af3_trailers': 32177, 'af3_waves': 32178,
     'af3_lucent': 32179, 'af3_lucentplayer': 32180, 'lucent_from_af3': 32181,
     'af3_plotsize': 32183, 'af3_discmenu': 32184,
@@ -253,6 +255,9 @@ def switch_state(mode):
         if mode == 'dexhub_dexworld':
             from resources.lib import dexhub_dexworld_tab
             return dexhub_dexworld_tab.is_on()
+        if mode == 'arabic_hub':                  # 4.12.135
+            from resources.lib import arabic_hub
+            return arabic_hub.is_on()
         if mode in ('youtube_tab', 'dexhub_tab'):
             from resources.lib import addon_tabs
             return addon_tabs.is_on(mode[:-4])

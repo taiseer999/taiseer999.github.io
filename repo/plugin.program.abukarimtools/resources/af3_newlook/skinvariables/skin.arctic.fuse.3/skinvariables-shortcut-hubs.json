@@ -60,7 +60,7 @@
         "guid": "guid-4bf6c8f2"
     },
     {
-        "label": "$LOCALIZE[31639]",
+        "label": "القسم العربي",
         "icon": "special://skin/extras/icons/world.png",
         "path": "",
         "target": "",
