@@ -1,0 +1,253 @@
+# Mirqab strings
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar_SA\n"
+
+msgctxt "#30001"
+msgid "مفتاح TMDB"
+msgstr "مفتاح TMDB"
+
+msgctxt "#30002"
+msgid "لجلب الملصقات والقصة والتقييمات بالعربي. يدعم v3 وv4."
+msgstr "لجلب الملصقات والقصة والتقييمات بالعربي. يدعم v3 وv4."
+
+msgctxt "#30003"
+msgid "أدخل مفتاح TMDB"
+msgstr "أدخل مفتاح TMDB"
+
+msgctxt "#30004"
+msgid "قاعدة بيانات الأفلام والمسلسلات (TMDB)"
+msgstr "قاعدة بيانات الأفلام والمسلسلات (TMDB)"
+
+msgctxt "#30005"
+msgid "مفتاح OMDb"
+msgstr "مفتاح OMDb"
+
+msgctxt "#30006"
+msgid "اختياري: يضيف تقييمات IMDb وRotten Tomatoes."
+msgstr "اختياري: يضيف تقييمات IMDb وRotten Tomatoes."
+
+msgctxt "#30007"
+msgid "أدخل مفتاح OMDb"
+msgstr "أدخل مفتاح OMDb"
+
+msgctxt "#30008"
+msgid "تقييمات إضافية (OMDb) - اختياري"
+msgstr "تقييمات إضافية (OMDb) - اختياري"
+
+msgctxt "#30009"
+msgid "ترتيب المزوّدات (الأولوية)"
+msgstr "ترتيب المزوّدات (الأولوية)"
+
+msgctxt "#30010"
+msgid "رتّب الذكاءات لينتقل مِرقاب للتالي عند تعذّر الأول."
+msgstr "رتّب الذكاءات لينتقل مِرقاب للتالي عند تعذّر الأول."
+
+msgctxt "#30011"
+msgid "الترتيب الحالي"
+msgstr "الترتيب الحالي"
+
+msgctxt "#30012"
+msgid "ترتيب أولوية الذكاء الاصطناعي"
+msgstr "ترتيب أولوية الذكاء الاصطناعي"
+
+msgctxt "#30013"
+msgid "مفتاح Gemini"
+msgstr "مفتاح Gemini"
+
+msgctxt "#30014"
+msgid "اتركه فارغًا لتخطي هذا المزوّد."
+msgstr "اتركه فارغًا لتخطي هذا المزوّد."
+
+msgctxt "#30015"
+msgid "أدخل مفتاح Gemini"
+msgstr "أدخل مفتاح Gemini"
+
+msgctxt "#30016"
+msgid "الموديل (اختياري)"
+msgstr "الموديل (اختياري)"
+
+msgctxt "#30017"
+msgid "يمكنك ترك الموديل فارغًا ليختاره مِرقاب تلقائيًا."
+msgstr "يمكنك ترك الموديل فارغًا ليختاره مِرقاب تلقائيًا."
+
+msgctxt "#30018"
+msgid "اسم الموديل"
+msgstr "اسم الموديل"
+
+msgctxt "#30019"
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+msgctxt "#30020"
+msgid "مفتاح Groq"
+msgstr "مفتاح Groq"
+
+msgctxt "#30021"
+msgid "أدخل مفتاح Groq"
+msgstr "أدخل مفتاح Groq"
+
+msgctxt "#30022"
+msgid "Groq"
+msgstr "Groq"
+
+msgctxt "#30023"
+msgid "مفتاح Cerebras"
+msgstr "مفتاح Cerebras"
+
+msgctxt "#30024"
+msgid "أدخل مفتاح Cerebras"
+msgstr "أدخل مفتاح Cerebras"
+
+msgctxt "#30025"
+msgid "Cerebras"
+msgstr "Cerebras"
+
+msgctxt "#30026"
+msgid "مفتاح OpenRouter"
+msgstr "مفتاح OpenRouter"
+
+msgctxt "#30027"
+msgid "أدخل مفتاح OpenRouter"
+msgstr "أدخل مفتاح OpenRouter"
+
+msgctxt "#30028"
+msgid "OpenRouter"
+msgstr "OpenRouter"
+
+msgctxt "#30029"
+msgid "مفتاح OpenAI"
+msgstr "مفتاح OpenAI"
+
+msgctxt "#30030"
+msgid "أدخل مفتاح OpenAI"
+msgstr "أدخل مفتاح OpenAI"
+
+msgctxt "#30031"
+msgid "OpenAI (ChatGPT)"
+msgstr "OpenAI (ChatGPT)"
+
+msgctxt "#30032"
+msgid "مفتاح DeepSeek"
+msgstr "مفتاح DeepSeek"
+
+msgctxt "#30033"
+msgid "أدخل مفتاح DeepSeek"
+msgstr "أدخل مفتاح DeepSeek"
+
+msgctxt "#30034"
+msgid "DeepSeek"
+msgstr "DeepSeek"
+
+msgctxt "#30035"
+msgid "مفتاح Grok"
+msgstr "مفتاح Grok"
+
+msgctxt "#30036"
+msgid "أدخل مفتاح Grok"
+msgstr "أدخل مفتاح Grok"
+
+msgctxt "#30037"
+msgid "Grok (xAI)"
+msgstr "Grok (xAI)"
+
+msgctxt "#30038"
+msgid "استبعاد المحتوى الجنسي الصريح"
+msgstr "استبعاد المحتوى الجنسي الصريح"
+
+msgctxt "#30039"
+msgid "عند إيقافه يعود البحث طبيعيًا بدون أي استبعاد."
+msgstr "عند إيقافه يعود البحث طبيعيًا بدون أي استبعاد."
+
+msgctxt "#30040"
+msgid "عدد النتائج الأولى في مِرقاب العادي"
+msgstr "عدد النتائج الأولى في مِرقاب العادي"
+
+msgctxt "#30041"
+msgid "عدد الاقتراحات الأولى. للمزيد اختر «اقتراحات أخرى»."
+msgstr "عدد الاقتراحات الأولى. للمزيد اختر «اقتراحات أخرى»."
+
+msgctxt "#30042"
+msgid "إظهار زمن البحث بعد كل عملية"
+msgstr "إظهار زمن البحث بعد كل عملية"
+
+msgctxt "#30043"
+msgid "يعرض إشعارًا صغيرًا بزمن الذكاء الاصطناعي وزمن TMDB."
+msgstr "يعرض إشعارًا صغيرًا بزمن الذكاء الاصطناعي وزمن TMDB."
+
+msgctxt "#30044"
+msgid "مدة حفظ النتائج (ساعات)"
+msgstr "مدة حفظ النتائج (ساعات)"
+
+msgctxt "#30045"
+msgid "يحفظ النتائج مؤقتًا لتسريع إعادة البحث. اختر 0 لإيقاف الحفظ."
+msgstr "يحفظ النتائج مؤقتًا لتسريع إعادة البحث. اختر 0 لإيقاف الحفظ."
+
+msgctxt "#30046"
+msgid "خيارات البحث"
+msgstr "خيارات البحث"
+
+msgctxt "#30047"
+msgid "عرض سجل الإضافة والأخطاء"
+msgstr "عرض سجل الإضافة والأخطاء"
+
+msgctxt "#30048"
+msgid "يعرض آخر الأحداث والأخطاء. صوّر الشاشة عند حدوث مشكلة."
+msgstr "يعرض آخر الأحداث والأخطاء. صوّر الشاشة عند حدوث مشكلة."
+
+msgctxt "#30049"
+msgid "رفع السجل (رابط وباركود)"
+msgstr "رفع السجل (رابط وباركود)"
+
+msgctxt "#30050"
+msgid "يرفع السجل ويعرض رابطًا وباركود للمطوّر. مفاتيحك لا تظهر."
+msgstr "يرفع السجل ويعرض رابطًا وباركود للمطوّر. مفاتيحك لا تظهر."
+
+msgctxt "#30051"
+msgid "إعادة تفعيل النماذج المتوقفة"
+msgstr "إعادة تفعيل النماذج المتوقفة"
+
+msgctxt "#30052"
+msgid "استخدمه بعد تفعيل الفوترة أو تغيير المفتاح."
+msgstr "استخدمه بعد تفعيل الفوترة أو تغيير المفتاح."
+
+msgctxt "#30053"
+msgid "مسح سجل الإضافة"
+msgstr "مسح سجل الإضافة"
+
+msgctxt "#30054"
+msgid "سجل الإضافة والأخطاء"
+msgstr "سجل الإضافة والأخطاء"
+
+msgctxt "#30055"
+msgid "المفاتيح والذكاء الاصطناعي"
+msgstr "المفاتيح والذكاء الاصطناعي"
+
+msgctxt "#30056"
+msgid "البحث"
+msgstr "البحث"
+
+msgctxt "#30057"
+msgid "التشخيص"
+msgstr "التشخيص"
+
+msgctxt "#30058"
+msgid "مسح الذاكرة المؤقتة"
+msgstr "مسح الذاكرة المؤقتة"
+
+msgctxt "#30059"
+msgid "يحذف نتائج البحث المحفوظة. لا يمسح سجل البحث."
+msgstr "يحذف نتائج البحث المحفوظة. لا يمسح سجل البحث."
+
+msgctxt "#30060"
+msgid "الترخيص"
+msgstr "الترخيص"
+
+msgctxt "#30061"
+msgid "جميع حقوق هذه الإضافة محفوظة. يُسمح بنسخ الإضافة ومشاركتها كما هي دون أي تعديل. يُمنع منعًا باتًا تعديل أكوادها البرمجية أو أجزاء منها، أو انتحال نسبتها، أو إعادة توزيعها بعد التعديل عليها، أو استخدامها في عمل مشتق دون إذن كتابي من صاحب الحقوق."
+msgstr "جميع حقوق هذه الإضافة محفوظة. يُسمح بنسخ الإضافة ومشاركتها كما هي دون أي تعديل. يُمنع منعًا باتًا تعديل أكوادها البرمجية أو أجزاء منها، أو انتحال نسبتها، أو إعادة توزيعها بعد التعديل عليها، أو استخدامها في عمل مشتق دون إذن كتابي من صاحب الحقوق."
+
+msgctxt "#30062"
+msgid "اضغط هنا لعرض الترخيص"
+msgstr "اضغط هنا لعرض الترخيص"

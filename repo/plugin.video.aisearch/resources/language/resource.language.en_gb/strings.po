@@ -1,0 +1,253 @@
+# Mirqab strings
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30001"
+msgid "مفتاح TMDB"
+msgstr ""
+
+msgctxt "#30002"
+msgid "لجلب الملصقات والقصة والتقييمات بالعربي. يدعم v3 وv4."
+msgstr ""
+
+msgctxt "#30003"
+msgid "أدخل مفتاح TMDB"
+msgstr ""
+
+msgctxt "#30004"
+msgid "قاعدة بيانات الأفلام والمسلسلات (TMDB)"
+msgstr ""
+
+msgctxt "#30005"
+msgid "مفتاح OMDb"
+msgstr ""
+
+msgctxt "#30006"
+msgid "اختياري: يضيف تقييمات IMDb وRotten Tomatoes."
+msgstr ""
+
+msgctxt "#30007"
+msgid "أدخل مفتاح OMDb"
+msgstr ""
+
+msgctxt "#30008"
+msgid "تقييمات إضافية (OMDb) - اختياري"
+msgstr ""
+
+msgctxt "#30009"
+msgid "ترتيب المزوّدات (الأولوية)"
+msgstr ""
+
+msgctxt "#30010"
+msgid "رتّب الذكاءات لينتقل مِرقاب للتالي عند تعذّر الأول."
+msgstr ""
+
+msgctxt "#30011"
+msgid "الترتيب الحالي"
+msgstr ""
+
+msgctxt "#30012"
+msgid "ترتيب أولوية الذكاء الاصطناعي"
+msgstr ""
+
+msgctxt "#30013"
+msgid "مفتاح Gemini"
+msgstr ""
+
+msgctxt "#30014"
+msgid "اتركه فارغًا لتخطي هذا المزوّد."
+msgstr ""
+
+msgctxt "#30015"
+msgid "أدخل مفتاح Gemini"
+msgstr ""
+
+msgctxt "#30016"
+msgid "الموديل (اختياري)"
+msgstr ""
+
+msgctxt "#30017"
+msgid "يمكنك ترك الموديل فارغًا ليختاره مِرقاب تلقائيًا."
+msgstr ""
+
+msgctxt "#30018"
+msgid "اسم الموديل"
+msgstr ""
+
+msgctxt "#30019"
+msgid "Google Gemini"
+msgstr ""
+
+msgctxt "#30020"
+msgid "مفتاح Groq"
+msgstr ""
+
+msgctxt "#30021"
+msgid "أدخل مفتاح Groq"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Groq"
+msgstr ""
+
+msgctxt "#30023"
+msgid "مفتاح Cerebras"
+msgstr ""
+
+msgctxt "#30024"
+msgid "أدخل مفتاح Cerebras"
+msgstr ""
+
+msgctxt "#30025"
+msgid "Cerebras"
+msgstr ""
+
+msgctxt "#30026"
+msgid "مفتاح OpenRouter"
+msgstr ""
+
+msgctxt "#30027"
+msgid "أدخل مفتاح OpenRouter"
+msgstr ""
+
+msgctxt "#30028"
+msgid "OpenRouter"
+msgstr ""
+
+msgctxt "#30029"
+msgid "مفتاح OpenAI"
+msgstr ""
+
+msgctxt "#30030"
+msgid "أدخل مفتاح OpenAI"
+msgstr ""
+
+msgctxt "#30031"
+msgid "OpenAI (ChatGPT)"
+msgstr ""
+
+msgctxt "#30032"
+msgid "مفتاح DeepSeek"
+msgstr ""
+
+msgctxt "#30033"
+msgid "أدخل مفتاح DeepSeek"
+msgstr ""
+
+msgctxt "#30034"
+msgid "DeepSeek"
+msgstr ""
+
+msgctxt "#30035"
+msgid "مفتاح Grok"
+msgstr ""
+
+msgctxt "#30036"
+msgid "أدخل مفتاح Grok"
+msgstr ""
+
+msgctxt "#30037"
+msgid "Grok (xAI)"
+msgstr ""
+
+msgctxt "#30038"
+msgid "استبعاد المحتوى الجنسي الصريح"
+msgstr ""
+
+msgctxt "#30039"
+msgid "عند إيقافه يعود البحث طبيعيًا بدون أي استبعاد."
+msgstr ""
+
+msgctxt "#30040"
+msgid "عدد النتائج الأولى في مِرقاب العادي"
+msgstr ""
+
+msgctxt "#30041"
+msgid "عدد الاقتراحات الأولى. للمزيد اختر «اقتراحات أخرى»."
+msgstr ""
+
+msgctxt "#30042"
+msgid "إظهار زمن البحث بعد كل عملية"
+msgstr ""
+
+msgctxt "#30043"
+msgid "يعرض إشعارًا صغيرًا بزمن الذكاء الاصطناعي وزمن TMDB."
+msgstr ""
+
+msgctxt "#30044"
+msgid "مدة حفظ النتائج (ساعات)"
+msgstr ""
+
+msgctxt "#30045"
+msgid "يحفظ النتائج مؤقتًا لتسريع إعادة البحث. اختر 0 لإيقاف الحفظ."
+msgstr ""
+
+msgctxt "#30046"
+msgid "خيارات البحث"
+msgstr ""
+
+msgctxt "#30047"
+msgid "عرض سجل الإضافة والأخطاء"
+msgstr ""
+
+msgctxt "#30048"
+msgid "يعرض آخر الأحداث والأخطاء. صوّر الشاشة عند حدوث مشكلة."
+msgstr ""
+
+msgctxt "#30049"
+msgid "رفع السجل (رابط وباركود)"
+msgstr ""
+
+msgctxt "#30050"
+msgid "يرفع السجل ويعرض رابطًا وباركود للمطوّر. مفاتيحك لا تظهر."
+msgstr ""
+
+msgctxt "#30051"
+msgid "إعادة تفعيل النماذج المتوقفة"
+msgstr ""
+
+msgctxt "#30052"
+msgid "استخدمه بعد تفعيل الفوترة أو تغيير المفتاح."
+msgstr ""
+
+msgctxt "#30053"
+msgid "مسح سجل الإضافة"
+msgstr ""
+
+msgctxt "#30054"
+msgid "سجل الإضافة والأخطاء"
+msgstr ""
+
+msgctxt "#30055"
+msgid "المفاتيح والذكاء الاصطناعي"
+msgstr ""
+
+msgctxt "#30056"
+msgid "البحث"
+msgstr ""
+
+msgctxt "#30057"
+msgid "التشخيص"
+msgstr ""
+
+msgctxt "#30058"
+msgid "مسح الذاكرة المؤقتة"
+msgstr ""
+
+msgctxt "#30059"
+msgid "يحذف نتائج البحث المحفوظة. لا يمسح سجل البحث."
+msgstr ""
+
+msgctxt "#30060"
+msgid "الترخيص"
+msgstr ""
+
+msgctxt "#30061"
+msgid "جميع حقوق هذه الإضافة محفوظة. يُسمح بنسخ الإضافة ومشاركتها كما هي دون أي تعديل. يُمنع منعًا باتًا تعديل أكوادها البرمجية أو أجزاء منها، أو انتحال نسبتها، أو إعادة توزيعها بعد التعديل عليها، أو استخدامها في عمل مشتق دون إذن كتابي من صاحب الحقوق."
+msgstr ""
+
+msgctxt "#30062"
+msgid "اضغط هنا لعرض الترخيص"
+msgstr ""
