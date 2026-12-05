@@ -1,0 +1,915 @@
+"""
+واجهة ArabLite الرئيسية: نافذة كاملة بصفحات، تُفتح عند تشغيل الإضافة.
+التخطيط مأخوذ من الشاشة الرئيسية لـ BetterPOV (GPL-3.0) ومُكيَّف لمصادر Stremio في ArabLite.
+
+الشريط العلوي (101-106): الرئيسية، أفلام، مسلسلات، بحث، المصادر، الإعدادات.
+كل صفحة صفوف (301-305) من:
+  titles  ملصقات من كتالوج Stremio لأحد المصادر (حتى ثلاثة مصادر)، وفي آخر الصف بطاقة «عرض الكل»
+  tiles   بطاقات بأيقونات (المصادر، الأدوات، الإعدادات)
+صفوف الرئيسية: الكتالوجات بالتناوب بين المصادر المفعّلة (الأول من كل مصدر، ثم الثاني...).
+البطل (Hero): خلفية العمل المحدد وعنوانه وسنته ونوعه وتقييم IMDb ووصفه.
+
+الاختيار:
+  فيلم            -> جلب الروابط وتشغيلها فوق النافذة (بلا مغادرة)
+  مسلسل           -> اختيار الموسم ثم الحلقة في نافذة حوار، ثم التشغيل فوق النافذة
+  ضغطة مطوّلة     -> فتح المواسم كقائمة، الوصف الكامل، فتح المصدر
+  بطاقة مجلد      -> تُغلق النافذة وتُفتح قائمة Kodi؛ زر الرجوع منها يعيد فتح هذه الصفحة
+  رجوع            -> الصفحة الرئيسية؛ ومن الرئيسية يغادر الإضافة
+"""
+import os
+import time
+import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+from threading import Condition, Lock, Thread
+
+import xbmc
+import xbmcgui
+
+NAV_IDS = {101: "home", 102: "movies", 103: "series", 104: "search", 105: "sources", 106: "settings"}
+PAGE_NAV = {v: k for k, v in NAV_IDS.items()}
+ROW_IDS = (301, 302, 303, 304, 305)
+KIND = {"movie": "فيلم", "series": "مسلسل"}
+ROW_MAX = 20  # ملصقات في كل صف
+PLACEHOLDERS = 8  # بطاقات رمادية أثناء تحميل الصف
+BG_DELAY = 0.15  # ثوانٍ بعد آخر حركة قبل أن تتبع الخلفية العنصر المحدد
+PLOT_CHARS = 170
+LOADING = "جارٍ التحميل…"
+
+CLOSING_ACTIONS = (xbmcgui.ACTION_STOP, xbmcgui.ACTION_PARENT_DIR, xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK)
+CONTEXT_ACTIONS = (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_RIGHT_CLICK, xbmcgui.ACTION_MOUSE_LONG_CLICK)
+MOVE_ACTIONS = (xbmcgui.ACTION_MOVE_LEFT, xbmcgui.ACTION_MOVE_RIGHT, xbmcgui.ACTION_MOVE_UP, xbmcgui.ACTION_MOVE_DOWN)
+
+_page_cache = {}  # مفتاح الصفحة -> (الوقت، الصفحة)؛ يبقى بين مرات الفتح مع reuselanguageinvoker
+_manifests = {}  # base_url -> (الوقت، manifest): بناء الصفحة لا ينتظر الشبكة بعد أول تحميل
+MANIFEST_SECONDS = 21600
+_cache_lock = Lock()
+
+
+class NeedsNetwork(Exception):
+    """page_spec(fast=True) يحتاج manifest غير محفوظ في الذاكرة."""
+
+# ---- خصائص مشتركة على نافذة Kodi الرئيسية (10000) -----------------------------------------
+_HOME_WIN = xbmcgui.Window(10000)
+_P = "arablite.home."
+
+
+def _gprop(key):
+    return _HOME_WIN.getProperty(_P + key)
+
+
+def _sprop(key, value):
+    _HOME_WIN.setProperty(_P + key, value)
+
+
+def _cprop(key):
+    _HOME_WIN.clearProperty(_P + key)
+
+
+def home_enabled(ctx):
+    return ctx.get_bool("home_enabled", True)
+
+
+# ---- البيانات -------------------------------------------------------------------------------
+def _short_plot(text, limit=PLOT_CHARS):
+    text = " ".join(str(text or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit + 1]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "), cut.rfind("، "))
+    if end >= limit // 2:
+        return cut[: end + 1]
+    cut = cut[: cut.rfind(" ")] if " " in cut else cut[:limit]
+    return cut.rstrip(" ,;:-—،") + "…"
+
+
+def _sources_sig(sources):
+    return "|".join(f"{s['key']}={s['base_url']}={s['name']}" for s in sources)
+
+
+def _needs_extra(cat):
+    """كتالوج يحتاج مُدخلًا إلزاميًا (بحث، تصنيف...) لا يُعرض كصف."""
+    for ex in cat.get("extra") or []:
+        if isinstance(ex, dict) and ex.get("isRequired"):
+            return True
+    return bool(cat.get("extraRequired"))
+
+
+def _media(ctx, name):
+    return os.path.join(ctx.addon_path, "resources", "skins", "Default", "media", name)
+
+
+def _tile(ctx, title, icon, url="", folder=True, desc="", action=""):
+    return {"type": "tile", "title": title, "icon": _media(ctx, icon), "url": url,
+            "folder": "true" if folder else "false", "plot": desc, "action": action}
+
+
+def _round_robin(lists, limit):
+    out, i = [], 0
+    while len(out) < limit and any(i < len(lst) for lst in lists):
+        for lst in lists:
+            if i < len(lst) and len(out) < limit:
+                out.append(lst[i])
+        i += 1
+    return out
+
+
+class Data:
+    """يجلب ما تحتاجه الصفحات من مصادر Stremio بدوال default.py (api)."""
+
+    def __init__(self, ctx, api):
+        self.ctx, self.api = ctx, api
+
+    def sources(self):
+        return self.ctx.get_sources()
+
+    def manifest(self, src, fast=False):
+        with _cache_lock:
+            entry = _manifests.get(src["base_url"])
+        if entry and time.time() - entry[0] < MANIFEST_SECONDS:
+            return entry[1]
+        if fast:
+            raise NeedsNetwork()
+        manifest = self.api["get_manifest"](self.ctx, src) or {}
+        if manifest:
+            with _cache_lock:
+                _manifests[src["base_url"]] = (time.time(), manifest)
+        return manifest
+
+    def manifests(self, sources, fast=False):
+        if not sources:
+            return []
+        if fast:
+            return [self.manifest(s, fast=True) for s in sources]
+        with ThreadPoolExecutor(max_workers=len(sources)) as pool:
+            return list(pool.map(self.manifest, sources))
+
+    def catalogs(self, kind=None, fast=False):
+        """[[(src, cat), ...] لكل مصدر] بترتيب الـ manifest، دون كتالوجات البحث/الإلزامية."""
+        sources = self.sources()
+        per_source = []
+        for src, manifest in zip(sources, self.manifests(sources, fast)):
+            cats = []
+            for cat in manifest.get("catalogs") or []:
+                if _needs_extra(cat) or not cat.get("id"):
+                    continue
+                if kind and cat.get("type", "movie") != kind:
+                    continue
+                cats.append((src, cat))
+            per_source.append(cats)
+        return per_source
+
+    def card(self, src, item, default_type, multi):
+        item_id, poster = item.get("id"), item.get("poster") or ""
+        if not item_id or not poster:
+            return None
+        stype = item.get("type") or default_type
+        mediatype = "series" if stype == "series" else "movie"
+        year = self.api["parse_year"](item.get("releaseInfo") or item.get("year") or item.get("released"))
+        rating = self.api["parse_rating"](item.get("imdbRating"))
+        kind = KIND.get(mediatype, "")
+        if multi:
+            kind = f"{kind}  ·  {src['name']}"
+        plot = " ".join(str(item.get("description") or item.get("overview") or "").split())
+        return {
+            "type": "title", "mediatype": mediatype, "stype": stype, "id": str(item_id),
+            "src": src["key"], "srcname": src["name"], "kind": kind,
+            "title": item.get("name") or item.get("title") or "بدون عنوان",
+            "year": str(year or ""), "plot": _short_plot(plot), "fullplot": plot,
+            "poster": poster, "fanart": item.get("background") or poster,
+            "imdb": "%.1f" % rating if rating else "",
+        }
+
+    def catalog_items(self, row, multi):
+        src, cat = row["src"], row["cat"]
+        cat_type, cat_id = cat.get("type", "movie"), cat.get("id", "")
+        q_type, q_id = urllib.parse.quote(cat_type, safe=""), urllib.parse.quote(cat_id, safe="")
+        data = self.api["fetch_json"](self.ctx, f"{src['base_url']}/catalog/{q_type}/{q_id}.json",
+                                      ttl=self.ctx.get_cache_ttl(), timeout=15)
+        metas = (data if isinstance(data, dict) else {}).get("metas") or []
+        cards = [c for c in (self.card(src, m, cat_type, multi) for m in metas) if c][:ROW_MAX]
+        if cards:
+            url = self.ctx.build_url({
+                "action": "catalog", "source": src["key"], "type": cat_type, "id": cat_id, "skip": "0",
+                "can_skip": "1" if self.api["catalog_supports_extra"](cat, "skip") else "0"})
+            cards.append(_tile(self.ctx, "عرض الكل", "forward_arrow_s.png", url, True,
+                               f"القائمة الكاملة: {row['label']}"))
+        return cards
+
+    def search_items(self, row, multi):
+        src, query = row["src"], row["query"]
+        q = urllib.parse.quote(query, safe="")
+        manifest = self.manifest(src)
+        tasks = []
+        for cat in manifest.get("catalogs") or []:
+            if not self.api["catalog_supports_extra"](cat, "search"):
+                continue
+            cat_type = cat.get("type", "movie")
+            q_type, q_id = urllib.parse.quote(cat_type, safe=""), urllib.parse.quote(cat.get("id", ""), safe="")
+            tasks.append((cat_type, f"{src['base_url']}/catalog/{q_type}/{q_id}/search={q}.json"))
+        if not tasks:
+            return []
+
+        def run(task):
+            data = self.api["fetch_json"](self.ctx, task[1], ttl=300, timeout=12)
+            return task[0], (data if isinstance(data, dict) else {}).get("metas") or []
+
+        cards, seen = [], set()
+        with ThreadPoolExecutor(max_workers=min(4, len(tasks))) as pool:
+            for cat_type, metas in pool.map(run, tasks):
+                for m in metas:
+                    card = self.card(src, m, cat_type, multi)
+                    if card and (card["stype"], card["id"]) not in seen:
+                        seen.add((card["stype"], card["id"]))
+                        cards.append(card)
+        return cards[:ROW_MAX]
+
+
+def _titles_row(src, cat, multi):
+    label = cat.get("name") or cat.get("id")
+    if multi:
+        label = f"{label}  ·  {src['name']}"
+    return {"kind": "titles", "label": label, "src": src, "cat": cat}
+
+
+def _tiles_row(label, tiles):
+    return {"kind": "tiles", "label": label, "tiles": tiles}
+
+
+def page_spec(data, page, query="", fast=False):
+    """(العنوان، الوصف، الصفوف) لصفحة. fast: من الذاكرة فقط، وإلا NeedsNetwork."""
+    ctx = data.ctx
+    sources = data.sources()
+    multi = len(sources) > 1
+    if page in ("home", "movies", "series"):
+        kind = {"movies": "movie", "series": "series"}.get(page)
+        picked = _round_robin(data.catalogs(kind, fast), len(ROW_IDS))
+        rows = [_titles_row(src, cat, multi) for src, cat in picked]
+        if page == "home":
+            return ("ArabLite", "", rows)
+        if page == "movies":
+            return ("أفلام", "كتالوجات الأفلام من مصادرك.", rows)
+        return ("مسلسلات", "كتالوجات المسلسلات من مصادرك.", rows)
+    if page == "search":
+        new = _tile(ctx, "بحث جديد", "search_s.png", folder=False, desc="ابحث في جميع المصادر.", action="new_search")
+        if not query:
+            return ("بحث", "ابحث عن فيلم أو مسلسل في جميع المصادر.", [_tiles_row("بحث", [new])])
+        rows = [{"kind": "search", "label": src["name"], "src": src, "query": query} for src in sources[: len(ROW_IDS) - 1]]
+        return (f"بحث: {query}", f"نتائج «{query}» في مصادرك.", rows + [_tiles_row("بحث", [new])])
+    if page == "sources":
+        src_tiles = [_tile(ctx, src["name"], "folder_s.png", ctx.build_url({"action": "source", "source": src["key"]}),
+                           True, f"جميع كتالوجات {src['name']} كقائمة.") for src in sources]
+        tools = [
+            _tile(ctx, "Hub في Arctic Fuse 3", "tv_s.png", ctx.build_url({"action": "af3_menu"}), True,
+                  "إنشاء Hub لـ ArabLite في Arctic Fuse 3 أو إزالته."),
+            _tile(ctx, "مشغّل TMDb Helper", "movies_s.png", ctx.build_url({"action": "tmdb_player_manage"}), False,
+                  "تثبيت مشغّل ArabLite في TMDb Helper أو إزالته."),
+        ]
+        rows = ([_tiles_row("المصادر", src_tiles)] if src_tiles else []) + [_tiles_row("الأدوات", tools)]
+        return ("المصادر", "تصفّح كل مصدر كقائمة، وأدوات AF3 وTMDb Helper.", rows)
+    if page == "settings":
+        version = ctx.addon.getAddonInfo("version")
+        tiles = [
+            _tile(ctx, "إعدادات الإضافة", "settings_s.png", folder=False, action="open_settings",
+                  desc="المصادر الثلاثة وروابط manifest.json والأداء والتشغيل."),
+            _tile(ctx, "تحديث المكتبات", "tools_s.png", folder=False, action="clear_cache",
+                  desc="مسح الكاش وإعادة تحميل الكتالوجات من المصادر."),
+            _tile(ctx, "القائمة الكلاسيكية", "information_s.png", ctx.build_url({"classic": "1"}), True,
+                  "قائمة ArabLite القديمة بلا الواجهة الجديدة."),
+        ]
+        return ("الإعدادات", f"ArabLite {version}", [_tiles_row("الإعدادات", tiles)])
+    return page_spec(data, "home")
+
+
+def _page_key(data, page, query=""):
+    return f"{page}|{query}|{_sources_sig(data.sources())}"
+
+
+def _cache_seconds(ctx):
+    return ctx.get_cache_ttl()
+
+
+def cached_page(data, page, query=""):
+    with _cache_lock:
+        entry = _page_cache.get(_page_key(data, page, query))
+    if entry and time.time() - entry[0] < _cache_seconds(data.ctx):
+        return entry[1]
+    return None
+
+
+def clear_page_cache():
+    with _cache_lock:
+        _page_cache.clear()
+
+
+def load_page(data, page, query="", on_row=None):
+    """صفوف صفحة، كل صف في خيط؛ on_row(n, label, items) عند جاهزية كل صف."""
+    cached = cached_page(data, page, query)
+    if cached:
+        if on_row:
+            for n, (label, items) in enumerate(cached["rows"]):
+                on_row(n, label, items)
+        return cached
+    title, desc, spec = page_spec(data, page, query)
+    multi = len(data.sources()) > 1
+    rows = [[] for _ in spec]
+
+    def worker(n, row):
+        try:
+            if row["kind"] == "titles":
+                rows[n] = data.catalog_items(row, multi)
+            elif row["kind"] == "search":
+                rows[n] = data.search_items(row, multi)
+            else:
+                rows[n] = row["tiles"]
+        except Exception as exc:
+            data.ctx.log(f"home row error ({row['label']}): {exc}", xbmc.LOGWARNING)
+            rows[n] = []
+        if on_row:
+            try:
+                on_row(n, row["label"], rows[n])
+            except Exception:
+                pass
+
+    threads = [Thread(target=worker, args=(n, row)) for n, row in enumerate(spec)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    result = {"title": title, "desc": desc, "rows": [(row["label"], items) for row, items in zip(spec, rows)]}
+    has_titles = any(items and items[0].get("type") == "title" for items in rows)
+    if page != "settings" and (has_titles or page == "sources" or (page == "search" and not query)):
+        with _cache_lock:
+            _page_cache[_page_key(data, page, query)] = (time.time(), result)
+    return result
+
+
+# ---- فتح قائمة Kodi بعد إغلاق النافذة (كما في BetterPOV) -----------------------------------
+REOPEN_SECONDS = 4
+
+
+def _open_pending(reload=False):
+    """تنفيذ ما سلّمته النافذة عند إغلاقها ('list:<url>' أو 'back' لمغادرة الإضافة) بعد أن ينتهي Kodi
+    من إعادة تحميل الجذر تحتها. reload: استُدعيت من إعادة تحميل الجذر نفسها."""
+    pending = _gprop("pending")
+    if not pending and reload:
+        opened, _, at = (_gprop("opened") or "").rpartition("|")
+        _cprop("opened")
+        try:
+            recent = 0 <= time.time() - float(at) < REOPEN_SECONDS
+        except ValueError:
+            recent = False
+        if opened and recent:
+            pending = "list:" + opened
+    if not pending:
+        return
+    _cprop("pending")
+    for _ in range(30):  # Kodi يتجاهل Container.Update أثناء تحميل مجلد
+        if not xbmc.getCondVisibility("Container.IsUpdating"):
+            break
+        xbmc.sleep(100)
+    xbmc.sleep(200)
+    if pending == "back":
+        xbmc.executebuiltin("Action(Back)")
+        return
+    url = pending[len("list:"):]
+    if reload:
+        _cprop("opened")
+    else:
+        _sprop("opened", f"{url}|{time.time()}")
+    xbmc.executebuiltin(f"Container.Update({url})")
+
+
+def run_home(ctx, api):
+    """تُفتح فورًا؛ الصفوف تُحمَّل داخل النافذة (بطاقات رمادية أولًا).
+    نافذة كاملة (WindowXML) لا حوار: التشغيل يحدث فوقها ويعود إليها."""
+    if _gprop("open") == "true":
+        return
+    try:
+        switching = time.time() - float(_gprop("suppress") or 0) < 5
+    except ValueError:
+        switching = False
+    if switching:
+        return _open_pending(reload=True)
+    _sprop("open", "true")
+    choice = None
+    try:
+        window = Home("arablite_home.xml", ctx.addon_path, "Default", "1080i",
+                      ctx=ctx, api=api, page=_gprop("page") or "home", query=_gprop("query"))
+        try:
+            window.doModal()
+        finally:
+            choice = getattr(window, "choice", None)
+            window.stop()
+        del window
+    finally:
+        _cprop("open")
+    if not choice:  # مغادرة الإضافة: المرة القادمة تبدأ من الرئيسية
+        _sprop("page", "home")
+        _sprop("query", "")
+        _sprop("pending", "back")
+        _sprop("suppress", str(time.time()))
+    for _ in range(40):
+        if not _gprop("pending"):
+            return
+        xbmc.sleep(100)
+    _open_pending()
+
+
+class _Debounce:
+    """يستدعي func مرة واحدة بعد delay ثانية من آخر poke()، بخيط واحد طوال عمر النافذة."""
+
+    def __init__(self, delay, func):
+        self.delay, self.func, self.due, self.stopped, self.thread = delay, func, None, False, None
+        self.cond = Condition()
+
+    def poke(self):
+        with self.cond:
+            if self.stopped:
+                return
+            self.due = time.time() + self.delay
+            if not self.thread:
+                self.thread = Thread(target=self._run, daemon=True)
+                self.thread.start()
+            self.cond.notify()
+
+    def stop(self):
+        with self.cond:
+            self.stopped = True
+            self.cond.notify()
+
+    def _run(self):
+        while True:
+            with self.cond:
+                while not self.stopped and (self.due is None or self.due > time.time()):
+                    self.cond.wait(0.5 if self.due is None else max(0.0, self.due - time.time()))
+                if self.stopped:
+                    return
+                self.due = None
+            try:
+                self.func()
+            except Exception:
+                pass
+
+
+class Home(xbmcgui.WindowXML):
+    def __init__(self, *args, **kwargs):
+        super().__init__()
+        self.ctx, self.api = kwargs["ctx"], kwargs["api"]
+        self.data = Data(self.ctx, self.api)
+        self.page, self.query, self.choice = kwargs.get("page") or "home", kwargs.get("query") or "", None
+        self._generation, self._stopped, self._initialized = 0, False, False
+        self._bg = _Debounce(BG_DELAY, self._update_bg)
+        self._control_cache, self._prop_cache = {}, {}
+        self._row_sizes, self._row_items = [0] * len(ROW_IDS), [None] * len(ROW_IDS)
+        self._wired = None
+        self._prop_lock, self._row_lock = Lock(), Lock()
+        self._clicked, self._synthetic_at = False, 0.0
+        self._fanart_default = self.ctx.fanart if os.path.exists(self.ctx.fanart) else ""
+
+    # ---- دورة الحياة --------------------------------------------------------------------
+    def onInit(self):
+        if self._initialized:  # عودة من التشغيل أو حوار: الصفحة والتركيز كما هما
+            return self._guard_focus()
+        self._initialized = True
+        self._prop("home.version", self.ctx.addon.getAddonInfo("version"))
+        if not self.data.sources():
+            self._prop("home.page", "settings")
+            self.show_page("settings")
+            xbmcgui.Dialog().notification(self.ctx.addon_name, "أضف رابط manifest.json في الإعدادات",
+                                          xbmcgui.NOTIFICATION_WARNING, 4000)
+        else:
+            self.show_page(self.page, self.query)
+        self._guard_focus()
+
+    def stop(self):
+        self._stopped = True
+        self._bg.stop()
+
+    def _ctl(self, control_id):
+        control = self._control_cache.get(control_id)
+        if control is None:
+            control = self._control_cache[control_id] = self.getControl(control_id)
+        return control
+
+    def _prop(self, key, value):
+        with self._prop_lock:
+            if self._prop_cache.get(key) == value:
+                return
+            self._prop_cache[key] = value
+            self.setProperty(key, value)
+
+    # ---- الصفحات ------------------------------------------------------------------------
+    def show_page(self, page, query=""):
+        """تعرض الصفحة فورًا: صفوف مخزّنة، أو بطاقات رمادية يستبدلها خيط في الخلفية صفًا صفًا."""
+        self._generation += 1
+        generation = self._generation
+        self._row_items = [None] * len(ROW_IDS)
+        self.page, self.query = page, query
+        self._prop("home.page", page)
+        try:
+            title, desc, spec = page_spec(self.data, page, query, fast=True)
+        except NeedsNetwork:  # أول فتح: الـ manifest يُجلب في الخيط، وصفّان رماديان حتى ذلك
+            title = {"movies": "أفلام", "series": "مسلسلات", "search": "بحث"}.get(page, "ArabLite")
+            desc, spec = LOADING, [{"kind": "titles", "label": LOADING}] * 2
+        except Exception as exc:
+            self.ctx.log(f"home page error: {exc}", xbmc.LOGERROR)
+            title, desc, spec = ("ArabLite", "تعذّر تحميل المصادر.", [])
+        data = cached_page(self.data, page, query)
+        fanart = self._fanart(data) or self._prop_cache.get("home.fanart") or self._fanart_default
+        placeholders = [{"type": "placeholder", "title": title, "plot": LOADING, "fanart": fanart}] * PLACEHOLDERS
+        if data:
+            self._apply_hero(data, fanart)
+        else:
+            self._set_hero({"title": title, "plot": desc or LOADING, "fanart": fanart})
+        for n in range(len(ROW_IDS)):
+            row = spec[n] if n < len(spec) else None
+            if data:
+                items = data["rows"][n][1] if n < len(data["rows"]) else []
+            elif row and row["kind"] == "tiles":
+                items = row["tiles"]
+            elif row:
+                items = placeholders
+            else:
+                items = []
+            self._fill_row(n, row["label"] if row else "", items, fanart)
+        self._wire_rows(focus=True)
+        self._prop("home.bg", self._prop_cache.get("home.fanart", ""))
+        self._bg.poke()
+        if data:
+            self._after_load(page)
+        else:
+            Thread(target=self._load, args=(page, query, generation, fanart), daemon=True).start()
+
+    def _load(self, page, query, generation, fanart):
+        def on_row(n, label, items):
+            if generation == self._generation and not self._stopped and n < len(ROW_IDS):
+                self._fill_row(n, label, items, fanart, generation=generation)
+                self._bg.poke()
+
+        try:
+            data = load_page(self.data, page, query, on_row)
+        except Exception as exc:
+            self.ctx.log(f"home load error: {exc}", xbmc.LOGERROR)
+            data = {"title": "ArabLite", "desc": "", "rows": []}
+        if generation != self._generation or self._stopped:
+            return
+        try:
+            for n in range(len(data["rows"]), len(ROW_IDS)):  # صفوف رمادية زائدة من أول فتح
+                self._fill_row(n, "", [], fanart, generation=generation)
+            self._apply_hero(data, self._fanart(data) or fanart)
+            self._wire_rows(focus=False)
+            self._after_load(page)
+        except Exception:
+            pass  # أُغلقت النافذة في الأثناء
+
+    def _after_load(self, page):
+        if page == "home":
+            Thread(target=self._preload, daemon=True).start()
+
+    def _preload(self):
+        """الأفلام والمسلسلات تُحمَّل في الخلفية أثناء عرض الرئيسية، فيصبح التنقل فوريًا."""
+        for page in ("movies", "series"):
+            if self._stopped:
+                return
+            if not cached_page(self.data, page):
+                load_page(self.data, page)
+
+    def _fanart(self, data):
+        for _, items in (data or {}).get("rows", []):
+            for i in items:
+                if i.get("type") == "title":
+                    return i["fanart"]
+        return ""
+
+    def _apply_hero(self, data, fanart):
+        if self.page != "home":
+            return self._set_hero({"title": data["title"], "plot": data["desc"], "fanart": fanart})
+        for _, items in data["rows"]:
+            first = next((i for i in items if i.get("type") == "title"), None)
+            if first:
+                return self._set_hero(first)
+        self._set_hero({"title": "تعذّر تحميل العناوين الآن", "fanart": fanart,
+                        "plot": "تحقق من الاتصال بالإنترنت ومن روابط المصادر في الإعدادات. البحث والمصادر والإعدادات ما زالت تعمل."})
+
+    def _set_hero(self, hero):
+        for key in ("title", "year", "kind", "epline", "plot", "imdb", "rt", "rt_color", "fanart", "clearlogo", "reason"):
+            self._prop(f"home.{key}", hero.get(key, ""))
+
+    def _filled_rows(self):
+        return [cid for n, cid in enumerate(ROW_IDS) if self._prop_cache.get(f"home.row{n + 1}")]
+
+    def _fill_row(self, n, label, items, fanart, generation=None):
+        with self._row_lock:
+            if generation is not None and generation != self._generation:
+                return
+            control = self._ctl(ROW_IDS[n])
+            self._prop(f"home.row{n + 1}", label if items else "")
+            self._prop(f"home.row{n + 1}kind", "")
+            if not items and not self._row_sizes[n]:
+                return
+            if items and self._row_items[n] == (fanart, items):
+                return
+            control.reset()
+            self._row_sizes[n], self._row_items[n] = 0, None
+            if not items:
+                return
+            control.addItems([self._listitem(i, fanart) for i in items])
+            control.selectItem(0)
+            self._row_sizes[n], self._row_items[n] = len(items), (fanart, items)
+
+    def _wire_rows(self, focus):
+        """أعلى/أسفل بين الصفوف التي فيها عناصر فقط."""
+        filled, nav_id = self._filled_rows(), PAGE_NAV.get(self.page, 101)
+        if self._wired != (nav_id, filled):
+            self._wired = (nav_id, filled)
+            controls, nav = [self._ctl(cid) for cid in filled], self._ctl(nav_id)
+            for k, control in enumerate(controls):
+                control.controlUp(controls[k - 1] if k else nav)
+                control.controlDown(controls[k + 1] if k + 1 < len(controls) else control)
+            for button in NAV_IDS:
+                self._ctl(button).controlDown(controls[0] if controls else self._ctl(button))
+        focused = None if focus else self.getFocusId()
+        if focus or (focused in ROW_IDS and focused not in filled):
+            self.setFocusId(filled[0] if filled else nav_id)
+            self._bg.poke()
+
+    def _guard_focus(self):
+        """بعد عودة من التشغيل قد يفقد Kodi التركيز؛ يُعاد ضبطه لمدة 1.5 ثانية في الخلفية."""
+        focusable = "Control.HasFocus(%s)" % ") | Control.HasFocus(".join(str(i) for i in (*NAV_IDS, *ROW_IDS))
+
+        def run():
+            for _ in range(15):
+                time.sleep(0.1)
+                if self._stopped:
+                    return
+                if not xbmc.getCondVisibility(focusable):
+                    filled = self._filled_rows()
+                    self.setFocusId(filled[0] if filled else PAGE_NAV.get(self.page, 101))
+                    self._bg.poke()
+
+        Thread(target=run, daemon=True).start()
+
+    def _update_bg(self):
+        if self._stopped:
+            return
+        fanart, focus = "", self.getFocusId()
+        if focus in ROW_IDS:
+            listitem = self._ctl(focus).getSelectedItem()
+            if listitem:
+                fanart = listitem.getProperty("fanart")
+        self._prop("home.bg", fanart or self._prop_cache.get("home.fanart", ""))
+
+    def _listitem(self, item, fanart):
+        listitem = xbmcgui.ListItem(item["title"], offscreen=True)
+        if item["type"] == "title":
+            listitem.setArt({"poster": item["poster"], "thumb": item["poster"], "fanart": item["fanart"]})
+        elif item["type"] == "tile":
+            listitem.setArt({"icon": item["icon"], "thumb": item["icon"]})
+        props = {k: v for k, v in item.items() if k not in ("poster", "icon")}
+        props.setdefault("fanart", fanart)
+        listitem.setProperties(props)
+        return listitem
+
+    # ---- التشغيل --------------------------------------------------------------------------
+    def _busy(self, on):
+        xbmc.executebuiltin("ActivateWindow(busydialognocancel)" if on else "Dialog.Close(busydialognocancel)")
+
+    def _source(self, key):
+        src = self.ctx.resolve_source(key)
+        if not src:
+            xbmcgui.Dialog().notification(self.ctx.addon_name, "المصدر غير مفعّل أو غير موجود",
+                                          xbmcgui.NOTIFICATION_WARNING, 3000)
+        return src
+
+    def _play(self, src, content_type, stream_id, title, art, plot="", show="", season=None, episode=None):
+        """جلب الروابط في هذا المفسّر وتشغيلها فوق النافذة (RunPlugin كان سيبدأ مفسّرًا جديدًا)."""
+        self._busy(True)
+        try:
+            streams = self.api["_fetch_streams_for_id"](self.ctx, src, content_type, stream_id, timeout=20)
+        except Exception as exc:
+            self.ctx.log(f"home play error: {exc}", xbmc.LOGERROR)
+            streams = []
+        finally:
+            self._busy(False)
+        if not streams:
+            xbmcgui.Dialog().notification(self.ctx.addon_name, "لا توجد روابط تشغيل مباشرة متاحة لهذا العمل",
+                                          xbmcgui.NOTIFICATION_WARNING, 3500)
+            return
+        if len(streams) == 1 and self.ctx.get_bool("autoplay_single", True):
+            chosen = streams[0]
+        else:
+            labels = [self.api["_format_stream_label"](st, idx) for idx, st in enumerate(streams, start=1)]
+            selected = xbmcgui.Dialog().select(f"اختر الجودة ({src['name']})", labels)
+            if selected < 0:
+                return
+            chosen = streams[selected]
+        url = self.api["build_kodi_stream_url"](chosen)
+        if not url:
+            return
+        li = xbmcgui.ListItem(title, path=url)
+        li.setArt(art)
+        tag = li.getVideoInfoTag()
+        tag.setMediaType("episode" if episode is not None else "movie")
+        tag.setTitle(title)
+        if plot:
+            tag.setPlot(plot)
+        if show:
+            tag.setTvShowTitle(show)
+        if season is not None:
+            tag.setSeason(int(season))
+        if episode is not None:
+            tag.setEpisode(int(episode))
+        subs = [s.get("url") for s in (chosen.get("subtitles") or []) if isinstance(s, dict) and s.get("url")]
+        if subs:
+            li.setSubtitles(subs)
+        xbmc.Player().play(url, li)
+        self._guard_focus()
+
+    def play_title(self, listitem):
+        src = self._source(listitem.getProperty("src"))
+        if not src:
+            return
+        art = {"poster": listitem.getArt("poster"), "thumb": listitem.getArt("poster"), "fanart": listitem.getProperty("fanart")}
+        if listitem.getProperty("mediatype") == "series":
+            return self.pick_episode(src, listitem, art)
+        self._play(src, listitem.getProperty("stype") or "movie", listitem.getProperty("id"),
+                   listitem.getProperty("title"), art, listitem.getProperty("fullplot"))
+
+    def pick_episode(self, src, listitem, art):
+        """المواسم ثم الحلقات في نوافذ اختيار؛ الرجوع من الحلقات يعيد إلى المواسم."""
+        stype, item_id, show = listitem.getProperty("stype") or "series", listitem.getProperty("id"), listitem.getProperty("title")
+        q_type, q_id = urllib.parse.quote(stype, safe=""), urllib.parse.quote(item_id, safe="")
+        self._busy(True)
+        try:
+            data = self.api["fetch_json"](self.ctx, f"{src['base_url']}/meta/{q_type}/{q_id}.json", ttl=3600, timeout=20)
+        finally:
+            self._busy(False)
+        meta = (data if isinstance(data, dict) else {}).get("meta") or {}
+        videos = meta.get("videos") or []
+        if not videos:  # بلا حلقات: يُشغَّل كعمل واحد
+            return self._play(src, stype, item_id, show, art, listitem.getProperty("fullplot"))
+        seasons = {}
+        for v in videos:
+            try:
+                s_num = int(v.get("season", 1))
+            except (TypeError, ValueError):
+                s_num = 1
+            seasons.setdefault(s_num, []).append(v)
+        order = sorted(seasons, key=lambda s: (s == 0, s))  # الحلقات الخاصة في الآخر
+        dialog = xbmcgui.Dialog()
+        while True:
+            if len(order) == 1:
+                season = order[0]
+            else:
+                labels = ["حلقات خاصة" if s == 0 else f"الموسم {s}" for s in order]
+                pick = dialog.select(show, labels)
+                if pick < 0:
+                    return
+                season = order[pick]
+
+            def ep_num(v):
+                try:
+                    return int(v.get("episode", 0))
+                except (TypeError, ValueError):
+                    return 0
+
+            episodes = [v for v in sorted(seasons[season], key=ep_num) if v.get("id")]
+            items = []
+            for v in episodes:
+                num = ep_num(v)
+                name = v.get("title") or v.get("name") or f"الحلقة {num}"
+                label = f"{num}. {name}" if num and not str(name).startswith(str(num)) else name
+                li = xbmcgui.ListItem(label, offscreen=True)
+                li.setArt({"thumb": v.get("thumbnail") or art.get("poster", ""), "icon": v.get("thumbnail") or art.get("poster", "")})
+                li.setLabel2(_short_plot(v.get("overview") or "", 90))
+                items.append(li)
+            heading = show if season == 0 or len(order) == 1 else f"{show}  ·  الموسم {season}"
+            pick = dialog.select(heading, items, useDetails=True)
+            if pick < 0:
+                if len(order) == 1:
+                    return
+                continue
+            v = episodes[pick]
+            return self._play(src, meta.get("type") or stype, v["id"], items[pick].getLabel(), art,
+                              v.get("overview") or meta.get("description") or "", show, season, ep_num(v))
+
+    # ---- القوائم والأدوات -----------------------------------------------------------------
+    def open_list(self, url):
+        """قائمة Kodi (عرض الكل، مصدر، AF3...): تُغلق النافذة وتُفتح القائمة في نافذة الفيديو تحتها؛
+        الرجوع منها يعيد تشغيل الجذر فيفتح هذه الصفحة من جديد (انظر run_home و _open_pending)."""
+        _sprop("page", self.page)
+        _sprop("query", self.query)
+        _sprop("pending", "list:" + url)
+        _sprop("suppress", str(time.time()))
+        self.choice = ("list", url)
+        self.close()
+
+    def ask_search(self):
+        query = xbmcgui.Dialog().input("ابحث في جميع المصادر", defaultt=self.query if self.page == "search" else "")
+        if query and query.strip():
+            self.show_page("search", query.strip())
+        elif self.page != "search":
+            self.show_page("search", "")
+
+    def open_settings(self):
+        before = _sources_sig(self.data.sources())
+        self.ctx.addon.openSettings()  # يعيد بعد إغلاق الحوار
+        import xbmcaddon
+        self.ctx.addon = xbmcaddon.Addon()  # قراءة القيم الجديدة
+        if _sources_sig(self.data.sources()) != before:
+            clear_page_cache()
+            xbmcgui.Dialog().notification(self.ctx.addon_name, "تم تحديث المصادر", xbmcgui.NOTIFICATION_INFO, 2000)
+        self._guard_focus()
+
+    def clear_cache(self):
+        removed = 0
+        if os.path.isdir(self.ctx.cache_dir):
+            for fname in os.listdir(self.ctx.cache_dir):
+                try:
+                    os.remove(os.path.join(self.ctx.cache_dir, fname))
+                    removed += 1
+                except Exception:
+                    pass
+        clear_page_cache()
+        xbmcgui.Dialog().notification(self.ctx.addon_name, f"تم مسح الكاش ({removed} ملف)", xbmcgui.NOTIFICATION_INFO, 2500)
+
+    def title_menu(self, listitem):
+        series = listitem.getProperty("mediatype") == "series"
+        entries = []
+        if series:
+            entries.append(("list", "فتح المواسم كقائمة"))
+        else:
+            entries.append(("play", "تشغيل"))
+        if listitem.getProperty("fullplot"):
+            entries.append(("plot", "الوصف الكامل"))
+        entries.append(("source", f"فتح المصدر ({listitem.getProperty('srcname')})"))
+        choice = xbmcgui.Dialog().contextmenu([label for _, label in entries])
+        if not isinstance(choice, int) or not 0 <= choice < len(entries):
+            return
+        action = entries[choice][0]
+        if action == "play":
+            return self.play_title(listitem)
+        if action == "plot":
+            return xbmcgui.Dialog().textviewer(listitem.getProperty("title"), listitem.getProperty("fullplot"))
+        if action == "list":
+            return self.open_list(self.ctx.build_url({
+                "action": "series", "source": listitem.getProperty("src"), "type": listitem.getProperty("stype") or "series",
+                "id": listitem.getProperty("id"), "title": listitem.getProperty("title")}))
+        if action == "source":
+            return self.open_list(self.ctx.build_url({"action": "source", "source": listitem.getProperty("src")}))
+
+    # ---- الإدخال ----------------------------------------------------------------------------
+    def onClick(self, control_id):
+        self._clicked = True
+        if time.monotonic() - self._synthetic_at < 1.0:
+            return  # عولجت هذه الضغطة في onAction
+        self._click(control_id)
+
+    def _click(self, control_id):
+        if control_id in NAV_IDS:
+            page = NAV_IDS[control_id]
+            if page == "search":
+                return self.ask_search()
+            return self.show_page(page)
+        if control_id not in ROW_IDS:
+            return
+        listitem = self._ctl(control_id).getSelectedItem()
+        if not listitem or listitem.getProperty("type") == "placeholder":
+            return
+        if listitem.getProperty("type") == "title":
+            return self.play_title(listitem)
+        action, url = listitem.getProperty("action"), listitem.getProperty("url")
+        if action == "new_search":
+            return self.ask_search()
+        if action == "open_settings":
+            return self.open_settings()
+        if action == "clear_cache":
+            return self.clear_cache()
+        if not url:
+            return
+        if listitem.getProperty("folder") == "true":
+            return self.open_list(url)
+        xbmc.executebuiltin(f"RunPlugin({url})")  # إجراءات بلا قائمة تعمل فوق النافذة
+
+    def onAction(self, action):
+        action_id = action.getId()
+        if action_id in CLOSING_ACTIONS:
+            if self.page != "home":
+                return self.show_page("home")
+            self.choice = None
+            self.close()
+        elif action_id in CONTEXT_ACTIONS and self.getFocusId() in ROW_IDS:
+            focus = self.getFocusId()
+            listitem = self._ctl(focus).getSelectedItem()
+            if listitem and listitem.getProperty("type") == "title":
+                return self.title_menu(listitem)
+            self._click(focus)
+        elif action_id == xbmcgui.ACTION_SELECT_ITEM:
+            # أحيانًا تصل أول ضغطة اختيار كـ onAction دون onClick؛ عندها تُنفَّذ هنا
+            clicked, self._clicked = self._clicked, False
+            focus = self.getFocusId()
+            if not clicked and (focus in ROW_IDS or focus in NAV_IDS):
+                self._synthetic_at = time.monotonic()
+                self._click(focus)
+        else:
+            self._bg.poke()
