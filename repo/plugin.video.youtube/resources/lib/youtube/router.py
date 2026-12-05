@@ -41,6 +41,8 @@ from .innertube import WATCH_LATER, InnerTube, InnerTubeError
 BASE_URL = 'plugin://%s/' % kodi.ADDON_ID
 ROW_PAGES = 3  # pages of rows per listing at least: one page holds only three or four rows
 RELATED_PAGES = 5  # pages of related videos per listing at least: YouTube offers a few pages of 30
+# The channel_rows setting: a channel's other rows (Shorts, Live, Playlists) above its uploads, grouped, or hidden.
+CHANNEL_ROWS_SHOW, CHANNEL_ROWS_GROUP, CHANNEL_ROWS_HIDE = 0, 1, 2
 ISA = 'inputstream.adaptive'
 RATE_TIMEOUT = 2  # seconds for the read of a format's index: playback waits on it
 DASH_MIME = 'application/dash+xml'
@@ -562,6 +564,29 @@ def comment_details(comment):
     return parts
 
 
+COMMENT_LABEL2 = '%P'  # Kodi's label mask for the production code, which holds a comment's details line
+
+
+def _set_comment_info(li, comment):
+    """What the skin's info panel shows for a comment: its author as the title, and comment_plot. YouTube gives
+    a comment's age only as text ("2 days ago"), so it has no date of its own to set."""
+    tag = li.getVideoInfoTag()
+    tag.setTitle(comment['author'])
+    tag.setPlot(comment_plot(comment))
+    # With an info tag, Kodi writes Label2 from the sort method's mask instead of keeping the item's: the
+    # listing's mask (COMMENT_LABEL2) reads the details line back from here.
+    tag.setProductionCode(comment_line(comment))
+
+
+def comment_plot(comment):
+    """A comment's plot for the info panel: its author, then its likes, age and replies, then its full text."""
+    lines = ['[B]%s[/B]' % comment['author']]
+    details = ' • '.join(comment_details(comment))
+    if details:
+        lines.append(details)
+    return '\n'.join(lines + ['', comment['text']])
+
+
 def replies_label(count):
     """'1 reply' or '5 replies'."""
     return kodi.string(30315) if count == 1 else kodi.string(30316) % count
@@ -830,15 +855,19 @@ class Plugin(pages.Pages):
                 channels = sorted(channels, key=lambda e: e['title'].lower())
             for entry in channels:
                 self._add_menu_entry(entry)
-        li = xbmcgui.ListItem(kodi.string(30167), offscreen=True)
-        relay.set_art(li, {'icon': icons.TV_INTERFACE, 'thumb': icons.TV_INTERFACE})
-        # Opens a window rather than listing anything, so not a folder (see _add_accounts_entry).
-        self._add(url_for('tv'), li, self._browsed_from_outside())
+        if kodi.setting_bool('show_tv_interface'):
+            self._add_tv_interface_entry()
         if kodi.setting_bool('show_accounts'):
             self._add_accounts_entry()
         xbmcplugin.setContent(self.handle, 'files')
         self._add_sort_methods(_sort_methods([], False))
         self._end()
+
+    def _add_tv_interface_entry(self):
+        li = xbmcgui.ListItem(kodi.string(30167), offscreen=True)
+        relay.set_art(li, {'icon': icons.TV_INTERFACE, 'thumb': icons.TV_INTERFACE})
+        # Opens a window rather than listing anything, so not a folder (see _add_accounts_entry).
+        self._add(url_for('tv'), li, self._browsed_from_outside())
 
     def _add_accounts_entry(self):
         _, account = auth.active_account()
@@ -1029,8 +1058,11 @@ class Plugin(pages.Pages):
         elif desc['ep'] == 'search':
             shelves = self._main_rows(desc, page, pages.split_search(shelves))
         elif not desc.get('ctoken') and pages.videos_row(shelves, browse_id):
-            # A channel opens on its uploads, its other rows as folders above them.
-            shelves = self._main_rows(desc, page, pages.split_channel(shelves, browse_id))
+            main, side = pages.split_channel(shelves, browse_id)
+            if self.params.get('rows'):
+                return self._render_channel_rows(desc, page, side)
+            # A channel opens on its uploads, its other rows as folders above them, in one folder or left out.
+            shelves = self._main_rows(desc, page, (main, self._channel_side_rows(side, browse_id)))
         rendered = self._render_shelves(desc, page, shelves, browse_id)
         if not tabs and not shelves and not page['header']:
             self._notify(self._empty_message(page, browse_id))
@@ -1058,6 +1090,30 @@ class Plugin(pages.Pages):
             menu.append((kodi.string(30106), 'RunPlugin(%s)' % url_for(
                 'pin', id=icons.SUBSCRIBED_CHANNELS, browse=browse_id, tabs=1, title=label, label=30134)))
         self._add(url_for('browse', id=browse_id, params=params, tabs=1), li, True, menu)
+
+    def _channel_side_rows(self, side, browse_id):
+        """The channel's other rows to list as folders above its uploads, as the channel_rows setting says: all
+        of them; none, with one More from this channel folder added in their place; or none at all."""
+        mode = kodi.setting_int('channel_rows')
+        if mode == CHANNEL_ROWS_GROUP and side:
+            self._add_more_from_channel(side, browse_id)
+        return side if mode == CHANNEL_ROWS_SHOW else []
+
+    def _add_more_from_channel(self, side, browse_id):
+        """One folder at the top holding the channel's other rows (see _render_channel_rows)."""
+        label = kodi.string(30327)
+        li = xbmcgui.ListItem('%s (%d)' % (label, len(side)), offscreen=True)
+        relay.set_art(li, {'icon': 'DefaultFolder.png'})
+        li.getVideoInfoTag().setPlot('\n'.join('• ' + (s['title'] or kodi.string(30133)) for s in side))
+        li.setProperty('SpecialSort', 'top')
+        self._add(url_for('browse', id=browse_id, rows=1, title=self.params.get('title')), li, True)
+
+    def _render_channel_rows(self, desc, page, side):
+        """A channel's other rows on their own, each a folder: the More from this channel folder."""
+        visible = pages.visible_shelves(page)
+        for shelf in side:
+            self._add_shelf_folder(desc, visible.index(shelf), shelf)
+        self._finish_listing([{'kind': 'folder'}])
 
     def _main_rows(self, desc, page, split):
         """The rows to list as one list (a feed's newest uploads, search results, a channel's uploads),
@@ -1759,6 +1815,8 @@ class Plugin(pages.Pages):
             self._add_next_url(url_for('comments', v=self.params['v'], ctoken=next_token,
                                        parent=self.params.get('parent'), n=self._page_number() + 1))
         xbmcplugin.setContent(self.handle, 'files')
+        xbmcplugin.addSortMethod(self.handle, xbmcplugin.SORT_METHOD_UNSORTED, labelMask='%L',
+                                 label2Mask=COMMENT_LABEL2)
         self._end()
 
     def _comments_token(self):
@@ -1782,6 +1840,7 @@ class Plugin(pages.Pages):
         relay.set_art(li, {'thumb': comment['thumb'], 'icon': comment['thumb'] or 'DefaultUser.png'})
         li.setProperty('comment', comment['text'])
         li.setProperty('author', comment['author'])
+        _set_comment_info(li, comment)
         if heading:
             li.setProperty('SpecialSort', 'top')
         opens_replies = bool(comment['replies_token']) and not heading

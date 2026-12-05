@@ -621,7 +621,7 @@ updated YouTube addon URL
 				<screenshot />
 		</assets>
 	</extension>
-</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="4.12.149" provider-name="Abukarim">
+</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="4.12.150" provider-name="Abukarim">
 
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
@@ -657,7 +657,7 @@ updated YouTube addon URL
     <summary lang="ar_SA">أدوات أبوكريم - حزمة متكاملة لصيانة كودي وإدارة الواجهات</summary>
     <description lang="ar_SA">أدوات أبوكريم هي أداة شاملة لإدارة نظام كودي لديك. تجمع بين مثبّت الواجهات ومبدّل الواجهات، والنسخ الاحتياطي الكامل لبيانات المستخدم واستعادتها، ووصولاً سريعاً إلى معالج أبوكريم وأدوات الصيانة فيه (التنظيف الشامل وحذف الصور المصغّرة القديمة). كما تتضمّن أداة ترقيع مدمجة تُبقي الإضافات الشائعة (Seren وTinyPPI وArctic Fuse 3 وTMDbHelper وRedLight وغيرها) تعمل بشكل صحيح على CoreELEC وكودي، وتعيد تطبيق إصلاحاتها تلقائياً بعد تحديث تلك الإضافات. وتشمل أيضاً أدوات صيانة مفيدة مثل اختبار السرعة واختبار أداء المعالج وإعادة بناء قاعدة بيانات الإضافات.</description>
     <license>LicenseRef-ABTools (personal use only, no redistribution - see LICENSE.txt)</license>
-    <news>v4.12.149: Trailers - when the YouTube trailer fails to play, the IMDb trailer plays instead (full screen if the trailer window closed); IMDb lookups try a second IMDb server when one refuses; Seek Preview no longer runs on trailers. v4.12.148: Restore (Installation Wizard and Backup) no longer leaves the box set to a skin that is not installed - it booted into Estuary. v4.12.147: YouTube TV interface uses the skin's own font (the font chosen in the skin settings). v4.12.146: Kodi 21 - add-on settings saved by Kodi 22 (they froze Home) are repaired by themselves at boot, then Kodi restarts once; Maintenance &gt; Fix Add-on Settings Version is always listed. v4.12.144: YouTube and Dex Hub tabs - "Opening: after 4 seconds" (was 2). v4.12.143: BetterPOV is no longer installed by itself - it is in the Add-on Portal (from repository.betterpov), with مرقاب, ArabLite and Najd Prayer. v4.12.142: Moonrise Player updated to the latest Moonrise (lighter OSD pills, full Dolby names, premiere date in the year pill). v4.12.141: Moonrise Player - full width again, all ratings keep their numbers beside the next-up title, shorter Sleep label. v4.12.140: Player Style page lists Arctic Fuse 3, Lucent and Moonrise directly, with the Moonrise colours and coloured ratings under them. v4.12.139: Moonrise Player - audio / subtitle list markers fixed.</news>
+    <news>v4.12.150: Installation Wizard no longer stops under "Some questions first" with nothing on screen - it waits for the new skin to finish building its menus. v4.12.149: Trailers - when the YouTube trailer fails to play, the IMDb trailer plays instead (full screen if the trailer window closed); IMDb lookups try a second IMDb server when one refuses; Seek Preview no longer runs on trailers. v4.12.148: Restore (Installation Wizard and Backup) no longer leaves the box set to a skin that is not installed - it booted into Estuary. v4.12.147: YouTube TV interface uses the skin's own font (the font chosen in the skin settings). v4.12.146: Kodi 21 - add-on settings saved by Kodi 22 (they froze Home) are repaired by themselves at boot, then Kodi restarts once; Maintenance &gt; Fix Add-on Settings Version is always listed. v4.12.144: YouTube and Dex Hub tabs - "Opening: after 4 seconds" (was 2). v4.12.143: BetterPOV is no longer installed by itself - it is in the Add-on Portal (from repository.betterpov), with مرقاب, ArabLite and Najd Prayer. v4.12.142: Moonrise Player updated to the latest Moonrise (lighter OSD pills, full Dolby names, premiere date in the year pill). v4.12.141: Moonrise Player - full width again, all ratings keep their numbers beside the next-up title, shorter Sleep label. v4.12.140: Player Style page lists Arctic Fuse 3, Lucent and Moonrise directly, with the Moonrise colours and coloured ratings under them.</news>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
@@ -1448,7 +1448,7 @@ v6.5.1
     <screenshot>resources/screenshot-02.jpg</screenshot>
   </assets>
 </extension>
-</addon><addon id="plugin.video.youtube" name="YouTube" version="8.0.0~beta10" provider-name="anxdpanic">
+</addon><addon id="plugin.video.youtube" name="YouTube" version="8.0.0~beta11" provider-name="anxdpanic">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
         <import addon="inputstream.adaptive" version="21.0.0" />
@@ -1468,7 +1468,7 @@ v6.5.1
         <license>GPL-3.0-only</license>
         <website>https://github.com/anxdpanic/plugin.video.youtube</website>
         <source>https://github.com/anxdpanic/plugin.video.youtube</source>
-        <news>v8.0.0~beta10
+        <news>v8.0.0~beta11
 - New add-on built around YouTube's TV layout: the TV sidebar, shelves, subscriptions, library and search
 - Sign in with a TV code, with multiple accounts
 - DASH/HLS playback through InputStream Adaptive

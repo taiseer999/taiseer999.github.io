@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.150",
+   "en": [
+    "Installation Wizard: it no longer stops at 'Some questions first' with nothing on the screen. It now waits for the new skin to finish building its menus before asking."
+   ],
+   "ar": [
+    "معالج التثبيت: لم يعد يتوقف عند «بعض الأسئلة أولًا» دون أن يظهر شيء على الشاشة، بل ينتظر الآن حتى ينتهي السكن الجديد من بناء قوائمه قبل أن يطرح الأسئلة."
+   ]
+  },
+  {
    "v": "4.12.149",
    "en": [
     "Trailers: when a YouTube trailer fails to play, the IMDb trailer now plays instead.",

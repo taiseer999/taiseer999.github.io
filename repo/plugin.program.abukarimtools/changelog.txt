@@ -1,3 +1,16 @@
+v4.12.150  (2026-12-05)
+- Installation Wizard: stuck under the pill "Some questions first" at 0%
+  with no question on screen. kodi.log 2026-12-05 (AM9, Kodi 22 RC2): the
+  freshly installed AF3 ran two skinvariables builds (63.5 s and 66 s,
+  progress window open) that end in a ReloadSkin at 10:26:05 and 10:26:13;
+  the restore question had opened at 10:25:57. The reload tore the select
+  down while Kodi still counted it as an open modal ("Activate of window
+  11101 refused because there are active modal dialogs"), so the wizard
+  waited for an answer that could not be given. service._wait_skin_quiet()
+  now runs before Step 1 (phone) and Step 2 (questions): it waits until
+  skin_rebuild.busy() has been clear for 8 s in a row (up to 240 s), then
+  for the reload to settle and no modal to be open.
+
 v4.12.149  (2026-12-05)
 - Trailer button (trailer_play.py): a YouTube trailer that fails to play
   now falls back to IMDb at once. kodi.log 2026-12-05 (AM9, Kodi 22 RC2):

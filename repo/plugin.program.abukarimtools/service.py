@@ -424,6 +424,44 @@ def _wait_skin_build(monitor, timeout=120):
     return False
 
 
+def _wait_skin_quiet(monitor, quiet=8, timeout=240):
+    """4.12.150: before the wizard asks anything. A freshly installed AF3 runs
+    its own skinvariables builds (two at once, ~65 s each on the AM9) and each
+    ends in a ReloadSkin. A question open at that moment is torn down by the
+    reload while Kodi still counts it as an open modal (kodi.log 2026-12-05
+    10:26:09 "Activate of window ... refused because there are active modal
+    dialogs") - nothing on screen, the wizard waits for ever under the pill.
+    Wait until no build has been seen for `quiet` seconds in a row, then
+    for the reload to settle."""
+    try:
+        from resources.lib import skin_rebuild
+    except Exception:
+        return True
+    waited = calm = 0
+    logged = False
+    while waited < timeout and not monitor.abortRequested():
+        reason = skin_rebuild.busy()
+        if reason:
+            calm = 0
+            if not logged:
+                _log('Questions wait for the skin build (%s)...' % reason)
+                logged = True
+        else:
+            calm += 1
+            if calm >= quiet:
+                break
+        if monitor.waitForAbort(1):
+            return False
+        waited += 1
+    if waited >= timeout:
+        _log('Skin build still busy after %ds - asking anyway.' % timeout, xbmc.LOGWARNING)
+    elif logged:
+        _log('Skin build finished - asking the questions.')
+        _wait_skin_settle(monitor)
+    _wait_no_modal(monitor)
+    return True
+
+
 def _step_binary_installer(monitor):
     try:
         from resources.lib import binary_installer
@@ -769,12 +807,14 @@ def _run_steps_inner(monitor, mode=None):
     # From here until the summary nothing reloads the skin: questions only.
     _overlay('step', 30730)
     _overlay('start')                  # waits until the new skin is calm
+    _wait_skin_quiet(monitor)          # 4.12.150: AF3's first build reloads the skin
     _log('Step 1 - Setup from the phone (optional).')
     phone = _step_phone(monitor)
     if phone:
         _log('Done from the phone: %s' % ', '.join(sorted(phone)))
     _overlay('ensure')
 
+    _wait_skin_quiet(monitor)
     _log('Step 2 - questions (nothing is applied yet).')
     answers = setup_flow.ask_all(sys.modules[__name__], monitor, phone)
     answers['arabic'] = arabic
