@@ -61,6 +61,7 @@ ID ranges:
   32539-32540  AF3 Arabic Section tab (4.12.135)
   32550-32593  AF3 Moonrise Player + Player Style (4.12.136-140)
   32594-32610  Font & Size: default font + 5% size steps (4.12.151)
+  32611-32614  Arabic Section opens ArabLite (4.12.152)
 """
 
 STRINGS = {
@@ -1244,7 +1245,7 @@ STRINGS = {
     # ---- 4.12.85: add-on tabs - how they open (addon_tabs.py) ----
     32418: ('Opening: quick', 'الفتح: سريع'),
     32419: ('Opening: after 4 seconds', 'الفتح: بعد 4 ثوانٍ'),
-    32420: ('For both tabs, YouTube and Dex Hub', 'للتبويبين معًا: يوتيوب وDex Hub'),
+    32420: ('For every add-on tab: YouTube, Dex Hub and the Arabic Section', 'لكل تبويبات الإضافات: يوتيوب وDex Hub والقسم العربي'),
     # ---- 4.12.86: Search All - disc images hidden in every search (ab_search.py) ----
     32421: ('%d disc images hidden', 'أُخفيت %d من صور الأقراص'),
     32422: ('Always hide disc images (ISO, full Blu-ray)', 'إخفاء صور الأقراص دائمًا (ISO وأقراص Blu-ray الكاملة)'),
@@ -1377,7 +1378,7 @@ STRINGS = {
     32592: ('Coloured ratings', 'تقييمات ملوّنة'),
     32593: ('current', 'الحالي'),
     32539: ('Arabic Section Tab', 'تبويب القسم العربي'),
-    32540: ('Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden.', 'إظهار قسم «القسم العربي» في الصفحة الرئيسية لواجهة Arctic Fuse 3 أو إخفاؤه (شاهد VIP والأفلام والمسلسلات العربية). تبقى الودجات محفوظة أثناء إخفائه.'),
+    32540: ('The Arabic Section on the Arctic Fuse 3 home screen: with its lists (Shahid VIP, Arabic movies and series), opening ArabLite, or hidden.', 'القسم العربي في الصفحة الرئيسية لواجهة Arctic Fuse 3: بقوائمه (شاهد VIP والأفلام والمسلسلات العربية)، أو يفتح ArabLite، أو مخفيًّا.'),
     32594: ('Font & Size', 'الخط والحجم'),
     32595: ('Font: %s', 'الخط: %s'),
     32596: ('Increase the size by 5%', 'تكبير الحجم بنسبة 5%'),
@@ -1395,4 +1396,9 @@ STRINGS = {
     32608: ('Original size', 'الحجم الأصلي'),
     32609: ('The current skin has no fonts to choose from.', 'لا تحتوي الواجهة الحالية على خطوط للاختيار.'),
     32610: ('The size is at its limit (-20% to +20%).', 'بلغ الحجم حدّه (من -20% إلى +20%).'),
+    # ---- Arabic Section opens ArabLite (4.12.152) ----
+    32611: ('Arabic Section: its lists', 'القسم العربي: قوائمه'),
+    32612: ('Arabic Section: open ArabLite', 'القسم العربي: فتح ArabLite'),
+    32613: ('Standing on the tab opens the ArabLite interface after the same wait as the YouTube tab, and Back returns to the previous tab. The section\'s lists are set aside and come back when you choose them again.', 'الوقوف على التبويب يفتح واجهة ArabLite بعد مدة الانتظار نفسها لتبويب يوتيوب، وزر الرجوع يعيدك إلى التبويب السابق. تُحفظ قوائم القسم جانبًا وتعود عند اختيارها مجددًا.'),
+    32614: ('The Arabic Section now opens ArabLite', 'أصبح القسم العربي يفتح ArabLite'),
 }

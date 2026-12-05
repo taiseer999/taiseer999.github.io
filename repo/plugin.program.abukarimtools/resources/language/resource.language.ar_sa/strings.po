@@ -3809,8 +3809,8 @@ msgid "Opening: after 4 seconds"
 msgstr "الفتح: بعد 4 ثوانٍ"
 
 msgctxt "#32420"
-msgid "For both tabs, YouTube and Dex Hub"
-msgstr "للتبويبين معًا: يوتيوب وDex Hub"
+msgid "For every add-on tab: YouTube, Dex Hub and the Arabic Section"
+msgstr "لكل تبويبات الإضافات: يوتيوب وDex Hub والقسم العربي"
 
 msgctxt "#32421"
 msgid "%d disc images hidden"
@@ -4141,8 +4141,8 @@ msgid "Arabic Section Tab"
 msgstr "تبويب القسم العربي"
 
 msgctxt "#32540"
-msgid "Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden."
-msgstr "إظهار قسم «القسم العربي» في الصفحة الرئيسية لواجهة Arctic Fuse 3 أو إخفاؤه (شاهد VIP والأفلام والمسلسلات العربية). تبقى الودجات محفوظة أثناء إخفائه."
+msgid "The Arabic Section on the Arctic Fuse 3 home screen: with its lists (Shahid VIP, Arabic movies and series), opening ArabLite, or hidden."
+msgstr "القسم العربي في الصفحة الرئيسية لواجهة Arctic Fuse 3: بقوائمه (شاهد VIP والأفلام والمسلسلات العربية)، أو يفتح ArabLite، أو مخفيًّا."
 
 msgctxt "#32550"
 msgid "Sleeping after this"
@@ -4379,4 +4379,20 @@ msgstr "لا تحتوي الواجهة الحالية على خطوط للاخت
 msgctxt "#32610"
 msgid "The size is at its limit (-20% to +20%)."
 msgstr "بلغ الحجم حدّه (من -20% إلى +20%)."
+
+msgctxt "#32611"
+msgid "Arabic Section: its lists"
+msgstr "القسم العربي: قوائمه"
+
+msgctxt "#32612"
+msgid "Arabic Section: open ArabLite"
+msgstr "القسم العربي: فتح ArabLite"
+
+msgctxt "#32613"
+msgid "Standing on the tab opens the ArabLite interface after the same wait as the YouTube tab, and Back returns to the previous tab. The section's lists are set aside and come back when you choose them again."
+msgstr "الوقوف على التبويب يفتح واجهة ArabLite بعد مدة الانتظار نفسها لتبويب يوتيوب، وزر الرجوع يعيدك إلى التبويب السابق. تُحفظ قوائم القسم جانبًا وتعود عند اختيارها مجددًا."
+
+msgctxt "#32614"
+msgid "The Arabic Section now opens ArabLite"
+msgstr "أصبح القسم العربي يفتح ArabLite"
 

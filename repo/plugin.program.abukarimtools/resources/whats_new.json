@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.152",
+   "en": [
+    "Arabic Section tab: it can now open ArabLite. Standing on the tab opens the ArabLite interface after the same wait as the YouTube tab, and Back returns you to the previous tab. The section's lists are kept and come back when you choose them again (Customizations > Home screen > Arabic Section Tab)."
+   ],
+   "ar": [
+    "تبويب القسم العربي: أصبح بإمكانه فتح ArabLite. الوقوف على التبويب يفتح واجهة ArabLite بعد مدة الانتظار نفسها لتبويب يوتيوب، وزر الرجوع يعيدك إلى التبويب السابق. تُحفظ قوائم القسم وتعود عند اختيارها مجددًا (التخصيصات > الشاشة الرئيسية > تبويب القسم العربي)."
+   ]
+  },
+  {
    "v": "4.12.151",
    "en": [
     "Font & Size (Look): choose any font of the skin and make it the default font, and make every font bigger or smaller in 5% steps (from -20% to +20%). Both are applied together with one Kodi restart."

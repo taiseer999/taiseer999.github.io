@@ -1,3 +1,21 @@
+v4.12.152  (2026-12-05)
+- Arabic Section Tab (Customizations > Home screen) has three modes:
+  "its lists" (as before), "open ArabLite" and hidden. In ArabLite mode the
+  AF3 hub 1109 opens plugin.video.arablite's home interface
+  (ActivateWindow(Videos,plugin://plugin.video.arablite/,return)) through
+  the add-on tab engine: same open delay as the YouTube / Dex Hub tabs
+  (addon_tabs.json "delay": quick 0.35 s / wait 4 s, also settable from this
+  menu), opened once per arrival, Back from ArabLite returns to the tab you
+  came from. addon_tabs.HUB_APPS: an add-on on one of AF3's own hubs - no
+  197x window and no skin patch. ArabLite counts as open while its home
+  window is up (Window(Home).Property(arablite.home.open)) or Videos shows an
+  ArabLite path (its lists), so browsing it never re-opens it. The hub's
+  widgets would only load under the add-on: they are kept in
+  addon_data/.../arabic_hub_stash.json with the hub's click action, the hub
+  is left empty and clicking it opens ArabLite; "its lists" or hidden put
+  them back (no widgets file before -> AF3's defaults again). ArabLite not
+  installed -> refused with a message.
+
 v4.12.151  (2026-12-05)
 - Font Size became "Font & Size" (Look group). One menu, changes collected
   and applied together with one Kodi restart:

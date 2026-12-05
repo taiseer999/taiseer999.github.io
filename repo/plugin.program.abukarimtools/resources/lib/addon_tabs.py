@@ -44,8 +44,17 @@ stayed empty and each widget load ended in ReplaceWindow(Home) - kodi.log
    Edge-triggered - it opens once per arrival, never on its own return.
 
 Saved to addon_data addon_tabs.json {"youtube": true, "dexhub": false,
-"delay": "quick" | "wait"} - quick opens after 0.35 s on the tab, wait after
-4 s (so passing over a tab to the next one opens nothing); both tabs.
+"arablite": false, "delay": "quick" | "wait"} - quick opens after 0.35 s on
+the tab, wait after 4 s (so passing over a tab to the next one opens
+nothing); the same for every tab.
+
+4.12.152: HUB_APPS - an add-on that takes over one of AF3's OWN hubs instead
+of a new 197x window. "arablite": the Arabic Section (1109, arabic_hub.py)
+opens plugin.video.arablite's home interface. No skin patch (1109 exists);
+only the engine (3.) and the hub's menu entry / widgets (arabic_hub).
+ArabLite's interface lives in the Videos window: its root listing opens the
+home WindowXML over it, and its lists open in Videos too, so "open" is the
+python window OR Videos showing an ArabLite path.
 """
 import hashlib
 import json
@@ -90,6 +99,19 @@ APPS = {
     },
 }
 ORDER = ('youtube', 'dexhub')
+
+# 4.12.152: add-ons opened from one of AF3's own hubs (no 197x window, no skin
+# patch) - same engine, same open delay as the tabs above
+HUB_APPS = {
+    'arablite': {
+        'addon': 'plugin.video.arablite',
+        'window': '1109', 'slot': '09',
+        'label': ('ArabLite', 'ArabLite'),
+        'launch': 'ActivateWindow(Videos,plugin://plugin.video.arablite/,return)',
+        'open_wait': 25.0,      # first run fetches the source manifests
+    },
+}
+HUB_ORDER = ('arablite',)
 WINDOWS = tuple(APPS[a]['window'] for a in ORDER)
 APP_OF = dict((APPS[a]['window'], a) for a in ORDER)
 
@@ -112,6 +134,7 @@ POS_EXTRA = '89'
 THE_HUB = '1109'
 
 WINDOW_HOME = 10000
+WINDOW_VIDEOS = 10025
 PY_FIRST, PY_LAST = 13000, 13099          # Kodi's python window ids
 POLL = 0.15
 SETTLE = 0.35                              # "quick": on the tab this long, then open
@@ -137,20 +160,24 @@ def _arabic():
         return False
 
 
+def _app(app):
+    return APPS.get(app) or HUB_APPS[app]
+
+
 def label(app):
-    en, ar = APPS[app]['label']
+    en, ar = _app(app)['label']
     return ar if _arabic() else en
 
 
 # ───────────────────────── config ─────────────────────────
 
 def load_config():
-    cfg = dict((a, False) for a in ORDER)
+    cfg = dict((a, False) for a in ORDER + HUB_ORDER)
     try:
         with open(CONFIG, 'r', encoding='utf-8') as f:
             data = json.load(f)
         if isinstance(data, dict):
-            for a in ORDER:
+            for a in ORDER + HUB_ORDER:
                 cfg[a] = bool(data.get(a))
             if data.get('delay') in DELAYS:
                 cfg['delay'] = data['delay']
@@ -161,7 +188,25 @@ def load_config():
 
 
 def _any_on(cfg):
+    """A 197x tab is on: the AF3 skin patch is needed."""
     return any(cfg.get(a) for a in ORDER)
+
+
+def _engine_on(cfg):
+    """Anything for the engine to watch: a 197x tab or a hub add-on."""
+    return _any_on(cfg) or any(cfg.get(a) for a in HUB_ORDER)
+
+
+def _tab_of(cur, cfg):
+    """The enabled add-on whose tab window is cur, or None."""
+    w = str(cur - WINDOW_HOME)
+    app = APP_OF.get(w)
+    if app:
+        return app if cfg.get(app) else None
+    for a in HUB_ORDER:
+        if cfg.get(a) and HUB_APPS[a]['window'] == w:
+            return a
+    return None
 
 
 def settle_time(cfg):
@@ -183,7 +228,7 @@ def _save_config(cfg):
 
 def installed(app):
     try:
-        xbmcaddon.Addon(APPS[app]['addon'])
+        xbmcaddon.Addon(_app(app)['addon'])
         return True
     except Exception:
         return False
@@ -747,6 +792,13 @@ def _is_open(app, cur):
         except ValueError:
             alive = 0
         return alive and time.time() - alive < 5.0
+    if app == 'arablite':
+        if xbmc.getInfoLabel('Window(Home).Property(arablite.home.open)') == 'true':
+            return True
+        if cur == WINDOW_VIDEOS:  # its root (loading, under the home window) or one of its lists
+            return 'plugin.video.arablite' in xbmc.getInfoLabel('Container.FolderPath') or \
+                xbmc.getInfoLabel('Container.PluginName') == 'plugin.video.arablite' or \
+                xbmc.getCondVisibility('Container.IsUpdating')
     return False
 
 
@@ -770,15 +822,13 @@ def _run(monitor):
         now = time.time()
         if now - cfg_at > 1.0:
             cfg, cfg_at = load_config(), now
-        if not _any_on(cfg) or xbmc.getSkinDir() != AF3_ID:
+        if not _engine_on(cfg) or xbmc.getSkinDir() != AF3_ID:
             state = 'idle'
             if monitor.waitForAbort(1.0):
                 break
             continue
         cur = _cur()
-        here = APP_OF.get(str(cur - WINDOW_HOME))
-        if here and not cfg.get(here):
-            here = None
+        here = _tab_of(cur, cfg)
 
         # arriving from another tab or window; coming back from a python
         # window (the add-on itself, a script dialog) is not an arrival
@@ -789,23 +839,23 @@ def _run(monitor):
                 state = 'idle'
             elif now - since >= settle_time(cfg) and not _modal():
                 if installed(app):
-                    _log('tab %s reached - opening %s' % (APPS[app]['window'], APPS[app]['addon']))
-                    xbmc.executebuiltin(APPS[app]['launch'])
+                    _log('tab %s reached - opening %s' % (_app(app)['window'], _app(app)['addon']))
+                    xbmc.executebuiltin(_app(app)['launch'])
                     state, since = 'launching', now
                 else:
-                    _log('%s not installed or disabled' % APPS[app]['addon'], xbmc.LOGWARNING)
+                    _log('%s not installed or disabled' % _app(app)['addon'], xbmc.LOGWARNING)
                     state = 'done'
         elif state == 'launching':
             if cur != target and _is_open(app, cur):
                 state = 'open'
             elif cur != target and not _modal():
                 state = 'idle'
-            elif now - since > APPS[app]['open_wait']:
+            elif now - since > _app(app)['open_wait']:
                 state = 'done'
         elif state == 'open':
             if cur == target and not _is_open(app, cur):
                 back = _back_target(prev)
-                _log('%s closed - back to %s' % (APPS[app]['addon'], back))
+                _log('%s closed - back to %s' % (_app(app)['addon'], back))
                 xbmc.executebuiltin('ReplaceWindow(%s)' % back)
                 state = 'done'
             elif cur != target and not _is_open(app, cur) and _is_tabwin(cur):
@@ -819,7 +869,8 @@ def _run(monitor):
         if state == 'idle' and arrived:
             state, since, app, target = 'settle', now, here, cur
 
-        if cur != target and _is_tabwin(cur) and not APP_OF.get(str(cur - WINDOW_HOME)):
+        if cur != target and _is_tabwin(cur) and not _tab_of(cur, cfg) and \
+                not APP_OF.get(str(cur - WINDOW_HOME)):
             prev = cur
         last = cur
         if monitor.waitForAbort(POLL):
@@ -836,7 +887,7 @@ def start(monitor):
     _WORKER['thread'] = th
     th.start()
     cfg = load_config()
-    _log('engine started (%s)' % (', '.join(a for a in ORDER if cfg[a]) or 'off'))
+    _log('engine started (%s)' % (', '.join(a for a in ORDER + HUB_ORDER if cfg[a]) or 'off'))
 
     def _boot():
         if monitor.waitForAbort(25):

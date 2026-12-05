@@ -3809,7 +3809,7 @@ msgid "Opening: after 4 seconds"
 msgstr ""
 
 msgctxt "#32420"
-msgid "For both tabs, YouTube and Dex Hub"
+msgid "For every add-on tab: YouTube, Dex Hub and the Arabic Section"
 msgstr ""
 
 msgctxt "#32421"
@@ -4141,7 +4141,7 @@ msgid "Arabic Section Tab"
 msgstr ""
 
 msgctxt "#32540"
-msgid "Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden."
+msgid "The Arabic Section on the Arctic Fuse 3 home screen: with its lists (Shahid VIP, Arabic movies and series), opening ArabLite, or hidden."
 msgstr ""
 
 msgctxt "#32550"
@@ -4378,5 +4378,21 @@ msgstr ""
 
 msgctxt "#32610"
 msgid "The size is at its limit (-20% to +20%)."
+msgstr ""
+
+msgctxt "#32611"
+msgid "Arabic Section: its lists"
+msgstr ""
+
+msgctxt "#32612"
+msgid "Arabic Section: open ArabLite"
+msgstr ""
+
+msgctxt "#32613"
+msgid "Standing on the tab opens the ArabLite interface after the same wait as the YouTube tab, and Back returns to the previous tab. The section's lists are set aside and come back when you choose them again."
+msgstr ""
+
+msgctxt "#32614"
+msgid "The Arabic Section now opens ArabLite"
 msgstr ""
 
