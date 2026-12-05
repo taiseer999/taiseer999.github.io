@@ -1,3 +1,8 @@
+v4.12.144  (2026-12-05)
+- Mods > Tabs (YouTube / Dex Hub): the "wait" opening delay is 4 s, was
+  2 s (addon_tabs.SETTLE_WAIT). String 32419 now says 4 seconds. "quick"
+  (0.35 s) unchanged.
+
 v4.12.143  (2026-12-05)
 - BetterPOV is no longer force-installed: the boot question / install /
   POV settings import / restart (betterpov_setup.py, 4.12.124-142) is gone

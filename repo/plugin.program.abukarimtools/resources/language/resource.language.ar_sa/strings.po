@@ -3801,8 +3801,8 @@ msgid "Opening: quick"
 msgstr "الفتح: سريع"
 
 msgctxt "#32419"
-msgid "Opening: after 2 seconds"
-msgstr "الفتح: بعد ثانيتين"
+msgid "Opening: after 4 seconds"
+msgstr "الفتح: بعد 4 ثوانٍ"
 
 msgctxt "#32420"
 msgid "For both tabs, YouTube and Dex Hub"

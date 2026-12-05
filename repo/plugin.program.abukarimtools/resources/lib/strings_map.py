@@ -1240,7 +1240,7 @@ STRINGS = {
     32417: ('DexWorld tab added - it shows the next time Dex Hub opens', 'أُضيف تبويب DexWorld - يظهر في المرة القادمة التي تفتح فيها Dex Hub'),
     # ---- 4.12.85: add-on tabs - how they open (addon_tabs.py) ----
     32418: ('Opening: quick', 'الفتح: سريع'),
-    32419: ('Opening: after 2 seconds', 'الفتح: بعد ثانيتين'),
+    32419: ('Opening: after 4 seconds', 'الفتح: بعد 4 ثوانٍ'),
     32420: ('For both tabs, YouTube and Dex Hub', 'للتبويبين معًا: يوتيوب وDex Hub'),
     # ---- 4.12.86: Search All - disc images hidden in every search (ab_search.py) ----
     32421: ('%d disc images hidden', 'أُخفيت %d من صور الأقراص'),

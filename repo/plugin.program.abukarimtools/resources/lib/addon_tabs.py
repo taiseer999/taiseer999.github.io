@@ -45,7 +45,7 @@ stayed empty and each widget load ended in ReplaceWindow(Home) - kodi.log
 
 Saved to addon_data addon_tabs.json {"youtube": true, "dexhub": false,
 "delay": "quick" | "wait"} - quick opens after 0.35 s on the tab, wait after
-2 s (so passing over a tab to the next one opens nothing); both tabs.
+4 s (so passing over a tab to the next one opens nothing); both tabs.
 """
 import hashlib
 import json
@@ -115,7 +115,7 @@ WINDOW_HOME = 10000
 PY_FIRST, PY_LAST = 13000, 13099          # Kodi's python window ids
 POLL = 0.15
 SETTLE = 0.35                              # "quick": on the tab this long, then open
-SETTLE_WAIT = 2.0                          # "wait": 4.12.85, both tabs
+SETTLE_WAIT = 4.0                          # "wait": 4.12.85, both tabs (2 s until 4.12.144)
 DELAYS = ('quick', 'wait')
 
 _WORKER = {'thread': None}

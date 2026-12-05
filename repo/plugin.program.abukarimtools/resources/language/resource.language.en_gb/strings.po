@@ -3801,7 +3801,7 @@ msgid "Opening: quick"
 msgstr ""
 
 msgctxt "#32419"
-msgid "Opening: after 2 seconds"
+msgid "Opening: after 4 seconds"
 msgstr ""
 
 msgctxt "#32420"
