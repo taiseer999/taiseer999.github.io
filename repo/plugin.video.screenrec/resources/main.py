@@ -37,9 +37,50 @@ if not LOGGER.handlers:
     h.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(funcName)s:%(lineno)d %(message)s'))
     LOGGER.addHandler(h)
 
+class _KodiLogHandler(logging.Handler):
+    def emit(self, record):
+        try:
+            lvl = xbmc.LOGERROR if record.levelno >= logging.ERROR else xbmc.LOGINFO
+            xbmc.log('[%s] %s' % (ADDON_ID, record.getMessage()), lvl)
+        except Exception:
+            pass
+if not any(isinstance(x, _KodiLogHandler) for x in LOGGER.handlers):
+    LOGGER.addHandler(_KodiLogHandler())
+
+DEST_FILE = os.path.join(ADDON_PROFILE, 'recording_dest.txt')
+LOCAL_REC_DIR = os.path.join(ADDON_PROFILE, 'recordings')
+
+def _ffmpeg_log_tail(max_lines=25):
+    try:
+        with open(FFMPEG_LOG, 'rb') as f:
+            data = f.read()[-8000:].decode('utf-8', 'ignore')
+        marker = data.rfind('===== screenrec start')
+        if marker >= 0:
+            data = data[marker:]
+        return '\n'.join(data.strip().splitlines()[-max_lines:])
+    except Exception:
+        return ''
+
+def _is_local_path(p):
+    return bool(p) and '://' not in p
+
 # ---------- Helpers ----------
 def _pid_is_running(pid):
     if not pid: return False
+    # ffmpeg is a child of the Kodi process: once it exits it stays a zombie
+    # until reaped, and os.kill(pid, 0) still succeeds on a zombie.
+    try:
+        os.waitpid(pid, os.WNOHANG)
+    except Exception:
+        pass
+    try:
+        with open('/proc/%d/stat' % pid, 'r') as f:
+            if f.read().rsplit(')', 1)[1].split()[0] == 'Z':
+                return False
+    except FileNotFoundError:
+        return False
+    except Exception:
+        pass
     try:
         os.kill(pid, 0)
     except OSError as e:
@@ -49,7 +90,7 @@ def _pid_is_running(pid):
 
 def _get_save_path():
     p = xbmcvfs.translatePath(ADDON.getSetting('save_path') or '')
-    return p or os.path.join(ADDON_PROFILE, 'recordings')
+    return p or LOCAL_REC_DIR
 
 def save_status(is_recording, recording_file, pid=None):
     try:
@@ -262,7 +303,7 @@ def build_cmd(output_path):
     LOGGER.info("Capture backend: %s, device: %s, auto_fps: %s, output_resolution: %s, encoder: %s, quality: %s", backend, capture_dev or 'auto', fps, res, enc, q)
     cmd=[ffmpeg]
     cmd += ['-loglevel','info','-stats'] if DEBUG_ON else ['-loglevel','warning']
-    cmd += ['-fflags','+genpts','-thread_queue_size','512']
+    cmd += ['-fflags','+genpts']
     if backend == 'kmsgrab':
         drm_device = '/dev/dri/card0' if os.path.exists('/dev/dri/card0') else None
         cmd += ['-f','kmsgrab','-framerate', fps]
@@ -308,6 +349,11 @@ def start_recording():
         xbmcgui.Dialog().ok(ADDON_NAME,'لم أجد مصدر التقاط مناسب. تأكد من توفر /dev/dri أو /dev/fb0 ثم صدّر السجلات للفحص.')
         return False
     save_path=_get_save_path()
+    final_dir = None
+    if not _is_local_path(save_path):
+        # ffmpeg cannot write to smb:// or nfs:// -> record locally, copy on stop
+        final_dir = save_path
+        save_path = LOCAL_REC_DIR
     try:
         os.makedirs(save_path, exist_ok=True)
     except Exception as e:
@@ -322,9 +368,32 @@ def start_recording():
         return False
     LOGGER.info("FFmpeg command: %s", ' '.join(cmd))
     try:
+        try:
+            if os.path.exists(FFMPEG_LOG) and os.path.getsize(FFMPEG_LOG) > 1024*1024:
+                os.remove(FFMPEG_LOG)
+        except Exception:
+            pass
         log_handle=open(FFMPEG_LOG,'ab',buffering=0)
+        log_handle.write(('\n===== screenrec start %s =====\n%s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), ' '.join(cmd))).encode('utf-8'))
         proc=subprocess.Popen(cmd, stdout=log_handle, stderr=log_handle, stdin=subprocess.PIPE, start_new_session=True)
+        # ffmpeg that fails (bad capture device / missing encoder) exits within a second
+        for _ in range(10):
+            if proc.poll() is not None:
+                break
+            xbmc.sleep(200)
+        if proc.poll() is not None:
+            tail = _ffmpeg_log_tail()
+            LOGGER.error("ffmpeg exited at start (rc=%s): %s", proc.returncode, tail)
+            save_status(False, None)
+            xbmcgui.Dialog().textviewer(ADDON_NAME + ' - فشل بدء التسجيل', 'توقف FFmpeg فور تشغيله (rc=%s).\n\n%s' % (proc.returncode, tail))
+            return False
         save_status(True, cmd[-1], proc.pid)
+        try:
+            with open(DEST_FILE, 'w', encoding='utf-8') as df:
+                df.write(final_dir or '')
+        except Exception:
+            pass
+        LOGGER.info("Recording started pid=%s -> %s", proc.pid, cmd[-1])
         xbmcgui.Dialog().notification(ADDON_NAME,'بدأ التسجيل', xbmcgui.NOTIFICATION_INFO, 3000)
         return True
     except Exception as e:
@@ -395,11 +464,42 @@ def stop_recording():
             if os.path.exists(PID_FILE): os.remove(PID_FILE)
         except Exception: pass
         save_status(False, None)
+    return _finalize_file(rec_file)
+
+def _finalize_file(rec_file):
+    if not rec_file:
+        return rec_file
+    size = os.path.getsize(rec_file) if os.path.exists(rec_file) else -1
+    LOGGER.info("Recorded file: %s size=%s", rec_file, size)
+    if size <= 0:
+        tail = _ffmpeg_log_tail()
+        LOGGER.error("Recording not saved (%s, size=%s): %s", rec_file, size, tail)
+        xbmcgui.Dialog().textviewer(ADDON_NAME + ' - لم يُحفظ التسجيل',
+            'الملف غير موجود أو فارغ:\n%s\n\nآخر سطور سجل FFmpeg:\n%s' % (rec_file, tail))
+        return None
+    final_dir = ''
+    try:
+        if os.path.exists(DEST_FILE):
+            with open(DEST_FILE, 'r', encoding='utf-8') as df:
+                final_dir = df.read().strip()
+            os.remove(DEST_FILE)
+    except Exception:
+        pass
+    if final_dir:
+        target = final_dir.rstrip('/') + '/' + os.path.basename(rec_file)
+        xbmcgui.Dialog().notification(ADDON_NAME, 'جارٍ نسخ التسجيل إلى مجلد الحفظ ...', xbmcgui.NOTIFICATION_INFO, 2000)
+        if xbmcvfs.copy(rec_file, target):
+            LOGGER.info("Copied recording to %s", target)
+            try: os.remove(rec_file)
+            except Exception: pass
+            return target
+        LOGGER.error("Copy to %s failed - kept local file %s", target, rec_file)
+        xbmcgui.Dialog().ok(ADDON_NAME, 'تعذّر النسخ إلى:\n%s\nبقي الملف في:\n%s' % (target, rec_file))
     return rec_file
 
 # ---------- Open save folder (no return) ----------
-def _open_save_folder():
-    p = _get_save_path().replace('\\', '/')
+def _open_save_folder(p=None):
+    p = (p or _get_save_path()).replace('\\', '/')
     if p and not p.endswith('/'):
         p += '/'
     xbmc.executebuiltin('Dialog.Close(all,true)')
@@ -423,12 +523,14 @@ def _zip_logs():
 def _open_logs_folder():
     xbmc.executebuiltin(f'ActivateWindow(videos,{ADDON_PROFILE})')
 
+_OPEN_DIR = None
+
 # ---------- Toggle with dialog ----------
 def toggle_with_dialog():
     is_rec, rec_file = load_status()
     if is_rec:
         recorded = stop_recording()
-        if recorded and (os.path.exists(recorded) or True):
+        if recorded:
             enable_share = _get_bool(ADDON.getSetting('enable_share'), True)
             options = ['مشاركة','فتح مجلد الفديو','إغلاق'] if enable_share else ['فتح مجلد الفديو','إغلاق']
             sel = xbmcgui.Dialog().select('خيارات التسجيل', options)
@@ -436,6 +538,8 @@ def toggle_with_dialog():
                 share_video(recorded)
                 return 'shared'
             elif (enable_share and sel == 1) or (not enable_share and sel == 0):
+                global _OPEN_DIR
+                _OPEN_DIR = recorded.rsplit('/', 1)[0] if '/' in recorded else None
                 return 'open_folder'
             else:
                 return 'stopped'
@@ -570,10 +674,8 @@ def main():
                 _open_logs_folder(); state='open_logs'
             else:
                 state = toggle_with_dialog()
-                succeeded = (state!='error')
         else:
             state = toggle_with_dialog()
-            succeeded = (state!='error')
     finally:
         try:
             import xbmcplugin
@@ -583,7 +685,7 @@ def main():
         if state == 'started':
             xbmc.executebuiltin('Action(Back)')
         elif state == 'open_folder':
-            _open_save_folder()
+            _open_save_folder(_OPEN_DIR)
 
 if __name__ == '__main__':
     main()
