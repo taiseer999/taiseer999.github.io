@@ -766,7 +766,7 @@ v1.0.0 - Initial release, built against AIOStreams 2.37.0</news>
       <fanart>fanart.jpg</fanart>
     </assets>
   </extension>
-</addon><addon id="plugin.video.arablite" name="ArabLite" version="2.4.1" provider-name="Adel,AbuKarim">
+</addon><addon id="plugin.video.arablite" name="ArabLite" version="2.4.2" provider-name="Adel،Abukarim">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
     </requires>
@@ -777,7 +777,9 @@ v1.0.0 - Initial release, built against AIOStreams 2.37.0</news>
         <summary lang="en">Lightweight Multi-Source Stremio Client for Kodi, AF3 &amp; TMDb Helper</summary>
         <summary lang="ar">إضافة خفيفة متعددة المصادر للأعمال العربية والتركية مع دعم AF3 وTMDb Helper</summary>
         <description lang="ar">إضافة خفيفة وسريعة لقراءة كتالوجات ومصادر Stremio (مثل Aradeb وTarboosh) مع واجهة رئيسية بصفوف الملصقات (مأخوذة من BetterPOV)، ودعم ودجت البحث وإنشاء وإزالة Hub في Arctic Fuse 3 والتشغيل المباشر من TMDb Helper.</description>
-        <news>2.4.0: «متابعة المشاهدة» (صف في الرئيسية مع شريط التقدم، وقائمة تصلح ودجت، واستئناف من موضع التوقف، والحلقة التالية تلقائيًا)، وربط حساب Trakt برمز الجهاز مع تسجيل المشاهدة ومزامنة التقدم.
+        <news>2.4.2: نافذة ربط Trakt برمز QR يُولَّد محليًا، والرمز بخط كبير، وعدّ تنازلي، وزر إلغاء.
+2.4.1: ربط Trakt بـ Client ID فقط (تطبيقات Trakt الجديدة لا تُصدر Client Secret)، ومسارات الدخول على auth.trakt.tv.
+2.4.0: «متابعة المشاهدة» (صف في الرئيسية مع شريط التقدم، وقائمة تصلح ودجت، واستئناف من موضع التوقف، والحلقة التالية تلقائيًا)، وربط حساب Trakt برمز الجهاز مع تسجيل المشاهدة ومزامنة التقدم.
 2.3.0: واجهة رئيسية جديدة بأسلوب BetterPOV؛ يمكن إيقافها من الإعدادات &gt; الواجهة.</news>
         <platform>all</platform>
         <reuselanguageinvoker>true</reuselanguageinvoker>

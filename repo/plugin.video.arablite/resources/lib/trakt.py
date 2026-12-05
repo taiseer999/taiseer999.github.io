@@ -2,20 +2,24 @@
 ربط ArabLite بحساب Trakt: تسجيل الدخول برمز الجهاز، تحديث الرمز تلقائيًا، تسجيل المشاهدة (scrobble)،
 وقراءة التقدم المحفوظ في Trakt لصف «متابعة المشاهدة».
 
-يحتاج تطبيق Trakt API (Client ID و Client Secret) يُدخلان في الإعدادات > Trakt.
+يحتاج Client ID لتطبيق Trakt API في الإعدادات > Trakt. تطبيقات Trakt الجديدة (منذ 2026-10) لا تُصدر
+Client Secret، وتسجيل الدخول برمز الجهاز يعمل بدونه؛ يُرسل الـ Secret فقط إن وُجد (تطبيقات قديمة).
+مسارات الدخول (/oauth/*) على auth.trakt.tv، وبقية الطلبات على api.trakt.tv.
 تسجيل المشاهدة يحتاج معرّف IMDb (tt...)؛ الأعمال التي لا تملكه تُحفظ محليًا فقط.
 """
 import calendar
 import json
+import os
 import time
 import urllib.error
 import urllib.request
-from threading import Lock
+from threading import Lock, Thread
 
 import xbmc
 import xbmcgui
 
 API = "https://api.trakt.tv"
+AUTH = "https://auth.trakt.tv"  # كل مسارات /oauth حسب وثائق Trakt الحالية
 REDIRECT = "urn:ietf:wg:oauth:2.0:oob"
 PLAYBACK_SECONDS = 120  # تخزين /sync/playback في الذاكرة
 WATCHED_PCT = 80.0  # Trakt يعدّ العمل مُشاهدًا عند scrobble/stop بنسبة 80% أو أكثر
@@ -52,7 +56,14 @@ class Trakt:
         return self._get("trakt_client_secret")
 
     def has_app(self):
-        return bool(self.client_id and self.client_secret)
+        return bool(self.client_id)
+
+    def _client(self, **body):
+        """client_id دائمًا، و client_secret فقط لتطبيقات Trakt القديمة التي تملكه."""
+        body["client_id"] = self.client_id
+        if self.client_secret:
+            body["client_secret"] = self.client_secret
+        return body
 
     def connected(self):
         return self.has_app() and bool(self._get("trakt_token"))
@@ -67,13 +78,20 @@ class Trakt:
         return self.connected() and self.ctx.get_bool("trakt_continue", True)
 
     # ---- HTTP -----------------------------------------------------------------------------
-    def _http(self, method, path, body=None, auth=True, timeout=15):
+    def _oauth(self, path, body, timeout=15):
+        """POST إلى auth.trakt.tv، ثم api.trakt.tv إن تعذّر الوصول أو لم يوجد المسار."""
+        status, data = self._http("POST", path, body, auth=False, timeout=timeout, base=AUTH)
+        if status in (0, 404, 405):
+            status, data = self._http("POST", path, body, auth=False, timeout=timeout)
+        return status, data
+
+    def _http(self, method, path, body=None, auth=True, timeout=15, base=API):
         headers = {"Content-Type": "application/json", "trakt-api-version": "2",
                    "trakt-api-key": self.client_id, "User-Agent": "ArabLite Kodi"}
         if auth:
             headers["Authorization"] = f"Bearer {self._get('trakt_token')}"
         data = json.dumps(body).encode("utf-8") if body is not None else None
-        req = urllib.request.Request(API + path, data=data, headers=headers, method=method)
+        req = urllib.request.Request(base + path, data=data, headers=headers, method=method)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = resp.read()
@@ -115,9 +133,10 @@ class Trakt:
         if not (token and self.has_app()):
             return False
         with _lock:
-            status, data = self._http("POST", "/oauth/token", {
-                "refresh_token": token, "client_id": self.client_id, "client_secret": self.client_secret,
-                "redirect_uri": REDIRECT, "grant_type": "refresh_token"}, auth=False)
+            body = self._client(refresh_token=token, grant_type="refresh_token")
+            if self.client_secret:  # التطبيقات القديمة كانت تتطلب redirect_uri مع الـ Secret
+                body["redirect_uri"] = REDIRECT
+            status, data = self._oauth("/oauth/token", body)
             if status == 200 and isinstance(data, dict) and data.get("access_token"):
                 self._save_tokens(data)
                 return True
@@ -137,49 +156,20 @@ class Trakt:
         """تسجيل الدخول برمز الجهاز: يعرض الرابط والرمز، ويتحقق حتى يوافق المستخدم أو ينتهي الوقت."""
         name = self.ctx.addon_name
         if not self.has_app():
-            xbmcgui.Dialog().ok(name, "أدخل Client ID و Client Secret لتطبيق Trakt API أولًا في الإعدادات > Trakt.\n"
-                                      "أنشئ التطبيق في trakt.tv/oauth/applications وضع في Redirect URI: "
-                                      f"{REDIRECT}")
+            xbmcgui.Dialog().ok(name, "أدخل Client ID لتطبيق Trakt API أولًا في الإعدادات > Trakt.\n"
+                                      "أنشئ التطبيق في developer.trakt.tv/apps (لا حاجة إلى Client Secret).")
             return False
-        status, code = self._http("POST", "/oauth/device/code", {"client_id": self.client_id}, auth=False)
+        status, code = self._oauth("/oauth/device/code", {"client_id": self.client_id})
         if status != 200 or not isinstance(code, dict) or not code.get("device_code"):
             xbmcgui.Dialog().ok(name, f"تعذّر الاتصال بـ Trakt (الرمز {status}). تحقق من Client ID.")
             return False
-        url = code.get("verification_url", "https://trakt.tv/activate")
+        url = code.get("verification_url_complete") or code.get("verification_url") or "https://trakt.tv/activate"
         user_code = code.get("user_code", "")
-        interval = max(1, int(code.get("interval", 5)))
-        expires_in = max(30, int(code.get("expires_in", 600)))
-        dialog = xbmcgui.DialogProgress()
-        message = (f"افتح [B]{url}[/B] على هاتفك أو حاسوبك\nوأدخل الرمز: [B][COLOR FFE6B84C]{user_code}[/COLOR][/B]\n"
-                   "سيكتمل الربط تلقائيًا بعد الموافقة.")
-        dialog.create(f"{name} — ربط Trakt", message)
-        start, result = time.time(), False
-        monitor = xbmc.Monitor()
         try:
-            while True:
-                elapsed = time.time() - start
-                if elapsed >= expires_in:
-                    xbmcgui.Dialog().notification(name, "انتهت مهلة الرمز، حاول مجددًا", xbmcgui.NOTIFICATION_WARNING, 4000)
-                    break
-                dialog.update(int(100 - elapsed * 100 / expires_in), message)
-                if dialog.iscanceled() or monitor.waitForAbort(interval) or dialog.iscanceled():
-                    break
-                status, data = self._http("POST", "/oauth/device/token", {
-                    "code": code["device_code"], "client_id": self.client_id,
-                    "client_secret": self.client_secret}, auth=False)
-                if status == 200 and isinstance(data, dict) and data.get("access_token"):
-                    self._save_tokens(data)
-                    result = True
-                    break
-                if status == 429:
-                    interval += 1
-                elif status in (404, 409, 410, 418):
-                    reason = {404: "الرمز غير صالح", 409: "الرمز استُخدم من قبل", 410: "انتهت صلاحية الرمز",
-                              418: "رُفض الطلب في Trakt"}[status]
-                    xbmcgui.Dialog().notification(name, reason, xbmcgui.NOTIFICATION_WARNING, 4000)
-                    break
-        finally:
-            dialog.close()
+            result = self._qr_dialog(code, url, user_code)
+        except Exception as exc:  # نافذة QR غير متاحة: حوار التقدم العادي
+            self.ctx.log(f"Trakt QR dialog unavailable: {exc}", xbmc.LOGWARNING)
+            result = self._progress_dialog(code, url, user_code)
         if result:
             status, settings = self.request("GET", "/users/settings")
             username = ((settings or {}).get("user") or {}).get("username", "") if status == 200 else ""
@@ -189,14 +179,96 @@ class Trakt:
             xbmcgui.Dialog().notification(name, f"تم ربط Trakt: {username}", xbmcgui.NOTIFICATION_INFO, 3500)
         return result
 
+    def _poll(self, code, tick, cancelled):
+        """يتحقق من موافقة المستخدم كل interval ثانية. tick(remaining_seconds)؛ cancelled() للإلغاء.
+        يعيد True / False ('expired' و 'denied' تُعرض كإشعار)."""
+        name = self.ctx.addon_name
+        interval = max(1, int(code.get("interval", 5)))
+        expires_in = max(30, int(code.get("expires_in", 600)))
+        start, monitor = time.time(), xbmc.Monitor()
+        while True:
+            remaining = expires_in - (time.time() - start)
+            if remaining <= 0:
+                xbmcgui.Dialog().notification(name, "انتهت مهلة الرمز، حاول مجددًا", xbmcgui.NOTIFICATION_WARNING, 4000)
+                return False
+            tick(remaining)
+            waited = 0.0
+            while waited < interval:  # انتظار قصير متكرر ليستجيب الإلغاء فورًا
+                if cancelled() or monitor.waitForAbort(0.25):
+                    return False
+                waited += 0.25
+                tick(expires_in - (time.time() - start))
+            status, data = self._oauth("/oauth/device/token", self._client(code=code["device_code"]))
+            if status == 200 and isinstance(data, dict) and data.get("access_token"):
+                self._save_tokens(data)
+                return True
+            if status == 429:
+                interval += 1
+            elif status in (404, 409, 410, 418):
+                reason = {404: "الرمز غير صالح", 409: "الرمز استُخدم من قبل", 410: "انتهت صلاحية الرمز",
+                          418: "رُفض الطلب في Trakt"}[status]
+                xbmcgui.Dialog().notification(name, reason, xbmcgui.NOTIFICATION_WARNING, 4000)
+                return False
+
+    def _qr_dialog(self, code, url, user_code):
+        from . import qr
+
+        qr_dir = os.path.join(self.ctx.profile_dir, "qr")
+        if os.path.isdir(qr_dir):
+            for old in os.listdir(qr_dir):
+                try:
+                    os.remove(os.path.join(qr_dir, old))
+                except OSError:
+                    pass
+        # اسم جديد لكل رمز: Kodi يخزّن الصور حسب المسار
+        image = qr.make_png(url, os.path.join(qr_dir, f"trakt_{user_code or int(time.time())}.png"))
+        if not image:
+            raise RuntimeError("QR generation failed")
+        dialog = AuthDialog("arablite_trakt_auth.xml", self.ctx.addon_path, "Default", "1080i")
+        dialog.setProperty("qr", image)
+        dialog.setProperty("url", url.replace("https://", "").replace("http://", ""))
+        dialog.setProperty("code", user_code)
+        dialog.setProperty("status", "بانتظار موافقتك على Trakt… يكتمل الربط تلقائيًا.")
+        outcome = {"result": False}
+
+        def tick(remaining):
+            m, sec = divmod(max(0, int(remaining)), 60)
+            dialog.setProperty("remaining", f"ينتهي الرمز خلال {m}:{sec:02d}")
+
+        def run():
+            try:
+                outcome["result"] = self._poll(code, tick, lambda: dialog.cancelled)
+            finally:
+                dialog.done = True
+                dialog.close()
+
+        worker = Thread(target=run, daemon=True)
+        worker.start()
+        dialog.doModal()
+        dialog.cancelled = True  # أُغلقت النافذة بأي طريقة: يتوقف التحقق
+        worker.join(timeout=5)
+        del dialog
+        return outcome["result"]
+
+    def _progress_dialog(self, code, url, user_code):
+        dialog = xbmcgui.DialogProgress()
+        message = (f"افتح [B]{url}[/B] على هاتفك أو حاسوبك\nوأدخل الرمز: [B][COLOR FFE6B84C]{user_code}[/COLOR][/B]\n"
+                   "سيكتمل الربط تلقائيًا بعد الموافقة.")
+        dialog.create(f"{self.ctx.addon_name} — ربط Trakt", message)
+        expires_in = max(30, int(code.get("expires_in", 600)))
+        try:
+            return self._poll(code, lambda remaining: dialog.update(int(remaining * 100 / expires_in), message),
+                              dialog.iscanceled)
+        finally:
+            dialog.close()
+
     def revoke(self):
         if not self._get("trakt_token"):
             xbmcgui.Dialog().notification(self.ctx.addon_name, "لا يوجد حساب Trakt مرتبط", xbmcgui.NOTIFICATION_INFO, 2500)
             return False
         if not xbmcgui.Dialog().yesno(self.ctx.addon_name, f"فصل حساب Trakt ({self.user()})؟"):
             return False
-        self._http("POST", "/oauth/revoke", {"token": self._get("trakt_token"), "client_id": self.client_id,
-                                            "client_secret": self.client_secret}, auth=False)
+        self._oauth("/oauth/revoke", self._client(token=self._get("trakt_token")))
         self._clear()
         xbmcgui.Dialog().notification(self.ctx.addon_name, "تم فصل Trakt", xbmcgui.NOTIFICATION_INFO, 2500)
         return True
@@ -293,3 +365,27 @@ class Trakt:
             self.request("DELETE", f"/sync/playback/{pid}", timeout=10)
             with _lock:
                 _playback_cache["at"] = 0.0
+
+
+class AuthDialog(xbmcgui.WindowXMLDialog):
+    """نافذة الربط: رمز QR للرابط، والرمز بخط كبير، وعدّ تنازلي، وزر إلغاء (9001)."""
+
+    CLOSE = (xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PARENT_DIR, xbmcgui.ACTION_STOP)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__()
+        self.cancelled, self.done = False, False
+
+    def onInit(self):
+        if self.done:  # اكتمل الربط قبل أن تُفتح النافذة
+            self.close()
+
+    def onClick(self, control_id):
+        if control_id == 9001:
+            self.cancelled = True
+            self.close()
+
+    def onAction(self, action):
+        if action.getId() in self.CLOSE:
+            self.cancelled = True
+            self.close()
