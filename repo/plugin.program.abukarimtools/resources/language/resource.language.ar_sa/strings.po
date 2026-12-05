@@ -1952,6 +1952,10 @@ msgctxt "#30904"
 msgid "Converted %d, failed %d: %s[CR]Kodi will restart now."
 msgstr "حُوِّل %d، وتعذّر تحويل %d: %s[CR]سيُعاد تشغيل Kodi الآن."
 
+msgctxt "#30905"
+msgid "Repaired the settings of %d add-on(s) saved by a newer Kodi. Restarting Kodi..."
+msgstr "أُصلحت إعدادات %d من الإضافات حُفظت بإصدار أحدث من Kodi. جارٍ إعادة تشغيل Kodi..."
+
 msgctxt "#30911"
 msgid "Setup checks"
 msgstr "فحوص ما قبل الإعداد"

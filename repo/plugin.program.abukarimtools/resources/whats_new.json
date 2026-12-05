@@ -2,6 +2,16 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.146",
+   "en": [
+    "Kodi 21: add-on settings saved by Kodi 22, which froze the home screen and made add-ons act as if never set up, are now repaired by themselves when Kodi starts, then Kodi restarts once. Maintenance > Fix Add-on Settings Version is still there for a manual run."
+   ],
+   "ar": [
+    "Kodi 21: تُصلَح الآن تلقائيًا عند تشغيل Kodi إعداداتُ الإضافات المحفوظة من Kodi 22، التي كانت تسبّب تجمّد الشاشة الرئيسية وعمل الإضافات كأنها لم تُضبط، ثم يُعاد تشغيل Kodi مرة واحدة. ويبقى خيار «إصلاح إصدار إعدادات الإضافات» في قسم الصيانة للتشغيل اليدوي."
+   ],
+   "from": "4.12.145"
+  },
+  {
    "v": "4.12.144",
    "en": [
     "YouTube and Dex Hub tabs: with \"Opening: after 4 seconds\" the tab now waits 4 seconds before it opens (was 2)."

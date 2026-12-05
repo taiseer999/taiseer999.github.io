@@ -213,7 +213,7 @@ def icon_rel(key):
 def visible(mode):
     """False for an entry this box should not list."""
     if mode == 'settings_v4':
-        # 4.6.31: only on a box whose Kodi rejects newer addon_data
+        # 4.12.145: Kodi 21 only (was: only where Kodi rejected newer addon_data
         # settings.xml files (see settings_downgrade.py)
         try:
             from resources.lib import settings_downgrade

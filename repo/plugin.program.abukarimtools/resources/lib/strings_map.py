@@ -730,6 +730,8 @@ STRINGS = {
             'حُوِّل %d من ملفات إعدادات الإضافات. سيُعاد تشغيل Kodi الآن.'),
     30904: ('Converted %d, failed %d: %s[CR]Kodi will restart now.',
             'حُوِّل %d، وتعذّر تحويل %d: %s[CR]سيُعاد تشغيل Kodi الآن.'),
+    30905: ('Repaired the settings of %d add-on(s) saved by a newer Kodi. Restarting Kodi...',
+            'أُصلحت إعدادات %d من الإضافات حُفظت بإصدار أحدث من Kodi. جارٍ إعادة تشغيل Kodi...'),
     # ---- 4.7.0: Installation Wizard - checks, summary, resume, report (30910-30959) ----
     30911: ('Setup checks', 'فحوص ما قبل الإعداد'),
     30912: ('The clock is wrong (%s). Secure downloads fail until the date and time are synced.',

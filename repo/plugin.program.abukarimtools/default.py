@@ -310,7 +310,7 @@ def category_menu(cat_key):
             if mode in GROUPS:
                 _add_folder(T(label_id), mode, mode)
                 continue
-            # 4.6.31: listed only on a box whose Kodi rejects newer
+            # 4.12.145: Kodi 21 only (was: only where Kodi rejected newer
             # addon_data settings.xml files (see settings_downgrade.py)
             if mode == 'settings_v4':
                 from resources.lib import settings_downgrade

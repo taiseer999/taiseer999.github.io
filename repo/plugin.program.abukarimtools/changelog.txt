@@ -1,3 +1,27 @@
+v4.12.146  (2026-12-05)
+- Fix Add-on Settings Version is automatic on Kodi 21: first thing at every
+  boot the service checks addon_data/*/settings.xml and converts any file
+  newer than version 2 (backup settings.xml.v<N>.bak, values untouched),
+  then force-restarts Kodi once (notification, string 30905) so no add-on
+  keeps or writes back its defaults. No restart during first-run setup, and
+  none if the last automatic one was under 10 minutes ago
+  (settings_v4_auto.json). Nothing runs on any other Kodi. The Maintenance
+  entry stays for a manual run.
+
+v4.12.145  (2026-12-05)
+- Maintenance > Fix Add-on Settings Version (settings_downgrade.py) is for
+  Kodi 21 only and is always listed there. kodi.log on Kodi 21.3: "unable
+  to read setting values from version 4 (current version: 2)" for TMDb
+  Helper, POV, YouTube, Open-Meteo, TinyPPI - settings.xml files saved by
+  Kodi 22 (backup / build), so those add-ons ran on defaults and Home froze
+  building their widgets. The entry used to appear only when the error was
+  found in the first 8 MB of kodi.log and a newer file was left, so the box
+  did not show it. The target version is now Kodi 21's own (2), not read
+  from the log. Kodi 22's versions 3-5 only rename Kodi core settings, so
+  an add-on settings.xml keeps all its values; each file is still backed up
+  as settings.xml.v<N>.bak and Kodi restarts after converting. Hidden on
+  every other Kodi.
+
 v4.12.144  (2026-12-05)
 - Mods > Tabs (YouTube / Dex Hub): the "wait" opening delay is 4 s, was
   2 s (addon_tabs.SETTLE_WAIT). String 32419 now says 4 seconds. "quick"

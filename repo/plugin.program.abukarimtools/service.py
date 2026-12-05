@@ -1216,6 +1216,17 @@ def main():
     xbmc.log('[AbukarimTools Service] started v%s (%s)' % (ver, started_by),
              xbmc.LOGINFO)
 
+    # 4.12.146: Kodi 21 - addon_data settings.xml saved by Kodi 22 (version
+    # 3-5) are rejected ("unable to read setting values from version 4
+    # (current version: 2)"): TMDb Helper / POV / YouTube ... run on defaults
+    # and Home froze. First thing at boot: convert them and restart once.
+    try:
+        from resources.lib import settings_downgrade
+        settings_downgrade.auto_fix()
+    except Exception:
+        _log('Settings version check failed (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # 3.2.16: prompt for the restart the moment this add-on is updated while
     # Kodi runs (not only at the next boot). Fenced.
     try:
