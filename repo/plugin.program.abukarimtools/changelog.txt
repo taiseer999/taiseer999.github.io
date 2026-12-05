@@ -1,3 +1,37 @@
+v4.12.149  (2026-12-05)
+- Trailer button (trailer_play.py): a YouTube trailer that fails to play
+  now falls back to IMDb at once. kodi.log 2026-12-05 (AM9, Kodi 22 RC2):
+  "inputstream.adaptive returned bad status 'Permanent failure'" (The
+  Innocent Man, The Empress) and "Item ... is not playable" (Scam 1992) -
+  IMDb was tried only once of three, because the old check waited 6 s and
+  AF3's trailer dialog was often closed by then. A Player callback
+  (onPlayBackError) now catches the failure when it happens; Kodi's
+  "playback failed" box is closed; the IMDb trailer plays in the dialog,
+  or full screen when the dialog closed with the failed video. Closing the
+  dialog yourself still plays nothing.
+- IMDb trailers (af3_trailers/imdb.py, Trailer button and auto-trailers):
+  api.graphql.imdb.com answered "HTTP Error 403: Forbidden" (tt13720112).
+  A refused request (401/403/405/429/5xx) is sent again to
+  caching.graphql.imdb.com, the host imdb.com's own pages use, and the
+  host that answered is used first for the rest of the session. Requests
+  also carry IMDb web-client headers (language, client name).
+- Seek Preview: no pictures for trailers - YouTube streams (the YouTube
+  add-on's 127.0.0.1:<port>/mpd/ manifest, googlevideo.com) and anything
+  playing in AF3's trailer dialog (1123). Every trailer got 0-1 of 8
+  pictures (ffmpeg killed after 20 s, exit -9) and each kill was followed
+  by BrokenPipeError tracebacks in youtube/service.py - ffmpeg kept
+  opening the trailer through the YouTube add-on.
+
+v4.12.148  (2026-12-05)
+- Restore (Installation Wizard restore step and Backup > Restore), CoreELEC:
+  the staged guisettings.xml (copied in by autostart.sh at the next boot)
+  is checked after the add-on reinstall pass. If the skin it names is not
+  installed on the box, it is set to the skin the box has now and the skin
+  is listed as not reinstalled (backup_manager._fix_staged_skin). kodi.log
+  2026-12-05 (AM9, Kodi 22 RC2): "Failed to load skin 'skin.arctic.fuse.3'"
+  at every boot, Estuary loaded - settings restored from a Mac backup, AF3
+  not installed.
+
 v4.12.147  (2026-12-05)
 - YouTube TV window: the skin's own typeface instead of IBM Plex Sans
   Arabic. abk_yt_* (patcher._ensure_youtube_fonts) are still registered in

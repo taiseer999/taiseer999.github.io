@@ -258,6 +258,25 @@ def video_input(playing):
     return None, '', False
 
 
+# 4.12.149: no pictures for trailers. kodi.log 2026-12-05 (AM9): every
+# YouTube trailer got 0-1 of 8 pictures (ffmpeg killed after 20 s, exit -9),
+# and each kill was followed by BrokenPipeError tracebacks in the YouTube
+# add-on's own server (youtube/service.py) - ffmpeg was opening the trailer
+# through it again and again, extra YouTube traffic for a 2-minute clip.
+_YOUTUBE_MPD = re.compile(r'^https?://(?:127\.0\.0\.1|localhost)(?::\d+)?/mpd/', re.I)
+TRAILER_DIALOG = 1123                    # AF3's trailer dialog (windowed trailers)
+
+
+def skip_reason(playing):
+    """Why no pictures are made for this video, or '' to make them."""
+    url = (playing or '').partition('|')[0]
+    if _YOUTUBE_MPD.match(url) or 'googlevideo.com/' in url:
+        return 'YouTube stream'
+    if xbmc.getCondVisibility('Window.IsVisible(%d)' % TRAILER_DIALOG):
+        return 'trailer'
+    return ''
+
+
 # ---------------------------------------------------------------------- the card
 def _bar():
     if (xbmc.getSkinDir() == 'skin.arctic.fuse.3'
@@ -411,6 +430,10 @@ class _Watcher(object):
         self._hide()
         self.playing = playing
         if not playing or playing.endswith('dummy.mp4'):
+            return
+        reason = skip_reason(playing)
+        if reason:
+            _log('no preview for this video (%s)' % reason)
             return
         src, headers, streamed = video_input(playing)
         if not src:

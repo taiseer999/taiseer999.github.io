@@ -898,10 +898,43 @@ def _after_restore(guisettings, bm=None, progress=None):
         except Exception as e:
             _log('skin switch failed: %s' % e, xbmc.LOGWARNING)
     try:
+        _fix_staged_skin(out)
+    except Exception as e:
+        _log('staged skin check skipped: %s' % e, xbmc.LOGWARNING)
+    try:
         _rebuild_shortcuts()
     except Exception as e:                      # never fail a finished restore
         _log('menu rebuild skipped: %s' % e, xbmc.LOGWARNING)
     return out
+
+
+def _fix_staged_skin(out):
+    """4.12.148: the staged guisettings.xml (CoreELEC) is copied in at the
+    next boot. When its skin is not installed on this box (it could not be
+    reinstalled, or the backup came from another machine), Kodi boots with
+    "Failed to load skin" and falls back to Estuary (kodi.log 2026-12-05,
+    AM9: skin.arctic.fuse.3 missing, settings from a Mac). Point it at the
+    skin this box has now instead."""
+    if not _can_stage() or not os.path.exists(GUISETTINGS_STAGING):
+        return
+    with open(GUISETTINGS_STAGING, 'rb') as fh:
+        data = fh.read()
+    staged = _backup_skin(data)
+    if not staged or xbmc.getCondVisibility('System.HasAddon(%s)' % staged):
+        return
+    current = xbmc.getSkinDir() or 'skin.estuary'
+    text = data.decode('utf-8', 'replace')
+    new = re.sub(r'(<setting id="lookandfeel\.skin"[^>]*>)[^<]*(</setting>)',
+                 lambda m: m.group(1) + current + m.group(2), text, count=1)
+    new = re.sub(r'(<setting id="lookandfeel\.skin")\s+default="true"', r'\1', new, count=1)
+    tmp = GUISETTINGS_STAGING + '.tmp'
+    with open(tmp, 'wb') as fh:
+        fh.write(new.encode('utf-8'))
+    os.replace(tmp, GUISETTINGS_STAGING)
+    if staged not in out['failed']:
+        out['failed'].append(staged)
+    _log('staged guisettings: skin %s is not installed - set to %s' % (staged, current),
+         xbmc.LOGWARNING)
 
 
 def _restart_kodi():

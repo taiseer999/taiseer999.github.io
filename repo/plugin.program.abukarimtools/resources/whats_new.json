@@ -2,6 +2,28 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.149",
+   "en": [
+    "Trailers: when a YouTube trailer fails to play, the IMDb trailer now plays instead.",
+    "IMDb trailers: when IMDb refuses the request, a second IMDb server is tried.",
+    "Seek Preview no longer runs on trailers, which loaded YouTube for nothing."
+   ],
+   "ar": [
+    "المقاطع الدعائية: عندما يتعذّر تشغيل المقطع الدعائي من يوتيوب، يُشغَّل الآن المقطع الدعائي من IMDb بدلًا منه.",
+    "مقاطع IMDb الدعائية: عندما يرفض IMDb الطلب، يُجرَّب خادم آخر من خوادم IMDb.",
+    "لم تعد معاينة التقديم تعمل على المقاطع الدعائية، إذ كانت تُثقل يوتيوب دون فائدة."
+   ]
+  },
+  {
+   "v": "4.12.148",
+   "en": [
+    "Restoring a backup no longer leaves Kodi set to a skin that is not installed - the box used to start in Estuary."
+   ],
+   "ar": [
+    "لم تعد استعادة النسخة الاحتياطية تترك Kodi مضبوطًا على سكن غير مثبّت، إذ كان الجهاز يبدأ بسكن Estuary."
+   ]
+  },
+  {
    "v": "4.12.147",
    "en": [
     "YouTube: the TV interface now uses your skin's own font - the one you chose in the skin settings."

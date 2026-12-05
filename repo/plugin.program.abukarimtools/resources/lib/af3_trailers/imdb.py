@@ -20,9 +20,16 @@ import os
 import re
 import threading
 import time
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ENDPOINT = 'https://api.graphql.imdb.com/'
+# 4.12.149: api.graphql.imdb.com answered "HTTP Error 403: Forbidden" on the
+# AM9 (kodi.log 2026-12-05, tt13720112). The same GraphQL schema is served by
+# the host imdb.com's own pages use; a refused host is tried on the other one,
+# and the one that answered is used first for the rest of the session.
+ENDPOINTS = [ENDPOINT, 'https://caching.graphql.imdb.com/']
+_RETRY_CODES = (401, 403, 405, 429, 500, 502, 503, 504)
 _HEADERS = {
     'User-Agent': ('Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 '
                    '(KHTML, like Gecko) Chrome/124.0 Safari/537.36'),
@@ -30,6 +37,10 @@ _HEADERS = {
     'Origin': 'https://www.imdb.com',
     'Content-Type': 'application/json',
     'Accept': 'application/json',
+    'Accept-Language': 'en-US,en;q=0.9',
+    'x-imdb-client-name': 'imdb-web-next-localized',
+    'x-imdb-user-country': 'US',
+    'x-imdb-user-language': 'en-US',
 }
 _IMDB_RE = re.compile(r'^tt\d{5,10}$')
 _VIDEO_RE = re.compile(r'^vi\d{5,12}$')
@@ -131,12 +142,28 @@ class TrailerResolver(object):
     # ------------------------------------------------------------------ io
     def _post(self, query, variables, timeout=8.0):
         body = json.dumps({'query': query, 'variables': variables}).encode('utf-8')
-        req = Request(ENDPOINT, data=body, headers=_HEADERS)
-        with urlopen(req, timeout=timeout) as resp:
-            payload = json.loads(resp.read().decode('utf-8', 'replace'))
-        if payload.get('errors') and not payload.get('data'):
-            raise ValueError('imdb graphql error')
-        return payload.get('data') or {}
+        refused = None
+        for endpoint in list(ENDPOINTS):
+            req = Request(endpoint, data=body, headers=_HEADERS)
+            try:
+                with urlopen(req, timeout=timeout) as resp:
+                    payload = json.loads(resp.read().decode('utf-8', 'replace'))
+            except HTTPError as exc:
+                if exc.code not in _RETRY_CODES:
+                    raise
+                self._log('IMDb %s refused (HTTP %d) - trying the next host'
+                          % (endpoint.split('/')[2], exc.code))
+                refused = exc
+                continue
+            if endpoint != ENDPOINTS[0]:
+                with _LOCK:
+                    if endpoint in ENDPOINTS:
+                        ENDPOINTS.remove(endpoint)
+                        ENDPOINTS.insert(0, endpoint)
+            if payload.get('errors') and not payload.get('data'):
+                raise ValueError('imdb graphql error')
+            return payload.get('data') or {}
+        raise refused
 
     def _load(self):
         data = _DISK.get(self._path)

@@ -94,7 +94,12 @@ def _still_wanted(token):
             and HOME.getProperty(TOKEN_PROP) == token)
 
 
-def _play(url, title, mime=None):
+def _token_ok(token):
+    """No newer button press took over (the dialog may be open or not)."""
+    return HOME.getProperty(TOKEN_PROP) == token
+
+
+def _play(url, title, mime=None, windowed=True):
     li = xbmcgui.ListItem(label=title or 'Trailer', path=url, offscreen=True)
     if url.startswith('plugin://'):
         li.setProperty('IsPlayable', 'true')     # YouTube answers with setResolvedUrl
@@ -110,7 +115,7 @@ def _play(url, title, mime=None):
         tag.setMediaType('video')                # no ids: scrobblers leave it alone
     except Exception:
         pass
-    xbmc.Player().play(url, li, windowed=True)
+    xbmc.Player().play(url, li, windowed=windowed)
 
 
 def _from_youtube(link, imdb_id, tmdb_id, dbtype, title):
@@ -142,17 +147,42 @@ def _playing_video():
         return ''
 
 
-def _opened(token, before):
+class _PlayWatch(xbmc.Player):
+    """4.12.149: Kodi's own word that the play request failed.
+
+    kodi.log 2026-12-05 (AM9): "inputstream.adaptive returned bad status
+    'Permanent failure'" and "Item ... is not playable" - the trailer died at
+    once, but the old check only noticed after 6 s, and by then AF3's dialog
+    was often gone, so IMDb was never tried. Now the failure is seen when it
+    happens and IMDb plays even if the dialog closed with the failed video."""
+
+    def __init__(self):
+        super().__init__()
+        self.failed_at = 0.0
+
+    def onPlayBackError(self):
+        self.failed_at = time.monotonic()
+
+
+def _opened(token, before, watch=None):
     """4.12.62: after a YouTube play request - True once a new video plays,
-    False when YouTube gave no stream (8.x bot check), None when the dialog
-    closed or a newer press took over."""
+    False when YouTube gave no stream (8.x bot check) or Kodi reported a
+    playback error (4.12.149), None when the dialog closed or a newer press
+    took over."""
     monitor = xbmc.Monitor()
     started = time.monotonic()
     while not monitor.abortRequested():
         current = _playing_video()
         if current and current != before:
             return True
+        if watch is not None and watch.failed_at:
+            return False if _token_ok(token) else None
         if not _still_wanted(token):
+            # the dialog closing a moment after a failure is the failure's
+            # doing, not the viewer's: give the error callback a moment
+            if _token_ok(token) and watch is not None and monitor.waitForAbort(0.75) is False \
+                    and watch.failed_at:
+                return False
             return None
         waited = time.monotonic() - started
         if waited > OPEN_TIMEOUT:
@@ -172,17 +202,26 @@ def _play_youtube(url, title, token, fallback, as_link=False):
     the IMDb one ({'url','mime'} or None), which plays instead. ``as_link``:
     AF3's own trailer link, played with PlayMedia as AF3 does."""
     before = _playing_video()
+    watch = _PlayWatch()
     if as_link:
         xbmc.executebuiltin('PlayMedia("%s",False,1)' % url.replace('"', '\\"'))
     else:
         _play(url, title)
-    result = _opened(token, before)
+    result = _opened(token, before, watch)
     if result is not False:
         return result
-    _log('"%s": YouTube gave no stream - trying IMDb' % title)
+    if watch.failed_at:
+        _log('"%s": YouTube trailer failed to play - trying IMDb' % title)
+        xbmc.executebuiltin('Dialog.Close(okdialog)')      # Kodi's "playback failed"
+    else:
+        _log('"%s": YouTube gave no stream - trying IMDb' % title)
     found = fallback()
-    if found and _still_wanted(token):
-        _play(found['url'], title, found.get('mime'))
+    if found and _token_ok(token):
+        windowed = bool(xbmc.getCondVisibility('Window.IsVisible(%d)' % DIALOG_ID))
+        if not windowed:
+            _log('"%s": trailer dialog closed with the failed video - IMDb trailer full screen'
+                 % title)
+        _play(found['url'], title, found.get('mime'), windowed=windowed)
         return True
     if _still_wanted(token):
         from resources.lib.i18n import T
