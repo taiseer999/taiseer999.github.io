@@ -65,6 +65,15 @@ CATALOG = [
     # carries a note and is left out of the Full preset's auto-tick.
     ('plugin.video.aiostreams',  'AIOStreams',  'repository.taiseer',
      TAISEER_ZIPS + 'plugin.video.aiostreams/icon.png'),
+    # 4.12.143: ArabLite from Adel's own repository (mirrored in taiseer).
+    ('plugin.video.arablite',    'ArabLite',    'repository.adel',
+     'https://raw.githubusercontent.com/adel1406yahoo/plugin.video.localnzb/'
+     'main/repo/zips/plugin.video.arablite/resources/icon.png'),
+    # 4.12.143: BetterPOV is no longer installed by itself at boot (the
+    # 4.12.124-142 betterpov_setup.py); it is a plain portal entry from its
+    # own repository. Its TMDb Helper players are added after the install.
+    ('plugin.video.betterpov',   'BetterPOV',   'repository.betterpov',
+     TAISEER_ZIPS + 'repository.betterpov/repo_icon.png'),
     ('plugin.video.dexhub',      'Dex Hub',     'repository.dexworld',
      'https://dexworld.cc/kodi/plugin.video.dexhub/resources/media/icon.png'),
     ('plugin.video.dplex',       'DPlex',       'repository.dexworld',
@@ -74,10 +83,16 @@ CATALOG = [
     # carries a note and stays out of the Full preset like AIOStreams.
     ('plugin.video.easynewsx',   'EasyNews',    'repository.taiseer',
      TAISEER_ZIPS + 'plugin.video.easynewsx/easynews.png'),
+    ('plugin.video.aisearch',    'مرقاب',       'repository.taiseer',
+     TAISEER_ZIPS + 'plugin.video.aisearch/icon.png'),
     ('plugin.video.fenlight',    'Fen Light+',  'repository.taiseer',
      TAISEER_ZIPS + 'plugin.video.fenlight/resources/media/fenlight_plus_icon.png'),
     ('plugin.video.abukarim.lastplayed', 'Last Played', 'repository.taiseer',
      TAISEER_ZIPS + 'plugin.video.abukarim.lastplayed/resources/media/icon.png'),
+    # 4.12.143: Najd Prayer Times (a service) from repository.najd.
+    ('service.prayer.najd',      'Najd Prayer', 'repository.najd',
+     'https://raw.githubusercontent.com/akj3nn/najd-kodi-repo/main/repo/'
+     'service.prayer.najd/icon.png'),
     ('plugin.video.pov',         'POV',         'repository.kodifitzwell',
      ''),
     ('plugin.video.redlight',    'Red Light',   'repository.redwizard',
@@ -131,7 +146,9 @@ REPO_NAMES = {
     'repository.kodifitzwell': 'kodifitzwell',
     'repository.redwizard':    'The Red Repo',
     'repository.umbrella':     'Umbrella',
-    'repository.betterpov':    'BetterPOV',     # 4.12.124: betterpov_setup.py
+    'repository.betterpov':    'BetterPOV',
+    'repository.adel':         'Adel',          # 4.12.143
+    'repository.najd':         'Najd',          # 4.12.143
 }
 
 
@@ -943,6 +960,29 @@ def _open_portal(preselect):
     return selection
 
 
+_BP_PLAYERS = ('betterpov.json', 'betterpov_auto.json')
+
+
+def _betterpov_players():
+    """Copy resources/players/betterpov*.json into TMDb Helper's players
+    folder when they are not there yet. Never overwrites."""
+    try:
+        from resources.lib import players_update as pu
+        if not os.path.isdir(os.path.join(pu.HOME, 'addons', pu.TMDBH_ID)):
+            return
+        os.makedirs(pu.PLAYERS_DIR, exist_ok=True)
+        src = os.path.join(ADDON_PATH, 'resources', 'players')
+        added = []
+        for name in _BP_PLAYERS:
+            dst = os.path.join(pu.PLAYERS_DIR, name)
+            if not os.path.isfile(dst):
+                shutil.copyfile(os.path.join(src, name), dst)
+                added.append(name)
+        _log('BetterPOV players added: %s' % added)
+    except Exception as e:
+        _log('BetterPOV players not written: %s' % e, xbmc.LOGWARNING)
+
+
 def run(first_run=False, preselect=None, confirm_skip=None):
     """confirm_skip (Installation Wizard, 3.4.21): called when the portal is
     left without installing (Back, or No on the install question). True =
@@ -974,6 +1014,12 @@ def run(first_run=False, preselect=None, confirm_skip=None):
             ab_search.en_sync_from_am()
         except Exception as e:
             _log('EasyNews login sync failed: %s' % e)
+
+    # 4.12.143: BetterPOV's own TMDb Helper players (the pack may not carry
+    # them) - what the old boot setup did after installing it.
+    if any(a == 'plugin.video.betterpov' for a, _n, _r in selection) \
+            and _has_addon('plugin.video.betterpov'):
+        _betterpov_players()
 
     # First-run applies patches as its own next step.
     if ok and not first_run:

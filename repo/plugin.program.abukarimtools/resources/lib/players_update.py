@@ -205,7 +205,7 @@ def install(players):
 
 def update_silent():
     """4.12.124: the same download + install as the menu entry, without its
-    dialogs (BetterPOV setup). Returns (new, updated, same) or None on failure."""
+    dialogs. Returns (new, updated, same) or None on failure."""
     if not os.path.isdir(os.path.join(HOME, 'addons', TMDBH_ID)):
         _log('silent update: TMDb Helper not installed')
         return None

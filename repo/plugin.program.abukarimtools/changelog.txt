@@ -1,3 +1,19 @@
+v4.12.143  (2026-12-05)
+- BetterPOV is no longer force-installed: the boot question / install /
+  POV settings import / restart (betterpov_setup.py, 4.12.124-142) is gone
+  with its strings 32510-32514. BetterPOV is now a plain Add-on Portal entry
+  pinned to repository.betterpov; after a portal install its TMDb Helper
+  players (resources/players/betterpov*.json) are added if missing.
+- Add-on Portal, new entries:
+  - مرقاب (plugin.video.aisearch) from repository.taiseer
+  - ArabLite (plugin.video.arablite) from repository.adel
+  - Najd Prayer (service.prayer.najd) from repository.najd - a service, so
+    it is not pre-ticked by the Full preset
+  All three repositories are mirrored in repository.taiseer, so the
+  portal's normal repo bootstrap installs them.
+- EasyNews (plugin.video.easynewsx, repository.taiseer) was already in the
+  portal since 4.7.16 - unchanged.
+
 v4.12.142  (2026-12-05)
 - Moonrise Player regenerated from Moonrise main 99da350 (2026-12-04, two
   commits after 1.40.0, same version number):
