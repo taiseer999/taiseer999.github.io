@@ -7879,6 +7879,25 @@ def _apply_set(group=None, addon_ids=None):
             else:
                 failed += 1
 
+    # 4.12.151: Font & Size - the chosen font becomes the active skin's
+    # Default fontset. EARLY, so the per-fontset font patches below (Search
+    # All, YouTube TV, ...) read the new font_regular of Default in this pass.
+    if not addon_ids or any(_is_active_skin(a) for a in _scope):
+        try:
+            from resources.lib import font_face
+            ok, msg, wrote = font_face.reconcile()
+        except Exception as e:
+            ok, msg, wrote = False, '[font] %s' % e, False
+        _log(msg)
+        results.append((ok, msg))
+        if ok:
+            succeeded += 1
+        else:
+            failed += 1
+        if wrote:
+            changed += 1
+            _mark_skin_reload()
+
     for ok, msg in _revert_disabled(addon_ids):
         _log(msg)
         results.append((ok, msg))

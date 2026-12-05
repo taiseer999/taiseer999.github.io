@@ -2901,7 +2901,7 @@ msgid "Show a picture of the video while you skip forward or back, with its size
 msgstr ""
 
 msgctxt "#32187"
-msgid "Make every font of the current skin smaller, or keep the skin's own sizes."
+msgid "Choose the font that becomes the skin's default, and make every font bigger or smaller in 5% steps."
 msgstr ""
 
 msgctxt "#32188"
@@ -4310,5 +4310,73 @@ msgstr ""
 
 msgctxt "#32593"
 msgid "current"
+msgstr ""
+
+msgctxt "#32594"
+msgid "Font & Size"
+msgstr ""
+
+msgctxt "#32595"
+msgid "Font: %s"
+msgstr ""
+
+msgctxt "#32596"
+msgid "Increase the size by 5%"
+msgstr ""
+
+msgctxt "#32597"
+msgid "Decrease the size by 5%"
+msgstr ""
+
+msgctxt "#32598"
+msgid "Size: %s"
+msgstr ""
+
+msgctxt "#32599"
+msgid "Skin's own font"
+msgstr ""
+
+msgctxt "#32600"
+msgid "Choose the default font"
+msgstr ""
+
+msgctxt "#32601"
+msgid "Apply and restart Kodi"
+msgstr ""
+
+msgctxt "#32602"
+msgid "Apply the new font and size now? Kodi will restart."
+msgstr ""
+
+msgctxt "#32603"
+msgid "Font and size saved - restarting Kodi..."
+msgstr ""
+
+msgctxt "#32604"
+msgid "Larger (+5%)"
+msgstr ""
+
+msgctxt "#32605"
+msgid "Larger (+10%)"
+msgstr ""
+
+msgctxt "#32606"
+msgid "Larger (+15%)"
+msgstr ""
+
+msgctxt "#32607"
+msgid "Larger (+20%)"
+msgstr ""
+
+msgctxt "#32608"
+msgid "Original size"
+msgstr ""
+
+msgctxt "#32609"
+msgid "The current skin has no fonts to choose from."
+msgstr ""
+
+msgctxt "#32610"
+msgid "The size is at its limit (-20% to +20%)."
 msgstr ""
 

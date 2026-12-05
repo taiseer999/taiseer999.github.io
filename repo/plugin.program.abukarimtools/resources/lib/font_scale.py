@@ -6,14 +6,16 @@ font_scale.py - ABUKARIM TOOLS (3.4.6)
 
 Toggles entry "Font Size": four modes for EVERY font of the active skin.
 
+    larger..20 - every size +5 / +10 / +15 / +20%  (4.12.151)
     original   - the skin's own sizes
     smaller    - every size -5%
     smaller10  - every size -10%
     smaller15  - every size -15%
     smaller20  - every size -20%  (3.4.9)
 
-(3.4.8: the +5% "larger" mode was dropped; a box still saved on it goes
-back to original on the next sweep. A change from the menu now force-restarts
+(3.4.8: the +5% "larger" mode was dropped; 4.12.151 brings +5..+20% back,
+stepped from the "Font & Size" menu together with the font choice in
+font_face.py. A change from the menu now force-restarts
 Kodi instead of ReloadSkin.)
 
 What is scaled (text edit, no XML rewrite - same style as the PPI fonts):
@@ -67,14 +69,24 @@ TITLE = 'ABUKARIM TOOLS'
 STATE_FILE = os.path.join(_paths.PROFILE, 'font_scale.json')
 
 # (mode, factor, label id) - menu order
+# 4.12.151: the larger modes are back (+5% steps up to +20%), picked from the
+# "Font & Size" menu with the +5% / -5% buttons.
 MODES = (
     ('original',  1.00, 30741),
     ('smaller',   0.95, 30743),
     ('smaller10', 0.90, 30742),
     ('smaller15', 0.85, 30746),
     ('smaller20', 0.80, 30747),
+    ('larger',    1.05, 32604),
+    ('larger10',  1.10, 32605),
+    ('larger15',  1.15, 32606),
+    ('larger20',  1.20, 32607),
 )
 _FACTOR = dict((m, f) for m, f, _l in MODES)
+# percent of each mode, and the mode of each percent (the +5/-5 steps)
+_PCT = dict((m, int(round((f - 1.0) * 100))) for m, f, _l in MODES)
+_BY_PCT = dict((p, m) for m, p in _PCT.items())
+STEP = 5
 
 _NUM = r'([0-9]+(?:\.[0-9]+)?)'
 _TAG = r'(?:<!--abk-fs:([0-9]+(?:\.[0-9]+)?)-->)?'
@@ -120,6 +132,15 @@ def set_mode(mode):
             json.dump({'mode': mode}, f)
     except Exception as e:
         _log('cannot save mode: %s' % e, xbmc.LOGWARNING)
+
+
+def pct(mode=None):
+    return _PCT.get(mode or get_mode(), 0)
+
+
+def stepped(mode, delta):
+    """The mode `delta` percent from `mode`, or None past -20% / +20%."""
+    return _BY_PCT.get(_PCT.get(mode, 0) + delta)
 
 
 def mode_label(mode=None):
@@ -335,34 +356,92 @@ def reconcile():
 
 # ---------------------------------------------------------------- menu
 def run():
-    cur = get_mode()
-    lis, pre = [], 0
-    for i, (mode, _f, lid) in enumerate(MODES):
-        label = T(lid)
-        if mode == cur:
-            label = '[B]%s[/B]  ✓' % label
-            pre = i
-        lis.append(xbmcgui.ListItem(label, offscreen=True))
-    choice = xbmcgui.Dialog().select(T(30740), lis, preselect=pre)
-    if choice < 0:
+    """4.12.151: the entry is now "Font & Size" (font_face + this module):
+    choose the font that becomes the skin's default, and make every font
+    bigger or smaller in 5% steps. Changes are collected first and applied
+    together with one Kodi restart."""
+    from resources.lib import font_face
+    skin_dir = _active_skin_dir()
+    sets = font_face.skin_fontsets(skin_dir) if skin_dir else []
+    cur_face, cur_mode = font_face.get_choice(), get_mode()
+    face, mode = cur_face, cur_mode
+    dlg = xbmcgui.Dialog()
+    pos = 0
+
+    def _face_label(fid):
+        return fid if fid else T(32599)
+
+    while True:
+        dirty = (face != cur_face) or (mode != cur_mode)
+        items = [
+            ('face', T(32595) % _face_label(face)),
+            ('up', T(32596)),
+            ('down', T(32597)),
+            ('reset', T(32608)),
+        ]
+        if dirty:
+            items.append(('apply', '[B]%s[/B]' % T(32601)))
+        heading = '%s  -  %s' % (T(32594), T(32598) % mode_label(mode))
+        lis = [xbmcgui.ListItem(lab, offscreen=True) for _k, lab in items]
+        choice = dlg.select(heading, lis, preselect=min(pos, len(items) - 1))
+        if choice < 0:
+            if dirty and dlg.yesno(T(32594), T(32602)):
+                break
+            return
+        pos = choice
+        key = items[choice][0]
+        if key == 'face':
+            if not sets:
+                dlg.ok(TITLE, T(32609))
+                continue
+            opts = [('', T(32599), '')] + [(fid, fid, f) for fid, f in sets]
+            fl, pre = [], 0
+            for i, (fid, lab, fname) in enumerate(opts):
+                if fid == face:
+                    lab = '[B]%s[/B]  \u2713' % lab
+                    pre = i
+                li = xbmcgui.ListItem(lab, offscreen=True)
+                if fname:
+                    li.setLabel2(os.path.splitext(fname)[0])
+                fl.append(li)
+            c = dlg.select(T(32600), fl, preselect=pre, useDetails=False)
+            if c >= 0:
+                face = opts[c][0]
+        elif key in ('up', 'down'):
+            nxt = stepped(mode, STEP if key == 'up' else -STEP)
+            if nxt is None:
+                dlg.notification(TITLE, T(32610), xbmcgui.NOTIFICATION_INFO, 2500)
+            else:
+                mode = nxt
+        elif key == 'reset':
+            mode = 'original'
+        elif key == 'apply':
+            break
+
+    if face == cur_face and mode == cur_mode:
         return
-    mode = MODES[choice][0]
+    font_face.set_choice(face)
     set_mode(mode)
     guard_reset()
-    skin_dir = _active_skin_dir()
-    written, errors = apply(skin_dir, mode) if skin_dir else (0, ['no skin'])
+    errors = []
+    written = 0
+    if skin_dir:
+        w1, e1, applied = font_face.apply(skin_dir, face)
+        w2, e2 = apply(skin_dir, mode)     # after the face: scales the copy too
+        written, errors = w1 + w2, e1 + e2
+        if face and applied:
+            font_face.use_default_fontset()
+    else:
+        errors = ['no skin']
     if errors:
         _log('apply failed: %s' % '; '.join(errors), xbmc.LOGWARNING)
-        xbmcgui.Dialog().ok(TITLE, T(30745))
+        dlg.ok(TITLE, T(30745))
         return
-    if not written:
-        # already at this mode - nothing changed, nothing to restart
+    if not written and face == cur_face:
         xbmc.executebuiltin('Container.Refresh')
         return
-    # 3.4.8: always a full Kodi restart on change (fonts load cleanly at
-    # boot); the add-on's one restart path = Wizard Force Close / os._exit
-    _log('mode -> %s: forcing Kodi restart' % mode)
-    xbmcgui.Dialog().notification(TITLE, T(30744) % mode_label(mode),
-                                  xbmcgui.NOTIFICATION_INFO, 3000)
+    # 3.4.8: always a full Kodi restart on change (fonts load cleanly at boot)
+    _log('font -> %s, size -> %s: forcing Kodi restart' % (face or 'skin default', mode))
+    dlg.notification(TITLE, T(32603), xbmcgui.NOTIFICATION_INFO, 3000)
     from resources.lib import origin_fix
-    origin_fix.force_restart('font size %s' % mode)
+    origin_fix.force_restart('font %s / size %s' % (face or 'default', mode))

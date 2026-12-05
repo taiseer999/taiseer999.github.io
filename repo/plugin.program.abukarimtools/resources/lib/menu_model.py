@@ -87,7 +87,7 @@ GROUPS = {
                                    ('af3_plotsize', 32478), ('af3_percent', 32481),
                                    ('af3_trailers', 32483)]),
     # 4.12.121: New Look (landscape icons + nodes + menus), first in Look
-    'grp_look':    (32467, 32468, [('af3_newlook', 32494), ('af3_lucent', 32484), ('font_scale', 30740),
+    'grp_look':    (32467, 32468, [('af3_newlook', 32494), ('af3_lucent', 32484), ('font_scale', 32594),
                                    ('icons_toggle', 30020), ('af3_waves', 32486),
                                    ('ab_glass', 32216)]),
     'grp_sources': (32471, 32472, [('search_autonext', 32489),          # 4.12.115
@@ -301,8 +301,10 @@ def mode_label2(mode):
             from resources.lib import af3_flagstyle
             return af3_flagstyle.mode_label()
         if mode == 'font_scale':
-            from resources.lib import font_scale
-            return font_scale.mode_label()
+            from resources.lib import font_scale, font_face
+            from resources.lib.i18n import T
+            return '%s  |  %s' % (font_face.get_choice() or T(32599),
+                                  font_scale.mode_label())
         if mode == 'af3_lucent':
             from resources.lib import af3_lucent_toggle
             return af3_lucent_toggle.mode_label()

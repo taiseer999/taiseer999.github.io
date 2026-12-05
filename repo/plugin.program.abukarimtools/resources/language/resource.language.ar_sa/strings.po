@@ -2901,8 +2901,8 @@ msgid "Show a picture of the video while you skip forward or back, with its size
 msgstr "عرض صورة من الفيديو أثناء التقديم أو الترجيع، مع ضبط حجمها وخياراتها."
 
 msgctxt "#32187"
-msgid "Make every font of the current skin smaller, or keep the skin's own sizes."
-msgstr "تصغير جميع خطوط الواجهة الحالية، أو الإبقاء على أحجامها الأصلية."
+msgid "Choose the font that becomes the skin's default, and make every font bigger or smaller in 5% steps."
+msgstr "اختيار الخط الذي يصبح الخط الافتراضي للواجهة، وتكبير جميع الخطوط أو تصغيرها بخطوات من 5%."
 
 msgctxt "#32188"
 msgid "Save the settings, menus and views of the current skin as a profile."
@@ -4311,4 +4311,72 @@ msgstr "تقييمات ملوّنة"
 msgctxt "#32593"
 msgid "current"
 msgstr "الحالي"
+
+msgctxt "#32594"
+msgid "Font & Size"
+msgstr "الخط والحجم"
+
+msgctxt "#32595"
+msgid "Font: %s"
+msgstr "الخط: %s"
+
+msgctxt "#32596"
+msgid "Increase the size by 5%"
+msgstr "تكبير الحجم بنسبة 5%"
+
+msgctxt "#32597"
+msgid "Decrease the size by 5%"
+msgstr "تصغير الحجم بنسبة 5%"
+
+msgctxt "#32598"
+msgid "Size: %s"
+msgstr "الحجم: %s"
+
+msgctxt "#32599"
+msgid "Skin's own font"
+msgstr "خط الواجهة الأصلي"
+
+msgctxt "#32600"
+msgid "Choose the default font"
+msgstr "اختر الخط الافتراضي"
+
+msgctxt "#32601"
+msgid "Apply and restart Kodi"
+msgstr "تطبيق وإعادة تشغيل Kodi"
+
+msgctxt "#32602"
+msgid "Apply the new font and size now? Kodi will restart."
+msgstr "هل تريد تطبيق الخط والحجم الجديدين الآن؟ سيُعاد تشغيل Kodi."
+
+msgctxt "#32603"
+msgid "Font and size saved - restarting Kodi..."
+msgstr "تم حفظ الخط والحجم، جارٍ إعادة تشغيل Kodi..."
+
+msgctxt "#32604"
+msgid "Larger (+5%)"
+msgstr "أكبر (+5%)"
+
+msgctxt "#32605"
+msgid "Larger (+10%)"
+msgstr "أكبر (+10%)"
+
+msgctxt "#32606"
+msgid "Larger (+15%)"
+msgstr "أكبر (+15%)"
+
+msgctxt "#32607"
+msgid "Larger (+20%)"
+msgstr "أكبر (+20%)"
+
+msgctxt "#32608"
+msgid "Original size"
+msgstr "الحجم الأصلي"
+
+msgctxt "#32609"
+msgid "The current skin has no fonts to choose from."
+msgstr "لا تحتوي الواجهة الحالية على خطوط للاختيار."
+
+msgctxt "#32610"
+msgid "The size is at its limit (-20% to +20%)."
+msgstr "بلغ الحجم حدّه (من -20% إلى +20%)."
 

@@ -60,6 +60,7 @@ ID ranges:
   32494-32509  AF3 New Look (4.12.121)
   32539-32540  AF3 Arabic Section tab (4.12.135)
   32550-32593  AF3 Moonrise Player + Player Style (4.12.136-140)
+  32594-32610  Font & Size: default font + 5% size steps (4.12.151)
 """
 
 STRINGS = {
@@ -1048,7 +1049,7 @@ STRINGS = {
     32184: ('Disc Menu and Normal Player buttons while a Blu-ray ISO plays from a stream; disc links that would not play open as discs.', 'زرّا قائمة القرص والمشغّل العادي أثناء تشغيل ملف Blu-ray ISO مبثوث، وتُفتح روابط الأقراص التي يتعذّر تشغيلها كأقراص.'),
     32185: ('The colour codec, HDR, audio and source badges in the Arctic Fuse 3 player.', 'الشارات الملوّنة للترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3.'),
     32186: ('Show a picture of the video while you skip forward or back, with its size and options.', 'عرض صورة من الفيديو أثناء التقديم أو الترجيع، مع ضبط حجمها وخياراتها.'),
-    32187: ("Make every font of the current skin smaller, or keep the skin's own sizes.", 'تصغير جميع خطوط الواجهة الحالية، أو الإبقاء على أحجامها الأصلية.'),
+    32187: ("Choose the font that becomes the skin's default, and make every font bigger or smaller in 5% steps.", 'اختيار الخط الذي يصبح الخط الافتراضي للواجهة، وتكبير جميع الخطوط أو تصغيرها بخطوات من 5%.'),
     32188: ('Save the settings, menus and views of the current skin as a profile.', 'حفظ إعدادات الواجهة الحالية وقوائمها وطرق عرضها كملف واجهة.'),
     32189: ('Bring back a saved profile of the current skin.', 'استعادة ملف واجهة محفوظ للواجهة الحالية.'),
     32190: ('Classic List View', 'عرض القائمة الكلاسيكية'),
@@ -1377,4 +1378,21 @@ STRINGS = {
     32593: ('current', 'الحالي'),
     32539: ('Arabic Section Tab', 'تبويب القسم العربي'),
     32540: ('Show or hide the Arabic Section hub on the Arctic Fuse 3 home screen (Shahid VIP, Arabic movies and series). Its widgets are kept while it is hidden.', 'إظهار قسم «القسم العربي» في الصفحة الرئيسية لواجهة Arctic Fuse 3 أو إخفاؤه (شاهد VIP والأفلام والمسلسلات العربية). تبقى الودجات محفوظة أثناء إخفائه.'),
+    32594: ('Font & Size', 'الخط والحجم'),
+    32595: ('Font: %s', 'الخط: %s'),
+    32596: ('Increase the size by 5%', 'تكبير الحجم بنسبة 5%'),
+    32597: ('Decrease the size by 5%', 'تصغير الحجم بنسبة 5%'),
+    32598: ('Size: %s', 'الحجم: %s'),
+    32599: ("Skin's own font", 'خط الواجهة الأصلي'),
+    32600: ('Choose the default font', 'اختر الخط الافتراضي'),
+    32601: ('Apply and restart Kodi', 'تطبيق وإعادة تشغيل Kodi'),
+    32602: ('Apply the new font and size now? Kodi will restart.', 'هل تريد تطبيق الخط والحجم الجديدين الآن؟ سيُعاد تشغيل Kodi.'),
+    32603: ('Font and size saved - restarting Kodi...', 'تم حفظ الخط والحجم، جارٍ إعادة تشغيل Kodi...'),
+    32604: ('Larger (+5%)', 'أكبر (+5%)'),
+    32605: ('Larger (+10%)', 'أكبر (+10%)'),
+    32606: ('Larger (+15%)', 'أكبر (+15%)'),
+    32607: ('Larger (+20%)', 'أكبر (+20%)'),
+    32608: ('Original size', 'الحجم الأصلي'),
+    32609: ('The current skin has no fonts to choose from.', 'لا تحتوي الواجهة الحالية على خطوط للاختيار.'),
+    32610: ('The size is at its limit (-20% to +20%).', 'بلغ الحجم حدّه (من -20% إلى +20%).'),
 }

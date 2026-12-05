@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.151",
+   "en": [
+    "Font & Size (Look): choose any font of the skin and make it the default font, and make every font bigger or smaller in 5% steps (from -20% to +20%). Both are applied together with one Kodi restart."
+   ],
+   "ar": [
+    "الخط والحجم (المظهر): اختر أيّ خط من خطوط الواجهة واجعله الخط الافتراضي، وكبّر جميع الخطوط أو صغّرها بخطوات من 5% (من -20% إلى +20%). يُطبَّق الاثنان معًا بإعادة تشغيل واحدة لـ Kodi."
+   ]
+  },
+  {
    "v": "4.12.150",
    "en": [
     "Installation Wizard: it no longer stops at 'Some questions first' with nothing on the screen. It now waits for the new skin to finish building its menus before asking."

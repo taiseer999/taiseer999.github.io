@@ -1,3 +1,22 @@
+v4.12.151  (2026-12-05)
+- Font Size became "Font & Size" (Look group). One menu, changes collected
+  and applied together with one Kodi restart:
+  * Font: every fontset of the active skin is listed (AF3: Inter, الجزيرة,
+    منادي, APPLE, امازون, حسن, تونس, RobotoNotoCondensed) plus "Skin's own
+    font". The chosen set becomes the skin's DEFAULT: font_face.py copies
+    its <include content="Font_Default"> (font files + sizes) into
+    <fontset id="Default"> of every Font.xml, sets that set unicode="true",
+    and sets Kodi's lookandfeel.font to Default. The skin's original include
+    is kept beside it, base64 in one <!--abk-ff:...--> marker, so the edit
+    is stateless and exactly reversible; a skin update gets the choice back
+    from the patch sweep (run EARLY in apply_set, so Search All / YouTube TV
+    fonts pick up the new font_regular in the same pass).
+  * Size: +5% / -5% buttons and "Original size", from -20% to +20% (the
+    larger modes larger/larger10/15/20 are back in font_scale.MODES, so the
+    setup page lists them too). Applied after the font, so the copied sizes
+    are scaled as well and keep their <!--abk-fs:N--> originals.
+  Choice saved in addon_data/.../font_face.json; size in font_scale.json.
+
 v4.12.150  (2026-12-05)
 - Installation Wizard: stuck under the pill "Some questions first" at 0%
   with no question on screen. kodi.log 2026-12-05 (AM9, Kodi 22 RC2): the
