@@ -16,6 +16,7 @@
   بطاقة مجلد      -> تُغلق النافذة وتُفتح قائمة Kodi؛ زر الرجوع منها يعيد فتح هذه الصفحة
   رجوع            -> الصفحة الرئيسية؛ ومن الرئيسية يغادر الإضافة
 """
+import json
 import os
 import time
 import urllib.parse
@@ -24,6 +25,8 @@ from threading import Condition, Lock, Thread
 
 import xbmc
 import xbmcgui
+
+from . import progress, trakt
 
 NAV_IDS = {101: "home", 102: "movies", 103: "series", 104: "search", 105: "sources", 106: "settings"}
 PAGE_NAV = {v: k for k, v in NAV_IDS.items()}
@@ -34,6 +37,7 @@ PLACEHOLDERS = 8  # بطاقات رمادية أثناء تحميل الصف
 BG_DELAY = 0.15  # ثوانٍ بعد آخر حركة قبل أن تتبع الخلفية العنصر المحدد
 PLOT_CHARS = 170
 LOADING = "جارٍ التحميل…"
+CONTINUE_LABEL = "متابعة المشاهدة"
 
 CLOSING_ACTIONS = (xbmcgui.ACTION_STOP, xbmcgui.ACTION_PARENT_DIR, xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK)
 CONTEXT_ACTIONS = (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_RIGHT_CLICK, xbmcgui.ACTION_MOUSE_LONG_CLICK)
@@ -176,8 +180,44 @@ class Data:
             "title": item.get("name") or item.get("title") or "بدون عنوان",
             "year": str(year or ""), "plot": _short_plot(plot), "fullplot": plot,
             "poster": poster, "fanart": item.get("background") or poster,
-            "imdb": "%.1f" % rating if rating else "",
+            "imdb": "%.1f" % rating if rating else "", "imdbid": self.api["imdb_of"](item),
         }
+
+    def entry_card(self, entry, names):
+        """بطاقة متابعة المشاهدة من مدخل (محلي أو Trakt)."""
+        is_ep = entry.get("episode") not in (None, "")
+        pct = float(entry.get("pct") or 0)
+        if entry.get("next"):
+            status = "الحلقة التالية"
+        elif entry.get("position"):
+            status = f"متابعة من {progress.fmt_time(entry['position'])}"
+        else:
+            status = f"متابعة · {pct:.0f}%"
+        origin = names.get(entry.get("src")) or ("Trakt" if entry.get("trakt_pid") else "")
+        plot = entry.get("plot") or ""
+        poster = entry.get("poster") or entry.get("fanart") or self.ctx.icon
+        title = (entry.get("show") if is_ep else entry.get("title")) or entry.get("title") or "بدون عنوان"
+        epline = ""
+        if is_ep:
+            epline = f"الموسم {entry.get('season')}  ·  الحلقة {entry.get('episode')}"
+            if entry.get("title") and entry.get("title") != title:
+                epline += f"  ·  {entry['title']}"
+        return {
+            "type": "title", "cw": "1", "mediatype": "episode" if is_ep else "movie",
+            "title": title, "kind": "  ·  ".join(p for p in (status, origin) if p), "epline": epline,
+            "year": str(entry.get("year") or ""), "plot": _short_plot(plot), "fullplot": plot,
+            "poster": poster, "fanart": entry.get("fanart") or poster, "imdb": "",
+            "pct": "%.1f" % pct if pct and not entry.get("next") else "",
+            "position": str(int(entry.get("position") or 0)), "duration": str(int(entry.get("duration") or 0)),
+            "entry": json.dumps(entry, ensure_ascii=False), "key": progress.entry_key(entry),
+            "pid": entry.get("trakt_pid") or "", "src": entry.get("src") or "",
+        }
+
+    def continue_items(self):
+        if not self.ctx.get_bool("continue_row", True):
+            return []
+        names = {s["key"]: s["name"] for s in self.sources()} if len(self.sources()) > 1 else {}
+        return [self.entry_card(e, names) for e in self.api["continue_entries"](self.ctx)]
 
     def catalog_items(self, row, multi):
         src, cat = row["src"], row["cat"]
@@ -242,8 +282,10 @@ def page_spec(data, page, query="", fast=False):
     multi = len(sources) > 1
     if page in ("home", "movies", "series"):
         kind = {"movies": "movie", "series": "series"}.get(page)
-        picked = _round_robin(data.catalogs(kind, fast), len(ROW_IDS))
-        rows = [_titles_row(src, cat, multi) for src, cat in picked]
+        lead = [{"kind": "continue", "label": CONTINUE_LABEL}] \
+            if page == "home" and ctx.get_bool("continue_row", True) else []
+        picked = _round_robin(data.catalogs(kind, fast), len(ROW_IDS) - len(lead))
+        rows = lead + [_titles_row(src, cat, multi) for src, cat in picked]
         if page == "home":
             return ("ArabLite", "", rows)
         if page == "movies":
@@ -263,12 +305,20 @@ def page_spec(data, page, query="", fast=False):
                   "إنشاء Hub لـ ArabLite في Arctic Fuse 3 أو إزالته."),
             _tile(ctx, "مشغّل TMDb Helper", "movies_s.png", ctx.build_url({"action": "tmdb_player_manage"}), False,
                   "تثبيت مشغّل ArabLite في TMDb Helper أو إزالته."),
+            _tile(ctx, "متابعة المشاهدة (قائمة)", "information_s.png", ctx.build_url({"action": "continue"}), True,
+                  "قائمة متابعة المشاهدة الكاملة؛ تصلح أيضًا كودجت في AF3."),
         ]
         rows = ([_tiles_row("المصادر", src_tiles)] if src_tiles else []) + [_tiles_row("الأدوات", tools)]
         return ("المصادر", "تصفّح كل مصدر كقائمة، وأدوات AF3 وTMDb Helper.", rows)
     if page == "settings":
         version = ctx.addon.getAddonInfo("version")
-        tiles = [
+        tr = trakt.Trakt(ctx)
+        trakt_tile = (_tile(ctx, f"Trakt: {tr.user()}", "tv_s.png", folder=False, action="trakt",
+                            desc="الحساب مرتبط: تُسجَّل مشاهداتك ويظهر تقدمك في «متابعة المشاهدة». اضغط للفصل.")
+                      if tr.connected() else
+                      _tile(ctx, "ربط حساب Trakt", "tv_s.png", folder=False, action="trakt",
+                            desc="سجّل الدخول برمز على trakt.tv/activate لمزامنة المشاهدة والتقدم."))
+        tiles = [trakt_tile, 
             _tile(ctx, "إعدادات الإضافة", "settings_s.png", folder=False, action="open_settings",
                   desc="المصادر الثلاثة وروابط manifest.json والأداء والتشغيل."),
             _tile(ctx, "تحديث المكتبات", "tools_s.png", folder=False, action="clear_cache",
@@ -317,6 +367,8 @@ def load_page(data, page, query="", on_row=None):
         try:
             if row["kind"] == "titles":
                 rows[n] = data.catalog_items(row, multi)
+            elif row["kind"] == "continue":
+                rows[n] = data.continue_items()
             elif row["kind"] == "search":
                 rows[n] = data.search_items(row, multi)
             else:
@@ -564,7 +616,31 @@ class Home(xbmcgui.WindowXML):
 
     def _after_load(self, page):
         if page == "home":
+            Thread(target=self.refresh_continue, daemon=True).start()
             Thread(target=self._preload, daemon=True).start()
+
+    def refresh_continue(self):
+        """صف متابعة المشاهدة يتغير بعد كل تشغيل، فيُبنى من جديد ولا يُؤخذ من مخزن الصفحة."""
+        if self._stopped or self.page != "home" or not self.ctx.get_bool("continue_row", True):
+            return
+        generation = self._generation
+        try:
+            items = self.data.continue_items()
+        except Exception as exc:
+            self.ctx.log(f"continue row error: {exc}", xbmc.LOGWARNING)
+            return
+        if self._stopped or generation != self._generation:
+            return
+        fanart = self._prop_cache.get("home.fanart") or self._fanart_default
+        self._fill_row(0, CONTINUE_LABEL, items, fanart, generation=generation)
+        with _cache_lock:
+            cached = _page_cache.get(_page_key(self.data, "home"))
+            if cached and cached[1]["rows"]:
+                cached[1]["rows"][0] = (CONTINUE_LABEL, items)
+        try:
+            self._wire_rows(focus=False)
+        except Exception:
+            pass
 
     def _preload(self):
         """الأفلام والمسلسلات تُحمَّل في الخلفية أثناء عرض الرئيسية، فيصبح التنقل فوريًا."""
@@ -668,6 +744,13 @@ class Home(xbmcgui.WindowXML):
         props = {k: v for k, v in item.items() if k not in ("poster", "icon")}
         props.setdefault("fanart", fanart)
         listitem.setProperties(props)
+        if item.get("pct"):  # شريط التقدم تحت الملصق (ListItem.PercentPlayed)
+            tag = listitem.getVideoInfoTag()
+            position, duration = float(item.get("position") or 0), float(item.get("duration") or 0)
+            if position and duration:
+                tag.setResumePoint(position, duration)
+            else:
+                tag.setResumePoint(float(item["pct"]), 100.0)
         return listitem
 
     # ---- التشغيل --------------------------------------------------------------------------
@@ -681,61 +764,72 @@ class Home(xbmcgui.WindowXML):
                                           xbmcgui.NOTIFICATION_WARNING, 3000)
         return src
 
-    def _play(self, src, content_type, stream_id, title, art, plot="", show="", season=None, episode=None):
-        """جلب الروابط في هذا المفسّر وتشغيلها فوق النافذة (RunPlugin كان سيبدأ مفسّرًا جديدًا)."""
+    def play_entry(self, entry, resume=None):
+        """تشغيل فوق النافذة: سؤال الاستئناف، جلب الروابط في هذا المفسّر، الاختيار، ثم مراقبة التشغيل
+        في خيط (حفظ الموضع + Trakt + الحلقة التالية)، ويُحدَّث صف متابعة المشاهدة عند التوقف."""
+        if resume is None:
+            if entry.get("next"):
+                resume = 0
+            elif entry.get("position") or entry.get("pct"):
+                resume = self.api["ask_resume"](int(entry.get("position") or 0), float(entry.get("pct") or 0))
+            else:
+                seconds, pct = self.api["saved_resume"](self.ctx, entry)
+                resume = self.api["ask_resume"](seconds, pct)
+            if resume is None:
+                return
         self._busy(True)
         try:
-            streams = self.api["_fetch_streams_for_id"](self.ctx, src, content_type, stream_id, timeout=20)
+            collected = self.api["streams_for_entry"](self.ctx, entry, progress_bg=False)
         except Exception as exc:
             self.ctx.log(f"home play error: {exc}", xbmc.LOGERROR)
-            streams = []
+            collected = []
         finally:
             self._busy(False)
-        if not streams:
+        if not collected:
             xbmcgui.Dialog().notification(self.ctx.addon_name, "لا توجد روابط تشغيل مباشرة متاحة لهذا العمل",
                                           xbmcgui.NOTIFICATION_WARNING, 3500)
             return
-        if len(streams) == 1 and self.ctx.get_bool("autoplay_single", True):
-            chosen = streams[0]
-        else:
-            labels = [self.api["_format_stream_label"](st, idx) for idx, st in enumerate(streams, start=1)]
-            selected = xbmcgui.Dialog().select(f"اختر الجودة ({src['name']})", labels)
-            if selected < 0:
-                return
-            chosen = streams[selected]
-        url = self.api["build_kodi_stream_url"](chosen)
-        if not url:
+        picked = self.api["choose_stream"](self.ctx, collected, f"اختر الرابط — {entry.get('show') or entry.get('title')}")
+        if not picked:
             return
-        li = xbmcgui.ListItem(title, path=url)
-        li.setArt(art)
-        tag = li.getVideoInfoTag()
-        tag.setMediaType("episode" if episode is not None else "movie")
-        tag.setTitle(title)
-        if plot:
-            tag.setPlot(plot)
-        if show:
-            tag.setTvShowTitle(show)
-        if season is not None:
-            tag.setSeason(int(season))
-        if episode is not None:
-            tag.setEpisode(int(episode))
-        subs = [s.get("url") for s in (chosen.get("subtitles") or []) if isinstance(s, dict) and s.get("url")]
-        if subs:
-            li.setSubtitles(subs)
-        xbmc.Player().play(url, li)
+        _, stream, url = picked
+        xbmc.Player().play(url, self.api["make_play_item"](url, stream, entry))
         self._guard_focus()
+        tr = trakt.Trakt(self.ctx)
+        Thread(target=progress.watch, kwargs={
+            "ctx": self.ctx, "entry": entry,
+            "resume_seconds": resume if resume > 0 else 0, "resume_pct": -resume if resume < 0 else 0.0,
+            "trakt": tr if tr.scrobble_enabled() else None, "fetch_json": self.api["fetch_json"],
+            "src": self.ctx.resolve_source(entry["src"]) if entry.get("src") else None,
+            "on_done": self.refresh_continue,
+        }).start()  # ليس daemon: يكمل حفظ الموضع حتى لو أُغلقت النافذة أثناء التشغيل
+
+    def _entry_from_item(self, listitem, **extra):
+        entry = {
+            "src": listitem.getProperty("src"), "stype": listitem.getProperty("stype") or "movie",
+            "id": listitem.getProperty("id"), "show_id": "", "show": "",
+            "imdb": listitem.getProperty("imdbid"), "tmdb": "", "year": listitem.getProperty("year"),
+            "title": listitem.getProperty("title"), "season": "", "episode": "",
+            "poster": listitem.getArt("poster"), "fanart": listitem.getProperty("fanart"),
+            "plot": listitem.getProperty("fullplot"),
+        }
+        entry.update(extra)
+        return entry
 
     def play_title(self, listitem):
+        if listitem.getProperty("cw") == "1":
+            try:
+                return self.play_entry(json.loads(listitem.getProperty("entry")))
+            except ValueError:
+                return
         src = self._source(listitem.getProperty("src"))
         if not src:
             return
-        art = {"poster": listitem.getArt("poster"), "thumb": listitem.getArt("poster"), "fanart": listitem.getProperty("fanart")}
         if listitem.getProperty("mediatype") == "series":
-            return self.pick_episode(src, listitem, art)
-        self._play(src, listitem.getProperty("stype") or "movie", listitem.getProperty("id"),
-                   listitem.getProperty("title"), art, listitem.getProperty("fullplot"))
+            return self.pick_episode(src, listitem)
+        self.play_entry(self._entry_from_item(listitem))
 
-    def pick_episode(self, src, listitem, art):
+    def pick_episode(self, src, listitem):
         """المواسم ثم الحلقات في نوافذ اختيار؛ الرجوع من الحلقات يعيد إلى المواسم."""
         stype, item_id, show = listitem.getProperty("stype") or "series", listitem.getProperty("id"), listitem.getProperty("title")
         q_type, q_id = urllib.parse.quote(stype, safe=""), urllib.parse.quote(item_id, safe="")
@@ -747,7 +841,8 @@ class Home(xbmcgui.WindowXML):
         meta = (data if isinstance(data, dict) else {}).get("meta") or {}
         videos = meta.get("videos") or []
         if not videos:  # بلا حلقات: يُشغَّل كعمل واحد
-            return self._play(src, stype, item_id, show, art, listitem.getProperty("fullplot"))
+            return self.play_entry(self._entry_from_item(listitem))
+        imdb = listitem.getProperty("imdbid") or self.api["imdb_of"](meta, item_id)
         seasons = {}
         for v in videos:
             try:
@@ -756,6 +851,8 @@ class Home(xbmcgui.WindowXML):
                 s_num = 1
             seasons.setdefault(s_num, []).append(v)
         order = sorted(seasons, key=lambda s: (s == 0, s))  # الحلقات الخاصة في الآخر
+        saved = {e.get("id"): e for e in progress.load(self.ctx).values() if e.get("src") == src["key"]}
+        poster = listitem.getArt("poster")
         dialog = xbmcgui.Dialog()
         while True:
             if len(order) == 1:
@@ -779,8 +876,11 @@ class Home(xbmcgui.WindowXML):
                 num = ep_num(v)
                 name = v.get("title") or v.get("name") or f"الحلقة {num}"
                 label = f"{num}. {name}" if num and not str(name).startswith(str(num)) else name
+                mark = saved.get(v["id"])
+                if mark and mark.get("position") and not mark.get("next"):
+                    label += f"  [COLOR FFE6B84C]({progress.fmt_time(mark['position'])})[/COLOR]"
                 li = xbmcgui.ListItem(label, offscreen=True)
-                li.setArt({"thumb": v.get("thumbnail") or art.get("poster", ""), "icon": v.get("thumbnail") or art.get("poster", "")})
+                li.setArt({"thumb": v.get("thumbnail") or poster, "icon": v.get("thumbnail") or poster})
                 li.setLabel2(_short_plot(v.get("overview") or "", 90))
                 items.append(li)
             heading = show if season == 0 or len(order) == 1 else f"{show}  ·  الموسم {season}"
@@ -790,8 +890,11 @@ class Home(xbmcgui.WindowXML):
                     return
                 continue
             v = episodes[pick]
-            return self._play(src, meta.get("type") or stype, v["id"], items[pick].getLabel(), art,
-                              v.get("overview") or meta.get("description") or "", show, season, ep_num(v))
+            name = v.get("title") or v.get("name") or f"الحلقة {ep_num(v)}"
+            return self.play_entry(self._entry_from_item(
+                listitem, stype=meta.get("type") or stype, id=v["id"], show_id=item_id, show=show, imdb=imdb,
+                title=name, season=season, episode=ep_num(v),
+                plot=v.get("overview") or meta.get("description") or ""))
 
     # ---- القوائم والأدوات -----------------------------------------------------------------
     def open_list(self, url):
@@ -816,9 +919,10 @@ class Home(xbmcgui.WindowXML):
         self.ctx.addon.openSettings()  # يعيد بعد إغلاق الحوار
         import xbmcaddon
         self.ctx.addon = xbmcaddon.Addon()  # قراءة القيم الجديدة
+        clear_page_cache()  # المصادر أو صف المتابعة أو Trakt ربما تغيّرت
         if _sources_sig(self.data.sources()) != before:
-            clear_page_cache()
             xbmcgui.Dialog().notification(self.ctx.addon_name, "تم تحديث المصادر", xbmcgui.NOTIFICATION_INFO, 2000)
+        self.show_page(self.page, self.query)
         self._guard_focus()
 
     def clear_cache(self):
@@ -833,7 +937,44 @@ class Home(xbmcgui.WindowXML):
         clear_page_cache()
         xbmcgui.Dialog().notification(self.ctx.addon_name, f"تم مسح الكاش ({removed} ملف)", xbmcgui.NOTIFICATION_INFO, 2500)
 
+    def continue_menu(self, listitem):
+        try:
+            entry = json.loads(listitem.getProperty("entry"))
+        except ValueError:
+            return
+        entries = [("play", "تشغيل"), ("remove", "إزالة من متابعة المشاهدة")]
+        if entry.get("src") and entry.get("show_id"):
+            entries.append(("list", "فتح المواسم كقائمة"))
+        if entry.get("plot"):
+            entries.append(("plot", "الوصف الكامل"))
+        choice = xbmcgui.Dialog().contextmenu([label for _, label in entries])
+        if not isinstance(choice, int) or not 0 <= choice < len(entries):
+            return
+        action = entries[choice][0]
+        if action == "play":
+            return self.play_entry(entry)
+        if action == "remove":
+            progress.remove(self.ctx, listitem.getProperty("key"))
+            trakt.Trakt(self.ctx).remove_playback(listitem.getProperty("pid"))
+            return self.refresh_continue()
+        if action == "plot":
+            return xbmcgui.Dialog().textviewer(listitem.getProperty("title"), entry["plot"])
+        if action == "list":
+            return self.open_list(self.ctx.build_url({
+                "action": "series", "source": entry["src"], "type": entry.get("stype") or "series",
+                "id": entry["show_id"], "title": entry.get("show") or ""}))
+
+    def trakt_toggle(self):
+        tr = trakt.Trakt(self.ctx)
+        changed = tr.revoke() if tr.connected() else tr.authorize()
+        if changed:
+            clear_page_cache()
+            self.show_page("settings")
+        self._guard_focus()
+
     def title_menu(self, listitem):
+        if listitem.getProperty("cw") == "1":
+            return self.continue_menu(listitem)
         series = listitem.getProperty("mediatype") == "series"
         entries = []
         if series:
@@ -885,6 +1026,8 @@ class Home(xbmcgui.WindowXML):
             return self.open_settings()
         if action == "clear_cache":
             return self.clear_cache()
+        if action == "trakt":
+            return self.trakt_toggle()
         if not url:
             return
         if listitem.getProperty("folder") == "true":

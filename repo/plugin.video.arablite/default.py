@@ -186,6 +186,105 @@ def normalize_title(text):
     return re.sub(r"\s+", " ", t)
 
 
+def imdb_of(item, fallback_id=""):
+    for value in (item.get("imdb_id"), item.get("imdbId"), fallback_id or item.get("id")):
+        value = str(value or "")
+        if value.startswith("tt"):
+            return value.split(":")[0]
+    return ""
+
+
+def ask_resume(seconds=0, pct=0.0):
+    """None = إلغاء، 0 = من البداية، وإلا موضع الاستئناف (ثوانٍ أو نسبة سالبة للنسبة المئوية)."""
+    from resources.lib import progress
+
+    if seconds:
+        label = f"استئناف من {progress.fmt_time(seconds)}"
+    elif pct:
+        label = f"استئناف من {pct:.0f}%"
+    else:
+        return 0
+    choice = xbmcgui.Dialog().contextmenu([label, "من البداية"])
+    if choice < 0:
+        return None
+    return 0 if choice == 1 else (seconds or -pct)
+
+
+def choose_stream(ctx, collected, heading):
+    """collected: [(src, stream, url)] -> العنصر المختار أو None."""
+    if not collected:
+        return None
+    if len(collected) == 1 and ctx.get_bool("autoplay_single", True):
+        return collected[0]
+    multi = len({src["key"] for src, _, _ in collected}) > 1
+    labels = [
+        _format_stream_label(st, idx, source_name=src["name"] if multi else "")
+        for idx, (src, st, _) in enumerate(collected, start=1)
+    ]
+    selected = xbmcgui.Dialog().select(heading, labels)
+    return collected[selected] if selected >= 0 else None
+
+
+def make_play_item(url, stream, entry=None):
+    li = xbmcgui.ListItem(path=url)
+    subs = [
+        sub.get("url")
+        for sub in (stream.get("subtitles") or [])
+        if isinstance(sub, dict) and sub.get("url")
+    ]
+    if subs:
+        li.setSubtitles(subs)
+    if entry:
+        art = {k: entry[k] for k in ("poster", "fanart") if entry.get(k)}
+        if entry.get("poster"):
+            art["thumb"] = entry["poster"]
+        li.setArt(art)
+        tag = li.getVideoInfoTag()
+        is_ep = entry.get("episode") not in (None, "")
+        tag.setMediaType("episode" if is_ep else "movie")
+        tag.setTitle(entry.get("title") or "")
+        if entry.get("show"):
+            tag.setTvShowTitle(entry["show"])
+        if is_ep:
+            tag.setSeason(int(entry.get("season") or 0))
+            tag.setEpisode(int(entry["episode"]))
+        if entry.get("plot"):
+            tag.setPlot(entry["plot"])
+        if entry.get("imdb"):
+            tag.setUniqueIDs({"imdb": entry["imdb"]}, "imdb")
+    return li
+
+
+def track_playback(ctx, entry, src=None, resume=0):
+    """يبقى حتى ينتهي التشغيل: استئناف + حفظ الموضع + Trakt. resume سالب = نسبة مئوية."""
+    from resources.lib import progress, trakt
+
+    tr = trakt.Trakt(ctx)
+    progress.watch(
+        ctx, entry,
+        resume_seconds=resume if resume > 0 else 0,
+        resume_pct=-resume if resume < 0 else 0.0,
+        trakt=tr if tr.scrobble_enabled() else None,
+        fetch_json=fetch_json, src=src,
+    )
+
+
+def saved_resume(ctx, entry):
+    """(ثوانٍ، نسبة) للاستئناف: محليًا لنفس البث، وإلا من Trakt بنفس معرّف IMDb."""
+    from resources.lib import progress, trakt
+
+    seconds = progress.find_resume(ctx, entry.get("src", ""), entry.get("id", ""))
+    if seconds:
+        return seconds, 0.0
+    imdb = entry.get("imdb") or ""
+    if imdb.startswith("tt"):
+        for e in trakt.Trakt(ctx).playback():
+            if e.get("imdb") == imdb and str(e.get("season") or "") == str(entry.get("season") or "") \
+                    and str(e.get("episode") or "") == str(entry.get("episode") or ""):
+                return 0, float(e.get("pct") or 0)
+    return 0, 0.0
+
+
 def apply_default_art(ctx, li):
     art = {}
     if os.path.exists(ctx.icon):
@@ -337,6 +436,13 @@ def _home_api():
         "build_kodi_stream_url": build_kodi_stream_url,
         "_format_stream_label": _format_stream_label,
         "_fetch_streams_for_id": _fetch_streams_for_id,
+        "streams_for_entry": streams_for_entry,
+        "choose_stream": choose_stream,
+        "make_play_item": make_play_item,
+        "saved_resume": saved_resume,
+        "ask_resume": ask_resume,
+        "continue_entries": continue_entries,
+        "imdb_of": imdb_of,
     }
 
 
@@ -377,6 +483,10 @@ def list_root(ctx, classic=False):
         xbmcplugin.endOfDirectory(ctx.handle, succeeded=True, cacheToDisc=False)
         return
 
+    li_cw = xbmcgui.ListItem(label="[B]متابعة المشاهدة[/B]")
+    apply_default_art(ctx, li_cw)
+    xbmcplugin.addDirectoryItem(ctx.handle, ctx.build_url({"action": "continue"}), li_cw, isFolder=True)
+
     for src in sources:
         li = xbmcgui.ListItem(label=f"[B]{src['name']}[/B]")
         apply_default_art(ctx, li)
@@ -403,6 +513,18 @@ def list_root(ctx, classic=False):
     xbmcplugin.addDirectoryItem(
         ctx.handle, ctx.build_url({"action": "tmdb_player_manage"}), li_tmdb, isFolder=False
     )
+
+    from resources.lib import trakt
+
+    tr = trakt.Trakt(ctx)
+    if tr.connected():
+        li_trakt = xbmcgui.ListItem(label=f"[COLOR FFE6B84C][B]Trakt: {tr.user()} (فصل الحساب)[/B][/COLOR]")
+        trakt_action = "trakt_revoke"
+    else:
+        li_trakt = xbmcgui.ListItem(label="[COLOR FFE6B84C][B]ربط حساب Trakt[/B][/COLOR]")
+        trakt_action = "trakt_auth"
+    apply_default_art(ctx, li_trakt)
+    xbmcplugin.addDirectoryItem(ctx.handle, ctx.build_url({"action": trakt_action}), li_trakt, isFolder=False)
 
     li_refresh = xbmcgui.ListItem(label="تحديث المكتبات (مسح الكاش)")
     apply_default_art(ctx, li_refresh)
@@ -514,6 +636,8 @@ def add_meta_items(ctx, entries, default_type, show_source_tag=False):
                     "type": item_type,
                     "id": item_id,
                     "title": title,
+                    "imdb": imdb_of(item),
+                    "year": str(parse_year(item.get("releaseInfo") or item.get("year")) or ""),
                 }
             )
             xbmcplugin.addDirectoryItem(ctx.handle, url, li, isFolder=False)
@@ -656,8 +780,9 @@ def search_library(ctx, source_ref="all", query="", media_type=""):
     xbmcplugin.endOfDirectory(ctx.handle, succeeded=True, cacheToDisc=False)
 
 
-def render_episodes(ctx, src, meta, episodes, season_num):
+def render_episodes(ctx, src, meta, episodes, season_num, show_id=""):
     show_title = meta.get("name") or ""
+    show_imdb = imdb_of(meta, show_id)
     show_poster = meta.get("poster") or ""
     show_fanart = meta.get("background") or show_poster
     show_logo = meta.get("logo") or ""
@@ -718,6 +843,11 @@ def render_episodes(ctx, src, meta, episodes, season_num):
                 "type": meta_type,
                 "id": ep_id,
                 "title": label,
+                "show": show_id or meta.get("id") or "",
+                "show_title": show_title,
+                "season": str(season_num),
+                "episode": str(ep_num),
+                "imdb": show_imdb,
             }
         )
         xbmcplugin.addDirectoryItem(ctx.handle, url, li, isFolder=False)
@@ -749,6 +879,7 @@ def list_series(ctx, source_ref, content_type, item_id, selected_season=None):
                 "type": content_type,
                 "id": item_id,
                 "title": title,
+                "imdb": imdb_of(meta, item_id),
             }
         )
         xbmcplugin.addDirectoryItem(ctx.handle, url, li, isFolder=False)
@@ -765,12 +896,12 @@ def list_series(ctx, source_ref, content_type, item_id, selected_season=None):
 
     if selected_season is not None:
         s_key = int(selected_season)
-        render_episodes(ctx, src, meta, seasons.get(s_key, []), s_key)
+        render_episodes(ctx, src, meta, seasons.get(s_key, []), s_key, item_id)
         return
 
     if len(seasons) == 1 and ctx.get_bool("skip_single_season", True):
         only_season = next(iter(seasons.keys()))
-        render_episodes(ctx, src, meta, seasons[only_season], only_season)
+        render_episodes(ctx, src, meta, seasons[only_season], only_season, item_id)
         return
 
     xbmcplugin.setContent(ctx.handle, "seasons")
@@ -835,12 +966,37 @@ def _finish_resolve(ctx, succeeded, play_item=None, final_url=""):
         xbmc.Player().play(final_url, play_item or xbmcgui.ListItem(path=final_url))
 
 
-def play_stream(ctx, source_ref, content_type, item_id):
+def _listitem_entry(ctx, src, content_type, item_id, params):
+    """مدخل متابعة المشاهدة من معاملات الرابط والعنصر المحدد في قائمة Kodi."""
+    info = xbmc.getInfoLabel
+    season, episode = params.get("season", ""), params.get("episode", "")
+    poster = info("ListItem.Art(poster)") or info("ListItem.Art(tvshow.poster)") or info("ListItem.Art(thumb)")
+    return {
+        "src": src["key"], "stype": content_type, "id": item_id,
+        "show_id": params.get("show", "") if episode else "",
+        "show": params.get("show_title", "") or (info("ListItem.TVShowTitle") if episode else ""),
+        "imdb": params.get("imdb", ""), "tmdb": "", "year": params.get("year", ""),
+        "title": params.get("title", "") or info("ListItem.Title"),
+        "season": int(season) if season.isdigit() else "",
+        "episode": int(episode) if episode.isdigit() else "",
+        "poster": poster, "fanart": info("ListItem.Art(fanart)"), "plot": info("ListItem.Plot"),
+    }
+
+
+def play_stream(ctx, source_ref, content_type, item_id, params=None):
+    params = params or {}
     src = ctx.resolve_source(source_ref)
     if not src:
         xbmcgui.Dialog().notification(
             ctx.addon_name, "تعذر تحديد مصدر التشغيل", xbmcgui.NOTIFICATION_ERROR, 3000
         )
+        _finish_resolve(ctx, False)
+        return
+
+    entry = _listitem_entry(ctx, src, content_type, item_id, params)
+    seconds, pct = saved_resume(ctx, entry)
+    resume = ask_resume(seconds, pct)
+    if resume is None:
         _finish_resolve(ctx, False)
         return
 
@@ -882,16 +1038,8 @@ def play_stream(ctx, source_ref, content_type, item_id):
         _finish_resolve(ctx, False)
         return
 
-    play_item = xbmcgui.ListItem(path=final_url)
-    subs = [
-        sub.get("url")
-        for sub in (chosen.get("subtitles") or [])
-        if isinstance(sub, dict) and sub.get("url")
-    ]
-    if subs:
-        play_item.setSubtitles(subs)
-
-    _finish_resolve(ctx, True, play_item, final_url)
+    _finish_resolve(ctx, True, make_play_item(final_url, chosen, entry), final_url)
+    track_playback(ctx, entry, src, resume)
 
 
 def _fetch_streams_for_id(ctx, src, content_type, stream_id, timeout=12):
@@ -1032,10 +1180,97 @@ def _fallback_search_streams(
     return found
 
 
-def tmdb_play(ctx, params):
-    """تشغيل مباشر من TMDb Helper عبر البحث في جميع المصادر المفعّلة (Aradeb + Tarboosh)."""
+def find_streams_all(ctx, content_type, imdb_id="", tmdb_id="", title="", target_year=None,
+                     season="", episode="", label_hint="", progress_bg=True):
+    """روابط من كل المصادر المفعّلة: بمعرّف IMDb/TMDB مباشرة، ثم بالبحث بالاسم. -> [(src, stream, url)]"""
     sources = ctx.get_sources()
     if not sources:
+        return []
+    season, episode = str(season or ""), str(episode or "")
+    direct_ids = []
+    if content_type == "series":
+        if not (season and episode):
+            return []
+        if imdb_id:
+            direct_ids.append(f"{imdb_id}:{season}:{episode}")
+        if tmdb_id:
+            direct_ids.append(f"tmdb:{tmdb_id}:{season}:{episode}")
+    else:
+        if imdb_id:
+            direct_ids.append(imdb_id)
+        if tmdb_id:
+            direct_ids.append(f"tmdb:{tmdb_id}")
+
+    bg = None
+    if progress_bg:
+        bg = xbmcgui.DialogProgressBG()
+        bg.create(ctx.addon_name, f"جاري البحث عن الروابط: {label_hint or title or imdb_id}")
+
+    def _collect_from_source(src):
+        src_streams = []
+        tried = set()
+        # المرحلة 1: استعلام مباشر بالمعرّفات (IMDb / TMDB)
+        for cid in direct_ids:
+            tried.add(cid)
+            res = _fetch_streams_for_id(ctx, src, content_type, cid, timeout=12)
+            if res:
+                src_streams.extend(res)
+        # المرحلة 2: البحث الاحتياطي بالاسم داخل كتالوج المصدر إذا لم تنجح المعرّفات المباشرة
+        if not src_streams and title:
+            res = _fallback_search_streams(
+                ctx, src, content_type, title, target_year, tmdb_id, imdb_id, season, episode, tried
+            )
+            if res:
+                src_streams.extend(res)
+        return src, src_streams
+
+    collected, seen_urls = [], set()
+    try:
+        with ThreadPoolExecutor(max_workers=min(4, len(sources))) as pool:
+            futures = [pool.submit(_collect_from_source, src) for src in sources]
+            for fut in futures:
+                try:
+                    src, src_streams = fut.result()
+                except Exception as exc:
+                    ctx.log(f"find_streams_all worker error: {exc}", xbmc.LOGWARNING)
+                    continue
+                for st in src_streams:
+                    f_url = build_kodi_stream_url(st)
+                    if not f_url or f_url in seen_urls:
+                        continue
+                    seen_urls.add(f_url)
+                    collected.append((src, st, f_url))
+    finally:
+        if bg:
+            bg.close()
+    return collected
+
+
+def streams_for_entry(ctx, entry, progress_bg=True):
+    """روابط مدخل متابعة المشاهدة: من مصدره مباشرة، أو بالبحث في كل المصادر (Trakt / TMDb Helper)."""
+    src = ctx.resolve_source(entry.get("src", "")) if entry.get("src") else None
+    if src:
+        streams = _fetch_streams_for_id(ctx, src, entry.get("stype") or "movie", entry.get("id", ""), timeout=20)
+        if streams:
+            return [(src, st, build_kodi_stream_url(st)) for st in streams]
+    is_series = entry.get("episode") not in (None, "")
+    return find_streams_all(
+        ctx,
+        "series" if is_series else "movie",
+        imdb_id=entry.get("imdb", ""),
+        tmdb_id=entry.get("tmdb", ""),
+        title=(entry.get("show") if is_series else entry.get("title")) or "",
+        target_year=parse_year(entry.get("year")),
+        season=entry.get("season", ""),
+        episode=entry.get("episode", ""),
+        label_hint=entry.get("show") or entry.get("title") or "",
+        progress_bg=progress_bg,
+    )
+
+
+def tmdb_play(ctx, params):
+    """تشغيل مباشر من TMDb Helper عبر البحث في جميع المصادر المفعّلة."""
+    if not ctx.get_sources():
         xbmcgui.Dialog().notification(
             ctx.addon_name,
             "لا توجد مصادر مفعّلة في ArabLite",
@@ -1054,77 +1289,39 @@ def tmdb_play(ctx, params):
     season = clean_param(params.get("season", ""))
     episode = clean_param(params.get("episode", ""))
     title = clean_param(params.get("title", ""))
-    target_year = parse_year(clean_param(params.get("year", "")))
+    year = clean_param(params.get("year", ""))
+    if content_type == "series" and not (season and episode):
+        _finish_resolve(ctx, False)
+        return
 
-    direct_ids = []
-    if content_type == "series":
-        if not (season and episode):
-            _finish_resolve(ctx, False)
-            return
-        if imdb_id:
-            direct_ids.append(f"{imdb_id}:{season}:{episode}")
-        if tmdb_id:
-            direct_ids.append(f"tmdb:{tmdb_id}:{season}:{episode}")
-    else:
-        if imdb_id:
-            direct_ids.append(imdb_id)
-        if tmdb_id:
-            direct_ids.append(f"tmdb:{tmdb_id}")
+    from resources.lib import trakt
 
-    bg = xbmcgui.DialogProgressBG()
+    info = xbmc.getInfoLabel
+    poster, fanart = info("ListItem.Art(poster)") or info("ListItem.Art(tvshow.poster)"), info("ListItem.Art(fanart)")
+    if not poster:
+        poster, fanart = trakt.metahub_art(imdb_id)
+    is_series = content_type == "series"
+    show_key = imdb_id or (f"tmdb:{tmdb_id}" if tmdb_id else title)
+    entry = {
+        "src": "", "stype": content_type,
+        "id": f"{show_key}:{season}:{episode}" if is_series else show_key,
+        "show_id": show_key if is_series else "", "show": title if is_series else "",
+        "imdb": imdb_id, "tmdb": tmdb_id, "year": year,
+        "title": (info("ListItem.Title") or f"الحلقة {episode}") if is_series else title,
+        "season": int(season) if is_series and season.isdigit() else "",
+        "episode": int(episode) if is_series and episode.isdigit() else "",
+        "poster": poster, "fanart": fanart, "plot": info("ListItem.Plot"),
+    }
+    seconds, pct = saved_resume(ctx, entry)
+    resume = ask_resume(seconds, pct)
+    if resume is None:
+        _finish_resolve(ctx, False)
+        return
+
     label_hint = title or (f"TMDB {tmdb_id}" if tmdb_id else imdb_id)
-    bg.create(ctx.addon_name, f"جاري البحث عن الروابط: {label_hint}")
-
-    collected = []
-    seen_urls = set()
-
-    def _collect_from_source(src):
-        src_streams = []
-        tried = set()
-        # المرحلة 1: استعلام مباشر بالمعرّفات (IMDb / TMDB)
-        for cid in direct_ids:
-            tried.add(cid)
-            res = _fetch_streams_for_id(ctx, src, content_type, cid, timeout=12)
-            if res:
-                src_streams.extend(res)
-
-        # المرحلة 2: البحث الاحتياطي بالاسم داخل كتالوج المصدر إذا لم تنجح المعرّفات المباشرة
-        if not src_streams and title:
-            res = _fallback_search_streams(
-                ctx,
-                src,
-                content_type,
-                title,
-                target_year,
-                tmdb_id,
-                imdb_id,
-                season,
-                episode,
-                tried,
-            )
-            if res:
-                src_streams.extend(res)
-
-        return src, src_streams
-
-    try:
-        with ThreadPoolExecutor(max_workers=min(4, len(sources))) as pool:
-            futures = [pool.submit(_collect_from_source, src) for src in sources]
-            for fut in futures:
-                try:
-                    src, src_streams = fut.result()
-                except Exception as exc:
-                    ctx.log(f"tmdb_play worker error: {exc}", xbmc.LOGWARNING)
-                    continue
-                for st in src_streams:
-                    f_url = build_kodi_stream_url(st)
-                    if not f_url or f_url in seen_urls:
-                        continue
-                    seen_urls.add(f_url)
-                    collected.append((src, st, f_url))
-    finally:
-        bg.close()
-
+    collected = find_streams_all(
+        ctx, content_type, imdb_id, tmdb_id, title, parse_year(year), season, episode, label_hint
+    )
     if not collected:
         ctx.log(
             f"tmdb_play found 0 streams for {content_type} tmdb={tmdb_id} imdb={imdb_id} "
@@ -1140,31 +1337,92 @@ def tmdb_play(ctx, params):
         _finish_resolve(ctx, False)
         return
 
-    if len(collected) == 1 and ctx.get_bool("autoplay_single", True):
-        chosen_src, chosen_stream, final_url = collected[0]
-    else:
-        labels = [
-            _format_stream_label(st, idx, source_name=src["name"])
-            for idx, (src, st, _) in enumerate(collected, start=1)
-        ]
-        heading = f"اختر الرابط — {title}" if title else f"اختر الرابط ({ctx.addon_name})"
-        selected = xbmcgui.Dialog().select(heading, labels)
-        if selected < 0:
-            _finish_resolve(ctx, False)
-            return
-        chosen_src, chosen_stream, final_url = collected[selected]
-
+    heading = f"اختر الرابط — {title}" if title else f"اختر الرابط ({ctx.addon_name})"
+    picked = choose_stream(ctx, collected, heading)
+    if not picked:
+        _finish_resolve(ctx, False)
+        return
+    chosen_src, chosen_stream, final_url = picked
     ctx.log(f"tmdb_play resolved via [{chosen_src['name']}] for {label_hint}")
-    play_item = xbmcgui.ListItem(path=final_url)
-    subs = [
-        sub.get("url")
-        for sub in (chosen_stream.get("subtitles") or [])
-        if isinstance(sub, dict) and sub.get("url")
-    ]
-    if subs:
-        play_item.setSubtitles(subs)
+    _finish_resolve(ctx, True, make_play_item(final_url, chosen_stream, entry), final_url)
+    track_playback(ctx, entry, None, resume)
 
-    _finish_resolve(ctx, True, play_item, final_url)
+
+# ---- متابعة المشاهدة و Trakt (القائمة الكلاسيكية و ودجت AF3) ------------------------------
+def _entry_label(entry):
+    from resources.lib import progress
+
+    if entry.get("episode") not in (None, ""):
+        name = f"{entry.get('show') or ''} — S{int(entry.get('season') or 0):02d}E{int(entry['episode']):02d}"
+    else:
+        name = entry.get("title") or ""
+    if entry.get("next"):
+        status = "الحلقة التالية"
+    elif entry.get("position"):
+        status = f"{progress.fmt_time(entry['position'])} ({entry.get('pct', 0):.0f}%)"
+    else:
+        status = f"{float(entry.get('pct') or 0):.0f}%"
+    origin = "Trakt" if entry.get("trakt_pid") and not entry.get("src") else ""
+    return name, " · ".join(p for p in (status, origin) if p)
+
+
+def continue_entries(ctx):
+    from resources.lib import progress, trakt
+
+    return progress.merged(ctx, trakt.Trakt(ctx).playback())
+
+
+def list_continue(ctx):
+    from resources.lib import progress
+
+    xbmcplugin.setContent(ctx.handle, "videos")
+    for entry in continue_entries(ctx):
+        name, status = _entry_label(entry)
+        li = xbmcgui.ListItem(label=name)
+        li.setLabel2(status)
+        art = {"poster": entry.get("poster", ""), "thumb": entry.get("poster", ""), "fanart": entry.get("fanart", "")}
+        li.setArt({k: v for k, v in art.items() if v})
+        tag = li.getVideoInfoTag()
+        is_ep = entry.get("episode") not in (None, "")
+        tag.setMediaType("episode" if is_ep else "movie")
+        tag.setTitle(name)
+        tag.setPlot(f"[COLOR FFE6B84C]{status}[/COLOR]\n{entry.get('plot') or ''}".strip())
+        li.setProperty("IsPlayable", "true")
+        payload = json.dumps(entry, ensure_ascii=False)
+        remove_url = ctx.build_url({"action": "cw_remove", "key": progress.entry_key(entry), "pid": entry.get("trakt_pid", "")})
+        li.addContextMenuItems([("إزالة من متابعة المشاهدة", f"RunPlugin({remove_url})")])
+        xbmcplugin.addDirectoryItem(ctx.handle, ctx.build_url({"action": "cw_play", "entry": payload}), li, isFolder=False)
+    xbmcplugin.endOfDirectory(ctx.handle, cacheToDisc=False)
+
+
+def cw_play(ctx, params):
+    try:
+        entry = json.loads(params.get("entry") or "{}")
+    except ValueError:
+        entry = {}
+    if not entry:
+        _finish_resolve(ctx, False)
+        return
+    resume = 0 if entry.get("next") else ask_resume(int(entry.get("position") or 0), float(entry.get("pct") or 0))
+    if resume is None:
+        _finish_resolve(ctx, False)
+        return
+    picked = choose_stream(ctx, streams_for_entry(ctx, entry), f"اختر الرابط — {entry.get('show') or entry.get('title')}")
+    if not picked:
+        xbmcgui.Dialog().notification(ctx.addon_name, "لم يتم العثور على روابط", xbmcgui.NOTIFICATION_WARNING, 3500)
+        _finish_resolve(ctx, False)
+        return
+    src, stream, url = picked
+    _finish_resolve(ctx, True, make_play_item(url, stream, entry), url)
+    track_playback(ctx, entry, ctx.resolve_source(entry.get("src", "")) if entry.get("src") else None, resume)
+
+
+def cw_remove(ctx, params):
+    from resources.lib import progress, trakt
+
+    progress.remove(ctx, params.get("key", ""))
+    trakt.Trakt(ctx).remove_playback(params.get("pid", ""))
+    xbmc.executebuiltin("Container.Refresh")
 
 
 def router():
@@ -1206,7 +1464,24 @@ def router():
             params.get("source", ""),
             params.get("type", "movie"),
             params.get("id", ""),
+            params,
         )
+    elif action == "continue":
+        list_continue(ctx)
+    elif action == "cw_play":
+        cw_play(ctx, params)
+    elif action == "cw_remove":
+        cw_remove(ctx, params)
+    elif action == "trakt_auth":
+        from resources.lib import trakt
+
+        if trakt.Trakt(ctx).authorize():
+            xbmc.executebuiltin("Container.Refresh")
+    elif action == "trakt_revoke":
+        from resources.lib import trakt
+
+        if trakt.Trakt(ctx).revoke():
+            xbmc.executebuiltin("Container.Refresh")
     elif action == "tmdb_play":
         tmdb_play(ctx, params)
     elif action == "tmdb_player_manage":

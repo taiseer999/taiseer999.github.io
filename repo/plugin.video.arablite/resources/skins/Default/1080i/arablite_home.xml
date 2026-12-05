@@ -481,6 +481,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
 	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
@@ -530,6 +532,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
 	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(301)</visible></control>
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
@@ -587,6 +591,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
 	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
@@ -636,6 +642,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
 	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(302)</visible></control>
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
@@ -693,6 +701,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
 	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
@@ -742,6 +752,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
 	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(303)</visible></control>
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
@@ -799,6 +811,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
 	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
@@ -848,6 +862,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
 	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(304)</visible></control>
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
@@ -905,6 +921,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
 	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
@@ -954,6 +972,8 @@
 		</control>
 		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
 	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<!-- ArabLite: watch progress (resume point set by home.py) -->
+		<control type="progress"><left>14</left><top>288</top><width>172</width><height>8</height><info>ListItem.PercentPlayed</info><texturebg border="3" colordiffuse="B3000000">bp_r4.png</texturebg><lefttexture>-</lefttexture><midtexture border="3" colordiffuse="FFE6B84C">bp_r4.png</midtexture><righttexture>-</righttexture><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
 	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(305)</visible></control>
 		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>

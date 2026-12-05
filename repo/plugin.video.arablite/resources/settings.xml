@@ -19,6 +19,21 @@
 
     <category label="الواجهة">
         <setting id="home_enabled" type="bool" label="الواجهة الرئيسية الجديدة (صفوف الملصقات)" default="true"/>
+        <setting id="continue_row" type="bool" label="صف «متابعة المشاهدة» في الرئيسية" default="true"/>
+    </category>
+
+    <category label="Trakt">
+        <setting id="trakt_user" type="text" label="الحساب المرتبط" default="" enable="false"/>
+        <setting type="action" label="ربط حساب Trakt" action="RunPlugin(plugin://plugin.video.arablite/?action=trakt_auth)" option="close"/>
+        <setting type="action" label="فصل حساب Trakt" action="RunPlugin(plugin://plugin.video.arablite/?action=trakt_revoke)" option="close"/>
+        <setting id="trakt_scrobble" type="bool" label="تسجيل المشاهدة في Trakt" default="true"/>
+        <setting id="trakt_continue" type="bool" label="إظهار تقدم Trakt في «متابعة المشاهدة»" default="true"/>
+        <setting type="lsep" label="تطبيق Trakt API (من trakt.tv/oauth/applications)"/>
+        <setting id="trakt_client_id" type="text" label="Client ID" default=""/>
+        <setting id="trakt_client_secret" type="text" label="Client Secret" default="" option="hidden"/>
+        <setting id="trakt_token" type="text" label="token" default="" visible="false"/>
+        <setting id="trakt_refresh" type="text" label="refresh" default="" visible="false"/>
+        <setting id="trakt_expires" type="text" label="expires" default="" visible="false"/>
     </category>
 
     <category label="الأداء والتشغيل">
