@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.142",
+   "en": [
+    "Moonrise Player: updated to the latest Moonrise - lighter, full Dolby names, release date beside the title."
+   ],
+   "ar": [
+    "مشغّل مونرايز: حُدّث إلى أحدث إصدار من مونرايز؛ أخفّ، وأسماء Dolby كاملة، وتاريخ الإصدار بجانب العنوان."
+   ]
+  },
+  {
    "v": "4.12.141",
    "en": [
     "Moonrise Player: full width again, every rating keeps its number, shorter Sleep button label."

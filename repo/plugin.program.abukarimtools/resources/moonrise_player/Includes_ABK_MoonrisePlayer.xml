@@ -32,60 +32,13 @@
 <expression name="ABK_MR_MROSD_P1_hdr">String.IsEqual(Skin.String(abk.mr.osdpill.1),hdr)</expression>
 <expression name="ABK_MR_MROSD_P1_audio">String.IsEqual(Skin.String(abk.mr.osdpill.1),audio)</expression>
 <expression name="ABK_MR_MROSD_P1_atmos">String.IsEqual(Skin.String(abk.mr.osdpill.1),atmos)</expression>
-<expression name="ABK_MR_MROSD_SegAtmos">String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)</expression>
 <expression name="ABK_MR_MROSD_P1_episode">String.IsEqual(Skin.String(abk.mr.osdpill.1),episode)</expression>
-<expression name="ABK_MR_MROSD_SegEpNum">VideoPlayer.Content(episodes) + [!String.IsEmpty(VideoPlayer.Season) | !String.IsEmpty(VideoPlayer.Episode)]</expression>
 <expression name="ABK_MR_MROSD_P1_eptitle">String.IsEqual(Skin.String(abk.mr.osdpill.1),eptitle)</expression>
 <expression name="ABK_MR_MROSD_P1_artist">String.IsEqual(Skin.String(abk.mr.osdpill.1),artist)</expression>
 <expression name="ABK_MR_MROSD_P1_album">String.IsEqual(Skin.String(abk.mr.osdpill.1),album)</expression>
 <expression name="ABK_MR_MROSD_P1_age">String.IsEqual(Skin.String(abk.mr.osdpill.1),age)</expression>
-<expression name="ABK_MR_MROSD_SegFilm">!VideoPlayer.Content(episodes) + !VideoPlayer.Content(musicvideos)</expression>
 <expression name="ABK_MR_MROSD_P1_year">String.IsEqual(Skin.String(abk.mr.osdpill.1),year)</expression>
 <expression name="ABK_MR_MROSD_P1_rating">String.IsEqual(Skin.String(abk.mr.osdpill.1),rating)</expression>
-<expression name="ABK_MR_MROSD_SegStar">$EXP[ABK_MR_MROSD_HasRating] + !$EXP[ABK_MR_VidInfo_RatingsRow]</expression>
-<expression name="ABK_MR_MROSD_HasRating">!VideoPlayer.Content(episodes) + !VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Rating) + !String.IsEqual(VideoPlayer.Rating,0.0) + !String.IsEqual(VideoPlayer.Rating,0)</expression>
-<expression name="ABK_MR_VidInfo_RatingsRow">$EXP[ABK_MR_VidInfo_RatingsLine1] | $EXP[ABK_MR_VidInfo_RatingsLine2]</expression>
-<expression name="ABK_MR_VidInfo_RatingsLine1">$EXP[ABK_MR_VidInfo_Has_kodi] | $EXP[ABK_MR_VidInfo_Has_kodiown] | $EXP[ABK_MR_VidInfo_Has_imdb] | $EXP[ABK_MR_VidInfo_Has_top250] | $EXP[ABK_MR_VidInfo_Has_tmdb] | $EXP[ABK_MR_VidInfo_Has_metacritic] | $EXP[ABK_MR_VidInfo_Has_rottentomatoes] | $EXP[ABK_MR_VidInfo_Has_popcorn]</expression>
-<expression name="ABK_MR_VidInfo_Has_kodi">!Skin.HasSetting(abk.mr.rating.hide.tmdb) + $EXP[ABK_MR_VidInfo_RatingsOn] + ![$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_rating))] + ![$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.tmdb_rating))] + ![$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(tmdb_rating))] + !Skin.HasSetting(abk.mr.rating.show.kodi) + !$EXP[ABK_MR_VidInfo_TmdbPending] + $EXP[ABK_MR_VidInfo_KodiHasValue]</expression>
-<expression name="ABK_MR_VidInfo_RatingsOn">!Skin.HasSetting(abk.mr.info.hide.ratings) + [[$EXP[ABK_MR_VidInfo_RHero] + !Skin.HasSetting(abk.mr.home.hideratings) + [String.IsEqual(Container(9101).ListItem.DBType,movie) | String.IsEqual(Container(9101).ListItem.DBType,tvshow)]] | [$EXP[ABK_MR_VidInfo_ROSD] + !Skin.HasSetting(abk.mr.osd.hideratings) + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + !$EXP[ABK_MR_MROSD_IsPVR]] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidInfo_HasTmdb]]]</expression>
-<expression name="ABK_MR_VidInfo_RHero">Window.IsActive(home) + !Window.IsActive(movieinformation) + !$EXP[ABK_MR_VidInfo_ROSD] + !$EXP[ABK_MR_Home_CardHero]</expression>
-<expression name="ABK_MR_VidInfo_ROSD">Window.IsActive(videoosd) | Window.IsActive(fullscreeninfo)</expression>
-<expression name="ABK_MR_Home_CardHero">[Control.HasFocus(9120) | Control.HasFocus(9140)] + !String.IsEmpty(ListItem.Label) + !$EXP[ABK_MR_Home_IsMoreItem]</expression>
-<expression name="ABK_MR_Home_IsMoreItem">ListItem.IsFolder + String.IsEmpty(ListItem.DBID)</expression>
-<expression name="ABK_MR_VidInfo_HasTmdb">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)</expression>
-<expression name="ABK_MR_VidInfo_RatingsCurrent">$EXP[ABK_MR_VidInfo_RatingsFresh] | [$EXP[ABK_MR_VidInfo_RatingsOn] + !$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + !String.IsEmpty(ListItem.UniqueID(tmdb)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_id)) + $EXP[ABK_MR_VidInfo_Online] + !String.IsEqual(Window(Home).Property(abk.mr.tmdb.timeout),ListItem.UniqueID(tmdb))]</expression>
-<expression name="ABK_MR_VidInfo_RatingsFresh">$EXP[ABK_MR_VidInfo_RatingsOn] + [[$EXP[ABK_MR_VidInfo_RHero] + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.tmdb_id),Container(9101).ListItem.UniqueID(tmdb)) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.title),Container(9101).ListItem.Title)]] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.tmdb_id),ListItem.UniqueID(tmdb)) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.title),ListItem.Title)]]]</expression>
-<expression name="ABK_MR_VidInfo_Online">System.InternetState</expression>
-<expression name="ABK_MR_VidInfo_RHeroList">$EXP[ABK_MR_VidInfo_RatingsOn] + !String.IsEmpty(Window(Home).Property(abk.mr.rt.tmdb_id)) + [[$EXP[ABK_MR_VidInfo_RHero] + String.IsEqual(Window(Home).Property(abk.mr.rt.src),hero) + [String.IsEqual(Window(Home).Property(abk.mr.rt.tmdb_id),Container(9101).ListItem.UniqueID(tmdb)) | [!$EXP[ABK_MR_VidInfo_RatingsFresh] + $EXP[ABK_MR_VidInfo_Online]]]] | [$EXP[ABK_MR_VidInfo_ROSD] + String.IsEqual(Window(Home).Property(abk.mr.rt.src),player)]]</expression>
-<expression name="ABK_MR_VidInfo_ROSDList">$EXP[ABK_MR_VidInfo_RatingsOn] + $EXP[ABK_MR_VidInfo_ROSD] + !$EXP[ABK_MR_VidInfo_RHeroList] + Integer.IsGreater(Container(9102).NumItems,0)</expression>
-<expression name="ABK_MR_VidInfo_TmdbPending">$EXP[ABK_MR_VidInfo_Online] + [[$EXP[ABK_MR_VidInfo_RHero] + !String.IsEmpty(Container(9101).ListItem.UniqueID(tmdb)) + !$EXP[ABK_MR_VidInfo_RHeroFresh] + !$EXP[ABK_MR_VidInfo_RatingsFresh]] | [$EXP[ABK_MR_VidInfo_ROSD] + !$EXP[ABK_MR_VidInfo_RHeroList] + !Integer.IsGreater(Container(9102).NumItems,0) + !String.IsEmpty(Window(Home).Property(abk.mr.player.token))] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + !String.IsEmpty(ListItem.UniqueID(tmdb)) + !$EXP[ABK_MR_VidInfo_RatingsFresh] + !String.IsEqual(Window(Home).Property(abk.mr.tmdb.timeout),ListItem.UniqueID(tmdb))]]</expression>
-<expression name="ABK_MR_VidInfo_RHeroFresh">$EXP[ABK_MR_VidInfo_RHeroList] + [!$EXP[ABK_MR_VidInfo_RHero] | String.IsEqual(Window(Home).Property(abk.mr.rt.tmdb_id),Container(9101).ListItem.UniqueID(tmdb))]</expression>
-<expression name="ABK_MR_VidInfo_KodiHasValue">[[!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidView_HasRating]] | [$EXP[ABK_MR_VidInfo_RHero] + $EXP[ABK_MR_VidInfo_HeroHasRating]] | [$EXP[ABK_MR_VidInfo_ROSD] + !String.IsEmpty(VideoPlayer.Rating) + !String.IsEqual(VideoPlayer.Rating,0.0) + !String.IsEqual(VideoPlayer.Rating,0)]]</expression>
-<expression name="ABK_MR_VidView_HasRating">!String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,0.0) + !String.IsEqual(ListItem.Rating,0)</expression>
-<expression name="ABK_MR_VidInfo_HeroHasRating">!String.IsEmpty(Container(9101).ListItem.Rating) + !String.IsEqual(Container(9101).ListItem.Rating,0.0) + !String.IsEqual(Container(9101).ListItem.Rating,0)</expression>
-<expression name="ABK_MR_VidInfo_Has_kodiown">false</expression>
-<expression name="ABK_MR_VidInfo_Has_imdb">!Skin.HasSetting(abk.mr.rating.hide.imdb) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.imdb_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.imdb_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(imdb_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_Has_top250">!Skin.HasSetting(abk.mr.rating.hide.top250) + !Skin.HasSetting(abk.mr.rating.hide.imdb) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.top250))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.top250))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(top250))]] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidInfo_RatingsOn] + Integer.IsGreater(ListItem.Top250,0)] | [$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidInfo_RatingsOn] + Integer.IsGreater(VideoPlayer.Top250,0)]]</expression>
-<expression name="ABK_MR_VidInfo_Has_tmdb">!Skin.HasSetting(abk.mr.rating.hide.tmdb) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.tmdb_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(tmdb_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_Has_metacritic">!Skin.HasSetting(abk.mr.rating.hide.metacritic) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.metacritic_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.metacritic_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(metacritic_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_Has_rottentomatoes">!Skin.HasSetting(abk.mr.rating.hide.rottentomatoes) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.rottentomatoes_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(rottentomatoes_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_Has_popcorn">!Skin.HasSetting(abk.mr.rating.hide.popcorn) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_usermeter))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.rottentomatoes_usermeter))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(rottentomatoes_usermeter))]]]</expression>
-<expression name="ABK_MR_VidInfo_RatingsLine2">$EXP[ABK_MR_VidInfo_Has_trakt] | $EXP[ABK_MR_VidInfo_Has_letterboxd] | $EXP[ABK_MR_VidInfo_Has_metacriticuser] | $EXP[ABK_MR_VidInfo_Has_rogerebert] | $EXP[ABK_MR_VidInfo_Has_myanimelist] | $EXP[ABK_MR_VidInfo_AwardShields]</expression>
-<expression name="ABK_MR_VidInfo_Has_trakt">!Skin.HasSetting(abk.mr.rating.hide.trakt) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.trakt_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.trakt_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(trakt_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_Has_letterboxd">!Skin.HasSetting(abk.mr.rating.hide.letterboxd) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.letterboxd_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.letterboxd_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(letterboxd_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_Has_metacriticuser">Skin.HasSetting(abk.mr.rating.show.metacriticuser) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.metacriticuser_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.metacriticuser_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(metacriticuser_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_Has_rogerebert">Skin.HasSetting(abk.mr.rating.show.rogerebert) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rogerebert_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.rogerebert_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(rogerebert_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_Has_myanimelist">!Skin.HasSetting(abk.mr.rating.hide.myanimelist) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.myanimelist_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.myanimelist_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(myanimelist_rating))]]]</expression>
-<expression name="ABK_MR_VidInfo_AwardShields">$EXP[ABK_MR_VidInfo_Has_oscar] | $EXP[ABK_MR_VidInfo_Has_globe] | $EXP[ABK_MR_VidInfo_Has_bafta] | $EXP[ABK_MR_VidInfo_Has_emmy]</expression>
-<expression name="ABK_MR_VidInfo_Has_oscar">!Skin.HasSetting(abk.mr.rating.hide.oscar) + $EXP[ABK_MR_VidInfo_Won_oscar]</expression>
-<expression name="ABK_MR_VidInfo_Won_oscar">[[$EXP[ABK_MR_VidInfo_RatingsCurrent] + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.academy_awards_won),0)] | [$EXP[ABK_MR_VidInfo_RHeroAw] + Integer.IsGreater(Window(Home).Property(abk.mr.heroaw.academy_awards_won),0)]]</expression>
-<expression name="ABK_MR_VidInfo_RHeroAw">$EXP[ABK_MR_VidInfo_RatingsOn] + [[$EXP[ABK_MR_VidInfo_RHero] + [String.IsEqual(Window(Home).Property(abk.mr.heroaw.tmdb_id),Container(9101).ListItem.UniqueID(tmdb)) | [$EXP[ABK_MR_VidInfo_RHeroList] + String.IsEqual(Window(Home).Property(abk.mr.heroaw.tmdb_id),Window(Home).Property(abk.mr.rt.tmdb_id))]]] | [$EXP[ABK_MR_VidInfo_ROSD] + !String.IsEmpty(VideoPlayer.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(abk.mr.heroaw.tmdb_id),VideoPlayer.UniqueID(tmdb))]]</expression>
-<expression name="ABK_MR_VidInfo_Has_globe">Skin.HasSetting(abk.mr.rating.show.globe) + $EXP[ABK_MR_VidInfo_Won_globe]</expression>
-<expression name="ABK_MR_VidInfo_Won_globe">[[$EXP[ABK_MR_VidInfo_RatingsCurrent] + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.goldenglobe_awards_won),0)] | [$EXP[ABK_MR_VidInfo_RHeroAw] + Integer.IsGreater(Window(Home).Property(abk.mr.heroaw.goldenglobe_awards_won),0)]]</expression>
-<expression name="ABK_MR_VidInfo_Has_bafta">Skin.HasSetting(abk.mr.rating.show.bafta) + $EXP[ABK_MR_VidInfo_Won_bafta]</expression>
-<expression name="ABK_MR_VidInfo_Won_bafta">[[$EXP[ABK_MR_VidInfo_RatingsCurrent] + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.bafta_awards_won),0)] | [$EXP[ABK_MR_VidInfo_RHeroAw] + Integer.IsGreater(Window(Home).Property(abk.mr.heroaw.bafta_awards_won),0)]]</expression>
-<expression name="ABK_MR_VidInfo_Has_emmy">Skin.HasSetting(abk.mr.rating.show.emmy) + $EXP[ABK_MR_VidInfo_Won_emmy]</expression>
-<expression name="ABK_MR_VidInfo_Won_emmy">[[$EXP[ABK_MR_VidInfo_RatingsCurrent] + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.emmy_awards_won),0)] | [$EXP[ABK_MR_VidInfo_RHeroAw] + Integer.IsGreater(Window(Home).Property(abk.mr.heroaw.emmy_awards_won),0)]]</expression>
 <expression name="ABK_MR_MROSD_P1_genre">String.IsEqual(Skin.String(abk.mr.osdpill.1),genre)</expression>
 <expression name="ABK_MR_MROSD_P2_res">String.IsEqual(Skin.String(abk.mr.osdpill.2),res)</expression>
 <expression name="ABK_MR_MROSD_P2_hdr">String.IsEqual(Skin.String(abk.mr.osdpill.2),hdr) | String.IsEmpty(Skin.String(abk.mr.osdpill.2))</expression>
@@ -219,6 +172,53 @@
 <expression name="ABK_MR_MROSD_P12_year">String.IsEqual(Skin.String(abk.mr.osdpill.12),year)</expression>
 <expression name="ABK_MR_MROSD_P12_rating">String.IsEqual(Skin.String(abk.mr.osdpill.12),rating)</expression>
 <expression name="ABK_MR_MROSD_P12_genre">String.IsEqual(Skin.String(abk.mr.osdpill.12),genre) | String.IsEmpty(Skin.String(abk.mr.osdpill.12))</expression>
+<expression name="ABK_MR_MROSD_SegAtmos">String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)</expression>
+<expression name="ABK_MR_MROSD_SegEpNum">VideoPlayer.Content(episodes) + [!String.IsEmpty(VideoPlayer.Season) | !String.IsEmpty(VideoPlayer.Episode)]</expression>
+<expression name="ABK_MR_MROSD_SegFilm">!VideoPlayer.Content(episodes) + !VideoPlayer.Content(musicvideos)</expression>
+<expression name="ABK_MR_MROSD_SegStar">$EXP[ABK_MR_MROSD_HasRating] + !$EXP[ABK_MR_VidInfo_RatingsRow]</expression>
+<expression name="ABK_MR_MROSD_HasRating">!VideoPlayer.Content(episodes) + !VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Rating) + !String.IsEqual(VideoPlayer.Rating,0.0) + !String.IsEqual(VideoPlayer.Rating,0)</expression>
+<expression name="ABK_MR_VidInfo_RatingsRow">$EXP[ABK_MR_VidInfo_RatingsLine1] | $EXP[ABK_MR_VidInfo_RatingsLine2]</expression>
+<expression name="ABK_MR_VidInfo_RatingsLine1">$EXP[ABK_MR_VidInfo_Has_kodi] | $EXP[ABK_MR_VidInfo_Has_kodiown] | $EXP[ABK_MR_VidInfo_Has_imdb] | $EXP[ABK_MR_VidInfo_Has_top250] | $EXP[ABK_MR_VidInfo_Has_tmdb] | $EXP[ABK_MR_VidInfo_Has_metacritic] | $EXP[ABK_MR_VidInfo_Has_rottentomatoes] | $EXP[ABK_MR_VidInfo_Has_popcorn]</expression>
+<expression name="ABK_MR_VidInfo_Has_kodi">!Skin.HasSetting(abk.mr.rating.hide.tmdb) + $EXP[ABK_MR_VidInfo_RatingsOn] + ![$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_rating))] + ![$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.tmdb_rating))] + ![$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(tmdb_rating))] + !Skin.HasSetting(abk.mr.rating.show.kodi) + !$EXP[ABK_MR_VidInfo_TmdbPending] + $EXP[ABK_MR_VidInfo_KodiHasValue]</expression>
+<expression name="ABK_MR_VidInfo_RatingsOn">!Skin.HasSetting(abk.mr.info.hide.ratings) + [[$EXP[ABK_MR_VidInfo_RHero] + !Skin.HasSetting(abk.mr.home.hideratings) + [String.IsEqual(Container(9101).ListItem.DBType,movie) | String.IsEqual(Container(9101).ListItem.DBType,tvshow)]] | [$EXP[ABK_MR_VidInfo_ROSD] + !Skin.HasSetting(abk.mr.osd.hideratings) + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + !$EXP[ABK_MR_MROSD_IsPVR]] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidInfo_HasTmdb]]]</expression>
+<expression name="ABK_MR_VidInfo_RHero">Window.IsActive(home) + !Window.IsActive(movieinformation) + !$EXP[ABK_MR_VidInfo_ROSD] + !$EXP[ABK_MR_Home_CardHero]</expression>
+<expression name="ABK_MR_VidInfo_ROSD">Window.IsActive(videoosd) | Window.IsActive(fullscreeninfo)</expression>
+<expression name="ABK_MR_Home_CardHero">[Control.HasFocus(9120) | Control.HasFocus(9140)] + !String.IsEmpty(ListItem.Label) + !$EXP[ABK_MR_Home_IsMoreItem]</expression>
+<expression name="ABK_MR_Home_IsMoreItem">ListItem.IsFolder + String.IsEmpty(ListItem.DBID)</expression>
+<expression name="ABK_MR_VidInfo_HasTmdb">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)</expression>
+<expression name="ABK_MR_VidInfo_RatingsCurrent">$EXP[ABK_MR_VidInfo_RatingsFresh] | [$EXP[ABK_MR_VidInfo_RatingsOn] + !$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + !String.IsEmpty(ListItem.UniqueID(tmdb)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_id)) + $EXP[ABK_MR_VidInfo_Online] + !String.IsEqual(Window(Home).Property(abk.mr.tmdb.timeout),ListItem.UniqueID(tmdb))]</expression>
+<expression name="ABK_MR_VidInfo_RatingsFresh">$EXP[ABK_MR_VidInfo_RatingsOn] + [[$EXP[ABK_MR_VidInfo_RHero] + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.tmdb_id),Container(9101).ListItem.UniqueID(tmdb)) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.title),Container(9101).ListItem.Title)]] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.tmdb_id),ListItem.UniqueID(tmdb)) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.title),ListItem.Title)]]]</expression>
+<expression name="ABK_MR_VidInfo_Online">System.InternetState</expression>
+<expression name="ABK_MR_VidInfo_RHeroList">$EXP[ABK_MR_VidInfo_RatingsOn] + !String.IsEmpty(Window(Home).Property(abk.mr.rt.tmdb_id)) + [[$EXP[ABK_MR_VidInfo_RHero] + String.IsEqual(Window(Home).Property(abk.mr.rt.src),hero) + [String.IsEqual(Window(Home).Property(abk.mr.rt.tmdb_id),Container(9101).ListItem.UniqueID(tmdb)) | [!$EXP[ABK_MR_VidInfo_RatingsFresh] + $EXP[ABK_MR_VidInfo_Online]]]] | [$EXP[ABK_MR_VidInfo_ROSD] + String.IsEqual(Window(Home).Property(abk.mr.rt.src),player)]]</expression>
+<expression name="ABK_MR_VidInfo_ROSDList">$EXP[ABK_MR_VidInfo_RatingsOn] + $EXP[ABK_MR_VidInfo_ROSD] + !$EXP[ABK_MR_VidInfo_RHeroList] + Integer.IsGreater(Container(9102).NumItems,0)</expression>
+<expression name="ABK_MR_VidInfo_TmdbPending">$EXP[ABK_MR_VidInfo_Online] + [[$EXP[ABK_MR_VidInfo_RHero] + !String.IsEmpty(Container(9101).ListItem.UniqueID(tmdb)) + !$EXP[ABK_MR_VidInfo_RHeroFresh] + !$EXP[ABK_MR_VidInfo_RatingsFresh]] | [$EXP[ABK_MR_VidInfo_ROSD] + !$EXP[ABK_MR_VidInfo_RHeroList] + !Integer.IsGreater(Container(9102).NumItems,0) + !String.IsEmpty(Window(Home).Property(abk.mr.player.token))] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + !String.IsEmpty(ListItem.UniqueID(tmdb)) + !$EXP[ABK_MR_VidInfo_RatingsFresh] + !String.IsEqual(Window(Home).Property(abk.mr.tmdb.timeout),ListItem.UniqueID(tmdb))]]</expression>
+<expression name="ABK_MR_VidInfo_RHeroFresh">$EXP[ABK_MR_VidInfo_RHeroList] + [!$EXP[ABK_MR_VidInfo_RHero] | String.IsEqual(Window(Home).Property(abk.mr.rt.tmdb_id),Container(9101).ListItem.UniqueID(tmdb))]</expression>
+<expression name="ABK_MR_VidInfo_KodiHasValue">[[!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidView_HasRating]] | [$EXP[ABK_MR_VidInfo_RHero] + $EXP[ABK_MR_VidInfo_HeroHasRating]] | [$EXP[ABK_MR_VidInfo_ROSD] + !String.IsEmpty(VideoPlayer.Rating) + !String.IsEqual(VideoPlayer.Rating,0.0) + !String.IsEqual(VideoPlayer.Rating,0)]]</expression>
+<expression name="ABK_MR_VidView_HasRating">!String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,0.0) + !String.IsEqual(ListItem.Rating,0)</expression>
+<expression name="ABK_MR_VidInfo_HeroHasRating">!String.IsEmpty(Container(9101).ListItem.Rating) + !String.IsEqual(Container(9101).ListItem.Rating,0.0) + !String.IsEqual(Container(9101).ListItem.Rating,0)</expression>
+<expression name="ABK_MR_VidInfo_Has_kodiown">false</expression>
+<expression name="ABK_MR_VidInfo_Has_imdb">!Skin.HasSetting(abk.mr.rating.hide.imdb) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.imdb_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.imdb_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(imdb_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_Has_top250">!Skin.HasSetting(abk.mr.rating.hide.top250) + !Skin.HasSetting(abk.mr.rating.hide.imdb) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.top250))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.top250))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(top250))]] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidInfo_RatingsOn] + Integer.IsGreater(ListItem.Top250,0)] | [$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidInfo_RatingsOn] + Integer.IsGreater(VideoPlayer.Top250,0)]]</expression>
+<expression name="ABK_MR_VidInfo_Has_tmdb">!Skin.HasSetting(abk.mr.rating.hide.tmdb) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.tmdb_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(tmdb_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_Has_metacritic">!Skin.HasSetting(abk.mr.rating.hide.metacritic) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.metacritic_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.metacritic_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(metacritic_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_Has_rottentomatoes">!Skin.HasSetting(abk.mr.rating.hide.rottentomatoes) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.rottentomatoes_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(rottentomatoes_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_Has_popcorn">!Skin.HasSetting(abk.mr.rating.hide.popcorn) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_usermeter))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.rottentomatoes_usermeter))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(rottentomatoes_usermeter))]]]</expression>
+<expression name="ABK_MR_VidInfo_RatingsLine2">$EXP[ABK_MR_VidInfo_Has_trakt] | $EXP[ABK_MR_VidInfo_Has_letterboxd] | $EXP[ABK_MR_VidInfo_Has_metacriticuser] | $EXP[ABK_MR_VidInfo_Has_rogerebert] | $EXP[ABK_MR_VidInfo_Has_myanimelist] | $EXP[ABK_MR_VidInfo_AwardShields]</expression>
+<expression name="ABK_MR_VidInfo_Has_trakt">!Skin.HasSetting(abk.mr.rating.hide.trakt) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.trakt_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.trakt_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(trakt_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_Has_letterboxd">!Skin.HasSetting(abk.mr.rating.hide.letterboxd) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.letterboxd_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.letterboxd_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(letterboxd_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_Has_metacriticuser">Skin.HasSetting(abk.mr.rating.show.metacriticuser) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.metacriticuser_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.metacriticuser_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(metacriticuser_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_Has_rogerebert">Skin.HasSetting(abk.mr.rating.show.rogerebert) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rogerebert_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.rogerebert_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(rogerebert_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_Has_myanimelist">!Skin.HasSetting(abk.mr.rating.hide.myanimelist) + [[$EXP[ABK_MR_VidInfo_RatingsCurrent] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.myanimelist_rating))] | [[$EXP[ABK_MR_VidInfo_RHeroList] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.myanimelist_rating))] | [$EXP[ABK_MR_VidInfo_ROSDList] + !String.IsEmpty(Container(9102).ListItem.Property(myanimelist_rating))]]]</expression>
+<expression name="ABK_MR_VidInfo_AwardShields">$EXP[ABK_MR_VidInfo_Has_oscar] | $EXP[ABK_MR_VidInfo_Has_globe] | $EXP[ABK_MR_VidInfo_Has_bafta] | $EXP[ABK_MR_VidInfo_Has_emmy]</expression>
+<expression name="ABK_MR_VidInfo_Has_oscar">!Skin.HasSetting(abk.mr.rating.hide.oscar) + $EXP[ABK_MR_VidInfo_Won_oscar]</expression>
+<expression name="ABK_MR_VidInfo_Won_oscar">[[$EXP[ABK_MR_VidInfo_RatingsCurrent] + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.academy_awards_won),0)] | [$EXP[ABK_MR_VidInfo_RHeroAw] + Integer.IsGreater(Window(Home).Property(abk.mr.heroaw.academy_awards_won),0)]]</expression>
+<expression name="ABK_MR_VidInfo_RHeroAw">$EXP[ABK_MR_VidInfo_RatingsOn] + [[$EXP[ABK_MR_VidInfo_RHero] + [String.IsEqual(Window(Home).Property(abk.mr.heroaw.tmdb_id),Container(9101).ListItem.UniqueID(tmdb)) | [$EXP[ABK_MR_VidInfo_RHeroList] + String.IsEqual(Window(Home).Property(abk.mr.heroaw.tmdb_id),Window(Home).Property(abk.mr.rt.tmdb_id))]]] | [$EXP[ABK_MR_VidInfo_ROSD] + !String.IsEmpty(VideoPlayer.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(abk.mr.heroaw.tmdb_id),VideoPlayer.UniqueID(tmdb))]]</expression>
+<expression name="ABK_MR_VidInfo_Has_globe">Skin.HasSetting(abk.mr.rating.show.globe) + $EXP[ABK_MR_VidInfo_Won_globe]</expression>
+<expression name="ABK_MR_VidInfo_Won_globe">[[$EXP[ABK_MR_VidInfo_RatingsCurrent] + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.goldenglobe_awards_won),0)] | [$EXP[ABK_MR_VidInfo_RHeroAw] + Integer.IsGreater(Window(Home).Property(abk.mr.heroaw.goldenglobe_awards_won),0)]]</expression>
+<expression name="ABK_MR_VidInfo_Has_bafta">Skin.HasSetting(abk.mr.rating.show.bafta) + $EXP[ABK_MR_VidInfo_Won_bafta]</expression>
+<expression name="ABK_MR_VidInfo_Won_bafta">[[$EXP[ABK_MR_VidInfo_RatingsCurrent] + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.bafta_awards_won),0)] | [$EXP[ABK_MR_VidInfo_RHeroAw] + Integer.IsGreater(Window(Home).Property(abk.mr.heroaw.bafta_awards_won),0)]]</expression>
+<expression name="ABK_MR_VidInfo_Has_emmy">Skin.HasSetting(abk.mr.rating.show.emmy) + $EXP[ABK_MR_VidInfo_Won_emmy]</expression>
+<expression name="ABK_MR_VidInfo_Won_emmy">[[$EXP[ABK_MR_VidInfo_RatingsCurrent] + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.emmy_awards_won),0)] | [$EXP[ABK_MR_VidInfo_RHeroAw] + Integer.IsGreater(Window(Home).Property(abk.mr.heroaw.emmy_awards_won),0)]]</expression>
 <expression name="ABK_MR_MR_BedMidnight">String.IsEmpty(Skin.String(abk.mr.bedtime)) | String.IsEqual(Skin.String(abk.mr.bedtime),00:00)</expression>
 <expression name="ABK_MR_MR_HasWeather">!String.IsEmpty(Weather.Plugin) + Weather.IsFetched + !String.IsEmpty(Weather.Conditions) + !String.IsEqual(Weather.Conditions,$LOCALIZE[503]) + !String.StartsWith(Weather.Temperature,$LOCALIZE[503])</expression>
 <expression name="ABK_MR_MROSD_NoPoster">String.IsEmpty(Player.Art(tvshow.poster)) + String.IsEmpty(Player.Art(poster)) + String.IsEmpty(Player.Art(thumb))</expression>
@@ -1022,7 +1022,7 @@
 		<value condition="!String.IsEmpty(VideoPlayer.VideoResolution)">SD</value>
 	</variable>
 <variable name="ABK_MR_MROSD_HDR">
-		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">DV</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">Dolby Vision</value>
 		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">HDR10+</value>
 		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">HDR10</value>
 		<value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">HLG</value>
@@ -1030,8 +1030,8 @@
 		<value condition="!String.IsEmpty(VideoPlayer.VideoResolution)">SDR</value>
 	</variable>
 <variable name="ABK_MR_MROSD_AudioCodec">
-		<value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3) | String.IsEqual(VideoPlayer.AudioCodec,dolbydigital)">DD</value>
-		<value condition="String.IsEqual(VideoPlayer.AudioCodec,eac3) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)">DD+</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3) | String.IsEqual(VideoPlayer.AudioCodec,dolbydigital)">Dolby Digital</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,eac3) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)">Dolby Digital Plus</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,truehd) | String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos)">TrueHD</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dca) | String.IsEqual(VideoPlayer.AudioCodec,dts)">DTS</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dts_96_24)">DTS 96/24</value>
@@ -1080,7 +1080,7 @@
 		<value>$INFO[VideoPlayer.mpaa]</value>
 	</variable>
 <variable name="ABK_MR_MR_YearPlayer">
-		<value condition="Skin.HasSetting(abk.mr.pill.fulldate) + !String.IsEmpty(VideoPlayer.Premiered)">$INFO[VideoPlayer.Premiered]</value>
+		<value condition="!Skin.HasSetting(abk.mr.osdpill.yearonly) + !String.IsEmpty(VideoPlayer.Premiered)">$INFO[VideoPlayer.Premiered]</value>
 		<value>$INFO[VideoPlayer.Year]</value>
 	</variable>
 <variable name="ABK_MR_MROSD_Poster">
@@ -3590,9 +3590,76 @@
 		<param name="codec">true</param>
 		<param name="meta">true</param>
 		<definition>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="1"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="2"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="3"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="4"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="5"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="6"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="7"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="8"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="9"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="10"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="11"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		<include content="ABK_MR_MROSD_PillSlot">
+			<param name="p" value="12"/>
+			<param name="codec" value="$PARAM[codec]"/>
+			<param name="meta" value="$PARAM[meta]"/>
+		</include>
+		</definition>
+	</include>
+<include name="ABK_MR_MROSD_PillSlot">
+		<param name="p"/>
+		<param name="codec"/>
+		<param name="meta"/>
+		<definition>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3602,7 +3669,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3612,7 +3679,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3622,7 +3689,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3632,7 +3699,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3642,7 +3709,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3652,7 +3719,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3662,7 +3729,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3672,7 +3739,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3682,7 +3749,7 @@
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
@@ -3692,1312 +3759,14 @@
 		</include>
 		<include content="ABK_MR_MR_StarsChip">
 			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>
 			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
 		</include>
 		<include content="ABK_MR_MR_Chip">
 			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P1_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P2_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P3_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P4_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P5_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P6_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P7_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P8_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P9_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P10_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P11_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
-			<param name="max" value="420"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_Res][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_res] + !Skin.HasSetting(abk.mr.osdpill.hide.res) + !String.IsEmpty(VideoPlayer.VideoResolution) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_HDR][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_hdr] + !Skin.HasSetting(abk.mr.osdpill.hide.hdr) + [!String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.VideoResolution)] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MROSD_AudioCodec]$VAR[ABK_MR_OSD_AudioChannels, ,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_audio] + !Skin.HasSetting(abk.mr.osdpill.hide.audio) + !String.IsEmpty(VideoPlayer.AudioCodec) + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="ATMOS"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_atmos] + !Skin.HasSetting(abk.mr.osdpill.hide.atmos) + $EXP[ABK_MR_MROSD_SegAtmos] + $PARAM[codec]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_episode] + !Skin.HasSetting(abk.mr.osdpill.hide.episode) + $EXP[ABK_MR_MROSD_SegEpNum] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Title][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_eptitle] + !Skin.HasSetting(abk.mr.osdpill.hide.eptitle) + VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.Title) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Artist][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_artist] + !Skin.HasSetting(abk.mr.osdpill.hide.artist) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Artist) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Album][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_album] + !Skin.HasSetting(abk.mr.osdpill.hide.album) + VideoPlayer.Content(musicvideos) + !String.IsEmpty(VideoPlayer.Album) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_OSD_MPAA][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_age] + !Skin.HasSetting(abk.mr.osdpill.hide.age) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.mpaa) + !String.IsEqual(VideoPlayer.mpaa,Rated) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$VAR[ABK_MR_MR_YearPlayer][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_year] + !Skin.HasSetting(abk.mr.osdpill.hide.year) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Year) + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="font" value="abk_mr_small_20_bold"/>
-			<param name="txtcol" value="$VAR[ABK_MR_MR_Ink]"/>
-			<param name="pad" value="12"/>
-		</include>
-		<include content="ABK_MR_MR_StarsChip">
-			<param name="src" value="VideoPlayer"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_rating] + !Skin.HasSetting(abk.mr.osdpill.hide.rating) + $EXP[ABK_MR_MROSD_SegStar] + $PARAM[meta]"/>
-			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
-			<param name="texborder" value="8"/>
-			<param name="texcol" value="$VAR[ABK_MR_MR_Ink]"/>
-		</include>
-		<include content="ABK_MR_MR_Chip">
-			<param name="label" value="[UPPERCASE]$INFO[VideoPlayer.Genre][/UPPERCASE]"/>
-			<param name="visible" value="$EXP[ABK_MR_MROSD_P12_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
+			<param name="visible" value="$EXP[ABK_MR_MROSD_P$PARAM[p]_genre] + !Skin.HasSetting(abk.mr.osdpill.hide.genre) + $EXP[ABK_MR_MROSD_SegFilm] + !String.IsEmpty(VideoPlayer.Genre) + $PARAM[meta]"/>
 			<param name="max" value="420"/>
 			<param name="tex" value="abk_mr/moonrise/chip_32_soft.png"/>
 			<param name="texborder" value="8"/>

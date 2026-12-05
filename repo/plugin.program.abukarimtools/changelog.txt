@@ -1,3 +1,14 @@
+v4.12.142  (2026-12-05)
+- Moonrise Player regenerated from Moonrise main 99da350 (2026-12-04, two
+  commits after 1.40.0, same version number):
+  - "Refactor OSD pill slots": the OSD pills are built from shared slots -
+    the include file is 77 KB smaller (439 -> 361 KB), same look.
+  - "full Dolby names in UI": Dolby pills spelled out.
+  - year pill: the premiere date by default, the plain year with skin bool
+    abk.mr.osdpill.yearonly (was opt-in moonrise.pill.fulldate).
+  - Moonrise's backdrop-colour fix is for its home screen - not part of
+    the port. Same 107 textures, 28 strings; all references resolve.
+
 v4.12.141  (2026-12-04)
 - Moonrise Player, from the AM9:
   - full size again (port.py ZOOM 100, no zoom element): the panel spans
