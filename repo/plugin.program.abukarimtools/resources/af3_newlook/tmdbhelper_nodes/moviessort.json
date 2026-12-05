@@ -1,0 +1,106 @@
+{
+  "name": "moviessort",
+  "icon": "",
+  "list": [
+    {
+      "name": "Trending-\u0634\u0627\u0626\u0639",
+      "icon": "special://skin/extras/icons/trend.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trending_day&tmdb_type=movie"
+    },
+    {
+      "name": "Popular-\u0645\u0634\u0647\u0648\u0631",
+      "icon": "special://skin/extras/icons/popular.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_mostviewers&tmdb_type=movie"
+    },
+    {
+      "name": "Upcoming Anticipated-\u0627\u0644\u0642\u0627\u062f\u0645",
+      "icon": "special://skin/extras/icons/new2.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Upcoming%20Anticipated%20Movies&list_slug=upcoming-anticipated-movies&plugin_category=Upcoming%20Anticipated%20Movies&tmdb_type=both&user_slug=acoucalancha"
+    },
+    {
+      "name": "Latest 4K Releases",
+      "icon": "special://skin/extras/icons/4k.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Latest%204K%20Releases&list_slug=latest-4k-releases&plugin_category=Latest%204K%20Releases&tmdb_type=both&user_slug=giladg"
+    },
+    {
+      "name": "4K UHD BluRay",
+      "icon": "special://skin/extras/icons/br.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Movies%20Being%20Released%20on%204K%20UHD%20Blu%20Ray&list_slug=movies-being-released-on-4k-uhd-blu-ray&plugin_category=Movies%20Being%20Released%20on%204K%20UHD%20Blu%20Ray&tmdb_type=both&user_slug=lish408"
+    },
+    {
+      "name": "Latest 4K REMUX Releases",
+      "icon": "special://skin/extras/icons/Remux4K.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=147570&list_name=Latest%204K%20REMUX%20Releases&plugin_category=Latest%204K%20REMUX%20Releases"
+    },
+    {
+      "name": "Latest FHD REMUX Releases",
+      "icon": "special://skin/extras/icons/Remux4K.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=147571&list_name=Latest%20FHD%20REMUX%20Releases&plugin_category=Latest%20FHD%20REMUX%20Releases"
+    },
+    {
+      "name": "The 100 Best Dolby Atmos Movies",
+      "icon": "special://skin/extras/icons/dd.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=210267&list_name=The%20100%20Best%20Dolby%20Atmos%20Movies&plugin_category=The%20100%20Best%20Dolby%20Atmos%20Movies"
+    },
+    {
+      "name": "Movie with best Sound (Dolby Atmos & DTS:X)",
+      "icon": "special://skin/extras/icons/dd.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Movie%20with%20best%20Sound%20(Dolby%20Atmos%20%26%20DTS%3aX)&list_slug=movie-with-best-sound-dolby-atmos-dts-x&plugin_category=Movie%20with%20best%20Sound%20(Dolby%20Atmos%20%26%20DTS%3aX)&tmdb_type=both&user_slug=meni51"
+    },
+    {
+      "name": "High revenue movies-\u062f\u062e\u0644 \u0639\u0627\u0644\u0649",
+      "icon": "special://skin/extras/icons/money-bill-trend-up.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=revenue_movies&tmdb_type=movie"
+    },
+    {
+      "name": "Mindf*ck-\u062a\u062d\u062f\u064a \u0627\u0644\u0639\u0642\u0644",
+      "icon": "special://skin/extras/icons/Mf.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Mindfuck%20Movies&list_slug=mindfuck-movies&plugin_category=Mindfuck%20Movies&tmdb_type=both&user_slug=hdlists"
+    },
+    {
+      "name": "DC Universe",
+      "icon": "special://skin/extras/icons/Dc.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=DC%20Universe%20(DCU)&list_slug=dc-universe-dcu&plugin_category=DC%20Universe%20(DCU)&tmdb_type=both&user_slug=krissykk"
+    },
+    {
+      "name": "Marvel Universe",
+      "icon": "special://skin/extras/icons/Mar.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Marvel%20Cinematic%20Universe&list_slug=marvel-cinematic-universe&plugin_category=Marvel%20Cinematic%20Universe&tmdb_type=both&user_slug=tetharion"
+    },
+    {
+      "name": "Greatest Movies of All Time-\u0627\u0641\u0636\u0644 \u0627\u0644\u0627\u0641\u0644\u0627\u0645",
+      "icon": "special://skin/extras/icons/1001.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=1001%20Greatest%20Movies%20of%20All%20Time&list_slug=1001-greatest-movies-of-all-time&plugin_category=1001%20Greatest%20Movies%20of%20All%20Time&tmdb_type=both&user_slug=captainnapalm"
+    },
+    {
+      "name": "Based on true story movies | Best and New films",
+      "icon": "special://skin/extras/icons/Ts.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=17802&list_name=Based%20on%20true%20story%20movies%20%7c%20Best%20and%20New%20films&plugin_category=Based%20on%20true%20story%20movies%20%7c%20Best%20and%20New%20films"
+    },
+    {
+      "name": "Movie Collections",
+      "icon": "special://skin/extras/icons/boxsets1.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=155533&list_name=Movie%20Collections&plugin_category=Movie%20Collections"
+    },
+    {
+      "name": "Worth Seeing",
+      "icon": "special://skin/extras/icons/ww.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=All%20of%20these%20Films%20are%20Worth%20Seeing%20(1400%20Titles)&list_slug=all-of-these-films-are-worth-seeing-1400-titles&plugin_category=All%20of%20these%20Films%20are%20Worth%20Seeing%20(1400%20Titles)&tmdb_type=both&user_slug=xilfneps"
+    },
+    {
+      "name": "Oscars Winners",
+      "icon": "special://skin/extras/icons/awardbp.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Academy%20Awards%20-%20Best%20Picture%20Winners&list_slug=academy-awards-best-picture-winners&plugin_category=Academy%20Awards%20-%20Best%20Picture%20Winners&tmdb_type=both&user_slug=thefork"
+    },
+    {
+      "name": "Great Movies",
+      "icon": "special://skin/extras/icons/unkownmovies.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Great%20Movies%20You%20May%20Have%20Never%20Heard%20Of&list_slug=great-movies-you-may-have-never-heard-of&plugin_category=Great%20Movies%20You%20May%20Have%20Never%20Heard%20Of&tmdb_type=both&user_slug=_aenema"
+    },
+    {
+      "name": "Popular 2000s Movies",
+      "icon": "special://skin/extras/icons/popular.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=178541&list_name=Popular%202000s%20Movies&plugin_category=Popular%202000s%20Movies"
+    }
+  ]
+}

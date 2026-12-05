@@ -1,0 +1,21 @@
+{
+  "name": "Arabic TV",
+  "icon": "",
+  "list": [
+    {
+      "name": "Arabic Top Shows1",
+      "icon": "special://skin/extras/icons/tva.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=136092&list_name=Arabic%20Top%20Shows1&plugin_category=Arabic%20Top%20Shows1"
+    },
+    {
+      "name": "good arabic series",
+      "icon": "special://skin/extras/icons/tva.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=174250&list_name=good%20arabic%20series&plugin_category=good%20arabic%20series"
+    },
+    {
+      "name": "Arabic series",
+      "icon": "special://skin/extras/icons/tva.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=150970&list_name=Arabic%20series&plugin_category=Arabic%20series"
+    }
+  ]
+}

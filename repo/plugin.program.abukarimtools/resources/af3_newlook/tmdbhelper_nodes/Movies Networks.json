@@ -1,0 +1,61 @@
+{
+  "name": "Movies Networks",
+  "icon": "",
+  "list": [
+    {
+      "name": "Netflix",
+      "icon": "special://skin/extras/icons/netflix1.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=8"
+    },
+    {
+      "name": "Apple TV",
+      "icon": "special://skin/extras/icons/Aptv.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=350"
+    },
+    {
+      "name": "Prime",
+      "icon": "special://skin/extras/icons/prime.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=119"
+    },
+    {
+      "name": "OSN",
+      "icon": "special://skin/extras/icons/OSN.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=629"
+    },
+    {
+      "name": "Disney+",
+      "icon": "special://skin/extras/icons/disney.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_watch_providers=629"
+    },
+    {
+      "name": "Paramount+",
+      "icon": "special://skin/extras/icons/paramount.png",
+      "path": "plugin://plugin.video.redlight/?mode=build_movie_list&action=tmdb_movies_providers&key_id=531"
+    },
+    {
+      "name": "Hulu",
+      "icon": "special://skin/extras/icons/hulu.png",
+      "path": "plugin://plugin.video.redlight/?mode=build_movie_list&action=tmdb_movies_providers&key_id=15"
+    },
+    {
+      "name": "Magellan TV",
+      "icon": "special://skin/extras/icons/mag.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=551"
+    },
+    {
+      "name": "Rakuten Viki",
+      "icon": "special://skin/extras/icons/Rakuten.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=344"
+    },
+    {
+      "name": "STARZPLAY",
+      "icon": "special://skin/extras/icons/starz.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=630"
+    },
+    {
+      "name": "TOD",
+      "icon": "special://skin/extras/icons/tod.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1750"
+    }
+  ]
+}

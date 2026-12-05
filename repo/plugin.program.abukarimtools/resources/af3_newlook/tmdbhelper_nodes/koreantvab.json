@@ -1,0 +1,46 @@
+{
+  "name": "koreantvab",
+  "icon": "",
+  "list": [
+    {
+      "name": "Korean Drama AbuKarim",
+      "icon": "special://skin/extras/icons/kdramaw.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Drama%20AbuKarim&list_slug=korean-drama-abukarim&plugin_category=Korean%20Drama%20AbuKarim&tmdb_type=both&user_slug=taiseer999"
+    },
+    {
+      "name": "Top Kdramas",
+      "icon": "special://skin/extras/icons/kdramaw.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Top%20Kdramas&list_slug=top-kdramas&plugin_category=Top%20Kdramas&tmdb_type=both&user_slug=khandra"
+    },
+    {
+      "name": "Korean Dramas",
+      "icon": "special://skin/extras/icons/kdramaw.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Dramas&list_slug=korean-dramas-972cb8da-2c37-436c-acb4-4de43a79ae73&plugin_category=Korean%20Dramas&tmdb_type=both&user_slug=dandiandi"
+    },
+    {
+      "name": "Korean Dramas",
+      "icon": "special://skin/extras/icons/kdramaw.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Dramas&list_slug=korean-dramas&plugin_category=Korean%20Dramas&tmdb_type=both&user_slug=xscaredycat"
+    },
+    {
+      "name": "Latest Korean Shows Aired",
+      "icon": "special://skin/extras/icons/kdramaw.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75490&list_name=Latest%20Korean%20Shows%20Aired&plugin_category=Latest%20Korean%20Shows%20Aired"
+    },
+    {
+      "name": "Popular Korean Shows This Month",
+      "icon": "special://skin/extras/icons/kdramaw.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=78213&list_name=Popular%20Korean%20Shows%20This%20Month&plugin_category=Popular%20Korean%20Shows%20This%20Month"
+    },
+    {
+      "name": "Upcoming Korean Shows",
+      "icon": "special://skin/extras/icons/kdramaw.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75586&list_name=Upcoming%20Korean%20Shows&plugin_category=Upcoming%20Korean%20Shows"
+    },
+    {
+      "name": "Korean Thriller Shows",
+      "icon": "special://skin/extras/icons/kdramaw.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75566&list_name=Korean%20Thriller%20Shows&plugin_category=Korean%20Thriller%20Shows"
+    }
+  ]
+}

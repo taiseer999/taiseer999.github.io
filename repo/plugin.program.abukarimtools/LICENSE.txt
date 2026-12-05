@@ -1,0 +1,57 @@
+AB Tools (plugin.program.abukarimtools)
+Copyright (c) 2025-2026 Taiseer (Abukarim, taiseer999). All rights reserved.
+
+This licence applies to AB Tools version 4.12.0 and every later version.
+Versions published before 4.12.0 were released under the GNU General Public
+License v3.0 or later and remain under that licence for anyone who received
+them.
+
+1. Permitted use
+   You may download, install and use AB Tools free of charge, on devices you
+   own or control, for your own personal, non-commercial use. You may read
+   its source code to understand how it works.
+
+2. Not permitted without prior written permission from the copyright holder
+   a. Redistributing AB Tools, in whole or in part, in original or modified
+      form: in another repository, a build, a wizard, a device image, an app
+      store, a file-sharing service or any download link.
+   b. Copying any part of its source code, artwork, icons, texts or
+      translations into another add-on, program or project.
+   c. Publishing a modified version, a fork, or a work derived from it.
+   d. Selling AB Tools, charging for access to it, or bundling it with a paid
+      product, subscription or device.
+   e. Removing or changing this licence, the copyright notices, or the
+      add-on's name and author.
+
+   The official source of AB Tools is https://taiseer999.github.io .
+   Linking to that page is permitted.
+
+3. Parts written by others
+   AB Tools contains or delivers parts written by others. They are listed in
+   THIRD-PARTY-NOTICES.txt, each with its own licence, and nothing in this
+   licence limits the rights that licence gives you for that part. This
+   licence covers only the code, artwork and texts written for AB Tools by
+   its copyright holder.
+
+4. No warranty
+   AB Tools is provided "as is", without warranty of any kind, express or
+   implied. The copyright holder is not liable for any damage, data loss or
+   other harm arising from its use, including the changes it makes to other
+   add-ons, skins or settings on your device.
+
+5. Termination
+   Any use that breaks these terms ends your permission to use AB Tools.
+
+Permission requests: https://buymeacoffee.com/taiseer999
+
+----------------------------------------------------------------------------
+ملخص بالعربية (النص الإنجليزي أعلاه هو المعتمد)
+
+يُسمح بتنزيل AB Tools وتثبيته واستخدامه مجانًا على أجهزتك للاستخدام الشخصي
+غير التجاري، وبقراءة كوده. ولا يُسمح دون إذن كتابي مسبق من صاحب الحقوق بإعادة
+توزيعه كليًّا أو جزئيًّا، أصليًّا أو معدّلًا، في مستودع أو بناء أو معالج أو صورة
+نظام أو أي رابط تنزيل، ولا بنسخ أي جزء من كوده أو رسومه أو نصوصه إلى مشروع آخر،
+ولا بنشر نسخة معدّلة منه، ولا ببيعه، ولا بحذف هذا الترخيص أو اسم المؤلف. وتبقى
+الأجزاء المأخوذة من غيره خاضعة لتراخيصها الأصلية المذكورة في
+THIRD-PARTY-NOTICES.txt. أما الإصدارات السابقة للإصدار 4.12.0 فتبقى تحت رخصة
+GPL-3.0 التي نُشرت بها.

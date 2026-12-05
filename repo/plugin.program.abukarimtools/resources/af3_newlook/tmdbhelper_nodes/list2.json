@@ -1,0 +1,56 @@
+{
+  "name": " I قوائم مصنفة",
+  "icon": "",
+  "list": [
+    {
+      "name": "تمثيل بارع",
+      "icon": "special://skin/extras/icons/Well-acted.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Well-acted&list_slug=well-acted&plugin_category=Well-acted&user_slug=rizreflects"
+    },
+    {
+      "name": "قصص حقيقية",
+      "icon": "special://skin/extras/icons/True-story-based.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=True-story-based&list_slug=true-story-based&plugin_category=True-story-based&user_slug=rizreflects"
+    },
+    {
+      "name": "كئيب",
+      "icon": "special://skin/extras/icons/Depressing.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Depressing&list_slug=depressing&plugin_category=Depressing&user_slug=rizreflects"
+    },
+    {
+      "name": "مؤثرة",
+      "icon": "special://skin/extras/icons/Touching.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Touching&list_slug=touching&plugin_category=Touching&user_slug=rizreflects"
+    },
+    {
+      "name": "مُلهمة",
+      "icon": "special://skin/extras/icons/Inspiring.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Inspiring&list_slug=inspiring&plugin_category=Inspiring&user_slug=rizreflects"
+    },
+    {
+      "name": "دافئة للقلب",
+      "icon": "special://skin/extras/icons/Heart-warming.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Heart-warming&list_slug=heart-warming&plugin_category=Heart-warming&user_slug=rizreflects"
+    },
+    {
+      "name": "عاطفي",
+      "icon": "special://skin/extras/icons/Emotional.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Emotional&list_slug=emotional&plugin_category=Emotional&user_slug=rizreflects"
+    },
+    {
+      "name": "الشعور بالسعادة",
+      "icon": "special://skin/extras/icons/Feel-good.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Feel-good&list_slug=feel-good&plugin_category=Feel-good&user_slug=rizreflects"
+    },
+    {
+      "name": "غريب",
+      "icon": "special://skin/extras/icons/Weird.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Weird&list_slug=weird&plugin_category=Weird&user_slug=rizreflects"
+    },
+    {
+      "name": "قوي",
+      "icon": "special://skin/extras/icons/Intense.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Intense&list_slug=intense&plugin_category=Intense&user_slug=rizreflects"
+    }
+  ]
+}

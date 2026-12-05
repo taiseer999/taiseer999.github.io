@@ -1,0 +1,16 @@
+{
+  "name": "Lists",
+  "icon": "",
+  "list": [
+    {
+      "name": "Lists-القوائم",
+      "icon": "special://skin/extras/icons/moviesl.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=tvsort.json&info=dir_custom_node"
+    },
+    {
+      "name": "Arabic TV",
+      "icon": "special://skin/extras/icons/tva.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=Arabic%20TV.json&info=dir_custom_node&plugin_category=Arabic%20TV"
+    }
+  ]
+}

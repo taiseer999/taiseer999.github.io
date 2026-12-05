@@ -1,0 +1,11 @@
+{
+  "name": "shahid",
+  "icon": "",
+  "list": [
+    {
+      "name": "Shahid  vip",
+      "icon": "/storage/.kodi/addons/script.module.tmdbhelper.sync.mdblist//resources/icons/mdblist/mdblist.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=200631&list_name=Shahid%20%20vip&plugin_category=Shahid%20%20vip"
+    }
+  ]
+}

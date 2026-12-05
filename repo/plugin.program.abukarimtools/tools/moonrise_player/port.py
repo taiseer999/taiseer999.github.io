@@ -1,0 +1,362 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. GPL-3.0-or-later (port of Moonrise by jamal2362), see resources/licenses/GPL-3.0.txt
+"""Moonrise -> AF3 "Moonrise Player" port generator (AB Tools 4.12.136, 4.12.137).
+
+    python3 port.py <skin.moonrise checkout> <out dir>
+
+Takes Moonrise's Video OSD (VideoOSD.xml) and seek bar / pause screen
+(DialogSeekBar.xml), follows every include / variable / expression / constant
+they use, and writes them as one AF3 include file with everything renamed
+ABK_MR_* (fonts abk_mr_*, textures abk_mr/..., skin settings and window
+properties abk.mr.*, skin strings -> AB Tools strings). Textures are pulled
+out of Moonrise's media/Textures.xbt (xbt.py). Writes:
+
+    Includes_ABK_MoonrisePlayer.xml   the includes
+    media/...                         textures (go to AF3 media/abk_mr/)
+    media.txt, fonts.txt, strings.json
+"""
+import json
+import os
+import re
+import sys
+
+from lxml import etree as ET
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xbt  # noqa: E402
+
+SRC, OUT = sys.argv[1], sys.argv[2]
+X = os.path.join(SRC, '1080i')
+ALL = {f: open(os.path.join(X, f), encoding='utf-8').read() for f in os.listdir(X) if f.endswith('.xml')}
+TOP = ('VideoOSD.xml', 'DialogSeekBar.xml')
+KINDS = ('include', 'variable', 'expression', 'constant')
+DEFS = {k: {} for k in KINDS}
+for fn, s in ALL.items():
+    for k in KINDS:
+        for m in re.finditer(r'<%s name="([^"]+)"' % k, s):
+            DEFS[k].setdefault(m.group(1), fn)
+
+
+def body(kind, name):
+    fn = DEFS[kind].get(name)
+    if not fn:
+        return None
+    s = ALL[fn]
+    i = s.index('<%s name="%s"' % (kind, name))
+    if kind == 'include':
+        depth = 0
+        for m in re.finditer(r'<include\b[^>]*?(/?)>|</include>', s[i:]):
+            if m.group(0).startswith('</'):
+                depth -= 1
+            elif not m.group(1):
+                depth += 1
+            if depth == 0:
+                return s[i:i + m.end()]
+    if kind == 'constant':
+        return s[i:s.index('</constant>', i) + 11]
+    return s[i:s.index('</%s>' % kind, i) + len(kind) + 3]
+
+
+SEEN = {k: [] for k in KINDS}
+
+
+def _want(kind, n, dynamic=False):
+    """n, or every defined name starting with n ($VAR[Name$PARAM[x]])."""
+    if not dynamic:
+        return [n] if n in DEFS[kind] else []
+    return [d for d in DEFS[kind] if d.startswith(n)]
+
+
+def scan(s):
+    incs = re.findall(r'<include(?: [^>]*?)?>([A-Za-z0-9_]+)</include>', s) + \
+        re.findall(r'<include content="([A-Za-z0-9_]+)"', s)
+    for kind, names in (('include', incs),
+                        ('variable', re.findall(r'\$VAR\[([A-Za-z0-9_]+)(\$PARAM)?', s)),
+                        ('expression', re.findall(r'\$EXP\[([A-Za-z0-9_]+)(\$PARAM)?', s))):
+        for n in names:
+            n, dyn = (n if isinstance(n, tuple) else (n, ''))
+            found = _want(kind, n, bool(dyn))
+            for d in found:
+                if d not in SEEN[kind]:
+                    SEEN[kind].append(d)
+                    scan(body(kind, d))
+            if not found:
+                print('UNDEFINED', kind, n)
+    # names handed over as a parameter and used as $EXP[$PARAM[x]] / $VAR[$PARAM[x]]
+    for n in re.findall(r'<param name="[^"]+" value="([A-Za-z][A-Za-z0-9_]*)"', s):
+        for kind in ('expression', 'variable'):
+            if n in DEFS[kind] and n not in SEEN[kind]:
+                SEEN[kind].append(n)
+                scan(body(kind, n))
+    for n in set(re.findall(r'\b([a-z][a-z0-9_]*)\b', s)):
+        if n in DEFS['constant'] and n not in SEEN['constant']:
+            SEEN['constant'].append(n)
+
+
+# ---------- window bodies ----------
+parser = ET.XMLParser(remove_blank_text=False, strip_cdata=False)
+
+
+def window(fname):
+    return ET.fromstring(ALL[fname].encode('utf-8'), parser)
+
+
+osd = window('VideoOSD.xml')
+seek = window('DialogSeekBar.xml')
+# the seek bar's slider id 401 is Kodi's own seek slider - AF3 keeps it
+for c in seek.find('controls').iter('control'):
+    if c.get('id') == '401':
+        c.getparent().remove(c)
+        break
+
+
+def inner(el):
+    return '\n'.join(ET.tostring(e, encoding='unicode') for e in el if isinstance(e.tag, str))
+
+
+OSD_CONTROLS = inner(osd.find('controls'))
+SEEK_CONTROLS = inner(seek.find('controls'))
+OSD_ROOT = [ET.tostring(e, encoding='unicode') for e in osd
+            if isinstance(e.tag, str) and e.tag in ('include', 'onload', 'onunload')
+            and not (e.tag == 'include' and (e.text or '').startswith('Anim_'))]
+scan(OSD_CONTROLS + SEEK_CONTROLS + '\n'.join(OSD_ROOT) + ALL['Defaults.xml'])
+print({k: len(v) for k, v in SEEN.items()})
+
+DEF_TXT = '\n'.join(body(k, n) for k in ('expression', 'variable', 'include') for n in SEEN[k])
+
+# ---------- Moonrise control defaults (Defaults.xml), appended to every control ----------
+DEFAULTS = {}
+for d in ET.fromstring(ALL['Defaults.xml'].encode('utf-8'), parser).iter('default'):
+    DEFAULTS[d.get('type')] = [e for e in d if isinstance(e.tag, str)]
+
+
+def apply_defaults(root):
+    for el in root.iter('control'):
+        for dflt in DEFAULTS.get(el.get('type'), []):
+            if el.find(dflt.tag) is None:
+                el.append(ET.fromstring(ET.tostring(dflt)))
+
+
+def with_defaults(xml_text):
+    root = ET.fromstring(('<r>' + xml_text + '</r>').encode('utf-8'), parser)
+    apply_defaults(root)
+    return ''.join(ET.tostring(e, encoding='unicode') if isinstance(e.tag, str) else '' for e in root)
+
+
+OSD_CONTROLS = with_defaults(OSD_CONTROLS)
+SEEK_CONTROLS = with_defaults(SEEK_CONTROLS)
+DEF_TXT = with_defaults(DEF_TXT)
+
+# ---------- names ----------
+COLORS = dict(re.findall(r'<color name="([^"]+)">([0-9A-Fa-f]{8})</color>',
+                         open(os.path.join(SRC, 'colors', 'defaults.xml'), encoding='utf-8').read()))
+FONTS = {}
+for m in re.finditer(r'<font>\s*<name>([^<]+)</name>(.*?)</font>', ALL['Font.xml'], re.S):
+    FONTS.setdefault(m.group(1), m.group(2))
+PO = open(os.path.join(SRC, 'language', 'resource.language.en_gb', 'strings.po'), encoding='utf-8').read()
+EN = dict((int(k), v) for k, v in re.findall(r'msgctxt "#(\d+)"\nmsgid "((?:[^"\\]|\\.)*)"', PO))
+STR_BASE = 32550
+used_fonts, used_tex = set(), set()
+
+
+def rename(t):
+    for kind, pfx in (('include', 'ABK_MR_'), ('variable', 'ABK_MR_'), ('expression', 'ABK_MR_')):
+        for n in sorted(SEEN[kind], key=len, reverse=True):
+            q = re.escape(n)
+            if kind == 'include':
+                t = re.sub(r'(<include name="|<include content="|<include>|<include condition="[^"]*">)%s(?=["<])' % q,
+                           r'\g<1>' + pfx + n, t)
+            else:
+                tag, ref = ('variable', 'VAR') if kind == 'variable' else ('expression', 'EXP')
+                t = t.replace('<%s name="%s"' % (tag, n), '<%s name="%s%s"' % (tag, pfx, n))
+                t = re.sub(r'\$%s\[%s(?=[\]$,])' % (ref, q), '$%s[%s%s' % (ref, pfx, n), t)
+    # 4.12.139: expression / variable names passed as parameter values
+    if '$EXP[$PARAM[' in t or '$VAR[$PARAM[' in t or '<param name=' in t:
+        names = set(SEEN['expression']) | set(SEEN['variable'])
+        t = re.sub(r'(<param name="[^"]+" value=")([A-Za-z][A-Za-z0-9_]*)(")',
+                   lambda m: m.group(1) + ('ABK_MR_' + m.group(2) if m.group(2) in names else m.group(2)) + m.group(3), t)
+    # dynamic $VAR[Prefix$PARAM[x]] names (defs already renamed above)
+    for kind, ref in (('variable', 'VAR'), ('expression', 'EXP')):
+        for n in set(re.findall(r'\$%s\[([A-Za-z0-9_]+)\$PARAM' % ref, t)):
+            if not n.startswith('ABK_MR_'):
+                t = t.replace('$%s[%s$PARAM' % (ref, n), '$%s[ABK_MR_%s$PARAM' % (ref, n))
+    # 4.12.138: constants written in as numbers - AF3 did not resolve them
+    # through $PARAM (the OSD panel came out full width, shifted right)
+    for n in SEEN['constant']:
+        v = re.search(r'>([^<]*)<', body('constant', n)).group(1).strip()
+        t = re.sub(r'(?<=[>"\s(,])%s(?=[<"\s),])' % re.escape(n), v, t)
+
+    def font(m):
+        used_fonts.add(m.group(1))
+        return 'abk_mr_' + m.group(1)
+    names = '|'.join(sorted((re.escape(f) for f in FONTS), key=len, reverse=True))
+    t = re.sub(r'(?<=[>"])(%s)(?=[<"])' % names, font, t)
+    cols = '|'.join(sorted((re.escape(c) for c in COLORS), key=len, reverse=True))
+    t = re.sub(r'(?<=[>"])(%s)(?=[<"])' % cols, lambda m: COLORS[m.group(1)], t)
+    return t
+
+
+# ---------- textures ----------
+XD, XF = xbt.read(os.path.join(SRC, 'media', 'Textures.xbt'))
+LOOSE = {}
+for r, _d, fs in os.walk(os.path.join(SRC, 'media')):
+    for f in fs:
+        if f.endswith('.png'):
+            p = os.path.relpath(os.path.join(r, f), os.path.join(SRC, 'media')).replace(os.sep, '/')
+            LOOSE[p] = os.path.join(r, f)
+ALLTEX = set(XF) | set(LOOSE)
+TOPDIRS = sorted({p.split('/')[0] for p in ALLTEX if '/' in p}, key=len, reverse=True)
+
+
+def textures(t):
+    pat = r'(?<=[>"])((?:%s)/(?:[^<"]*?\.png|[A-Za-z0-9_/]*/))(?=[<"])' % '|'.join(map(re.escape, TOPDIRS))
+
+    def rep(m):
+        p = m.group(1)
+        if p.endswith('/'):                  # a folder ($VAR[...]name.png after it)
+            used_tex.update(x for x in ALLTEX if x.startswith(p))
+            return 'abk_mr/' + p
+        rx = '^' + re.sub(r'\\\$(?:INFO|VAR|PARAM|ESCINFO)\\\[.*?\\\]', '.*', re.escape(p)) + '$'
+        hits = [x for x in ALLTEX if re.match(rx, x)]
+        if not hits:
+            print('texture not found:', p)
+        used_tex.update(hits)
+        return 'abk_mr/' + p
+    return re.sub(pat, rep, t)
+
+
+# ---------- strings, settings, properties, scripts ----------
+STRMAP = {}
+
+
+def strings(t):
+    def s(m):
+        sid = int(m.group(1))
+        STRMAP.setdefault(sid, STR_BASE + len(STRMAP))
+        return '$ADDON[plugin.program.abukarimtools %d]' % STRMAP[sid]
+    return re.sub(r'\$LOCALIZE\[(3[1-9]\d{3})\]', s, t)
+
+
+def settings(t):
+    # ratings: TMDb Helper's own player properties instead of moonrise_home.py
+    for k in re.findall(r'moonrise\.rt\.([a-z0-9_]+)', t):
+        if k not in ('src', 'tmdb_id', 'osdpath', 'path', 'nextpath'):
+            t = t.replace('Property(moonrise.rt.%s)' % k, 'Property(TMDbHelper.Player.%s)' % k)
+    # the OSD's people row: AF3 opens TMDb Helper's info dialog itself
+    t = t.replace(',call_auto=1171', '')
+    t = re.sub(r'\bmoonrise\.(?=[a-z])', 'abk.mr.', t)
+    return t
+
+
+AWARDS_ONLOAD = (
+    '<!-- ABK: ratings come from TMDb Helper\'s player properties (no moonrise_home.py) -->\n'
+    '        <onload>SetProperty(abk.mr.rt.src,player,home)</onload>\n'
+    '        <onload>SetProperty(abk.mr.rt.tmdb_id,player,home)</onload>\n'
+    '        <onload>ClearProperty(abk.mr.rt.osdpath,home)</onload>')
+
+
+def convert(t):
+    t = rename(t)
+    t = textures(t)
+    t = strings(t)
+    t = settings(t)
+    return t
+
+
+defs = convert(DEF_TXT)
+# 4.12.137: Stats opens TinyPPI (AF3's PPI button does the same)
+assert 'value="Action(PlayerProcessInfo)"' in defs
+defs = defs.replace('value="Action(PlayerProcessInfo)"', 'value="RunScript(script.tinyppi)"')
+defs = re.sub(r'(<include name="ABK_MR_MROSD_AwardsOnload">)[\s\S]*?(</include>)',
+              lambda m: m.group(1) + '\n        ' + AWARDS_ONLOAD + '\n    ' + m.group(2), defs)
+# 4.12.141: with a next-up title on the info row the ratings only had 540 px
+# and the sixth rating lost its number; ratings 760, next-up title max 300
+assert '<param name="withnext_w" value="540"/>' in OSD_CONTROLS
+OSD_CONTROLS = OSD_CONTROLS.replace('<param name="withnext_w" value="540"/>', '<param name="withnext_w" value="760"/>')
+_i = defs.index('<include name="ABK_MR_MROSD_InfoRow">')
+_j = defs.index('</definition>', _i)
+assert defs.count('<width max="480">auto</width>', _i, _j) == 1
+defs = defs[:_i] + defs[_i:_j].replace('<width max="480">auto</width>', '<width max="300">auto</width>') + defs[_j:]
+osd_c = convert(OSD_CONTROLS)
+seek_c = convert(SEEK_CONTROLS)
+root_items = convert('\n'.join(OSD_ROOT))
+
+ON = 'Skin.HasSetting(abk.moonriseplayer)'
+# 4.12.138: the film's colour (AB Tools' resources/lib/moonrise_colours.py)
+COLOURS = ('<onload condition="!Skin.HasSetting(abk.mr.noartcolour) + Player.HasVideo + !Pvr.IsPlayingTV">'
+           'RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/moonrise_colours.py,player)</onload>')
+RUN = '!Pvr.IsPlayingTV'
+head = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<!-- AB Tools "AF3: Moonrise Player" - the player of the Moonrise skin by jamal2362\n'
+        '     (github.com/CE-Repo/skin.moonrise, GPL-2.0-or-later), ported to Arctic Fuse 3:\n'
+        '     Video OSD and the seek bar / pause screen. Shown while the skin bool\n'
+        '     abk.moonriseplayer is set; live TV keeps the AF3 player.\n'
+        '     Generated by tools/moonrise_player/port.py - do not hand-edit. -->\n<includes>\n')
+win = ('    <include name="ABK_MR_VideoOSD_Window">\n'
+       '        %s\n'
+       '        <onload condition="%s + !Player.PauseEnabled">SetFocus(603)</onload>\n'
+       '        <onload condition="%s + Player.PauseEnabled">SetFocus(602)</onload>\n'
+       '        %s\n'
+       '    </include>\n'
+       '    <include name="ABK_MR_SeekBar_Window">\n'
+       '        %s\n'
+       '    </include>\n') % (root_items.replace('\n', '\n        '), RUN, RUN, COLOURS, COLOURS)
+
+
+# 4.12.137: Moonrise draws its OSD 1760 px wide (80..1840); on AF3 it is
+# scaled down from the bottom centre so it sits narrower on the screen.
+# 4.12.141: back to full size on the AM9 (the 4.12.137 "too wide" came from
+# the Mac window cutting the GUI's right side); 100 = no zoom element
+ZOOM = 100
+ZOOM_ANIM = ('            <animation effect="zoom" start="%d" end="%d" center="960,1080" time="0" '
+             'condition="true">Conditional</animation>\n' % (ZOOM, ZOOM)) if ZOOM != 100 else ''
+
+
+def group(name, inner_xml, visible):
+    return ('    <include name="%s">\n        <control type="group">\n            <visible>%s</visible>\n%s%s\n'
+            '        </control>\n    </include>\n' % (name, visible, ZOOM_ANIM, inner_xml))
+
+
+body_xml = (defs + '\n' + win
+            + group('ABK_MR_VideoOSD', osd_c, RUN)
+            + group('ABK_MR_SeekBar', seek_c, RUN))
+out = head + body_xml + '</includes>\n'
+ET.fromstring(out.encode('utf-8'))           # well-formed
+os.makedirs(OUT, exist_ok=True)
+open(os.path.join(OUT, 'Includes_ABK_MoonrisePlayer.xml'), 'w', encoding='utf-8').write(out)
+
+# "Sleep after this" (Moonrise Custom_1155_SleepAfter.xml) as AF3 custom window 1187
+sl = settings(ALL['Custom_1155_SleepAfter.xml']).replace('id="1155"', 'id="1187"')
+sl = sl.replace('<!-- "Sleep after this"', '<!-- AB Tools "AF3: Moonrise Player" - from Moonrise by jamal2362 (GPL-2.0-or-later). "Sleep after this"')
+ET.fromstring(sl.encode('utf-8'))
+open(os.path.join(OUT, 'Custom_1187_ABK_MR_SleepAfter.xml'), 'w', encoding='utf-8').write(sl)
+
+# media
+for p in sorted(used_tex):
+    dst = os.path.join(OUT, 'media', *p.split('/'))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if p in LOOSE:
+        open(dst, 'wb').write(open(LOOSE[p], 'rb').read())
+    else:
+        xbt.extract(XD, XF[p], dst)
+open(os.path.join(OUT, 'media.txt'), 'w').write('\n'.join(sorted(used_tex)))
+
+# fonts: Moonrise's sizes, the AF3 fontset's own files (Arabic-safe)
+fl = []
+for n in sorted(used_fonts):
+    b = FONTS[n]
+    fn = re.search(r'<filename>([^<]+)</filename>', b).group(1)
+    sz = re.search(r'<size>([^<]+)</size>', b).group(1)
+    ls = re.search(r'<linespacing>([^<]+)</linespacing>', b)
+    weight = 'font_regular' if re.search(r'Regular|Medium', fn) and 'Display' not in fn and 'Serif' not in fn else 'font_bold'
+    fl.append('<font><name>abk_mr_%s</name><filename>$PARAM[%s]</filename><size>%s</size>%s</font>'
+              % (n, weight, sz, '<linespacing>%s</linespacing>' % ls.group(1) if ls else ''))
+open(os.path.join(OUT, 'fonts.txt'), 'w').write('\n'.join(fl))
+json.dump({str(v): [k, EN.get(k, '??')] for k, v in STRMAP.items()},
+          open(os.path.join(OUT, 'strings.json'), 'w'), ensure_ascii=False, indent=0)
+
+rest = re.sub(r'abk_mr\w*|ABK_MR_\w+|abk\.mr\.', '', out)
+print('fonts', len(fl), 'textures', len(used_tex), 'strings', len(STRMAP))
+print('leftover moonrise:', sorted(set(re.findall(r'moonrise[^\s"<]{0,30}', rest)))[:20])
+print('leftover LOCALIZE 31xxx:', re.findall(r'\$LOCALIZE\[3[1-9]\d{3}\]', out)[:5])
+print('scripts:', sorted(set(re.findall(r'RunScript\(([^,)]+)', out))))

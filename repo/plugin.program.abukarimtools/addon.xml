@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.program.abukarimtools"
+       name="AB Tools"
+       version="4.12.147"
+       provider-name="Abukarim">
+
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="script.module.requests" optional="true"/>
+    <import addon="script.module.six" optional="true"/>
+    <!-- 4.12.63: AF3 Auto Trailers through the YouTube add-on - a MUST now: Kodi installs
+         it together with AB Tools (from repository.taiseer; origin_fix pins it there).
+         A box whose repositories carry no plugin.video.youtube cannot install AB Tools. -->
+    <import addon="plugin.video.youtube" version="7.0.0"/>
+    <import addon="script.module.unicache" version="1.0.1"/>
+    <import addon="script.module.urldispatcher" version="1.1.0"/>
+    <import addon="script.module.scrapetube" version="2.8.2" optional="true"/>
+    <import addon="script.module.resolveurl" version="5.1.210"/>
+    <import addon="script.module.resolveurl.pluginsgr" version="0.2.5"/>
+    <import addon="script.module.websocket" version="1.6.4"/>
+    <import addon="script.module.magneto" version="6.10.01"/>
+    <import addon="script.module.netclient" version="1.2.0"/>
+    <import addon="script.module.parsers" version="1.0.0"/>
+    <import addon="script.module.python.twitch" version="3.0.2"/>
+    <!-- 4.8.69: AF3 OSD Flags Style badges (a must; same repo as AF3) -->
+    <import addon="resource.images.af3.frbadges" version="1.0.18"/>
+    <!-- 4.8.77: the classic colour badges are required too ("AF3: Classic OSD Flags" retired) -->
+    <import addon="resource.images.af3.classicflags" version="1.0.0"/>
+  </requires>
+
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>executable</provides>
+  </extension>
+
+  <extension point="xbmc.service" library="service.py"/>
+
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">AB Tools - all-in-one Kodi maintenance and skin toolkit</summary>
+    <description lang="en_GB">ABUKARIM TOOLS is an all-in-one utility for managing your Kodi setup. It bundles a Skin Installer and Skin Switcher, full backup and restore of your userdata, and quick access to the ABUKARIM Wizard and its maintenance tools (Total Clean and old thumbnail cleanup). A built-in patcher keeps popular add-ons (Seren, Prism, TinyPPI, Arctic Fuse 3, TMDbHelper, RedLight and more) working correctly on CoreELEC and Kodi, and re-applies its fixes automatically after those add-ons update. Also includes handy maintenance tools such as a speed test, a CPU benchmark and an add-on database rebuild.</description>
+    <summary lang="ar_SA">أدوات أبوكريم - حزمة متكاملة لصيانة كودي وإدارة الواجهات</summary>
+    <description lang="ar_SA">أدوات أبوكريم هي أداة شاملة لإدارة نظام كودي لديك. تجمع بين مثبّت الواجهات ومبدّل الواجهات، والنسخ الاحتياطي الكامل لبيانات المستخدم واستعادتها، ووصولاً سريعاً إلى معالج أبوكريم وأدوات الصيانة فيه (التنظيف الشامل وحذف الصور المصغّرة القديمة). كما تتضمّن أداة ترقيع مدمجة تُبقي الإضافات الشائعة (Seren وTinyPPI وArctic Fuse 3 وTMDbHelper وRedLight وغيرها) تعمل بشكل صحيح على CoreELEC وكودي، وتعيد تطبيق إصلاحاتها تلقائياً بعد تحديث تلك الإضافات. وتشمل أيضاً أدوات صيانة مفيدة مثل اختبار السرعة واختبار أداء المعالج وإعادة بناء قاعدة بيانات الإضافات.</description>
+    <license>LicenseRef-ABTools (personal use only, no redistribution - see LICENSE.txt)</license>
+    <news>v4.12.147: YouTube TV interface uses the skin's own font (the font chosen in the skin settings). v4.12.146: Kodi 21 - add-on settings saved by Kodi 22 (they froze Home) are repaired by themselves at boot, then Kodi restarts once; Maintenance > Fix Add-on Settings Version is always listed. v4.12.144: YouTube and Dex Hub tabs - "Opening: after 4 seconds" (was 2). v4.12.143: BetterPOV is no longer installed by itself - it is in the Add-on Portal (from repository.betterpov), with مرقاب, ArabLite and Najd Prayer. v4.12.142: Moonrise Player updated to the latest Moonrise (lighter OSD pills, full Dolby names, premiere date in the year pill). v4.12.141: Moonrise Player - full width again, all ratings keep their numbers beside the next-up title, shorter Sleep label. v4.12.140: Player Style page lists Arctic Fuse 3, Lucent and Moonrise directly, with the Moonrise colours and coloured ratings under them. v4.12.139: Moonrise Player - audio / subtitle list markers fixed. v4.12.138: Moonrise Player - OSD position fixed, colours from the film poster (or day / night), coloured ratings option (Customizations > Player > Player Style). v4.12.137: Moonrise Player - AF3 info overlay and home codec logos hidden, Stats opens TinyPPI, OSD narrower. v4.12.136: Customizations > Player: Player Style - Arctic Fuse 3, Lucent or the new Moonrise player (OSD and pause screen from the Moonrise skin).</news>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+      <banner>resources/media/banner.jpg</banner>
+      <clearlogo>resources/media/clearlogo.png</clearlogo>
+    </assets>
+    <platform>all</platform>
+  </extension>
+
+</addon>
