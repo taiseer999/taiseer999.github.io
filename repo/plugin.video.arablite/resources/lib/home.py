@@ -435,12 +435,17 @@ def run_home(ctx, api):
     """تُفتح فورًا؛ الصفوف تُحمَّل داخل النافذة (بطاقات رمادية أولًا).
     نافذة كاملة (WindowXML) لا حوار: التشغيل يحدث فوقها ويعود إليها."""
     if _gprop("open") == "true":
-        return
+        if xbmc.getCondVisibility("Window.IsVisible(arablite_home.xml)"):
+            ctx.log("home: already open")
+            return
+        ctx.log("home: clearing stale open flag (window not visible)", xbmc.LOGWARNING)
+        _cprop("open")
     try:
         switching = time.time() - float(_gprop("suppress") or 0) < 5
     except ValueError:
         switching = False
     if switching:
+        ctx.log(f"home: root reload after close, pending={_gprop('pending')[:60]!r}")
         return _open_pending(reload=True)
     _sprop("open", "true")
     choice = None
@@ -1039,8 +1044,12 @@ class Home(xbmcgui.WindowXML):
         if action_id in CLOSING_ACTIONS:
             if self.page != "home":
                 return self.show_page("home")
-            self.choice = None
-            self.close()
+            if not self.ctx.get_bool("confirm_exit", True) or xbmcgui.Dialog().yesno(
+                    self.ctx.addon_name, "هل تريد الخروج من الإضافة؟", nolabel="لا", yeslabel="نعم"):
+                self.choice = None
+                self.close()
+            else:
+                self._guard_focus()
         elif action_id in CONTEXT_ACTIONS and self.getFocusId() in ROW_IDS:
             focus = self.getFocusId()
             listitem = self._ctl(focus).getSelectedItem()

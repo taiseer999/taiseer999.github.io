@@ -20,6 +20,7 @@
     <category label="الواجهة">
         <setting id="home_enabled" type="bool" label="الواجهة الرئيسية الجديدة (صفوف الملصقات)" default="true"/>
         <setting id="continue_row" type="bool" label="صف «متابعة المشاهدة» في الرئيسية" default="true"/>
+        <setting id="confirm_exit" type="bool" label="السؤال قبل الخروج عند الضغط على رجوع في الرئيسية" default="true"/>
     </category>
 
     <category label="Trakt">

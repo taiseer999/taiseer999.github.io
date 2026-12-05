@@ -446,24 +446,44 @@ def _home_api():
     }
 
 
-def _browsing_here(ctx):
-    """الجذر مفتوح في نافذة الفيديو من ArabLite نفسها (لا ودجت في الواجهة)."""
+def _home_gate(ctx):
+    """(فتح الواجهة؟، السبب). تُفتح إذا كان الجذر في نافذة الفيديو من ArabLite نفسها، لا ودجت في الواجهة.
+    Container.PluginName قد يتأخر لحظة بعد endOfDirectory، فيُنتظر حتى ثانية."""
+    plugin = ""
     for _ in range(10):
-        if xbmc.getInfoLabel("Container.PluginName") == ctx.addon_id:
-            return True
+        plugin = xbmc.getInfoLabel("Container.PluginName")
+        if plugin == ctx.addon_id:
+            return True, "plugin"
+        if plugin:  # حاوية إضافة أخرى (ودجت)
+            break
         xbmc.sleep(100)
-    return False
+    in_videos = xbmc.getCondVisibility("Window.IsActive(videos)")
+    if not plugin and in_videos:
+        return True, "videos window"
+    return False, f"plugin={plugin!r} videos={in_videos}"
 
 
 def maybe_run_home(ctx):
-    if ctx.handle < 0 or not ctx.get_bool("home_enabled", True) or not _browsing_here(ctx):
+    if ctx.handle < 0:
+        return
+    if not ctx.get_bool("home_enabled", True):
+        ctx.log("home: disabled in settings")
+        return
+    ok, reason = _home_gate(ctx)
+    ctx.log(f"home: {'opening' if ok else 'skipped'} ({reason})")
+    if not ok:
         return
     try:
         from resources.lib import home
+
+        home.run_home(ctx, _home_api())
     except Exception as exc:
-        ctx.log(f"Home unavailable: {exc}", xbmc.LOGERROR)
-        return
-    home.run_home(ctx, _home_api())
+        import traceback
+
+        ctx.log(f"home: failed to open: {exc}\n{traceback.format_exc()}", xbmc.LOGERROR)
+        xbmcgui.Dialog().notification(
+            ctx.addon_name, f"تعذّر فتح الواجهة الجديدة: {exc}", xbmcgui.NOTIFICATION_ERROR, 6000
+        )
 
 
 def list_root(ctx, classic=False):
