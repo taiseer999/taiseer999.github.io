@@ -1,3 +1,25 @@
+v4.12.160  (2026-12-06)
+- Moonrise Player regenerated from Moonrise main b576ed0 (22 new commits
+  since 39e83ed, almost all home / video info / library / PVR screens).
+  What reaches the player:
+  - "Disable TMDb Helper label formatting": the cast and director rows ask
+    TMDb Helper with labelformatting=false - plain names.
+  - "Set selected label colors to on-accent": a focused label sits on the
+    accent fill in on-accent colour (matters for the white accent of the
+    new AMOLED / Lucent looks - dark text on white).
+  - a hidden "ghost" helper (Anim_Ghost) for the same rows.
+  Same 107 textures, 28 strings; every reference resolves.
+
+v4.12.159  (2026-12-06)
+- Moonrise colours: two new looks for the Moonrise Player (Player Style >
+  Moonrise colours), written by moonrise_colours.py to the same
+  abk.mr.art.* properties as the poster colours:
+  - AMOLED (true black): black panel and chips, white text, white accent.
+  - Lucent (glass): see-through dark panel (65 %), frosted white chips and
+    lines, white focus - the Lucent player's glass look.
+  Both apply at once and are re-asserted on every OSD / seek-bar open (so
+  they survive a restart). Strings 32616-32617.
+
 v4.12.158  (2026-12-06)
 - Player Style page: new row "Title as clear logo" (On / Off) for the
   Moonrise Player - Moonrise's own "Title in the player: Clearlogo"

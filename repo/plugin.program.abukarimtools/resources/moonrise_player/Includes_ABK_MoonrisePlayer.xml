@@ -993,14 +993,14 @@
 		<value>$INFO[ListItem.Label2]</value>
 	</variable>
 <variable name="ABK_MR_MROSD_DirectorsPath">
-		<value condition="VideoPlayer.Content(movies) + !String.IsEmpty(VideoPlayer.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?info=crew&amp;type=movie&amp;tmdb_id=$INFO[VideoPlayer.UniqueID(tmdb)]&amp;filter_key=role&amp;filter_value=Director&amp;filter_operator=eq</value>
-		<value condition="VideoPlayer.Content(movies)">plugin://plugin.video.themoviedb.helper/?info=crew&amp;type=movie&amp;query=$ESCINFO[VideoPlayer.Title]&amp;year=$INFO[VideoPlayer.Year]&amp;filter_key=role&amp;filter_value=Director&amp;filter_operator=eq</value>
+		<value condition="VideoPlayer.Content(movies) + !String.IsEmpty(VideoPlayer.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;type=movie&amp;tmdb_id=$INFO[VideoPlayer.UniqueID(tmdb)]&amp;filter_key=role&amp;filter_value=Director&amp;filter_operator=eq</value>
+		<value condition="VideoPlayer.Content(movies)">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;type=movie&amp;query=$ESCINFO[VideoPlayer.Title]&amp;year=$INFO[VideoPlayer.Year]&amp;filter_key=role&amp;filter_value=Director&amp;filter_operator=eq</value>
 	</variable>
 <variable name="ABK_MR_MROSD_CastPath">
 		<value condition="$EXP[ABK_MR_MROSD_IsPVR]"/>
-		<value condition="VideoPlayer.Content(movies) + !String.IsEmpty(VideoPlayer.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;type=movie&amp;tmdb_id=$INFO[VideoPlayer.UniqueID(tmdb)]</value>
-		<value condition="VideoPlayer.Content(movies)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;type=movie&amp;query=$ESCINFO[VideoPlayer.Title]&amp;year=$INFO[VideoPlayer.Year]</value>
-		<value condition="VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.TvShowTitle)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;type=tv&amp;query=$ESCINFO[VideoPlayer.TvShowTitle]</value>
+		<value condition="VideoPlayer.Content(movies) + !String.IsEmpty(VideoPlayer.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=cast&amp;type=movie&amp;tmdb_id=$INFO[VideoPlayer.UniqueID(tmdb)]</value>
+		<value condition="VideoPlayer.Content(movies)">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=cast&amp;type=movie&amp;query=$ESCINFO[VideoPlayer.Title]&amp;year=$INFO[VideoPlayer.Year]</value>
+		<value condition="VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.TvShowTitle)">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=cast&amp;type=tv&amp;query=$ESCINFO[VideoPlayer.TvShowTitle]</value>
 	</variable>
 <variable name="ABK_MR_MR_Scrim">
 		<value condition="$EXP[ABK_MR_MR_ArtPalette]">$INFO[Window(Home).Property(abk.mr.art.ground)]</value>
@@ -2469,9 +2469,10 @@
 						<height>64</height>
 						<font>abk_mr_button_22</font>
 						<textcolor>$VAR[ABK_MR_MR_OnAccent]</textcolor>
+						<selectedcolor>$VAR[ABK_MR_MR_OnAccent]</selectedcolor>
 						<label>$VAR[ABK_MR_MROSD_SleepLabel]</label>
 						<visible>Control.HasFocus(70060)</visible>
-					<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><selectedcolor>$VAR[ABK_MR_MR_Ink]</selectedcolor><align>left</align><aligny>center</aligny><scroll>false</scroll><scrollspeed>40</scrollspeed></control>
+					<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><align>left</align><aligny>center</aligny><scroll>false</scroll><scrollspeed>40</scrollspeed></control>
 					<control type="label">
 						<left>56</left>
 						<top>0</top>
@@ -2649,9 +2650,10 @@
 						<font>abk_mr_ui_22_semibold</font>
 						<aligny>center</aligny>
 						<textcolor>$VAR[ABK_MR_MR_OnAccent]</textcolor>
+						<selectedcolor>$VAR[ABK_MR_MR_OnAccent]</selectedcolor>
 						<label>$PARAM[label]</label>
 						<visible>Control.HasFocus($PARAM[id]) | [$PARAM[active]]</visible>
-					<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><selectedcolor>$VAR[ABK_MR_MR_Ink]</selectedcolor><align>left</align><scroll>false</scroll><scrollspeed>40</scrollspeed></control>
+					<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><align>left</align><scroll>false</scroll><scrollspeed>40</scrollspeed></control>
 					<control type="label">
 						<width max="130">auto</width>
 						<height>64</height>
@@ -3037,10 +3039,11 @@
 				<font>abk_mr_ui_22_semibold</font>
 				<aligny>center</aligny>
 				<textcolor>$VAR[ABK_MR_MR_OnAccent]</textcolor>
+				<selectedcolor>$VAR[ABK_MR_MR_OnAccent]</selectedcolor>
 				<label>$PARAM[title]</label>
 				<scroll>true</scroll>
 				<visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
-			<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><selectedcolor>$VAR[ABK_MR_MR_Ink]</selectedcolor><align>left</align><scrollspeed>40</scrollspeed></control>
+			<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><align>left</align><scrollspeed>40</scrollspeed></control>
 			<control type="label">
 				<left>48</left>
 				<top>33</top>
@@ -3058,9 +3061,10 @@
 				<height>22</height>
 				<font>abk_mr_small_20</font>
 				<textcolor>$VAR[ABK_MR_MR_OnAccent]</textcolor>
+				<selectedcolor>$VAR[ABK_MR_MR_OnAccent]</selectedcolor>
 				<label>$PARAM[meta]</label>
 				<visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
-			<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><selectedcolor>$VAR[ABK_MR_MR_Ink]</selectedcolor><align>left</align><aligny>center</aligny><scroll>false</scroll><scrollspeed>40</scrollspeed></control>
+			<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><align>left</align><aligny>center</aligny><scroll>false</scroll><scrollspeed>40</scrollspeed></control>
 		</definition>
 	</include>
 <include name="ABK_MR_MROSD_CastRow">
@@ -4105,11 +4109,13 @@
 		</definition>
 	</include>
 <include name="ABK_MR_VidView_RatingsBar">
+		<param name="ghost">false</param>
 		<param name="width">500</param>
 		<param name="base">61</param>
 		<param name="limit">true</param>
 		<definition>
 			<control type="grouplist">
+				<include condition="$PARAM[ghost]">ABK_MR_Anim_Ghost</include>
 				<width>$PARAM[width]</width>
 				<height>32</height>
 				<orientation>horizontal</orientation>
@@ -4122,6 +4128,9 @@
 				</include>
 			<align>left</align></control>
 		</definition>
+	</include>
+<include name="ABK_MR_Anim_Ghost">
+		<animation effect="fade" start="0" end="0" time="0" condition="true">Conditional</animation>
 	</include>
 <include name="ABK_MR_VidView_RatingSlots">
 		<param name="base">61</param>
@@ -4214,8 +4223,9 @@
 					<align>center</align>
 					<font>abk_mr_num_20</font>
 					<textcolor>$VAR[ABK_MR_MR_OnAccent]</textcolor>
+					<selectedcolor>$VAR[ABK_MR_MR_OnAccent]</selectedcolor>
 					<label>$VAR[ABK_MR_OSD_SeekTimeLabel]</label>
-				<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><selectedcolor>$VAR[ABK_MR_MR_Ink]</selectedcolor><aligny>center</aligny><scroll>false</scroll><scrollspeed>40</scrollspeed></control>
+				<disabledcolor>$VAR[ABK_MR_MR_Disabled]</disabledcolor><aligny>center</aligny><scroll>false</scroll><scrollspeed>40</scrollspeed></control>
 			</control>
 		</definition>
 	</include>

@@ -4400,3 +4400,11 @@ msgctxt "#32615"
 msgid "Title as clear logo"
 msgstr "العنوان بشعار الفيلم"
 
+msgctxt "#32616"
+msgid "AMOLED (true black)"
+msgstr "AMOLED (أسود خالص)"
+
+msgctxt "#32617"
+msgid "Lucent (glass)"
+msgstr "لوسنت (زجاجي)"
+

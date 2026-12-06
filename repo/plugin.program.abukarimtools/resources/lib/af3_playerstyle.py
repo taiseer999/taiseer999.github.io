@@ -97,7 +97,8 @@ RATINGS = 'abk.mr.ratings.color'
 # 4.12.158: the film's clear logo in place of the title (Moonrise's own
 # "Title in the player: Clearlogo"; films without a logo keep the text)
 LOGO = 'abk.mr.osd.logo'
-_COLOUR_LABEL = {'poster': 32588, 'auto': 32589, 'evening': 32590, 'night': 32591}
+_COLOUR_LABEL = {'poster': 32588, 'auto': 32589, 'evening': 32590, 'night': 32591,
+                 'amoled': 32616, 'lucent': 32617}
 
 
 def _pick_style(cur):

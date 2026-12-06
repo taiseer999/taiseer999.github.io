@@ -14,6 +14,8 @@ Colours of the AF3 Moonrise Player (af3_playerstyle.py):
   auto     Day palette 06:00-22:00, Night palette after
   evening  always the Day (evening) palette
   night    always the Night palette
+  amoled   true black panel, white text and accent (4.12.159)
+  lucent   Lucent glass: see-through dark panel, frosted white chips (4.12.159)
 
 AB Tools' own code. The VideoOSD runs it on open:
     RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/moonrise_colours.py,player)
@@ -29,7 +31,23 @@ import xbmcvfs
 
 PREFIX = 'abk.mr.art.'
 KEY = PREFIX + 'key'
-MODES = ('poster', 'auto', 'evening', 'night')
+MODES = ('poster', 'auto', 'evening', 'night', 'amoled', 'lucent')
+
+# 4.12.159: fixed looks, written to the same abk.mr.art.* properties
+FIXED = {
+    # true black for OLED screens: black panel and chips, white text and accent
+    'amoled': {'ground': 'ff000000', 'surface': 'ff0a0a0a', 'raised': 'ff161616', 'ink': 'ffffffff',
+               'body': 'ffe6e6e6', 'ink2': 'ffbdbdbd', 'ink3': 'ff8f8f8f', 'disabled': 'ff5e5e5e',
+               'line': 'ff262626', 'line2': 'ff363636', 'accent': 'ffffffff', 'accenttext': 'ffffffff',
+               'onaccent': 'ff000000', 'scrimtrack': 'e6000000', 'dimdialog': 'e6000000',
+               'shadow': 'b3000000', 'halo': '40ffffff', 'panel': 'fa000000'},
+    # Lucent glass: a see-through dark panel, frosted white chips, white focus
+    'lucent': {'ground': 'cc0b0b0d', 'surface': '26ffffff', 'raised': '33ffffff', 'ink': 'ffffffff',
+               'body': 'f2ffffff', 'ink2': 'bfffffff', 'ink3': '99ffffff', 'disabled': '66ffffff',
+               'line': '26ffffff', 'line2': '40ffffff', 'accent': 'ffffffff', 'accenttext': 'ffffffff',
+               'onaccent': 'ff111114', 'scrimtrack': '99000000', 'dimdialog': 'b3000000',
+               'shadow': '59000000', 'halo': '33ffffff', 'panel': 'a6121216'},
+}
 MODE_STR = 'abk.mr.colours'          # skin string; empty = poster
 NOART = 'abk.mr.noartcolour'         # skin bool read by the skin
 MOOD = 'abk.mr.mood'                 # skin string read by the skin
@@ -64,13 +82,24 @@ def set_mode(m):
     if m not in MODES:
         m = 'poster'
     xbmc.executebuiltin('Skin.SetString(%s,%s)' % (MODE_STR, m))
-    if m == 'poster':
+    if m in FIXED:
+        xbmc.executebuiltin('Skin.Reset(%s)' % NOART)
+        xbmc.executebuiltin('Skin.SetString(%s,night)' % MOOD)
+        _write_fixed(m)
+    elif m == 'poster':
         xbmc.executebuiltin('Skin.Reset(%s)' % NOART)
         xbmc.executebuiltin('Skin.SetString(%s,auto)' % MOOD)
     else:
         xbmc.executebuiltin('Skin.SetBool(%s)' % NOART)
         xbmc.executebuiltin('Skin.SetString(%s,%s)' % (MOOD, m))
         clear()
+
+
+def _write_fixed(m):
+    w = xbmcgui.Window(10000)
+    for tok, argb in FIXED[m].items():
+        w.setProperty(PREFIX + tok, argb)
+    w.setProperty(KEY, 'fixed|' + m)
 
 
 def clear():
@@ -186,7 +215,12 @@ def _is_night():
 
 
 def player():
-    if mode() != 'poster' or not xbmc.getCondVisibility('Player.HasVideo'):
+    m = mode()
+    if m in FIXED:                      # AMOLED / Lucent: re-assert (cheap, survives a restart)
+        if xbmcgui.Window(10000).getProperty(KEY) != 'fixed|' + m:
+            _write_fixed(m)
+        return
+    if m != 'poster' or not xbmc.getCondVisibility('Player.HasVideo'):
         return
     url = _art_path()
     night = _is_night()

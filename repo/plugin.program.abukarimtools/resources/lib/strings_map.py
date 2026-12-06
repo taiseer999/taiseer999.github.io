@@ -1378,6 +1378,8 @@ STRINGS = {
     32592: ('Coloured ratings', 'تقييمات ملوّنة'),
     32593: ('current', 'الحالي'),
     32615: ('Title as clear logo', 'العنوان بشعار الفيلم'),
+    32616: ('AMOLED (true black)', 'AMOLED (أسود خالص)'),
+    32617: ('Lucent (glass)', 'لوسنت (زجاجي)'),
     32539: ('Arabic Section Tab', 'تبويب القسم العربي'),
     32540: ('The Arabic Section on the Arctic Fuse 3 home screen: with its lists (Shahid VIP, Arabic movies and series), opening ArabLite, or hidden.', 'القسم العربي في الصفحة الرئيسية لواجهة Arctic Fuse 3: بقوائمه (شاهد VIP والأفلام والمسلسلات العربية)، أو يفتح ArabLite، أو مخفيًّا.'),
     32594: ('Font & Size', 'الخط والحجم'),
