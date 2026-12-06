@@ -18,6 +18,9 @@ from threading import Lock
 import xbmc
 
 FILE = "progress.json"
+SHOWS_FILE = "shows.json"  # المسلسلات قيد المشاهدة: آخر حلقة شوهدت لكل مسلسل
+SHOWS_MAX = 60
+RECHECK_SECONDS = 6 * 3600  # إعادة فحص المسلسل المُلحَق به (بانتظار حلقة جديدة)
 MAX_ENTRIES = 60
 MIN_SECONDS = 60  # أقل من دقيقة: لا يُحفظ (بداية عابرة)
 DONE_PCT = 90.0  # من هنا يُعدّ العمل منتهيًا
@@ -111,13 +114,145 @@ def find_resume(ctx, src_key, stream_id):
     return 0
 
 
-def merged(ctx, trakt_entries=()):
-    """المحلي أولًا، ثم ما في Trakt ولم يُشاهد هنا؛ الأحدث أولًا."""
+def merged_all(ctx, trakt_entries=()):
+    """المحلي أولًا، ثم ما في Trakt ولم يُشاهد هنا؛ الأحدث أولًا (بلا حد)."""
     local = list(load(ctx).values())
     seen = {imdb_key(e) for e in local if imdb_key(e)}
     out = local + [e for e in trakt_entries if imdb_key(e) and imdb_key(e) not in seen]
     out.sort(key=lambda e: e.get("updated", 0), reverse=True)
-    return out[:ROW_MAX]
+    return out
+
+
+def merged(ctx, trakt_entries=()):
+    return merged_all(ctx, trakt_entries)[:ROW_MAX]
+
+
+def is_episode(entry):
+    return entry.get("episode") not in (None, "")
+
+
+def split(entries, limit=ROW_MAX):
+    """{'movies', 'episodes', 'next'}: أفلام متوقفة، حلقات متوقفة، الحلقات التالية."""
+    out = {"movies": [], "episodes": [], "next": []}
+    for e in entries:
+        if e.get("next"):
+            out["next"].append(e)
+        elif is_episode(e):
+            out["episodes"].append(e)
+        else:
+            out["movies"].append(e)
+    return {k: v[:limit] for k, v in out.items()}
+
+
+# ---- المسلسلات قيد المشاهدة -------------------------------------------------------------
+def show_key(entry):
+    return f"{entry.get('src') or 'any'}|{entry.get('show_id')}"
+
+
+def _shows_path(ctx):
+    return os.path.join(ctx.profile_dir, SHOWS_FILE)
+
+
+def load_shows(ctx):
+    with _lock:
+        try:
+            with open(_shows_path(ctx), encoding="utf-8") as fh:
+                data = json.load(fh)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+
+def _update_shows(ctx, func):
+    with _lock:
+        try:
+            with open(_shows_path(ctx), encoding="utf-8") as fh:
+                data = json.load(fh)
+            if not isinstance(data, dict):
+                data = {}
+        except Exception:
+            data = {}
+        result = func(data)
+        if len(data) > SHOWS_MAX:
+            keep = sorted(data.items(), key=lambda kv: kv[1].get("updated", 0), reverse=True)[:SHOWS_MAX]
+            data.clear()
+            data.update(keep)
+        os.makedirs(ctx.profile_dir, exist_ok=True)
+        tmp = _shows_path(ctx) + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False)
+        os.replace(tmp, _shows_path(ctx))
+        return result
+
+
+_LAST_FIELDS = ("src", "stype", "id", "show_id", "show", "imdb", "tmdb", "year", "title", "season", "episode",
+                "poster", "fanart", "plot")
+
+
+def record_show(ctx, entry, caught_up=False):
+    """يسجّل آخر حلقة شوهدت من المسلسل. caught_up: انتهت ولا حلقة بعدها (بانتظار الجديد)."""
+    if not (entry.get("show_id") and is_episode(entry)):
+        return
+    last = {k: entry.get(k, "") for k in _LAST_FIELDS}
+    now = time.time()
+    record = {"src": entry.get("src") or "", "stype": entry.get("stype") or "series", "show_id": entry["show_id"],
+              "show": entry.get("show") or "", "imdb": entry.get("imdb") or "", "tmdb": entry.get("tmdb") or "",
+              "year": entry.get("year") or "", "poster": entry.get("poster") or "", "fanart": entry.get("fanart") or "",
+              "last": last, "updated": now, "caught_up": bool(caught_up), "checked": now if caught_up else 0}
+    _update_shows(ctx, lambda d: d.__setitem__(show_key(entry), record))
+
+
+def remove_show(ctx, key):
+    """يزيل المسلسل من القائمة ومن متابعة المشاهدة (حلقته المتوقفة أو التالية)."""
+    record = _update_shows(ctx, lambda d: d.pop(key, None))
+    src, _, show_id = key.partition("|")
+    _update(ctx, lambda d: d.pop(f"{src}|show|{show_id}", None))
+    return record
+
+
+def shows(ctx, trakt_entries=(), limit=ROW_MAX):
+    """سجلات المسلسلات: المحلية، ثم مسلسلات Trakt المتوقفة غير الموجودة هنا؛ الأحدث أولًا."""
+    local = list(load_shows(ctx).values())
+    seen = {r.get("imdb") for r in local if (r.get("imdb") or "").startswith("tt")}
+    for e in trakt_entries:
+        imdb = imdb_key(e)
+        if is_episode(e) and imdb and imdb not in seen:
+            seen.add(imdb)
+            local.append({"src": "", "stype": "series", "show_id": e.get("show_id") or imdb, "show": e.get("show") or "",
+                          "imdb": imdb, "tmdb": e.get("tmdb") or "", "year": e.get("year") or "",
+                          "poster": e.get("poster") or "", "fanart": e.get("fanart") or "",
+                          "last": {k: e.get(k, "") for k in _LAST_FIELDS}, "updated": e.get("updated", 0),
+                          "caught_up": False, "trakt": True})
+    local.sort(key=lambda r: r.get("updated", 0), reverse=True)
+    return local[:limit]
+
+
+def refresh_up_next(ctx, fetch_json, resolve_source, max_checks=8):
+    """للمسلسلات التي وصلت لآخر حلقة متاحة: فحص المصدر (كل 6 ساعات) عن حلقة جديدة، وإضافتها
+    إلى «حلقاتك القادمة». يعيد عدد الحلقات المضافة."""
+    now = time.time()
+    due = [(k, r) for k, r in load_shows(ctx).items()
+           if r.get("caught_up") and r.get("src") and now - float(r.get("checked") or 0) > RECHECK_SECONDS]
+    added = 0
+    for key, record in sorted(due, key=lambda kv: kv[1].get("updated", 0), reverse=True)[:max_checks]:
+        src = resolve_source(record["src"])
+        nxt = None
+        if src:
+            try:
+                nxt = next_episode(ctx, fetch_json, src, dict(record.get("last") or {}))
+            except Exception as exc:
+                ctx.log(f"up next check failed ({record.get('show')}): {exc}", xbmc.LOGWARNING)
+
+        def mark(d, key=key, found=bool(nxt)):
+            if key in d:
+                d[key]["checked"] = now
+                if found:
+                    d[key]["caught_up"] = False
+        _update_shows(ctx, mark)
+        if nxt:
+            add_next(ctx, nxt)
+            added += 1
+    return added
 
 
 def fmt_time(seconds):
@@ -206,13 +341,18 @@ def watch(ctx, entry, resume_seconds=0, resume_pct=0.0, trakt=None, fetch_json=N
     ctx.log(f"progress: {entry.get('title')} {fmt_time(position)}/{fmt_time(total)} ({pct:.0f}%) -> {state or 'skipped'}")
     if trakt and position >= MIN_SECONDS:
         trakt.scrobble("stop", entry, pct)
-    if state == "done" and entry.get("show_id") and fetch_json and src:
-        try:
-            nxt = next_episode(ctx, fetch_json, src, entry)
-            if nxt:
-                add_next(ctx, nxt)
-        except Exception as exc:
-            ctx.log(f"next episode lookup failed: {exc}", xbmc.LOGWARNING)
+    if state == "done" and entry.get("show_id"):
+        nxt = None
+        if fetch_json and src:
+            try:
+                nxt = next_episode(ctx, fetch_json, src, entry)
+                if nxt:
+                    add_next(ctx, nxt)
+            except Exception as exc:
+                ctx.log(f"next episode lookup failed: {exc}", xbmc.LOGWARNING)
+        record_show(ctx, entry, caught_up=not nxt)
+    elif state and entry.get("show_id"):
+        record_show(ctx, entry, caught_up=False)
     if on_done:
         try:
             on_done()

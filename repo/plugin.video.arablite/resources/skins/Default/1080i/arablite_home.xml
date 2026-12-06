@@ -37,26 +37,32 @@
 		<label>مسلسلات</label><font>font13</font><align>center</align><aligny>center</aligny>
 		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
 		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
-		<onleft>102</onleft><onright>104</onright><ondown>301</ondown></control>
+		<onleft>102</onleft><onright>107</onright><ondown>301</ondown></control>
 	<control type="image"><left>843</left><top>108</top><width>44</width><height>6</height>
-	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),series)</visible></control><control type="button" id="104"><left>960</left><top>46</top><width>170</width><height>56</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),series)</visible></control><control type="button" id="107"><left>960</left><top>46</top><width>170</width><height>56</height>
+		<label>قائمتي</label><font>font13</font><align>center</align><aligny>center</aligny>
+		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
+		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
+		<onleft>103</onleft><onright>104</onright><ondown>301</ondown></control>
+	<control type="image"><left>1023</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),mylist)</visible></control><control type="button" id="104"><left>1140</left><top>46</top><width>170</width><height>56</height>
 		<label>بحث</label><font>font13</font><align>center</align><aligny>center</aligny>
 		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
 		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
-		<onleft>103</onleft><onright>105</onright><ondown>301</ondown></control>
-	<control type="image"><left>1023</left><top>108</top><width>44</width><height>6</height>
-	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),search)</visible></control><control type="button" id="105"><left>1140</left><top>46</top><width>170</width><height>56</height>
+		<onleft>107</onleft><onright>105</onright><ondown>301</ondown></control>
+	<control type="image"><left>1203</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),search)</visible></control><control type="button" id="105"><left>1320</left><top>46</top><width>170</width><height>56</height>
 		<label>المصادر</label><font>font13</font><align>center</align><aligny>center</aligny>
 		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
 		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
 		<onleft>104</onleft><onright>106</onright><ondown>301</ondown></control>
-	<control type="image"><left>1203</left><top>108</top><width>44</width><height>6</height>
-	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),more)</visible></control><control type="button" id="106"><left>1320</left><top>46</top><width>170</width><height>56</height>
+	<control type="image"><left>1383</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),sources)</visible></control><control type="button" id="106"><left>1500</left><top>46</top><width>170</width><height>56</height>
 		<label>الإعدادات</label><font>font13</font><align>center</align><aligny>center</aligny>
 		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
 		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
 		<onleft>105</onleft><onright>106</onright><ondown>301</ondown></control>
-	<control type="image"><left>1383</left><top>108</top><width>44</width><height>6</height>
+	<control type="image"><left>1563</left><top>108</top><width>44</width><height>6</height>
 	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),settings)</visible></control>
 			
 	<control type="group"><visible>Control.HasFocus(301)</visible>

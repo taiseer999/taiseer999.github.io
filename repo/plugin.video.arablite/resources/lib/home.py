@@ -2,7 +2,8 @@
 واجهة ArabLite الرئيسية: نافذة كاملة بصفحات، تُفتح عند تشغيل الإضافة.
 التخطيط مأخوذ من الشاشة الرئيسية لـ BetterPOV (GPL-3.0) ومُكيَّف لمصادر Stremio في ArabLite.
 
-الشريط العلوي (101-106): الرئيسية، أفلام، مسلسلات، بحث، المصادر، الإعدادات.
+الشريط العلوي (101-107): الرئيسية، أفلام، مسلسلات، قائمتي (107)، بحث، المصادر، الإعدادات.
+صفحة «قائمتي»: المفضلة، حلقاتك القادمة، حلقات قيد المشاهدة، أفلام قيد المشاهدة، مسلسلات قيد المشاهدة.
 كل صفحة صفوف (301-305) من:
   titles  ملصقات من كتالوج Stremio لأحد المصادر (حتى ثلاثة مصادر)، وفي آخر الصف بطاقة «عرض الكل»
   tiles   بطاقات بأيقونات (المصادر، الأدوات، الإعدادات)
@@ -26,9 +27,9 @@ from threading import Condition, Lock, Thread
 import xbmc
 import xbmcgui
 
-from . import progress, trakt
+from . import favorites, progress, trakt
 
-NAV_IDS = {101: "home", 102: "movies", 103: "series", 104: "search", 105: "sources", 106: "settings"}
+NAV_IDS = {101: "home", 102: "movies", 103: "series", 107: "mylist", 104: "search", 105: "sources", 106: "settings"}
 PAGE_NAV = {v: k for k, v in NAV_IDS.items()}
 ROW_IDS = (301, 302, 303, 304, 305)
 KIND = {"movie": "فيلم", "series": "مسلسل"}
@@ -38,6 +39,15 @@ BG_DELAY = 0.15  # ثوانٍ بعد آخر حركة قبل أن تتبع الخ
 PLOT_CHARS = 170
 LOADING = "جارٍ التحميل…"
 CONTINUE_LABEL = "متابعة المشاهدة"
+MYLIST_ROWS = (  # (نوع الصف، العنوان)
+    ("favorites", "المفضلة"),
+    ("next", "حلقاتك القادمة"),
+    ("episodes", "حلقات قيد المشاهدة"),
+    ("movies", "أفلام قيد المشاهدة"),
+    ("shows", "مسلسلات قيد المشاهدة"),
+)
+MYLIST_EMPTY = ("قائمتك فارغة الآن. أضف فيلمًا أو مسلسلًا بالضغط المطوّل عليه ثم «إضافة إلى قائمتي»، "
+                "وستظهر هنا الأعمال التي تبدأ مشاهدتها.")
 
 CLOSING_ACTIONS = (xbmcgui.ACTION_STOP, xbmcgui.ACTION_PARENT_DIR, xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK)
 CONTEXT_ACTIONS = (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_RIGHT_CLICK, xbmcgui.ACTION_MOUSE_LONG_CLICK)
@@ -122,6 +132,7 @@ class Data:
 
     def __init__(self, ctx, api):
         self.ctx, self.api = ctx, api
+        self._plock, self._plists = Lock(), None
 
     def sources(self):
         return self.ctx.get_sources()
@@ -213,6 +224,62 @@ class Data:
             "pid": entry.get("trakt_pid") or "", "src": entry.get("src") or "",
         }
 
+    def fav_card(self, item, names):
+        """بطاقة من «قائمتي» (عنصر محلي له مصدر، أو من قائمة Trakt بلا مصدر)."""
+        mediatype = "series" if item.get("mediatype") == "series" else "movie"
+        origin = names.get(item.get("src")) or ("Trakt" if item.get("trakt") else "")
+        plot = item.get("plot") or ""
+        poster = item.get("poster") or item.get("fanart") or self.ctx.icon
+        return {
+            "type": "title", "fav": "1", "mediatype": mediatype, "stype": item.get("stype") or mediatype,
+            "id": item.get("id") or item.get("imdb") or "", "src": item.get("src") or "",
+            "srcname": self._src_name(item.get("src")), "kind": "  ·  ".join(p for p in (KIND[mediatype], origin) if p),
+            "title": item.get("title") or "بدون عنوان", "year": str(item.get("year") or ""),
+            "plot": _short_plot(plot), "fullplot": plot, "poster": poster, "fanart": item.get("fanart") or poster,
+            "imdb": "", "imdbid": item.get("imdb") or "", "trakt": "1" if item.get("trakt") else "",
+        }
+
+    def show_card(self, record, names):
+        """بطاقة مسلسل قيد المشاهدة: اختيارها يفتح المواسم والحلقات."""
+        status = self.api["show_status"](record)
+        origin = names.get(record.get("src")) or ("Trakt" if record.get("trakt") else "")
+        last = record.get("last") or {}
+        poster = record.get("poster") or record.get("fanart") or self.ctx.icon
+        plot = last.get("plot") or ""
+        return {
+            "type": "title", "showcard": "1", "mediatype": "series", "stype": record.get("stype") or "series",
+            "id": record.get("show_id") or "", "src": record.get("src") or "", "srcname": self._src_name(record.get("src")),
+            "kind": "  ·  ".join(p for p in ("مسلسل", origin) if p), "epline": status,
+            "title": record.get("show") or "بدون عنوان", "year": str(record.get("year") or ""),
+            "plot": _short_plot(plot), "fullplot": plot, "poster": poster, "fanart": record.get("fanart") or poster,
+            "imdb": "", "imdbid": record.get("imdb") or "", "key": progress.show_key(record),
+            "trakt": "1" if record.get("trakt") else "",
+        }
+
+    def _src_name(self, key):
+        return next((s["name"] for s in self.sources() if s["key"] == key), "")
+
+    def _names(self):
+        sources = self.sources()
+        return {s["key"]: s["name"] for s in sources} if len(sources) > 1 else {}
+
+    def _progress_lists(self):
+        """قوائم التقدم مرة واحدة لكل تحميل للصفحة (الصفوف الثلاثة تُبنى في خيوط متوازية)."""
+        with self._plock:
+            if self._plists and time.time() - self._plists[0] < 5:
+                return self._plists[1]
+            lists = self.api["progress_lists"](self.ctx)
+            self._plists = (time.time(), lists)
+            return lists
+
+    def mylist_items(self, which):
+        names = self._names()
+        if which == "favorites":
+            return [self.fav_card(i, names) for i in self.api["fav_items"](self.ctx)[:ROW_MAX]]
+        if which == "shows":
+            return [self.show_card(r, names) for r in self.api["show_records"](self.ctx)]
+        return [self.entry_card(e, names) for e in self._progress_lists()[which]]
+
     def continue_items(self):
         if not self.ctx.get_bool("continue_row", True):
             return []
@@ -291,6 +358,9 @@ def page_spec(data, page, query="", fast=False):
         if page == "movies":
             return ("أفلام", "كتالوجات الأفلام من مصادرك.", rows)
         return ("مسلسلات", "كتالوجات المسلسلات من مصادرك.", rows)
+    if page == "mylist":
+        rows = [{"kind": "mylist", "which": which, "label": label} for which, label in MYLIST_ROWS]
+        return ("قائمتي", MYLIST_EMPTY, rows)
     if page == "search":
         new = _tile(ctx, "بحث جديد", "search_s.png", folder=False, desc="ابحث في جميع المصادر.", action="new_search")
         if not query:
@@ -307,6 +377,8 @@ def page_spec(data, page, query="", fast=False):
                   "تثبيت مشغّل ArabLite في TMDb Helper أو إزالته."),
             _tile(ctx, "متابعة المشاهدة (قائمة)", "information_s.png", ctx.build_url({"action": "continue"}), True,
                   "قائمة متابعة المشاهدة الكاملة؛ تصلح أيضًا كودجت في AF3."),
+            _tile(ctx, "قائمتي (قوائم)", "folder_s.png", ctx.build_url({"action": "mylist"}), True,
+                  "المفضلة والحلقات القادمة والأفلام والحلقات والمسلسلات قيد المشاهدة كقوائم؛ تصلح كودجت في AF3."),
         ]
         rows = ([_tiles_row("المصادر", src_tiles)] if src_tiles else []) + [_tiles_row("الأدوات", tools)]
         return ("المصادر", "تصفّح كل مصدر كقائمة، وأدوات AF3 وTMDb Helper.", rows)
@@ -369,6 +441,8 @@ def load_page(data, page, query="", on_row=None):
                 rows[n] = data.catalog_items(row, multi)
             elif row["kind"] == "continue":
                 rows[n] = data.continue_items()
+            elif row["kind"] == "mylist":
+                rows[n] = data.mylist_items(row["which"])
             elif row["kind"] == "search":
                 rows[n] = data.search_items(row, multi)
             else:
@@ -389,7 +463,7 @@ def load_page(data, page, query="", on_row=None):
         t.join()
     result = {"title": title, "desc": desc, "rows": [(row["label"], items) for row, items in zip(spec, rows)]}
     has_titles = any(items and items[0].get("type") == "title" for items in rows)
-    if page != "settings" and (has_titles or page == "sources" or (page == "search" and not query)):
+    if page not in ("settings", "mylist") and (has_titles or page == "sources" or (page == "search" and not query)):
         with _cache_lock:
             _page_cache[_page_key(data, page, query)] = (time.time(), result)
     return result
@@ -566,7 +640,7 @@ class Home(xbmcgui.WindowXML):
         try:
             title, desc, spec = page_spec(self.data, page, query, fast=True)
         except NeedsNetwork:  # أول فتح: الـ manifest يُجلب في الخيط، وصفّان رماديان حتى ذلك
-            title = {"movies": "أفلام", "series": "مسلسلات", "search": "بحث"}.get(page, "ArabLite")
+            title = {"movies": "أفلام", "series": "مسلسلات", "search": "بحث", "mylist": "قائمتي"}.get(page, "ArabLite")
             desc, spec = LOADING, [{"kind": "titles", "label": LOADING}] * 2
         except Exception as exc:
             self.ctx.log(f"home page error: {exc}", xbmc.LOGERROR)
@@ -647,6 +721,33 @@ class Home(xbmcgui.WindowXML):
         except Exception:
             pass
 
+    def after_change(self):
+        """بعد التشغيل أو تعديل القوائم: تحديث صف المتابعة في الرئيسية، أو صفوف «قائمتي»."""
+        if self.page == "home":
+            return self.refresh_continue()
+        if self.page == "mylist":
+            return self.refresh_mylist()
+
+    def refresh_mylist(self):
+        if self._stopped or self.page != "mylist":
+            return
+        generation = self._generation
+        try:
+            data = load_page(self.data, "mylist")
+        except Exception as exc:
+            self.ctx.log(f"mylist refresh error: {exc}", xbmc.LOGWARNING)
+            return
+        if self._stopped or generation != self._generation:
+            return
+        fanart = self._prop_cache.get("home.fanart") or self._fanart_default
+        for n, (label, items) in enumerate(data["rows"][: len(ROW_IDS)]):
+            self._fill_row(n, label, items, fanart, generation=generation)
+        try:
+            self._apply_hero(data, fanart)
+            self._wire_rows(focus=False)
+        except Exception:
+            pass
+
     def _preload(self):
         """الأفلام والمسلسلات تُحمَّل في الخلفية أثناء عرض الرئيسية، فيصبح التنقل فوريًا."""
         for page in ("movies", "series"):
@@ -663,6 +764,9 @@ class Home(xbmcgui.WindowXML):
         return ""
 
     def _apply_hero(self, data, fanart):
+        if self.page == "mylist":
+            first = next((i for _, items in data["rows"] for i in items if i.get("type") == "title"), None)
+            return self._set_hero(first or {"title": "قائمتي", "plot": MYLIST_EMPTY, "fanart": fanart})
         if self.page != "home":
             return self._set_hero({"title": data["title"], "plot": data["desc"], "fanart": fanart})
         for _, items in data["rows"]:
@@ -806,7 +910,7 @@ class Home(xbmcgui.WindowXML):
             "resume_seconds": resume if resume > 0 else 0, "resume_pct": -resume if resume < 0 else 0.0,
             "trakt": tr if tr.scrobble_enabled() else None, "fetch_json": self.api["fetch_json"],
             "src": self.ctx.resolve_source(entry["src"]) if entry.get("src") else None,
-            "on_done": self.refresh_continue,
+            "on_done": self.after_change,
         }).start()  # ليس daemon: يكمل حفظ الموضع حتى لو أُغلقت النافذة أثناء التشغيل
 
     def _entry_from_item(self, listitem, **extra):
@@ -827,6 +931,11 @@ class Home(xbmcgui.WindowXML):
                 return self.play_entry(json.loads(listitem.getProperty("entry")))
             except ValueError:
                 return
+        if not listitem.getProperty("src") and (listitem.getProperty("fav") or listitem.getProperty("showcard")):
+            # من Trakt بلا مصدر: الفيلم يُبحث عنه بمعرّف IMDb في كل المصادر، والمسلسل بالاسم
+            if listitem.getProperty("mediatype") == "series":
+                return self.show_page("search", listitem.getProperty("title"))
+            return self.play_entry(self._entry_from_item(listitem, stype="movie"))
         src = self._source(listitem.getProperty("src"))
         if not src:
             return
@@ -961,7 +1070,7 @@ class Home(xbmcgui.WindowXML):
         if action == "remove":
             progress.remove(self.ctx, listitem.getProperty("key"))
             trakt.Trakt(self.ctx).remove_playback(listitem.getProperty("pid"))
-            return self.refresh_continue()
+            return self.after_change()
         if action == "plot":
             return xbmcgui.Dialog().textviewer(listitem.getProperty("title"), entry["plot"])
         if action == "list":
@@ -977,24 +1086,62 @@ class Home(xbmcgui.WindowXML):
             self.show_page("settings")
         self._guard_focus()
 
+    def _fav_item(self, listitem):
+        return {
+            "src": listitem.getProperty("src"), "stype": listitem.getProperty("stype"), "id": listitem.getProperty("id"),
+            "mediatype": listitem.getProperty("mediatype"), "title": listitem.getProperty("title"),
+            "year": listitem.getProperty("year"), "imdb": listitem.getProperty("imdbid"),
+            "poster": listitem.getArt("poster"), "fanart": listitem.getProperty("fanart"),
+            "plot": listitem.getProperty("fullplot"),
+        }
+
+    def toggle_favorite(self, listitem, remove=None):
+        item = self._fav_item(listitem)
+        tr = trakt.Trakt(self.ctx)
+        if remove is None:
+            remove = favorites.contains(self.ctx, item) or listitem.getProperty("trakt") == "1" and listitem.getProperty("fav") == "1"
+        if remove:
+            favorites.remove(self.ctx, item, tr)
+        else:
+            favorites.add(self.ctx, item, tr)
+        xbmcgui.Dialog().notification(self.ctx.addon_name,
+                                      f"{'أُزيل من' if remove else 'أُضيف إلى'} قائمتي: {item['title']}",
+                                      xbmcgui.NOTIFICATION_INFO, 2500)
+        if self.page == "mylist":
+            self.refresh_mylist()
+
     def title_menu(self, listitem):
         if listitem.getProperty("cw") == "1":
             return self.continue_menu(listitem)
         series = listitem.getProperty("mediatype") == "series"
+        has_src = bool(listitem.getProperty("src"))
         entries = []
         if series:
-            entries.append(("list", "فتح المواسم كقائمة"))
+            entries.append(("play", "اختيار الحلقة" if has_src else "بحث عن المسلسل في المصادر"))
+            if has_src:
+                entries.append(("list", "فتح المواسم كقائمة"))
         else:
             entries.append(("play", "تشغيل"))
+        in_list = favorites.contains(self.ctx, self._fav_item(listitem)) or \
+            (listitem.getProperty("fav") == "1" and listitem.getProperty("trakt") == "1")
+        entries.append(("fav", "إزالة من قائمتي" if in_list else "إضافة إلى قائمتي"))
+        if listitem.getProperty("showcard") == "1" and listitem.getProperty("trakt") != "1":
+            entries.append(("unshow", "إزالة من المسلسلات قيد المشاهدة"))
         if listitem.getProperty("fullplot"):
             entries.append(("plot", "الوصف الكامل"))
-        entries.append(("source", f"فتح المصدر ({listitem.getProperty('srcname')})"))
+        if has_src and listitem.getProperty("srcname"):
+            entries.append(("source", f"فتح المصدر ({listitem.getProperty('srcname')})"))
         choice = xbmcgui.Dialog().contextmenu([label for _, label in entries])
         if not isinstance(choice, int) or not 0 <= choice < len(entries):
             return
         action = entries[choice][0]
         if action == "play":
             return self.play_title(listitem)
+        if action == "fav":
+            return self.toggle_favorite(listitem, remove=in_list)
+        if action == "unshow":
+            progress.remove_show(self.ctx, listitem.getProperty("key"))
+            return self.after_change()
         if action == "plot":
             return xbmcgui.Dialog().textviewer(listitem.getProperty("title"), listitem.getProperty("fullplot"))
         if action == "list":

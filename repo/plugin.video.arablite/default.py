@@ -443,6 +443,10 @@ def _home_api():
         "ask_resume": ask_resume,
         "continue_entries": continue_entries,
         "imdb_of": imdb_of,
+        "fav_items": fav_items,
+        "progress_lists": progress_lists,
+        "show_records": show_records,
+        "show_status": show_status,
     }
 
 
@@ -506,6 +510,10 @@ def list_root(ctx, classic=False):
     li_cw = xbmcgui.ListItem(label="[B]متابعة المشاهدة[/B]")
     apply_default_art(ctx, li_cw)
     xbmcplugin.addDirectoryItem(ctx.handle, ctx.build_url({"action": "continue"}), li_cw, isFolder=True)
+
+    li_my = xbmcgui.ListItem(label="[B]قائمتي[/B]")
+    apply_default_art(ctx, li_my)
+    xbmcplugin.addDirectoryItem(ctx.handle, ctx.build_url({"action": "mylist"}), li_my, isFolder=True)
 
     for src in sources:
         li = xbmcgui.ListItem(label=f"[B]{src['name']}[/B]")
@@ -625,6 +633,9 @@ def list_source(ctx, source_ref):
 
 
 def add_meta_items(ctx, entries, default_type, show_source_tag=False):
+    from resources.lib import favorites
+
+    fav_keys = set(favorites.load(ctx))
     for src, item in entries:
         item_id = item.get("id")
         if not item_id:
@@ -634,6 +645,13 @@ def add_meta_items(ctx, entries, default_type, show_source_tag=False):
         tag = src["name"] if show_source_tag else ""
 
         li = xbmcgui.ListItem(label=title)
+        li.addContextMenuItems(_fav_menu(ctx, {
+            "src": src["key"], "stype": item_type, "id": item_id,
+            "mediatype": "series" if item_type == "series" else "movie", "title": title,
+            "year": str(parse_year(item.get("releaseInfo") or item.get("year")) or ""), "imdb": imdb_of(item),
+            "poster": item.get("poster") or "", "fanart": item.get("background") or item.get("poster") or "",
+            "plot": item.get("description") or "",
+        }, fav_keys))
         if item_type == "series":
             set_listitem_meta(ctx, li, item, "tvshow", source_tag=tag)
             url = ctx.build_url(
@@ -1393,10 +1411,14 @@ def continue_entries(ctx):
 
 
 def list_continue(ctx):
+    _list_entries(ctx, continue_entries(ctx))
+
+
+def _list_entries(ctx, entries):
     from resources.lib import progress
 
     xbmcplugin.setContent(ctx.handle, "videos")
-    for entry in continue_entries(ctx):
+    for entry in entries:
         name, status = _entry_label(entry)
         li = xbmcgui.ListItem(label=name)
         li.setLabel2(status)
@@ -1443,6 +1465,181 @@ def cw_remove(ctx, params):
     progress.remove(ctx, params.get("key", ""))
     trakt.Trakt(ctx).remove_playback(params.get("pid", ""))
     xbmc.executebuiltin("Container.Refresh")
+
+
+# ---- قائمتي: المفضلة، وقوائم المشاهدة حسب النوع (القائمة الكلاسيكية و ودجت AF3) ----------
+MYLIST = (
+    ("favorites", "المفضلة (قائمتي)", "أفلام ومسلسلات أضفتها إلى قائمتك."),
+    ("up_next", "حلقاتك القادمة", "الحلقة التالية لكل مسلسل أنهيت حلقته الأخيرة."),
+    ("episodes_progress", "حلقات قيد المشاهدة", "حلقات توقفت في منتصفها."),
+    ("movies_progress", "أفلام قيد المشاهدة", "أفلام توقفت في منتصفها."),
+    ("shows_progress", "مسلسلات قيد المشاهدة", "مسلسلات بدأت مشاهدتها."),
+)
+
+
+def fav_items(ctx, mediatype=""):
+    from resources.lib import favorites, trakt
+
+    return favorites.items(ctx, trakt.Trakt(ctx).watchlist(), mediatype)
+
+
+def progress_lists(ctx, limit=None):
+    """{'movies','episodes','next'} من المحلي و Trakt، بعد فحص الحلقات الجديدة للمسلسلات المُلحَق بها."""
+    from resources.lib import progress, trakt
+
+    try:
+        progress.refresh_up_next(ctx, fetch_json, ctx.resolve_source)
+    except Exception as exc:
+        ctx.log(f"up next refresh failed: {exc}", xbmc.LOGWARNING)
+    entries = progress.merged_all(ctx, trakt.Trakt(ctx).playback())
+    return progress.split(entries, limit or progress.ROW_MAX)
+
+
+def show_records(ctx, limit=None):
+    from resources.lib import progress, trakt
+
+    tr = trakt.Trakt(ctx)
+    return progress.shows(ctx, tr.playback() if tr.continue_enabled() else (), limit or progress.ROW_MAX)
+
+
+def show_status(record):
+    last = record.get("last") or {}
+    line = ""
+    if last.get("episode") not in (None, ""):
+        line = f"آخر حلقة: S{int(last.get('season') or 0):02d}E{int(last['episode']):02d}"
+    if record.get("caught_up"):
+        line = f"{line} · بانتظار حلقات جديدة" if line else "بانتظار حلقات جديدة"
+    return line
+
+
+def _fav_menu(ctx, item, fav_keys=None):
+    from resources.lib import favorites
+
+    key = favorites.item_key(item)
+    inside = key in fav_keys if fav_keys is not None else favorites.contains(ctx, item)
+    url = ctx.build_url({"action": "fav_toggle", "mode": "remove" if inside else "add",
+                         "item": json.dumps(favorites.normalize(item), ensure_ascii=False)})
+    return [("إزالة من قائمتي" if inside else "إضافة إلى قائمتي", f"RunPlugin({url})")]
+
+
+def list_mylist(ctx):
+    for action, label, desc in MYLIST:
+        li = xbmcgui.ListItem(label=f"[B]{label}[/B]")
+        apply_default_art(ctx, li)
+        li.getVideoInfoTag().setPlot(desc)
+        xbmcplugin.addDirectoryItem(ctx.handle, ctx.build_url({"action": action}), li, isFolder=True)
+    for mediatype, label in (("movie", "المفضلة: أفلام"), ("series", "المفضلة: مسلسلات")):
+        li = xbmcgui.ListItem(label=label)
+        apply_default_art(ctx, li)
+        xbmcplugin.addDirectoryItem(ctx.handle, ctx.build_url({"action": "favorites", "type": mediatype}), li, isFolder=True)
+    xbmcplugin.endOfDirectory(ctx.handle, cacheToDisc=False)
+
+
+def _art(li, poster, fanart):
+    art = {"poster": poster, "thumb": poster, "icon": poster, "fanart": fanart or poster}
+    li.setArt({k: v for k, v in art.items() if v})
+
+
+def list_favorites(ctx, mediatype=""):
+    from resources.lib import favorites
+
+    xbmcplugin.setContent(ctx.handle, "tvshows" if mediatype == "series" else "movies")
+    for item in fav_items(ctx, mediatype):
+        title = item.get("title") or "بدون عنوان"
+        series = item.get("mediatype") == "series"
+        li = xbmcgui.ListItem(label=title)
+        _art(li, item.get("poster", ""), item.get("fanart", ""))
+        tag = li.getVideoInfoTag()
+        tag.setMediaType("tvshow" if series else "movie")
+        tag.setTitle(title)
+        if item.get("year", "").isdigit():
+            tag.setYear(int(item["year"]))
+        origin = "Trakt" if item.get("trakt") else ""
+        plot = item.get("plot") or ""
+        tag.setPlot(f"[COLOR FFE6B84C]{origin}[/COLOR]\n{plot}".strip() if origin else plot)
+        if item.get("imdb"):
+            tag.setUniqueIDs({"imdb": item["imdb"]}, "imdb")
+        li.addContextMenuItems(_fav_menu(ctx, item, {favorites.item_key(item)} if item.get("trakt") else None))
+        if item.get("src") and series:
+            url = ctx.build_url({"action": "series", "source": item["src"], "type": item.get("stype") or "series",
+                                 "id": item["id"], "title": title})
+            folder = True
+        elif item.get("src"):
+            url = ctx.build_url({"action": "play", "source": item["src"], "type": item.get("stype") or "movie",
+                                 "id": item["id"], "title": title, "imdb": item.get("imdb", ""), "year": item.get("year", "")})
+            folder = False
+        elif series:  # من Trakt بلا مصدر: بحث بالاسم في كل المصادر
+            url = ctx.build_url({"action": "search", "source": "all", "q": title, "media_type": "series"})
+            folder = True
+        else:
+            entry = {"src": "", "stype": "movie", "id": item["imdb"], "show_id": "", "show": "", "imdb": item["imdb"],
+                     "tmdb": item.get("tmdb", ""), "year": item.get("year", ""), "title": title, "season": "",
+                     "episode": "", "poster": item.get("poster", ""), "fanart": item.get("fanart", ""), "plot": plot}
+            url = ctx.build_url({"action": "cw_play", "entry": json.dumps(entry, ensure_ascii=False)})
+            folder = False
+        if not folder:
+            li.setProperty("IsPlayable", "true")
+        xbmcplugin.addDirectoryItem(ctx.handle, url, li, isFolder=folder)
+    xbmcplugin.endOfDirectory(ctx.handle, cacheToDisc=False)
+
+
+def list_progress(ctx, kind):
+    _list_entries(ctx, progress_lists(ctx, limit=100)[kind])
+
+
+def list_shows(ctx):
+    from resources.lib import progress
+
+    xbmcplugin.setContent(ctx.handle, "tvshows")
+    for record in show_records(ctx, limit=100):
+        title = record.get("show") or "بدون عنوان"
+        status = show_status(record)
+        li = xbmcgui.ListItem(label=title)
+        li.setLabel2(status)
+        _art(li, record.get("poster", ""), record.get("fanart", ""))
+        tag = li.getVideoInfoTag()
+        tag.setMediaType("tvshow")
+        tag.setTitle(title)
+        tag.setPlot(f"[COLOR FFE6B84C]{status}[/COLOR]" if status else "")
+        menu = []
+        if not record.get("trakt"):
+            remove_url = ctx.build_url({"action": "show_remove", "key": progress.show_key(record)})
+            menu.append(("إزالة من المسلسلات قيد المشاهدة", f"RunPlugin({remove_url})"))
+        menu += _fav_menu(ctx, {"src": record.get("src"), "stype": record.get("stype"), "id": record.get("show_id"),
+                                "mediatype": "series", "title": title, "year": record.get("year"),
+                                "imdb": record.get("imdb"), "poster": record.get("poster"), "fanart": record.get("fanart")})
+        li.addContextMenuItems(menu)
+        if record.get("src"):
+            url = ctx.build_url({"action": "series", "source": record["src"], "type": record.get("stype") or "series",
+                                 "id": record["show_id"], "title": title})
+        else:
+            url = ctx.build_url({"action": "search", "source": "all", "q": title, "media_type": "series"})
+        xbmcplugin.addDirectoryItem(ctx.handle, url, li, isFolder=True)
+    xbmcplugin.endOfDirectory(ctx.handle, cacheToDisc=False)
+
+
+def fav_toggle(ctx, params):
+    from resources.lib import favorites, trakt
+
+    try:
+        item = json.loads(params.get("item") or "{}")
+    except ValueError:
+        item = {}
+    if not item.get("id") and not item.get("imdb"):
+        return
+    tr, mode = trakt.Trakt(ctx), params.get("mode", "")
+    if mode == "add":
+        favorites.add(ctx, item, tr)
+        added = True
+    elif mode == "remove":
+        favorites.remove(ctx, item, tr)
+        added = False
+    else:
+        added = favorites.toggle(ctx, item, tr)
+    xbmcgui.Dialog().notification(ctx.addon_name, f"{'أُضيف إلى' if added else 'أُزيل من'} قائمتي: {item.get('title', '')}",
+                                  xbmcgui.NOTIFICATION_INFO, 2500)
+    if not added and xbmc.getInfoLabel("Container.PluginName") == ctx.addon_id:
+        xbmc.executebuiltin("Container.Refresh")
 
 
 def router():
@@ -1492,6 +1689,25 @@ def router():
         cw_play(ctx, params)
     elif action == "cw_remove":
         cw_remove(ctx, params)
+    elif action == "mylist":
+        list_mylist(ctx)
+    elif action == "favorites":
+        list_favorites(ctx, params.get("type", ""))
+    elif action == "movies_progress":
+        list_progress(ctx, "movies")
+    elif action == "episodes_progress":
+        list_progress(ctx, "episodes")
+    elif action == "up_next":
+        list_progress(ctx, "next")
+    elif action == "shows_progress":
+        list_shows(ctx)
+    elif action == "fav_toggle":
+        fav_toggle(ctx, params)
+    elif action == "show_remove":
+        from resources.lib import progress
+
+        progress.remove_show(ctx, params.get("key", ""))
+        xbmc.executebuiltin("Container.Refresh")
     elif action == "trakt_auth":
         from resources.lib import trakt
 

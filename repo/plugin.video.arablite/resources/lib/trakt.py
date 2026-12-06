@@ -25,6 +25,7 @@ PLAYBACK_SECONDS = 120  # تخزين /sync/playback في الذاكرة
 WATCHED_PCT = 80.0  # Trakt يعدّ العمل مُشاهدًا عند scrobble/stop بنسبة 80% أو أكثر
 
 _playback_cache = {"at": 0.0, "token": "", "items": None}
+_watchlist_cache = {"at": 0.0, "token": "", "items": None}
 _lock = Lock()
 
 
@@ -76,6 +77,9 @@ class Trakt:
 
     def continue_enabled(self):
         return self.connected() and self.ctx.get_bool("trakt_continue", True)
+
+    def watchlist_enabled(self):
+        return self.connected() and self.ctx.get_bool("trakt_watchlist", True)
 
     # ---- HTTP -----------------------------------------------------------------------------
     def _oauth(self, path, body, timeout=15):
@@ -150,6 +154,7 @@ class Trakt:
             self._set(key, "")
         with _lock:
             _playback_cache.update(at=0.0, token="", items=None)
+            _watchlist_cache.update(at=0.0, token="", items=None)
 
     # ---- الربط والفصل ----------------------------------------------------------------------
     def authorize(self):
@@ -246,8 +251,7 @@ class Trakt:
         worker.start()
         dialog.doModal()
         dialog.cancelled = True  # أُغلقت النافذة بأي طريقة: يتوقف التحقق
-        worker.join(timeout=5)
-        del dialog
+        worker.join(timeout=5)  # بلا del dialog: الخيط قد يحتاجها إن تأخر بعد المهلة
         return outcome["result"]
 
     def _progress_dialog(self, code, url, user_code):
@@ -366,6 +370,54 @@ class Trakt:
             with _lock:
                 _playback_cache["at"] = 0.0
 
+
+    # ---- قائمة المشاهدة (Watchlist) ------------------------------------------------------
+    def watchlist(self):
+        """أعمال قائمة المشاهدة في Trakt كعناصر «قائمتي» (تُخزَّن دقيقتين)."""
+        if not self.watchlist_enabled():
+            return []
+        token = self._get("trakt_token")
+        with _lock:
+            if _watchlist_cache["items"] is not None and _watchlist_cache["token"] == token and \
+                    time.time() - _watchlist_cache["at"] < PLAYBACK_SECONDS:
+                return list(_watchlist_cache["items"])
+        items = []
+        for kind, mediatype in (("movies", "movie"), ("shows", "series")):
+            status, data = self.request("GET", f"/sync/watchlist/{kind}/added", timeout=12)
+            if status != 200 or not isinstance(data, list):
+                continue
+            for row in data:
+                media = row.get("movie" if mediatype == "movie" else "show") or {}
+                ids = media.get("ids") or {}
+                imdb = ids.get("imdb") or ""
+                if not imdb:
+                    continue
+                poster, fanart = metahub_art(imdb)
+                try:
+                    added = calendar.timegm(time.strptime((row.get("listed_at") or "")[:19], "%Y-%m-%dT%H:%M:%S"))
+                except ValueError:
+                    added = 0
+                items.append({"src": "", "stype": mediatype, "id": imdb, "mediatype": mediatype,
+                              "title": media.get("title") or imdb, "year": str(media.get("year") or ""),
+                              "imdb": imdb, "tmdb": str(ids.get("tmdb") or ""), "poster": poster, "fanart": fanart,
+                              "plot": "", "added": added, "trakt": True})
+        items.sort(key=lambda i: i.get("added", 0), reverse=True)
+        with _lock:
+            _watchlist_cache.update(at=time.time(), token=token, items=items)
+        return list(items)
+
+    def watchlist_change(self, item, remove=False):
+        imdb = item.get("imdb") or ""
+        if not imdb.startswith("tt"):
+            return False
+        kind = "shows" if (item.get("mediatype") or item.get("stype")) == "series" else "movies"
+        path = "/sync/watchlist/remove" if remove else "/sync/watchlist"
+        status, _ = self.request("POST", path, {kind: [{"ids": {"imdb": imdb}}]}, timeout=10)
+        with _lock:
+            _watchlist_cache["at"] = 0.0
+        if status not in (200, 201):
+            self.ctx.log(f"Trakt watchlist {'remove' if remove else 'add'} -> {status}", xbmc.LOGWARNING)
+        return status in (200, 201)
 
 class AuthDialog(xbmcgui.WindowXMLDialog):
     """نافذة الربط: رمز QR للرابط، والرمز بخط كبير، وعدّ تنازلي، وزر إلغاء (9001)."""
