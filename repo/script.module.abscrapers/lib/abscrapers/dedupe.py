@@ -95,6 +95,11 @@ def apply(results, data, provider=''):
 		results = isofilter.apply(results, provider)
 	except Exception as e:
 		log('ISO filter hook error (%s): %s' % (provider, e))
+	try:                                    # 1.2.2: Gears' .NONENG mark (hidden or removed)
+		from abscrapers import foreignfilter
+		results = foreignfilter.apply(results, provider)
+	except Exception as e:
+		log('non-English filter hook error (%s): %s' % (provider, e))
 	try:
 		m = mode()
 		if not m or not results: return results

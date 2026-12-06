@@ -1,3 +1,23 @@
+[B]AB Scrapers v1.2.2[/B]
+- Gears engine updated 1.6.5 -> 1.7.1.
+- AIOStreams (Gears): searches Meteor, MediaFusion, Zilean and Bitmagnet through
+  AIOStreams, plus SeaDex and nekoBT for anime. Dead midnightignite.me mirrors
+  removed; the mirror that last gave results is asked first; two empty answers
+  end the search. Request time limit 15 s (was 30).
+- New Gears providers: Cache Money (cache-money.org, ON by default),
+  HazMat Cloud (by IMDb id, OFF - it sends the catalogue a random device id),
+  0Magnet (0mag.net, OFF). BitCQ now has a Gears implementation too
+  (Auto: Gears; CocoScrapers still selectable).
+- Non-English releases (Russian, Arabic, Asian script or foreign flags in the
+  stream description) are marked by the Gears engine. New filter
+  (Filters > Hide non-English releases), OFF by default because it also
+  catches Arabic releases. The mark never shows in release names.
+- EZTV (Gears) runs for episodes only; DMM (Gears) stays quiet when its site
+  does not answer.
+- AB's own changes kept: unified settings, 6 s timeouts (BTDig, MagnetDL,
+  BitTorrented), 8 s database waits, capped socket timeouts, [SF-DIAG] at
+  debug level, Telegram logging.
+
 [B]AB Scrapers v1.1.7[/B]
 - New: ISO filter (Settings > Filters > ISO releases): Show all (default) /
   Hide ISO releases / ISO releases only. Works on the release name for every

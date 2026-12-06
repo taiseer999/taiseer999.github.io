@@ -31,6 +31,7 @@ AUTO = {
 	'1337x': ('gears',),                     # gears probes 8 mirrors, coco hard-codes one
 	'aiostreams': ('gears', 'coco'),         # gears multi-instance + coco instance/login (AIOStreams v2 auth)
 	'bitmagnet': ('gears',),
+	'bitcq': ('gears',),                     # same site; gears 1.6.6 parser is the newer one
 	'bitsearch': ('coco', 'gears'),          # coco: new bitsearch.eu domain/format; gears: bitsearch.to
 	'comet': ('gears', 'coco'),              # feels.legal + selectable instance (latest format fix)
 	'dmm': ('coco',),                        # upstream fix: one page, avoids DMM rate-limiting

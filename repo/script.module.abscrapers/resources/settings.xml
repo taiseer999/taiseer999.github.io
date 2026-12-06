@@ -20,14 +20,15 @@
 		<setting type="lsep" label="33050" />
 		<setting id="provider.animetosho" type="bool" label="AnimeTosho  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.apachetorrent" type="bool" label="ApacheTorrent  [COLOR grey](Gears)[/COLOR]" default="false" />
-		<setting id="provider.bitcq" type="bool" label="BitCQ  [COLOR grey](CocoScrapers)[/COLOR]" default="false" />
 		<setting id="provider.bittorrented" type="bool" label="BitTorrented  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.btdig" type="bool" label="BTDig  [COLOR grey](Gears)[/COLOR]" default="false" />
+		<setting id="provider.cachemoney" type="bool" label="Cache Money  [COLOR grey](Gears)[/COLOR]" default="true" />
 		<setting id="provider.cleanbay" type="bool" label="CleanBay  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.damagnet" type="bool" label="DaMagNet  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.extto" type="bool" label="EXT.to  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.filemood" type="bool" label="FileMood  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.glodls" type="bool" label="GloDLS  [COLOR grey](Gears)[/COLOR]" default="false" />
+		<setting id="provider.hazmatcloud" type="bool" label="HazMat Cloud  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.isohunt2" type="bool" label="isoHunt  [COLOR grey](CocoScrapers)[/COLOR]" default="false" />
 		<setting id="provider.kontrast" type="bool" label="KONTRAST  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.magnetdl" type="bool" label="MagnetDL  [COLOR grey](Gears)[/COLOR]" default="false" />
@@ -48,6 +49,7 @@
 		<setting id="provider.torseek" type="bool" label="TorSeek  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.tsukihime" type="bool" label="TsukiHime  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.youplex" type="bool" label="Youplex  [COLOR grey](Gears)[/COLOR]" default="false" />
+		<setting id="provider.zeromag" type="bool" label="0Magnet  [COLOR grey](Gears)[/COLOR]" default="false" />
 		<setting id="provider.zooqle" type="bool" label="Zooqle  [COLOR grey](Gears)[/COLOR]" default="false" />
 	</category>
 	<category label="33033">
@@ -56,6 +58,8 @@
 		<setting id="engine.1337x" type="enum" label="33052" default="0" subsetting="true" lvalues="33053|33054|33055|33056" visible="eq(-1,true)" />
 		<setting id="provider.aiostreams" type="bool" label="AIOStreams  [COLOR grey](CocoScrapers / Gears | Auto: Gears+CocoScrapers)[/COLOR]" default="false" />
 		<setting id="engine.aiostreams" type="enum" label="33052" default="0" subsetting="true" lvalues="33053|33054|33055|33056" visible="eq(-1,true)" />
+		<setting id="provider.bitcq" type="bool" label="BitCQ  [COLOR grey](CocoScrapers / Gears | Auto: Gears)[/COLOR]" default="false" />
+		<setting id="engine.bitcq" type="enum" label="33052" default="0" subsetting="true" lvalues="33053|33054|33055|33056" visible="eq(-1,true)" />
 		<setting id="provider.bitlord" type="bool" label="BitLord  [COLOR grey](CocoScrapers / Gears | Auto: Gears)[/COLOR]" default="false" />
 		<setting id="engine.bitlord" type="enum" label="33052" default="0" subsetting="true" lvalues="33053|33054|33055|33056" visible="eq(-1,true)" />
 		<setting id="provider.bitmagnet" type="bool" label="Bitmagnet  [COLOR grey](CocoScrapers / Gears / Magneto | Auto: Gears)[/COLOR]" default="true" />
@@ -147,6 +151,7 @@
 		<setting id="filter.duplicates.cross" type="bool" label="33083" default="true" subsetting="true" visible="!eq(-1,0)" />
 		<setting id="filter.iso" type="enum" label="33139" default="0" lvalues="33140|33141|33142" />
 		<setting id="filter.iso.fulldisc" type="bool" label="33143" default="false" subsetting="true" visible="!eq(-1,0)" />
+		<setting id="filter.foreign.releases" type="bool" label="33144" default="false" />
 		<setting id="filter.undesirables" type="bool" label="33078" default="false" />
 		<setting type="action" label="33084" subsetting="true" enable="eq(-1,true)" action="RunPlugin(plugin://script.module.abscrapers/?action=undesirablesSelect)" />
 		<setting type="action" label="33085" subsetting="true" enable="eq(-2,true)" action="RunPlugin(plugin://script.module.abscrapers/?action=undesirablesInput)" />

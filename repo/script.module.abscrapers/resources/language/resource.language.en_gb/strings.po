@@ -1463,3 +1463,7 @@ msgstr ""
 msgctxt "#33143"
 msgid "Also count full-disc releases (COMPLETE BLURAY, BDMV, BD50...)"
 msgstr ""
+
+msgctxt "#33144"
+msgid "Hide non-English releases (non-Latin script or foreign flags in the name - Arabic included)"
+msgstr ""

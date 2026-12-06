@@ -582,3 +582,7 @@ msgstr "إصدارات ISO فقط"
 msgctxt "#33143"
 msgid "Also count full-disc releases (COMPLETE BLURAY, BDMV, BD50...)"
 msgstr "احتساب إصدارات القرص الكامل أيضًا (COMPLETE BLURAY وBDMV وBD50...)"
+
+msgctxt "#33144"
+msgid "Hide non-English releases (non-Latin script or foreign flags in the name - Arabic included)"
+msgstr "إخفاء الإصدارات غير الإنجليزية (أسماؤها بخط غير لاتيني أو بأعلام لغات أخرى، ومنها العربية)"
