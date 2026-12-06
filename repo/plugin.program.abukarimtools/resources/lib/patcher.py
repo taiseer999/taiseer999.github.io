@@ -1053,6 +1053,46 @@ PATCHES = [
         'already_patched_check': '# -- USA certification fallback v7 (by ABUKARIM TOOLS) --',
         'description': 'TMDbHelper 7 tmdbdata.py - use the USA certification when the configured country (e.g. SA) has none',
     },
+    # ── 4.12.154: TMDbHelper widget reload deferred while AB Search All is open ──
+    # kodi.log / gdb 2026-12-06 07:07: Kodi froze for good during a Search All.
+    # Main thread (GUI lock held, mid-frame) in CDirectoryProvider::UpdateURL
+    # waiting on the provider's lock; a JobWorker holding that lock in
+    # OnJobComplete -> StartDirectoryJob evaluating the next widget path
+    # (CVideoGUIInfo::GetLabel) waiting on the GUI lock: a Kodi core lock-order
+    # deadlock. It needs many widgets changing URL at once, and every TMDbHelper
+    # widget under the Search All window carries
+    # reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)] - one
+    # property change = ~30 UpdateURL + plugin jobs while Search All runs ~20
+    # scripts. While Search All is open (abk.search.owner) TMDbHelper now only
+    # notes the reload; Search All applies it when it closes.
+    {
+        'addon_id': 'plugin.video.themoviedb.helper',
+        'rel_path': os.path.join('resources', 'tmdbhelper', 'lib', 'monitor', 'playback_refresh.py'),
+        'old': "        get_property('Widgets.Reload', set_property=str(set_timestamp(0, True)))\n",
+        'new': ("        # -- widget reload deferred during AB Search All (by ABUKARIM TOOLS) --\n"
+                "        import xbmcgui as _abk_gui\n"
+                "        if _abk_gui.Window(10000).getProperty('abk.search.owner'):\n"
+                "            _abk_gui.Window(10000).setProperty('abk.tmdbh.reload.pending', str(set_timestamp(0, True)))\n"
+                "        else:\n"
+                "            get_property('Widgets.Reload', set_property=str(set_timestamp(0, True)))\n"),
+        'already_patched_check': '# -- widget reload deferred during AB Search All (by ABUKARIM TOOLS) --',
+        'not_found_ok': True,
+        'description': 'TMDbHelper playback_refresh.py - no widget reload while AB Search All is open (Kodi deadlock)',
+    },
+    {
+        'addon_id': 'plugin.video.themoviedb.helper',
+        'rel_path': os.path.join('resources', 'tmdbhelper', 'lib', 'script', 'method', 'kodi_utils.py'),
+        'old': "    get_property('Widgets.Reload', set_property=f'{set_timestamp(0, True)}')\n",
+        'new': ("    # -- widget reload deferred during AB Search All (by ABUKARIM TOOLS) --\n"
+                "    import xbmcgui as _abk_gui\n"
+                "    if _abk_gui.Window(10000).getProperty('abk.search.owner'):\n"
+                "        _abk_gui.Window(10000).setProperty('abk.tmdbh.reload.pending', f'{set_timestamp(0, True)}')\n"
+                "    else:\n"
+                "        get_property('Widgets.Reload', set_property=f'{set_timestamp(0, True)}')\n"),
+        'already_patched_check': '# -- widget reload deferred during AB Search All (by ABUKARIM TOOLS) --',
+        'not_found_ok': True,
+        'description': 'TMDbHelper kodi_utils.py - no widget reload while AB Search All is open (Kodi deadlock)',
+    },
     # ── TMDbHelper 7.x (4.7.5): the routes Arctic Fuse 3 calls but 7.x lacks ──
     # AF3 is built against jurialmunkey's 6.20, which added info=sync_watchedon
     # (Settings home: watched this month / last month / two months ago) and

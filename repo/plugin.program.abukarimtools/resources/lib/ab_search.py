@@ -2916,8 +2916,21 @@ def run(params):
     finally:
         if home.getProperty(OWNER_PROP) == rid:
             home.clearProperty(OWNER_PROP)
+            _release_widget_reload(home)
         del home
         _settle(session, meta_threads)
+
+
+def _release_widget_reload(home):
+    """4.12.154: the TMDbHelper widget reload held back while Search All was
+    open (patcher: playback_refresh / kodi_utils) - a Kodi core deadlock in
+    CDirectoryProvider when ~30 widgets change URL during a search."""
+    pending = home.getProperty('abk.tmdbh.reload.pending')
+    if not pending:
+        return
+    home.clearProperty('abk.tmdbh.reload.pending')
+    home.setProperty('TMDbHelper.Widgets.Reload', pending)
+    _log('TMDbHelper widget reload held during the search - applied now')
 
 
 def _publish_meta(rid, meta, runtime):

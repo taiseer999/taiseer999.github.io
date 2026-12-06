@@ -1,3 +1,14 @@
+v4.12.154  (2026-12-06)
+- FIX Kodi freezing for good during AB Search All (gdb 2026-12-06 07:07: a
+  Kodi core deadlock in CDirectoryProvider - the main thread in UpdateURL
+  waiting on a widget's lock that a JobWorker held while it waited on the GUI
+  lock). It needs many widgets changing their path at once: every TMDb Helper
+  widget under the Search All window reloads on TMDbHelper.Widgets.Reload,
+  ~30 path changes and plugin jobs in one frame while Search All runs ~20
+  scripts. The patcher now makes TMDb Helper (playback_refresh.py,
+  kodi_utils.py) hold that reload while Search All is open; Search All
+  applies it when it closes.
+
 v4.12.153  (2026-12-06)
 - Search All: one search at a time. A second Search All (AIOStreams handing a
   film over while the first still waited on its pick) now takes over, and the
