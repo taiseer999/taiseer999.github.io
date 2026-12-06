@@ -1,3 +1,16 @@
+v4.12.156  (2026-12-06)
+- Toggles: two new switches, both on by default.
+  "POV: MDBList Watched & Watchlist" - POV extras and people windows show a
+  green watched badge and a blue MDBList watchlist badge on each poster;
+  POV movie / TV lists set watchlist_rank so skin widgets can mark them;
+  MDbList scrobble 404 fixed (/scrobble/clear -> /scrobble/stop). The two
+  badge icons ship inside AB Tools (resources/media/pov_badges).
+  "AF3: Watched / Watchlist Indicators" - list indicators coloured green
+  (watched), blue (watchlist) and red (unwatched film/show); the Trakt
+  watchlist/favourites overlays no longer need their skin settings; the
+  TMDb Helper "watched on" calendar content is switched off.
+  Switching either toggle off puts the changed blocks back.
+
 v4.12.155  (2026-12-06)
 - Age ratings: TMDb Helper now takes the USA certification first, and the
   rating of the configured country (SA for ar-SA) only when TMDb has no US
