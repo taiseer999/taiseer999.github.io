@@ -4260,6 +4260,10 @@ msgctxt "#32578"
 msgid "Directing & crew"
 msgstr "الإخراج وطاقم العمل"
 
+msgctxt "#32579"
+msgid "The skin's own player."
+msgstr "مشغّل الواجهة الأصلي."
+
 msgctxt "#32580"
 msgid "Player Style"
 msgstr "نمط المشغّل"
@@ -4411,4 +4415,12 @@ msgstr "AMOLED (أسود خالص)"
 msgctxt "#32617"
 msgid "Lucent (glass)"
 msgstr "لوسنت (زجاجي)"
+
+msgctxt "#32618"
+msgid "Glass buttons, codec badges and a statistics card."
+msgstr "أزرار زجاجية وشارات الترميز وبطاقة إحصاءات."
+
+msgctxt "#32619"
+msgid "One calm panel: poster, plot, ratings and the colours of the film."
+msgstr "لوحة واحدة هادئة: الملصق والوصف والتقييمات وألوان الفيلم."
 

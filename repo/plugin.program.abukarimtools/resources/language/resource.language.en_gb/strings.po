@@ -4260,6 +4260,10 @@ msgctxt "#32578"
 msgid "Directing & crew"
 msgstr ""
 
+msgctxt "#32579"
+msgid "The skin's own player."
+msgstr ""
+
 msgctxt "#32580"
 msgid "Player Style"
 msgstr ""
@@ -4410,5 +4414,13 @@ msgstr ""
 
 msgctxt "#32617"
 msgid "Lucent (glass)"
+msgstr ""
+
+msgctxt "#32618"
+msgid "Glass buttons, codec badges and a statistics card."
+msgstr ""
+
+msgctxt "#32619"
+msgid "One calm panel: poster, plot, ratings and the colours of the film."
 msgstr ""
 

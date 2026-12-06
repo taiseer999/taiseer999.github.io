@@ -1,3 +1,12 @@
+v4.12.162  (2026-12-06)
+- Player Style: the three players are picture cards (grid_ui, as the flag
+  style picker) with a line each - resources/playerstyle_previews/
+  (lucent.png and moonrise.png from device screenshots; af3.png a drawn
+  placeholder until a real one). Picking Moonrise - new or already on -
+  opens its settings (colours, coloured ratings, title as logo); back
+  returns to the cards. The skin reloads once at the end when the style
+  changed. Strings 32579, 32618, 32619.
+
 v4.12.161  (2026-12-06)
 - Moonrise Player: the "Sleep after this" pill (70060) is now AB Tools'
   Subtitle Look button - the Aa button of the Lucent / AF3 player: opens

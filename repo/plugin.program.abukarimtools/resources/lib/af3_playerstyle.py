@@ -127,11 +127,48 @@ def _pick_colours():
         mc.set_mode(mc.MODES[pick])
 
 
+_PREVIEWS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                         'resources', 'playerstyle_previews')
+_DESC = {'af3': 32579, 'lucent': 32618, 'moonrise': 32619}
+
+
+def _grid(cur):
+    """4.12.162: the three players as picture cards (grid_ui, as the flag
+    style picker); returns the picked style or None."""
+    from resources.lib import grid_ui
+    items = [{'label': T(_LABEL[s_]), 'desc': T(_DESC[s_]),
+              'art': os.path.join(_PREVIEWS, '%s.png' % s_), 'current': s_ == cur} for s_ in STYLES]
+    pick = grid_ui.pick(T(32581), items, STYLES.index(cur))
+    return STYLES[pick] if 0 <= pick < len(STYLES) else None
+
+
+def _moonrise_options():
+    """Moonrise's own settings: colours, coloured ratings, title as logo (live)."""
+    from resources.lib import moonrise_colours as mc
+    pos = 0
+    while True:
+        on = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % RATINGS))
+        logo = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % LOGO))
+        rows = [('colours', '%s: %s' % (T(32587), T(_COLOUR_LABEL[mc.mode()]))),
+                ('ratings', '%s: %s' % (T(32592), T(32449) if on else T(30857))),
+                ('logo', '%s: %s' % (T(32615), T(32449) if logo else T(30857)))]
+        pick = xbmcgui.Dialog().select(T(32584), [r[1] for r in rows], preselect=pos)
+        if pick < 0:
+            return
+        pos = pick
+        what = rows[pick][0]
+        if what == 'colours':
+            _pick_colours()
+        elif what == 'ratings':
+            xbmc.executebuiltin('Skin.ToggleSetting(%s)' % RATINGS, True)
+        elif what == 'logo':
+            xbmc.executebuiltin('Skin.ToggleSetting(%s)' % LOGO, True)
+
+
 def run():
-    """4.12.140: one page - the three player styles as rows (the active one
-    marked), then Moonrise's colours and coloured ratings (live, no reload).
-    4.12.138 showed only a single "Player Style" row, which read as if the
-    choices were missing."""
+    """4.12.162: the players as picture cards; picking Moonrise (new or the
+    current one) opens its settings. The skin reloads once at the end when
+    the style changed."""
     if not xbmc.getCondVisibility('System.HasAddon(%s)' % SKIN_ID):
         xbmcgui.Dialog().ok(TITLE, T(30440))          # AF3 is not installed
         return
@@ -140,28 +177,13 @@ def run():
         return
     _ensure_patch()
     from resources.lib import af3_lucentplayer_toggle as lp
-    from resources.lib import moonrise_colours as mc
     reload_needed = False
-    pos = None
     while True:
         cur = current()
-        rows = [(s_, '[B]%s  (%s)[/B]' % (T(_LABEL[s_]), T(32593)) if s_ == cur else T(_LABEL[s_]))
-                for s_ in STYLES]
-        on = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % RATINGS))
-        rows.append(('colours', '%s: %s' % (T(32587), T(_COLOUR_LABEL[mc.mode()]))))
-        rows.append(('ratings', '%s: %s' % (T(32592), T(32449) if on else T(30857))))
-        logo = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % LOGO))
-        rows.append(('logo', '%s: %s' % (T(32615), T(32449) if logo else T(30857))))
-        if pos is None:
-            pos = STYLES.index(cur)
-        pick = xbmcgui.Dialog().select(T(32581), [r[1] for r in rows], preselect=pos)
-        if pick < 0:
+        what = _grid(cur)
+        if what is None:
             break
-        pos = pick
-        what = rows[pick][0]
-        if what in STYLES:
-            if what == cur:
-                continue
+        if what != cur:
             if (what == 'lucent' and not lp._files_present()) or \
                     (what == 'moonrise' and not moonrise_files_present()):
                 xbmcgui.Dialog().ok(TITLE, T(32586))  # run Apply Patches first
@@ -171,12 +193,10 @@ def run():
             xbmc.sleep(250)                     # let the skin bools settle before re-reading
             xbmcgui.Dialog().notification(TITLE, T(32585) % T(_LABEL[what]),
                                           xbmcgui.NOTIFICATION_INFO, 2500)
-        elif what == 'colours':
-            _pick_colours()
-        elif what == 'ratings':
-            xbmc.executebuiltin('Skin.ToggleSetting(%s)' % RATINGS, True)
-        elif what == 'logo':
-            xbmc.executebuiltin('Skin.ToggleSetting(%s)' % LOGO, True)
+        if what == 'moonrise':
+            _moonrise_options()
+        elif what == cur:
+            break
     if reload_needed:
         xbmc.sleep(300)
         from resources.lib.settings_engine import safe_reload_skin
