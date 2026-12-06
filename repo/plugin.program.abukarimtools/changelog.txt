@@ -1,3 +1,11 @@
+v4.12.158  (2026-12-06)
+- Player Style page: new row "Title as clear logo" (On / Off) for the
+  Moonrise Player - Moonrise's own "Title in the player: Clearlogo"
+  (skin bool abk.mr.osd.logo), already in the port but with no switch.
+  The logo (TMDb Helper's crop image, else the tvshow / film clearlogo)
+  takes the 72 px title slot; films without a logo keep the text title.
+  Live, no reload. String 32615.
+
 v4.12.157  (2026-12-06)
 - Moonrise Player regenerated from Moonrise main 39e83ed (2026-12-06).
   Five new commits since 99da350; only "Use standard HD resolution labels"

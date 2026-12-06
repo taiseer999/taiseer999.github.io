@@ -4396,3 +4396,7 @@ msgctxt "#32614"
 msgid "The Arabic Section now opens ArabLite"
 msgstr ""
 
+msgctxt "#32615"
+msgid "Title as clear logo"
+msgstr ""
+

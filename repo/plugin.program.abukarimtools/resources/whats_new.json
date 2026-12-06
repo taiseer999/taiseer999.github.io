@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.158",
+   "en": [
+    "Player Style: \"Title as clear logo\" shows the film's logo in place of its title in the Moonrise Player."
+   ],
+   "ar": [
+    "نمط المشغّل: خيار «العنوان بشعار الفيلم» يعرض شعار الفيلم بدل عنوانه في مشغّل مونرايز."
+   ]
+  },
+  {
    "v": "4.12.157",
    "en": [
     "Moonrise Player: the resolution badge reads Full HD / HD, as in the latest Moonrise."

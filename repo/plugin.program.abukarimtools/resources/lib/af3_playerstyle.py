@@ -94,6 +94,9 @@ def _ensure_patch():
 
 
 RATINGS = 'abk.mr.ratings.color'
+# 4.12.158: the film's clear logo in place of the title (Moonrise's own
+# "Title in the player: Clearlogo"; films without a logo keep the text)
+LOGO = 'abk.mr.osd.logo'
 _COLOUR_LABEL = {'poster': 32588, 'auto': 32589, 'evening': 32590, 'night': 32591}
 
 
@@ -146,6 +149,8 @@ def run():
         on = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % RATINGS))
         rows.append(('colours', '%s: %s' % (T(32587), T(_COLOUR_LABEL[mc.mode()]))))
         rows.append(('ratings', '%s: %s' % (T(32592), T(32449) if on else T(30857))))
+        logo = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % LOGO))
+        rows.append(('logo', '%s: %s' % (T(32615), T(32449) if logo else T(30857))))
         if pos is None:
             pos = STYLES.index(cur)
         pick = xbmcgui.Dialog().select(T(32581), [r[1] for r in rows], preselect=pos)
@@ -169,6 +174,8 @@ def run():
             _pick_colours()
         elif what == 'ratings':
             xbmc.executebuiltin('Skin.ToggleSetting(%s)' % RATINGS, True)
+        elif what == 'logo':
+            xbmc.executebuiltin('Skin.ToggleSetting(%s)' % LOGO, True)
     if reload_needed:
         xbmc.sleep(300)
         from resources.lib.settings_engine import safe_reload_skin
