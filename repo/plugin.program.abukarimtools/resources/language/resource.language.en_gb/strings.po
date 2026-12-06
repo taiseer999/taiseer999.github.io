@@ -4256,6 +4256,10 @@ msgctxt "#32577"
 msgid "No description available"
 msgstr ""
 
+msgctxt "#32578"
+msgid "Directing & crew"
+msgstr ""
+
 msgctxt "#32580"
 msgid "Player Style"
 msgstr ""

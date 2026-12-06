@@ -1363,6 +1363,7 @@ STRINGS = {
     32575: ('Back', 'رجوع'),
     32576: ('Next', 'التالي'),
     32577: ('No description available', 'لا يتوفر وصف'),
+    32578: ('Directing & crew', 'الإخراج وطاقم العمل'),
     32580: ('Player Style', 'نمط المشغّل'),
     32581: ('AF3: Player Style', 'AF3: نمط المشغّل'),
     32582: ('Arctic Fuse 3', 'Arctic Fuse 3'),

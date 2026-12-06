@@ -155,7 +155,9 @@ for m in re.finditer(r'<font>\s*<name>([^<]+)</name>(.*?)</font>', ALL['Font.xml
     FONTS.setdefault(m.group(1), m.group(2))
 PO = open(os.path.join(SRC, 'language', 'resource.language.en_gb', 'strings.po'), encoding='utf-8').read()
 EN = dict((int(k), v) for k, v in re.findall(r'msgctxt "#(\d+)"\nmsgid "((?:[^"\\]|\\.)*)"', PO))
-STR_BASE = 32550
+# 4.12.161: fixed ids (strings_ids.json) - a new Moonrise string used to
+# renumber every string after it
+_IDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'strings_ids.json')))
 used_fonts, used_tex = set(), set()
 
 
@@ -232,7 +234,13 @@ STRMAP = {}
 def strings(t):
     def s(m):
         sid = int(m.group(1))
-        STRMAP.setdefault(sid, STR_BASE + len(STRMAP))
+        if sid not in STRMAP:
+            if str(sid) in _IDS['map']:
+                STRMAP[sid] = _IDS['map'][str(sid)]
+            else:
+                STRMAP[sid] = _IDS['free'].pop(0)
+                _IDS['map'][str(sid)] = STRMAP[sid]
+                print('NEW STRING %d -> %d: %s' % (sid, STRMAP[sid], EN.get(sid)))
         return '$ADDON[plugin.program.abukarimtools %d]' % STRMAP[sid]
     return re.sub(r'\$LOCALIZE\[(3[1-9]\d{3})\]', s, t)
 
@@ -265,7 +273,8 @@ def convert(t):
 
 defs = convert(DEF_TXT)
 # 4.12.137: Stats opens TinyPPI (AF3's PPI button does the same)
-assert 'value="Action(PlayerProcessInfo)"' in defs
+# (Moonrise 2.01.0 does this itself: $VAR[MROSD_StatsAction] = RunAddon(script.tinyppi)
+# when TinyPPI is enabled, else Action(PlayerProcessInfo))
 defs = defs.replace('value="Action(PlayerProcessInfo)"', 'value="RunScript(script.tinyppi)"')
 defs = re.sub(r'(<include name="ABK_MR_MROSD_AwardsOnload">)[\s\S]*?(</include>)',
               lambda m: m.group(1) + '\n        ' + AWARDS_ONLOAD + '\n    ' + m.group(2), defs)
@@ -277,6 +286,20 @@ _i = defs.index('<include name="ABK_MR_MROSD_InfoRow">')
 _j = defs.index('</definition>', _i)
 assert defs.count('<width max="480">auto</width>', _i, _j) == 1
 defs = defs[:_i] + defs[_i:_j].replace('<width max="480">auto</width>', '<width max="300">auto</width>') + defs[_j:]
+# 4.12.161: the "Sleep after this" pill becomes AB Tools' Subtitle Look
+# button (the Aa button of the Lucent / AF3 player: sub_quick.py panel)
+SUBLOOK = 'RunPlugin(plugin://plugin.program.abukarimtools/?mode=subtitle_style)'
+_sl = re.compile(r'(\s*<onclick condition="[^"]*abk\.mr\.sleepafter[^"]*">[^<]*</onclick>){3}')
+assert len(_sl.findall(defs)) == 1
+defs = _sl.sub('\n\t\t\t\t\t\t<onclick>CancelAlarm(osd_timeout,true)</onclick>\n\t\t\t\t\t\t<onclick>%s</onclick>' % SUBLOOK, defs)
+_ic = re.compile(r'<left>22</left>(\s*)<top>20</top>(\s*)<width>24</width>(\s*)<height>24</height>(\s*<texture colordiffuse="[^"]+">)abk_mr/moonrise/icons/sleep\.png')
+assert len(_ic.findall(defs)) == 2
+defs = _ic.sub(r'<left>18</left>\1<top>16</top>\2<width>32</width>\3<height>32</height>\4abk_mr/abk/substyle.png', defs)
+for _v, _val in (('ABK_MR_MROSD_SleepRest', '$VAR[ABK_MR_MR_Raised]'),
+                 ('ABK_MR_MROSD_SleepInk', '$VAR[ABK_MR_MR_Ink]'),
+                 ('ABK_MR_MROSD_SleepLabel', '$ADDON[plugin.program.abukarimtools 32227]')):
+    defs, _n = re.subn(r'(<variable name="%s">)[\s\S]*?(</variable>)' % _v, r'\1<value>%s</value>\2' % _val.replace('$', '$'), defs)
+    assert _n == 1, _v
 osd_c = convert(OSD_CONTROLS)
 seek_c = convert(SEEK_CONTROLS)
 root_items = convert('\n'.join(OSD_ROOT))
@@ -339,6 +362,11 @@ for p in sorted(used_tex):
         open(dst, 'wb').write(open(LOOSE[p], 'rb').read())
     else:
         xbt.extract(XD, XF[p], dst)
+# 4.12.161: AB Tools' Subtitle Look icon for the former sleep pill
+_sub = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'resources', 'af3_substyle', 'substyle.png')
+os.makedirs(os.path.join(OUT, 'media', 'abk'), exist_ok=True)
+open(os.path.join(OUT, 'media', 'abk', 'substyle.png'), 'wb').write(open(_sub, 'rb').read())
+used_tex.add('abk/substyle.png')
 open(os.path.join(OUT, 'media.txt'), 'w').write('\n'.join(sorted(used_tex)))
 
 # fonts: Moonrise's sizes, the AF3 fontset's own files (Arabic-safe)

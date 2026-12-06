@@ -4256,6 +4256,10 @@ msgctxt "#32577"
 msgid "No description available"
 msgstr "لا يتوفر وصف"
 
+msgctxt "#32578"
+msgid "Directing & crew"
+msgstr "الإخراج وطاقم العمل"
+
 msgctxt "#32580"
 msgid "Player Style"
 msgstr "نمط المشغّل"

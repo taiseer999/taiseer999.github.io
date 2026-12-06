@@ -1,3 +1,20 @@
+v4.12.161  (2026-12-06)
+- Moonrise Player: the "Sleep after this" pill (70060) is now AB Tools'
+  Subtitle Look button - the Aa button of the Lucent / AF3 player: opens
+  the subtitle look panel (mode=subtitle_style), with the substyle icon
+  (media/abk_mr/abk/substyle.png) and label 32227. Done in port.py, so it
+  survives regenerating.
+- Regenerated from Moonrise 2.01.0 (main a8c4bcf, 9 new commits; the rest
+  are home / info screens and script tidying):
+  - "Add crew browsing to the video OSD": a Directing & crew card beside
+    the cast row (string 32578), cast and crew switch in place.
+  - "Route stats button to TinyPPI when enabled": Moonrise now does it
+    itself (RunAddon(script.tinyppi), else player process info), so our
+    own replacement is not needed any more.
+- port.py: Moonrise string ids map to fixed AB Tools ids
+  (tools/moonrise_player/strings_ids.json) - a new Moonrise string used to
+  renumber every string after it.
+
 v4.12.160  (2026-12-06)
 - Moonrise Player regenerated from Moonrise main b576ed0 (22 new commits
   since 39e83ed, almost all home / video info / library / PVR screens).
