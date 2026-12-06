@@ -3,7 +3,7 @@ AF3: Moonrise Player (ABUKARIM TOOLS 4.12.136)
 The Video OSD (title row, plot, pills, ratings, cast row, audio / subtitle
 lists, controls), the seek bar / pause screen and "Sleep after this" are
 ported from the Moonrise skin by jamal2362 -
-https://github.com/CE-Repo/skin.moonrise (version 1.40.0, main 99da350). Moonrise is
+https://github.com/CE-Repo/skin.moonrise (version 1.40.0, main 39e83ed). Moonrise is
 licensed GPL-2.0-or-later (LICENSE-Moonrise.txt); these derived files
 (Includes_ABK_MoonrisePlayer.xml, Custom_1187_ABK_MR_SleepAfter.xml,
 media/) and the tools that make them (tools/moonrise_player/) are

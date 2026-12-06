@@ -1,3 +1,11 @@
+v4.12.157  (2026-12-06)
+- Moonrise Player regenerated from Moonrise main 39e83ed (2026-12-06).
+  Five new commits since 99da350; only "Use standard HD resolution labels"
+  touches the player: the OSD resolution pill reads Full HD / HD instead
+  of 1080p / 720p (4K, 8K, SD unchanged). The others (hero corner swaps,
+  segmented hero actions, five-poster widget rows, video-info gallery
+  tiles) are Moonrise's home and info screens - not part of the port.
+
 v4.12.156  (2026-12-06)
 - Toggles: two new switches, both on by default.
   "POV: MDBList Watched & Watchlist" - POV extras and people windows show a
