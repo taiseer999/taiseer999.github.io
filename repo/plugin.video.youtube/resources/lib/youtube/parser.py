@@ -469,8 +469,9 @@ def _find_description(node):
 
 
 def _with_channel(item, node):
-    """Most video tiles name their channel only in the long-press menu (Go to channel)."""
-    if item and item['kind'] == 'video' and not item['channel_id']:
+    """Most video tiles name their channel only in the long-press menu (Go to channel), and so do the account's own
+    playlists (Watch later, Liked videos and those it made), whose lines say only "Private"."""
+    if item and item['kind'] in ('video', 'playlist') and not item['channel_id']:
         for value in walk_dicts(node):
             endpoint = value.get('browseEndpoint')
             browse_id = endpoint.get('browseId') or '' if isinstance(endpoint, dict) else ''
@@ -497,6 +498,39 @@ def parse_pivot_video(pivot):
     return item
 
 
+def parse_compact_video(video):
+    """A video as the mobile site lists it (compactVideoRenderer): the fields a pivot video has."""
+    item = _with_channel(parse_pivot_video(video), video.get('shortBylineText'))
+    item['short'] = bool(item['target'].get('short'))
+    return item
+
+
+def parse_channel_search(resp):
+    """A channel search's page, from the mobile site: {'items', 'continuation' (the token for more, or None),
+    'message' (YouTube's words when nothing matched, or '')}."""
+    return {'items': [parse_compact_video(node['compactVideoRenderer'])
+                      for node in walk_dicts(resp) if 'compactVideoRenderer' in node],
+            'continuation': _channel_search_token(resp),
+            'message': next((text(node['messageRenderer'].get('text'))
+                             for node in walk_dicts(resp) if 'messageRenderer' in node), '')}
+
+
+def _channel_search_token(resp):
+    """The token for more results: the one listed beside them. The page holds others (its About panel's)."""
+    for node in walk_dicts(resp):
+        for entries in (node.get('contents'), node.get('continuationItems')):
+            if isinstance(entries, list) and any(_holds_compact_video(entry) for entry in entries):
+                return next((entry['continuationItemRenderer'].get('continuationEndpoint', {})
+                             .get('continuationCommand', {}).get('token')
+                             for entry in entries if 'continuationItemRenderer' in entry), None)
+    return None
+
+
+def _holds_compact_video(entry):
+    section = entry.get('itemSectionRenderer') if isinstance(entry, dict) else None
+    return bool(section) and any('compactVideoRenderer' in node for node in walk_dicts(section))
+
+
 def parse_playlist_video(video):
     item = _video_renderer_base(video)
     item['duration'] = int(video.get('lengthSeconds') or 0)
@@ -514,6 +548,10 @@ def parse_button(button):
 
 def parse_item(node):
     """Any list entry -> item dict, or None for things we don't show."""
+    return _name_untitled(_parse_entry(node))
+
+
+def _parse_entry(node):
     if not isinstance(node, dict):
         return None
     if 'tileRenderer' in node:
@@ -526,6 +564,15 @@ def parse_item(node):
         return parse_playlist_video(node['playlistVideoRenderer'])
     button = node.get('gridButtonRenderer') or node.get('tileButtonRenderer')
     return parse_button(button) if button else None
+
+
+def _name_untitled(item):
+    """A video YouTube lists without a title: one deleted or made private since it was added to the
+    playlist. YouTube shows such entries to the playlist's owner with no title, which listed as a blank row."""
+    if item and item.get('kind') == 'video' and not item.get('title'):
+        item['title'] = kodi.string(30330)
+        item['unavailable'] = True
+    return item
 
 
 def _continuation(container):

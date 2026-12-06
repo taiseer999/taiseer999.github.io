@@ -1065,3 +1065,123 @@ msgstr ""
 msgctxt "#30327"
 msgid "More from this channel"
 msgstr ""
+
+msgctxt "#30328"
+msgid "Tiles per row in the TV interface"
+msgstr ""
+
+msgctxt "#30329"
+msgid "How many videos each row of the TV interface shows in full; the next one peeks in at the edge. Fewer means bigger pictures."
+msgstr ""
+
+msgctxt "#30330"
+msgid "Deleted or private video"
+msgstr ""
+
+msgctxt "#30332"
+msgid "Turn on subtitles automatically"
+msgstr ""
+
+msgctxt "#30333"
+msgid "Shows a video's subtitles when it starts: in Kodi's language when it has some, the uploaded ones before auto-generated ones, else the first offered."
+msgstr ""
+
+msgctxt "#30331"
+msgid "Your videos"
+msgstr ""
+
+msgctxt "#30334"
+msgid "Remove from library"
+msgstr ""
+
+msgctxt "#30335"
+msgid "Removed from your library"
+msgstr ""
+
+msgctxt "#30336"
+msgid "Your Playlists page"
+msgstr ""
+
+msgctxt "#30337"
+msgid "Owned and Saved folders split the account's Playlists page as youtube.com does: playlists made by the account (with Watch later and Liked videos), and playlists saved from other channels."
+msgstr ""
+
+msgctxt "#30338"
+msgid "All playlists"
+msgstr ""
+
+msgctxt "#30339"
+msgid "Owned and Saved folders above them"
+msgstr ""
+
+msgctxt "#30340"
+msgid "Owned and Saved folders only"
+msgstr ""
+
+msgctxt "#30341"
+msgid "Owned"
+msgstr ""
+
+msgctxt "#30342"
+msgid "Saved"
+msgstr ""
+
+msgctxt "#30343"
+msgid "Search this channel"
+msgstr ""
+
+msgctxt "#30344"
+msgid "Play from the start"
+msgstr ""
+
+msgctxt "#30345"
+msgid "Nothing from YouTube is playing"
+msgstr ""
+
+msgctxt "#30346"
+msgid "Nothing to show"
+msgstr ""
+
+msgctxt "#30347"
+msgid "Show more"
+msgstr ""
+
+msgctxt "#30348"
+msgid "Replies to %s"
+msgstr ""
+
+msgctxt "#30349"
+msgid "Button that opens comments and related videos"
+msgstr ""
+
+msgctxt "#30350"
+msgid "In full screen video, this button opens the player overlay: the video in a box with its comments and related videos beside it. It replaces what the button does in full screen video, for any video; other videos get a message that nothing from YouTube is playing."
+msgstr ""
+
+msgctxt "#30351"
+msgid "None"
+msgstr ""
+
+msgctxt "#30352"
+msgid "Info"
+msgstr ""
+
+msgctxt "#30353"
+msgid "Context menu"
+msgstr ""
+
+msgctxt "#30354"
+msgid "Red"
+msgstr ""
+
+msgctxt "#30355"
+msgid "Green"
+msgstr ""
+
+msgctxt "#30356"
+msgid "Yellow"
+msgstr ""
+
+msgctxt "#30357"
+msgid "Blue"
+msgstr ""

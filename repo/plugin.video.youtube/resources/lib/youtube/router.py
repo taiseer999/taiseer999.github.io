@@ -27,6 +27,7 @@ from . import (
     localsubs,
     maintenance,
     mpd,
+    overlay,
     pages,
     parser,
     playback,
@@ -43,6 +44,10 @@ ROW_PAGES = 3  # pages of rows per listing at least: one page holds only three o
 RELATED_PAGES = 5  # pages of related videos per listing at least: YouTube offers a few pages of 30
 # The channel_rows setting: a channel's other rows (Shorts, Live, Playlists) above its uploads, grouped, or hidden.
 CHANNEL_ROWS_SHOW, CHANNEL_ROWS_GROUP, CHANNEL_ROWS_HIDE = 0, 1, 2
+# The playlists_page setting: the account's Playlists page as one list, with Owned and Saved folders above it, or
+# only those folders.
+PLAYLISTS_ALL, PLAYLISTS_FOLDERS_ABOVE, PLAYLISTS_FOLDERS_ONLY = 0, 1, 2
+PLAYLISTS_PAGE = 'FEplaylist_aggregation'
 ISA = 'inputstream.adaptive'
 RATE_TIMEOUT = 2  # seconds for the read of a format's index: playback waits on it
 DASH_MIME = 'application/dash+xml'
@@ -233,6 +238,15 @@ def _folder_url(item):
     return None
 
 
+def channel_page_tab(tab):
+    """A subscribed channel's tab, leading to the channel's own page (as Go to channel does) rather than to the
+    Subscriptions feed narrowed to that channel, which has its uploads only and none of its other rows."""
+    channel_id = tab.get('channel_id') or ''
+    if not channel_id.startswith('UC'):
+        return tab
+    return dict(tab, target={'type': 'browse', 'browse_id': channel_id})
+
+
 def _folder_plot(item):
     lines = list(item['plot_lines'])
     if item['badges']:
@@ -264,10 +278,11 @@ def _related_batch(page):
     return [i for s in page['shelves'] for i in s['items']], page['continuation']
 
 
-def _folder_menu(item, subscribed=None, local=None):
+def _folder_menu(item, subscribed=None, local=None, own_channel=None):
     """Pin (and Subscribe or Unsubscribe when signed in, with `subscribed` the account's channel ids, and
     adding to or removing from the local subscriptions, with `local` their ids) for channels, Play all for
-    playlists."""
+    playlists, and Remove from library for a playlist saved from another channel than `own_channel`, the
+    account's (see own_channel)."""
     target = item['target'] or {}
     browse_id = target.get('browse_id') or ''
     menu = []
@@ -280,9 +295,41 @@ def _folder_menu(item, subscribed=None, local=None):
         if local is not None and browse_id.startswith('UC'):
             menu.append(local_subscription_entry(browse_id, item['title'], browse_id in local))
     if item['kind'] == 'playlist':
-        playlist_id = browse_id[2:] if browse_id.startswith('VL') else (target.get('playlist_id') or item.get('id'))
+        playlist_id = _playlist_id_of(item)
         menu.append((kodi.string(30126), 'RunPlugin(%s)' % url_for('play_playlist', list=playlist_id)))
+        if is_saved_playlist(item, own_channel):
+            menu.append((kodi.string(30334), 'RunPlugin(%s)' % url_for('playlist/unsave', list=playlist_id)))
     return menu
+
+
+def own_channel(items):
+    """The signed-in account's channel, as a listing of the account's playlists gives it: Watch later and Liked
+    videos belong to it. None when the listing has neither (it isn't the account's playlists)."""
+    return next((channel_of(item) for item in items if item['kind'] == 'playlist'
+                 and _playlist_id_of(item) in ('WL', 'LL')), None)
+
+
+def is_saved_playlist(item, own):
+    """Whether a listed playlist was saved from another channel, rather than made by the account: its channel
+    isn't the account's. YouTube lets the TV sign-in take those out of the library, but not delete its own."""
+    channel = channel_of(item)
+    return bool(own and channel and channel != own)
+
+
+def split_own_playlists(items, own):
+    """(owned, saved) playlists of the account's Playlists page: those of its channel, Watch later and Liked videos
+    among them, and the rest, saved from other channels or a Mix (which has no channel)."""
+    playlists = [item for item in items if item['kind'] == 'playlist']
+    if not own:
+        return playlists, []
+    owned = [item for item in playlists if channel_of(item) == own]
+    return owned, [item for item in playlists if item not in owned]
+
+
+def _playlist_id_of(item):
+    target = item['target'] or {}
+    browse_id = target.get('browse_id') or ''
+    return browse_id[2:] if browse_id.startswith('VL') else (target.get('playlist_id') or item.get('id'))
 
 
 def _player_error_message(exc):
@@ -384,8 +431,9 @@ def manifest_height_cap(max_quality):
     return max_quality if 0 < max_quality < ISA_RESOLUTIONS[-1][0] else 0
 
 
-def _stream_item(path, mime, ua, live):
-    """The ListItem inputstream.adaptive plays, with YouTube's user agent on every request."""
+def _stream_item(path, mime, ua, from_start=False):
+    """The ListItem inputstream.adaptive plays, with YouTube's user agent on every request. A live stream starts at
+    the live edge, or with `from_start` at the start of what YouTube keeps of it (about the last hour)."""
     headers = 'User-Agent=%s' % urllib.parse.quote(ua)
     li = xbmcgui.ListItem(path=path, offscreen=True)
     li.setMimeType(mime)
@@ -393,9 +441,14 @@ def _stream_item(path, mime, ua, live):
     li.setProperty('inputstream', ISA)
     li.setProperty(ISA + '.manifest_headers', headers)
     li.setProperty(ISA + '.stream_headers', headers)
-    if live:
+    if from_start:
         li.setProperty(ISA + '.play_timeshift_buffer', 'true')
     return li
+
+
+def from_start_entry(video_id):
+    """Play from the start, for a live stream: from the start of what YouTube keeps of it, not the live edge."""
+    return kodi.string(30344), 'PlayMedia(%s)' % url_for('play', v=video_id, from_start=1)
 
 
 def _relayed(address, video_id):
@@ -520,6 +573,8 @@ def _video_menu(item, video_id, channel_id, signed_in=False, in_watch_later=Fals
         menu.append((kodi.string(30184), 'PlayMedia(%s)' % url_for('play', v=video_id, choose=1)))
     if not item.get('upcoming') and not item['live']:
         menu.append(_other_mode_entry(video_id))
+    if item['live']:
+        menu.append(from_start_entry(video_id))
     if external_player and not item.get('upcoming'):
         menu.append(external_player_entry(video_id))
     if kodi_player and not item.get('upcoming'):
@@ -585,6 +640,28 @@ def comment_plot(comment):
     if details:
         lines.append(details)
     return '\n'.join(lines + ['', comment['text']])
+
+
+def overlay_comment_item(comment, opens_replies=True):
+    """A comment in the player overlay: its author, likes, age and replies, and its text, with the token for its
+    replies when it has some (and `opens_replies`: not for the comment heading its own replies)."""
+    li = xbmcgui.ListItem(comment['author'], ' • '.join(comment_details(comment)), offscreen=True)
+    li.setProperty('kind', 'comment')
+    li.setProperty('author', comment['author'])
+    li.setProperty('text', comment['text'])
+    if opens_replies and comment.get('replies_token'):
+        li.setProperty('replies_token', comment['replies_token'])
+    return li
+
+
+def overlay_video_item(item):
+    """A related video in the player overlay: its title, channel and length, its thumbnail, and its id to play."""
+    facts = [item['channel'], format_time(item['duration']) if item['duration'] else '']
+    li = xbmcgui.ListItem(item['title'], ' • '.join(fact for fact in facts if fact), offscreen=True)
+    relay.set_art(li, {'thumb': item['thumb']})
+    li.setProperty('kind', 'video')
+    li.setProperty('video_id', video_id_of(item))
+    return li
 
 
 def replies_label(count):
@@ -737,6 +814,10 @@ ROUTES = {
     'search': 'search',
     'search/new': 'search_new',
     'search/remove': 'search_remove',
+    'channel/search': 'channel_search',
+    'channel/search/new': 'channel_search_new',
+    'overlay/comments': 'overlay',
+    'overlay/related': 'overlay',
     'related': 'related',
     'play': 'play',
     'play_as': 'play_as',
@@ -752,6 +833,7 @@ ROUTES = {
     'watch_later': 'watch_later',
     'playlist/save': 'playlist_save',
     'playlist/remove': 'playlist_remove',
+    'playlist/unsave': 'playlist_unsave',
     'refresh': 'refresh',
     'subscribe': 'subscribe',
     'local': 'local_subscriptions',
@@ -802,8 +884,8 @@ class Plugin(pages.Pages):
         required = {'browse': 'id', 'shelf': 'src', 'page': 'ctoken', 'related': 'v', 'play': 'v', 'play_as': 'v',
                     'play_playlist': 'list', 'play_external': 'v', 'play_kodi': 'v', 'pin': 'id', 'unpin': 'id',
                     'chapters': 'v', 'comments': 'v', 'rate': 'v', 'watch_later': 'v', 'playlist/save': 'v',
-                    'playlist/remove': 'sv', 'subscribe': 'id', 'local/add': 'id', 'local/remove': 'id',
-                    'maintenance': 'what'}
+                    'playlist/remove': 'sv', 'playlist/unsave': 'list', 'subscribe': 'id', 'local/add': 'id',
+                    'local/remove': 'id', 'maintenance': 'what', 'channel/search': 'q', 'channel/search/new': 'id'}
         if self.route in required and not self.params.get(required[self.route]):
             kodi.log('route %s without %s, showing main menu' % (self.route, required[self.route]))
             handler = self.root
@@ -1046,6 +1128,8 @@ class Plugin(pages.Pages):
         self._use_channel_fanart(browse_id, page['header'])
         if page['header']:
             self._add_header(page['header'], header_playlist(browse_id))
+        if browse_id == 'FElibrary' and not desc.get('ctoken') and self._signed_in():
+            self._add_your_videos()
         tabs = page['tabs']
         if tabs and self.params.get('tabs'):
             return self._render_tabs(tabs)
@@ -1061,6 +1145,7 @@ class Plugin(pages.Pages):
             main, side = pages.split_channel(shelves, browse_id)
             if self.params.get('rows'):
                 return self._render_channel_rows(desc, page, side)
+            self._add_channel_search(browse_id)
             # A channel opens on its uploads, its other rows as folders above them, in one folder or left out.
             shelves = self._main_rows(desc, page, (main, self._channel_side_rows(side, browse_id)))
         rendered = self._render_shelves(desc, page, shelves, browse_id)
@@ -1075,8 +1160,18 @@ class Plugin(pages.Pages):
             tabs = sorted(tabs, key=lambda t: t['title'].lower())
         self.banners.fetch_batch([channel_of(tab) for tab in tabs])
         for tab in tabs:
-            self._add_folder_item(tab)
+            self._add_folder_item(channel_page_tab(tab))
         self._finish_listing([{'kind': 'folder'}])
+
+    def _add_your_videos(self):
+        """Your videos, at the top of Library: the account's own uploads, private and unlisted ones too (YouTube's
+        My videos page, FEmy_videos). The TV app's Library has no row for them. It can go in the main menu."""
+        label = kodi.string(30331)
+        li = xbmcgui.ListItem(label, offscreen=True)
+        relay.set_art(li, {'icon': icons.media('new_uploads.png'), 'thumb': icons.media('new_uploads.png')})
+        li.setProperty('SpecialSort', 'top')
+        menu = [(kodi.string(30106), 'RunPlugin(%s)' % url_for('pin', id=icons.YOUR_VIDEOS, title=label, label=30331))]
+        self._add(url_for('browse', id=icons.YOUR_VIDEOS, title=label), li, True, menu)
 
     def _add_channels_folder(self, others, browse_id, params):
         label = kodi.string(30134)
@@ -1107,6 +1202,29 @@ class Plugin(pages.Pages):
         li.getVideoInfoTag().setPlot('\n'.join('• ' + (s['title'] or kodi.string(30133)) for s in side))
         li.setProperty('SpecialSort', 'top')
         self._add(url_for('browse', id=browse_id, rows=1, title=self.params.get('title')), li, True)
+
+    def _playlists_page_items(self, items, own):
+        """The playlists to list on the account's Playlists page: one of the Owned and Saved folders' halves when
+        opened from one (?own=1 or 0); otherwise every playlist, those folders first as the playlists_page
+        setting says, or only the folders."""
+        owned, saved = split_own_playlists(items, own)
+        if self.params.get('own') is not None:
+            return owned if self.params['own'] == '1' else saved
+        mode = kodi.setting_int('playlists_page')
+        if mode == PLAYLISTS_ALL or self.params.get('ctoken'):
+            return items
+        self._add_own_playlists_folder(30341, 1, owned)
+        self._add_own_playlists_folder(30342, 0, saved)
+        return items if mode == PLAYLISTS_FOLDERS_ABOVE else []
+
+    def _add_own_playlists_folder(self, label_id, own, playlists):
+        """The Owned or Saved folder at the top of the account's Playlists page."""
+        label = kodi.string(label_id)
+        li = xbmcgui.ListItem('%s (%d)' % (label, len(playlists)), offscreen=True)
+        relay.set_art(li, {'icon': icons.media('playlist.png'), 'thumb': icons.media('playlist.png')})
+        li.getVideoInfoTag().setPlot('\n'.join('• ' + p['title'] for p in playlists[:40]))
+        li.setProperty('SpecialSort', 'top')
+        self._add(url_for('browse', id=PLAYLISTS_PAGE, own=own, title=label), li, True)
 
     def _render_channel_rows(self, desc, page, side):
         """A channel's other rows on their own, each a folder: the More from this channel folder."""
@@ -1236,6 +1354,9 @@ class Plugin(pages.Pages):
         hide_shorts = kodi.setting_bool('hide_shorts')
         keep = pages.item_filter(browse_id)
         threshold = pages.watched_threshold()
+        own = own_channel(items)
+        if browse_id == PLAYLISTS_PAGE:
+            items = self._playlists_page_items(items, own)
         self._prefetch(items, hide_shorts)
         shown = []
         for item in items:
@@ -1244,7 +1365,7 @@ class Plugin(pages.Pages):
             if item['kind'] == 'video':
                 self._add_video(item, threshold)
             else:
-                self._add_folder_item(item)
+                self._add_folder_item(item, own)
             shown.append(item)
         return shown
 
@@ -1322,7 +1443,7 @@ class Plugin(pages.Pages):
                            self._local(), self._external_player(), offers_kodi_player())
         self._add(url_for('play', v=video_id, wl=1 if in_watch_later else None), li, False, menu)
 
-    def _add_folder_item(self, item):
+    def _add_folder_item(self, item, own=None):
         url = _folder_url(item)
         if not url:
             return
@@ -1333,7 +1454,7 @@ class Plugin(pages.Pages):
         thumb = item.get('thumb') or 'DefaultFolder.png'
         self._set_art(li, {'thumb': thumb, 'icon': thumb,
                    'fanart': self._channel_fanart(channel_of(item)) or item.get('thumb') or ''})
-        self._add(url, li, True, _folder_menu(item, self._subscribed(), self._local()))
+        self._add(url, li, True, _folder_menu(item, self._subscribed(), self._local(), own))
 
     def search(self):
         query = self.params.get('q')
@@ -1364,6 +1485,35 @@ class Plugin(pages.Pages):
     def search_remove(self):
         self._forget_search(self.params.get('q'))
         xbmc.executebuiltin('Container.Refresh')
+
+    def _add_channel_search(self, channel_id):
+        """Search this channel, at the top of a channel's page."""
+        li = xbmcgui.ListItem('[B]%s[/B]' % kodi.string(30343), offscreen=True)
+        relay.set_art(li, {'icon': icons.media('new_search.png'), 'thumb': icons.media('new_search.png')})
+        li.setProperty('SpecialSort', 'top')
+        # Not a folder, as New search isn't: Kodi runs it as a script, so it can ask for the query.
+        self._add(url_for('channel/search/new', id=channel_id, title=self.params.get('title')), li, False)
+
+    def channel_search_new(self):
+        query = xbmcgui.Dialog().input(kodi.string(30343))
+        self._end(False)
+        if query:
+            xbmc.executebuiltin('Container.Update(%s)' % url_for(
+                'channel/search', id=self.params['id'], q=query, title=self.params.get('title')))
+
+    def channel_search(self):
+        """One channel's videos that match the query, a page at a time (about 30)."""
+        channel_id = self.params.get('id')
+        page = parser.parse_channel_search(self.fetch(
+            {'ep': 'channel_search', 'id': channel_id, 'q': self.params['q'], 'ctoken': self.params.get('ctoken')}))
+        self._use_channel_fanart(channel_id, None)
+        items = self._render_items(page['items'], browse_id=channel_id)
+        if page['continuation']:
+            self._add_next_url(url_for('channel/search', id=channel_id, q=self.params['q'], ctoken=page['continuation'],
+                                       title=self.params.get('title'), n=self._page_number() + 1))
+        if not page['items']:
+            self._notify(page['message'] or kodi.string(30124))
+        self._finish_listing(items or [{'kind': 'folder'}])
 
     def play_as(self):
         """Play a video as audio or with video (mode=audio|video) from where it was left off. It plays the
@@ -1411,7 +1561,7 @@ class Plugin(pages.Pages):
             path, mime = self._stream_source(video_id, resp, client['ua'], live)
         if not path:
             return self._fail_resolve(kodi.string(30120))
-        li = _stream_item(path, mime, client['ua'], live)
+        li = _stream_item(path, mime, client['ua'], from_start=live and bool(self.params.get('from_start')))
         if not self.params.get('choose'):
             _cap_resolution(li)
         self._apply_details(li, parser.video_details(resp))
@@ -1424,7 +1574,43 @@ class Plugin(pages.Pages):
         watch_later = watchlater.how(bool(self.params.get('wl')))
         if self.api.signed_in() and (report or rating.enabled() or watch_later):
             history.publish(video_id, path, report=report, watch_later=watch_later)
+        overlay.expect(video_id, path)
         xbmcplugin.setResolvedUrl(self.handle, True, li)
+
+    def overlay(self):
+        """The player overlay (see overlay.py) on its Comments or Related videos tab, for ?v= or else the add-on's
+        video playing now. A related video picked in it plays full screen."""
+        video_id = self.params.get('v') or overlay.playing_video()
+        if not video_id:
+            return self._notify(kodi.string(30345))
+        tab = overlay.RELATED if self.route.endswith(overlay.RELATED) else overlay.COMMENTS
+        chosen = overlay.show({overlay.COMMENTS: lambda token: self._overlay_comments(video_id, token),
+                               overlay.RELATED: lambda token: self._overlay_related(video_id, token),
+                               overlay.REPLIES: self._overlay_replies}, tab)
+        if chosen:
+            playback.request_fullscreen(chosen)
+            xbmc.executebuiltin('PlayMedia(%s)' % url_for('play', v=chosen))
+        return None
+
+    def _overlay_comments(self, video_id, token=None):
+        """A page of the video's top comments, as the overlay lists them, and the token for the next; the first
+        page without `token`. ([], None) when they're off."""
+        token = token or comments.order_tokens(self.fetch({'ep': 'next', 'v': video_id})).get(comments.TOP)
+        if not token:
+            return [], None
+        found, next_token = comments.parse_page(self.fetch({'ep': 'next', 'ctoken': token}))
+        return [overlay_comment_item(comment) for comment in found], next_token
+
+    def _overlay_replies(self, token):
+        """A page of a comment's replies (the first starts with the comment itself), and the token for the next."""
+        found, next_token = comments.parse_page(self.fetch({'ep': 'next', 'ctoken': token}))
+        return [overlay_comment_item(comment, opens_replies=False) for comment in found], next_token
+
+    def _overlay_related(self, video_id, token=None):
+        """A page of the video's related videos, as the overlay lists them, and the token for the next."""
+        desc = {'ep': 'next', 'ctoken': token} if token else {'ep': 'next', 'v': video_id}
+        found, next_token = _related_batch(parser.parse_page(self.fetch(desc)))
+        return [overlay_video_item(item) for item in found if item['kind'] == 'video'], next_token
 
     def _resolve_for_external_player(self, video_id):
         """Kodi's default player is an external one: give it the video's YouTube address to play itself.
@@ -1755,6 +1941,13 @@ class Plugin(pages.Pages):
             self.api.add_to_playlist(playlist_id, video_id)
         for playlist_id in removes:
             self.api.remove_from_playlist(playlist_id, video_id)
+
+    def playlist_unsave(self):
+        """Remove from library: take a playlist saved from another channel out of the account's library."""
+        self.api.remove_saved_playlist(self.params['list'])
+        self._notify(kodi.string(30335))
+        kodi.Cache.prune(0)  # cached pages would still list it
+        xbmc.executebuiltin('Container.Refresh')
 
     def playlist_remove(self):
         """Remove from playlist: take the listed entry off the account's playlist, then show it without."""

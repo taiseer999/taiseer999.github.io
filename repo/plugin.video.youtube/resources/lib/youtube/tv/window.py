@@ -30,7 +30,7 @@ from .. import (
     watchlater,
 )
 from ..innertube import WATCH_LATER, InnerTubeError
-from . import items, model
+from . import items, model, skin
 
 RAIL = 100
 ROWS = (200, 201)
@@ -103,6 +103,40 @@ class TVWindow(xbmcgui.WindowXML):
         self._described = set()
         self.watched = {}  # video id -> percent watched, for videos played from this window
         self._plot_timer = None
+        self.columns = skin.DEFAULT_COLUMNS  # the tile count it was laid out for
+        self.handover = None  # where it was, when it closed to be laid out again
+        self._focus = None  # laid out again: the control that had focus in the window it replaces
+
+    # What a window laid out again takes over from the one it replaces.
+    HANDED_OVER = ('entries', 'stack', 'top', 'current_entry', 'rail_ids', 'watched', '_described', '_bannered',
+                   '_focus')
+
+    def adopt(self, state):
+        for name, value in state.items():
+            setattr(self, name, value)
+
+    def _columns_changed(self):
+        kodi.refresh()  # an Addon object goes on answering with the settings it first read
+        return skin.columns_setting() != self.columns
+
+    def _lay_out_again(self):
+        """Close, for open_window to open it again with the tile count now set, on the same screen and tile."""
+        row = self._row(0)
+        if row:
+            try:
+                row.pos = self.getControl(ROWS[0]).getSelectedPosition()
+            except RuntimeError:
+                pass
+        if self.stack:
+            self.stack[-1].top = self.top
+        if self._plot_timer:
+            self._plot_timer.cancel()
+        try:
+            self._focus = self.getFocusId()
+        except RuntimeError:  # nothing has focus while the window comes back
+            self._focus = ROWS[0]
+        self.handover = {name: getattr(self, name) for name in self.HANDED_OVER}
+        self.close()
 
     def onInit(self):  # noqa: N802 (Kodi API)
         try:
@@ -113,13 +147,20 @@ class TVWindow(xbmcgui.WindowXML):
             raise
 
     def _init(self):
+        if self._columns_changed():  # changed while the window was open behind
+            self._lay_out_again()
+            return
         self._restart_plot_scroll()
         self._show_now_playing()
         if self.stack:  # back from playback or a dialog: Kodi rebuilt the window
             self._fill_rail()
             self._show_rows()
+            focus, self._focus = self._focus, None
             if not self.screen.rows:
                 self.setFocusId(RAIL)  # the layout focuses the rows, and an empty page has none
+            elif focus is not None:
+                # A window laid out again had empty rows when Kodi tried to focus them: focus them now.
+                self.setFocusId(RAIL if focus == RAIL else ROWS[0])
             return
         self._guarded(self._load_rail)
         first = next((e for e in self.entries if e['target'].get('type') == 'browse'), None)
@@ -141,6 +182,20 @@ class TVWindow(xbmcgui.WindowXML):
             self._more_items()
         elif focus == ROWS[0] and action_id in ACTION_CONTEXT:
             self._context_menu()
+        elif focus == RAIL and action_id in ACTION_CONTEXT:
+            self._rail_menu()
+
+    def _rail_menu(self):
+        """The Now playing entry's menu: the playing video's comments or related videos in the player overlay, beside
+        the video. Other rail entries have none."""
+        position = self.getControl(RAIL).getSelectedPosition()
+        entries = self._rail_entries()
+        if not 0 <= position < len(entries) or entries[position]['id'] != items.NOW_PLAYING:
+            return
+        routes = ['overlay/comments', 'overlay/related']
+        choice = xbmcgui.Dialog().contextmenu([kodi.string(30311), kodi.string(30104)])
+        if choice >= 0:
+            xbmc.executebuiltin('RunPlugin(%s)' % router.url_for(routes[choice]))
 
     def _restart_plot_scroll(self):
         """Make the next description wait its full pause before scrolling. Kodi's text box counts the pause
@@ -245,11 +300,14 @@ class TVWindow(xbmcgui.WindowXML):
 
     def _settings_changed(self):
         """Apply settings changed meanwhile: the rail (hide Shorts), the watched threshold and the page's
-        filters, by building the shown page again (from the cache, so it costs nothing)."""
-        kodi.refresh()
+        filters, by building the shown page again (from the cache, so it costs nothing), and the tile count,
+        by laying the window out again."""
+        relay_out = self._columns_changed()  # reads the settings afresh
         self.threshold = pages.watched_threshold()
         self._load_rail()
         self._rebuild_screen()
+        if relay_out:
+            self._lay_out_again()
 
     def _rebuild_screen(self):
         """Build the shown page again (from the cache when it holds it) and show it."""
@@ -553,9 +611,10 @@ class TVWindow(xbmcgui.WindowXML):
         self._push(model.Screen(desc, title, self._load_page, self._keep(browse_id),
                                 kodi.string(30134), kodi.string(30204)))
 
-    def _play(self, item, start=None, choose=False, other_mode=False):
+    def _play(self, item, start=None, choose=False, other_mode=False, from_start=False):
         """Play a tile's video, from where it was left off when the viewer wants that. `choose` asks for
-        the quality first; `other_mode` plays it the other way round from the Audio only setting."""
+        the quality first; `other_mode` plays it the other way round from the Audio only setting; `from_start`
+        plays a live stream from the start of what YouTube keeps of it rather than the live edge."""
         video_id = router.video_id_of(item)
         if start is None and item['duration'] and 0 < item['watched_pct'] < self.threshold:
             resume_at = item['duration'] * item['watched_pct'] // 100
@@ -570,6 +629,7 @@ class TVWindow(xbmcgui.WindowXML):
         playback.request_fullscreen(video_id)
         xbmc.executebuiltin('PlayMedia(%s)' % router.url_for('play', v=video_id, t=start or None,
                                                               choose=1 if choose else None,
+                                                              from_start=1 if from_start else None,
                                                               wl=1 if in_watch_later else None))
         if item['live'] or item.get('upcoming'):
             return  # a stream keeps no progress: its position is only where the live edge was
@@ -669,6 +729,8 @@ class TVWindow(xbmcgui.WindowXML):
                 choices.append((kodi.string(30184), lambda: self._play(item, choose=True)))
             if not item.get('upcoming') and not item['live']:
                 choices.append((router.other_mode_label(), lambda: self._play(item, other_mode=True)))
+            if item['live']:
+                choices.append((kodi.string(30344), lambda: self._play(item, from_start=True)))
             if not item.get('upcoming') and router.offers_external_player():
                 label, action = router.external_player_entry(video_id)
                 choices.append((label, lambda: xbmc.executebuiltin(action)))
