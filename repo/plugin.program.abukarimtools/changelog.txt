@@ -1,3 +1,10 @@
+v4.12.155  (2026-12-06)
+- Age ratings: TMDb Helper now takes the USA certification first, and the
+  rating of the configured country (SA for ar-SA) only when TMDb has no US
+  rating. Before, the Saudi rating won whenever it existed, so the rating
+  system changed from one title to the next. AF3 55.12.44 shows it with the
+  minimum age, e.g. R (17+), PG-13 (13+), TV-MA (17+).
+
 v4.12.154  (2026-12-06)
 - FIX Kodi freezing for good during AB Search All (gdb 2026-12-06 07:07: a
   Kodi core deadlock in CDirectoryProvider - the main thread in UpdateURL

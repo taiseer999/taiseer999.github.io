@@ -1053,6 +1053,36 @@ PATCHES = [
         'already_patched_check': '# -- USA certification fallback v7 (by ABUKARIM TOOLS) --',
         'description': 'TMDbHelper 7 tmdbdata.py - use the USA certification when the configured country (e.g. SA) has none',
     },
+    # ── 4.12.155: TMDbHelper – the USA certification always comes first ──
+    # Runs after the fallback entries above (same files). Their query took the
+    # configured country (SA for ar-SA) first and the US row only when SA had none,
+    # so the system changed between titles (R18 on one, R on the next). Now US wins
+    # whenever TMDb has a US rating; the configured country is only the fallback.
+    # The ? count is unchanged, so values() stays as the fallback patch wrote it.
+    # AF3 shows the US rating with its minimum age, e.g. "R (17+)", in the info line.
+    {
+        'addon_id': 'plugin.video.themoviedb.helper',
+        'rel_path': os.path.join('resources', 'tmdbhelper', 'lib', 'items', 'database',
+                                 'basemeta_factories', 'concrete_classes', 'info.py'),
+        'toggle': 'tmdbh_mpaa_ksa',
+        'max_version': '6.99.99',
+        'not_found_ok': True,
+        'old': 'ORDER BY iso_country=? DESC, IFNULL(release_date',
+        'new': 'ORDER BY iso_country="US" DESC, iso_country=? DESC, IFNULL(release_date',
+        'already_patched_check': 'ORDER BY iso_country="US" DESC',
+        'description': 'TMDbHelper info.py - USA certification first (country only as fallback)',
+    },
+    {
+        'addon_id': 'plugin.video.themoviedb.helper',
+        'rel_path': os.path.join('resources', 'tmdbhelper', 'lib', 'items', 'database', 'tmdbdata.py'),
+        'toggle': 'tmdbh_mpaa_ksa',
+        'min_version': '7.0.0',
+        'not_found_ok': True,
+        'old': 'ORDER BY iso_country=? DESC, IFNULL(release_date',
+        'new': 'ORDER BY iso_country="US" DESC, iso_country=? DESC, IFNULL(release_date',
+        'already_patched_check': 'ORDER BY iso_country="US" DESC',
+        'description': 'TMDbHelper 7 tmdbdata.py - USA certification first (country only as fallback)',
+    },
     # ── 4.12.154: TMDbHelper widget reload deferred while AB Search All is open ──
     # kodi.log / gdb 2026-12-06 07:07: Kodi froze for good during a Search All.
     # Main thread (GUI lock held, mid-frame) in CDirectoryProvider::UpdateURL
