@@ -890,11 +890,14 @@ def _latin(text):
 def _tmdb(path, lang='en-US'):
     import urllib.request
     key = ''
-    try:
-        import xbmcaddon
-        key = xbmcaddon.Addon('plugin.video.umbrella').getSetting('tmdb.apikey')
-    except Exception:
-        pass
+    # 4.12.153: only ask Umbrella when it is installed - Addon() on a missing
+    # id logs "EXCEPTION: Unknown addon id" (several times per search)
+    if xbmc.getCondVisibility('System.HasAddon(plugin.video.umbrella)'):
+        try:
+            import xbmcaddon
+            key = xbmcaddon.Addon('plugin.video.umbrella').getSetting('tmdb.apikey')
+        except Exception:
+            pass
     url = 'https://api.themoviedb.org/3/%s%sapi_key=%s&language=%s' % (path, '&' if '?' in path else '?', key or _UMB_TMDB_KEY, lang)
     with urllib.request.urlopen(url, timeout=6) as r:
         return json.loads(r.read().decode('utf-8'))
@@ -2602,7 +2605,20 @@ class _PlayWatch(xbmc.Player):
             pass
 
 
-def _real_file():
+_SAMPLE_RE = re.compile(r'(?:^|[._\-\s\[(])sample(?:[._\-\s\])]|$)', re.I)
+
+
+def _is_sample(path):
+    """4.12.153: a release's sample clip (…-sample.m2ts) is not the film: the
+    disc service swaps it for the whole disc, or it ends in a minute."""
+    from urllib.parse import unquote, urlsplit
+    bare = str(path or '').split('|', 1)[0]
+    if bare.lower().startswith(('http://', 'https://')):
+        bare = urlsplit(bare).path
+    return bool(_SAMPLE_RE.search(unquote(bare).replace('\\', '/').rsplit('/', 1)[-1]))
+
+
+def _playing_file():
     """The playing file, None for nothing / TMDbHelper's dummy.mp4."""
     if not xbmc.getCondVisibility('Player.HasMedia'):
         return None
@@ -2611,6 +2627,25 @@ def _real_file():
     except Exception:
         f = ''
     return None if not f or f.endswith('dummy.mp4') else f
+
+
+def _real_file():
+    """The playing film: None also for a sample clip (4.12.153 - kodi.log
+    2026-12-05 22:11:40: the sample counted as "pick playing", Search All
+    quit, the disc swap failed and nothing was left)."""
+    f = _playing_file()
+    return None if f is None or _is_sample(f) else f
+
+
+# 4.12.153: one Search All at a time. A second one (kodi.log 2026-12-05 22:09:
+# AIOStreams handing a film over while the first still waited on its pick)
+# takes over; the first stops instead of playing its next picks alongside.
+OWNER_PROP = 'abk.search.owner'
+
+
+def _superseded(rid):
+    owner = xbmcgui.Window(10000).getProperty(OWNER_PROP)
+    return bool(owner) and owner != rid
 
 
 # Windows that mean "the add-on is still at work on the pick": Kodi's busy /
@@ -2626,16 +2661,17 @@ _PICK_MAX = 300.0           # s from pick to picture (search_nextep._PICK_TO_PLA
 
 def _pick_busy():
     cond = xbmc.getCondVisibility
-    if cond('System.HasActiveModalDialog') or _real_file():     # a file opening (not TMDbHelper's dummy)
+    if cond('System.HasActiveModalDialog') or _playing_file():  # a file opening (not TMDbHelper's dummy; a sample too)
         return True
     if xbmcgui.Window(10000).getProperty('abk.disc.busy'):     # 4.8.79: a disc image being reopened
         return True
     return any(cond('Window.IsVisible(%s)' % w) for w in _PICK_WINDOWS)
 
 
-def _wait_playback():
-    """4.8.6: after a pick. True = playing (or Kodi is quitting), False = the
-    add-on gave up / was cancelled: show the results again."""
+def _wait_playback(rid=None):
+    """4.8.6: after a pick. True = playing (or Kodi is quitting, or - 4.12.153 -
+    a newer Search All took over), False = the add-on gave up / was
+    cancelled: show the results again."""
     mon = xbmc.Monitor()
     try:
         start = time.time()
@@ -2643,6 +2679,9 @@ def _wait_playback():
         quiet_since = None
         while not mon.abortRequested():
             now = time.time()
+            if rid and _superseded(rid):
+                _log('a newer Search All took over after %.1fs - this one stops' % (now - start))
+                return True
             if _real_file() and xbmc.getCondVisibility('Player.HasVideo | Player.HasAudio'):
                 _log('pick playing after %.1fs' % (now - start))
                 return True
@@ -2817,12 +2856,20 @@ def run(params):
             meta.setdefault('ep_name', meta.get('title', ''))
             meta['title'] = meta['tvshowtitle']
     session = Session(media, addons)
+    rid = session.rid
+    home = xbmcgui.Window(10000)
+    old = home.getProperty(OWNER_PROP)
+    if old:
+        _log('Search All %s still waiting on a pick - this search (%s) takes over' % (old, rid))
+    home.setProperty(OWNER_PROP, rid)
     meta_threads = []
     restore = None
     try:
         # 4.8.6: a pick that does not play opens the results again; only Back
         # in this window (no pick) ends the search.
         while True:
+            if _superseded(rid):
+                return
             session.closed = False
             pump = _Pump(session.rid)
             watch = _PlayWatch() if restore else None
@@ -2846,23 +2893,30 @@ def run(params):
             del win, pump, watch
             if played or not picked:
                 return
-            if _after_pick(session, addons, media, picked) and _wait_playback():
+            if _after_pick(session, addons, media, picked) and _wait_playback(rid):
                 return
             # 4.12.115: the next stream of the list, until one plays
             tried, total = 0, len(next_picks)
             while next_picks and auto_next_on() and not xbmc.Monitor().abortRequested():
+                if _superseded(rid):
+                    return
                 nxt = next_picks.pop(0)
                 tried += 1
                 _log('pick did not play - next stream %d of %d' % (tried, total))
                 xbmcgui.Dialog().notification('AB Search All', T(32490) % (tried, total),
                                               xbmcgui.NOTIFICATION_INFO, 3000)
                 restore['focused_key'] = nxt['key']      # results come back on the last one tried
-                if _after_pick(session, addons, media, nxt['ref']) and _wait_playback():
+                if _after_pick(session, addons, media, nxt['ref']) and _wait_playback(rid):
                     return
+            if _superseded(rid):
+                return
             if tried:
                 _log('none of the next %d stream(s) played - back to the results' % tried)
             xbmcgui.Dialog().notification('AB Search All', T(30989), xbmcgui.NOTIFICATION_INFO, 3000)
     finally:
+        if home.getProperty(OWNER_PROP) == rid:
+            home.clearProperty(OWNER_PROP)
+        del home
         _settle(session, meta_threads)
 
 

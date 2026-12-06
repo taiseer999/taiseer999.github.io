@@ -523,7 +523,24 @@ def open_disc(pick, playing):
     files = _FILES[code](hsh, tok)
     root = _disc_root(files, playing)
     if root is None:
-        raise DebridError('not a whole disc (no BDMV/index.bdmv in the torrent)', 32274, '')
+        # 4.12.153: a "complete bluray" release packed as a disc image - the
+        # torrent holds an .iso (and the sample), no BDMV/ folder (kodi.log
+        # 2026-12-05 22:11:42). The caller opens the image instead.
+        isos = [f for f in files if f['path'].lower().endswith('.iso') and f.get('ref')]
+        kinds = {}
+        for f in files:
+            ext = f['path'].rsplit('.', 1)[-1].lower() if '.' in f['path'].rsplit('/', 1)[-1] else '-'
+            kinds[ext] = kinds.get(ext, 0) + 1
+        _log('%s torrent %s: %d file(s) %s' % (SERVICES[code], hsh[:8], len(files),
+                                                ', '.join('%s x%d' % kv for kv in sorted(kinds.items()))))
+        err = DebridError('not a whole disc (no BDMV/index.bdmv in the torrent)', 32274, '')
+        if isos:
+            best = max(isos, key=lambda f: f['size'])
+            try:
+                err.iso = {'link': resolve(code, best['ref']), 'size': best['size'], 'path': best['path']}
+            except Exception as e:
+                _log('%s: link for %s: %s' % (SERVICES[code], best['path'], e), xbmc.LOGWARNING)
+        raise err
     tree = {}
     for f in files:
         p = f['path'].replace('\\', '/')

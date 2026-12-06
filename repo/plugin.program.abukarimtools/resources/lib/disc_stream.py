@@ -683,11 +683,27 @@ def _play_whole_disc(pick, sample):
         xbmc.PlayList(xbmc.PLAYLIST_VIDEO).clear()   # no TMDb Helper item after it
     except Exception:
         pass
+    home = _home()
+    home.setProperty(BUSY_PROP, '1')         # 4.12.153: Search All waits on the swap, then tries its next pick
     xbmc.Player().stop()
     xbmcgui.Dialog().notification('ABUKARIM TOOLS', T(32426), xbmcgui.NOTIFICATION_INFO, 4000)
     xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
     try:
-        disc = disc_debrid.open_disc(pick, sample)
+        try:
+            disc = disc_debrid.open_disc(pick, sample)
+        except disc_debrid.DebridError as e:
+            iso = getattr(e, 'iso', None)
+            if not iso:
+                raise
+            path = _iso_path(iso)                # 4.12.153: the disc is an .iso in the torrent
+            li.setPath(path)
+            if not path.lower().startswith('udf://'):
+                li.setProperty('playlist_chosen', 'true')
+            home.setProperty(SOURCE_PROP, iso['link'])
+            _log('disc image instead of the sample: %s' % iso['path'])
+            xbmc.executebuiltin('Dialog.Close(busydialognocancel,true)')
+            xbmc.Player().play(path, li)
+            return
         if not disc or not disc.get('main'):
             raise disc_debrid.DebridError('no main movie playlist')
         path = disc['base'] + 'BDMV/PLAYLIST/' + disc['main']
@@ -700,6 +716,24 @@ def _play_whole_disc(pick, sample):
         _log('whole disc for the sample: %s' % e, xbmc.LOGWARNING)
         xbmc.executebuiltin('Dialog.Close(busydialognocancel,true)')
         xbmcgui.Dialog().notification('ABUKARIM TOOLS', T(32274), xbmcgui.NOTIFICATION_WARNING, 5000)
+    finally:
+        home.clearProperty(BUSY_PROP)
+
+
+def _iso_path(iso):
+    """Kodi path of a debrid .iso: udf:// on CoreELEC (Kodi reads it itself),
+    else the image's file system through the disc server (as _reopen)."""
+    if on_coreelec():
+        try:
+            from resources.lib import disc_menu
+            disc_menu._ensure_jre()
+        except Exception as e:
+            _log('Java check: %s' % e, xbmc.LOGWARNING)
+        return udf_path(iso['link'])
+    disc = open_image(iso['link'], iso.get('size') or 0)
+    if not disc:
+        raise RuntimeError('the .iso in the torrent did not open')
+    return disc_path(disc)[0]
 
 
 def _clear_stream_badges():
