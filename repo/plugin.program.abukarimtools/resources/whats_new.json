@@ -2,6 +2,24 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.164",
+   "en": [
+    "Search All: a film started from another list keeps its real title (no more YouTube video names)."
+   ],
+   "ar": [
+    "البحث في كل المصادر: يحتفظ الفيلم بعنوانه الصحيح حين يُشغَّل من قائمة أخرى، فلا تظهر بعد الآن عناوين فيديوهات يوتيوب."
+   ]
+  },
+  {
+   "v": "4.12.163",
+   "en": [
+    "Search All: ArabLite joins the list (ArabLite 2.5.1 or newer)."
+   ],
+   "ar": [
+    "البحث في كل المصادر: انضمّت ArabLite إلى القائمة (يتطلب ArabLite 2.5.1 أو أحدث)."
+   ]
+  },
+  {
    "v": "4.12.162",
    "en": [
     "Player Style: a picture of each player to choose from; Moonrise settings open from its card."

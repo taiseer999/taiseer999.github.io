@@ -247,10 +247,15 @@ class Recorder(object):
                     self.launcher = (cand, time.time())
             store.log('skip: TMDbHelper splash (launcher kept)')
             return
+        # 1.1.1: YouTube plays also through its own local MPD proxy
+        # (http://127.0.0.1:<port>/api/manifest/dash/...), so look at the
+        # plugin path and folder too - a YouTube video that started soon after a
+        # TMDb Helper launch was saved under the film's ids with the video's title
+        where = ' '.join((low, full.lower(), xbmc.getInfoLabel('Player.Folderpath').lower()))
         if (xbmc.getInfoLabel('Window(Home).Property(abk.trailer)')
-                or any(k in low for k in ('plugin.video.youtube', 'googlevideo.com',
-                                          'youtube.com/', 'imdb-video', 'media-imdb.com'))):
-            store.log('skip: trailer %s' % playing[:80])
+                or any(k in where for k in ('plugin.video.youtube', 'googlevideo.com', 'youtube.com/',
+                                            'imdb-video', 'media-imdb.com', '/api/manifest/dash'))):
+            store.log('skip: trailer / YouTube %s' % playing[:80])
             return
 
         if self.current:

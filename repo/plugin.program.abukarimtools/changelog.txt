@@ -1,3 +1,26 @@
+v4.12.164  (2026-12-07)
+- Search All: the film played under a YouTube video's title (kodi.log
+  2026-12-07 06:30, The Wrecking Crew from AB Last Played). AB Last Played
+  had kept that title for the film, and Search All lets the focused item's
+  title win over TMDb Helper's (for "&" titles cut in the URL), so the
+  played file - and the OSD, Najd, the next Last Played record - got it.
+  The focused title now wins only when it starts with TMDb Helper's title
+  (or TMDb Helper sent none); otherwise TMDb Helper's (from TMDb) is kept
+  and the mismatch is logged. AB Last Played 1.1.1 stops recording the
+  YouTube plays that caused it; the bad record heals on its next replay.
+
+v4.12.163  (2026-12-07)
+- Search All: ArabLite (plugin.video.arablite) joins the list - key 'al',
+  tag AL, its gold (FFE6B84C) and icon (lucent/addons/al.png), between Dex
+  Hub and EasyNews. No bridge patch: ArabLite 2.5.1 carries the device-
+  select modes itself (action=app_list_sources / app_play_source,
+  addon_data/plugin.video.arablite/device_select/<id>.json, Fen Light row
+  format). Asked with the TMDb / IMDb ids, the English title and the
+  own-language title (its sources' catalogues are often Arabic); the pick
+  plays through ArabLite (resume, progress, Trakt scrobble). Listed only
+  while the installed ArabLite has the modes. ab_search.xml regenerated
+  (tools/gen_lucent.py AB_ADDONS / AB_ICON_KEYS).
+
 v4.12.162  (2026-12-06)
 - Player Style: the three players are picture cards (grid_ui, as the flag
   style picker) with a line each - resources/playerstyle_previews/

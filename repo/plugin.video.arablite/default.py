@@ -1386,6 +1386,129 @@ def tmdb_play(ctx, params):
     track_playback(ctx, entry, None, resume)
 
 
+# ---- AB Search All (AB Tools) -------------------------------------------------------------
+# بروتوكول device-select نفسه في Fen Light: يجمع الروابط بلا نافذة ويحفظها في
+# profile/device_select/<request_id>.json، ثم يشغّل الرابط رقم N عند الطلب.
+_RES_RE = re.compile(r"(2160p|4k|uhd|1080p|720p|576p|480p|360p)", re.I)
+_SIZE_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(gb|mb|جيجا|ميجا)", re.I)
+
+
+def _ds_path(ctx, rid):
+    safe = re.sub(r"[^A-Za-z0-9_.-]", "", rid or "") or "request"
+    folder = os.path.join(ctx.profile_dir, "device_select")
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, f"{safe}.json")
+
+
+def _ds_row(src, st):
+    """رابط Stremio كصف بتنسيق Fen Light (name / quality / size / source ...)."""
+    name = (st.get("name") or "").replace("\n", " ").strip()
+    desc = (st.get("title") or st.get("description") or "").strip()
+    first = next((ln.strip() for ln in desc.splitlines() if ln.strip()), "")
+    hints = st.get("behaviorHints") or {}
+    label = hints.get("filename") or first or name or src["name"]
+    text = f"{name} {desc} {label}"
+    m = _RES_RE.search(text)
+    res = (m.group(1).upper() if m else "SD")
+    res = "4K" if res in ("2160P", "4K", "UHD") else ("SD" if res in ("576P", "480P", "360P") else res)
+    gb = 0.0
+    if hints.get("videoSize"):
+        try:
+            gb = float(hints["videoSize"]) / 1073741824.0
+        except (TypeError, ValueError):
+            gb = 0.0
+    if not gb:
+        m = _SIZE_RE.search(text)
+        if m:
+            val = float(m.group(1).replace(",", "."))
+            gb = val if m.group(2).lower() in ("gb", "جيجا") else val / 1024.0
+    info = " | ".join(p for p in (name.replace(" ", "."), desc.replace("\n", " | ")) if p)
+    return {"name": label, "display_name": label, "quality": res, "size": round(gb, 2),
+            "size_label": ("%.2f GB" % gb) if gb else "", "scrape_provider": "external",
+            "debrid": "", "source": src["name"], "provider": src["name"], "extraInfo": info}
+
+
+def app_list_sources(ctx, params):
+    rid = params.get("request_id", "")
+    media_type = (params.get("media_type") or "movie").lower()
+    content_type = "series" if media_type in ("episode", "tv", "tvshow", "series") else "movie"
+    imdb_id = clean_param(params.get("imdb_id", ""))
+    if imdb_id and not imdb_id.startswith("tt"):
+        imdb_id = ""
+    tmdb_id = clean_param(params.get("tmdb_id", ""))
+    season, episode = clean_param(params.get("season", "")), clean_param(params.get("episode", ""))
+    title = clean_param(params.get("title", "")) or clean_param(params.get("alt_title", ""))
+    year = parse_year(params.get("year", ""))
+    collected = []
+    try:
+        collected = find_streams_all(ctx, content_type, imdb_id, tmdb_id, title, year, season, episode,
+                                     title, progress_bg=False)
+        alt = clean_param(params.get("alt_title", ""))
+        if not collected and alt and alt != title:       # العنوان العربي في كتالوجات المصادر
+            collected = find_streams_all(ctx, content_type, imdb_id, tmdb_id, alt, year, season, episode,
+                                         alt, progress_bg=False)
+    except Exception as exc:
+        ctx.log(f"app_list_sources failed: {exc}", xbmc.LOGWARNING)
+    rows, raw = [], []
+    for src, st, url in collected:
+        rows.append(_ds_row(src, st))
+        raw.append({"src": src, "stream": st, "url": url})
+    meta = {"type": content_type, "imdb": imdb_id, "tmdb": tmdb_id, "season": season, "episode": episode,
+            "title": title, "year": params.get("year", "")}
+    try:
+        with open(_ds_path(ctx, rid) + ".play", "w", encoding="utf-8") as f:
+            json.dump({"meta": meta, "streams": raw}, f)
+        with open(_ds_path(ctx, rid), "w", encoding="utf-8") as f:   # آخرًا: AB Tools ينتظر هذا الملف
+            json.dump(rows, f)
+    except Exception as exc:
+        ctx.log(f"app_list_sources save failed: {exc}", xbmc.LOGERROR)
+    ctx.log(f"app_list_sources {content_type} tmdb={tmdb_id} imdb={imdb_id} S{season}E{episode}: {len(rows)} streams")
+    if ctx.handle >= 0:
+        xbmcplugin.endOfDirectory(ctx.handle, succeeded=True, cacheToDisc=False)
+
+
+def app_play_source(ctx, params):
+    rid = params.get("request_id", "")
+    try:
+        index = int(params.get("selected_index", "0"))
+        with open(_ds_path(ctx, rid) + ".play", "r", encoding="utf-8") as f:
+            saved = json.load(f)
+        pick = saved["streams"][index]
+    except Exception as exc:
+        ctx.log(f"app_play_source: no stream ({exc})", xbmc.LOGWARNING)
+        _finish_resolve(ctx, False)
+        return
+    meta = saved.get("meta") or {}
+    from resources.lib import trakt
+
+    info = xbmc.getInfoLabel
+    imdb_id, tmdb_id = meta.get("imdb", ""), meta.get("tmdb", "")
+    is_series = meta.get("type") == "series"
+    season, episode, title = str(meta.get("season") or ""), str(meta.get("episode") or ""), meta.get("title") or ""
+    poster, fanart = info("ListItem.Art(poster)") or info("ListItem.Art(tvshow.poster)"), info("ListItem.Art(fanart)")
+    if not poster:
+        poster, fanart = trakt.metahub_art(imdb_id)
+    show_key = imdb_id or (f"tmdb:{tmdb_id}" if tmdb_id else title)
+    entry = {
+        "src": "", "stype": meta.get("type") or "movie",
+        "id": f"{show_key}:{season}:{episode}" if is_series else show_key,
+        "show_id": show_key if is_series else "", "show": title if is_series else "",
+        "imdb": imdb_id, "tmdb": tmdb_id, "year": meta.get("year", ""),
+        "title": f"الحلقة {episode}" if is_series else title,
+        "season": int(season) if is_series and season.isdigit() else "",
+        "episode": int(episode) if is_series and episode.isdigit() else "",
+        "poster": poster, "fanart": fanart, "plot": "",
+    }
+    seconds, pct = saved_resume(ctx, entry)
+    resume = ask_resume(seconds, pct)
+    if resume is None:
+        _finish_resolve(ctx, False)
+        return
+    ctx.log(f"app_play_source #{index} via [{pick['src'].get('name')}]")
+    _finish_resolve(ctx, True, make_play_item(pick["url"], pick["stream"], entry), pick["url"])
+    track_playback(ctx, entry, None, resume)
+
+
 # ---- متابعة المشاهدة و Trakt (القائمة الكلاسيكية و ودجت AF3) ------------------------------
 def _entry_label(entry):
     from resources.lib import progress
@@ -1720,6 +1843,10 @@ def router():
             xbmc.executebuiltin("Container.Refresh")
     elif action == "tmdb_play":
         tmdb_play(ctx, params)
+    elif action == "app_list_sources":       # AB Search All (AB Tools)
+        app_list_sources(ctx, params)
+    elif action == "app_play_source":
+        app_play_source(ctx, params)
     elif action == "tmdb_player_manage":
         from resources.lib import tmdb_player
 

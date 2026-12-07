@@ -113,6 +113,7 @@ ADDONS = (('rl', 'plugin.video.redlight', 'Red Light', 'RL'),
           ('bpov', 'plugin.video.betterpov', 'BetterPOV', 'BPOV'),   # 4.12.124: POV fork
           ('aio', 'plugin.video.aiostreams', 'AIOStreams', 'AIO'),
           ('dex', 'plugin.video.dexhub', 'Dex Hub', 'DEX'),
+          ('al', 'plugin.video.arablite', 'ArabLite', 'AL'),   # 4.12.163: its own device-select modes
           ('en', 'plugin.video.easynewsx', 'EasyNews', 'EN'),
           ('nn', '', 'Usenet', 'NN'),            # 4.11.0: NZBs streamed over NNTP (usenet_stream.py)
           ('loc', '', 'My folders', 'MY'))   # 4.10.0: local / SMB / NFS folders (local_folders.py)
@@ -123,7 +124,8 @@ _SUPPORT = {'fl': (os.path.join(_MODULES, 'router.py'), 'app_list_sources'),
             'umb': (os.path.join(_MODULES, 'router.py'), 'abk_device_select'),
             'pov': (os.path.join(_MODULES, 'entry.py'), 'abk_device_select'),
             'bpov': (os.path.join(_MODULES, 'entry.py'), 'abk_device_select'),
-            'dex': (os.path.join('resources', 'lib', 'plugin.py'), 'abk_dexhub_search')}
+            'dex': (os.path.join('resources', 'lib', 'plugin.py'), 'abk_dexhub_search'),
+            'al': ('default.py', 'app_list_sources')}          # ArabLite 2.5.1+: native, no bridge
 # Search All bridge patch (lucent_sources.SPECS) per add-on; Fen Light has the modes natively
 _BRIDGE = {'rl': 'redlight_search', 'umb': 'umbrella_search', 'pov': 'pov_search',
            'bpov': 'betterpov_search', 'dex': 'dexhub_search'}
@@ -261,6 +263,8 @@ class Session(object):
             m = getattr(self, 'umb_media', None) or m
         elif key == 'dex':
             m = getattr(self, 'dex_media', None) or m
+        elif key == 'al':
+            m = getattr(self, 'al_media', None) or m
         mode = 'app_list_sources' if kind == 'list' else 'app_play_source'
         if key == 'dex':                    # Dex Hub: action=..., IMDb id (show id for episodes) for its add-ons
             params = {'action': mode}
@@ -269,6 +273,16 @@ class Session(object):
                                'tvdb_id': m.get('tvdb', ''),
                                'title': m.get('tvshowtitle') if m['media_type'] == 'episode' else m.get('title', '')})
                 if m['media_type'] == 'episode':
+                    params.update({'season': m['season'], 'episode': m['episode']})
+        elif key == 'al':                     # 4.12.163 ArabLite: action=..., ids + English and own-language title
+            params = {'action': mode}
+            if kind == 'list':
+                ep = m['media_type'] == 'episode'
+                params.update({'media_type': m['media_type'], 'tmdb_id': m['tmdb_id'], 'imdb_id': m.get('imdb', ''),
+                               'title': (m.get('tvshowtitle') if ep else m.get('title')) or '',
+                               'alt_title': (self.media.get('tvshowtitle') if ep else self.media.get('title')) or '',
+                               'year': m.get('year', '')})
+                if ep:
                     params.update({'season': m['season'], 'episode': m['episode']})
         elif key == 'umb':                    # Umbrella: action=..., needs the names and the other ids
             params = {'action': mode, 'title': m.get('title', ''), 'year': m.get('year', ''),
@@ -311,6 +325,8 @@ class Session(object):
             self.umb_media = _english_names(self.media)
         elif key == 'dex':
             self.dex_media = _english_names(self.media)
+        elif key == 'al':
+            self.al_media = _english_names(self.media)
         url = self.url(key, aid, 'list')
         path = os.path.join(_DATA, aid, 'device_select', '%s.json' % rid)
         t0 = time.time()
@@ -2830,10 +2846,16 @@ def run(params):
     meta = {k: v for k, v in params.items() if v and k in ('title', 'tvshowtitle', 'year', 'plot', 'fanart', 'clearlogo', 'ep_name')}
     if params.get('showname') and not meta.get('tvshowtitle'):
         meta['tvshowtitle'] = params['showname']
-    # the focused item's own labels win for names: a title with "&" arrives cut from TMDbHelper's URL
+    # the focused item's own labels win for names: a title with "&" arrives cut from TMDbHelper's URL.
+    # 4.12.164: only when it carries TMDbHelper's name (or there is none) - a list
+    # that keeps its own titles (AB Last Played kept a YouTube video's title for
+    # a film) must not rename the film; TMDbHelper's title comes from TMDb.
     for k in ('title', 'tvshowtitle'):
-        if focused.get(k):
+        f, p_ = (focused.get(k) or '').strip(), (meta.get(k) or '').strip()
+        if f and (not p_ or f.lower().startswith(p_.lower())):
             meta[k] = focused[k]
+        elif f:
+            _log('focused %s "%s" is not TMDb Helper\'s "%s" - keeping TMDb Helper\'s' % (k, f, p_))
     for k, v in focused.items():
         if v and not meta.get(k):
             meta[k] = v
