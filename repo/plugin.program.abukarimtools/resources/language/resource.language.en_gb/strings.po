@@ -4425,7 +4425,7 @@ msgid "One calm panel: poster, plot, ratings and the colours of the film."
 msgstr ""
 
 msgctxt "#32620"
-msgid "Which hubs of the Arctic Fuse 3 top menu sit on the left beside Home, and which on the right beside Power. Counted in hub order: to choose which hubs move, change their order in the hub editor of Arctic Fuse 3."
+msgid "Which hubs of the Arctic Fuse 3 top menu sit on the left beside Home, and which on the right beside Power: pick the last hub of the left side. The hubs keep their menu order, so to move one hub on its own, change the order in the hub editor of Arctic Fuse 3."
 msgstr ""
 
 msgctxt "#32621"
@@ -4441,7 +4441,7 @@ msgid "All hubs on the right"
 msgstr ""
 
 msgctxt "#32624"
-msgid "First %d on the left, the rest on the right"
+msgid "Left side ends at: %s"
 msgstr ""
 
 msgctxt "#32625"
@@ -4449,7 +4449,7 @@ msgid "(Arctic Fuse 3 default)"
 msgstr ""
 
 msgctxt "#32626"
-msgid "Arranging the hubs - the skin reloads in a moment"
+msgid "Rebuilding the Arctic Fuse 3 menu - the skin reloads by itself within a minute"
 msgstr ""
 
 msgctxt "#32627"
@@ -4457,7 +4457,11 @@ msgid "Switch to Arctic Fuse 3 first, then choose the hub positions again."
 msgstr ""
 
 msgctxt "#32628"
-msgid "Arctic Fuse 3 has not rebuilt its menu yet. Open the Home screen once, then choose the hub positions again."
+msgid "The hub positions could not be applied. kodi.log has the reason."
+msgstr ""
+
+msgctxt "#32629"
+msgid "The first 4 menu places"
 msgstr ""
 
 msgctxt "#32640"

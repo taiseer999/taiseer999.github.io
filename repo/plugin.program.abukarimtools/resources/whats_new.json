@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.169",
+   "en": [
+    "Hub Positions: now works when the YouTube or Dex Hub tab is on (it did nothing there), and you pick the last hub of the left side by its name. Arctic Fuse 3 rebuilds its menu and reloads by itself within a minute."
+   ],
+   "ar": [
+    "مواضع الأقسام: يعمل الآن عند تفعيل تبويب يوتيوب أو Dex Hub (لم يكن يغيّر شيئًا معهما)، وتختار آخر قسم في الجهة اليسرى باسمه. يعيد Arctic Fuse 3 بناء قائمته ويُعاد تحميله تلقائيًا خلال دقيقة."
+   ]
+  },
+  {
    "v": "4.12.168",
    "en": [
     "Hub Positions (Customizations > Home screen): choose how many hubs of the Arctic Fuse 3 top menu sit on the left beside Home and how many on the right beside Power - from all on the left to all on the right. They are counted in hub order, so to pick which hubs move, change their order in the Arctic Fuse 3 hub editor. The choice stays after Arctic Fuse 3 updates."

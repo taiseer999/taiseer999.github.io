@@ -1,3 +1,20 @@
+v4.12.169  (2026-12-07)
+- Hub Positions fix (kodi.log 16:53:37 "[hub positions] home_hubs.xml not
+  in the expected form - skipping"): addon_tabs.py adds menu positions 8/9
+  (YouTube / Dex Hub tabs) to the "right" and "all" lists, so "all" was
+  0123456789 and the 01234567 anchor never matched. The slot count now comes
+  from "all"; the abkl/abkr lists sit between begin/end markers and are
+  rebuilt whenever "all" changes.
+- The template build goes through skin_rebuild.force() (stamp + build when
+  AF3 is active, armed for its next load otherwise); the include sites are
+  written right away so skinvariables' own reload shows the split. A build
+  that ran for the split and still left its includes out puts AF3's split
+  back (no build on every pass); one started < 3 min ago is waited for.
+- The entry lists the user's enabled hubs by name ("Left side ends at:
+  <hub>", read from skinvariables nodes skinvariables-shortcut-hubs.json)
+  instead of a slot count that counted disabled hubs too (32624, 32626,
+  32628 reworded, 32629 new).
+
 v4.12.168  (2026-12-07)
 - New: Customizations > Home screen > Hub Positions (af3_hubside.py,
   strings 32620-32628, icon af3_hubside.png). Picks how many hubs of the
