@@ -6589,6 +6589,123 @@ PATCHES += [
 ]
 
 
+
+# ── 4.12.157-161: AF3 Nuvio (Dex Hub) Top Bar - REMOVED in 4.12.162 ──
+# The bar is gone from AB Tools. These always-on entries take every hook it
+# left in AF3 back out of boxes that had it (hooks first, then its files), so
+# AF3's own top menu, Search and Power are back exactly as the skin ships them.
+# A fresh AF3 (55.12.47+) has none of this - every entry is then a no-op.
+_DEXBAR_ON_RE = r'Skin\.HasSetting\(abk\.dexbar\)'
+_DEXBAR_MEDIA = ('bar.png', 'bar_outline.png', 'pill_l.png', 'pill_r.png', 'capsule_outline.png')
+PATCHES += [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Home.xml'),
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'already_patched_check': None,
+        'count': 0,
+        'fallback_pattern': (r'<include name="Home_Switcher_Horz">  <!-- ABUKARIM: Dex Hub Top Bar -->\s*'
+                             r'<include condition="' + _DEXBAR_ON_RE + r'">ABK_DexBar</include>\s*'
+                             r'<include condition="!' + _DEXBAR_ON_RE + r'">ABK_Home_Switcher_Horz_AF3</include>\s*'
+                             r'</include>\s*<include name="ABK_Home_Switcher_Horz_AF3">'),
+        'fallback_repl': '<include name="Home_Switcher_Horz">',
+        'description': 'AF3 Nuvio Top Bar removed - switcher hook out',
+    },
+    {
+        # 4.12.157-159 "Search last" hooks (boxes that never got 4.12.160)
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Home.xml'),
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'already_patched_check': None,
+        'count': 0,
+        'fallback_pattern': r'<!-- ABUKARIM: Dex Hub Top Bar order -->\s*<include content="Home_ControlList_Item_MultiSearch" condition="[^"]*">',
+        'fallback_repl': '<include content="Home_ControlList_Item_MultiSearch">',
+        'description': 'AF3 Nuvio Top Bar removed - Search first again (4.12.157)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Home.xml'),
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'already_patched_check': None,
+        'count': 0,
+        'fallback_pattern': (r'\s*<include content="(?:ABK_DexBar_ControlList_Search|Home_ControlList_Item_MultiSearch)" '
+                             r'condition="Skin\.HasSetting\(abk\.dexbar\) \+ !Skin\.HasSetting\(HomeSwitcher\.Vertical\)">'
+                             r'\s*<param name="mod">\$PARAM\[mod\]</param>\s*</include>'),
+        'fallback_repl': '',
+        'description': 'AF3 Nuvio Top Bar removed - last Search item out (4.12.157-159)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Home.xml'),
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'already_patched_check': None,
+        'count': 0,
+        'fallback_pattern': (r'<param name="abk_dexsearch">false</param>  <!-- ABUKARIM: Dex Hub Top Bar -->\s*'
+                             r'(<definition>[\s\S]*?)<visible>\$PARAM\[mod\]\[\[\$PARAM\[visible\]\] \+ \[\$PARAM\[abk_dexsearch\][^\n]*</visible>'),
+        'fallback_repl': r'\1<visible>$PARAM[mod][$PARAM[visible]]</visible>',
+        'description': 'AF3 Nuvio Top Bar removed - item visibility back to AF3 (4.12.159)',
+    },
+    {
+        # 4.12.160: Power item hide
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Home.xml'),
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'already_patched_check': None,
+        'count': 0,
+        'fallback_pattern': (r'\r?\n[ \t]*<visible>!' + _DEXBAR_ON_RE
+                             + r' \| Skin\.HasSetting\(HomeSwitcher\.Vertical\)</visible>  <!-- ABUKARIM: Nuvio bar - no Power -->'),
+        'fallback_repl': '',
+        'description': 'AF3 Nuvio Top Bar removed - Power item back',
+    },
+    {
+        # 4.12.161: Exp_Hubs_Power_IsEnabled back to AF3's own expression
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Expressions.xml'),
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'already_patched_check': None,
+        'count': 0,
+        'fallback_pattern': (r'(<expression name="Exp_Hubs_Power_IsEnabled">)\[([^<]*)\] \+ !\['
+                             + _DEXBAR_ON_RE + r' \+ !Skin\.HasSetting\(HomeSwitcher\.Vertical\)\]'
+                             r'(</expression>)  <!-- ABUKARIM: Nuvio bar - Power off -->'),
+        'fallback_repl': r'\1\2\3',
+        'description': 'AF3 Nuvio Top Bar removed - Power expression back',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes.xml'),
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'already_patched_check': None,
+        'count': 0,
+        'fallback_pattern': r'\r?\n[ \t]*<include file="Includes_ABK_DexBar\.xml" ?/>[^\n]*',
+        'fallback_repl': '',
+        'description': 'AF3 Nuvio Top Bar removed - Includes_ABK_DexBar.xml unregistered',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_ABK_DexBar.xml'),
+        'remove_file': True,
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'description': 'AF3 Nuvio Top Bar removed - Includes_ABK_DexBar.xml deleted',
+    },
+] + [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('media', 'abk_dexbar', _m),
+        'remove_file': True,
+        'not_found_ok': True,
+        'old': '', 'new': '',
+        'description': 'AF3 Nuvio Top Bar removed - texture %s deleted' % _m,
+    } for _m in _DEXBAR_MEDIA
+]
+
 # Ordered list of (toggle_id, display label). Order = order shown in the dialog.
 TOGGLE_GROUPS = [
     ('tmdbh_trakt_auth', 'TMDbHelper Trakt Auth QR'),

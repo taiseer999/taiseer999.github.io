@@ -1,3 +1,19 @@
+v4.12.167  (2026-12-07)
+- Names: Lucent is now "Glass" (Glass Look, Glass Player, Glass colours,
+  Glass badges, the Glass skin's menu) and the Moonrise player is now the
+  "Light Player" in every AB Tools label and message, the 4.12.165 Player
+  page rows (32640-32653) included, and in the What's New lines. Internal
+  ids (abk.lucent*, abk.moonriseplayer, mode names, the "Lucent Glass"
+  colour theme files) are unchanged, so existing settings keep working.
+- AF3 Nuvio (Dex Hub) Top Bar of the 4.12.157-161 test builds: never in
+  this line, but boxes that ran those builds keep its hooks. Always-on
+  cleanup entries take them back out (Home_Switcher_Horz hook, "Search
+  last" hooks, the Power item hide, the Exp_Hubs_Power_IsEnabled change,
+  the Includes.xml registration), then delete Includes_ABK_DexBar.xml and
+  media/abk_dexbar/. On a clean AF3 every entry is a no-op.
+- What's New: the 4.12.155 / 4.12.156 changes (US age rating first, the two
+  POV / AF3 watched toggles) announced with this release.
+
 v4.12.166  (2026-12-07)
 - Footer codec row (1080p / 1.78 / AVC / AAC / 2.0 badges at the foot of
   Home and the hubs) off outside the player. AF3 gates that row, the OSD

@@ -1773,7 +1773,7 @@ msgid "Glass transparency: %s"
 msgstr ""
 
 msgctxt "#30850"
-msgid "AF3: Lucent Look"
+msgid "AF3: Glass Look"
 msgstr ""
 
 msgctxt "#30851"
@@ -1781,23 +1781,23 @@ msgid "Off (Arctic Fuse 3 as it is)"
 msgstr ""
 
 msgctxt "#30852"
-msgid "Lucent Glass"
+msgid "Glass"
 msgstr ""
 
 msgctxt "#30853"
-msgid "Lucent Glass AMOLED (true black)"
+msgid "Glass AMOLED (true black)"
 msgstr ""
 
 msgctxt "#30854"
-msgid "Lucent Look turned on: %s"
+msgid "Glass Look turned on: %s"
 msgstr ""
 
 msgctxt "#30855"
-msgid "Lucent Look turned off - your previous colours are back"
+msgid "Glass Look turned off - your previous colours are back"
 msgstr ""
 
 msgctxt "#30856"
-msgid "Lucent Look: the files could not be installed into Arctic Fuse 3. Run Apply Patches and try again."
+msgid "Glass Look: the files could not be installed into Arctic Fuse 3. Run Apply Patches and try again."
 msgstr ""
 
 msgctxt "#30857"
@@ -1805,7 +1805,7 @@ msgid "Off"
 msgstr ""
 
 msgctxt "#30858"
-msgid "Focus colour: Lucent white"
+msgid "Focus colour: glass white"
 msgstr ""
 
 msgctxt "#30859"
@@ -2533,23 +2533,23 @@ msgid "Playing"
 msgstr ""
 
 msgctxt "#32080"
-msgid "AF3: Lucent Player"
+msgid "AF3: Glass Player"
 msgstr ""
 
 msgctxt "#32081"
-msgid "Lucent Player turned on (OSD, pause card and statistics)"
+msgid "Glass Player turned on (OSD, pause card and statistics)"
 msgstr ""
 
 msgctxt "#32082"
-msgid "Lucent Player turned off - the Arctic Fuse 3 player is back"
+msgid "Glass Player turned off - the Arctic Fuse 3 player is back"
 msgstr ""
 
 msgctxt "#32083"
-msgid "Lucent Player files are not in the skin yet - run Apply Patches first"
+msgid "Glass Player files are not in the skin yet - run Apply Patches first"
 msgstr ""
 
 msgctxt "#32089"
-msgid "Lucent: Widgets from AF3"
+msgid "Glass: Widgets from AF3"
 msgstr ""
 
 msgctxt "#32090"
@@ -2569,7 +2569,7 @@ msgid "Power"
 msgstr ""
 
 msgctxt "#32094"
-msgid "Switch to the Lucent skin first, then run this again."
+msgid "Switch to the Glass skin first, then run this again."
 msgstr ""
 
 msgctxt "#32095"
@@ -2577,19 +2577,19 @@ msgid "No Arctic Fuse 3 menu was found on this device."
 msgstr ""
 
 msgctxt "#32096"
-msgid "Build the Lucent menu and widgets from your Arctic Fuse 3 hubs and widgets?[CR][CR]This replaces the current Lucent menu."
+msgid "Build the Glass menu and widgets from your Arctic Fuse 3 hubs and widgets?[CR][CR]This replaces the current Glass menu."
 msgstr ""
 
 msgctxt "#32097"
-msgid "Could not build the Lucent menu: %s"
+msgid "Could not build the Glass menu: %s"
 msgstr ""
 
 msgctxt "#32098"
-msgid "Lucent menu ready: %d tabs, %d widgets."
+msgid "Glass menu ready: %d tabs, %d widgets."
 msgstr ""
 
 msgctxt "#32099"
-msgid "Left out (Lucent has at most 12 tabs and 10 widgets per tab):"
+msgid "Left out (the Glass skin has at most 12 tabs and 10 widgets per tab):"
 msgstr ""
 
 msgctxt "#32100"
@@ -2729,7 +2729,7 @@ msgid "Cleaning, repairs and tests: free space, repair the add-on database and t
 msgstr ""
 
 msgctxt "#32143"
-msgid "Mods: the skin switcher, Arctic Fuse 3 changes, the Lucent look, tabs, fonts and waves, and seek preview."
+msgid "Mods: the skin switcher, Arctic Fuse 3 changes, the Glass look, tabs, fonts and waves, and seek preview."
 msgstr ""
 
 msgctxt "#32144"
@@ -2873,15 +2873,15 @@ msgid "The waves animation that Arctic Fuse 3 shows while something loads."
 msgstr ""
 
 msgctxt "#32179"
-msgid "Navy glass colours for Arctic Fuse 3: off, Lucent Glass, or Lucent Glass on true black."
+msgid "Navy glass colours for Arctic Fuse 3: off, Glass, or Glass on true black."
 msgstr ""
 
 msgctxt "#32180"
-msgid "The player screen in Arctic Fuse 3: its own, Lucent or Moonrise."
+msgid "The player screen in Arctic Fuse 3: its own, the Glass Player or the Light Player."
 msgstr ""
 
 msgctxt "#32181"
-msgid "Build the side menu and widgets of the Lucent skin from your Arctic Fuse 3 menu."
+msgid "Build the side menu and widgets of the Glass skin from your Arctic Fuse 3 menu."
 msgstr ""
 
 msgctxt "#32183"
@@ -3089,11 +3089,11 @@ msgid "This Arctic Fuse 3 version does not support flag styles yet. Update the s
 msgstr ""
 
 msgctxt "#32240"
-msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Lucent or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Lucent Look."
+msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
 msgstr ""
 
 msgctxt "#32241"
-msgid "Lucent"
+msgid "Glass Look"
 msgstr ""
 
 msgctxt "#32242"
@@ -3101,15 +3101,15 @@ msgid "Automatic"
 msgstr ""
 
 msgctxt "#32243"
-msgid "Lucent badges while the Lucent Look is on, classic colourful otherwise"
+msgid "Glass badges while the Glass Look is on, classic colourful otherwise"
 msgstr ""
 
 msgctxt "#32244"
-msgid "The original colour badges, also with the Lucent Look on"
+msgid "The original colour badges, also with the Glass Look on"
 msgstr ""
 
 msgctxt "#32245"
-msgid "The Lucent Player pills; white glass pills in the AF3 player"
+msgid "The Glass Player pills; white glass pills in the AF3 player"
 msgstr ""
 
 msgctxt "#32246"
@@ -3201,7 +3201,7 @@ msgid "Off (stock AF3)"
 msgstr ""
 
 msgctxt "#32268"
-msgid "No badge rows in the AF3 player and footer; the Lucent pills elsewhere"
+msgid "No badge rows in the AF3 player and footer; the glass pills elsewhere"
 msgstr ""
 
 msgctxt "#32269"
@@ -3245,7 +3245,7 @@ msgid "AF3 changes"
 msgstr ""
 
 msgctxt "#32279"
-msgid "Lucent"
+msgid "Glass"
 msgstr ""
 
 msgctxt "#32280"
@@ -3261,7 +3261,7 @@ msgid "Arctic Fuse 3 changes: badge style, plot on the right, plot size, disc me
 msgstr ""
 
 msgctxt "#32283"
-msgid "The Lucent look: AF3 Lucent Look, Lucent Player, widgets from AF3, glass source windows and the AB Tools glass look."
+msgid "The glass look: AF3 Glass Look, Glass Player, widgets from AF3, glass source windows and the AB Tools glass look."
 msgstr ""
 
 msgctxt "#32284"
@@ -3957,7 +3957,7 @@ msgid "Player"
 msgstr ""
 
 msgctxt "#32464"
-msgid "Everything on the playback screen: the Lucent player, the default Arctic Fuse 3 player look, badges, panel background, seek preview and the disc menu for ISO streams."
+msgid "Everything on the playback screen: the Glass and Light players, the default Arctic Fuse 3 player look, badges, panel background, seek preview and the disc menu for ISO streams."
 msgstr ""
 
 msgctxt "#32465"
@@ -3973,7 +3973,7 @@ msgid "Look"
 msgstr ""
 
 msgctxt "#32468"
-msgid "The overall look of Arctic Fuse 3 and AB Tools: the New Look, Lucent colours, font size, section icons, the loading waves and the AB Tools glass look."
+msgid "The overall look of Arctic Fuse 3 and AB Tools: the New Look, glass colours, font size, section icons, the loading waves and the AB Tools glass look."
 msgstr ""
 
 msgctxt "#32469"
@@ -3997,7 +3997,7 @@ msgid "Skins"
 msgstr ""
 
 msgctxt "#32474"
-msgid "Switch to another installed skin, build the Lucent menu from Arctic Fuse 3, and save or bring back a skin profile."
+msgid "Switch to another installed skin, build the Glass menu from Arctic Fuse 3, and save or bring back a skin profile."
 msgstr ""
 
 msgctxt "#32475"
@@ -4037,11 +4037,11 @@ msgid "Auto Trailers"
 msgstr ""
 
 msgctxt "#32484"
-msgid "Lucent Look"
+msgid "Glass Look"
 msgstr ""
 
 msgctxt "#32485"
-msgid "Lucent Player"
+msgid "Glass Player"
 msgstr ""
 
 msgctxt "#32486"
@@ -4277,11 +4277,11 @@ msgid "Arctic Fuse 3"
 msgstr ""
 
 msgctxt "#32583"
-msgid "Lucent"
+msgid "Glass Player"
 msgstr ""
 
 msgctxt "#32584"
-msgid "Moonrise"
+msgid "Light Player"
 msgstr ""
 
 msgctxt "#32585"
@@ -4293,7 +4293,7 @@ msgid "The player files are not in the skin yet - run Apply Patches first"
 msgstr ""
 
 msgctxt "#32587"
-msgid "Moonrise colours"
+msgid "Light Player colours"
 msgstr ""
 
 msgctxt "#32588"
@@ -4413,7 +4413,7 @@ msgid "AMOLED (true black)"
 msgstr ""
 
 msgctxt "#32617"
-msgid "Lucent (glass)"
+msgid "Glass"
 msgstr ""
 
 msgctxt "#32618"
@@ -4425,15 +4425,15 @@ msgid "One calm panel: poster, plot, ratings and the colours of the film."
 msgstr ""
 
 msgctxt "#32640"
-msgid "Moonrise: Colours"
+msgid "Light Player: Colours"
 msgstr ""
 
 msgctxt "#32641"
-msgid "Moonrise: Coloured ratings"
+msgid "Light Player: Coloured ratings"
 msgstr ""
 
 msgctxt "#32642"
-msgid "Moonrise: Title as clear logo"
+msgid "Light Player: Title as clear logo"
 msgstr ""
 
 msgctxt "#32643"
@@ -4441,7 +4441,7 @@ msgid "Arctic Fuse 3: Default info line"
 msgstr ""
 
 msgctxt "#32644"
-msgid "The colours of the Moonrise panel: from the film poster, by the clock, or a fixed theme (evening, night, AMOLED, Lucent glass)."
+msgid "The colours of the Light Player panel: from the film poster, by the clock, or a fixed theme (evening, night, AMOLED, glass)."
 msgstr ""
 
 msgctxt "#32645"
@@ -4457,11 +4457,11 @@ msgid "Arctic Fuse 3 player only."
 msgstr ""
 
 msgctxt "#32648"
-msgid "Arctic Fuse 3 and Lucent players."
+msgid "Arctic Fuse 3 and Glass players."
 msgstr ""
 
 msgctxt "#32649"
-msgid "Moonrise player only."
+msgid "Light Player only."
 msgstr ""
 
 msgctxt "#32650"
@@ -4469,7 +4469,7 @@ msgid "Every player."
 msgstr ""
 
 msgctxt "#32651"
-msgid "Arctic Fuse 3 and Lucent players, Search All and the add-ons' source windows."
+msgid "Arctic Fuse 3 and Glass players, Search All and the add-ons' source windows."
 msgstr ""
 
 msgctxt "#32652"
@@ -4477,7 +4477,7 @@ msgid "Pick the player first; the rows under it are that player's own options, t
 msgstr ""
 
 msgctxt "#32653"
-msgid "Every player; the lists behind the player buttons in Arctic Fuse 3 and Lucent only."
+msgid "Every player; the lists behind the player buttons in Arctic Fuse 3 and the Glass Player only."
 msgstr ""
 
 msgctxt "#32654"

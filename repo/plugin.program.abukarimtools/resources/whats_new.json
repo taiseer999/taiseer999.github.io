@@ -2,14 +2,29 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.167",
+   "en": [
+    "Names: the Lucent look and player are now called Glass (Glass Look, Glass Player), and the Moonrise player is now the Light Player.",
+    "Arctic Fuse 3 info line: the age rating is always the US one with its minimum age, e.g. R (17+) or PG-13 (13+), whatever Kodi's language or region.",
+    "Patch toggles: \"POV: MDBList Watched & Watchlist\" (watched and watchlist badges in POV and on Home widgets, MDbList scrobble fix) and \"AF3: Watched / Watchlist Indicators\" (green watched, blue watchlist, red unwatched).",
+    "Arctic Fuse 3 top menu: the Nuvio top bar from the test builds is gone; boxes that had it get the skin's own top menu back, with Search and Power where Arctic Fuse 3 puts them."
+   ],
+   "ar": [
+    "الأسماء: صار اسم مظهر لوسنت ومشغّله «الزجاجي» (المظهر الزجاجي والمشغّل الزجاجي)، وصار مشغّل مونرايز «المشغّل الخفيف».",
+    "سطر المعلومات في Arctic Fuse 3: التصنيف العمري هو الأمريكي دائمًا مع العمر الأدنى، مثل R (17+) أو PG-13 (13+)، مهما كانت لغة Kodi أو منطقته.",
+    "مفاتيح الترقيعات: «POV: المشاهَد وقائمة المشاهدة من MDBList» (شارات المشاهَد وقائمة المشاهدة في POV وفي ودجات الرئيسية، مع إصلاح تسجيل المشاهدة في MDbList) و«AF3: مؤشرات المشاهَد وقائمة المشاهدة» (الأخضر للمشاهَد، والأزرق لقائمة المشاهدة، والأحمر لغير المشاهَد).",
+    "القائمة العلوية في Arctic Fuse 3: أُزيل شريط نوفيو العلوي الذي ظهر في النسخ التجريبية، وتعود الأجهزة التي كان عليها إلى القائمة العلوية الأصلية للسكن، مع البحث وزر التشغيل في موضعيهما المعتادين."
+   ]
+  },
+  {
    "v": "4.12.166",
    "en": [
     "Home and the hubs no longer show the row of codec badges at the foot of the page; the player keeps them. Customizations > Home: \"Codec badges on Home\" brings them back.",
-    "Player page: Flags Style and Panel Background are listed for the Arctic Fuse 3 and Lucent players only."
+    "Player page: Flags Style and Panel Background are listed for the Arctic Fuse 3 and Glass players only."
    ],
    "ar": [
     "لم تعد الصفحة الرئيسية والأقسام تعرض صف شارات الترميز أسفل الصفحة، وتبقى في المشغّل. ويعيدها خيار «شارات الترميز في الصفحات الرئيسية» في التخصيصات › الصفحة الرئيسية.",
-    "صفحة المشغّل: يظهر «نمط شارات التشغيل» و«خلفية لوحات المشغّل» لمشغّلَي Arctic Fuse 3 ولوسنت فقط."
+    "صفحة المشغّل: يظهر «نمط شارات التشغيل» و«خلفية لوحات المشغّل» لمشغّلَي Arctic Fuse 3 والزجاجي فقط."
    ]
   },
   {
@@ -42,55 +57,55 @@
   {
    "v": "4.12.162",
    "en": [
-    "Player Style: a picture of each player to choose from; Moonrise settings open from its card."
+    "Player Style: a picture of each player to choose from; Light Player settings open from its card."
    ],
    "ar": [
-    "نمط المشغّل: صورة لكل مشغّل للاختيار منها، وتُفتح إعدادات مونرايز من بطاقته."
+    "نمط المشغّل: صورة لكل مشغّل للاختيار منها، وتُفتح إعدادات المشغّل الخفيف من بطاقته."
    ]
   },
   {
    "v": "4.12.161",
    "en": [
-    "Moonrise Player: the Subtitle Look button replaces Sleep, and a new directing and crew row from Moonrise 2.01.0."
+    "Light Player: the Subtitle Look button replaces Sleep, and a new directing and crew row from Moonrise 2.01.0."
    ],
    "ar": [
-    "مشغّل مونرايز: زر مظهر الترجمة بدل زر الإيقاف، وصف جديد للإخراج وطاقم العمل من مونرايز 2.01.0."
+    "المشغّل الخفيف: زر مظهر الترجمة بدل زر الإيقاف، وصف جديد للإخراج وطاقم العمل من مونرايز 2.01.0."
    ]
   },
   {
    "v": "4.12.160",
    "en": [
-    "Moonrise Player: updated to the latest Moonrise - plain cast names and readable focused buttons."
+    "Light Player: updated to the latest Moonrise skin - plain cast names and readable focused buttons."
    ],
    "ar": [
-    "مشغّل مونرايز: حُدّث إلى أحدث مونرايز؛ أسماء الممثلين بلا تنسيق زائد، ونص الأزرار المحدّدة أوضح."
+    "المشغّل الخفيف: حُدّث إلى أحدث مونرايز؛ أسماء الممثلين بلا تنسيق زائد، ونص الأزرار المحدّدة أوضح."
    ]
   },
   {
    "v": "4.12.159",
    "en": [
-    "Moonrise Player: two new looks under Moonrise colours - AMOLED (true black) and Lucent (glass)."
+    "Light Player: two new looks under Light Player colours - AMOLED (true black) and Glass."
    ],
    "ar": [
-    "مشغّل مونرايز: مظهران جديدان ضمن ألوان مونرايز: AMOLED (أسود خالص) ولوسنت (زجاجي)."
+    "المشغّل الخفيف: مظهران جديدان ضمن ألوان المشغّل الخفيف: AMOLED (أسود خالص) وزجاجي."
    ]
   },
   {
    "v": "4.12.158",
    "en": [
-    "Player Style: \"Title as clear logo\" shows the film's logo in place of its title in the Moonrise Player."
+    "Player Style: \"Title as clear logo\" shows the film's logo in place of its title in the Light Player."
    ],
    "ar": [
-    "نمط المشغّل: خيار «العنوان بشعار الفيلم» يعرض شعار الفيلم بدل عنوانه في مشغّل مونرايز."
+    "نمط المشغّل: خيار «العنوان بشعار الفيلم» يعرض شعار الفيلم بدل عنوانه في المشغّل الخفيف."
    ]
   },
   {
    "v": "4.12.157",
    "en": [
-    "Moonrise Player: the resolution badge reads Full HD / HD, as in the latest Moonrise."
+    "Light Player: the resolution badge reads Full HD / HD, as in the latest Moonrise."
    ],
    "ar": [
-    "مشغّل مونرايز: شارة الدقة تعرض Full HD وHD كما في أحدث إصدار من مونرايز."
+    "المشغّل الخفيف: شارة الدقة تعرض Full HD وHD كما في أحدث إصدار من مونرايز."
    ]
   },
   {
@@ -184,64 +199,64 @@
   {
    "v": "4.12.142",
    "en": [
-    "Moonrise Player: updated to the latest Moonrise - lighter, full Dolby names, release date beside the title."
+    "Light Player: updated to the latest Moonrise skin - lighter, full Dolby names, release date beside the title."
    ],
    "ar": [
-    "مشغّل مونرايز: حُدّث إلى أحدث إصدار من مونرايز؛ أخفّ، وأسماء Dolby كاملة، وتاريخ الإصدار بجانب العنوان."
+    "المشغّل الخفيف: حُدّث إلى أحدث إصدار من واجهة Moonrise؛ أخفّ، وأسماء Dolby كاملة، وتاريخ الإصدار بجانب العنوان."
    ]
   },
   {
    "v": "4.12.141",
    "en": [
-    "Moonrise Player: full width again, every rating keeps its number, shorter Sleep button label."
+    "Light Player: full width again, every rating keeps its number, shorter Sleep button label."
    ],
    "ar": [
-    "مشغّل مونرايز: عاد بعرضه الكامل، ويظهر رقم كل تقييم، واختُصر نص زر الإيقاف."
+    "المشغّل الخفيف: عاد بعرضه الكامل، ويظهر رقم كل تقييم، واختُصر نص زر الإيقاف."
    ]
   },
   {
    "v": "4.12.140",
    "en": [
-    "Player Style: Arctic Fuse 3, Lucent and Moonrise are listed directly on the page, with the Moonrise colours and coloured ratings under them."
+    "Player Style: Arctic Fuse 3, Glass and Light are listed directly on the page, with the Light Player colours and coloured ratings under them."
    ],
    "ar": [
-    "نمط المشغّل: تظهر الخيارات Arctic Fuse 3 ولوسنت ومونرايز مباشرة في الصفحة، وتحتها ألوان مونرايز والتقييمات الملوّنة."
+    "نمط المشغّل: تظهر الخيارات Arctic Fuse 3 والزجاجي والخفيف مباشرة في الصفحة، وتحتها ألوان المشغّل الخفيف والتقييمات الملوّنة."
    ]
   },
   {
    "v": "4.12.139",
    "en": [
-    "Moonrise Player: the current track is marked again in the audio and subtitle lists."
+    "Light Player: the current track is marked again in the audio and subtitle lists."
    ],
    "ar": [
-    "مشغّل مونرايز: عاد تمييز المسار الحالي في قائمتي الصوت والترجمة."
+    "المشغّل الخفيف: عاد تمييز المسار الحالي في قائمتي الصوت والترجمة."
    ]
   },
   {
    "v": "4.12.138",
    "en": [
-    "Moonrise Player: the player screen is centred again; its colours can follow the film poster or day / night, and the ratings can be in colour (Customizations > Player > Player Style)."
+    "Light Player: the player screen is centred again; its colours can follow the film poster or day / night, and the ratings can be in colour (Customizations > Player > Player Style)."
    ],
    "ar": [
-    "مشغّل مونرايز: عادت شاشة المشغّل إلى المنتصف، ويمكن أن تتبع ألوانها ملصق الفيلم أو النهار والليل، ويمكن عرض التقييمات بالألوان (التخصيصات > المشغّل > نمط المشغّل)."
+    "المشغّل الخفيف: عادت شاشة المشغّل إلى المنتصف، ويمكن أن تتبع ألوانها ملصق الفيلم أو النهار والليل، ويمكن عرض التقييمات بالألوان (التخصيصات > المشغّل > نمط المشغّل)."
    ]
   },
   {
    "v": "4.12.137",
    "en": [
-    "Moonrise Player: the Arctic Fuse 3 info no longer shows over it, Stats opens TinyPPI, the codec logos row is hidden and the player screen is narrower."
+    "Light Player: the Arctic Fuse 3 info no longer shows over it, Stats opens TinyPPI, the codec logos row is hidden and the player screen is narrower."
    ],
    "ar": [
-    "مشغّل مونرايز: لم تعد معلومات Arctic Fuse 3 تظهر فوقه، وزر الإحصاءات يفتح TinyPPI، وأُخفي صف شعارات الترميز، وصارت شاشة المشغّل أضيق."
+    "المشغّل الخفيف: لم تعد معلومات Arctic Fuse 3 تظهر فوقه، وزر الإحصاءات يفتح TinyPPI، وأُخفي صف شعارات الترميز، وصارت شاشة المشغّل أضيق."
    ]
   },
   {
    "v": "4.12.136",
    "en": [
-    "Customizations > Player: Player Style - choose the Arctic Fuse 3 player, Lucent or the new Moonrise player (OSD and pause screen from the Moonrise skin)."
+    "Customizations > Player: Player Style - choose the Arctic Fuse 3 player, the Glass Player or the new Light Player (OSD and pause screen from the Moonrise skin)."
    ],
    "ar": [
-    "التخصيصات > المشغّل: نمط المشغّل - اختر مشغّل Arctic Fuse 3 أو لوسنت أو مشغّل مونرايز الجديد (واجهة التحكم وشاشة الإيقاف المؤقت من واجهة مونرايز)."
+    "التخصيصات > المشغّل: نمط المشغّل - اختر مشغّل Arctic Fuse 3 أو المشغّل الزجاجي أو المشغّل الخفيف الجديد (واجهة التحكم وشاشة الإيقاف المؤقت من واجهة Moonrise)."
    ]
   },
   {
@@ -279,14 +294,14 @@
     "When BetterPOV is missing, AB Tools asks whether to install it once the screen is quiet: from its own repository, with your POV settings imported and the TMDb Helper players updated, then Kodi restarts once.",
     "BetterPOV no longer opens by itself when Kodi starts, and its loading screen is gone.",
     "Search All: BetterPOV joins the list.",
-    "Lucent Player: the format flags no longer cover the chapters or cast panel.",
+    "Glass Player: the format flags no longer cover the chapters or cast panel.",
     "Najd Smart Subtitles now installs on Android boxes (Shield, Fire TV)."
    ],
    "ar": [
     "عندما يكون BetterPOV غير مثبّت، يسألك AB Tools بعد أن تهدأ الشاشة إن كنت تريد تثبيته: من مستودعه الخاص، مع استيراد إعدادات POV وتحديث مشغّلات TMDb Helper، ثم يُعاد تشغيل Kodi مرة واحدة.",
     "لم يعد BetterPOV يفتح تلقائيًا عند تشغيل Kodi، وأُزيلت شاشة التحميل الخاصة به.",
     "البحث الشامل: أُضيف BetterPOV إلى القائمة.",
-    "مشغّل لوسنت: لم تعد شارات الصيغة تغطي لوحة الفصول أو طاقم العمل.",
+    "المشغّل الزجاجي: لم تعد شارات الصيغة تغطي لوحة الفصول أو طاقم العمل.",
     "أصبحت ترجمة نجد الذكية تُثبَّت على أجهزة أندرويد (Shield وFire TV)."
    ]
   },
@@ -314,12 +329,12 @@
    "v": "4.12.119",
    "en": [
     "TMDbHelper: Next episodes are sorted by the show you watched most recently.",
-    "Lucent badges are now in colour, by kind, and still see-through.",
+    "Glass badges are now in colour, by kind, and still see-through.",
     "Arctic Fuse 3: landscape widgets of folders and custom nodes show their own image instead of the TMDbHelper picture."
    ],
    "ar": [
     "TMDbHelper: ترتيب الحلقات التالية حسب المسلسل الذي شاهدته مؤخراً.",
-    "أصبحت شارات لوسنت ملوّنة حسب نوعها مع بقاء شفافيتها.",
+    "أصبحت الشارات الزجاجية ملوّنة حسب نوعها مع بقاء شفافيتها.",
     "Arctic Fuse 3: تعرض الودجات الأفقية للمجلدات والعُقد المخصصة صورتها الخاصة بدل صورة TMDbHelper الاحتياطية."
    ],
    "from": "4.12.117"
@@ -342,13 +357,13 @@
    "en": [
     "Customizations is tidier: four groups by screen - Look, Home screen, Player, Sources and subtitles.",
     "Home screen holds everything for the AF3 home and its pages: Widgets Layout, My Lists, Streaming Services, the tabs, Plot Text Size, Watched percentage and Auto Trailers.",
-    "Skin Switcher and Lucent widgets from AF3 moved to the new Skins section (was Skin Profiles).",
+    "Skin Switcher and Glass widgets from AF3 moved to the new Skins section (was Skin Profiles).",
     "YouTube TV interface: clean, consistent Arabic fonts, titles and plots aligned right; the fixes stay after YouTube updates."
    ],
    "ar": [
     "أصبح قسم التخصيصات أوضح: أربع مجموعات حسب الشاشة - المظهر العام، والصفحة الرئيسية، والمشغّل، والمصادر والترجمة.",
     "تضم مجموعة الصفحة الرئيسية كل ما يخص الصفحة الرئيسية لـ AF3 وصفحاتها: ترتيب الودجات، وقوائمي، وخدمات البث، والتبويبات، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.",
-    "انتقل مبدّل الواجهات وودجات لوسنت من AF3 إلى قسم الواجهات الجديد (كان ملفات الواجهات).",
+    "انتقل مبدّل الواجهات وودجات الواجهة الزجاجية من AF3 إلى قسم الواجهات الجديد (كان ملفات الواجهات).",
     "واجهة يوتيوب التلفزيونية: خطوط عربية واضحة ومتناسقة، والعناوين والقصة بمحاذاة اليمين، وتبقى الإصلاحات بعد تحديث يوتيوب."
    ]
   },
@@ -364,13 +379,13 @@
   {
    "v": "4.12.109",
    "en": [
-    "Lucent Player is on by default.",
+    "Glass Player is on by default.",
     "The panel background now also sits behind the player's audio, subtitle and video settings.",
     "New: choose how see-through the round player buttons are (Toggles > AF3: OSD Panel Background).",
     "An extra started from a disc menu opens in the normal player, so pause, stop and the OSD work."
    ],
    "ar": [
-    "مشغّل لوسنت مفعّل افتراضيًا.",
+    "المشغّل الزجاجي مفعّل افتراضيًا.",
     "خلفية اللوحات تظهر الآن أيضًا خلف إعدادات الصوت والترجمة والفيديو في المشغّل.",
     "جديد: اختر درجة شفافية أزرار المشغّل الدائرية (التبديلات > AF3: خلفية لوحات المشغّل).",
     "المادة الإضافية التي تُشغَّل من قائمة القرص تُفتح في المشغّل العادي، فيعمل الإيقاف المؤقت والإيقاف وشريط التحكم."
@@ -455,12 +470,12 @@
   {
    "v": "4.12.78",
    "en": [
-    "Lucent stays on after every Arctic Fuse 3 update: Lucent Look, Lucent Player, glass and colours come back by themselves.",
+    "The glass look stays on after every Arctic Fuse 3 update: Glass Look, Glass Player, glass and colours come back by themselves.",
     "Subtitle Look opens after one second on its button, and the info line and player show up to six ratings.",
     "Usenet: choose Premiumize, Newshosting and other providers from a list, pick which one is used first; Search All shows the news server (with its logo) and the indexer of each Usenet link."
    ],
    "ar": [
-    "تبقى واجهة لوسنت مفعّلة بعد كل تحديث لـArctic Fuse 3: تعود واجهة لوسنت ومشغّل لوسنت والزجاج والألوان تلقائيًا.",
+    "يبقى المظهر الزجاجي مفعّلًا بعد كل تحديث لـArctic Fuse 3: يعود المظهر الزجاجي والمشغّل الزجاجي والزجاج والألوان تلقائيًا.",
     "يُفتح مظهر الترجمة بعد ثانية واحدة على زرّه، ويعرض سطر المعلومات والمشغّل حتى ستة تقييمات.",
     "يوزنت: اختر Premiumize أو Newshosting أو غيرهما من قائمة، وحدّد الخادم الذي يُستخدم أولًا؛ ويعرض البحث الشامل خادم الأخبار (بشعاره) والمفهرس لكل رابط يوزنت."
    ],
@@ -564,10 +579,10 @@
   {
    "v": "4.12.51",
    "en": [
-    "AF3 Lucent Look: the star rating pill change of 4.12.50 is removed - the info pills look as AF3 draws them."
+    "AF3 Glass Look: the star rating pill change of 4.12.50 is removed - the info pills look as AF3 draws them."
    ],
    "ar": [
-    "مظهر Lucent في AF3: أُزيل تعديل كبسولة النجوم من 4.12.50، فتظهر كبسولات المعلومات كما يرسمها AF3."
+    "المظهر الزجاجي في AF3: أُزيل تعديل كبسولة النجوم من 4.12.50، فتظهر كبسولات المعلومات كما يرسمها AF3."
    ]
   },
   {
@@ -594,21 +609,21 @@
   {
    "v": "4.12.42",
    "en": [
-    "Lucent Player: notifications (like Najd's subtitle status) no longer cover the time row.",
+    "Glass Player: notifications (like Najd's subtitle status) no longer cover the time row.",
     "Search All with AIOStreams 1.4.2: the player shows the film's own plot, names and art, not the release details (which showed as boxes)."
    ],
    "ar": [
-    "مشغّل Lucent: لم تعد الإشعارات (مثل حالة ترجمة نجد) تغطي سطر الوقت.",
+    "المشغّل الزجاجي: لم تعد الإشعارات (مثل حالة ترجمة نجد) تغطي سطر الوقت.",
     "كل المصادر مع AIOStreams 1.4.2: يعرض المشغّل قصة الفيلم وأسماءه وصوره، لا تفاصيل الإصدار التي كانت تظهر مربعات."
    ]
   },
   {
    "v": "4.12.41",
    "en": [
-    "Lucent Player: the progress bar shows chapter marks, and dots for EDL cuts and scene markers (as in AF3's own player)."
+    "Glass Player: the progress bar shows chapter marks, and dots for EDL cuts and scene markers (as in AF3's own player)."
    ],
    "ar": [
-    "مشغّل Lucent: يعرض شريط التقدّم علامات الفصول، ونقاطاً لمقاطع EDL وعلامات المشاهد (كما في مشغّل AF3 الأصلي)."
+    "المشغّل الزجاجي: يعرض شريط التقدّم علامات الفصول، ونقاطاً لمقاطع EDL وعلامات المشاهد (كما في مشغّل AF3 الأصلي)."
    ]
   },
   {
@@ -625,7 +640,7 @@
    "from": "4.12.37",
    "en": [
     "Faster boot: AB Tools runs one patch check at a time, and opening AB Tools no longer starts a second full check while the box is starting.",
-    "Lucent Player: the AF3 \"Press down\" hint (playlist / bookmarks / cast) is shown under the buttons.",
+    "Glass Player: the AF3 \"Press down\" hint (playlist / bookmarks / cast) is shown under the buttons.",
     "Search All: streams that come from AIOStreams itself show the AIOStreams logo.",
     "[B]What's new in Najd Smart Subtitles 2.9.7.11[/B]",
     "[B]1) A fallback subtitle when the built-in one fails[/B]\n      - If the built-in subtitle is a picture subtitle (PGS), missing, or the video is not MKV, Najd no longer stops with an error.\n      - It asks: \"Download a matching subtitle and translate it to Arabic with AI?\" - Ignore or Yes.\n      - On Yes it searches SubDL, OpenSubtitles and SubSource for a subtitle that matches the release (Blu-ray, WEB...).\n      - Language order: English, Korean, Japanese, Russian, Spanish, French, Portuguese, German, Turkish, Italian, Chinese.\n      - It is timed to the video itself, even when the video's own subtitle is a picture one.\n      - Then it is translated and plays right away.\n      - On Ignore the message closes quietly and nothing happens.",
@@ -639,7 +654,7 @@
    ],
    "ar": [
     "إقلاع أسرع: يشغّل AB Tools فحص الباتشات مرة واحدة في كل وقت، ولم يعد فتح AB Tools أثناء الإقلاع يبدأ فحصاً كاملاً ثانياً.",
-    "مشغّل Lucent: تظهر عبارة AF3 «اضغط للأسفل» (قائمة التشغيل أو العلامات أو طاقم العمل) تحت الأزرار.",
+    "المشغّل الزجاجي: تظهر عبارة AF3 «اضغط للأسفل» (قائمة التشغيل أو العلامات أو طاقم العمل) تحت الأزرار.",
     "كل المصادر: تظهر شعار AIOStreams على المصادر القادمة من AIOStreams نفسها.",
     "[B]ما الجديد في إضافة ترجمة نجد 2.9.7.11[/B]",
     "[B]١) ترجمة بديلة عند فشل الترجمة المدمجة[/B]\n      - إذا كانت الترجمة المدمجة صورية (PGS)، أو غير موجودة، أو الفيديو ليس MKV، لا تتوقف الإضافة برسالة خطأ.\n      - يظهر سؤال: «هل تريد تنزيل ترجمة مطابقة وترجمتها إلى العربية بالذكاء الاصطناعي؟» والخياران: تجاهل أو نعم.\n      - عند «نعم» تبحث في SubDL وOpenSubtitles وSubSource عن ترجمة تطابق نسخة الفيلم (Blu-ray أو WEB…).\n      - ترتيب اللغات: الإنجليزية، الكورية، اليابانية، الروسية، الإسبانية، الفرنسية، البرتغالية، الألمانية، التركية، الإيطالية، الصينية.\n      - يُضبط توقيتها على توقيت الفيديو نفسه، حتى لو كانت ترجمته صورية.\n      - ثم تُترجم وتُشغَّل مباشرة.\n      - عند «تجاهل» تُغلق الرسالة بهدوء ولا يحدث شيء.",
@@ -738,19 +753,19 @@
   {
    "v": "4.12.20",
    "en": [
-    "Lucent Player: the button row sits a little lower and the focused button's name is a little larger."
+    "Glass Player: the button row sits a little lower and the focused button's name is a little larger."
    ],
    "ar": [
-    "مشغّل Lucent: صفّ الأزرار أخفض قليلًا، واسم الزر المحدد أكبر قليلًا."
+    "المشغّل الزجاجي: صفّ الأزرار أخفض قليلًا، واسم الزر المحدد أكبر قليلًا."
    ]
   },
   {
    "v": "4.12.19",
    "en": [
-    "AF3 Lucent Look: the info pills (the \"i\" box, 4K, HDR...) are see-through glass again with the newer skin - the white \"i\" no longer disappears on a white box."
+    "AF3 Glass Look: the info pills (the \"i\" box, 4K, HDR...) are see-through glass again with the newer skin - the white \"i\" no longer disappears on a white box."
    ],
    "ar": [
-    "مظهر Lucent في AF3: عادت أقراص المعلومات (مربع «i» و4K وHDR...) زجاجية شفافة مع الواجهة الأحدث، فلم تعد علامة «i» البيضاء تختفي فوق مربع أبيض."
+    "المظهر الزجاجي في AF3: عادت أقراص المعلومات (مربع «i» و4K وHDR...) زجاجية شفافة مع الواجهة الأحدث، فلم تعد علامة «i» البيضاء تختفي فوق مربع أبيض."
    ]
   },
   {
@@ -788,10 +803,10 @@
   {
    "v": "4.12.14",
    "en": [
-    "AF3 3.5.7 (skin 50.11.98): the Lucent Look bold play time and dimmed duration in the player apply again after the skin's colour clean-up."
+    "AF3 3.5.7 (skin 50.11.98): the Glass Look bold play time and dimmed duration in the player apply again after the skin's colour clean-up."
    ],
    "ar": [
-    "AF3 3.5.7 (الواجهة 50.11.98): يعود في مظهر Lucent خط وقت التشغيل العريض وتعتيم المدة في المشغّل بعد تنظيف ألوان الواجهة."
+    "AF3 3.5.7 (الواجهة 50.11.98): يعود في المظهر الزجاجي خط وقت التشغيل العريض وتعتيم المدة في المشغّل بعد تنظيف ألوان الواجهة."
    ]
   },
   {
@@ -807,11 +822,11 @@
    "v": "4.12.12",
    "en": [
     "The \"AF3: OSD Flags Style\" picker is redesigned: larger previews, each style's description on its own card, and a check mark on the style in use.",
-    "All FR-Badges styles are rebuilt from the latest set, with new language flags and Lucent-size player pills."
+    "All FR-Badges styles are rebuilt from the latest set, with new language flags and Glass-Player-size player pills."
    ],
    "ar": [
     "أُعيد تصميم نافذة اختيار \"AF3: نمط شارات OSD\": معاينات أكبر، ووصف كل نمط على بطاقته، وعلامة على النمط المستخدم.",
-    "أُعيد بناء كل أنماط شارات FR-Badges من أحدث مجموعة، مع أعلام لغات جديدة وشارات مشغّل بحجم Lucent."
+    "أُعيد بناء كل أنماط شارات FR-Badges من أحدث مجموعة، مع أعلام لغات جديدة وشارات مشغّل بحجم المشغّل الزجاجي."
    ]
   },
   {
@@ -872,11 +887,11 @@
    "v": "4.12.0",
    "en": [
     "New licence: AB Tools stays free for your own use; sharing it elsewhere, in whole or in part, now needs permission (LICENSE.txt).",
-    "Seek Preview, the CPU Benchmark and the Lucent Player Statistics window were rewritten; they work as before."
+    "Seek Preview, the CPU Benchmark and the Glass Player Statistics window were rewritten; they work as before."
    ],
    "ar": [
     "ترخيص جديد: يبقى AB Tools مجانيًّا لاستخدامك الشخصي، أما نشره في مكان آخر كليًّا أو جزئيًّا فيحتاج الآن إلى إذن (LICENSE.txt).",
-    "أُعيدت كتابة معاينة التقديم واختبار أداء المعالج ونافذة الإحصاءات في Lucent Player، وهي تعمل كما كانت."
+    "أُعيدت كتابة معاينة التقديم واختبار أداء المعالج ونافذة الإحصاءات في المشغّل الزجاجي، وهي تعمل كما كانت."
    ]
   },
   {
@@ -943,22 +958,22 @@
    "en": [
     "Search All searches your own folders too: on this device or on the network (SMB, NFS). Add, rename, re-point or remove them in Mods > Search All: my folders.",
     "Search All shows every source while it searches, like Fen Light+: a chip per add-on, then a chip per scraper or site (Torrentio, Comet, Easynews...) with the streams it found, and the running time beside them.",
-    "Red Light and POV in Lucent show every provider while they search, like Fen Light+: a chip per scraper with the streams it found, and the time left of the search timeout.",
-    "Toggles is now Mods, with related mods grouped (AF3 changes, Lucent, Tabs, Fonts and waves); pickers with pictures are grids and Done sits at the top of switch lists.",
-    "AF3 OSD Flags Style: new styles from FR-Badges, and the Lucent Player badge row adds bit depth, DTS core, container and MULTI AUDIO.",
-    "The Lucent look follows the skin's focus colour by default, in menus and in the player.",
+    "Red Light and POV in the glass windows show every provider while they search, like Fen Light+: a chip per scraper with the streams it found, and the time left of the search timeout.",
+    "Toggles is now Mods, with related mods grouped (AF3 changes, Glass, Tabs, Fonts and waves); pickers with pictures are grids and Done sits at the top of switch lists.",
+    "AF3 OSD Flags Style: new styles from FR-Badges, and the Glass Player badge row adds bit depth, DTS core, container and MULTI AUDIO.",
+    "The glass look follows the skin's focus colour by default, in menus and in the player.",
     "Disc Menu with AllDebrid: clear messages when the account is full or a disc is not cached, and an offer to clear stalled transfers.",
-    "The Lucent Player Statistics screen also opens in Arctic Zephyr Rounded, which now has the Lucent Player too (Skin settings > Video), and its badges follow AF3: OSD Flags Style there as well."
+    "The Glass Player Statistics screen also opens in Arctic Zephyr Rounded, which now has the Glass Player too (Skin settings > Video), and its badges follow AF3: OSD Flags Style there as well."
    ],
    "ar": [
     "أصبح البحث الشامل يبحث في مجلداتك أيضًا، على هذا الجهاز أو على الشبكة (SMB أو NFS). أضفها أو أعد تسميتها أو غيّر مسارها أو أزلها من «التخصيصات» ثم «البحث الشامل: مجلداتي».",
     "يعرض البحث الشامل كل المصادر أثناء البحث كما في Fen Light+: شريحة لكل إضافة، ثم شريحة لكل مزوّد أو موقع (Torrentio وComet وEasynews...) مع عدد المصادر التي وجدها، والوقت المنقضي بجانبها.",
-    "تعرض Red Light وPOV بمظهر Lucent كل المزوّدين أثناء البحث كما في Fen Light+: شريحة لكل مزوّد مع عدد المصادر التي وجدها، والوقت المنقضي من مهلة البحث.",
-    "أصبح قسم التبديلات باسم «التخصيصات»، وجُمعت التعديلات المتشابهة في مجموعات (تغييرات AF3، لوسنت، التبويبات، الخطوط والأمواج)، وصارت قوائم الصور شبكات، وزر «تم» في أعلى قوائم التبديل.",
-    "نمط شارات AF3: أنماط جديدة من FR-Badges، وأضيف إلى صف شارات مشغّل لوسنت عمق الألوان ونواة DTS والحاوية وتعدد الصوت.",
-    "أصبح مظهر لوسنت يتبع لون تركيز الواجهة افتراضيًا، في القوائم وفي المشغّل.",
+    "تعرض Red Light وPOV بالمظهر الزجاجي كل المزوّدين أثناء البحث كما في Fen Light+: شريحة لكل مزوّد مع عدد المصادر التي وجدها، والوقت المنقضي من مهلة البحث.",
+    "أصبح قسم التبديلات باسم «التخصيصات»، وجُمعت التعديلات المتشابهة في مجموعات (تغييرات AF3، الزجاجي، التبويبات، الخطوط والأمواج)، وصارت قوائم الصور شبكات، وزر «تم» في أعلى قوائم التبديل.",
+    "نمط شارات AF3: أنماط جديدة من FR-Badges، وأضيف إلى صف شارات المشغّل الزجاجي عمق الألوان ونواة DTS والحاوية وتعدد الصوت.",
+    "أصبح المظهر الزجاجي يتبع لون تركيز الواجهة افتراضيًا، في القوائم وفي المشغّل.",
     "قائمة القرص مع AllDebrid: رسائل واضحة عند امتلاء الحساب أو عدم توفر القرص مخزَّنًا، مع عرض لحذف عمليات التنزيل المتوقفة.",
-    "تُفتح شاشة إحصاءات مشغّل Lucent في سمة Arctic Zephyr Rounded أيضًا، إذ أصبح مشغّل Lucent جزءًا منها (إعدادات السمة ثم الفيديو)، وتتبع شاراته فيها كذلك إعداد «AF3: نمط شارات التشغيل»."
+    "تُفتح شاشة إحصاءات المشغّل الزجاجي في سمة Arctic Zephyr Rounded أيضًا، إذ أصبح المشغّل الزجاجي جزءًا منها (إعدادات السمة ثم الفيديو)، وتتبع شاراته فيها كذلك إعداد «AF3: نمط شارات التشغيل»."
    ]
   },
   {
@@ -969,14 +984,14 @@
     "A disc link that would not play opens again as a disc by itself. Java (BD-J) disc menus open on CoreELEC and LibreELEC; elsewhere those discs start on the main movie.",
     "A whole Blu-ray disc in a torrent from AllDebrid, TorBox or Premiumize: while its main movie plays, the Disc Menu button in the player opens the disc with its menus.",
     "An ISO badge marks disc images in Search All and in the stream windows.",
-    "New IMAX and Dolby Vision 2 badges in every badge style, in Search All, the stream windows and the AF3 Lucent Player.",
+    "New IMAX and Dolby Vision 2 badges in every badge style, in Search All, the stream windows and the AF3 Glass Player.",
     "Badges in the player and in Search All are now evenly spaced: every pill badge has the same width.",
-    "The AF3 Lucent Player shows the source badge (ISO, REMUX, Blu-ray, WEB...) again - for Search All picks even when the link has no release name.",
-    "New Toggles entry AF3: OSD Flags Style - pick the look of the codec, HDR, audio and source badges (FR-Badges sets, Lucent, Black & White, or Off). One choice changes the badges in the AF3 player, the Lucent Player, Search All and the stream windows.",
+    "The AF3 Glass Player shows the source badge (ISO, REMUX, Blu-ray, WEB...) again - for Search All picks even when the link has no release name.",
+    "New Toggles entry AF3: OSD Flags Style - pick the look of the codec, HDR, audio and source badges (FR-Badges sets, Glass, Black & White, or Off). One choice changes the badges in the AF3 player, the Glass Player, Search All and the stream windows.",
     "NewPipe for AF3 Auto Trailers installs by itself from repository.twilight0.",
     "Fixed: Kodi could close right after picking an option in Toggles.",
     "AB Tools is now free software under the GNU GPL 3.0 (LICENSE.txt), with the licence of every part by others in THIRD-PARTY-NOTICES.txt.",
-    "The badge row in the AF3 Lucent Player is smaller and takes 20% less width.",
+    "The badge row in the AF3 Glass Player is smaller and takes 20% less width.",
     "Stream windows open straight on the full list: the \"Choose what to show\" screen no longer appears by itself (RIGHT still filters)."
    ],
    "ar": [
@@ -984,14 +999,14 @@
     "رابط القرص الذي يتعذّر تشغيله يُعاد فتحه كقرص تلقائيًا. تُفتح قوائم الأقراص المكتوبة بلغة Java (BD-J) على CoreELEC وLibreELEC، وفي غيرهما تبدأ هذه الأقراص بالفيلم الرئيسي.",
     "قرص Blu-ray كامل في تورنت من AllDebrid أو TorBox أو Premiumize: أثناء عرض فيلمه الرئيسي يفتح زر «قائمة القرص» في المشغّل القرصَ بقوائمه.",
     "شارة ISO تميّز صور الأقراص في «بحث الكل» وفي نوافذ المصادر.",
-    "شارتا IMAX وDolby Vision 2 جديدتان في كل أنماط الشارات، في «بحث الكل» ونوافذ المصادر ومشغّل Lucent في AF3.",
+    "شارتا IMAX وDolby Vision 2 جديدتان في كل أنماط الشارات، في «بحث الكل» ونوافذ المصادر والمشغّل الزجاجي في AF3.",
     "صارت المسافات بين الشارات متساوية في المشغّل وفي «بحث الكل»، فكل شارة بطاقية بالعرض نفسه.",
-    "يعرض مشغّل Lucent في AF3 شارة المصدر (ISO وREMUX وBlu-ray وWEB...) مجددًا، حتى لمصادر «بحث الكل» التي لا يحمل رابطها اسم الإصدار.",
-    "مفتاح جديد: AF3: نمط شارات الشاشة، لاختيار شكل شارات الترميز وHDR والصوت والمصدر (مجموعات FR-Badges، أو Lucent، أو الأبيض والأسود، أو إيقافها). اختيار واحد يغيّر الشارات في مشغّل AF3 ومشغّل Lucent وبحث الكل ونوافذ المصادر.",
+    "يعرض المشغّل الزجاجي في AF3 شارة المصدر (ISO وREMUX وBlu-ray وWEB...) مجددًا، حتى لمصادر «بحث الكل» التي لا يحمل رابطها اسم الإصدار.",
+    "مفتاح جديد: AF3: نمط شارات الشاشة، لاختيار شكل شارات الترميز وHDR والصوت والمصدر (مجموعات FR-Badges، أو الزجاجي، أو الأبيض والأسود، أو إيقافها). اختيار واحد يغيّر الشارات في مشغّل AF3 والمشغّل الزجاجي وبحث الكل ونوافذ المصادر.",
     "يُثبَّت NewPipe لإعلانات AF3 التلقائية من مستودع repository.twilight0 تلقائيًا.",
     "إصلاح: كان Kodi قد يُغلَق مباشرةً بعد اختيار أحد الخيارات في المفاتيح.",
     "أصبحت AB Tools برنامجًا حرًّا برخصة GNU GPL 3.0 ‏(LICENSE.txt)، مع ترخيص كل جزء من أعمال الآخرين في THIRD-PARTY-NOTICES.txt.",
-    "صار صف الشارات في مشغّل AF3 Lucent أصغر حجمًا، ويشغل عرضًا أقل بنسبة 20%.",
+    "صار صف الشارات في المشغّل الزجاجي في AF3 أصغر حجمًا، ويشغل عرضًا أقل بنسبة 20%.",
     "تُفتح نوافذ المصادر على القائمة كاملة مباشرة: لم تعد شاشة «اختر ما تريد عرضه» تظهر من تلقاء نفسها، ويبقى زر اليمين للتصفية."
    ]
   },
@@ -1000,9 +1015,9 @@
    "from": "4.8.56",
    "en": [
     "NewPipe: search, Trending, Live and Trailers show results again when pagination is off.",
-    "AF3 player: the name of the focused button shows under the buttons (Play, Pause, Next chapter, Audio, Subtitles...), as in the Lucent Player.",
-    "Lucent Look: white menu icons (Fen Light, Red Light, AB Tools nodes, AB Last Played) turn dark on the focused tile; add-on tiles keep their colours.",
-    "Lucent Look: no background behind the Home system stats.",
+    "AF3 player: the name of the focused button shows under the buttons (Play, Pause, Next chapter, Audio, Subtitles...), as in the Glass Player.",
+    "Glass Look: white menu icons (Fen Light, Red Light, AB Tools nodes, AB Last Played) turn dark on the focused tile; add-on tiles keep their colours.",
+    "Glass Look: no background behind the Home system stats.",
     "New switch in Toggles: AB Tools Glass Look (test) - white glass icons with no background and a see-through window, for AB Tools and AB Wizard.",
     "Black and white service logos (RD, AD, PM, TB, OC, EN, ED) in Search All and in the Fen Light, Red Light, POV and Umbrella stream windows.",
     "Fen Light, Red Light, POV and Umbrella: the Selected Stream details use the smaller text of Search All.",
@@ -1010,9 +1025,9 @@
    ],
    "ar": [
     "NewPipe: يعود البحث والرائج والبث المباشر والإعلانات إلى عرض النتائج عند إيقاف تقسيم الصفحات.",
-    "مشغّل AF3: يظهر اسم الزر المحدد تحت الأزرار (تشغيل، إيقاف مؤقت، الفصل التالي، الصوت، الترجمة...) كما في مشغّل Lucent.",
-    "مظهر Lucent: أيقونات القوائم البيضاء (Fen Light وRed Light وعُقد أدوات AB وAB Last Played) تصبح داكنة على البطاقة المحددة، وتحتفظ بطاقات الإضافات بألوانها.",
-    "مظهر Lucent: لا خلفية خلف إحصاءات النظام في الرئيسية.",
+    "مشغّل AF3: يظهر اسم الزر المحدد تحت الأزرار (تشغيل، إيقاف مؤقت، الفصل التالي، الصوت، الترجمة...) كما في المشغّل الزجاجي.",
+    "المظهر الزجاجي: أيقونات القوائم البيضاء (Fen Light وRed Light وعُقد أدوات AB وAB Last Played) تصبح داكنة على البطاقة المحددة، وتحتفظ بطاقات الإضافات بألوانها.",
+    "المظهر الزجاجي: لا خلفية خلف إحصاءات النظام في الرئيسية.",
     "مفتاح جديد في المفاتيح: المظهر الزجاجي لأدوات AB (تجريبي) - أيقونات زجاجية بيضاء بلا خلفية ونافذة شفافة، لأدوات AB ومعالج AB.",
     "شعارات خدمات بالأبيض والأسود (RD وAD وPM وTB وOC وEN وED) في البحث الشامل وفي نوافذ المصادر لـ Fen Light وRed Light وPOV وUmbrella.",
     "Fen Light وRed Light وPOV وUmbrella: تفاصيل المصدر المحدد بالنص الأصغر نفسه في البحث الشامل.",
@@ -1023,30 +1038,30 @@
    "v": "4.8.55",
    "from": "4.8.55",
    "en": [
-    "Lucent Look: TinyPPI's panels (codec box, speaker layout, Player Process Info) are glass."
+    "Glass Look: TinyPPI's panels (codec box, speaker layout, Player Process Info) are glass."
    ],
    "ar": [
-    "مظهر Lucent: لوحات TinyPPI (صندوق الترميز ومخطط السماعات ومعلومات المشغّل) أصبحت زجاجية."
+    "المظهر الزجاجي: لوحات TinyPPI (صندوق الترميز ومخطط السماعات ومعلومات المشغّل) أصبحت زجاجية."
    ]
   },
   {
    "v": "4.8.54",
    "from": "4.8.54",
    "en": [
-    "Lucent Look: the info pills (4K, Dolby Vision, 5.1...) and the Spotlight Play / More Information buttons are see-through glass with white text and icons."
+    "Glass Look: the info pills (4K, Dolby Vision, 5.1...) and the Spotlight Play / More Information buttons are see-through glass with white text and icons."
    ],
    "ar": [
-    "مظهر Lucent: شارات المعلومات (4K وDolby Vision و5.1...) وزرّا التشغيل والمزيد من المعلومات في Spotlight أصبحت زجاجية شفافة بنص وأيقونات بيضاء."
+    "المظهر الزجاجي: شارات المعلومات (4K وDolby Vision و5.1...) وزرّا التشغيل والمزيد من المعلومات في Spotlight أصبحت زجاجية شفافة بنص وأيقونات بيضاء."
    ]
   },
   {
    "v": "4.8.53",
    "from": "4.8.52",
    "en": [
-    "Lucent Look: dialogs and the Options panel are see-through glass. Toggles > AF3: Lucent Look > Glass transparency: 30%, 50%, 70% (default) or 90% solid."
+    "Glass Look: dialogs and the Options panel are see-through glass. Toggles > AF3: Glass Look > Glass transparency: 30%, 50%, 70% (default) or 90% solid."
    ],
    "ar": [
-    "مظهر Lucent: النوافذ الحوارية ولوحة الخيارات زجاجية شفافة. المفاتيح > AF3: مظهر Lucent > شفافية الزجاج: 30٪ أو 50٪ أو 70٪ (الافتراضي) أو 90٪ معتم."
+    "المظهر الزجاجي: النوافذ الحوارية ولوحة الخيارات زجاجية شفافة. المفاتيح > AF3: المظهر الزجاجي > شفافية الزجاج: 30٪ أو 50٪ أو 70٪ (الافتراضي) أو 90٪ معتم."
    ]
   },
   {
@@ -1054,11 +1069,11 @@
    "from": "4.8.51",
    "en": [
     "Fen Light, Red Light, POV and Umbrella: the stream window shows the Selected Stream details under the plot - resolution, size, bitrate, video, HDR, audio, channels, release, service and languages.",
-    "Lucent Look: the menu is Off / Lucent Glass / Lucent Glass AMOLED with the focus-colour switch; the extra colour schemes are gone."
+    "Glass Look: the menu is Off / Glass / Glass AMOLED with the focus-colour switch; the extra colour schemes are gone."
    ],
    "ar": [
     "Fen Light وRed Light وPOV وUmbrella: نافذة المصادر تعرض تفاصيل المصدر المحدد تحت القصة - الدقة والحجم ومعدل البت والفيديو وHDR والصوت والقنوات والإصدار والخدمة واللغات.",
-    "مظهر Lucent: القائمة إيقاف / Lucent Glass / Lucent Glass AMOLED مع مفتاح لون التحديد، وأُزيلت أنظمة الألوان الإضافية."
+    "المظهر الزجاجي: القائمة إيقاف / زجاجي / زجاجي AMOLED مع مفتاح لون التحديد، وأُزيلت أنظمة الألوان الإضافية."
    ]
   }
  ]
