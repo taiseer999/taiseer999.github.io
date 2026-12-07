@@ -85,7 +85,8 @@ GROUPS = {
                                    ('seek_preview', 30024)]),                    # every player
     # 4.12.113: the home-screen setups (widgets layout, my lists, streaming
     # services) moved here from Setup & Install, beside the tabs
-    'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('trakt_hubs', 30660),
+    'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('af3_hubside', 32621),   # 4.12.168
+                                   ('trakt_hubs', 30660),
                                    ('streaming_rows', 32488), ('korean_toggle', 32487), ('arabic_hub', 32539),
                                    ('youtube_tab', 32475),
                                    ('dexhub_tab', 32476), ('dexhub_dexworld', 32414),
@@ -133,6 +134,7 @@ ICON_FILES = {
     'af3_lucentplayer': 'resources/icons/af3_lucentplayer.png',
     'lucent_from_af3': 'resources/icons/lucent_from_af3.png',
     'af3_plotsize':   'resources/icons/af3_plotsize.png',
+    'af3_hubside':    'resources/icons/af3_hubside.png',      # 4.12.168
     'af3_discmenu':   'resources/icons/af3_discmenu.png',
     'af3_defaultosd': 'resources/icons/af3_lucentplayer.png',
     'mr_colours':     'resources/icons/af3_lucentplayer.png',
@@ -209,6 +211,7 @@ DESC = {
     'grp_sources': 32472, 'af3_newlook': 32495,
     'mr_colours': 32644, 'mr_ratings': 32645, 'mr_logo': 32646,
     'af3_hubcodecs': 32655,
+    'af3_hubside': 32620,
 }
 
 # 4.12.165: which players an entry of the Player page acts on - a line put
@@ -334,6 +337,9 @@ def mode_label2(mode):
         if mode == 'lucent_theme':
             from resources.lib import lucent_toggle
             return lucent_toggle.summary()
+        if mode == 'af3_hubside':                   # 4.12.168
+            from resources.lib import af3_hubside
+            return af3_hubside.mode_label()
         if mode == 'af3_plotsize':
             from resources.lib import af3_plotsize
             return af3_plotsize.mode_label()

@@ -8509,6 +8509,25 @@ def _apply_set(group=None, addon_ids=None):
             else:
                 failed += 1
 
+    # 4.12.168: AF3 Hub Positions (Home screen > Hub Positions) - lists in
+    # home_hubs.xml + the hub include sites of Includes_Home.xml
+    if not addon_ids or 'skin.arctic.fuse.3' in _scope:
+        try:
+            from resources.lib import af3_hubside
+            ok, msg, wrote = af3_hubside.reconcile(_resolve_addon_dir('skin.arctic.fuse.3'))
+        except Exception as e:
+            ok, msg, wrote = False, '[hub positions] %s' % e, False
+        _log(msg)
+        results.append((ok, msg))
+        if ok:
+            succeeded += 1
+        else:
+            failed += 1
+        if wrote:
+            changed += 1
+            if _is_active_skin('skin.arctic.fuse.3'):
+                _mark_skin_reload()
+
     # 4.7.41: AF3 plot text size (Toggles > AF3: Plot Text Size) on the
     # Vertical Plot call sites the loop above wrote (or a skin update reset)
     if not addon_ids or 'skin.arctic.fuse.3' in _scope:

@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.168",
+   "en": [
+    "Hub Positions (Customizations > Home screen): choose how many hubs of the Arctic Fuse 3 top menu sit on the left beside Home and how many on the right beside Power - from all on the left to all on the right. They are counted in hub order, so to pick which hubs move, change their order in the Arctic Fuse 3 hub editor. The choice stays after Arctic Fuse 3 updates."
+   ],
+   "ar": [
+    "مواضع الأقسام (التخصيصات > الشاشة الرئيسية): اختر عدد أقسام القائمة العلوية في Arctic Fuse 3 التي تكون على اليسار بجانب الرئيسية، وعدد ما يكون على اليمين بجانب زر التشغيل، من «كلها على اليسار» إلى «كلها على اليمين». يُحسب العدد بترتيب الأقسام، فلاختيار الأقسام التي تنتقل غيّر ترتيبها في محرّر الأقسام في Arctic Fuse 3. ويبقى الاختيار بعد تحديثات Arctic Fuse 3."
+   ]
+  },
+  {
    "v": "4.12.167",
    "en": [
     "Names: the Lucent look and player are now called Glass (Glass Look, Glass Player), and the Moonrise player is now the Light Player.",

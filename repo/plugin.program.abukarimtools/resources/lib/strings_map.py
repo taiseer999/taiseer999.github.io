@@ -64,6 +64,7 @@ ID ranges:
   32611-32614  Arabic Section opens ArabLite (4.12.152)
   32640-32653  Player page: options per player style (4.12.165)
   32654-32655  Codec badges on Home / hubs (4.12.166)
+  32620-32628  AF3 Hub Positions (4.12.168)
 """
 
 STRINGS = {
@@ -1383,6 +1384,16 @@ STRINGS = {
     32651: ("Arctic Fuse 3 and Glass players, Search All and the add-ons' source windows.", 'لمشغّلَي Arctic Fuse 3 والزجاجي، ولنافذة البحث في كل الإضافات ونوافذ مصادر الإضافات.'),
     32652: ('Pick the player first; the rows under it are that player\'s own options, then the options every player shares.', 'اختر المشغّل أولًا؛ تظهر تحته خيارات هذا المشغّل وحده، ثم الخيارات المشتركة بين كل المشغّلات.'),
     32653: ('Every player; the lists behind the player buttons in Arctic Fuse 3 and the Glass Player only.', 'لكل المشغّلات؛ أما خلفية قوائم أزرار المشغّل ففي Arctic Fuse 3 والمشغّل الزجاجي فقط.'),
+    # ---- 4.12.168: AF3 Hub Positions ----
+    32620: ('Which hubs of the Arctic Fuse 3 top menu sit on the left beside Home, and which on the right beside Power. Counted in hub order: to choose which hubs move, change their order in the hub editor of Arctic Fuse 3.', 'أيّ أقسام القائمة العلوية في Arctic Fuse 3 تكون على اليسار بجانب الرئيسية، وأيّها على اليمين بجانب زر التشغيل. يُحسب العدد بترتيب الأقسام، فلاختيار الأقسام التي تنتقل غيّر ترتيبها في محرّر الأقسام في Arctic Fuse 3.'),
+    32621: ('Hub Positions', 'مواضع الأقسام'),
+    32622: ('All hubs on the left', 'كل الأقسام على اليسار'),
+    32623: ('All hubs on the right', 'كل الأقسام على اليمين'),
+    32624: ('First %d on the left, the rest on the right', 'أول %d على اليسار والباقي على اليمين'),
+    32625: ('(Arctic Fuse 3 default)', '(افتراضي Arctic Fuse 3)'),
+    32626: ('Arranging the hubs - the skin reloads in a moment', 'يجري ترتيب الأقسام، وسيُعاد تحميل الواجهة بعد لحظات'),
+    32627: ('Switch to Arctic Fuse 3 first, then choose the hub positions again.', 'انتقل إلى Arctic Fuse 3 أولًا، ثم اختر مواضع الأقسام مرة أخرى.'),
+    32628: ('Arctic Fuse 3 has not rebuilt its menu yet. Open the Home screen once, then choose the hub positions again.', 'لم يُعِد Arctic Fuse 3 بناء قائمته بعد. افتح الشاشة الرئيسية مرة واحدة، ثم اختر مواضع الأقسام مرة أخرى.'),
     32654: ('Codec badges on Home', 'شارات الترميز في الصفحات الرئيسية'),
     32655: ('The row of picture and sound badges (1080p, AVC, AAC ...) at the foot of Home and the hubs. Off: they show in the player only.', 'صف شارات الصورة والصوت (1080p وAVC وAAC ...) أسفل الصفحة الرئيسية والأقسام. عند الإيقاف تظهر في المشغّل فقط.'),
     32580: ('Player Style', 'نمط المشغّل'),

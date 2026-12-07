@@ -4424,6 +4424,42 @@ msgctxt "#32619"
 msgid "One calm panel: poster, plot, ratings and the colours of the film."
 msgstr "لوحة واحدة هادئة: الملصق والوصف والتقييمات وألوان الفيلم."
 
+msgctxt "#32620"
+msgid "Which hubs of the Arctic Fuse 3 top menu sit on the left beside Home, and which on the right beside Power. Counted in hub order: to choose which hubs move, change their order in the hub editor of Arctic Fuse 3."
+msgstr "أيّ أقسام القائمة العلوية في Arctic Fuse 3 تكون على اليسار بجانب الرئيسية، وأيّها على اليمين بجانب زر التشغيل. يُحسب العدد بترتيب الأقسام، فلاختيار الأقسام التي تنتقل غيّر ترتيبها في محرّر الأقسام في Arctic Fuse 3."
+
+msgctxt "#32621"
+msgid "Hub Positions"
+msgstr "مواضع الأقسام"
+
+msgctxt "#32622"
+msgid "All hubs on the left"
+msgstr "كل الأقسام على اليسار"
+
+msgctxt "#32623"
+msgid "All hubs on the right"
+msgstr "كل الأقسام على اليمين"
+
+msgctxt "#32624"
+msgid "First %d on the left, the rest on the right"
+msgstr "أول %d على اليسار والباقي على اليمين"
+
+msgctxt "#32625"
+msgid "(Arctic Fuse 3 default)"
+msgstr "(افتراضي Arctic Fuse 3)"
+
+msgctxt "#32626"
+msgid "Arranging the hubs - the skin reloads in a moment"
+msgstr "يجري ترتيب الأقسام، وسيُعاد تحميل الواجهة بعد لحظات"
+
+msgctxt "#32627"
+msgid "Switch to Arctic Fuse 3 first, then choose the hub positions again."
+msgstr "انتقل إلى Arctic Fuse 3 أولًا، ثم اختر مواضع الأقسام مرة أخرى."
+
+msgctxt "#32628"
+msgid "Arctic Fuse 3 has not rebuilt its menu yet. Open the Home screen once, then choose the hub positions again."
+msgstr "لم يُعِد Arctic Fuse 3 بناء قائمته بعد. افتح الشاشة الرئيسية مرة واحدة، ثم اختر مواضع الأقسام مرة أخرى."
+
 msgctxt "#32640"
 msgid "Light Player: Colours"
 msgstr "المشغّل الخفيف: الألوان"

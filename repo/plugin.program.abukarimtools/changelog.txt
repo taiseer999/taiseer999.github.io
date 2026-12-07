@@ -1,3 +1,19 @@
+v4.12.168  (2026-12-07)
+- New: Customizations > Home screen > Hub Positions (af3_hubside.py,
+  strings 32620-32628, icon af3_hubside.png). Picks how many hubs of the
+  AF3 top menu sit on the left (beside Home) - All left, 7 ... 1, All right;
+  4 is AF3's own split. reconcile() (end of every patch pass, and the
+  entry) adds lists abkl1-7 / abkr1-7 to
+  shortcuts/generator/data/base/home_hubs.xml, runs AF3's template build
+  when the chosen includes are not generated yet (AF3 active only), then
+  points the four hub include sites of Includes_Home.xml (icon row and
+  submenu row, left and right) at them; an empty side keeps its include
+  disabled (condition="false"). The right icon row is widened to 900 px
+  when it holds more than 4 hubs. A site whose include is not generated
+  yet stays on AF3's split - never a missing include. Choice in
+  addon_data/af3_hubside.json. Counted in hub order: the hub editor
+  decides which hubs move.
+
 v4.12.167  (2026-12-07)
 - Names: Lucent is now "Glass" (Glass Look, Glass Player, Glass colours,
   Glass badges, the Glass skin's menu) and the Moonrise player is now the
