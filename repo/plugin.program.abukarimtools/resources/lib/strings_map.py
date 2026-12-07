@@ -1322,8 +1322,8 @@ STRINGS = {
     32493: ('When the stream you pick does not play, Search All tries the next one by itself - in the filtered list when a tab or filter is on, otherwise in All - up to 5 streams, then shows the results again.', 'إذا لم تعمل الوصلة المختارة جرّب البحث الشامل الوصلة التالية تلقائياً - في القائمة المفلترة إن كان هناك تبويب أو فلتر، وإلا في قائمة الكل - حتى 5 وصلات، ثم تعود النتائج.'),
     # 4.12.121: AF3 New Look (af3_newlook.py)
     32494: ('New Look', 'المظهر الجديد'),
-    32495: ('The new Arctic Fuse 3 look: landscape section icons, the TMDb Helper nodes and the home menus and widgets, then a skin reload. Your current files are backed up first and can be restored.', 'المظهر الجديد لـ Arctic Fuse 3: أيقونات أقسام أفقية، وعُقد TMDb Helper، وقوائم الصفحة الرئيسية وودجاتها، ثم إعادة تحميل الواجهة. تُحفظ ملفاتك الحالية أولاً ويمكن استعادتها.'),
-    32496: ('This replaces the Arctic Fuse 3 section icons, the TMDb Helper nodes and the home menus and widgets with the New Look, then reloads the skin.[CR]Your current files are backed up first. Continue?', 'سيستبدل هذا أيقونات أقسام Arctic Fuse 3 وعُقد TMDb Helper وقوائم الصفحة الرئيسية وودجاتها بالمظهر الجديد، ثم يعيد تحميل الواجهة.[CR]تُحفظ ملفاتك الحالية أولاً. هل تريد المتابعة؟'),
+    32495: ('The new Arctic Fuse 3 look: landscape section icons, the TMDb Helper nodes, the hubs in their order with their settings and the home menus and widgets, then a skin reload. Your current files are backed up first and can be restored.', 'المظهر الجديد لـ Arctic Fuse 3: أيقونات أقسام أفقية، وعُقد TMDb Helper، والأقسام بترتيبها وإعداداتها، وقوائم الصفحة الرئيسية وودجاتها، ثم إعادة تحميل الواجهة. تُحفظ ملفاتك الحالية أولًا ويمكن استعادتها.'),
+    32496: ('This replaces the Arctic Fuse 3 section icons, the TMDb Helper nodes, the hubs and their settings and the home menus and widgets with the New Look, then reloads the skin.[CR]Your current files are backed up first. Continue?', 'سيستبدل هذا أيقونات أقسام Arctic Fuse 3 وعُقد TMDb Helper والأقسام وإعداداتها وقوائم الصفحة الرئيسية وودجاتها بالمظهر الجديد، ثم يعيد تحميل الواجهة.[CR]تُحفظ ملفاتك الحالية أولًا. هل تريد المتابعة؟'),
     32497: ('Apply the New Look', 'تطبيق المظهر الجديد'),
     32498: ('Restore the previous look', 'استعادة المظهر السابق'),
     32499: ('Arctic Fuse 3 is not installed.', 'واجهة Arctic Fuse 3 غير مثبّتة.'),
@@ -1335,7 +1335,7 @@ STRINGS = {
     32506: ('The New Look files were not found - nothing to copy.', 'لم يُعثر على ملفات المظهر الجديد - لا شيء لنسخه.'),
     32507: ('Your current files could not be backed up.[CR]Apply the New Look without a backup?', 'تعذّر حفظ ملفاتك الحالية.[CR]هل تريد تطبيق المظهر الجديد دون نسخة احتياطية؟'),
     32508: ('The previous look could not be restored.', 'تعذّرت استعادة المظهر السابق.'),
-    32509: ('Put back the icons, nodes and menus you had before the New Look?', 'هل تريد إرجاع الأيقونات والعُقد والقوائم التي كانت قبل المظهر الجديد؟'),
+    32509: ('Put back the icons, nodes, hub settings and menus you had before the New Look?', 'هل تريد إرجاع الأيقونات والعُقد وإعدادات الأقسام والقوائم التي كانت قبل المظهر الجديد؟'),
     # ---- 4.12.136: AF3 Moonrise Player (CE-Repo/skin.moonrise) - skin labels 32550-32577, Player Style 32580-32586 ----
     32550: ('Sleeping after this', 'سيتوقف بعده'),
     32551: ('Sleep after this', 'إيقاف بعده'),

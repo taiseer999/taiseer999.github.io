@@ -2,7 +2,7 @@
     {
         "label": "[COLOR FFFFA500][B]\u0627\u0644\u0623\u062d\u062f\u062b[/B][/COLOR]",
         "path": "plugin://plugin.video.aiostreams/?action=fel_list&mode=newest",
-        "icon": "image://%2fUsers%2ftaiseerashouri%2fLibrary%2fApplication%20Support%2fKodi%2faddons%2fplugin.video.aiostreams%2fresources%2fmedia%2ffel.png/",
+        "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.aiostreams%2fresources%2fmedia%2ffel.png/",
         "target": "videos",
         "guid": "guid-65582629",
         "widget_style": "Landscape"
@@ -10,7 +10,7 @@
     {
         "label": "[COLOR FFFFA500][B]\u0627\u0644\u0623\u0639\u0644\u0649 \u062a\u0642\u064a\u064a\u0645\u064b\u0627[/B][/COLOR]",
         "path": "plugin://plugin.video.aiostreams/?action=fel_list&mode=top_rated",
-        "icon": "image://%2fUsers%2ftaiseerashouri%2fLibrary%2fApplication%20Support%2fKodi%2faddons%2fplugin.video.aiostreams%2fresources%2fmedia%2ffel.png/",
+        "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.aiostreams%2fresources%2fmedia%2ffel.png/",
         "target": "videos",
         "guid": "guid-c1f18172",
         "widget_style": "Landscape"
@@ -18,7 +18,7 @@
     {
         "label": "\u062d\u0633\u0628 \u0627\u0644\u0639\u0642\u062f",
         "path": "plugin://plugin.video.aiostreams/?action=fel_decades",
-        "icon": "image://%2fUsers%2ftaiseerashouri%2fLibrary%2fApplication%20Support%2fKodi%2faddons%2fplugin.video.aiostreams%2fresources%2fmedia%2fseason.png/",
+        "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.aiostreams%2fresources%2fmedia%2fseason.png/",
         "target": "videos",
         "guid": "guid-0f6e18ce",
         "widget_style": "Square"
@@ -34,7 +34,7 @@
     {
         "label": "\u062d\u0633\u0628 \u0627\u0644\u0646\u0648\u0639",
         "path": "plugin://plugin.video.aiostreams/?action=fel_genres",
-        "icon": "image://%2fUsers%2ftaiseerashouri%2fLibrary%2fApplication%20Support%2fKodi%2faddons%2fplugin.video.aiostreams%2fresources%2fmedia%2fgenres.png/",
+        "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.aiostreams%2fresources%2fmedia%2fgenres.png/",
         "target": "videos",
         "guid": "guid-ba1c5739",
         "widget_style": "Square"

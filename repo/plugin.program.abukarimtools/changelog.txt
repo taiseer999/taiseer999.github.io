@@ -1,3 +1,19 @@
+v4.12.170  (2026-12-07)
+- New Look (af3_newlook): shipped AF3 menus refreshed from the reference box
+  (script.skinvariables addon_data, 2026-12-07): skinvariables-shortcut-
+  hubs.json in the new order (Movies, TV, Korean, Arabic Section 1109,
+  Dex Hub 1976, Custom 1104, Next Aired / Live TV off, YouTube 1975,
+  Add-ons 1108) and 1109widgets.json empty (the Arabic Section opens
+  ArabLite). The other 17 node files were already the same.
+- New: resources/af3_newlook/skin_settings.json - the 96 homeswitcher.*
+  skin settings of the reference box (hub type / mode / name / icon /
+  spotlight / shortcut, home and search layout). Set with Skin.SetString
+  (quoted) / SetBool / Reset while AF3 is the active skin; the previous
+  values go to af3_newlook.json (skin_prev) and Restore puts them back.
+  Image paths of the reference Mac (also in the 1101/1102/1104 widget
+  icons shipped before) are special://home/addons paths now. Strings
+  32495, 32496, 32509 reworded.
+
 v4.12.169  (2026-12-07)
 - Hub Positions fix (kodi.log 16:53:37 "[hub positions] home_hubs.xml not
   in the expected form - skipping"): addon_tabs.py adds menu positions 8/9

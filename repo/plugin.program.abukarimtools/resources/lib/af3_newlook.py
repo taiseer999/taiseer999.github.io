@@ -18,6 +18,15 @@ about to be overwritten (and the list of files that did not exist before) is
 zipped first to addon_data/plugin.program.abukarimtools/af3_newlook_backup/
 (3 kept), so "Restore previous look" puts the box back exactly.
 
+4.12.170 - the hub setup goes with the menus: resources/af3_newlook/
+skin_settings.json holds the homeswitcher.* skin settings of the reference
+box (hub type / mode / name / icon / spotlight / shortcut, home and search
+layout). They are set with Skin.SetString / SetBool / Reset while AF3 is the
+active skin (Kodi keeps the active skin's settings in memory, a file edit
+would be written over); their previous values are kept in af3_newlook.json
+and "Restore previous look" sets them back. Image paths from the reference
+box are special://home/addons paths, never a machine's own folders.
+
 The icon pack is installed (AF3's repository, else Kodi's installer) when it
 is not on the box yet. After copying: cached textures of the copied icons are
 dropped, the AF3 menus are rebuilt (skin_rebuild - node files are not part of
@@ -319,13 +328,81 @@ def _refresh(icon_rels):
     return True
 
 
-def _save_state(applied):
+def _load_state():
     try:
+        with open(STATE_FILE, 'r', encoding='utf-8') as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_state(applied, **extra):
+    try:
+        d = _load_state()
+        d.update({'applied': applied, 'time': int(time.time())})
+        d.update(extra)
         os.makedirs(PROFILE, exist_ok=True)
         with open(STATE_FILE, 'w', encoding='utf-8') as f:
-            json.dump({'applied': applied, 'time': int(time.time())}, f)
+            json.dump(d, f, ensure_ascii=False)
     except Exception:
         pass
+
+
+# ---------------------------------------------------------------------------
+# skin settings (4.12.170)
+# ---------------------------------------------------------------------------
+
+def _skin_settings():
+    path = os.path.join(_addon_path(), 'resources', 'af3_newlook', 'skin_settings.json')
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        return [(i, t, v) for i, t, v in data if i and t in ('bool', 'string')]
+    except Exception as e:
+        _log('skin settings not read: %s' % e, xbmc.LOGWARNING)
+        return []
+
+
+def _quote(v):
+    return '"%s"' % str(v).replace('\\', '\\\\').replace('"', '\\"')
+
+
+def _set_skin(sid, typ, val):
+    if typ == 'bool':
+        xbmc.executebuiltin('Skin.SetBool(%s)' % sid if val else 'Skin.Reset(%s)' % sid)
+    elif val in (None, ''):
+        xbmc.executebuiltin('Skin.Reset(%s)' % sid)
+    else:
+        xbmc.executebuiltin('Skin.SetString(%s,%s)' % (sid, _quote(val)))
+
+
+def _apply_skin_settings():
+    """Set the reference hub settings on the active AF3; returns the previous
+    values ([id, type, value]) or None when AF3 is not the active skin."""
+    items = _skin_settings()
+    if not items:
+        return []
+    if xbmc.getSkinDir() != AF3_ID:
+        _log('AF3 is not the active skin - hub settings skipped', xbmc.LOGWARNING)
+        return None
+    prev = []
+    for sid, typ, val in items:
+        if typ == 'bool':
+            prev.append([sid, typ, bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % sid))])
+        else:
+            prev.append([sid, typ, xbmc.getInfoLabel('Skin.String(%s)' % sid)])
+        _set_skin(sid, typ, val)
+    _log('hub settings: %d set' % len(items))
+    return prev
+
+
+def _restore_skin_settings(prev):
+    if not prev or xbmc.getSkinDir() != AF3_ID:
+        return 0
+    for sid, typ, val in prev:
+        _set_skin(sid, typ, val)
+    return len(prev)
 
 
 def is_applied():
@@ -369,6 +446,9 @@ def apply(silent=False):
         if not silent and not dlg.yesno(title, T(32507)):
             return False
     counts = {k: _copy(v) for k, v in plan.items()}
+    prev = _apply_skin_settings()                 # 4.12.170
+    if prev:
+        _save_state(True, skin_prev=prev)
     _log('applied: icons %d/%d, tmdbh nodes %d/%d, af3 menus %d/%d' % (
         counts['icons'], len(plan['icons']), counts['tmdbh'], len(plan['tmdbh']),
         counts['menus'], len(plan['menus'])))
@@ -396,7 +476,8 @@ def restore():
         os.remove(bks[-1])                  # the next restore goes one further back
     except OSError:
         pass
-    _save_state(False)
+    _restore_skin_settings(_load_state().get('skin_prev'))   # 4.12.170
+    _save_state(False, skin_prev=None)
     _log('restored %d file(s) from %s' % (n, os.path.basename(bks[-1])))
     xbmcgui.Dialog().notification(title, T(32503) % n, xbmcgui.NOTIFICATION_INFO, 4000)
     af3 = _af3_dir()

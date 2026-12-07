@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.170",
+   "en": [
+    "New Look: updated to the current Piers setup - the hubs in the new order (Arabic Section and Dex Hub beside the first hubs, Add-ons last), the Arabic Section without its old widget rows, and the hubs' own settings (type, layout, names, icons, spotlight) set with the menus. \"Restore the previous look\" also puts those settings back."
+   ],
+   "ar": [
+    "المظهر الجديد: حُدّث إلى إعداد Piers الحالي، أي الأقسام بالترتيب الجديد (القسم العربي وDex Hub بعد الأقسام الأولى، والإضافات في الآخر)، والقسم العربي دون صفوف الودجات القديمة، وإعدادات الأقسام نفسها (النوع والتخطيط والأسماء والأيقونات والواجهة البارزة) تُطبَّق مع القوائم. ويعيد خيار «استعادة المظهر السابق» هذه الإعدادات أيضًا."
+   ]
+  },
+  {
    "v": "4.12.169",
    "en": [
     "Hub Positions: now works when the YouTube or Dex Hub tab is on (it did nothing there), and you pick the last hub of the left side by its name. Arctic Fuse 3 rebuilds its menu and reloads by itself within a minute."

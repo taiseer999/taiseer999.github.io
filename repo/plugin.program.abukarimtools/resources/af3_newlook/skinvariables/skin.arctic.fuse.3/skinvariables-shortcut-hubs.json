@@ -30,6 +30,26 @@
         "guid": "guid-4bd371ab"
     },
     {
+        "label": "\u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0639\u0631\u0628\u064a",
+        "icon": "special://skin/extras/icons/world.png",
+        "path": "",
+        "target": "",
+        "window": "1109",
+        "slot": "09",
+        "disabled": "",
+        "guid": "guid-cce76171"
+    },
+    {
+        "label": "Dex Hub",
+        "icon": "special://home/addons/plugin.video.dexhub/resources/media/af3/dexhub_section.png",
+        "path": "RunPlugin(plugin://plugin.video.dexhub/?action=home_ui)",
+        "target": "",
+        "window": "1976",
+        "slot": "76",
+        "disabled": "",
+        "guid": "guid-df5e0bc2"
+    },
+    {
         "label": "\u0645\u062e\u0635\u0635",
         "icon": "special://skin/extras/icons/fel7.png",
         "path": "plugin://plugin.video.aiostreams",
@@ -60,14 +80,14 @@
         "guid": "guid-4bf6c8f2"
     },
     {
-        "label": "القسم العربي",
-        "icon": "special://skin/extras/icons/world.png",
-        "path": "",
+        "label": "\u064a\u0648\u062a\u064a\u0648\u0628",
+        "icon": "special://skin/extras/icons/youtube.png",
+        "path": "RunScript(plugin.video.youtube)",
         "target": "",
-        "window": "1109",
-        "slot": "09",
+        "window": "1975",
+        "slot": "75",
         "disabled": "",
-        "guid": "guid-cce76171"
+        "guid": "guid-198cf0a4"
     },
     {
         "label": "\u0627\u0644\u0625\u0636\u0627\u0641\u0627\u062a",
@@ -78,25 +98,5 @@
         "slot": "08",
         "disabled": "",
         "guid": "guid-ac647ea7"
-    },
-    {
-        "label": "\u064a\u0648\u062a\u064a\u0648\u0628",
-        "icon": "special://skin/extras/icons/youtube.png",
-        "path": "RunScript(plugin.video.youtube)",
-        "target": "",
-        "window": "1975",
-        "slot": "75",
-        "disabled": "",
-        "guid": "guid-2cf510ad"
-    },
-    {
-        "label": "Dex Hub",
-        "icon": "special://home/addons/plugin.video.dexhub/resources/media/af3/dexhub_section.png",
-        "path": "RunPlugin(plugin://plugin.video.dexhub/?action=home_ui)",
-        "target": "",
-        "window": "1976",
-        "slot": "76",
-        "disabled": "",
-        "guid": "guid-8c7280cc"
     }
 ]

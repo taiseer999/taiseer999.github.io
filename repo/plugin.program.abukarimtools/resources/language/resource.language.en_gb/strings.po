@@ -4081,11 +4081,11 @@ msgid "New Look"
 msgstr ""
 
 msgctxt "#32495"
-msgid "The new Arctic Fuse 3 look: landscape section icons, the TMDb Helper nodes and the home menus and widgets, then a skin reload. Your current files are backed up first and can be restored."
+msgid "The new Arctic Fuse 3 look: landscape section icons, the TMDb Helper nodes, the hubs in their order with their settings and the home menus and widgets, then a skin reload. Your current files are backed up first and can be restored."
 msgstr ""
 
 msgctxt "#32496"
-msgid "This replaces the Arctic Fuse 3 section icons, the TMDb Helper nodes and the home menus and widgets with the New Look, then reloads the skin.[CR]Your current files are backed up first. Continue?"
+msgid "This replaces the Arctic Fuse 3 section icons, the TMDb Helper nodes, the hubs and their settings and the home menus and widgets with the New Look, then reloads the skin.[CR]Your current files are backed up first. Continue?"
 msgstr ""
 
 msgctxt "#32497"
@@ -4133,7 +4133,7 @@ msgid "The previous look could not be restored."
 msgstr ""
 
 msgctxt "#32509"
-msgid "Put back the icons, nodes and menus you had before the New Look?"
+msgid "Put back the icons, nodes, hub settings and menus you had before the New Look?"
 msgstr ""
 
 msgctxt "#32539"

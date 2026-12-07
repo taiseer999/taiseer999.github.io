@@ -4081,12 +4081,12 @@ msgid "New Look"
 msgstr "المظهر الجديد"
 
 msgctxt "#32495"
-msgid "The new Arctic Fuse 3 look: landscape section icons, the TMDb Helper nodes and the home menus and widgets, then a skin reload. Your current files are backed up first and can be restored."
-msgstr "المظهر الجديد لـ Arctic Fuse 3: أيقونات أقسام أفقية، وعُقد TMDb Helper، وقوائم الصفحة الرئيسية وودجاتها، ثم إعادة تحميل الواجهة. تُحفظ ملفاتك الحالية أولاً ويمكن استعادتها."
+msgid "The new Arctic Fuse 3 look: landscape section icons, the TMDb Helper nodes, the hubs in their order with their settings and the home menus and widgets, then a skin reload. Your current files are backed up first and can be restored."
+msgstr "المظهر الجديد لـ Arctic Fuse 3: أيقونات أقسام أفقية، وعُقد TMDb Helper، والأقسام بترتيبها وإعداداتها، وقوائم الصفحة الرئيسية وودجاتها، ثم إعادة تحميل الواجهة. تُحفظ ملفاتك الحالية أولًا ويمكن استعادتها."
 
 msgctxt "#32496"
-msgid "This replaces the Arctic Fuse 3 section icons, the TMDb Helper nodes and the home menus and widgets with the New Look, then reloads the skin.[CR]Your current files are backed up first. Continue?"
-msgstr "سيستبدل هذا أيقونات أقسام Arctic Fuse 3 وعُقد TMDb Helper وقوائم الصفحة الرئيسية وودجاتها بالمظهر الجديد، ثم يعيد تحميل الواجهة.[CR]تُحفظ ملفاتك الحالية أولاً. هل تريد المتابعة؟"
+msgid "This replaces the Arctic Fuse 3 section icons, the TMDb Helper nodes, the hubs and their settings and the home menus and widgets with the New Look, then reloads the skin.[CR]Your current files are backed up first. Continue?"
+msgstr "سيستبدل هذا أيقونات أقسام Arctic Fuse 3 وعُقد TMDb Helper والأقسام وإعداداتها وقوائم الصفحة الرئيسية وودجاتها بالمظهر الجديد، ثم يعيد تحميل الواجهة.[CR]تُحفظ ملفاتك الحالية أولًا. هل تريد المتابعة؟"
 
 msgctxt "#32497"
 msgid "Apply the New Look"
@@ -4133,8 +4133,8 @@ msgid "The previous look could not be restored."
 msgstr "تعذّرت استعادة المظهر السابق."
 
 msgctxt "#32509"
-msgid "Put back the icons, nodes and menus you had before the New Look?"
-msgstr "هل تريد إرجاع الأيقونات والعُقد والقوائم التي كانت قبل المظهر الجديد؟"
+msgid "Put back the icons, nodes, hub settings and menus you had before the New Look?"
+msgstr "هل تريد إرجاع الأيقونات والعُقد وإعدادات الأقسام والقوائم التي كانت قبل المظهر الجديد؟"
 
 msgctxt "#32539"
 msgid "Arabic Section Tab"
