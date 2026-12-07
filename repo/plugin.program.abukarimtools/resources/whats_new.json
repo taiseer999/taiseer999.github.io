@@ -2,6 +2,26 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.166",
+   "en": [
+    "Home and the hubs no longer show the row of codec badges at the foot of the page; the player keeps them. Customizations > Home: \"Codec badges on Home\" brings them back.",
+    "Player page: Flags Style and Panel Background are listed for the Arctic Fuse 3 and Lucent players only."
+   ],
+   "ar": [
+    "لم تعد الصفحة الرئيسية والأقسام تعرض صف شارات الترميز أسفل الصفحة، وتبقى في المشغّل. ويعيدها خيار «شارات الترميز في الصفحات الرئيسية» في التخصيصات › الصفحة الرئيسية.",
+    "صفحة المشغّل: يظهر «نمط شارات التشغيل» و«خلفية لوحات المشغّل» لمشغّلَي Arctic Fuse 3 ولوسنت فقط."
+   ]
+  },
+  {
+   "v": "4.12.165",
+   "en": [
+    "Player page: pick the player style first; under it you see only that player's own options, then the options every player shares, each saying which players it works in."
+   ],
+   "ar": [
+    "صفحة المشغّل: اختر نمط المشغّل أولًا، فتظهر تحته خيارات هذا المشغّل وحده، ثم الخيارات المشتركة بين كل المشغّلات، ولكل خيار سطر يبيّن المشغّلات التي يعمل فيها."
+   ]
+  },
+  {
    "v": "4.12.164",
    "en": [
     "Search All: a film started from another list keeps its real title (no more YouTube video names)."

@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ArabLite home screen. Layout ported from BetterPOV's home.xml (GPL-3.0); driven by resources/lib/home.py. -->
+<window>
+	<defaultcontrol always="true">301</defaultcontrol>
+	<!-- BetterPOV: Kodi clears the window to this colour, so no full-screen black.png layer under the backdrop -->
+	<backgroundcolor>FF08080E</backgroundcolor>
+	<controls>
+		<control type="group">
+			<animation effect="fade" start="0" end="100" time="500">WindowOpen</animation>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height>
+	<texture background="true">$INFO[Window.Property(home.bg)]</texture><aspectratio>scale</aspectratio><fadetime>400</fadetime></control>
+		</control>
+		<!-- BetterPOV: hidden while one of POV's full-screen windows covers Home (Kodi still draws the window
+		     below a dialog). Only cheap layers: the backdrop and posters stay, as a hidden image frees its
+		     texture. The Hidden hold keeps them during the dialog's open animation. -->
+		<control type="group"><visible>!Window.IsVisible(extras.xml) + !Window.IsVisible(people.xml) + !Window.IsVisible(sources_results.xml) + !Window.IsVisible(progress_media.xml)</visible>
+			<animation effect="fade" start="100" end="100" time="250">Hidden</animation>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height>
+	<texture>bp_scrim.png</texture></control>
+			<control type="image"><left>80</left><top>44</top><width>360</width><height>56</height>
+	<texture>al_logo.png</texture><aspectratio align="left">keep</aspectratio></control>
+			<control type="label"><left>82</left><top>100</top><width>300</width><height>30</height>
+	<font>font10</font><textcolor>FFB9BBCC</textcolor><label>$INFO[Window.Property(home.version),v]</label></control>
+			<control type="button" id="101"><left>420</left><top>46</top><width>170</width><height>56</height>
+		<label>الرئيسية</label><font>font13</font><align>center</align><aligny>center</aligny>
+		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
+		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
+		<onleft>101</onleft><onright>102</onright><ondown>301</ondown></control>
+	<control type="image"><left>483</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),home)</visible></control><control type="button" id="102"><left>600</left><top>46</top><width>170</width><height>56</height>
+		<label>أفلام</label><font>font13</font><align>center</align><aligny>center</aligny>
+		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
+		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
+		<onleft>101</onleft><onright>103</onright><ondown>301</ondown></control>
+	<control type="image"><left>663</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),movies)</visible></control><control type="button" id="103"><left>780</left><top>46</top><width>170</width><height>56</height>
+		<label>مسلسلات</label><font>font13</font><align>center</align><aligny>center</aligny>
+		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
+		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
+		<onleft>102</onleft><onright>104</onright><ondown>301</ondown></control>
+	<control type="image"><left>843</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),series)</visible></control><control type="button" id="104"><left>960</left><top>46</top><width>170</width><height>56</height>
+		<label>بحث</label><font>font13</font><align>center</align><aligny>center</aligny>
+		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
+		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
+		<onleft>103</onleft><onright>105</onright><ondown>301</ondown></control>
+	<control type="image"><left>1023</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),search)</visible></control><control type="button" id="105"><left>1140</left><top>46</top><width>170</width><height>56</height>
+		<label>المصادر</label><font>font13</font><align>center</align><aligny>center</aligny>
+		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
+		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
+		<onleft>104</onleft><onright>106</onright><ondown>301</ondown></control>
+	<control type="image"><left>1203</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),more)</visible></control><control type="button" id="106"><left>1320</left><top>46</top><width>170</width><height>56</height>
+		<label>الإعدادات</label><font>font13</font><align>center</align><aligny>center</aligny>
+		<textcolor>FFB9BBCC</textcolor><focusedcolor>FF101018</focusedcolor>
+		<texturefocus colordiffuse="FFFFFFFF" border="28">bp_pill.png</texturefocus><texturenofocus />
+		<onleft>105</onleft><onright>106</onright><ondown>301</ondown></control>
+	<control type="image"><left>1383</left><top>108</top><width>44</width><height>6</height>
+	<texture>bp_underline.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>String.IsEqual(Window.Property(home.page),settings)</visible></control>
+			
+	<control type="group"><visible>Control.HasFocus(301)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="label"><left>80</left><top>170</top><width>1100</width><height>80</height>
+	<font>font60</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Container(301).ListItem.Property(title)][/B]</label><scroll>false</scroll><visible>![!String.IsEmpty(Container(301).ListItem.Property(clearlogo)) | [!String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(301).ListItem.Property(logo_key))]]</visible><animation effect="fade" start="100" end="0" time="250">Hidden</animation><animation effect="fade" start="0" end="100" time="200">Visible</animation></control>
+		<control type="grouplist"><left>82</left><top>262</top><width>1100</width><height>48</height>
+			<orientation>horizontal</orientation><itemgap>14</itemgap><usecontrolwidth>false</usecontrolwidth>
+			<!-- BetterPOV: Next Episodes cards: "S2 E5  ·  <episode title>" (they have no year, kind or ratings) -->
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Container(301).ListItem.Property(epline)]</label><visible>!String.IsEmpty(Container(301).ListItem.Property(epline))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>$INFO[Container(301).ListItem.Property(year)]</label><visible>!String.IsEmpty(Container(301).ListItem.Property(year))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>·  $INFO[Container(301).ListItem.Property(kind)]</label><visible>!String.IsEmpty(Container(301).ListItem.Property(kind))</visible></control>
+			<control type="group"><width>150</width><height>48</height><visible>!String.IsEmpty(Container(301).ListItem.Property(imdb))</visible>
+				<control type="image"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<font>font12</font><textcolor>FF111111</textcolor><label>[B]IMDb  $INFO[Container(301).ListItem.Property(imdb)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(301).ListItem.Property(rt)) + String.IsEqual(Container(301).ListItem.Property(rt_color),FFFA320A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFFA320A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(301).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(301).ListItem.Property(rt)) + String.IsEqual(Container(301).ListItem.Property(rt_color),FF5E9E3A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FF5E9E3A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(301).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		</control>
+		<!-- BetterPOV: a recommendation's reason ("Because you liked Arrival"; home.py caps it at 60 characters) on its own
+		     line: inside the line above it pushed the RT chip out of the 1100 px (seen on the TV). The plot moves down a
+		     line while it shows; the rows start below 560, so it still fits. -->
+		<control type="label"><left>82</left><top>316</top><width>1100</width><height>40</height>
+	<font>font13</font><textcolor>FF36E2F4</textcolor><label>$INFO[Container(301).ListItem.Property(reason)]</label><visible>!String.IsEmpty(Container(301).ListItem.Property(reason))</visible></control>
+		<control type="textbox"><left>82</left><top>330</top><width>960</width><height>124</height><visible>!!String.IsEmpty(Container(301).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(301).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+		<control type="textbox"><left>82</left><top>366</top><width>960</width><height>124</height><visible>!String.IsEmpty(Container(301).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(301).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+	</control>
+	<control type="group"><visible>Control.HasFocus(302)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="label"><left>80</left><top>170</top><width>1100</width><height>80</height>
+	<font>font60</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Container(302).ListItem.Property(title)][/B]</label><scroll>false</scroll><visible>![!String.IsEmpty(Container(302).ListItem.Property(clearlogo)) | [!String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(302).ListItem.Property(logo_key))]]</visible><animation effect="fade" start="100" end="0" time="250">Hidden</animation><animation effect="fade" start="0" end="100" time="200">Visible</animation></control>
+		<control type="grouplist"><left>82</left><top>262</top><width>1100</width><height>48</height>
+			<orientation>horizontal</orientation><itemgap>14</itemgap><usecontrolwidth>false</usecontrolwidth>
+			<!-- BetterPOV: Next Episodes cards: "S2 E5  ·  <episode title>" (they have no year, kind or ratings) -->
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Container(302).ListItem.Property(epline)]</label><visible>!String.IsEmpty(Container(302).ListItem.Property(epline))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>$INFO[Container(302).ListItem.Property(year)]</label><visible>!String.IsEmpty(Container(302).ListItem.Property(year))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>·  $INFO[Container(302).ListItem.Property(kind)]</label><visible>!String.IsEmpty(Container(302).ListItem.Property(kind))</visible></control>
+			<control type="group"><width>150</width><height>48</height><visible>!String.IsEmpty(Container(302).ListItem.Property(imdb))</visible>
+				<control type="image"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<font>font12</font><textcolor>FF111111</textcolor><label>[B]IMDb  $INFO[Container(302).ListItem.Property(imdb)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(302).ListItem.Property(rt)) + String.IsEqual(Container(302).ListItem.Property(rt_color),FFFA320A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFFA320A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(302).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(302).ListItem.Property(rt)) + String.IsEqual(Container(302).ListItem.Property(rt_color),FF5E9E3A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FF5E9E3A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(302).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		</control>
+		<!-- BetterPOV: a recommendation's reason ("Because you liked Arrival"; home.py caps it at 60 characters) on its own
+		     line: inside the line above it pushed the RT chip out of the 1100 px (seen on the TV). The plot moves down a
+		     line while it shows; the rows start below 560, so it still fits. -->
+		<control type="label"><left>82</left><top>316</top><width>1100</width><height>40</height>
+	<font>font13</font><textcolor>FF36E2F4</textcolor><label>$INFO[Container(302).ListItem.Property(reason)]</label><visible>!String.IsEmpty(Container(302).ListItem.Property(reason))</visible></control>
+		<control type="textbox"><left>82</left><top>330</top><width>960</width><height>124</height><visible>!!String.IsEmpty(Container(302).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(302).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+		<control type="textbox"><left>82</left><top>366</top><width>960</width><height>124</height><visible>!String.IsEmpty(Container(302).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(302).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+	</control>
+	<control type="group"><visible>Control.HasFocus(303)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="label"><left>80</left><top>170</top><width>1100</width><height>80</height>
+	<font>font60</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Container(303).ListItem.Property(title)][/B]</label><scroll>false</scroll><visible>![!String.IsEmpty(Container(303).ListItem.Property(clearlogo)) | [!String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(303).ListItem.Property(logo_key))]]</visible><animation effect="fade" start="100" end="0" time="250">Hidden</animation><animation effect="fade" start="0" end="100" time="200">Visible</animation></control>
+		<control type="grouplist"><left>82</left><top>262</top><width>1100</width><height>48</height>
+			<orientation>horizontal</orientation><itemgap>14</itemgap><usecontrolwidth>false</usecontrolwidth>
+			<!-- BetterPOV: Next Episodes cards: "S2 E5  ·  <episode title>" (they have no year, kind or ratings) -->
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Container(303).ListItem.Property(epline)]</label><visible>!String.IsEmpty(Container(303).ListItem.Property(epline))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>$INFO[Container(303).ListItem.Property(year)]</label><visible>!String.IsEmpty(Container(303).ListItem.Property(year))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>·  $INFO[Container(303).ListItem.Property(kind)]</label><visible>!String.IsEmpty(Container(303).ListItem.Property(kind))</visible></control>
+			<control type="group"><width>150</width><height>48</height><visible>!String.IsEmpty(Container(303).ListItem.Property(imdb))</visible>
+				<control type="image"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<font>font12</font><textcolor>FF111111</textcolor><label>[B]IMDb  $INFO[Container(303).ListItem.Property(imdb)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(303).ListItem.Property(rt)) + String.IsEqual(Container(303).ListItem.Property(rt_color),FFFA320A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFFA320A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(303).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(303).ListItem.Property(rt)) + String.IsEqual(Container(303).ListItem.Property(rt_color),FF5E9E3A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FF5E9E3A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(303).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		</control>
+		<!-- BetterPOV: a recommendation's reason ("Because you liked Arrival"; home.py caps it at 60 characters) on its own
+		     line: inside the line above it pushed the RT chip out of the 1100 px (seen on the TV). The plot moves down a
+		     line while it shows; the rows start below 560, so it still fits. -->
+		<control type="label"><left>82</left><top>316</top><width>1100</width><height>40</height>
+	<font>font13</font><textcolor>FF36E2F4</textcolor><label>$INFO[Container(303).ListItem.Property(reason)]</label><visible>!String.IsEmpty(Container(303).ListItem.Property(reason))</visible></control>
+		<control type="textbox"><left>82</left><top>330</top><width>960</width><height>124</height><visible>!!String.IsEmpty(Container(303).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(303).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+		<control type="textbox"><left>82</left><top>366</top><width>960</width><height>124</height><visible>!String.IsEmpty(Container(303).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(303).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+	</control>
+	<control type="group"><visible>Control.HasFocus(304)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="label"><left>80</left><top>170</top><width>1100</width><height>80</height>
+	<font>font60</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Container(304).ListItem.Property(title)][/B]</label><scroll>false</scroll><visible>![!String.IsEmpty(Container(304).ListItem.Property(clearlogo)) | [!String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(304).ListItem.Property(logo_key))]]</visible><animation effect="fade" start="100" end="0" time="250">Hidden</animation><animation effect="fade" start="0" end="100" time="200">Visible</animation></control>
+		<control type="grouplist"><left>82</left><top>262</top><width>1100</width><height>48</height>
+			<orientation>horizontal</orientation><itemgap>14</itemgap><usecontrolwidth>false</usecontrolwidth>
+			<!-- BetterPOV: Next Episodes cards: "S2 E5  ·  <episode title>" (they have no year, kind or ratings) -->
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Container(304).ListItem.Property(epline)]</label><visible>!String.IsEmpty(Container(304).ListItem.Property(epline))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>$INFO[Container(304).ListItem.Property(year)]</label><visible>!String.IsEmpty(Container(304).ListItem.Property(year))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>·  $INFO[Container(304).ListItem.Property(kind)]</label><visible>!String.IsEmpty(Container(304).ListItem.Property(kind))</visible></control>
+			<control type="group"><width>150</width><height>48</height><visible>!String.IsEmpty(Container(304).ListItem.Property(imdb))</visible>
+				<control type="image"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<font>font12</font><textcolor>FF111111</textcolor><label>[B]IMDb  $INFO[Container(304).ListItem.Property(imdb)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(304).ListItem.Property(rt)) + String.IsEqual(Container(304).ListItem.Property(rt_color),FFFA320A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFFA320A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(304).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(304).ListItem.Property(rt)) + String.IsEqual(Container(304).ListItem.Property(rt_color),FF5E9E3A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FF5E9E3A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(304).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		</control>
+		<!-- BetterPOV: a recommendation's reason ("Because you liked Arrival"; home.py caps it at 60 characters) on its own
+		     line: inside the line above it pushed the RT chip out of the 1100 px (seen on the TV). The plot moves down a
+		     line while it shows; the rows start below 560, so it still fits. -->
+		<control type="label"><left>82</left><top>316</top><width>1100</width><height>40</height>
+	<font>font13</font><textcolor>FF36E2F4</textcolor><label>$INFO[Container(304).ListItem.Property(reason)]</label><visible>!String.IsEmpty(Container(304).ListItem.Property(reason))</visible></control>
+		<control type="textbox"><left>82</left><top>330</top><width>960</width><height>124</height><visible>!!String.IsEmpty(Container(304).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(304).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+		<control type="textbox"><left>82</left><top>366</top><width>960</width><height>124</height><visible>!String.IsEmpty(Container(304).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(304).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+	</control>
+	<control type="group"><visible>Control.HasFocus(305)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="label"><left>80</left><top>170</top><width>1100</width><height>80</height>
+	<font>font60</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Container(305).ListItem.Property(title)][/B]</label><scroll>false</scroll><visible>![!String.IsEmpty(Container(305).ListItem.Property(clearlogo)) | [!String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(305).ListItem.Property(logo_key))]]</visible><animation effect="fade" start="100" end="0" time="250">Hidden</animation><animation effect="fade" start="0" end="100" time="200">Visible</animation></control>
+		<control type="grouplist"><left>82</left><top>262</top><width>1100</width><height>48</height>
+			<orientation>horizontal</orientation><itemgap>14</itemgap><usecontrolwidth>false</usecontrolwidth>
+			<!-- BetterPOV: Next Episodes cards: "S2 E5  ·  <episode title>" (they have no year, kind or ratings) -->
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Container(305).ListItem.Property(epline)]</label><visible>!String.IsEmpty(Container(305).ListItem.Property(epline))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>$INFO[Container(305).ListItem.Property(year)]</label><visible>!String.IsEmpty(Container(305).ListItem.Property(year))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>·  $INFO[Container(305).ListItem.Property(kind)]</label><visible>!String.IsEmpty(Container(305).ListItem.Property(kind))</visible></control>
+			<control type="group"><width>150</width><height>48</height><visible>!String.IsEmpty(Container(305).ListItem.Property(imdb))</visible>
+				<control type="image"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<font>font12</font><textcolor>FF111111</textcolor><label>[B]IMDb  $INFO[Container(305).ListItem.Property(imdb)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(305).ListItem.Property(rt)) + String.IsEqual(Container(305).ListItem.Property(rt_color),FFFA320A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFFA320A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(305).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Container(305).ListItem.Property(rt)) + String.IsEqual(Container(305).ListItem.Property(rt_color),FF5E9E3A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FF5E9E3A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Container(305).ListItem.Property(rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		</control>
+		<!-- BetterPOV: a recommendation's reason ("Because you liked Arrival"; home.py caps it at 60 characters) on its own
+		     line: inside the line above it pushed the RT chip out of the 1100 px (seen on the TV). The plot moves down a
+		     line while it shows; the rows start below 560, so it still fits. -->
+		<control type="label"><left>82</left><top>316</top><width>1100</width><height>40</height>
+	<font>font13</font><textcolor>FF36E2F4</textcolor><label>$INFO[Container(305).ListItem.Property(reason)]</label><visible>!String.IsEmpty(Container(305).ListItem.Property(reason))</visible></control>
+		<control type="textbox"><left>82</left><top>330</top><width>960</width><height>124</height><visible>!!String.IsEmpty(Container(305).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(305).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+		<control type="textbox"><left>82</left><top>366</top><width>960</width><height>124</height><visible>!String.IsEmpty(Container(305).ListItem.Property(reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Container(305).ListItem.Property(plot)]</label><autoscroll>false</autoscroll></control>
+	</control>
+	<control type="group"><visible>!Control.HasFocus(301) + !Control.HasFocus(302) + !Control.HasFocus(303) + !Control.HasFocus(304) + !Control.HasFocus(305)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="label"><left>80</left><top>170</top><width>1100</width><height>80</height>
+	<font>font60</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Window.Property(home.title)][/B]</label><scroll>false</scroll><visible>![!String.IsEmpty(Window.Property(home.clearlogo))]</visible><animation effect="fade" start="100" end="0" time="250">Hidden</animation><animation effect="fade" start="0" end="100" time="200">Visible</animation></control>
+		<control type="grouplist"><left>82</left><top>262</top><width>1100</width><height>48</height>
+			<orientation>horizontal</orientation><itemgap>14</itemgap><usecontrolwidth>false</usecontrolwidth>
+			<!-- BetterPOV: Next Episodes cards: "S2 E5  ·  <episode title>" (they have no year, kind or ratings) -->
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Window.Property(home.epline)]</label><visible>!String.IsEmpty(Window.Property(home.epline))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>$INFO[Window.Property(home.year)]</label><visible>!String.IsEmpty(Window.Property(home.year))</visible></control>
+			<control type="label"><width>auto</width><height>48</height><font>font13</font><textcolor>FFB9BBCC</textcolor>
+				<label>·  $INFO[Window.Property(home.kind)]</label><visible>!String.IsEmpty(Window.Property(home.kind))</visible></control>
+			<control type="group"><width>150</width><height>48</height><visible>!String.IsEmpty(Window.Property(home.imdb))</visible>
+				<control type="image"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>150</width><height>40</height>
+	<font>font12</font><textcolor>FF111111</textcolor><label>[B]IMDb  $INFO[Window.Property(home.imdb)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Window.Property(home.rt)) + String.IsEqual(Window.Property(home.rt_color),FFFA320A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FFFA320A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Window.Property(home.rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><width>130</width><height>48</height>
+				<visible>!String.IsEmpty(Window.Property(home.rt)) + String.IsEqual(Window.Property(home.rt_color),FF5E9E3A)</visible>
+				<control type="image"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<texture border="9">bp_r8.png</texture><colordiffuse>FF5E9E3A</colordiffuse></control>
+				<control type="label"><left>0</left><top>4</top><width>130</width><height>40</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]RT  $INFO[Window.Property(home.rt)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		</control>
+		<!-- BetterPOV: a recommendation's reason ("Because you liked Arrival"; home.py caps it at 60 characters) on its own
+		     line: inside the line above it pushed the RT chip out of the 1100 px (seen on the TV). The plot moves down a
+		     line while it shows; the rows start below 560, so it still fits. -->
+		<control type="label"><left>82</left><top>316</top><width>1100</width><height>40</height>
+	<font>font13</font><textcolor>FF36E2F4</textcolor><label>$INFO[Window.Property(home.reason)]</label><visible>!String.IsEmpty(Window.Property(home.reason))</visible></control>
+		<control type="textbox"><left>82</left><top>330</top><width>960</width><height>124</height><visible>!!String.IsEmpty(Window.Property(home.reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(home.plot)]</label><autoscroll>false</autoscroll></control>
+		<control type="textbox"><left>82</left><top>366</top><width>960</width><height>124</height><visible>!String.IsEmpty(Window.Property(home.reason))</visible>
+			<font>font13</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(home.plot)]</label><autoscroll>false</autoscroll></control>
+	</control>
+		</control>
+		
+	<control type="group"><visible>Control.HasFocus(301)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Container(301).ListItem.Property(clearlogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>!String.IsEmpty(Container(301).ListItem.Property(clearlogo))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Window.Property(home.focuslogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>String.IsEmpty(Container(301).ListItem.Property(clearlogo)) + !String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(301).ListItem.Property(logo_key))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+	</control>
+	<control type="group"><visible>Control.HasFocus(302)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Container(302).ListItem.Property(clearlogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>!String.IsEmpty(Container(302).ListItem.Property(clearlogo))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Window.Property(home.focuslogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>String.IsEmpty(Container(302).ListItem.Property(clearlogo)) + !String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(302).ListItem.Property(logo_key))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+	</control>
+	<control type="group"><visible>Control.HasFocus(303)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Container(303).ListItem.Property(clearlogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>!String.IsEmpty(Container(303).ListItem.Property(clearlogo))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Window.Property(home.focuslogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>String.IsEmpty(Container(303).ListItem.Property(clearlogo)) + !String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(303).ListItem.Property(logo_key))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+	</control>
+	<control type="group"><visible>Control.HasFocus(304)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Container(304).ListItem.Property(clearlogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>!String.IsEmpty(Container(304).ListItem.Property(clearlogo))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Window.Property(home.focuslogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>String.IsEmpty(Container(304).ListItem.Property(clearlogo)) + !String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(304).ListItem.Property(logo_key))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+	</control>
+	<control type="group"><visible>Control.HasFocus(305)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Container(305).ListItem.Property(clearlogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>!String.IsEmpty(Container(305).ListItem.Property(clearlogo))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Window.Property(home.focuslogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>String.IsEmpty(Container(305).ListItem.Property(clearlogo)) + !String.IsEmpty(Window.Property(home.focuslogo_id)) + String.IsEqual(Window.Property(home.focuslogo_id),Container(305).ListItem.Property(logo_key))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+	</control>
+	<control type="group"><visible>!Control.HasFocus(301) + !Control.HasFocus(302) + !Control.HasFocus(303) + !Control.HasFocus(304) + !Control.HasFocus(305)</visible>
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<control type="image"><left>80</left><top>152</top><width>620</width><height>100</height>
+	<texture background="true">$INFO[Window.Property(home.clearlogo)]</texture><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><visible>!String.IsEmpty(Window.Property(home.clearlogo))</visible><animation effect="fade" time="200">VisibleChange</animation></control>
+		
+	</control>
+		<!-- rows at fixed positions; the block slides so the focused row sits at y=560 (a grouplist
+		     would not move focus to a row that is mostly below its visible area) -->
+		<!-- BetterPOV: one -ROW_STEP slide per row boundary, active while focus is on that row or any
+		     row below it, so a move up or down flips exactly one animation (a jump over an empty row
+		     flips two the same way). The old absolute -400/-800/... slides ran one forwards and one in
+		     reverse at the same time; their offsets add, so the block overshot by ~250 px going Down
+		     and moved the wrong way first going Up (rows 2+ looked skippy). inout: Up mirrors Down. -->
+		<control type="group" id="300"><left>80</left><top>560</top>
+			<animation effect="slide" end="0,-400" time="300" tween="cubic" easing="inout" condition="Control.HasFocus(302) | Control.HasFocus(303) | Control.HasFocus(304) | Control.HasFocus(305)">Conditional</animation><animation effect="slide" end="0,-400" time="300" tween="cubic" easing="inout" condition="Control.HasFocus(303) | Control.HasFocus(304) | Control.HasFocus(305)">Conditional</animation><animation effect="slide" end="0,-400" time="300" tween="cubic" easing="inout" condition="Control.HasFocus(304) | Control.HasFocus(305)">Conditional</animation><animation effect="slide" end="0,-400" time="300" tween="cubic" easing="inout" condition="Control.HasFocus(305)">Conditional</animation>
+			<control type="group"><top>0</top>
+		<control type="label"><left>0</left><top>0</top><width>1700</width><height>56</height>
+	<font>font14</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Window.Property(home.row1)][/B]</label><visible>!String.IsEmpty(Window.Property(home.row1)) + !Control.HasFocus(302) + !Control.HasFocus(303) + !Control.HasFocus(304) + !Control.HasFocus(305)</visible><animation effect="fade" time="150">VisibleChange</animation></control>
+		<control type="list" id="301"><left>-14</left><top>56</top><width>1854</width><height>340</height>
+			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">300</scrolltime>
+			<onup>101</onup><ondown>302</ondown><onleft>noop</onleft><onright>noop</onright>
+			<visible allowhiddenfocus="true">!String.IsEmpty(Window.Property(home.row1)) + !Control.HasFocus(302) + !Control.HasFocus(303) + !Control.HasFocus(304) + !Control.HasFocus(305)</visible><animation effect="fade" time="150">VisibleChange</animation>
+			<itemlayout width="786" height="340" condition="String.IsEqual(Window.Property(home.row1kind),profile)"><control type="group"><left>14</left>
+		<control type="image"><left>0</left><top>10</top><width>760</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+		<control type="label"><left>32</left><top>30</top><width>528</width><height>56</height>
+	<font>font14</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Label][/B]</label><aligny>center</aligny></control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		<control type="label"><left>32</left><top>104</top><width>696</width><height>38</height>
+	<font>font12</font><textcolor>FFB9BBCC</textcolor><label>$INFO[ListItem.Property(line1)]</label></control><control type="label"><left>32</left><top>144</top><width>696</width><height>38</height>
+	<font>font12</font><textcolor>FFB9BBCC</textcolor><label>$INFO[ListItem.Property(line2)]</label></control><control type="label"><left>32</left><top>184</top><width>696</width><height>38</height>
+	<font>font12</font><textcolor>FFB9BBCC</textcolor><label>$INFO[ListItem.Property(line3)]</label></control>
+		<control type="group">
+				<control type="image"><left>582</left><top>232</top><width>146</width><height>56</height>
+	<texture border="28">bp_pill.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>582</left><top>232</top><width>146</width><height>56</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]Edit[/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		
+	</control></itemlayout>
+			<focusedlayout width="786" height="340" condition="String.IsEqual(Window.Property(home.row1kind),profile)"><control type="group"><left>14</left><animation effect="zoom" end="102" center="394,160" time="160" tween="sine" easing="out" condition="Control.HasFocus(301)">Conditional</animation>
+		<control type="image"><left>0</left><top>10</top><width>760</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+		<control type="label"><left>32</left><top>30</top><width>528</width><height>56</height>
+	<font>font14</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Label][/B]</label><aligny>center</aligny></control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>576</left><top>41</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		<control type="label"><left>32</left><top>104</top><width>696</width><height>38</height>
+	<font>font12</font><textcolor>FFB9BBCC</textcolor><label>$INFO[ListItem.Property(line1)]</label></control><control type="label"><left>32</left><top>144</top><width>696</width><height>38</height>
+	<font>font12</font><textcolor>FFB9BBCC</textcolor><label>$INFO[ListItem.Property(line2)]</label></control><control type="label"><left>32</left><top>184</top><width>696</width><height>38</height>
+	<font>font12</font><textcolor>FFB9BBCC</textcolor><label>$INFO[ListItem.Property(line3)]</label></control>
+		<control type="group"><visible>Control.HasFocus(301)</visible>
+				<control type="image"><left>582</left><top>232</top><width>146</width><height>56</height>
+	<texture border="28">bp_pill.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+				<control type="label"><left>582</left><top>232</top><width>146</width><height>56</height>
+	<font>font12</font><textcolor>FF101018</textcolor><label>[B]Edit[/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>!Control.HasFocus(301)</visible>
+				<control type="image"><left>582</left><top>232</top><width>146</width><height>56</height>
+	<texture border="28">bp_pill.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>582</left><top>232</top><width>146</width><height>56</height>
+	<font>font12</font><textcolor>FFFFFFFF</textcolor><label>[B]Edit[/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+		<control type="image"><left>-6</left><top>4</top><width>772</width><height>312</height>
+	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(301)</visible></control>
+	</control></focusedlayout>
+			<itemlayout width="226" height="340" condition="!String.IsEqual(Window.Property(home.row1kind),profile)"><control type="group"><left>14</left>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></itemlayout>
+			<focusedlayout width="226" height="340" condition="!String.IsEqual(Window.Property(home.row1kind),profile)"><control type="group"><left>14</left><animation effect="zoom" end="106" center="114,160" time="160" tween="sine" easing="out" condition="Control.HasFocus(301)">Conditional</animation>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
+	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(301)</visible></control>
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></focusedlayout>
+		</control></control><control type="group"><top>400</top>
+		<control type="label"><left>0</left><top>0</top><width>1700</width><height>56</height>
+	<font>font14</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Window.Property(home.row2)][/B]</label><visible>!String.IsEmpty(Window.Property(home.row2)) + !Control.HasFocus(303) + !Control.HasFocus(304) + !Control.HasFocus(305)</visible><animation effect="fade" time="150">VisibleChange</animation></control>
+		<control type="list" id="302"><left>-14</left><top>56</top><width>1854</width><height>340</height>
+			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">300</scrolltime>
+			<onup>301</onup><ondown>303</ondown><onleft>noop</onleft><onright>noop</onright>
+			<visible allowhiddenfocus="true">!String.IsEmpty(Window.Property(home.row2)) + !Control.HasFocus(303) + !Control.HasFocus(304) + !Control.HasFocus(305)</visible><animation effect="fade" time="150">VisibleChange</animation>
+			<itemlayout width="226" height="340"><control type="group"><left>14</left>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></itemlayout>
+			<focusedlayout width="226" height="340"><control type="group"><left>14</left><animation effect="zoom" end="106" center="114,160" time="160" tween="sine" easing="out" condition="Control.HasFocus(302)">Conditional</animation>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
+	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(302)</visible></control>
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></focusedlayout>
+		</control></control><control type="group"><top>800</top>
+		<control type="label"><left>0</left><top>0</top><width>1700</width><height>56</height>
+	<font>font14</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Window.Property(home.row3)][/B]</label><visible>!String.IsEmpty(Window.Property(home.row3)) + !Control.HasFocus(304) + !Control.HasFocus(305)</visible><animation effect="fade" time="150">VisibleChange</animation></control>
+		<control type="list" id="303"><left>-14</left><top>56</top><width>1854</width><height>340</height>
+			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">300</scrolltime>
+			<onup>302</onup><ondown>304</ondown><onleft>noop</onleft><onright>noop</onright>
+			<visible allowhiddenfocus="true">!String.IsEmpty(Window.Property(home.row3)) + !Control.HasFocus(304) + !Control.HasFocus(305)</visible><animation effect="fade" time="150">VisibleChange</animation>
+			<itemlayout width="226" height="340"><control type="group"><left>14</left>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></itemlayout>
+			<focusedlayout width="226" height="340"><control type="group"><left>14</left><animation effect="zoom" end="106" center="114,160" time="160" tween="sine" easing="out" condition="Control.HasFocus(303)">Conditional</animation>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
+	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(303)</visible></control>
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></focusedlayout>
+		</control></control><control type="group"><top>1200</top>
+		<control type="label"><left>0</left><top>0</top><width>1700</width><height>56</height>
+	<font>font14</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Window.Property(home.row4)][/B]</label><visible>!String.IsEmpty(Window.Property(home.row4)) + !Control.HasFocus(305)</visible><animation effect="fade" time="150">VisibleChange</animation></control>
+		<control type="list" id="304"><left>-14</left><top>56</top><width>1854</width><height>340</height>
+			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">300</scrolltime>
+			<onup>303</onup><ondown>305</ondown><onleft>noop</onleft><onright>noop</onright>
+			<visible allowhiddenfocus="true">!String.IsEmpty(Window.Property(home.row4)) + !Control.HasFocus(305)</visible><animation effect="fade" time="150">VisibleChange</animation>
+			<itemlayout width="226" height="340"><control type="group"><left>14</left>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></itemlayout>
+			<focusedlayout width="226" height="340"><control type="group"><left>14</left><animation effect="zoom" end="106" center="114,160" time="160" tween="sine" easing="out" condition="Control.HasFocus(304)">Conditional</animation>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
+	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(304)</visible></control>
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></focusedlayout>
+		</control></control><control type="group"><top>1600</top>
+		<control type="label"><left>0</left><top>0</top><width>1700</width><height>56</height>
+	<font>font14</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[Window.Property(home.row5)][/B]</label><visible>!String.IsEmpty(Window.Property(home.row5))</visible><animation effect="fade" time="150">VisibleChange</animation></control>
+		<control type="list" id="305"><left>-14</left><top>56</top><width>1854</width><height>340</height>
+			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">300</scrolltime>
+			<onup>304</onup><ondown>305</ondown><onleft>noop</onleft><onright>noop</onright>
+			<visible allowhiddenfocus="true">!String.IsEmpty(Window.Property(home.row5))</visible><animation effect="fade" time="150">VisibleChange</animation>
+			<itemlayout width="226" height="340"><control type="group"><left>14</left>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></itemlayout>
+			<focusedlayout width="226" height="340"><control type="group"><left>14</left><animation effect="zoom" end="106" center="114,160" time="160" tween="sine" easing="out" condition="Control.HasFocus(305)">Conditional</animation>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),placeholder)</visible>
+			<!-- shown while the row loads in the background (home.py show_page) -->
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>26FFFFFF</colordiffuse></control>
+		</control>
+		<control type="group"><visible>String.IsEqual(ListItem.Property(type),tile)</visible>
+			<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture border="13">bp_r12.png</texture><colordiffuse>E61E1E2E</colordiffuse></control>
+			<control type="image"><left>56</left><top>76</top><width>88</width><height>88</height>
+	<texture>$INFO[ListItem.Art(icon)]</texture><aspectratio>keep</aspectratio></control>
+			<control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),true)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF2F8F4E</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),false)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FFE6B84C</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control><control type="group"><visible>String.IsEqual(ListItem.Property(status_ok),custom)</visible>
+				<control type="image"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>FF36E2F4</colordiffuse></control>
+				<control type="label"><left>24</left><top>262</top><width>152</width><height>34</height>
+	<font>font10</font><textcolor>FF101018</textcolor><label>[B]$INFO[ListItem.Property(status)][/B]</label><align>center</align><aligny>center</aligny></control>
+			</control>
+			<!-- textbox, not label: a label in a list layout truncated instead of wrapping on the TV -->
+			<control type="textbox"><left>12</left><top>186</top><width>176</width><height>110</height><font>font12</font>
+				<textcolor>FFFFFFFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><autoscroll>false</autoscroll></control>
+		</control>
+		<control type="image"><left>0</left><top>10</top><width>200</width><height>300</height>
+	<texture diffuse="bp_mask_card.png" background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime><visible>String.IsEqual(ListItem.Property(type),title) | String.IsEqual(ListItem.Property(type),episode)</visible></control>
+		<control type="image"><left>-6</left><top>4</top><width>212</width><height>312</height>
+	<texture border="19">bp_ring18.png</texture><colordiffuse>FFE6B84C</colordiffuse><visible>Control.HasFocus(305)</visible></control>
+		<control type="image"><left>162</left><top>18</top><width>30</width><height>30</height>
+	<texture>$INFO[ListItem.Property(badge)]</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
+		<control type="group"><visible>!String.IsEmpty(ListItem.Property(imdb))</visible>
+			<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse></control>
+			<control type="image"><left>16</left><top>24</top><width>18</width><height>18</height>
+	<texture>bp_star.png</texture><colordiffuse>FFF5C518</colordiffuse></control>
+			<control type="label"><left>40</left><top>18</top><width>42</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(imdb)][/B]</label><aligny>center</aligny></control>
+		</control>
+		<control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>D9101018</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + !String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="image"><left>8</left><top>18</top><width>76</width><height>30</height>
+	<texture border="5">bp_r4.png</texture><colordiffuse>F00E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(type),episode) + String.IsEqual(ListItem.Property(unaired),true)</visible></control><control type="label"><left>-19</left><top>18</top><width>130</width><height>30</height>
+	<font>font10</font><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.Property(chip)][/B]</label><align>center</align><aligny>center</aligny><visible>String.IsEqual(ListItem.Property(type),episode)</visible><animation effect="zoom" start="100" end="88" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),5)">Conditional</animation><animation effect="zoom" start="100" end="75" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),6)">Conditional</animation><animation effect="zoom" start="100" end="64" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),7)">Conditional</animation><animation effect="zoom" start="100" end="56" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),8)">Conditional</animation><animation effect="zoom" start="100" end="46" center="auto" time="0" condition="String.IsEqual(ListItem.Property(chip_z),9)">Conditional</animation></control>
+	</control></focusedlayout>
+		</control></control>
+		</control>
+	</controls>
+</window>

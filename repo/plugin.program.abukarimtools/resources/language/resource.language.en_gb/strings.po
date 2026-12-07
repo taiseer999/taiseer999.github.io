@@ -4424,3 +4424,67 @@ msgctxt "#32619"
 msgid "One calm panel: poster, plot, ratings and the colours of the film."
 msgstr ""
 
+msgctxt "#32640"
+msgid "Moonrise: Colours"
+msgstr ""
+
+msgctxt "#32641"
+msgid "Moonrise: Coloured ratings"
+msgstr ""
+
+msgctxt "#32642"
+msgid "Moonrise: Title as clear logo"
+msgstr ""
+
+msgctxt "#32643"
+msgid "Arctic Fuse 3: Default info line"
+msgstr ""
+
+msgctxt "#32644"
+msgid "The colours of the Moonrise panel: from the film poster, by the clock, or a fixed theme (evening, night, AMOLED, Lucent glass)."
+msgstr ""
+
+msgctxt "#32645"
+msgid "Each rating in the colour of its source (IMDb, TMDb, Rotten Tomatoes ...) instead of plain white."
+msgstr ""
+
+msgctxt "#32646"
+msgid "The film's clear logo in place of its title; a film without a logo keeps the text."
+msgstr ""
+
+msgctxt "#32647"
+msgid "Arctic Fuse 3 player only."
+msgstr ""
+
+msgctxt "#32648"
+msgid "Arctic Fuse 3 and Lucent players."
+msgstr ""
+
+msgctxt "#32649"
+msgid "Moonrise player only."
+msgstr ""
+
+msgctxt "#32650"
+msgid "Every player."
+msgstr ""
+
+msgctxt "#32651"
+msgid "Arctic Fuse 3 and Lucent players, Search All and the add-ons' source windows."
+msgstr ""
+
+msgctxt "#32652"
+msgid "Pick the player first; the rows under it are that player's own options, then the options every player shares."
+msgstr ""
+
+msgctxt "#32653"
+msgid "Every player; the lists behind the player buttons in Arctic Fuse 3 and Lucent only."
+msgstr ""
+
+msgctxt "#32654"
+msgid "Codec badges on Home"
+msgstr ""
+
+msgctxt "#32655"
+msgid "The row of picture and sound badges (1080p, AVC, AAC ...) at the foot of Home and the hubs. Off: they show in the player only."
+msgstr ""
+

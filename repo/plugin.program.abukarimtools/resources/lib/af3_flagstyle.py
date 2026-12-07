@@ -79,6 +79,11 @@ STYLES = (('auto', 32242, 32243), ('colorful', 32231, 32244), ('lucent', 32241, 
 OFF = 'off'
 _GATE_RE = re.compile(r'(<expression name="Exp_ABK_ClassicFlags">)(.*?)(</expression>)', re.S)
 _GATE_ADD = ' + !String.IsEqual(Skin.String(abk.flagstyle),off)'
+# 4.12.166: the same expression gates the footer codec row of Home / the hubs;
+# outside the player it shows only with "Codec badges on Home" (abk.hubcodecs);
+# Skin Settings keeps its four flag entries (gated on the same expression)
+_HUB_ADD = (' + [Window.IsActive(fullscreenvideo) | Window.IsActive(skinsettings)'
+            ' | Skin.HasSetting(abk.hubcodecs)]')
 _LABEL = {k: l for k, l, _d in STYLES}
 _PREVIEWS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                          'resources', 'flagstyle_previews')
@@ -220,9 +225,15 @@ def gate_text(content):
     """4.8.77: AF3's badge rows (OSD extras + footer codecs) are gated on
     Exp_ABK_ClassicFlags; add "+ not Off" to it once. """
     m = _GATE_RE.search(content)
-    if not m or _GATE_ADD.strip() in m.group(2):
+    if not m:
         return content, False
-    body = '[%s]%s' % (m.group(2).strip(), _GATE_ADD)
+    body, changed = m.group(2).strip(), False
+    for add in (_GATE_ADD, _HUB_ADD):          # 4.12.166: + only in the player
+        if add.strip() not in body:
+            body = '[%s]%s' % (body, add)
+            changed = True
+    if not changed:
+        return content, False
     return content[:m.start(2)] + body + content[m.end(2):], True
 
 
@@ -406,3 +417,17 @@ def start_boot_ensure(monitor, delay=110):
     t = threading.Thread(target=_run, name='abk-flagstyle-ensure')
     t.daemon = True
     t.start()
+
+
+def toggle_hub_codecs():
+    """4.12.166: "Codec badges on Home" - the footer codec row of Home / the
+    hubs (off by default; the player keeps its rows). The gate is written by
+    reconcile(); a skin that did not have it yet is reloaded once."""
+    if xbmc.getSkinDir() != SKIN_ID:
+        xbmcgui.Dialog().ok(TITLE, T(30602))          # switch to AF3 first
+        return
+    xbmc.executebuiltin('Skin.ToggleSetting(abk.hubcodecs)', True)
+    _ok, _msg, wrote = reconcile()
+    if wrote:
+        from resources.lib.settings_engine import safe_reload_skin
+        safe_reload_skin()

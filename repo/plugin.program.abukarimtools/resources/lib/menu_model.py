@@ -74,9 +74,15 @@ CATEGORIES = [
 # 4.12.112: regrouped by screen; menu labels without the "AF3:" prefix
 # (32475-32487) - the dialogs keep their full titles
 GROUPS = {
-    'grp_player':  (32463, 32464, [('af3_lucentplayer', 32580), ('af3_defaultosd', 32480),
+    # 4.12.165: the style first, then ONLY the options of that player (the
+    # others hide - visible()), then the options every player shares
+    'grp_player':  (32463, 32652, [('af3_lucentplayer', 32580),
+                                   ('af3_defaultosd', 32643),                    # Arctic Fuse 3
+                                   ('mr_colours', 32640), ('mr_ratings', 32641),  # Moonrise
+                                   ('mr_logo', 32642),
+                                   ('af3_discmenu', 32479),                      # Arctic Fuse 3 + Lucent
                                    ('af3_flagstyle', 32477), ('af3_osdpanel', 32482),
-                                   ('seek_preview', 30024), ('af3_discmenu', 32479)]),
+                                   ('seek_preview', 30024)]),                    # every player
     # 4.12.113: the home-screen setups (widgets layout, my lists, streaming
     # services) moved here from Setup & Install, beside the tabs
     'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('trakt_hubs', 30660),
@@ -85,6 +91,7 @@ GROUPS = {
                                    ('dexhub_tab', 32476), ('dexhub_dexworld', 32414),
                                    # 4.12.114: from the old Content pages group
                                    ('af3_plotsize', 32478), ('af3_percent', 32481),
+                                   ('af3_hubcodecs', 32654),                     # 4.12.166
                                    ('af3_trailers', 32483)]),
     # 4.12.121: New Look (landscape icons + nodes + menus), first in Look
     'grp_look':    (32467, 32468, [('af3_newlook', 32494), ('af3_lucent', 32484), ('font_scale', 32594),
@@ -128,6 +135,10 @@ ICON_FILES = {
     'af3_plotsize':   'resources/icons/af3_plotsize.png',
     'af3_discmenu':   'resources/icons/af3_discmenu.png',
     'af3_defaultosd': 'resources/icons/af3_lucentplayer.png',
+    'mr_colours':     'resources/icons/af3_lucentplayer.png',
+    'af3_hubcodecs':  'resources/icons/af3_plotsize.png',
+    'mr_ratings':     'resources/icons/af3_lucentplayer.png',
+    'mr_logo':        'resources/icons/af3_lucentplayer.png',
     'af3_percent': 'resources/icons/af3_lucentplayer.png',
     'af3_osdpanel': 'resources/icons/af3_lucentplayer.png',
     'af3_flagstyle':  'resources/icons/af3_flagstyle.png',
@@ -194,9 +205,35 @@ DESC = {
     'search_usenet': 32315, 'search_autonext': 32493, 'najd_subs': 32349,
     'profile_export': 32188, 'profile_restore': 32189,
     'ab_glass': 32217, 'af3_flagstyle': 32240, 'af3_defaultosd': 32310, 'af3_percent': 32372, 'af3_osdpanel': 32442,
-    'grp_player': 32464, 'grp_home': 32466, 'grp_look': 32468,
+    'grp_player': 32652, 'grp_home': 32466, 'grp_look': 32468,
     'grp_sources': 32472, 'af3_newlook': 32495,
+    'mr_colours': 32644, 'mr_ratings': 32645, 'mr_logo': 32646,
+    'af3_hubcodecs': 32655,
 }
+
+# 4.12.165: which players an entry of the Player page acts on - a line put
+# before its description (desc_text)
+SCOPE = {
+    'af3_defaultosd': 32647, 'af3_discmenu': 32648,
+    'mr_colours': 32649, 'mr_ratings': 32649, 'mr_logo': 32649,
+    'af3_flagstyle': 32651, 'af3_osdpanel': 32648, 'seek_preview': 32650,
+}
+
+# entries shown only with these player styles (af3_playerstyle.current())
+_FOR_STYLE = {
+    'af3_defaultosd': ('af3',),
+    'af3_discmenu': ('af3', 'lucent'),
+    'af3_flagstyle': ('af3', 'lucent'), 'af3_osdpanel': ('af3', 'lucent'),   # 4.12.166
+    'mr_colours': ('moonrise',), 'mr_ratings': ('moonrise',), 'mr_logo': ('moonrise',),
+}
+
+
+def desc_text(mode, T):
+    """Description of an entry, with its player scope first (4.12.165)."""
+    d = T(DESC[mode]) if mode in DESC else ''
+    if mode in SCOPE:
+        d = '[B]%s[/B]  %s' % (T(SCOPE[mode]), d) if d else T(SCOPE[mode])
+    return d
 
 
 def icon_rel(key):
@@ -212,6 +249,12 @@ def icon_rel(key):
 
 def visible(mode):
     """False for an entry this box should not list."""
+    if mode in _FOR_STYLE:                  # 4.12.165: options of the chosen player only
+        try:
+            from resources.lib import af3_playerstyle
+            return af3_playerstyle.current() in _FOR_STYLE[mode]
+        except Exception:
+            return mode in ('af3_defaultosd', 'af3_discmenu', 'af3_flagstyle', 'af3_osdpanel')
     if mode == 'settings_v4':
         # 4.12.145: Kodi 21 only (was: only where Kodi rejected newer addon_data
         # settings.xml files (see settings_downgrade.py)
@@ -245,6 +288,12 @@ def switch_state(mode):
                     and not xbmc.getCondVisibility('System.Platform.Android'))
         if mode == 'af3_lucentplayer':              # 4.12.136: Player Style - a value, not a switch
             return None
+        if mode == 'af3_hubcodecs':                 # 4.12.166
+            return bool(xbmc.getCondVisibility('Skin.HasSetting(abk.hubcodecs)'))
+        if mode in ('mr_ratings', 'mr_logo'):       # 4.12.165
+            from resources.lib import af3_playerstyle as _ps
+            return bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' %
+                                               (_ps.RATINGS if mode == 'mr_ratings' else _ps.LOGO)))
         if mode == 'af3_trailers':
             from resources.lib.af3_trailers import config as _tcfg
             return bool(_tcfg.load()['enabled'])
@@ -297,6 +346,9 @@ def mode_label2(mode):
         if mode == 'af3_lucentplayer':              # 4.12.136
             from resources.lib import af3_playerstyle
             return af3_playerstyle.mode_label()
+        if mode == 'mr_colours':                    # 4.12.165
+            from resources.lib import af3_playerstyle
+            return af3_playerstyle.colours_label()
         if mode == 'af3_flagstyle':
             from resources.lib import af3_flagstyle
             return af3_flagstyle.mode_label()

@@ -129,7 +129,7 @@ class ToolsModel(object):
                                 'value': (lambda m=mode: menu_model.group_summary(m))})
                     continue
                 e = {'id': mode, 'label': T(label_id), 'icon': self._icon(mode),
-                     'desc': T(menu_model.DESC[mode]) if mode in menu_model.DESC else '',
+                     'desc': menu_model.desc_text(mode, T),
                      'run': _run_wizard if mode == 'abukarimwizard' else
                             _toggle_glass if mode == 'ab_glass' else _plugin(mode)}
                 if menu_model.switch_state(mode) is not None:

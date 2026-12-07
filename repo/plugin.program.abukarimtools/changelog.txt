@@ -1,3 +1,36 @@
+v4.12.166  (2026-12-07)
+- Footer codec row (1080p / 1.78 / AVC / AAC / 2.0 badges at the foot of
+  Home and the hubs) off outside the player. AF3 gates that row, the OSD
+  extras row and the four Skin Settings flag entries on one expression,
+  Exp_ABK_ClassicFlags (Includes_Expressions.xml); af3_flagstyle.gate_text
+  now also adds "+ [Window.IsActive(fullscreenvideo) |
+  Window.IsActive(skinsettings) | Skin.HasSetting(abk.hubcodecs)]", so the
+  player and Skin Settings keep them. New switch Customizations > Home >
+  "Codec badges on Home" (af3_hubcodecs, skin bool abk.hubcodecs, live;
+  reloads the skin once if the gate was only just written).
+- Player page: Flags Style and Panel Background listed for the Arctic Fuse 3
+  and Lucent players only (Moonrise draws its own pills and panels);
+  Panel Background's scope line now says so.
+
+v4.12.165  (2026-12-07)
+- Customizations > Player regrouped by player. Every option sat in one flat
+  list, so options of the other players (AF3's Default OSD with Moonrise on,
+  the Disc Menu that Moonrise's OSD never shows) read as if they did
+  something. Now: Player Style first, then ONLY the chosen player's rows -
+  Arctic Fuse 3: Default info line; Moonrise: Colours, Coloured ratings,
+  Title as clear logo (were a dialog behind the Moonrise card); Disc Menu for
+  Arctic Fuse 3 and Lucent - then the shared rows (Flags Style, Panel
+  Background, Seek Preview). menu_model.visible() hides the others (the
+  settings page swaps rows live; the classic list uses visible() too), and
+  each row's description starts with the players it acts on
+  (menu_model.SCOPE / desc_text). The picker is one pick now: choose,
+  skin reloads. New modes mr_colours / mr_ratings / mr_logo
+  (af3_playerstyle.run_option). Strings 32640-32653.
+- Player Style pictures replaced with device screenshots (2026-12-07):
+  af3.png (AF3's own player, mouse pointer painted out), lucent.png
+  (Lucent, flags row and statistics button), moonrise.png (Moonrise on an
+  Arabic film). The Mac shots are 3:2 - fitted to the 16:9 card on black.
+
 v4.12.164  (2026-12-07)
 - Search All: the film played under a YouTube video's title (kodi.log
   2026-12-07 06:30, The Wrecking Crew from AB Last Played). AB Last Played

@@ -62,6 +62,8 @@ ID ranges:
   32550-32593  AF3 Moonrise Player + Player Style (4.12.136-140)
   32594-32610  Font & Size: default font + 5% size steps (4.12.151)
   32611-32614  Arabic Section opens ArabLite (4.12.152)
+  32640-32653  Player page: options per player style (4.12.165)
+  32654-32655  Codec badges on Home / hubs (4.12.166)
 """
 
 STRINGS = {
@@ -1367,6 +1369,23 @@ STRINGS = {
     32579: ("The skin's own player.", 'مشغّل الواجهة الأصلي.'),
     32618: ('Glass buttons, codec badges and a statistics card.', 'أزرار زجاجية وشارات الترميز وبطاقة إحصاءات.'),
     32619: ('One calm panel: poster, plot, ratings and the colours of the film.', 'لوحة واحدة هادئة: الملصق والوصف والتقييمات وألوان الفيلم.'),
+    # ---- 4.12.165: Player page - each player's own options ----
+    32640: ('Moonrise: Colours', 'مونرايز: الألوان'),
+    32641: ('Moonrise: Coloured ratings', 'مونرايز: تقييمات ملوّنة'),
+    32642: ('Moonrise: Title as clear logo', 'مونرايز: العنوان بشعار الفيلم'),
+    32643: ('Arctic Fuse 3: Default info line', 'Arctic Fuse 3: الواجهة الافتراضية'),
+    32644: ('The colours of the Moonrise panel: from the film poster, by the clock, or a fixed theme (evening, night, AMOLED, Lucent glass).', 'ألوان لوحة مونرايز: من ملصق الفيلم، أو حسب الساعة، أو سمة ثابتة (مسائية، ليلية، AMOLED، لوسنت الزجاجية).'),
+    32645: ('Each rating in the colour of its source (IMDb, TMDb, Rotten Tomatoes ...) instead of plain white.', 'كل تقييم بلون مصدره (IMDb وTMDb وRotten Tomatoes ...) بدل الأبيض.'),
+    32646: ('The film\'s clear logo in place of its title; a film without a logo keeps the text.', 'شعار الفيلم مكان عنوانه؛ ويبقى النص للفيلم الذي لا شعار له.'),
+    32647: ('Arctic Fuse 3 player only.', 'لمشغّل Arctic Fuse 3 فقط.'),
+    32648: ('Arctic Fuse 3 and Lucent players.', 'لمشغّلَي Arctic Fuse 3 ولوسنت.'),
+    32649: ('Moonrise player only.', 'لمشغّل مونرايز فقط.'),
+    32650: ('Every player.', 'لكل المشغّلات.'),
+    32651: ('Arctic Fuse 3 and Lucent players, Search All and the add-ons\' source windows.', 'لمشغّلَي Arctic Fuse 3 ولوسنت، ولنافذة البحث في كل الإضافات ونوافذ مصادر الإضافات.'),
+    32652: ('Pick the player first; the rows under it are that player\'s own options, then the options every player shares.', 'اختر المشغّل أولًا؛ تظهر تحته خيارات هذا المشغّل وحده، ثم الخيارات المشتركة بين كل المشغّلات.'),
+    32653: ('Every player; the lists behind the player buttons in Arctic Fuse 3 and Lucent only.', 'لكل المشغّلات؛ أما خلفية قوائم أزرار المشغّل ففي Arctic Fuse 3 ولوسنت فقط.'),
+    32654: ('Codec badges on Home', 'شارات الترميز في الصفحات الرئيسية'),
+    32655: ('The row of picture and sound badges (1080p, AVC, AAC ...) at the foot of Home and the hubs. Off: they show in the player only.', 'صف شارات الصورة والصوت (1080p وAVC وAAC ...) أسفل الصفحة الرئيسية والأقسام. عند الإيقاف تظهر في المشغّل فقط.'),
     32580: ('Player Style', 'نمط المشغّل'),
     32581: ('AF3: Player Style', 'AF3: نمط المشغّل'),
     32582: ('Arctic Fuse 3', 'Arctic Fuse 3'),

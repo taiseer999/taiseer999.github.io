@@ -165,10 +165,27 @@ def _moonrise_options():
             xbmc.executebuiltin('Skin.ToggleSetting(%s)' % LOGO, True)
 
 
+def colours_label():
+    """4.12.165: value of the Player page's "Moonrise: Colours" row."""
+    from resources.lib import moonrise_colours as mc
+    return T(_COLOUR_LABEL.get(mc.mode(), 32588))
+
+
+def run_option(mode):
+    """4.12.165: the Moonrise rows of the Player page (live, no reload)."""
+    if mode == 'mr_colours':
+        _pick_colours()
+    elif mode == 'mr_ratings':
+        xbmc.executebuiltin('Skin.ToggleSetting(%s)' % RATINGS, True)
+    elif mode == 'mr_logo':
+        xbmc.executebuiltin('Skin.ToggleSetting(%s)' % LOGO, True)
+
+
 def run():
-    """4.12.162: the players as picture cards; picking Moonrise (new or the
-    current one) opens its settings. The skin reloads once at the end when
-    the style changed."""
+    """4.12.162: the players as picture cards. 4.12.165: one pick and done -
+    each player's own options are rows of the Player page now (shown for
+    the chosen style only), so the picker no longer opens Moonrise's.
+    The skin reloads when the style changed."""
     if not xbmc.getCondVisibility('System.HasAddon(%s)' % SKIN_ID):
         xbmcgui.Dialog().ok(TITLE, T(30440))          # AF3 is not installed
         return
@@ -177,27 +194,17 @@ def run():
         return
     _ensure_patch()
     from resources.lib import af3_lucentplayer_toggle as lp
-    reload_needed = False
-    while True:
-        cur = current()
-        what = _grid(cur)
-        if what is None:
-            break
-        if what != cur:
-            if (what == 'lucent' and not lp._files_present()) or \
-                    (what == 'moonrise' and not moonrise_files_present()):
-                xbmcgui.Dialog().ok(TITLE, T(32586))  # run Apply Patches first
-                continue
-            set_style(what)
-            reload_needed = True
-            xbmc.sleep(250)                     # let the skin bools settle before re-reading
-            xbmcgui.Dialog().notification(TITLE, T(32585) % T(_LABEL[what]),
-                                          xbmcgui.NOTIFICATION_INFO, 2500)
-        if what == 'moonrise':
-            _moonrise_options()
-        elif what == cur:
-            break
-    if reload_needed:
-        xbmc.sleep(300)
-        from resources.lib.settings_engine import safe_reload_skin
-        safe_reload_skin()
+    cur = current()
+    what = _grid(cur)
+    if what is None or what == cur:
+        return
+    if (what == 'lucent' and not lp._files_present()) or \
+            (what == 'moonrise' and not moonrise_files_present()):
+        xbmcgui.Dialog().ok(TITLE, T(32586))          # run Apply Patches first
+        return
+    set_style(what)
+    xbmcgui.Dialog().notification(TITLE, T(32585) % T(_LABEL[what]),
+                                  xbmcgui.NOTIFICATION_INFO, 2500)
+    xbmc.sleep(550)                         # let the skin bools settle
+    from resources.lib.settings_engine import safe_reload_skin
+    safe_reload_skin()

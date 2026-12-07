@@ -48,6 +48,10 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'af3_discmenu',
                 # 4.10.9: AF3 Default OSD (on/off switch)
                 'af3_defaultosd',
+                # 4.12.165: Moonrise rows of the Player page
+                'mr_colours', 'mr_ratings', 'mr_logo',
+                # 4.12.166: codec badges on Home / hubs (on/off)
+                'af3_hubcodecs',
                 # 4.12.31: AF3 Watched percentage (on/off switch)
                 'af3_percent',
                 # 4.12.105: AF3 OSD Panel Background (options menu)
@@ -312,10 +316,11 @@ def category_menu(cat_key):
                 continue
             # 4.12.145: Kodi 21 only (was: only where Kodi rejected newer
             # addon_data settings.xml files (see settings_downgrade.py)
-            if mode == 'settings_v4':
-                from resources.lib import settings_downgrade
-                if not settings_downgrade.applicable():
-                    continue
+            # 4.12.165: menu_model.visible() covers that too, and lists only
+            # the chosen player's options on the Player page
+            from resources.lib import menu_model as _mm
+            if not _mm.visible(mode):
+                continue
             label = T(label_id)
             _add_item(label, mode, is_folder=(mode not in ACTION_MODES),
                       switch=_switch_state(mode), label2=_mode_label2(mode))
@@ -662,6 +667,12 @@ def router():
     elif mode == 'af3_lucentplayer':
         from resources.lib import af3_lucentplayer_toggle
         af3_lucentplayer_toggle.run()
+    elif mode == 'af3_hubcodecs':                          # 4.12.166
+        from resources.lib import af3_flagstyle
+        af3_flagstyle.toggle_hub_codecs()
+    elif mode in ('mr_colours', 'mr_ratings', 'mr_logo'):   # 4.12.165
+        from resources.lib import af3_playerstyle
+        af3_playerstyle.run_option(mode)
     elif mode == 'lucent_from_af3':
         from resources.lib import lucent_from_af3
         lucent_from_af3.run()
