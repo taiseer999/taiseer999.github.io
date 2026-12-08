@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AB Last Played home (1.2.9) - one hub, ArabLite-style, Lucent colours.
+     101 clear-all icon, 102 settings icon, 201-205 rows (python fills only
+     the non-empty lists, in order, so there are no gaps).
+     Window.Property(hero.fanart|hero.title|hero.meta|rowN.label|empty|version|lbl.clear|lbl.settings) -->
+<window>
+    <defaultcontrol always="false">101</defaultcontrol>
+    <backgroundcolor>FF0B1119</backgroundcolor>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="FF0B1119">white.png</texture>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture background="true">$INFO[Window.Property(hero.fanart)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>400</fadetime>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1300</width><height>1080</height>
+            <texture colordiffuse="D90B1119">lp_grad_left.png</texture>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>260</height>
+            <texture colordiffuse="B30B1119">lp_grad_top.png</texture>
+        </control>
+        <control type="image">
+            <left>0</left><top>430</top><width>1920</width><height>650</height>
+            <texture colordiffuse="F20B1119">lp_grad_bottom.png</texture>
+        </control>
+
+        <control type="image">
+            <left>82</left><top>46</top><width>62</width><height>62</height>
+            <texture>lp_emblem.png</texture>
+        </control>
+        <control type="label">
+            <left>156</left><top>44</top><width>400</width><height>66</height>
+            <font>font_head_bold</font><aligny>center</aligny>
+            <textcolor>FFFFFFFF</textcolor>
+            <label>Last[COLOR FF7FD1FF]Played[/COLOR]</label>
+        </control>
+        <control type="label">
+            <left>82</left><top>104</top><width>300</width><height>36</height>
+            <font>font_tiny</font><aligny>center</aligny>
+            <textcolor>B3FFFFFF</textcolor>
+            <label>v$INFO[Window.Property(version)]</label>
+        </control>
+
+        <control type="button" id="101">
+            <left>1740</left><top>44</top><width>72</width><height>72</height>
+            <texturefocus colordiffuse="FF7FD1FF">lp_circle.png</texturefocus>
+            <texturenofocus colordiffuse="33FFFFFF">lp_circle.png</texturenofocus>
+            <label></label>
+            <onleft>102</onleft><onright>102</onright>
+            <ondown>201</ondown><onup>noop</onup>
+        </control>
+        <control type="image">
+            <left>1756</left><top>60</top><width>40</width><height>40</height>
+            <texture colordiffuse="FFFFFFFF">lp_trash.png</texture>
+            <visible>!Control.HasFocus(101)</visible>
+        </control>
+        <control type="image">
+            <left>1756</left><top>60</top><width>40</width><height>40</height>
+            <texture colordiffuse="FF0B1119">lp_trash.png</texture>
+            <visible>Control.HasFocus(101)</visible>
+        </control>
+        <control type="label">
+            <left>1656</left><top>122</top><width>240</width><height>36</height>
+            <font>font_tiny</font><align>center</align><aligny>center</aligny>
+            <textcolor>FFFFFFFF</textcolor>
+            <label>$INFO[Window.Property(lbl.clear)]</label>
+            <visible>Control.HasFocus(101)</visible>
+        </control>
+        <control type="button" id="102">
+            <left>1830</left><top>44</top><width>72</width><height>72</height>
+            <texturefocus colordiffuse="FF7FD1FF">lp_circle.png</texturefocus>
+            <texturenofocus colordiffuse="33FFFFFF">lp_circle.png</texturenofocus>
+            <label></label>
+            <onleft>101</onleft><onright>101</onright>
+            <ondown>201</ondown><onup>noop</onup>
+        </control>
+        <control type="image">
+            <left>1846</left><top>60</top><width>40</width><height>40</height>
+            <texture colordiffuse="FFFFFFFF">lp_gear.png</texture>
+            <visible>!Control.HasFocus(102)</visible>
+        </control>
+        <control type="image">
+            <left>1846</left><top>60</top><width>40</width><height>40</height>
+            <texture colordiffuse="FF0B1119">lp_gear.png</texture>
+            <visible>Control.HasFocus(102)</visible>
+        </control>
+        <control type="label">
+            <left>1746</left><top>122</top><width>240</width><height>36</height>
+            <font>font_tiny</font><align>center</align><aligny>center</aligny>
+            <textcolor>FFFFFFFF</textcolor>
+            <label>$INFO[Window.Property(lbl.settings)]</label>
+            <visible>Control.HasFocus(102)</visible>
+        </control>
+
+        <control type="label">
+            <left>82</left><top>172</top><width>1300</width><height>100</height>
+            <font>font_title_main</font><aligny>center</aligny>
+            <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+            <label>$INFO[Window.Property(hero.title)]</label>
+        </control>
+        <control type="label">
+            <left>82</left><top>268</top><width>1300</width><height>50</height>
+            <font>font_main</font><aligny>center</aligny>
+            <textcolor>D9FFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+            <label>$INFO[Window.Property(hero.meta)]</label>
+        </control>
+        <control type="label">
+            <left>82</left><top>322</top><width>1300</width><height>44</height>
+            <font>font_main_bold</font><aligny>center</aligny>
+            <textcolor>FF7FD1FF</textcolor><shadowcolor>99000000</shadowcolor>
+            <label>$INFO[Window.Property(hero.progress)]</label>
+        </control>
+        <control type="label">
+            <left>82</left><top>374</top><width>1150</width><height>226</height>
+            <font>font_mini_plot</font>
+            <wrapmultiline>true</wrapmultiline>
+            <textcolor>CCFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+            <label>$INFO[Window.Property(hero.plot)]</label>
+        </control>
+
+        <control type="group">
+            <left>0</left><top>620</top>
+            <animation effect="slide" start="0,0" end="0,-316" time="380" tween="sine" easing="inout" condition="Control.HasFocus(202)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,-632" time="380" tween="sine" easing="inout" condition="Control.HasFocus(203)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,-948" time="380" tween="sine" easing="inout" condition="Control.HasFocus(204)">Conditional</animation>
+            <control type="group">
+                <top>0</top>
+                <visible>Integer.IsGreater(Container(201).NumItems,0)</visible>
+                <animation effect="fade" start="100" end="0" time="300" condition="Control.HasFocus(202) | Control.HasFocus(203) | Control.HasFocus(204)">Conditional</animation>
+                <control type="label">
+                    <left>82</left><top>0</top><width>1500</width><height>56</height>
+                    <font>font_main_bold</font><aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[Window.Property(row1.label)]</label>
+                </control>
+                <control type="list" id="201">
+                    <left>42</left><top>50</top><width>1878</width><height>250</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="sine" easing="inout">320</scrolltime>
+                    <onup>101</onup>
+                    <ondown>202</ondown>
+                    <itemlayout width="408" height="250">
+                <control type="group">
+                    <left>40</left>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture colordiffuse="FF162532">lp_mask.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture diffuse="lp_mask.png" background="true">$INFO[ListItem.Art(card)]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>0</left><top>108</top><width>384</width><height>120</height>
+                    <texture colordiffuse="E6000000" diffuse="lp_mask.png">lp_grad_bottom.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(cardlabel))</visible>
+                </control>
+                <control type="label">
+                    <left>18</left><top>110</top><width>348</width><height>92</height>
+                    <font>font_mini_bold</font><aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[ListItem.Property(cardlabel)]</label>
+                </control>
+                <control type="image">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texture colordiffuse="59FFFFFF">white.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="progress">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texturebg />
+                    <lefttexture />
+                    <midtexture colordiffuse="FF7FD1FF">white.png</midtexture>
+                    <righttexture />
+                    <overlaytexture />
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <texture colordiffuse="CC0B1119">lp_pill.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="label">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <font>font_tiny_bold</font><align>center</align><aligny>center</aligny>
+                    <textcolor>FF7FD1FF</textcolor>
+                    <label>$INFO[ListItem.PercentPlayed]%</label>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                    <control type="image">
+                        <left>0</left><top>12</top><width>384</width><height>216</height>
+                        <texture colordiffuse="66000000">lp_mask.png</texture>
+                        <visible>Control.HasFocus(201)</visible>
+                    </control>
+                </control>
+                    </itemlayout>
+                    <focusedlayout width="408" height="250">
+                <control type="group">
+                    <left>40</left>
+                    <animation effect="zoom" start="100" end="106" center="auto" time="180" tween="sine" easing="out" condition="Control.HasFocus(201)">Conditional</animation>
+                    <control type="image">
+                        <left>-26</left><top>-14</top><width>436</width><height>268</height>
+                        <texture colordiffuse="8C7FD1FF">lp_glow.png</texture>
+                        <visible>Control.HasFocus(201)</visible>
+                    </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture colordiffuse="FF162532">lp_mask.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture diffuse="lp_mask.png" background="true">$INFO[ListItem.Art(card)]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>0</left><top>108</top><width>384</width><height>120</height>
+                    <texture colordiffuse="E6000000" diffuse="lp_mask.png">lp_grad_bottom.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(cardlabel))</visible>
+                </control>
+                <control type="label">
+                    <left>18</left><top>110</top><width>348</width><height>92</height>
+                    <font>font_mini_bold</font><aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[ListItem.Property(cardlabel)]</label>
+                </control>
+                <control type="image">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texture colordiffuse="59FFFFFF">white.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="progress">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texturebg />
+                    <lefttexture />
+                    <midtexture colordiffuse="FF7FD1FF">white.png</midtexture>
+                    <righttexture />
+                    <overlaytexture />
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <texture colordiffuse="CC0B1119">lp_pill.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="label">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <font>font_tiny_bold</font><align>center</align><aligny>center</aligny>
+                    <textcolor>FF7FD1FF</textcolor>
+                    <label>$INFO[ListItem.PercentPlayed]%</label>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                    <control type="image">
+                        <left>-6</left><top>6</top><width>396</width><height>228</height>
+                        <texture colordiffuse="FF7FD1FF">lp_border.png</texture>
+                        <visible>Control.HasFocus(201)</visible>
+                    </control>
+                </control>
+                    </focusedlayout>
+                </control>
+            </control>
+            <control type="group">
+                <top>316</top>
+                <visible>Integer.IsGreater(Container(202).NumItems,0)</visible>
+                <animation effect="fade" start="100" end="0" time="300" condition="Control.HasFocus(203) | Control.HasFocus(204)">Conditional</animation>
+                <control type="label">
+                    <left>82</left><top>0</top><width>1500</width><height>56</height>
+                    <font>font_main_bold</font><aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[Window.Property(row2.label)]</label>
+                </control>
+                <control type="list" id="202">
+                    <left>42</left><top>50</top><width>1878</width><height>250</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="sine" easing="inout">320</scrolltime>
+                    <onup>201</onup>
+                    <ondown>203</ondown>
+                    <itemlayout width="408" height="250">
+                <control type="group">
+                    <left>40</left>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture colordiffuse="FF162532">lp_mask.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture diffuse="lp_mask.png" background="true">$INFO[ListItem.Art(card)]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>0</left><top>108</top><width>384</width><height>120</height>
+                    <texture colordiffuse="E6000000" diffuse="lp_mask.png">lp_grad_bottom.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(cardlabel))</visible>
+                </control>
+                <control type="label">
+                    <left>18</left><top>110</top><width>348</width><height>92</height>
+                    <font>font_mini_bold</font><aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[ListItem.Property(cardlabel)]</label>
+                </control>
+                <control type="image">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texture colordiffuse="59FFFFFF">white.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="progress">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texturebg />
+                    <lefttexture />
+                    <midtexture colordiffuse="FF7FD1FF">white.png</midtexture>
+                    <righttexture />
+                    <overlaytexture />
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <texture colordiffuse="CC0B1119">lp_pill.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="label">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <font>font_tiny_bold</font><align>center</align><aligny>center</aligny>
+                    <textcolor>FF7FD1FF</textcolor>
+                    <label>$INFO[ListItem.PercentPlayed]%</label>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                    <control type="image">
+                        <left>0</left><top>12</top><width>384</width><height>216</height>
+                        <texture colordiffuse="66000000">lp_mask.png</texture>
+                        <visible>Control.HasFocus(202)</visible>
+                    </control>
+                </control>
+                    </itemlayout>
+                    <focusedlayout width="408" height="250">
+                <control type="group">
+                    <left>40</left>
+                    <animation effect="zoom" start="100" end="106" center="auto" time="180" tween="sine" easing="out" condition="Control.HasFocus(202)">Conditional</animation>
+                    <control type="image">
+                        <left>-26</left><top>-14</top><width>436</width><height>268</height>
+                        <texture colordiffuse="8C7FD1FF">lp_glow.png</texture>
+                        <visible>Control.HasFocus(202)</visible>
+                    </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture colordiffuse="FF162532">lp_mask.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture diffuse="lp_mask.png" background="true">$INFO[ListItem.Art(card)]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>0</left><top>108</top><width>384</width><height>120</height>
+                    <texture colordiffuse="E6000000" diffuse="lp_mask.png">lp_grad_bottom.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(cardlabel))</visible>
+                </control>
+                <control type="label">
+                    <left>18</left><top>110</top><width>348</width><height>92</height>
+                    <font>font_mini_bold</font><aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[ListItem.Property(cardlabel)]</label>
+                </control>
+                <control type="image">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texture colordiffuse="59FFFFFF">white.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="progress">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texturebg />
+                    <lefttexture />
+                    <midtexture colordiffuse="FF7FD1FF">white.png</midtexture>
+                    <righttexture />
+                    <overlaytexture />
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <texture colordiffuse="CC0B1119">lp_pill.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="label">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <font>font_tiny_bold</font><align>center</align><aligny>center</aligny>
+                    <textcolor>FF7FD1FF</textcolor>
+                    <label>$INFO[ListItem.PercentPlayed]%</label>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                    <control type="image">
+                        <left>-6</left><top>6</top><width>396</width><height>228</height>
+                        <texture colordiffuse="FF7FD1FF">lp_border.png</texture>
+                        <visible>Control.HasFocus(202)</visible>
+                    </control>
+                </control>
+                    </focusedlayout>
+                </control>
+            </control>
+            <control type="group">
+                <top>632</top>
+                <visible>Integer.IsGreater(Container(203).NumItems,0)</visible>
+                <animation effect="fade" start="100" end="0" time="300" condition="Control.HasFocus(204)">Conditional</animation>
+                <control type="label">
+                    <left>82</left><top>0</top><width>1500</width><height>56</height>
+                    <font>font_main_bold</font><aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[Window.Property(row3.label)]</label>
+                </control>
+                <control type="list" id="203">
+                    <left>42</left><top>50</top><width>1878</width><height>250</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="sine" easing="inout">320</scrolltime>
+                    <onup>202</onup>
+                    <ondown>204</ondown>
+                    <itemlayout width="408" height="250">
+                <control type="group">
+                    <left>40</left>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture colordiffuse="FF162532">lp_mask.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture diffuse="lp_mask.png" background="true">$INFO[ListItem.Art(card)]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>0</left><top>108</top><width>384</width><height>120</height>
+                    <texture colordiffuse="E6000000" diffuse="lp_mask.png">lp_grad_bottom.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(cardlabel))</visible>
+                </control>
+                <control type="label">
+                    <left>18</left><top>110</top><width>348</width><height>92</height>
+                    <font>font_mini_bold</font><aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[ListItem.Property(cardlabel)]</label>
+                </control>
+                <control type="image">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texture colordiffuse="59FFFFFF">white.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="progress">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texturebg />
+                    <lefttexture />
+                    <midtexture colordiffuse="FF7FD1FF">white.png</midtexture>
+                    <righttexture />
+                    <overlaytexture />
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <texture colordiffuse="CC0B1119">lp_pill.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="label">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <font>font_tiny_bold</font><align>center</align><aligny>center</aligny>
+                    <textcolor>FF7FD1FF</textcolor>
+                    <label>$INFO[ListItem.PercentPlayed]%</label>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                    <control type="image">
+                        <left>0</left><top>12</top><width>384</width><height>216</height>
+                        <texture colordiffuse="66000000">lp_mask.png</texture>
+                        <visible>Control.HasFocus(203)</visible>
+                    </control>
+                </control>
+                    </itemlayout>
+                    <focusedlayout width="408" height="250">
+                <control type="group">
+                    <left>40</left>
+                    <animation effect="zoom" start="100" end="106" center="auto" time="180" tween="sine" easing="out" condition="Control.HasFocus(203)">Conditional</animation>
+                    <control type="image">
+                        <left>-26</left><top>-14</top><width>436</width><height>268</height>
+                        <texture colordiffuse="8C7FD1FF">lp_glow.png</texture>
+                        <visible>Control.HasFocus(203)</visible>
+                    </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture colordiffuse="FF162532">lp_mask.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture diffuse="lp_mask.png" background="true">$INFO[ListItem.Art(card)]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>0</left><top>108</top><width>384</width><height>120</height>
+                    <texture colordiffuse="E6000000" diffuse="lp_mask.png">lp_grad_bottom.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(cardlabel))</visible>
+                </control>
+                <control type="label">
+                    <left>18</left><top>110</top><width>348</width><height>92</height>
+                    <font>font_mini_bold</font><aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[ListItem.Property(cardlabel)]</label>
+                </control>
+                <control type="image">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texture colordiffuse="59FFFFFF">white.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="progress">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texturebg />
+                    <lefttexture />
+                    <midtexture colordiffuse="FF7FD1FF">white.png</midtexture>
+                    <righttexture />
+                    <overlaytexture />
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <texture colordiffuse="CC0B1119">lp_pill.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="label">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <font>font_tiny_bold</font><align>center</align><aligny>center</aligny>
+                    <textcolor>FF7FD1FF</textcolor>
+                    <label>$INFO[ListItem.PercentPlayed]%</label>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                    <control type="image">
+                        <left>-6</left><top>6</top><width>396</width><height>228</height>
+                        <texture colordiffuse="FF7FD1FF">lp_border.png</texture>
+                        <visible>Control.HasFocus(203)</visible>
+                    </control>
+                </control>
+                    </focusedlayout>
+                </control>
+            </control>
+            <control type="group">
+                <top>948</top>
+                <visible>Integer.IsGreater(Container(204).NumItems,0)</visible>
+                <control type="label">
+                    <left>82</left><top>0</top><width>1500</width><height>56</height>
+                    <font>font_main_bold</font><aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[Window.Property(row4.label)]</label>
+                </control>
+                <control type="list" id="204">
+                    <left>42</left><top>50</top><width>1878</width><height>250</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="sine" easing="inout">320</scrolltime>
+                    <onup>203</onup>
+                    <ondown>noop</ondown>
+                    <itemlayout width="408" height="250">
+                <control type="group">
+                    <left>40</left>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture colordiffuse="FF162532">lp_mask.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture diffuse="lp_mask.png" background="true">$INFO[ListItem.Art(card)]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>0</left><top>108</top><width>384</width><height>120</height>
+                    <texture colordiffuse="E6000000" diffuse="lp_mask.png">lp_grad_bottom.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(cardlabel))</visible>
+                </control>
+                <control type="label">
+                    <left>18</left><top>110</top><width>348</width><height>92</height>
+                    <font>font_mini_bold</font><aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[ListItem.Property(cardlabel)]</label>
+                </control>
+                <control type="image">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texture colordiffuse="59FFFFFF">white.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="progress">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texturebg />
+                    <lefttexture />
+                    <midtexture colordiffuse="FF7FD1FF">white.png</midtexture>
+                    <righttexture />
+                    <overlaytexture />
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <texture colordiffuse="CC0B1119">lp_pill.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="label">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <font>font_tiny_bold</font><align>center</align><aligny>center</aligny>
+                    <textcolor>FF7FD1FF</textcolor>
+                    <label>$INFO[ListItem.PercentPlayed]%</label>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                    <control type="image">
+                        <left>0</left><top>12</top><width>384</width><height>216</height>
+                        <texture colordiffuse="66000000">lp_mask.png</texture>
+                        <visible>Control.HasFocus(204)</visible>
+                    </control>
+                </control>
+                    </itemlayout>
+                    <focusedlayout width="408" height="250">
+                <control type="group">
+                    <left>40</left>
+                    <animation effect="zoom" start="100" end="106" center="auto" time="180" tween="sine" easing="out" condition="Control.HasFocus(204)">Conditional</animation>
+                    <control type="image">
+                        <left>-26</left><top>-14</top><width>436</width><height>268</height>
+                        <texture colordiffuse="8C7FD1FF">lp_glow.png</texture>
+                        <visible>Control.HasFocus(204)</visible>
+                    </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture colordiffuse="FF162532">lp_mask.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>12</top><width>384</width><height>216</height>
+                    <texture diffuse="lp_mask.png" background="true">$INFO[ListItem.Art(card)]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>0</left><top>108</top><width>384</width><height>120</height>
+                    <texture colordiffuse="E6000000" diffuse="lp_mask.png">lp_grad_bottom.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(cardlabel))</visible>
+                </control>
+                <control type="label">
+                    <left>18</left><top>110</top><width>348</width><height>92</height>
+                    <font>font_mini_bold</font><aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$INFO[ListItem.Property(cardlabel)]</label>
+                </control>
+                <control type="image">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texture colordiffuse="59FFFFFF">white.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="progress">
+                    <left>18</left><top>214</top><width>348</width><height>6</height>
+                    <texturebg />
+                    <lefttexture />
+                    <midtexture colordiffuse="FF7FD1FF">white.png</midtexture>
+                    <righttexture />
+                    <overlaytexture />
+                    <info>ListItem.PercentPlayed</info>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="image">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <texture colordiffuse="CC0B1119">lp_pill.png</texture>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                <control type="label">
+                    <left>290</left><top>24</top><width>82</width><height>38</height>
+                    <font>font_tiny_bold</font><align>center</align><aligny>center</aligny>
+                    <textcolor>FF7FD1FF</textcolor>
+                    <label>$INFO[ListItem.PercentPlayed]%</label>
+                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                </control>
+                    <control type="image">
+                        <left>-6</left><top>6</top><width>396</width><height>228</height>
+                        <texture colordiffuse="FF7FD1FF">lp_border.png</texture>
+                        <visible>Control.HasFocus(204)</visible>
+                    </control>
+                </control>
+                    </focusedlayout>
+                </control>
+            </control>
+        </control>
+
+        <control type="textbox">
+            <left>260</left><top>600</top><width>1400</width><height>200</height>
+            <font>font_main</font><align>center</align>
+            <textcolor>B3FFFFFF</textcolor>
+            <label>$INFO[Window.Property(empty)]</label>
+            <visible>!String.IsEmpty(Window.Property(empty))</visible>
+        </control>
+    </controls>
+</window>

@@ -4528,3 +4528,19 @@ msgctxt "#32655"
 msgid "The row of picture and sound badges (1080p, AVC, AAC ...) at the foot of Home and the hubs. Off: they show in the player only."
 msgstr "صف شارات الصورة والصوت (1080p وAVC وAAC ...) أسفل الصفحة الرئيسية والأقسام. عند الإيقاف تظهر في المشغّل فقط."
 
+msgctxt "#32660"
+msgid "View"
+msgstr "طريقة العرض"
+
+msgctxt "#32661"
+msgid "How AB Tools opens: pictures (simple), the detailed page, or the classic list."
+msgstr "كيف تُفتح AB Tools: بالصور (مبسّطة)، أو الصفحة المفصّلة، أو القائمة الكلاسيكية."
+
+msgctxt "#32662"
+msgid "Pictures (simple)"
+msgstr "بالصور (مبسّطة)"
+
+msgctxt "#32663"
+msgid "Detailed page"
+msgstr "الصفحة المفصّلة"
+

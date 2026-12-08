@@ -161,6 +161,7 @@ class Page(xbmcgui.WindowXML):
         # __init__ is not called with our keyword (usual add-on pattern).
         self.model = kwargs.get('model')
         self.start_cat = kwargs.get('start_cat')
+        self.back_to_tabs = bool(kwargs.get('back_to_tabs'))   # 4.12.174 picture view
         self.dir = direction()
         self.cat_id, self.item_id = IDS[self.dir]
         self.cats = []
@@ -406,6 +407,13 @@ class Page(xbmcgui.WindowXML):
                 if not self._gone():
                     self.setFocusId(self.item_id)
                 return
+            if self.back_to_tabs:           # 4.12.174: cards -> the section tabs first
+                try:
+                    if self.getFocusId() == self.item_id:
+                        self.setFocusId(self.cat_id)
+                        return
+                except Exception:
+                    pass
             self.close()
             return
         self._follow_category()
@@ -613,7 +621,9 @@ def set_page_enabled(addon_id, on):
         _log('cannot save the menu view: %s' % e, xbmc.LOGWARNING)
 
 
-def open_page(model, start_cat=None):
+def open_page(model, start_cat=None, xml=None):
+    """xml (4.12.174): another layout of the same page - abk_tiles.xml, the
+    picture view - with the same control ids. None = abk_settings.xml."""
     # 4.8.27: the guard is a heartbeat the page refreshes while it is open; a
     # page that stopped (crash, hidden window) no longer blocks the add-on
     guard = 'abk.page.%s.open' % getattr(model, 'key', 'page')
@@ -631,7 +641,8 @@ def open_page(model, start_cat=None):
     home.clearProperty(ANY_CLOSING)
     home.setProperty(ANY_REOPEN, getattr(model, 'reopen', '') or REOPEN.get(key, ''))
     try:
-        win = Page(XML, tools_path(), 'Default', '1080i', model=model, start_cat=start_cat)
+        win = Page(xml or XML, tools_path(), 'Default', '1080i', model=model, start_cat=start_cat,
+                   back_to_tabs=bool(xml and xml != XML))
         win.doModal()
         win.closing = True
         if win.worker is not None:

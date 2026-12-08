@@ -1,3 +1,17 @@
+v4.12.174  (2026-12-08)
+- Picture view (default): settings_engine.open_page(model, start_cat, xml)
+  opens abk_tiles.xml - the same page and control ids as abk_settings.xml,
+  sections as a horizontal row of picture tabs, entries as a panel of picture
+  cards (icon 156 px, name up to 2 lines, On / Off pill or Label2 value), the
+  focused entry's description as one dim line at the foot. Made by
+  tools/gen_tiles_window.py (generic + AF3 theme-colour copy, injected into
+  AF3's 1080i like abk_settings.xml); selftest compares both.
+- Card names drop a trailing "(...)" in the picture view.
+- "Classic list view" category -> "View": a picture picker (grid_ui) of
+  Pictures / Detailed page / Classic list. menu_view.txt: tiles | page | list
+  ('window' from older versions = the default, pictures). A view picked on
+  the open page opens in the same process once the page has closed.
+
 v4.12.173  (2026-12-08)
 - Search All colours: 4.12.172 parsed the colour theme file, only for a
   theme named "Lucent Glass*", and the panels stayed blue next to the Glass

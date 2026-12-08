@@ -7,6 +7,8 @@ Widget paths (newest first, optional &limit=N):
     plugin://plugin.video.abukarim.lastplayed/?list=episodes
     plugin://plugin.video.abukarim.lastplayed/?list=inprogress
     plugin://plugin.video.abukarim.lastplayed/?list=other
+Launching the add-on itself opens the home screen (resources/lib/home.py);
+?list=menu gives the old folder menu.
 """
 
 import json
@@ -56,13 +58,24 @@ def _when(ts):
     return time.strftime('%Y-%m-%d', lt)
 
 
+def _is_episode(e):
+    """Episode by type, or by its show + episode number (some players start
+    episodes without the episode media type)."""
+    if e.get('type') == 'episode':
+        return True
+    try:
+        return bool(e.get('show')) and int(e.get('episode', -1)) > 0
+    except (TypeError, ValueError):
+        return False
+
+
 def _filter(items, which):
     if which == 'movies':
-        return [i for i in items if i.get('type') == 'movie']
+        return [i for i in items if i.get('type') == 'movie' and not _is_episode(i)]
     if which == 'episodes':
-        return [i for i in items if i.get('type') == 'episode']
+        return [i for i in items if _is_episode(i)]
     if which == 'other':
-        return [i for i in items if i.get('type') not in ('movie', 'episode')]
+        return [i for i in items if i.get('type') != 'movie' and not _is_episode(i)]
     if which == 'inprogress':
         return [i for i in items if 3 <= _pct(i) <= 92]
     return items
@@ -374,6 +387,14 @@ def root():
     xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
 
 
+def open_home():
+    """Add-on launched: show the home window instead of a folder listing."""
+    if HANDLE >= 0:
+        xbmcplugin.endOfDirectory(HANDLE, succeeded=False, updateListing=False, cacheToDisc=False)
+    import home
+    home.open_home(sys.modules[__name__])
+
+
 def main():
     action = ARGS.get('action')
     if action == 'play':
@@ -393,12 +414,16 @@ def main():
             xbmc.executebuiltin('Container.Refresh')
         return
     which = ARGS.get('list')
-    if which:
+    if which == 'menu':
+        root()
+    elif which:
         try:
             limit = int(ARGS.get('limit') or 0)
         except ValueError:
             limit = 0
         show_list(which, limit)
+    elif _setting_bool('home_ui', True):
+        open_home()
     else:
         root()
 

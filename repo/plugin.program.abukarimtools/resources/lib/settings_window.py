@@ -17,6 +17,7 @@ categories (remembered in addon_data/menu_view.txt; the classic list has
 "Settings view" to come back).
 """
 import os
+import re
 
 import xbmc
 import xbmcaddon
@@ -33,12 +34,60 @@ S_CLASSIC = 32190               # "Classic list view"
 S_CLASSIC_DESC = 32194
 
 
+S_VIEW = 32660                  # "View" (4.12.174)
+S_VIEW_DESC = 32661
+VIEWS = (('tiles', 32662, 'tiles.png'), ('page', 32663, 'page.png'), ('list', S_CLASSIC, 'list.png'))
+XMLS = {'tiles': 'abk_tiles.xml', 'page': 'abk_settings.xml'}
+_next = []                      # view picked on the open page: opened after it closes
+
+
 def enabled():
     return engine.page_enabled(ADDON_ID)
 
 
 def set_enabled(on):
     engine.set_page_enabled(ADDON_ID, on)
+
+
+def view_mode():
+    """4.12.174: 'tiles' (pictures, the default), 'page' (the detailed
+    settings page of 4.8.23) or 'list' (the classic folders). menu_view.txt
+    'window' (written before 4.12.174) means the default now."""
+    try:
+        with open(engine.view_file(ADDON_ID), 'r') as f:
+            v = f.read().strip()
+    except Exception:
+        v = ''
+    return v if v in ('page', 'list') else 'tiles'
+
+
+def set_view(mode):
+    if mode == 'list':
+        set_enabled(False)
+        return
+    try:
+        path = engine.view_file(ADDON_ID)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w') as f:
+            f.write('page' if mode == 'page' else 'tiles')
+    except Exception as e:
+        xbmc.log('[AbukarimTools Settings] cannot save the view: %s' % e, xbmc.LOGWARNING)
+
+
+def _pick_view(page):
+    """The "View" card: three pictures - Pictures / Detailed page / Classic list."""
+    from resources.lib import grid_ui
+    cur = view_mode()
+    base = os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon(ADDON_ID).getAddonInfo('path')),
+                        'resources', 'media', 'views')
+    items = [{'label': T(lid), 'art': os.path.join(base, img), 'fit': 'fill', 'current': key == cur}
+             for key, lid, img in VIEWS]
+    i = grid_ui.pick(T(S_VIEW), items, preselect=[v[0] for v in VIEWS].index(cur))
+    if i < 0 or VIEWS[i][0] == cur:
+        return
+    set_view(VIEWS[i][0])
+    _next[:] = [VIEWS[i][0]]
+    page.close()
 
 
 def _plugin(mode):
@@ -81,11 +130,19 @@ class ToolsModel(object):
     title = 'ABUKARIM TOOLS'
     key = 'tools'
 
-    def __init__(self):
+    def __init__(self, short=False):
+        self.short = short              # 4.12.174: picture view - shorter names
         addon = xbmcaddon.Addon(ADDON_ID)
         self.version = addon.getAddonInfo('version')
         p = xbmcvfs.translatePath(addon.getAddonInfo('path'))
         self.path = p if p.endswith(('/', '\\')) else p + os.sep
+
+    def _name(self, label_id):
+        """The entry name; on a picture card without its "(...)" tail."""
+        t = T(label_id)
+        if self.short:
+            t = re.sub(r'\s*[(（][^()（）]*[)）]\s*$', '', t).strip() or t
+        return t
 
     def _icon(self, key):
         rel = menu_model.icon_rel(key)
@@ -102,8 +159,8 @@ class ToolsModel(object):
                for key, label_id, icon_key, _items in menu_model.CATEGORIES]
         out.append({'key': 'support', 'label': T(S_SUPPORT), 'icon': self._icon('support'),
                     'desc': T(menu_model.CATEGORY_DESC['support']), 'run': _plugin('support')})
-        out.append({'key': 'classic', 'label': T(S_CLASSIC), 'icon': self._icon('cat_toggle'),
-                    'desc': T(S_CLASSIC_DESC), 'run': _classic})
+        out.append({'key': 'view', 'label': T(S_VIEW), 'icon': self._icon('cat_toggle'),
+                    'desc': T(S_VIEW_DESC), 'run': _pick_view})
         return out
 
     back_label = property(lambda self: T(32285))
@@ -123,12 +180,12 @@ class ToolsModel(object):
                 if not menu_model.visible(mode):
                     continue
                 if mode in menu_model.GROUPS:
-                    out.append({'id': mode, 'label': T(label_id), 'icon': self._icon(mode),
+                    out.append({'id': mode, 'label': self._name(label_id), 'icon': self._icon(mode),
                                 'desc': T(menu_model.DESC[mode]) if mode in menu_model.DESC else '',
                                 'open': mode,
                                 'value': (lambda m=mode: menu_model.group_summary(m))})
                     continue
-                e = {'id': mode, 'label': T(label_id), 'icon': self._icon(mode),
+                e = {'id': mode, 'label': self._name(label_id), 'icon': self._icon(mode),
                      'desc': menu_model.desc_text(mode, T),
                      'run': _run_wizard if mode == 'abukarimwizard' else
                             _toggle_glass if mode == 'ab_glass' else _plugin(mode)}
@@ -149,4 +206,18 @@ def _toggle_glass(page):
 
 
 def open_window(start_cat=None):
-    engine.open_page(ToolsModel(), start_cat)
+    # 4.12.174: the picture view by default; a view picked on the page opens
+    # here once the page has closed (same process - no second launch racing
+    # the page's open-guard)
+    for _ in range(3):
+        del _next[:]
+        mode = view_mode()
+        if mode == 'list':
+            mode = 'tiles'              # asked for the page itself (?mode=settings_window)
+        engine.open_page(ToolsModel(short=(mode == 'tiles')), start_cat, xml=XMLS[mode])
+        if not _next:
+            return
+        if _next[0] == 'list':
+            xbmc.executebuiltin('ActivateWindow(Programs,"plugin://%s/?view=list",return)' % ADDON_ID)
+            return
+        start_cat = None

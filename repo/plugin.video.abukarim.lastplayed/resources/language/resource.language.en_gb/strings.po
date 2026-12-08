@@ -167,3 +167,59 @@ msgstr ""
 msgctxt "#30089"
 msgid "Play from sources (add-on)"
 msgstr ""
+
+msgctxt "#30090"
+msgid "Home"
+msgstr ""
+
+msgctxt "#30091"
+msgid "Continue watching"
+msgstr ""
+
+msgctxt "#30092"
+msgid "Recent movies"
+msgstr ""
+
+msgctxt "#30093"
+msgid "Recent episodes"
+msgstr ""
+
+msgctxt "#30095"
+msgid "Resume from %s"
+msgstr ""
+
+msgctxt "#30096"
+msgid "Nothing here yet.[CR]Play a movie or an episode from any add-on and it will appear here."
+msgstr ""
+
+msgctxt "#30097"
+msgid "Exit the add-on?"
+msgstr ""
+
+msgctxt "#30098"
+msgid "Open the home screen when the add-on starts"
+msgstr ""
+
+msgctxt "#30099"
+msgid "Poster rows with a backdrop of the focused title. Off: the classic folder menu. Widgets are not affected."
+msgstr ""
+
+msgctxt "#30100"
+msgid "No episodes played yet"
+msgstr ""
+
+msgctxt "#30101"
+msgid "No movies played yet"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Watched %d%%"
+msgstr ""
+
+msgctxt "#30103"
+msgid "%s left"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Watched"
+msgstr ""

@@ -65,6 +65,7 @@ ID ranges:
   32640-32653  Player page: options per player style (4.12.165)
   32654-32655  Codec badges on Home / hubs (4.12.166)
   32620-32629  AF3 Hub Positions (4.12.168-169)
+  32660-32663  Picture view (4.12.174)
 """
 
 STRINGS = {
@@ -1438,4 +1439,8 @@ STRINGS = {
     32612: ('Arabic Section: open ArabLite', 'القسم العربي: فتح ArabLite'),
     32613: ('Standing on the tab opens the ArabLite interface after the same wait as the YouTube tab, and Back returns to the previous tab. The section\'s lists are set aside and come back when you choose them again.', 'الوقوف على التبويب يفتح واجهة ArabLite بعد مدة الانتظار نفسها لتبويب يوتيوب، وزر الرجوع يعيدك إلى التبويب السابق. تُحفظ قوائم القسم جانبًا وتعود عند اختيارها مجددًا.'),
     32614: ('The Arabic Section now opens ArabLite', 'أصبح القسم العربي يفتح ArabLite'),
+    32660: ('View', 'طريقة العرض'),
+    32661: ('How AB Tools opens: pictures (simple), the detailed page, or the classic list.', 'كيف تُفتح AB Tools: بالصور (مبسّطة)، أو الصفحة المفصّلة، أو القائمة الكلاسيكية.'),
+    32662: ('Pictures (simple)', 'بالصور (مبسّطة)'),
+    32663: ('Detailed page', 'الصفحة المفصّلة'),
 }

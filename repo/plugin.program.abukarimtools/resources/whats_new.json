@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.174",
+   "en": [
+    "AB Tools opens as pictures: the sections are picture tabs at the top and every option is a picture card with a short name and On / Off or its current value - no long text on the cards. The detailed page and the classic list stay under \"View\"."
+   ],
+   "ar": [
+    "تُفتح AB Tools الآن بالصور: الأقسام صور في الأعلى، وكل خيار بطاقة بصورة واسم قصير وحالته (مفعّل / متوقف) أو قيمته الحالية، دون نصوص طويلة على البطاقات. وتبقى الصفحة المفصّلة والقائمة الكلاسيكية متاحتين من «طريقة العرض»."
+   ]
+  },
+  {
    "v": "4.12.173",
    "en": [
     "Search All: the panels now take the Glass Look's own dialog colour (black with Glass AMOLED, and its glass opacity) - 4.12.172 left them blue - and the tabs at the top are narrower again."

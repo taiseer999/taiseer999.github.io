@@ -3749,6 +3749,18 @@ PATCHES = [
         'no_skin_reload': True,
         'description': 'AF3: AB Tools settings window (theme colours)',
     },
+    # 4.12.174: the picture view of the same page, in the theme colours too
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'abk_tiles.xml'),
+        'inject_file': True,
+        'binary': True,
+        'replace': True,
+        'not_found_ok': True,
+        'inject_source': os.path.join('resources', 'af3_settings', 'abk_tiles.xml'),
+        'no_skin_reload': True,
+        'description': 'AF3: AB Tools picture view (theme colours)',
+    },
     {
         'addon_id': 'skin.arctic.fuse.3',
         'rel_path': os.path.join('1080i', 'VideoOSD.xml'),

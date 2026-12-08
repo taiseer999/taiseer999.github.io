@@ -259,6 +259,22 @@ try:
             fail('%s differs from tools/gen_settings_window.py - run the generator '
                  '(never hand-edit the window)' % os.path.relpath(path, ROOT))
     print('Settings window: generator == shipped (%d files)' % len(gen_sw.outputs()))
+    # 4.12.174: the picture view, same rule
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    spec = importlib.util.spec_from_file_location(
+        'abk_gen_tiles', os.path.join(ROOT, 'tools', 'gen_tiles_window.py'))
+    gen_tw = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen_tw)
+    for path, xml in gen_tw.outputs().items():
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                same = f.read() == xml
+        except Exception:
+            same = False
+        if not same:
+            fail('%s differs from tools/gen_tiles_window.py - run the generator'
+                 % os.path.relpath(path, ROOT))
+    print('Picture view: generator == shipped (%d files)' % len(gen_tw.outputs()))
 except Exception as e:
     fail('settings window generator check: %s' % e)
 
