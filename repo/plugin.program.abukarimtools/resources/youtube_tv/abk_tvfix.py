@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: LicenseRef-ABTools
+# Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 # Injected into plugin.video.youtube (resources/lib/youtube/tv/abk_tvfix.py) by AB Tools.
 # AB Tools puts it back after every YouTube update; editing it here is pointless.
 """ABK TV fix: the YouTube TV window, readable in Arabic, on any YouTube 8.x version.

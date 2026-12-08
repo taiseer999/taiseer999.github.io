@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.171",
+   "en": [
+    "Licence notices: every AB Tools file now carries its copyright line, and THIRD-PARTY-NOTICES.txt names the parts that come from others (the script.skinvariables fix files under GPL-3.0, and the two font files that belong to Amazon and Black Foundry). Nothing changes in how AB Tools works."
+   ],
+   "ar": [
+    "إشعارات الترخيص: صار كل ملف من ملفات AB Tools يحمل سطر حقوق النشر، ويذكر ملف THIRD-PARTY-NOTICES.txt الأجزاء المأخوذة من غيرها (ملفات إصلاح script.skinvariables بترخيص GPL-3.0، وملفّي الخطوط اللذين يعودان إلى أمازون وBlack Foundry). لا يتغير شيء في عمل AB Tools."
+   ]
+  },
+  {
    "v": "4.12.170",
    "en": [
     "New Look: updated to the current Piers setup - the hubs in the new order (Arabic Section and Dex Hub beside the first hubs, Add-ons last), the Arabic Section without its old widget rows, and the hubs' own settings (type, layout, names, icons, spotlight) set with the menus. \"Restore the previous look\" also puts those settings back."

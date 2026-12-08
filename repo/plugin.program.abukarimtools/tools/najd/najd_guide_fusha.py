@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: LicenseRef-ABTools
+# Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 """Redraw the text of Najd's guide slides in Modern Standard Arabic (Piers edition).
 python3 najd_guide_fusha.py <guide_dir_in> <guide_dir_out> <font_dir>"""
 import os, sys

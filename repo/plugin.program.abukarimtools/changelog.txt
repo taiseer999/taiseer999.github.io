@@ -1,3 +1,16 @@
+v4.12.171  (2026-12-08)
+- Licence notices. The AB Tools copyright header added to the own files
+  that had none (resources/youtube_tv/abk_tvfix.py, seek_preview and
+  vendor __init__.py, tools/najd/*.py); every other Python file already had
+  it or carries its own third-party licence (segno BSD, speedtest Apache,
+  imdb.py MIT - all listed).
+- resources/skinvariables_fix/preview_*.py: header now says they are changed
+  copies of script.skinvariables (jurialmunkey), GPL-3.0, and
+  THIRD-PARTY-NOTICES.txt lists them.
+- THIRD-PARTY-NOTICES.txt, fonts: corrected - resources/fonts/Noto-Bold.ttf
+  is Amazon Ember V2 Medium (Amazon) and Noto-Regular.ttf is tonos (Black
+  Foundry); neither is under the AB Tools licence or any free licence.
+
 v4.12.170  (2026-12-07)
 - New Look (af3_newlook): shipped AF3 menus refreshed from the reference box
   (script.skinvariables addon_data, 2026-12-07): skinvariables-shortcut-

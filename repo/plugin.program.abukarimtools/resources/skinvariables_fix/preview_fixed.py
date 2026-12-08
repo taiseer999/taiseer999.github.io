@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 # License: GPL v.3 https://www.gnu.org/copyleft/gpl.html
+# Changed copy of resources/lib/viewtypes/preview.py from script.skinvariables by
+# jurialmunkey. It stays under GPL-3.0 (resources/licenses/GPL-3.0.txt), not the AB Tools
+# licence; see THIRD-PARTY-NOTICES.txt.
 # ABUKARIM: upstream fix #103 - no ListItems kept after the dialog closes
 import xbmc
 from itertools import islice

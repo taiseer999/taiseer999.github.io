@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: LicenseRef-ABTools
+# Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 """Najd (Piers edition): Gulf-dialect UI text -> Modern Standard Arabic.
 Usage: python3 fusha_najd.py <addon_dir>   (re-run after each upstream rebase)"""
 import io, os, re, sys, tokenize
