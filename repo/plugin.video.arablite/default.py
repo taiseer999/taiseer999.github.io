@@ -210,6 +210,41 @@ def ask_resume(seconds=0, pct=0.0):
     return 0 if choice == 1 else (seconds or -pct)
 
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_GLASS_XML = os.path.join(_HERE, "resources", "skins", "Default", "1080i", "lucent_select.xml")
+_Q_TAG_RE = re.compile(r"(2160p|4k|uhd|1080p|720p|576p|480p|360p)", re.I)
+
+
+def _glass_row(st, idx, source_name=""):
+    """صف بنمط Glass: (العنوان، الجودة في العمود الأيمن) كما في نوافذ المصادر في الإضافات الأخرى."""
+    name = (st.get("name") or "").replace("\n", " ").strip()
+    desc = (st.get("title") or st.get("description") or "").strip()
+    hints = st.get("behaviorHints") or {}
+    first = next((ln.strip() for ln in desc.splitlines() if ln.strip()), "")
+    title = hints.get("filename") or first or name or f"مصدر {idx}"
+    m = _Q_TAG_RE.search(f"{name} {desc} {title}")
+    q = (m.group(1).upper() if m else "SD")
+    q = "4K" if q in ("2160P", "4K", "UHD") else ("SD" if q in ("576P", "480P", "360P") else q.lower())
+    main = f"[{source_name}]  {title}" if source_name else title
+    return main.replace("|", "/"), q
+
+
+def pick_stream(heading, streams, source_names=None):
+    """نافذة اختيار الرابط: نمط Glass من AB Tools إن كان مثبتًا فيه (Glass Theme > ArabLite)،
+    وإلا قائمة Kodi العادية. streams: روابط Stremio بالترتيب. يرجع الرقم أو -1."""
+    names = source_names or [""] * len(streams)
+    if os.path.isfile(_GLASS_XML):
+        try:
+            from resources.lib.modules.lucent_theme import lucent_select
+            rows = [_glass_row(st, i, names[i - 1]) for i, st in enumerate(streams, start=1)]
+            picked = lucent_select(heading, [r[0] for r in rows], counts=[r[1] for r in rows])
+            return -1 if picked is None else picked
+        except Exception as exc:
+            xbmc.log(f"[ArabLite] Glass picker failed, Kodi list used: {exc}", xbmc.LOGWARNING)
+    labels = [_format_stream_label(st, i, source_name=names[i - 1]) for i, st in enumerate(streams, start=1)]
+    return xbmcgui.Dialog().select(heading, labels)
+
+
 def choose_stream(ctx, collected, heading):
     """collected: [(src, stream, url)] -> العنصر المختار أو None."""
     if not collected:
@@ -217,11 +252,8 @@ def choose_stream(ctx, collected, heading):
     if len(collected) == 1 and ctx.get_bool("autoplay_single", True):
         return collected[0]
     multi = len({src["key"] for src, _, _ in collected}) > 1
-    labels = [
-        _format_stream_label(st, idx, source_name=src["name"] if multi else "")
-        for idx, (src, st, _) in enumerate(collected, start=1)
-    ]
-    selected = xbmcgui.Dialog().select(heading, labels)
+    selected = pick_stream(heading, [st for _src, st, _u in collected],
+                           [src["name"] if multi else "" for src, _st, _u in collected])
     return collected[selected] if selected >= 0 else None
 
 
@@ -1064,8 +1096,7 @@ def play_stream(ctx, source_ref, content_type, item_id, params=None):
     if len(playable) == 1 and ctx.get_bool("autoplay_single", True):
         chosen = playable[0]
     else:
-        labels = [_format_stream_label(st, idx) for idx, st in enumerate(playable, start=1)]
-        selected = xbmcgui.Dialog().select(f"اختر الجودة ({src['name']})", labels)
+        selected = pick_stream(f"اختر الجودة ({src['name']})", playable)
         if selected < 0:
             _finish_resolve(ctx, False)
             return

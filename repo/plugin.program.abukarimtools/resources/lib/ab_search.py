@@ -1598,6 +1598,38 @@ def _fonts_ready():
         _log('Search All fonts: %s' % e, xbmc.LOGWARNING)
 
 
+# 4.12.172 / 4.12.173: Search All's backdrop and glass panels follow the AF3
+# Glass Look. 4.12.172 read the colour theme file and only for a theme named
+# "Lucent Glass*" - the panels stayed blue next to the Glass Look's black
+# dialogs. Now, while AF3 is the skin and its Glass Look is on
+# (Skin.HasSetting(abk.lucent)), the properties hold the Glass Look's own
+# colour NAMES - main_bg_* and AF3's ABK_Lucent_Glass choice (dialog_overlay, or
+# dialog_bg_30 / 50 / 90 for the glass opacity) - which Kodi looks up
+# in the active colour theme exactly as AF3's dialogs do (Glass, AMOLED or any
+# later theme). Otherwise the classic glass colours. ab_search.xml reads
+# abs.bg_<alpha> / abs.panel_<alpha>.
+_GLASS_DEFAULT = ('0B1119', '162532')
+_BG_ALPHAS = ('FF', 'F5', '99')
+_PANEL_ALPHAS = ('E0',)
+_BG_NAMES = {'FF': 'main_bg_100', 'F5': 'main_bg_90', '99': 'main_bg_70'}
+_GLASS_LEVEL = {'30': 'dialog_bg_30', '50': 'dialog_bg_50', '90': 'dialog_bg_90'}
+
+
+def _glass_colors():
+    """{property: colour} for the window's backdrop / panel colours."""
+    bg, panel = _GLASS_DEFAULT
+    out = {'abs.bg_%s' % a: a + bg for a in _BG_ALPHAS}
+    out.update({'abs.panel_%s' % a: a + panel for a in _PANEL_ALPHAS})
+    try:
+        if xbmc.getSkinDir() == 'skin.arctic.fuse.3' and xbmc.getCondVisibility('Skin.HasSetting(abk.lucent)'):
+            out.update({'abs.bg_%s' % a: _BG_NAMES[a] for a in _BG_ALPHAS})
+            level = _GLASS_LEVEL.get(xbmc.getInfoLabel('Skin.String(abk.lucent.glass)'), 'dialog_overlay')
+            out.update({'abs.panel_%s' % a: level for a in _PANEL_ALPHAS})
+    except Exception as e:
+        _log('glass colours: %s' % e)
+    return out
+
+
 class SearchWindow(xbmcgui.WindowXMLDialog):
 
     # 4.12.90: every window / list item call waits for Kodi's GUI lock (about
@@ -1642,6 +1674,8 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
 
     def __init__(self, *args, **kwargs):
         super().__init__()
+        for _k, _v in _glass_colors().items():      # 4.12.172: before the first frame
+            self.setProperty(_k, _v)
         self.session = kwargs['session']
         self.meta = kwargs.get('meta') or {}
         self.tags = {key: (name, tag) for key, _a, name, tag, _ok in self.session.addons}

@@ -4002,6 +4002,13 @@ PATCHES = [
     {'addon_id': 'plugin.video.umbrella', 'lucent': 'umbrella', 'feature': 'lucent_umbrella', 'not_found_ok': True,
      'rel_path': os.path.join('resources', 'skins', 'Default', '1080i', 'source_results.xml'),
      'old': '', 'new': '', 'description': 'Umbrella - Glass theme source windows'},
+    # 4.12.172: BetterPOV (POV's windows) and ArabLite (themed stream picker)
+    {'addon_id': 'plugin.video.betterpov', 'lucent': 'betterpov', 'feature': 'lucent_betterpov', 'not_found_ok': True,
+     'rel_path': os.path.join('resources', 'skins', 'Default', '1080i', 'sources_results.xml'),
+     'old': '', 'new': '', 'description': 'BetterPOV - Glass theme source windows'},
+    {'addon_id': 'plugin.video.arablite', 'lucent': 'arablite', 'feature': 'lucent_arablite', 'not_found_ok': True,
+     'rel_path': 'default.py',
+     'old': '', 'new': '', 'description': 'ArabLite - Glass theme stream picker'},
     # ── POV: metadata memory cache compares a text expiry with a number (4.5.2) ──
     # A movie's meta read back from metacache.db keeps its "expires" column as
     # text, is put in the memory cache (window property) that way, and the next

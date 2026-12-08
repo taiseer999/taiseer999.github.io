@@ -33,7 +33,9 @@ _STATE = os.path.join(xbmcvfs.translatePath('special://profile/addon_data/'),
 ADDONS = (('fenlight', 'plugin.video.fenlight', 'Fen Light'),
           ('redlight', 'plugin.video.redlight', 'Red Light'),
           ('pov', 'plugin.video.pov', 'POV'),
-          ('umbrella', 'plugin.video.umbrella', 'Umbrella'))
+          ('umbrella', 'plugin.video.umbrella', 'Umbrella'),
+          ('betterpov', 'plugin.video.betterpov', 'BetterPOV'),   # 4.12.172
+          ('arablite', 'plugin.video.arablite', 'ArabLite'))      # 4.12.172
 _LEGACY_TOGGLE = 'lucent_sources'
 
 

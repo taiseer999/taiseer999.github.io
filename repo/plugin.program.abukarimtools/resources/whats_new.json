@@ -2,6 +2,28 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "4.12.173",
+   "en": [
+    "Search All: the panels now take the Glass Look's own dialog colour (black with Glass AMOLED, and its glass opacity) - 4.12.172 left them blue - and the tabs at the top are narrower again."
+   ],
+   "ar": [
+    "البحث في كل المصادر: صارت الألواح تأخذ لون نوافذ المظهر الزجاجي نفسه (الأسود مع AMOLED، ودرجة شفافية الزجاج)، بعد أن بقيت زرقاء في 4.12.172، وصارت التبويبات في الأعلى أضيق أيضًا."
+   ]
+  },
+  {
+   "v": "4.12.172",
+   "en": [
+    "Search All: narrower tabs at the top (an add-on tab is its icon and count), so more of them fit on one line.",
+    "Search All: the background and the glass panels follow the Arctic Fuse 3 Glass Look - its colour (Glass or AMOLED black) and its glass opacity.",
+    "Glass Theme: BetterPOV now gets the same Glass source windows as POV, and ArabLite (2.5.2 or later) picks its streams in a Glass window like the other add-ons. Both can be switched off in Glass Theme like the rest."
+   ],
+   "ar": [
+    "البحث في كل المصادر: تبويبات أضيق في الأعلى (تبويب الإضافة أيقونتها وعدد روابطها)، فيتسع السطر لعدد أكبر منها.",
+    "البحث في كل المصادر: الخلفية والألواح الزجاجية تتبع المظهر الزجاجي في Arctic Fuse 3، أي لونه (الزجاجي أو الأسود AMOLED) ودرجة شفافية الزجاج.",
+    "نمط الزجاج: صار لـ BetterPOV نوافذ المصادر الزجاجية نفسها التي في POV، وصار ArabLite (الإصدار 2.5.2 فما بعد) يعرض اختيار الرابط في نافذة زجاجية كبقية الإضافات. ويمكن إيقاف كلٍّ منهما في «نمط الزجاج» كالباقي."
+   ]
+  },
+  {
    "v": "4.12.171",
    "en": [
     "Licence notices: every AB Tools file now carries its copyright line, and THIRD-PARTY-NOTICES.txt names the parts that come from others (the script.skinvariables fix files under GPL-3.0, and the two font files that belong to Amazon and Black Foundry). Nothing changes in how AB Tools works."

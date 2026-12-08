@@ -13,6 +13,7 @@ add-on's own control ids / properties that its Python code depends on.
 Run:  python3 tools/gen_lucent.py
 """
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'resources', 'lucent', 'xml')
@@ -1996,20 +1997,28 @@ def ab_card(state):
     return xml.replace(marker, svc + _ab_tags(state == 'active') + marker, 1)
 
 
+# 4.12.172: narrower tabs (were 246 wide on a 258 pitch): an add-on tab is its
+# icon and its count, a quality tab a short name and its count
+AB_CHIP_W = 140          # 4.12.173: 140 (4.12.172: 184)
+AB_CHIP_PITCH = AB_CHIP_W + 10
+AB_CHIP_CNT = 50
+
+
 def ab_chip(focused):
     if focused:
         bg = '''
                     <control type="image">
-                        <width>246</width>
+                        <width>%(cw)d</width>
                         <height>52</height>
                         <texture border="26">lucent/pill60.png</texture>
                         <colordiffuse>FFFFFFFF</colordiffuse>
                     </control>'''
         tc, cc = 'FF%s' % BG, 'FF%s' % BG
+        bg = bg % {'cw': AB_CHIP_W}
     else:
         bg = '''
                     <control type="image">
-                        <width>246</width>
+                        <width>%(cw)d</width>
                         <height>52</height>
                         <texture border="26">lucent/pill60.png</texture>
                         <colordiffuse>1AFFFFFF</colordiffuse>
@@ -2018,19 +2027,20 @@ def ab_chip(focused):
                     <!-- 4.8.50: the active filter is an outlined chip, not a filled
                          one - a fill read as a second focus next to the stream list -->
                     <control type="image">
-                        <width>246</width>
+                        <width>%(cw)d</width>
                         <height>52</height>
                         <texture border="26">lucent/pill60.png</texture>
                         <colordiffuse>1AFFFFFF</colordiffuse>
                         <visible>!String.IsEmpty(ListItem.Property(abs.active))</visible>
                     </control>
                     <control type="image">
-                        <width>246</width>
+                        <width>%(cw)d</width>
                         <height>52</height>
                         <texture border="26,0,26,0">lucent/pill52_edge.png</texture>
                         <colordiffuse>99FFFFFF</colordiffuse>
                         <visible>!String.IsEmpty(ListItem.Property(abs.active))</visible>
                     </control>'''
+        bg = bg % {'cw': AB_CHIP_W}
         tc, cc = 'FFFFFFFF', 'FFBDC8D1'
     dots = ''.join('''
                     <control type="image">
@@ -2043,7 +2053,7 @@ def ab_chip(focused):
                         <visible>String.IsEqual(ListItem.Property(abs.key),%s) + String.IsEmpty(ListItem.Property(abs.loading))</visible>
                     </control>''' % (color, key) for key, color in AB_ADDONS if key not in AB_ICON_KEYS)
     dots += _ab_icons('abs.key', 12, 10, 32, pulse='!String.IsEmpty(ListItem.Property(abs.loading))')   # 4.12.26: 32 px
-    dots += ring_spinner('!String.IsEmpty(ListItem.Property(abs.loading))', 236 - 28, 12)       # 4.12.30: busy, in the count's place
+    dots += ring_spinner('!String.IsEmpty(ListItem.Property(abs.loading))', AB_CHIP_W - 10 - 28, 12)       # 4.12.30: busy, in the count's place
     # 4.6.1: service chips carry the service icon in place of the dot
     dots += '''
                     <control type="image">
@@ -2071,25 +2081,39 @@ def ab_chip(focused):
                          re-ordered and cut from the start with Kodi in Arabic -->
                     <control type="label">
                         <left>38</left>
-                        <width>122</width>
+                        <width>%(nw)d</width>
                         <height>52</height>
                         <font>font12</font>
                         <align>left</align>
                         <aligny>center</aligny>
                         <textcolor>%(tc)s</textcolor>
                         <label>[B]$INFO[ListItem.Label][/B]</label>
-                        <visible>!%(hasicon)s</visible>
+                        <visible>!%(hasicon)s + [!String.IsEmpty(ListItem.Property(abs.chipicon)) | !String.IsEmpty(ListItem.Property(abs.loading))]</visible>
+                    </control>
+                    <!-- 4.12.173: nothing in front of the name (All / quality tabs): it starts at the edge -->
+                    <control type="label">
+                        <left>16</left>
+                        <width>%(nw2)d</width>
+                        <height>52</height>
+                        <font>font12</font>
+                        <align>left</align>
+                        <aligny>center</aligny>
+                        <textcolor>%(tc)s</textcolor>
+                        <label>[B]$INFO[ListItem.Label][/B]</label>
+                        <visible>!%(hasicon)s + String.IsEmpty(ListItem.Property(abs.chipicon)) + String.IsEmpty(ListItem.Property(abs.loading))</visible>
                     </control>
                     <control type="label">
-                        <left>160</left>
-                        <width>76</width>
+                        <left>%(cl)d</left>
+                        <width>%(cnw)d</width>
                         <height>52</height>
                         <font>font12</font>
                         <align>right</align>
                         <aligny>center</aligny>
                         <textcolor>%(tc)s</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
-                    </control>''' % {'bg': bg, 'dots': dots, 'tc': tc, 'cc': cc, 'hasicon': _ab_has_icon('abs.key')}
+                    </control>''' % {'bg': bg, 'dots': dots, 'tc': tc, 'cc': cc, 'hasicon': _ab_has_icon('abs.key'),
+       'nw': AB_CHIP_W - 10 - AB_CHIP_CNT - 38, 'nw2': AB_CHIP_W - 10 - AB_CHIP_CNT - 16,
+       'cl': AB_CHIP_W - 10 - AB_CHIP_CNT, 'cnw': AB_CHIP_CNT}
 
 
 def ab_panel(expanded, visible, W):
@@ -2121,7 +2145,7 @@ def ab_panel(expanded, visible, W):
                 'headw': fl - 16 - 40, 'dotl': 40 + iw // 2 - 16,
                 'vlabel': W % 'viewlabel', 'bgc': BG,
                 'glass': glass(0, 0, gw, gh), 'head': W % 'heading', 'sub': W % 'subhead',
-                'chip': ab_chip(False), 'chipf': ab_chip(True), 'empty': W % 'empty', 'waitmsg': W % 'waitmsg',
+                'chip': ab_chip(False), 'chipf': ab_chip(True), 'cpitch': AB_CHIP_PITCH, 'empty': W % 'empty', 'waitmsg': W % 'waitmsg',
                 'idle': ab_card('idle'), 'dim': ab_card('dim'), 'active': ab_card('active')})
     xml = '''
         <!-- ============ %(what)s ============ -->
@@ -2220,11 +2244,11 @@ def ab_panel(expanded, visible, W):
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
                 <onup>%(bid)s</onup>
                 <ondown>%(lid)s</ondown>
-                <itemlayout height="52" width="258">%(chip)s
+                <itemlayout height="52" width="%(cpitch)d">%(chip)s
                 </itemlayout>
-                <focusedlayout height="52" width="258" condition="!Control.HasFocus(%(cid)s)">%(chip)s
+                <focusedlayout height="52" width="%(cpitch)d" condition="!Control.HasFocus(%(cid)s)">%(chip)s
                 </focusedlayout>
-                <focusedlayout height="52" width="258" condition="Control.HasFocus(%(cid)s)">%(chipf)s
+                <focusedlayout height="52" width="%(cpitch)d" condition="Control.HasFocus(%(cid)s)">%(chipf)s
                 </focusedlayout>
             </control>
             <control type="image">
@@ -2410,7 +2434,7 @@ def _ab_backdrop():
                 <texture flipx="true">lucent/grad_left.png</texture>""")
 
 
-def ab_search_window():
+def _ab_search_window_raw():
     W = 'Window.Property(abs.%s)'
     chip = ab_source_chip()
     slots = ['''
@@ -2760,6 +2784,15 @@ def ab_paths(xml):
     return _re.sub(r'(<texture[a-z]*(?: [^>]*)?>)lucent/', lambda m: m.group(1) + AB_MEDIA + 'lucent/', xml)
 
 
+def ab_search_window():
+    """4.12.172: the backdrop and the glass panels take the Glass Look's
+    colours (ab_search._glass_colors sets abs.bg_<alpha> / abs.panel_<alpha>)."""
+    xml = re.sub(r'<colordiffuse>([0-9A-F]{2})%s</colordiffuse>' % BG,
+                 r'<colordiffuse>$INFO[Window.Property(abs.bg_\1)]</colordiffuse>', _ab_search_window_raw())
+    return re.sub(r'<colordiffuse>([0-9A-F]{2})162532</colordiffuse>',
+                  r'<colordiffuse>$INFO[Window.Property(abs.panel_\1)]</colordiffuse>', xml)
+
+
 def build():
     files = {}
     fen_counts = [('4K', 'Window.Property(results_4k)'), ('1080P', 'Window.Property(results_1080p)'),
@@ -2782,6 +2815,8 @@ def build():
     files['umbrella/uncached_results.xml'] = results_window(umbrella_results_profile('2001', 'uncached', buttons=False))
     files['umbrella/source_progress.xml'] = umbrella_progress()
     ab_path = os.path.join(ROOT, 'resources', 'skins', 'Default', '1080i', 'ab_search.xml')
+    # 4.12.172: the backdrop and the glass panels take the Glass Look's
+    # colours (ab_search._glass_colors sets abs.bg_<alpha> / abs.panel_<alpha>)
     with open(ab_path, 'w', encoding='utf-8') as f:
         f.write(ab_search_window())
     # Search All's filter menu: the same themed select window

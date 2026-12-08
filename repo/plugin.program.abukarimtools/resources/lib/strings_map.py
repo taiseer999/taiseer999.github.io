@@ -1042,7 +1042,7 @@ STRINGS = {
     32173: ('Show or hide the DPlex tab in the menu.', 'إظهار تبويب DPlex في القائمة أو إخفاؤه.'),
     32174: ('Show or hide the Korean media tab in the menu.', 'إظهار تبويب المحتوى الكوري في القائمة أو إخفاؤه.'),
     32175: ('Color or black and white icons for genres, networks and lists in Arctic Fuse 3.', 'أيقونات ملوّنة أو بالأبيض والأسود للتصنيفات والشبكات والقوائم في Arctic Fuse 3.'),
-    32176: ('Glass source windows in Fen Light, Red Light, POV and Umbrella, set for each add-on.', 'نوافذ مصادر زجاجية في Fen Light وRed Light وPOV وUmbrella، تُضبَط لكل إضافة على حدة.'),
+    32176: ('Glass source windows in Fen Light, Red Light, POV, Umbrella and BetterPOV, and the Glass stream picker in ArabLite, set for each add-on.', 'نوافذ مصادر زجاجية في Fen Light وRed Light وPOV وUmbrella وBetterPOV، ونافذة اختيار الرابط الزجاجية في ArabLite، تُضبَط لكل إضافة على حدة.'),
     32177: ("Play a title's trailer when the cursor rests on it in Arctic Fuse 3, with its sound, delay and quality.", 'تشغيل تريلر العنوان عند توقّف المؤشر عليه في Arctic Fuse 3، مع ضبط الصوت والمهلة والجودة.'),
     32178: ('The waves animation that Arctic Fuse 3 shows while something loads.', 'حركة الأمواج التي تعرضها Arctic Fuse 3 أثناء التحميل.'),
     32179: ('Navy glass colours for Arctic Fuse 3: off, Glass, or Glass on true black.', 'ألوان زجاجية كحلية لـ Arctic Fuse 3: إيقاف، أو زجاجي، أو زجاجي على أسود تام.'),

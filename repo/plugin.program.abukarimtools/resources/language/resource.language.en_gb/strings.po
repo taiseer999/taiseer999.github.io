@@ -2861,7 +2861,7 @@ msgid "Color or black and white icons for genres, networks and lists in Arctic F
 msgstr ""
 
 msgctxt "#32176"
-msgid "Glass source windows in Fen Light, Red Light, POV and Umbrella, set for each add-on."
+msgid "Glass source windows in Fen Light, Red Light, POV, Umbrella and BetterPOV, and the Glass stream picker in ArabLite, set for each add-on."
 msgstr ""
 
 msgctxt "#32177"

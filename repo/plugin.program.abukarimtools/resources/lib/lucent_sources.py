@@ -4,7 +4,8 @@
 """
 lucent_sources.py - ABUKARIM TOOLS
 
-"Lucent" source windows for Fen Light, Red Light, POV and Umbrella (toggle
+"Lucent" source windows for Fen Light, Red Light, POV, Umbrella, BetterPOV
+and ArabLite (toggle
 'lucent_sources'). Look and textures come from the Lucent theme for Seren by
 djdirty60 (github.com/djdirty60/Seren-Thema); Seren has a theme engine, these
 four add-ons do not, so the theme is installed as a patch:
@@ -321,6 +322,19 @@ SPECS['pov']['hooks'] += [
      _feed('threads_list, (), None, timeout, key=id(threads_list)'), 'after', 'optional', 'chips'),
 ]
 
+# 4.12.172: BetterPOV (POV fork) - POV's window classes and control ids, so
+# POV's hooks and POV's Glass XMLs (xml_dir) fit it as they are.
+SPECS['betterpov'] = dict(SPECS['pov'], addon_id='plugin.video.betterpov', label='BetterPOV',
+                          xml_dir='pov', hooks=list(SPECS['pov']['hooks']))
+# 4.12.172: ArabLite (plugin.video.arablite, 2.5.2+) - no source window of its
+# own: it picks a stream with lucent_select() when the helper and
+# lucent_select.xml are there (Kodi's list dialog otherwise). Nothing to hook;
+# switching off removes those two files again.
+SPECS['arablite'] = {
+    'addon_id': 'plugin.video.arablite', 'label': 'ArabLite',
+    'xml': (), 'hooks': [], 'select': True,
+}
+
 # Glass theme profiles only (the search bridge is switched on its own)
 PROFILE_OF = {spec['addon_id']: key for key, spec in SPECS.items() if not spec.get('search')}
 
@@ -470,7 +484,7 @@ def apply(addon_path, profile):
                     written += 1
         # 2b. themed filter menu - a new file (no stock version), used by the
         #     helper's lucent_select(); harmless and unused once hooks are removed
-        if profile in ('fenlight', 'redlight', 'umbrella'):
+        if profile in ('fenlight', 'redlight', 'umbrella') or spec.get('select'):
             if _copy_if_changed(os.path.join(_SRC, 'xml', 'shared', 'lucent_select.xml'),
                                 os.path.join(addon_path, _SKIN, '1080i', 'lucent_select.xml')):
                 written += 1
@@ -485,7 +499,7 @@ def apply(addon_path, profile):
                     with open(os.path.join(bdir, name), 'wb') as f:
                         f.write(current)
                     _write_text(os.path.join(bdir, 'version.txt'), _version(addon_path))
-            if _copy_if_changed(os.path.join(_SRC, 'xml', profile, name), target):
+            if _copy_if_changed(os.path.join(_SRC, 'xml', spec.get('xml_dir', profile), name), target):
                 written += 1
         # 4. hooks
         for path, (old, new, crlf) in planned.items():
@@ -517,6 +531,17 @@ def revert(addon_path, profile):
             changed += 1
         else:
             problems.append(name)
+    # 4.12.172: a select-only profile (ArabLite) is "on" while these two files
+    # are there - take them out
+    if spec.get('select'):
+        for rel in (os.path.join(_SKIN, '1080i', 'lucent_select.xml'), _HELPER_REL):
+            path = os.path.join(addon_path, rel)
+            if os.path.isfile(path):
+                try:
+                    os.remove(path)
+                    changed += 1
+                except Exception as e:
+                    problems.append('%s (%s)' % (os.path.basename(rel), e))
     marks_of = {}
     for h in spec['hooks']:
         marks_of.setdefault(h[0], set()).add(_mark(h))

@@ -2861,8 +2861,8 @@ msgid "Color or black and white icons for genres, networks and lists in Arctic F
 msgstr "أيقونات ملوّنة أو بالأبيض والأسود للتصنيفات والشبكات والقوائم في Arctic Fuse 3."
 
 msgctxt "#32176"
-msgid "Glass source windows in Fen Light, Red Light, POV and Umbrella, set for each add-on."
-msgstr "نوافذ مصادر زجاجية في Fen Light وRed Light وPOV وUmbrella، تُضبَط لكل إضافة على حدة."
+msgid "Glass source windows in Fen Light, Red Light, POV, Umbrella and BetterPOV, and the Glass stream picker in ArabLite, set for each add-on."
+msgstr "نوافذ مصادر زجاجية في Fen Light وRed Light وPOV وUmbrella وBetterPOV، ونافذة اختيار الرابط الزجاجية في ArabLite، تُضبَط لكل إضافة على حدة."
 
 msgctxt "#32177"
 msgid "Play a title's trailer when the cursor rests on it in Arctic Fuse 3, with its sound, delay and quality."

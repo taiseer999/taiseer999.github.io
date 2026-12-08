@@ -1,3 +1,36 @@
+v4.12.173  (2026-12-08)
+- Search All colours: 4.12.172 parsed the colour theme file, only for a
+  theme named "Lucent Glass*", and the panels stayed blue next to the Glass
+  Look's black dialogs (screenshot 2026-12-08 09:10). With AF3 and its Glass
+  Look on (Skin.HasSetting(abk.lucent)) the properties now hold colour names
+  that Kodi resolves in the active colour theme like AF3's own dialogs:
+  backdrop main_bg_100 / 90 / 70, panels AF3's ABK_Lucent_Glass choice
+  (dialog_overlay, or dialog_bg_30 / 50 / 90). Classic glass colours otherwise.
+- Search All tabs: 140 px on a 150 px pitch (184 in 4.12.172, 246 before),
+  count 50 px; the All / quality tabs start their name at the edge (16 px)
+  when nothing sits in front of it.
+
+v4.12.172  (2026-12-08)
+- Search All tabs: 184 px on a 194 px pitch (were 246 / 258) - name 80 px,
+  count 56 px, spinner at the count; tools/gen_lucent.py AB_CHIP_W.
+- Search All colours: the backdrop (xx0B1119) and the stream panels
+  (E0162532) read abs.bg_<alpha> / abs.panel_<alpha>. ab_search._glass_colors
+  sets them before the first frame: with AF3 and a "Lucent Glass*" colour
+  theme, main_bg_100 / dialog_bg_100 of that theme file and the panel alpha
+  of the Glass opacity (Skin.String(abk.lucent.glass) 30/50/''/90 ->
+  4D/80/B3/E7); otherwise the classic glass colours.
+- Glass Theme: BetterPOV profile (POV's hooks and Glass XMLs, xml_dir 'pov';
+  all required anchors match BetterPOV 6.11.03.36, one optional source-grid
+  feed anchor is not there). ArabLite profile: copies lucent_theme.py
+  (resources/lib/modules/), lucent_select.xml and the textures; ArabLite
+  2.5.2 picks streams with lucent_select() while those are there (Kodi's
+  list otherwise); switching off deletes the helper and lucent_select.xml.
+  Both on by default like the others; string 32176 reworded.
+- Gears Scrapers 1.7.5 checked: Search All has no Gears code of its own - it
+  lists what each add-on's own scrapers find - so its AIOStreams-mirror and
+  provider changes reach Search All through the add-ons that use Gears;
+  nothing to change here.
+
 v4.12.171  (2026-12-08)
 - Licence notices. The AB Tools copyright header added to the own files
   that had none (resources/youtube_tv/abk_tvfix.py, seek_preview and
