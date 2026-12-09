@@ -2,6 +2,24 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.0.2",
+   "en": [
+    "Light Player (Moonrise) updated to Moonrise 2.11: a bedtime mark on the seek bar shows where midnight falls when a video plays late, the info pills are lighter so the player opens faster, and fades and slides are smoother. Your Subtitle Look button, clear-logo title and colours are unchanged."
+   ],
+   "ar": [
+    "حُدِّث المشغّل الخفيف (Moonrise) إلى الإصدار 2.11: تظهر على شريط التقديم علامة وقت النوم تبيّن موضع منتصف الليل عند المشاهدة في وقت متأخر، وصارت شارات المعلومات أخف فيُفتح المشغّل أسرع، وصار التلاشي والانزلاق أنعم. ويبقى زر شكل الترجمة والعنوان بالشعار والألوان كما هي."
+   ]
+  },
+  {
+   "v": "5.0.1",
+   "en": [
+    "Arctic Fuse 3 Statistics work again: pressing a day shows what you watched that day, and the Watched page lists your recent months."
+   ],
+   "ar": [
+    "عادت إحصائيات Arctic Fuse 3 إلى العمل: الضغط على يوم يعرض ما شاهدته فيه، وتعرض صفحة «شوهدت» الأشهر الأخيرة."
+   ]
+  },
+  {
    "v": "4.12.174",
    "en": [
     "AB Tools opens as pictures: the sections are picture tabs at the top and every option is a picture card with a short name and On / Off or its current value - no long text on the cards. The detailed page and the classic list stay under \"View\"."

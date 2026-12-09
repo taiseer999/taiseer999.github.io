@@ -119,7 +119,12 @@ SEEK_CONTROLS = inner(seek.find('controls'))
 OSD_ROOT = [ET.tostring(e, encoding='unicode') for e in osd
             if isinstance(e.tag, str) and e.tag in ('include', 'onload', 'onunload')
             and not (e.tag == 'include' and (e.text or '').startswith('Anim_'))]
-scan(OSD_CONTROLS + SEEK_CONTROLS + '\n'.join(OSD_ROOT) + ALL['Defaults.xml'])
+# 5.0.2: the seek bar's own window-level includes (Moonrise 5fd10cd: the
+# bedtime tick position, MROSD_BedTickOnload) - includes only, no Anim_*
+SEEK_ROOT = [ET.tostring(e, encoding='unicode') for e in seek
+             if isinstance(e.tag, str) and e.tag == 'include'
+             and not (e.text or '').startswith('Anim_')]
+scan(OSD_CONTROLS + SEEK_CONTROLS + '\n'.join(OSD_ROOT + SEEK_ROOT) + ALL['Defaults.xml'])
 print({k: len(v) for k, v in SEEN.items()})
 
 DEF_TXT = '\n'.join(body(k, n) for k in ('expression', 'variable', 'include') for n in SEEN[k])
@@ -303,6 +308,7 @@ for _v, _val in (('ABK_MR_MROSD_SleepRest', '$VAR[ABK_MR_MR_Raised]'),
 osd_c = convert(OSD_CONTROLS)
 seek_c = convert(SEEK_CONTROLS)
 root_items = convert('\n'.join(OSD_ROOT))
+seek_root_items = convert('\n'.join(SEEK_ROOT))
 
 ON = 'Skin.HasSetting(abk.moonriseplayer)'
 # 4.12.138: the film's colour (AB Tools' resources/lib/moonrise_colours.py)
@@ -323,7 +329,9 @@ win = ('    <include name="ABK_MR_VideoOSD_Window">\n'
        '    </include>\n'
        '    <include name="ABK_MR_SeekBar_Window">\n'
        '        %s\n'
-       '    </include>\n') % (root_items.replace('\n', '\n        '), RUN, RUN, COLOURS, COLOURS)
+       '    </include>\n') % (root_items.replace('\n', '\n        '), RUN, RUN, COLOURS,
+                          ((seek_root_items.replace('\n', '\n        ') + '\n        ')
+                           if seek_root_items.strip() else '') + COLOURS)
 
 
 # 4.12.137: Moonrise draws its OSD 1760 px wide (80..1840); on AF3 it is

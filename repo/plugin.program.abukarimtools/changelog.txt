@@ -1,3 +1,33 @@
+v5.0.2  (2026-12-09)
+- Moonrise Player regenerated from Moonrise 2.11.0 (main 5fd10cd, 4 new
+  commits since a8c4bcf; the rest are home / library / settings screens).
+  What reaches the player:
+  - Bedtime tick on the seek bar: Moonrise now works out its position in the
+    skin when the OSD / seek bar opens (MROSD_BedTickOnload), not in a
+    script the port never had - so the tick now actually shows (17:00-05:00,
+    when the video runs past midnight).
+  - OSD pills: one chip per slot whose text / visibility come from a
+    variable (MROSD_PL / PC / PM) - 2 chips per slot instead of 11, so 108
+    fewer chips across the 12 slots, same look.
+  - Softer motion: shared fades (Anim_DialogFade, Anim_FadeVisible,
+    Anim_FocusFill), sine easing and slightly longer slides / zooms /
+    scrolls; focus fills fade instead of snapping. Moonrise dropped its
+    Reduce motion setting (the port's abk.mr.reducemotion was never set).
+  - OSD ratings reused only while they are still the playing video's
+    (abk.mr.rt.src = player).
+  - Stars as half-star strip images (media/abk_mr/moonrise/stars/1-10.png,
+    replaces icons/20/star*.png).
+  The poster-colour palette no longer reads abk.mr.noartcolour (Moonrise
+  change); safe with moonrise_colours.py, which clears abk.mr.art.* when a
+  fixed Day / Night / clock look is picked.
+- port.py: the seek bar's own window-level includes are carried over too
+  (ABK_MR_SeekBar_Window), so the bedtime tick is also set when only the
+  seek bar / pause screen opens. Regenerating a8c4bcf still gives 5.0's
+  files byte for byte.
+- Unchanged: Subtitle Look button in place of "Sleep after this", Title as
+  clear logo, poster / AMOLED / Lucent colours, TinyPPI stats button,
+  coloured ratings, live TV keeps the AF3 player, fonts and string ids.
+
 v5.0.1  (2026-12-09)
 - FIX: AF3 Settings > Statistics: pressing a day opened an empty "watched on"
   dialog, and the Watched page stayed empty. The "AF3: Watched / Watchlist
