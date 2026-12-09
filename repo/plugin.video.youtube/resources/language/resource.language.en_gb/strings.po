@@ -1047,7 +1047,7 @@ msgid "A channel's other rows"
 msgstr ""
 
 msgctxt "#30323"
-msgid "Rows such as Shorts, Live and Playlists, which a channel lists above its videos. Grouped, they go in one folder; hidden, the channel opens on its videos, newest first."
+msgid "What a channel lists above its videos: its name, Search this channel, and rows such as Shorts, Live and Playlists. Grouped, they go in one folder; hidden, the channel opens on its videos, newest first, and Search this channel is in their menus."
 msgstr ""
 
 msgctxt "#30324"
@@ -1216,4 +1216,44 @@ msgstr ""
 
 msgctxt "#30365"
 msgid "Add to or remove from local subscriptions"
+msgstr ""
+
+msgctxt "#30366"
+msgid "The video's channel couldn't be found"
+msgstr ""
+
+msgctxt "#30367"
+msgid "Offer one video stream"
+msgstr ""
+
+msgctxt "#30368"
+msgid "Players such as MPV read every stream a video's manifest offers before they start, which can take 15 to 40 seconds. This offers only the one playback starts on: the preferred codec, at the Maximum quality. It applies to every play, so Kodi's own player can't change quality then."
+msgstr ""
+
+msgctxt "#30369"
+msgid "Offer one audio stream"
+msgstr ""
+
+msgctxt "#30370"
+msgid "Offers only the audio playback starts on: the preferred track, in the preferred format. It applies to every play, so other tracks can't be chosen then."
+msgstr ""
+
+msgctxt "#30371"
+msgid "Offer one subtitle track"
+msgstr ""
+
+msgctxt "#30372"
+msgid "Offers only one subtitle track: the first in Kodi's language, else the first. It applies to every play."
+msgstr ""
+
+msgctxt "#30373"
+msgid "Loading…"
+msgstr ""
+
+msgctxt "#30374"
+msgid "There is no chat for this live stream"
+msgstr ""
+
+msgctxt "#30375"
+msgid "Live chat"
 msgstr ""

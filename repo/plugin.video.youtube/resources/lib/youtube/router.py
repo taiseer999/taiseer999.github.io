@@ -24,6 +24,7 @@ from . import (
     http,
     icons,
     kodi,
+    livechat,
     localsubs,
     maintenance,
     mpd,
@@ -55,6 +56,9 @@ HIDE_CHANNEL_SEARCH = 'hide_channel_search'
 MENU_SETTING = 'menu_hidden'
 MENU_ENTRIES = ('quality', 'play_mode', 'from_start', 'channel', 'related', 'comments', 'chapters', 'rate',
                 'watch_later', 'save_to_playlist', 'subscribe', 'local_subscription')
+# External players' settings: offer one video stream, audio stream or caption track, as players that read every
+# stream offered before they start (MPV) take 15-40 seconds over a whole manifest.
+SINGLE_VIDEO, SINGLE_AUDIO, SINGLE_SUBTITLE = 'single_video', 'single_audio', 'single_subtitle'
 ISA = 'inputstream.adaptive'
 RATE_TIMEOUT = 2  # seconds for the read of a format's index: playback waits on it
 DASH_MIME = 'application/dash+xml'
@@ -415,9 +419,23 @@ def _audio_codecs():
 
 
 def _subtitles(resp, hl):
-    """The caption tracks the Subtitles settings ask for."""
-    return mpd.subtitle_tracks(resp, kodi.setting_bool('subs_asr'), _subtitle_languages(hl),
+    """The caption tracks the Subtitles settings ask for; only one with the single_subtitle setting."""
+    subs = mpd.subtitle_tracks(resp, kodi.setting_bool('subs_asr'), _subtitle_languages(hl),
                                mode=kodi.setting('subs_mode') or 'all', fmt=kodi.setting('subs_format') or 'vtt')
+    return one_subtitle(subs, hl) if kodi.setting_bool(SINGLE_SUBTITLE) else subs
+
+
+def one_subtitle(subs, hl):
+    """The one caption track to offer: the first in Kodi's language `hl` (uploaded tracks come first), else the
+    first. For players that read every track offered before they start (MPV)."""
+    wanted = [sub for sub in subs if sub['lang'].split('-')[0] == hl.split('-')[0]]
+    return (wanted or subs)[:1]
+
+
+def manifest_height(max_quality, single_video):
+    """The height to cut the manifest down to. With one video stream (single_video) that's the Maximum quality
+    setting, as ISA has no other streams to keep within it; otherwise only where ISA can't cap it."""
+    return max_quality if single_video else manifest_height_cap(max_quality)
 
 
 # ISA's resolution caps (inputstream.adaptive.chooser_resolution_max), tallest first.
@@ -598,6 +616,9 @@ def _video_menu_entries(item, video_id, channel_id, signed_in=False, in_watch_la
     if channel_id:
         menu.append(('channel', (kodi.string(30103), 'Container.Update(%s)' % url_for(
             'browse', id=channel_id, title=item['channel']))))
+    else:  # the tile names no channel id (Home's rows): looked up once chosen (see Plugin.go_to_channel)
+        menu.append(('channel', (kodi.string(30103), 'RunPlugin(%s)' % url_for(
+            'channel/of', v=video_id, title=item['channel'] or None))))
     menu.append(('related', (kodi.string(30104), 'Container.Update(%s)' % url_for('related', v=video_id))))
     if not item.get('upcoming'):
         menu.append(('comments', comments_entry(video_id)))
@@ -687,9 +708,32 @@ def overlay_video_item(item):
     return li
 
 
+def overlay_chat_item(message):
+    """A live chat message in the player overlay: its author (and a Super Chat's amount) and its text."""
+    author = ' • '.join(part for part in (message['author'], message['amount']) if part)
+    li = xbmcgui.ListItem(author, offscreen=True)
+    li.setProperty('kind', 'chat')
+    li.setProperty('text', message['text'])
+    return li
+
+
+def overlay_notice_item(text):
+    """A line of YouTube's own in the overlay's chat list, such as why a live stream has no chat."""
+    li = xbmcgui.ListItem('', offscreen=True)
+    li.setProperty('kind', 'notice')
+    li.setProperty('text', text)
+    return li
+
+
 def replies_label(count):
     """'1 reply' or '5 replies'."""
     return kodi.string(30315) if count == 1 else kodi.string(30316) % count
+
+
+def channel_search_in_menus():
+    """Whether videos' menus offer Search this channel: when channel pages don't, because the hide_channel_search
+    setting moves it, or channel_rows leaves out everything a channel lists above its videos."""
+    return kodi.setting_bool(HIDE_CHANNEL_SEARCH) or kodi.setting_int('channel_rows') == CHANNEL_ROWS_HIDE
 
 
 def channel_search_entry(channel_id, name):
@@ -844,8 +888,10 @@ ROUTES = {
     'search/remove': 'search_remove',
     'channel/search': 'channel_search',
     'channel/search/new': 'channel_search_new',
+    'channel/of': 'go_to_channel',
     'overlay/comments': 'overlay',
     'overlay/related': 'overlay',
+    'overlay/chat': 'overlay',
     'related': 'related',
     'play': 'play',
     'play_as': 'play_as',
@@ -914,7 +960,8 @@ class Plugin(pages.Pages):
                     'play_playlist': 'list', 'play_external': 'v', 'play_kodi': 'v', 'pin': 'id', 'unpin': 'id',
                     'chapters': 'v', 'comments': 'v', 'rate': 'v', 'watch_later': 'v', 'playlist/save': 'v',
                     'playlist/remove': 'sv', 'playlist/unsave': 'list', 'subscribe': 'id', 'local/add': 'id',
-                    'local/remove': 'id', 'maintenance': 'what', 'channel/search': 'q', 'channel/search/new': 'id'}
+                    'local/remove': 'id', 'maintenance': 'what', 'channel/search': 'q', 'channel/search/new': 'id',
+                    'channel/of': 'v'}
         if self.route in required and not self.params.get(required[self.route]):
             kodi.log('route %s without %s, showing main menu' % (self.route, required[self.route]))
             handler = self.root
@@ -1155,7 +1202,9 @@ class Plugin(pages.Pages):
     def render(self, desc, browse_id=None):
         page = parser.parse_page(self.fetch(desc))
         self._use_channel_fanart(browse_id, page['header'])
-        if page['header']:
+        shelves = self._listing_shelves(desc, page)
+        channel_page = self._is_channel_page(desc, shelves, browse_id)
+        if page['header'] and not channel_page:  # a channel's goes with its other rows (see _channel_side_rows)
             self._add_header(page['header'], header_playlist(browse_id))
         if browse_id == 'FElibrary' and not desc.get('ctoken') and self._signed_in():
             self._add_your_videos()
@@ -1165,19 +1214,17 @@ class Plugin(pages.Pages):
         if len(tabs) > 2 and not desc.get('params'):
             # Like the TV app: show the selected tab ("All") and put the other tabs in one folder.
             self._add_channels_folder([t for t in tabs if not t.get('selected')], browse_id, desc.get('params'))
-        shelves = self._listing_shelves(desc, page)
         if pages.is_feed(browse_id):
             shelves = self._main_rows(desc, page, pages.split_feed(shelves))
         elif desc['ep'] == 'search':
             shelves = self._main_rows(desc, page, pages.split_search(shelves))
-        elif not desc.get('ctoken') and pages.videos_row(shelves, browse_id):
+        elif channel_page:
             main, side = pages.split_channel(shelves, browse_id)
             if self.params.get('rows'):
                 return self._render_channel_rows(desc, page, side)
-            if not kodi.setting_bool(HIDE_CHANNEL_SEARCH):
-                self._add_channel_search(browse_id)
-            # A channel opens on its uploads, its other rows as folders above them, in one folder or left out.
-            shelves = self._main_rows(desc, page, (main, self._channel_side_rows(side, browse_id)))
+            # A channel opens on its uploads, what it lists above them (its name, Search this channel and its other
+            # rows) shown above them, in one folder or left out.
+            shelves = self._main_rows(desc, page, (main, self._channel_side_rows(page, side, browse_id)))
         rendered = self._render_shelves(desc, page, shelves, browse_id)
         if not tabs and not shelves and not page['header']:
             self._notify(self._empty_message(page, browse_id))
@@ -1216,13 +1263,32 @@ class Plugin(pages.Pages):
                 'pin', id=icons.SUBSCRIBED_CHANNELS, browse=browse_id, tabs=1, title=label, label=30134)))
         self._add(url_for('browse', id=browse_id, params=params, tabs=1), li, True, menu)
 
-    def _channel_side_rows(self, side, browse_id):
-        """The channel's other rows to list as folders above its uploads, as the channel_rows setting says: all
-        of them; none, with one More from this channel folder added in their place; or none at all."""
+    def _is_channel_page(self, desc, shelves, browse_id):
+        """Whether this is a channel's own page, opening on its uploads (its Videos row), rather than a feed, search
+        results or a continuation."""
+        return (not pages.is_feed(browse_id) and desc['ep'] != 'search' and not desc.get('ctoken')
+                and bool(pages.videos_row(shelves, browse_id)))
+
+    def _channel_side_rows(self, page, side, browse_id):
+        """The channel's other rows to list as folders above its uploads, as the channel_rows setting says: all of
+        them, below its name entry and Search this channel (see _add_channel_extras); none, with one More from this
+        channel folder holding all of those in their place; or none at all, the page then listing only its videos
+        (Search this channel is in their menus, see channel_search_in_menus)."""
         mode = kodi.setting_int('channel_rows')
-        if mode == CHANNEL_ROWS_GROUP and side:
+        if mode == CHANNEL_ROWS_SHOW:
+            self._add_channel_extras(page['header'], browse_id)
+            return side
+        if mode == CHANNEL_ROWS_GROUP and (side or page['header'] or not kodi.setting_bool(HIDE_CHANNEL_SEARCH)):
             self._add_more_from_channel(side, browse_id)
-        return side if mode == CHANNEL_ROWS_SHOW else []
+        return []
+
+    def _add_channel_extras(self, header, browse_id):
+        """What a channel lists above its rows: its name entry (its details) and Search this channel, unless the
+        hide_channel_search setting moves that to the videos' menus."""
+        if header:
+            self._add_header(header, header_playlist(browse_id))
+        if not kodi.setting_bool(HIDE_CHANNEL_SEARCH):
+            self._add_channel_search(browse_id)
 
     def _add_more_from_channel(self, side, browse_id):
         """One folder at the top holding the channel's other rows (see _render_channel_rows)."""
@@ -1257,7 +1323,9 @@ class Plugin(pages.Pages):
         self._add(url_for('browse', id=PLAYLISTS_PAGE, own=own, title=label), li, True)
 
     def _render_channel_rows(self, desc, page, side):
-        """A channel's other rows on their own, each a folder: the More from this channel folder."""
+        """The More from this channel folder: the channel's name entry and Search this channel, then its other rows,
+        each a folder."""
+        self._add_channel_extras(page['header'], desc['id'])
         visible = pages.visible_shelves(page)
         for shelf in side:
             self._add_shelf_folder(desc, visible.index(shelf), shelf)
@@ -1471,7 +1539,7 @@ class Plugin(pages.Pages):
         in_watch_later = watchlater.tile_listed(item, self.params.get('id') or self.params.get('bid'))
         menu = _video_menu(item, video_id, channel_id, self._signed_in(), in_watch_later, self._subscribed(),
                            self._local(), self._external_player(), offers_kodi_player(), self._hidden_menu())
-        if channel_id and kodi.setting_bool(HIDE_CHANNEL_SEARCH):
+        if channel_id and channel_search_in_menus():
             menu.append(channel_search_entry(channel_id, item['channel']))
         self._add(url_for('play', v=video_id, wl=1 if in_watch_later else None), li, False, menu)
 
@@ -1525,6 +1593,14 @@ class Plugin(pages.Pages):
         li.setProperty('SpecialSort', 'top')
         # Not a folder, as New search isn't: Kodi runs it as a script, so it can ask for the query.
         self._add(url_for('channel/search/new', id=channel_id, title=self.params.get('title')), li, False)
+
+    def go_to_channel(self):
+        """Go to channel for a video whose tile named no channel id: read from its watch page now, then opened."""
+        channel_id = describe.video_channel(self.params['v'], self.descriptions)
+        if not channel_id:
+            return self._notify(kodi.string(30366), error=True)
+        xbmc.executebuiltin('Container.Update(%s)' % url_for('browse', id=channel_id, title=self.params.get('title')))
+        return None
 
     def channel_search_new(self):
         query = xbmcgui.Dialog().input(kodi.string(30343))
@@ -1606,32 +1682,52 @@ class Plugin(pages.Pages):
         watch_later = watchlater.how(bool(self.params.get('wl')))
         if self.api.signed_in() and (report or rating.enabled() or watch_later):
             history.publish(video_id, path, report=report, watch_later=watch_later)
-        overlay.expect(video_id, path)
+        overlay.expect(video_id, path, live)
         xbmcplugin.setResolvedUrl(self.handle, True, li)
 
     def overlay(self):
-        """The player overlay (see overlay.py) on its Comments or Related videos tab, for ?v= or else the add-on's
-        video playing now. A related video picked in it plays full screen."""
+        """The player overlay (see overlay.py) on its Comments, Related videos or (for a live stream playing now)
+        Live chat tab, for ?v= or else the add-on's video playing now. A related video picked in it plays full
+        screen."""
         video_id = self.params.get('v') or overlay.playing_video()
         if not video_id:
             return self._notify(kodi.string(30345))
-        tab = overlay.RELATED if self.route.endswith(overlay.RELATED) else overlay.COMMENTS
-        chosen = overlay.show({overlay.COMMENTS: lambda token: self._overlay_comments(video_id, token),
-                               overlay.RELATED: lambda token: self._overlay_related(video_id, token),
-                               overlay.REPLIES: self._overlay_replies}, tab)
+        loaders = {overlay.COMMENTS: lambda token: self._overlay_comments(video_id, token),
+                   overlay.NEWEST_COMMENTS: lambda token: self._overlay_comments(video_id, token, comments.NEWEST),
+                   overlay.RELATED: lambda token: self._overlay_related(video_id, token),
+                   overlay.REPLIES: self._overlay_replies}
+        if video_id == overlay.playing_video() and overlay.playing_live():
+            loaders[overlay.CHAT] = lambda token: self._overlay_chat(video_id, token)
+        tab = self.route.split('/')[-1]
+        chosen = overlay.show(loaders, tab if tab in loaders else overlay.COMMENTS)
         if chosen:
             playback.request_fullscreen(chosen)
             xbmc.executebuiltin('PlayMedia(%s)' % url_for('play', v=chosen))
         return None
 
-    def _overlay_comments(self, video_id, token=None):
-        """A page of the video's top comments, as the overlay lists them, and the token for the next; the first
-        page without `token`. ([], None) when they're off."""
-        token = token or comments.order_tokens(self.fetch({'ep': 'next', 'v': video_id})).get(comments.TOP)
+    def _overlay_comments(self, video_id, token=None, order=comments.TOP):
+        """A page of the video's comments in `order` (top or newest first, else top when YouTube offers only that),
+        as the overlay lists them, and the token for the next; the first page without `token`. ([], None) when
+        they're off."""
+        if not token:
+            tokens = comments.order_tokens(self.fetch({'ep': 'next', 'v': video_id}))
+            token = tokens.get(order) or tokens.get(comments.TOP)
         if not token:
             return [], None
         found, next_token = comments.parse_page(self.fetch({'ep': 'next', 'ctoken': token}))
         return [overlay_comment_item(comment) for comment in found], next_token
+
+    def _overlay_chat(self, video_id, token=None):
+        """A live stream's chat messages since `token` (the first ones without it), as the overlay lists them, the
+        token for the next read and the seconds to wait for it. Where it has no chat, YouTube's reason as one notice
+        and no token."""
+        if not token:
+            page = self.api.live_chat_page(video_id)
+            token = livechat.first_token(page)
+            if not token:
+                return [overlay_notice_item(livechat.unavailable_message(page) or kodi.string(30374))], None, 0
+        messages, next_token, wait = livechat.parse(self.api.live_chat(token))
+        return [overlay_chat_item(message) for message in messages], next_token, wait
 
     def _overlay_replies(self, token):
         """A page of a comment's replies (the first starts with the comment itself), and the token for the next."""
@@ -1684,7 +1780,8 @@ class Plugin(pages.Pages):
         manifest = mpd.build_audio(resp, audio_pref=kodi.setting('audio_track') or 'original', ui_lang=self.api.hl,
                                    audio_codecs=_audio_codecs(), audio_codec=kodi.setting('audio_codec') or 'any',
                                    surround=kodi.setting_bool('audio_surround'),
-                                   remove_similar=kodi.setting_bool('remove_similar_streams'))
+                                   remove_similar=kodi.setting_bool('remove_similar_streams'),
+                                   single_audio=kodi.setting_bool(SINGLE_AUDIO))
         path = self._write_manifest(video_id, manifest) if manifest else None
         if path:
             return path, DASH_MIME
@@ -1754,13 +1851,16 @@ class Plugin(pages.Pages):
             _proxy_subtitles(video_id, subs, ua, port)
         elif port:
             subs = _blank_subtitles(video_id, ua, port)
-        manifest = mpd.build(resp, max_height=0 if quality else manifest_height_cap(kodi.setting_int('max_quality')),
+        single_video = kodi.setting_bool(SINGLE_VIDEO)
+        manifest = mpd.build(resp, max_height=0 if quality else manifest_height(kodi.setting_int('max_quality'),
+                                                                               single_video),
                              codec=kodi.setting('codec') or 'any', allow_hdr=kodi.setting_bool('allow_hdr'),
                              audio_pref=kodi.setting('audio_track') or 'original', ui_lang=self.api.hl,
                              subtitles=subs, quality=quality, rate=_rate_kind(resp, ua) if port else None,
                              audio_codecs=_audio_codecs(), audio_codec=kodi.setting('audio_codec') or 'any',
                              surround=kodi.setting_bool('audio_surround'),
-                             remove_similar=kodi.setting_bool('remove_similar_streams'))
+                             remove_similar=kodi.setting_bool('remove_similar_streams'),
+                             single_video=single_video, single_audio=kodi.setting_bool(SINGLE_AUDIO))
         if not manifest:
             return None
         return self._write_manifest(video_id, manifest)
