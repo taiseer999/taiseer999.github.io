@@ -1,3 +1,12 @@
+v5.0.1  (2026-12-09)
+- FIX: AF3 Settings > Statistics: pressing a day opened an empty "watched on"
+  dialog, and the Watched page stayed empty. The "AF3: Watched / Watchlist
+  Indicators" toggle carried a patch that commented out every sync_watchedon
+  line in AF3's Includes_Settings.xml at each sweep, so the dialog got no path
+  and the Watched lists had no content. The entry now does the opposite: it
+  uncomments those lines (fixes boxes already patched) and never comments them
+  again. The watched / watchlist indicator colours are unchanged.
+
 v4.12.174  (2026-12-08)
 - Picture view (default): settings_engine.open_page(model, start_cat, xml)
   opens abk_tiles.xml - the same page and control ids as abk_settings.xml,

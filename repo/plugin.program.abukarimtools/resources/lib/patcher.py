@@ -6512,10 +6512,12 @@ PATCHES += [
         'already_patched_check': None,
         'count': 0,
         'regex_flags': re.M,
-        'fallback_pattern': '^([ \\t]*)((?:(?!<!--).)*sync_watchedon(?:(?!<!--).)*)$',
-        'fallback_repl': '\\1<!-- \\2 -->',
-        'revert_regex': [('(?m)^([ \\t]*)<!-- ((?:(?!-->).)*sync_watchedon(?:(?!-->).)*) -->$', '\\1\\2')],
-        'description': 'AF3 Includes_Settings.xml - sync_watchedon off',
+        # 5.0.1: the Statistics "watched on" dialog and the Watched page need
+        # sync_watchedon - this entry now only puts back lines that 4.12.16x-5.0
+        # commented out; it never comments them again.
+        'fallback_pattern': '^([ \\t]*)<!-- ((?:(?!-->).)*sync_watchedon(?:(?!-->).)*) -->$',
+        'fallback_repl': '\\1\\2',
+        'description': 'AF3 Includes_Settings.xml - sync_watchedon restored',
     },
     {
         'addon_id': 'skin.arctic.fuse.3',
