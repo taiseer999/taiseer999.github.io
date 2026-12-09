@@ -7364,7 +7364,8 @@ PATCHES += [
         'not_found_ok': True,
         'inject_source': os.path.join('resources', 'moonrise_player', _f),
         'description': 'AF3 Moonrise Player - %s' % _f,
-    } for _f in ('Includes_ABK_MoonrisePlayer.xml', 'Custom_1187_ABK_MR_SleepAfter.xml')
+    } for _f in ('Includes_ABK_MoonrisePlayer.xml', 'Custom_1187_ABK_MR_SleepAfter.xml',
+               'Custom_1188_ABK_MR_InfoBase.xml')
 ]
 PATCHES += [
     {

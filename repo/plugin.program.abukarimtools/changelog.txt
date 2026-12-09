@@ -1,3 +1,14 @@
+v5.0.3  (2026-12-09)
+- FIX: Moonrise Player - pressing a photo in the OSD cast / crew row did
+  nothing. port.py removed Moonrise's call_auto=1171 (AF3 has no such base
+  window), so TMDb Helper's window manager had no window to open over:
+  activate_base timed out and no info dialog appeared (and the stuck manager
+  ignored further presses for ~30 s). The rows now pass call_auto=1188 and
+  the port ships an empty base dialog, Custom_1188_ABK_MR_InfoBase.xml
+  (Moonrise's Custom_1171_InfoBaseOSD), installed with the other Moonrise
+  Player files. The person's info opens over the paused video, as in
+  Moonrise.
+
 v5.0.2  (2026-12-09)
 - Moonrise Player regenerated from Moonrise 2.11.0 (main 5fd10cd, 4 new
   commits since a8c4bcf; the rest are home / library / settings screens).

@@ -6,7 +6,7 @@ ported from the Moonrise skin by jamal2362 -
 https://github.com/CE-Repo/skin.moonrise (version 2.11.0, main 5fd10cd). Moonrise is
 licensed GPL-2.0-or-later (LICENSE-Moonrise.txt); these derived files
 (Includes_ABK_MoonrisePlayer.xml, Custom_1187_ABK_MR_SleepAfter.xml,
-media/) and the tools that make them (tools/moonrise_player/) are
+Custom_1188_ABK_MR_InfoBase.xml, media/) and the tools that make them (tools/moonrise_player/) are
 distributed under GPL-3.0-or-later, as GPL-2.0-or-later allows - they are
 NOT covered by AB Tools' own licence.
 
@@ -20,5 +20,5 @@ Skin settings and window properties are abk.mr.*; textures media/abk_mr/.
 
 Regenerate from a Moonrise checkout:
     python3 tools/moonrise_player/port.py <skin.moonrise> <out>
-then copy Includes_ABK_MoonrisePlayer.xml, Custom_1187_ABK_MR_SleepAfter.xml
-and media/ here (needs lxml, Pillow and liblzo2 for Textures.xbt).
+then copy Includes_ABK_MoonrisePlayer.xml, Custom_1187_ABK_MR_SleepAfter.xml,
+Custom_1188_ABK_MR_InfoBase.xml and media/ here (needs lxml, Pillow and liblzo2 for Textures.xbt).
