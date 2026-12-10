@@ -2,6 +2,33 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.0.6",
+   "en": [
+    "After an Arctic Fuse 3 update: now also works when the same AF3 version is installed again, and only acts when something really was removed."
+   ],
+   "ar": [
+    "بعد تحديث Arctic Fuse 3: يعمل الآن أيضًا عند إعادة تثبيت الإصدار نفسه من AF3، ولا يتدخّل إلا إذا أُزيل شيء فعلًا."
+   ]
+  },
+  {
+   "v": "5.0.5",
+   "en": [
+    "Look: a new tile, \"After an Arctic Fuse 3 update\", decides what happens when an AF3 update removes part of your look: Ask me (default), Apply automatically, or Do nothing. It covers the New Look and the black and white section icons. Font & Size, the Glass look and the loading waves already come back by themselves. It replaces the New Look switch from 5.0.4."
+   ],
+   "ar": [
+    "المظهر العام: خانة جديدة «بعد تحديث Arctic Fuse 3» تحدّد ما يحدث حين يُزيل تحديث AF3 جزءًا من مظهرك: اسألني (الافتراضي)، أو طبّق تلقائيًا، أو لا شيء. تشمل المظهر الجديد وأيقونات الأقسام بالأبيض والأسود. أما الخط والحجم والمظهر الزجاجي والأمواج أثناء التحميل فتعود من تلقاء نفسها. وهي تحلّ محلّ مفتاح المظهر الجديد في الإصدار 5.0.4."
+   ]
+  },
+  {
+   "v": "5.0.4",
+   "en": [
+    "New Look: a new switch, on by default, applies the New Look again by itself after every Arctic Fuse 3 update, so its icons and menus are never lost. Find it in Look > New Look."
+   ],
+   "ar": [
+    "المظهر الجديد: مفتاح جديد، مفعّل افتراضيًا، يعيد تطبيق المظهر الجديد تلقائيًا بعد كل تحديث لـ Arctic Fuse 3، فلا تضيع أيقوناته وقوائمه. تجده في المظهر > المظهر الجديد."
+   ]
+  },
+  {
    "v": "5.0.3",
    "en": [
     "Light Player: pressing an actor's photo in the cast or crew row opens that person's details again, over the paused film."

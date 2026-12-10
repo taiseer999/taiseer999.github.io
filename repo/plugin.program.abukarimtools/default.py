@@ -46,6 +46,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'af3_plotsize',
                 # 4.12.168: AF3 Hub Positions (picker)
                 'af3_hubside',
+                # 5.0.5: Look - after an Arctic Fuse 3 update (picker)
+                'af3_lookkeep',
                 # 4.7.36: AF3 Disc Menu for ISO Streams (on/off switch)
                 'af3_discmenu',
                 # 4.10.9: AF3 Default OSD (on/off switch)
@@ -634,6 +636,9 @@ def router():
     elif mode == 'af3_hubside':                     # 4.12.168
         from resources.lib import af3_hubside
         af3_hubside.run()
+    elif mode == 'af3_lookkeep':                    # 5.0.5
+        from resources.lib import af3_look_keep
+        af3_look_keep.run()
     elif mode == 'seek_preview':
         from resources.lib import seek_preview_toggle
         seek_preview_toggle.run()

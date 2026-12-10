@@ -97,7 +97,8 @@ GROUPS = {
     # 4.12.121: New Look (landscape icons + nodes + menus), first in Look
     'grp_look':    (32467, 32468, [('af3_newlook', 32494), ('af3_lucent', 32484), ('font_scale', 32594),
                                    ('icons_toggle', 30020), ('af3_waves', 32486),
-                                   ('ab_glass', 32216)]),
+                                   ('ab_glass', 32216),
+                                   ('af3_lookkeep', 32664)]),            # 5.0.5
     'grp_sources': (32471, 32472, [('search_autonext', 32489),          # 4.12.115
                                    ('search_folders', 32293), ('search_usenet', 32314),
                                    ('najd_subs', 32348), ('lucent_theme', 30800)]),
@@ -126,6 +127,7 @@ ICON_FILES = {
     'dexhub_dexworld': 'resources/icons/grp_tabs.png',
     'icons_toggle':   'resources/icons/icons_toggle.png',
     'af3_newlook':    'resources/icons/icons_toggle.png',
+    'af3_lookkeep':   'resources/icons/remote_refresh.png',   # 5.0.5
     'ab_glass':       'resources/icons/lucent_theme.png',
     'lucent_theme':   'resources/icons/lucent_theme.png',
     'af3_trailers':   'resources/icons/af3_trailers.png',
@@ -212,6 +214,7 @@ DESC = {
     'mr_colours': 32644, 'mr_ratings': 32645, 'mr_logo': 32646,
     'af3_hubcodecs': 32655,
     'af3_hubside': 32620,
+    'af3_lookkeep': 32665,                  # 5.0.5
 }
 
 # 4.12.165: which players an entry of the Player page acts on - a line put
@@ -340,6 +343,9 @@ def mode_label2(mode):
         if mode == 'af3_hubside':                   # 4.12.168
             from resources.lib import af3_hubside
             return af3_hubside.mode_label()
+        if mode == 'af3_lookkeep':                  # 5.0.5
+            from resources.lib import af3_look_keep
+            return af3_look_keep.mode_label()
         if mode == 'af3_plotsize':
             from resources.lib import af3_plotsize
             return af3_plotsize.mode_label()

@@ -4544,3 +4544,35 @@ msgctxt "#32663"
 msgid "Detailed page"
 msgstr ""
 
+
+msgctxt "#32664"
+msgid "After an Arctic Fuse 3 update"
+msgstr ""
+
+msgctxt "#32665"
+msgid "What to do when an Arctic Fuse 3 update removes part of your look: ask you, put it back by itself, or nothing. It covers the New Look and the black and white section icons; Font & Size, the Glass look and the loading waves already come back by themselves."
+msgstr ""
+
+msgctxt "#32666"
+msgid "Applied again after the Arctic Fuse 3 update"
+msgstr ""
+
+msgctxt "#32667"
+msgid "Ask me"
+msgstr ""
+
+msgctxt "#32668"
+msgid "Apply automatically"
+msgstr ""
+
+msgctxt "#32669"
+msgid "Do nothing"
+msgstr ""
+
+msgctxt "#32670"
+msgid "Arctic Fuse 3 was updated to %s, which removed: %s.[CR]Apply it again now?"
+msgstr ""
+
+msgctxt "#32671"
+msgid "Black and white section icons"
+msgstr ""

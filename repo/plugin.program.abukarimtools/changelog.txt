@@ -1,3 +1,43 @@
+v5.0.6  (2026-12-10)
+- FIX: "After an Arctic Fuse 3 update" did nothing after a same-version
+  reinstall (the watchdog re-patched AF3, the Look check compared only the
+  version). It now uses the watchdog's own fingerprint (version + addon.xml
+  size/time) and checks the files themselves: New Look's icons, or the black
+  and white set, compared with what AF3 now has. Nothing is asked when an
+  update removed nothing.
+- CHANGED: "Apply automatically" waits only for playback, not for open
+  dialogs (it shows none; its skin reload waits by itself). "Ask me" still
+  waits until no dialog or keyboard is open.
+
+v5.0.5  (2026-12-10)
+- NEW: Look > "After an Arctic Fuse 3 update": Ask me (default) / Apply
+  automatically / Do nothing. An AF3 update replaces the skin folder and
+  drops what AB Tools copied into it: New Look's section icons, or the black
+  and white section icons when New Look is not applied. The patch watchdog
+  notices the new AF3 version (live or at boot), waits for playback, dialogs
+  and the keyboard to close, then asks once per AF3 version or re-applies by
+  itself. Font & Size and the Glass look were already re-applied by the
+  patch run; the waves and AB glass are not touched by AF3 updates.
+- CHANGED: the 5.0.4 New Look switch is folded into this tile (a box where
+  it was off starts at "Do nothing"). The New Look dialog is back to Apply /
+  Restore.
+
+v5.0.4  (2026-12-10)
+- NEW: Look > New Look > "Re-apply after Arctic Fuse 3 updates" (on unless
+  switched off). An AF3 update replaces addons/skin.arctic.fuse.3/ and with
+  it New Look's section icons. New Look now notes the AF3 version it ran on;
+  when New Look is applied and AF3 comes up with another version - updated
+  live, or while Kodi was closed (checked at boot) - the patch watchdog
+  applies New Look again on its own, after the AF3 patches: icons, TMDb
+  Helper nodes, menus and hub settings, then a menu rebuild and skin reload.
+  It waits while something is playing. No new backup is made, so "Restore
+  the previous look" still goes back to the look before New Look. The New
+  Look dialog now always lists the switch (with Apply, and Restore when there
+  is a backup).
+- On a box where New Look was applied before 5.0.4 there is no recorded AF3
+  version yet, so it is applied again once after updating AB Tools (this
+  also puts back icons removed by AF3 updates since).
+
 v5.0.3  (2026-12-09)
 - FIX: Moonrise Player - pressing a photo in the OSD cast / crew row did
   nothing. port.py removed Moonrise's call_auto=1171 (AF3 has no such base

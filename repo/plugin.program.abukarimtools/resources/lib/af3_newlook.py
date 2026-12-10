@@ -31,6 +31,12 @@ The icon pack is installed (AF3's repository, else Kodi's installer) when it
 is not on the box yet. After copying: cached textures of the copied icons are
 dropped, the AF3 menus are rebuilt (skin_rebuild - node files are not part of
 skinvariables' change check) and the skin is reloaded.
+
+5.0.4/5.0.5 - apply() notes the AF3 version it ran on. After an AF3 update
+af3_look_keep.py (Look > "After an Arctic Fuse 3 update": Ask / Apply
+automatically / Do nothing) calls apply(silent=True, auto=True): no new
+backup (Restore still goes back to the look before New Look) and the first
+apply's saved hub settings stay what Restore puts back.
 """
 
 import json
@@ -413,12 +419,34 @@ def is_applied():
         return False
 
 
+
+# ---------------------------------------------------------------------------
+# 5.0.4: AF3's version (af3_look_keep re-applies New Look after updates)
+# ---------------------------------------------------------------------------
+
+def _af3_version():
+    """AF3's version from its addon.xml (no Kodi call, cheap to poll)."""
+    af3 = _af3_dir()
+    if not af3:
+        return ''
+    try:
+        import re
+        with open(os.path.join(af3, 'addon.xml'), 'r', encoding='utf-8') as f:
+            head = f.read(4096)
+        m = re.search(r'<addon[^>]*?\sversion="([^"]+)"', head, re.S)
+        return m.group(1) if m else ''
+    except Exception:
+        return ''
+
+
 # ---------------------------------------------------------------------------
 # entry points
 # ---------------------------------------------------------------------------
 
-def apply(silent=False):
-    """Copy everything, then rebuild + reload. Returns True on success."""
+def apply(silent=False, auto=False):
+    """Copy everything, then rebuild + reload. Returns True on success.
+    auto (5.0.4): the re-apply after an AF3 update - no new backup, and the
+    hub settings saved by the first apply stay the ones Restore puts back."""
     title = T(32494)
     dlg = xbmcgui.Dialog()
     af3 = _af3_dir()
@@ -439,23 +467,27 @@ def apply(silent=False):
         if not silent:
             dlg.ok(title, T(32506))
         return False
-    try:
-        _backup(plan)
-    except Exception as e:
-        _log('backup failed: %s' % e, xbmc.LOGERROR)
-        if not silent and not dlg.yesno(title, T(32507)):
-            return False
+    if not auto:
+        try:
+            _backup(plan)
+        except Exception as e:
+            _log('backup failed: %s' % e, xbmc.LOGERROR)
+            if not silent and not dlg.yesno(title, T(32507)):
+                return False
     counts = {k: _copy(v) for k, v in plan.items()}
     prev = _apply_skin_settings()                 # 4.12.170
-    if prev:
+    if prev and not auto:
         _save_state(True, skin_prev=prev)
     _log('applied: icons %d/%d, tmdbh nodes %d/%d, af3 menus %d/%d' % (
         counts['icons'], len(plan['icons']), counts['tmdbh'], len(plan['tmdbh']),
         counts['menus'], len(plan['menus'])))
-    _save_state(True)
-    dlg.notification(title, T(32502) % (len(plan['icons']), len(plan['tmdbh']),
-                                         len(plan['menus'])),
-                     xbmcgui.NOTIFICATION_INFO, 4000)
+    _save_state(True, af3_version=_af3_version())  # 5.0.4
+    if auto:
+        dlg.notification(title, T(32666), xbmcgui.NOTIFICATION_INFO, 4000)
+    else:
+        dlg.notification(title, T(32502) % (len(plan['icons']), len(plan['tmdbh']),
+                                             len(plan['menus'])),
+                         xbmcgui.NOTIFICATION_INFO, 4000)
     if not _refresh([rel for _s, _d, rel in plan['icons']]):
         dlg.notification(title, T(32505), xbmcgui.NOTIFICATION_INFO, 4000)
     return True

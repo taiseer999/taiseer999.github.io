@@ -265,6 +265,18 @@ def _run_pass(addon_ids=None, reason=''):
     return changed, failed
 
 
+def _newlook_after_af3_update():
+    """5.0.4/5.0.5: put back what an AF3 update removed from the Look page
+    (af3_look_keep decides: ask / apply automatically / nothing). Returns True
+    while it still has to be asked again (playback, a dialog open)."""
+    try:
+        from resources.lib import af3_look_keep
+        return af3_look_keep.check() is None
+    except Exception as e:
+        _log('Look check after AF3 update failed (ignored): %s' % e, xbmc.LOGWARNING)
+        return False
+
+
 def patch_after_install(reason='post-install'):
     """Silent default-set sweep right after the Skin Portal / Add-on Portal
     installs something, so a freshly installed skin/add-on is patched at once
@@ -345,6 +357,8 @@ def _watch(monitor, targets):
     state = _signatures(targets)
     _save_state(state)
     last_verify = time.time()
+    # 5.0.4: AF3 may have updated while Kodi was closed
+    newlook_pending = _newlook_after_af3_update()
 
     from resources.lib import svc_state
     while not monitor.abortRequested():
@@ -373,6 +387,10 @@ def _watch(monitor, targets):
         # Retry a skin reload that was deferred (playback / modal dialog).
         patcher.reload_skin_if_pending()
 
+        # 5.0.4: a New Look re-apply that waited for playback to stop
+        if newlook_pending:
+            newlook_pending = _newlook_after_af3_update()
+
         try:
             current = _signatures(targets)
         except Exception as e:
@@ -389,6 +407,8 @@ def _watch(monitor, targets):
             # Re-patch only the add-ons that moved.
             _run_pass(addon_ids=changed_ids, reason='update of %s'
                       % ', '.join(changed_ids))
+            if 'skin.arctic.fuse.3' in changed_ids:          # 5.0.4
+                newlook_pending = _newlook_after_af3_update()
             state.update(_signatures(targets))
             _save_state(state)
             last_verify = time.time()

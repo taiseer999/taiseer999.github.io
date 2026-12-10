@@ -66,6 +66,7 @@ ID ranges:
   32654-32655  Codec badges on Home / hubs (4.12.166)
   32620-32629  AF3 Hub Positions (4.12.168-169)
   32660-32663  Picture view (4.12.174)
+  32664-32671  Look: after an Arctic Fuse 3 update (5.0.4-5.0.5)
 """
 
 STRINGS = {
@@ -1443,4 +1444,12 @@ STRINGS = {
     32661: ('How AB Tools opens: pictures (simple), the detailed page, or the classic list.', 'كيف تُفتح AB Tools: بالصور (مبسّطة)، أو الصفحة المفصّلة، أو القائمة الكلاسيكية.'),
     32662: ('Pictures (simple)', 'بالصور (مبسّطة)'),
     32663: ('Detailed page', 'الصفحة المفصّلة'),
+    32664: ('After an Arctic Fuse 3 update', 'بعد تحديث Arctic Fuse 3'),
+    32665: ('What to do when an Arctic Fuse 3 update removes part of your look: ask you, put it back by itself, or nothing. It covers the New Look and the black and white section icons; Font & Size, the Glass look and the loading waves already come back by themselves.', 'ما يحدث حين يُزيل تحديث Arctic Fuse 3 جزءًا من مظهرك: أن تُسأل، أو يُعاد تطبيقه تلقائيًا، أو لا شيء. يشمل ذلك المظهر الجديد وأيقونات الأقسام بالأبيض والأسود؛ أما الخط والحجم والمظهر الزجاجي والأمواج أثناء التحميل فتعود من تلقاء نفسها.'),
+    32666: ('Applied again after the Arctic Fuse 3 update', 'أُعيد تطبيقه بعد تحديث Arctic Fuse 3'),
+    32667: ('Ask me', 'اسألني'),
+    32668: ('Apply automatically', 'طبّق تلقائيًا'),
+    32669: ('Do nothing', 'لا شيء'),
+    32670: ('Arctic Fuse 3 was updated to %s, which removed: %s.[CR]Apply it again now?', 'حُدِّث Arctic Fuse 3 إلى الإصدار %s، فأُزيل منه: %s.[CR]هل تريد إعادة تطبيقه الآن؟'),
+    32671: ('Black and white section icons', 'أيقونات الأقسام بالأبيض والأسود'),
 }
