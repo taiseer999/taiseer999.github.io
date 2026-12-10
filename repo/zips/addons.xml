@@ -745,7 +745,7 @@ v1.0.0 - Initial release, built against AIOStreams 2.37.0</news>
             <fanart>fanart.jpg</fanart>
         </assets>
     </extension>
-</addon><addon id="plugin.video.aisearch" name="مِرقاب" version="1.9.37" provider-name="Mirqab">
+</addon><addon id="plugin.video.aisearch" name="مِرقاب" version="2.0.0" provider-name="Mirqab">
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
     <import addon="plugin.video.themoviedb.helper" optional="true" />

@@ -327,12 +327,12 @@ class Busy(object):
         pct = 0
         while not self._stop.is_set():
             if pct < 95:
-                pct += 3
+                pct += 1
             try:
                 self.bg.update(pct, MODE_NAME, self.message)
             except Exception:
                 pass
-            if self._stop.wait(0.6):
+            if self._stop.wait(1.0):
                 break
 
     def __enter__(self):
@@ -1439,13 +1439,13 @@ def enrich(item):
     """Runtime, certification and extra ratings. Never raises except ConfigError."""
     try:
         if item['type'] == 'movie':
-            d = tmdb('/movie/%d' % item['id'], {'append_to_response': 'release_dates,external_ids'})
+            d = tmdb('/movie/%d' % item['id'], {'append_to_response': 'release_dates,external_ids,keywords'})
             item['runtime'] = int(d.get('runtime') or 0)
             item['mpaa'] = _us_cert_movie(d)
             item['countries'] = [c.get('iso_3166_1') for c in (d.get('production_countries') or [])
                                  if c.get('iso_3166_1')]
         else:
-            d = tmdb('/tv/%d' % item['id'], {'append_to_response': 'content_ratings,external_ids'})
+            d = tmdb('/tv/%d' % item['id'], {'append_to_response': 'content_ratings,external_ids,keywords'})
             rt = d.get('episode_run_time') or []
             run = int(rt[0]) if rt else 0
             if not run:
@@ -1457,10 +1457,18 @@ def enrich(item):
             item['mpaa'] = _us_cert_tv(d)
             item['seasons'] = int(d.get('number_of_seasons') or 0)
             item['episodes'] = int(d.get('number_of_episodes') or 0)
+            item['status'] = d.get('status') or ''
+            item['last_year'] = to_year(d.get('last_air_date'))
             item['countries'] = list(d.get('origin_country') or []) or [
                 c.get('iso_3166_1') for c in (d.get('production_countries') or [])
                 if c.get('iso_3166_1')]
         item['genre_names'] = [g.get('name') for g in (d.get('genres') or []) if g.get('name')]
+        if d.get('genres'):
+            item['genres'] = [g.get('id') for g in d['genres'] if g.get('id')]
+        kw = d.get('keywords') or {}
+        item['kw'] = [str(k.get('name', '')).lower() for k in (kw.get('keywords') or kw.get('results') or [])]
+        item['studios'] = [str(c.get('name', '')).lower() for c in
+                           (d.get('production_companies') or []) + (d.get('networks') or [])]
         item['imdb_id'] = (d.get('external_ids') or {}).get('imdb_id') or d.get('imdb_id') or ''
         if item['imdb_id']:
             item['ratings'] = omdb_ratings(item['imdb_id'])
@@ -1898,6 +1906,34 @@ SEARCH_NOW = object()
 ANY = 'أتحفني (لا يهم)'
 BACK_LABEL = '↩ رجوع'
 SEARCH_NOW_LABEL = 'ابحث الآن'
+# Fixed colour per option position (never repeated); recurring options keep their own colour.
+OPTION_COLORS = ['FF4FC3F7', 'FFFFA726', 'FFB388FF', 'FFF48FB1', 'FFFFEE58', 'FF4DB6AC',
+                 'FFFF8A65', 'FFD4E157', 'FFFFCCBC', 'FFEA80FC', 'FFBCAAA4', 'FF9FA8DA']
+ANY_LIKE = (ANY, 'لا أذكر', 'لا أتذكر')
+
+
+def colorize(labels):
+    out, n = [], 0
+    for l in labels:
+        if l == SEARCH_NOW_LABEL:
+            out.append('[B][COLOR FF00E676]%s[/COLOR][/B]' % l)
+        elif l == BACK_LABEL:
+            out.append('[COLOR FF78909C]%s[/COLOR]' % l)
+        elif l in ANY_LIKE:
+            out.append('[COLOR FFCFD8DC]%s[/COLOR]' % l)
+        else:
+            out.append('[COLOR %s]%s[/COLOR]' % (OPTION_COLORS[n], l) if n < len(OPTION_COLORS) else l)
+            n += 1
+    return out
+
+
+def _confirm_search_now():
+    return xbmcgui.Dialog().yesno(
+        'تنبيه',
+        'يمكنك إكمال الأسئلة المتبقية الآن، أو البحث مباشرة بالمعلومات المتوفرة حاليًا. '
+        'وإذا بحثت الآن ولم تظهر النتيجة المطلوبة، يمكنك إكمال الأسئلة لاحقًا من خلال '
+        'رابط «استكمال الأسئلة» في صفحة النتائج.',
+        nolabel='استكمال الأسئلة', yeslabel='ابحث')
 COUNTRY_EN = {
     'us': 'United States (American productions)', 'kr': 'South Korea (Korean productions)',
     'tr': 'Turkey (Turkish productions)',
@@ -1923,37 +1959,26 @@ class Flow(object):
         head = self.head(text)
         extra_back = self.can_back
         extra_search = self.allow_search_now
+        shown = colorize(labels + ([BACK_LABEL] if extra_back else [])
+                         + ([SEARCH_NOW_LABEL] if extra_search else []))
         idx = None
         if any(descs):                      # two-line rows: the explanation under each choice
             try:
-                items = [xbmcgui.ListItem(label=l, label2=d) for l, d in zip(labels, descs)]
-                if extra_back:
-                    items.append(xbmcgui.ListItem(label=BACK_LABEL))
-                if extra_search:
-                    items.append(xbmcgui.ListItem(label=SEARCH_NOW_LABEL))
+                items = [xbmcgui.ListItem(label=l, label2=d)
+                         for l, d in zip(shown, descs + [''] * (len(shown) - len(descs)))]
                 idx = xbmcgui.Dialog().select(head, items, useDetails=True)
             except Exception as e:
                 log('details select failed: %s' % e)
                 idx = None
         if idx is None:
-            all_labels = list(labels)
-            if extra_back:
-                all_labels.append(BACK_LABEL)
-            if extra_search:
-                all_labels.append(SEARCH_NOW_LABEL)
-            idx = xbmcgui.Dialog().select(head, all_labels)
+            idx = xbmcgui.Dialog().select(head, shown)
         if idx < 0:
             return None
         n = len(options)
         if extra_back and idx == n:
             return BACK
         if extra_search and idx == (n + 1 if extra_back else n):
-            if xbmcgui.Dialog().yesno(
-                    'تنبيه',
-                    'يمكنك إكمال الأسئلة المتبقية الآن، أو البحث مباشرة بالمعلومات المتوفرة حاليًا. '
-                    'وإذا بحثت الآن ولم تظهر النتيجة المطلوبة، يمكنك إكمال الأسئلة لاحقًا من خلال '
-                    'رابط «استكمال الأسئلة» في صفحة النتائج.',
-                    nolabel='استكمال الأسئلة', yeslabel='ابحث'):
+            if _confirm_search_now():
                 return SEARCH_NOW
             return self.ask(text, options)
         return options[idx][1]
@@ -1980,7 +2005,8 @@ def run_flow(steps, a, resume=None):
         else:
             f.step, f.total = 0, 0
         f.can_back = bool(trail)
-        f.allow_search_now = steps[i][3] if len(steps[i]) > 3 else False
+        sn = steps[i][3] if len(steps[i]) > 3 else False
+        f.allow_search_now = bool(sn(a) if callable(sn) else sn)
         r = steps[i][1](f, a)
         if r is None:
             return None
@@ -2035,23 +2061,53 @@ ANIME_GENRES = [
 
 
 
-def _pick_genres(heading, labels, surprise_idx, can_back=False, preselect=None):
-    """Multi-select; with more than 3 picked, warn and let the user continue or re-pick.
-    Returns the selected indexes, BACK, or None (cancelled)."""
+def _pick_genres(heading, labels, surprise_idx, can_back=False, preselect=None, warn=True,
+                 search_now=False, icons=None):
+    """Multi-select (coloured). With `warn`, more than 3 picks asks to continue or re-pick.
+    Returns the selected indexes, BACK, SEARCH_NOW or None (cancelled)."""
     dialog = xbmcgui.Dialog()
-    prev = list(preselect or [])
-    ls = list(labels) + ([BACK_LABEL] if can_back else [])
+    prev = [i for i in (preselect or []) if 0 <= i < len(labels)]
+    extra = ([BACK_LABEL] if can_back else []) + ([SEARCH_NOW_LABEL] if search_now else [])
+    ls = colorize(list(labels) + extra)
     back_idx = len(labels) if can_back else -1
-    while True:
+    sn_idx = len(labels) + (1 if can_back else 0) if search_now else -1
+    items = None
+    if icons and any(icons):
         try:
-            sel = dialog.multiselect(heading, ls, 0, prev) if prev else dialog.multiselect(heading, ls)
-        except TypeError:
-            sel = dialog.multiselect(heading, ls)
+            items = []
+            for i, l in enumerate(ls):
+                li = xbmcgui.ListItem(label=l)
+                ic = icons[i] if i < len(icons) else ''
+                if ic:
+                    li.setArt({'icon': ic, 'thumb': ic})
+                items.append(li)
+        except Exception as e:
+            log('icon items failed: %s' % e)
+            items = None
+    while True:
+        sel = None
+        if items is not None:
+            try:
+                sel = dialog.multiselect(heading, items, 0, prev or [], True)
+            except Exception as e:
+                log('multiselect with icons failed: %s' % e)
+                items = None
+                continue
+        else:
+            try:
+                sel = dialog.multiselect(heading, ls, 0, prev) if prev else dialog.multiselect(heading, ls)
+            except TypeError:
+                sel = dialog.multiselect(heading, ls)
         if sel is None:
             return None
         if back_idx in sel:
             return BACK
-        if sel and surprise_idx not in sel and len(sel) > 3:
+        if sn_idx in sel:
+            if _confirm_search_now():
+                return SEARCH_NOW
+            prev = [i for i in sel if i != sn_idx]
+            continue
+        if warn and sel and surprise_idx not in sel and len(sel) > 3:
             if dialog.yesno(NAME, 'كلما زاد عدد التصنيفات، قلّت دقة الاقتراحات.',
                             nolabel='إعادة اختيار التصنيفات', yeslabel='موافق'):
                 return sel
@@ -2061,15 +2117,19 @@ def _pick_genres(heading, labels, surprise_idx, can_back=False, preselect=None):
 
 
 def _step_kind(f, a):
-    v = f.ask('ماذا تودّ أن تشاهد اليوم؟',
-              [('فيلم', 'movie'), ('مسلسل', 'tv'), ('رسوم متحركة', 'anim'),
+    v = f.ask('ماذا تودّ أن تشاهد الآن؟',
+              [('فيلم', 'movie'), ('مسلسل', 'tv'), ('أنمي (رسوم متحركة يابانية)', 'anime'),
+               ('رسوم متحركة (كرتون غير ياباني)', 'cartoon'),
                ('أتحفني (مِرقاب سيختار لك)', 'surprise')])
     if v is None or v is BACK:
         return v
     a.clear()
-    a['path'], a['anim'] = v, ''
+    a['path'] = v
+    a['anim'] = v if v in ('anime', 'cartoon') else ''
     if v in ('movie', 'tv'):
         a['kind'] = v
+    if v != 'surprise':
+        a['mode'] = 'v2'
     return True
 
 
@@ -2086,16 +2146,6 @@ def _step_surprise(f, a):
     return True
 
 
-def _step_anim_type(f, a):
-    v = f.ask('أي نوع من الرسوم المتحركة تفضّل؟',
-              [('أنمي (ياباني)', 'anime'), ('رسوم متحركة (كرتون غير ياباني)', 'cartoon')])
-    if v is None or v is BACK:
-        return v
-    a['anim'] = v
-    a.pop('kind', None)
-    return True
-
-
 def _step_anime_kind(f, a):
     v = f.ask('ماذا تفضّل من الأنمي؟',
               [('مسلسل أنمي (حلقات)', 'tv'), ('فيلم أنمي', 'movie'),
@@ -2103,115 +2153,184 @@ def _step_anime_kind(f, a):
     if v is None or v is BACK:
         return v
     a['kind'] = random.choice(['tv', 'movie']) if v == 'any' else v
-    a['mode'] = 'detailed'
     return True
 
 
-MOOD_AR = {
-    'wants to laugh and feel good': 'ضحك وراحة',
-    'wants suspense and tension': 'تشويق وتوتر',
-    'wants to be emotionally moved': 'تأثّر وعمق عاطفي',
-    'wants something thought-provoking': 'تفكير وتأمل',
-    'wants easy, relaxing viewing that needs no concentration': 'استرخاء بلا تفكير',
-}
-MOOD_CLASH = {
-    'wants to laugh and feel good': {'horror', 'war', 'crime', 'documentary', 'history', 'biography'},
-    'wants suspense and tension': {'comedy', 'romance', 'history', 'biography'},
-    'wants to be emotionally moved': {'horror', 'action'},
-    'wants something thought-provoking': {'comedy', 'action', 'romance'},
-    'wants easy, relaxing viewing that needs no concentration':
-        {'horror', 'war', 'crime', 'mystery', 'action', 'documentary'},
-}
+def _step_cartoon_kind(f, a):
+    v = f.ask('هل تريد فيلمًا أم مسلسلًا؟', [('فيلم', 'movie'), ('مسلسل', 'tv'), (ANY, 'any')])
+    if v is None or v is BACK:
+        return v
+    a['kind'] = random.choice(['tv', 'movie']) if v == 'any' else v
+    return True
 
 
-def _mood_clash(a, keys):
-    """Names the earlier mood answer and the picked genres that clash with it, or None."""
-    mood = a.get('mood')
-    bad = MOOD_CLASH.get(mood)
-    hit = [k for k in (keys or []) if k in bad]
-    if not bad or not hit:
-        return None
-    return MOOD_AR[mood], '، '.join(GENRE_AR[k] for k in hit)
+def _mk_multi(key, text, options, warn=False, none_code=None, icons=None):
+    """Multi-select step. options: [(label, code)]; an (ANY, ...) entry or `none_code`
+    means no constraint. Stores the list of picked codes (empty = no constraint)."""
+    def fn(f, a):
+        opts = options(a) if callable(options) else options
+        labels = [o[0] for o in opts]
+        any_idx = labels.index(ANY) if ANY in labels else -1
+        sel = _pick_genres(f.head(text(a) if callable(text) else text), labels, any_idx,
+                           f.can_back, f.sel.get(key), warn=warn, search_now=f.allow_search_now,
+                           icons=icons([o[1] for o in opts]) if icons else None)
+        if sel is None or sel is BACK or sel is SEARCH_NOW:
+            return sel
+        f.sel[key] = list(sel)
+        codes = [opts[i][1] for i in sel if i != any_idx]
+        if (any_idx >= 0 and any_idx in sel) or (none_code and none_code in codes):
+            codes = []
+        a[key] = codes
+        return True
+    return fn
 
 
 def _step_genres(f, a):
-    anime = a.get('anim') == 'anime'
-    src = ANIME_GENRES if anime else GENRES
+    """Anime categories (multi-select)."""
+    src = ANIME_GENRES
     labels = [g[1] for g in src] + [ANY]
-    head = f.head('ما التصنيفات التي تفضّلها؟ (يمكنك اختيار أكثر من تصنيف)' if anime
-                  else 'ما الأنواع التي تفضّلها؟ (يمكنك اختيار أكثر من نوع)')
-    pre = f.sel.get('genres')
-    while True:
-        sel = _pick_genres(head, labels, len(src), f.can_back, pre)
-        if sel is None or sel is BACK:
-            return sel
-        none = (not sel) or len(src) in sel
-        clash = None if (anime or none) else _mood_clash(a, [src[i][0] for i in sel])
-        if not clash:
-            break
-        if xbmcgui.Dialog().yesno(
-                NAME, 'الشعور الذي اخترته في البداية هو «%s»، والتصنيفات المختارة (%s) قد تتعارض معه، '
-                      'فقد تقل دقة النتائج.' % clash,
-                nolabel='إعادة اختيار التصنيفات', yeslabel='موافق'):
-            break
-        pre = list(sel)
+    sel = _pick_genres(f.head('ما التصنيفات التي تفضّلها؟ (يمكنك اختيار أكثر من تصنيف)'),
+                       labels, len(src), f.can_back, f.sel.get('genres'))
+    if sel is None or sel is BACK:
+        return sel
+    none = (not sel) or len(src) in sel
     f.sel['genres'] = list(sel)
-    if anime:
-        a['genres'] = []
-        a['anime_genres'] = [] if none else [src[i][2] for i in sel]
-    else:
-        a['genres'] = [] if none else [src[i][0] for i in sel]
+    a['genres'] = []
+    a['anime_genres'] = [] if none else [src[i][2] for i in sel]
     return True
 
 
 def _step_liked(f, a):
     anime = a.get('anim') == 'anime'
-    opts = ['نعم، سأكتب اسمه', 'تخطّي'] + ([BACK_LABEL] if f.can_back else [])
-    idx = xbmcgui.Dialog().select(f.head('هل يوجد أنمي أعجبك مؤخرًا؟' if anime
-                                         else 'هل يوجد عمل أعجبك مؤخرًا؟'), opts)
-    if idx < 0:
-        return None
-    if idx == 2:
-        return BACK
+    v = f.ask('هل يوجد أنمي أعجبك مؤخرًا؟' if anime else 'هل يوجد عمل أعجبك وتريد ما يشبهه؟',
+              [('نعم، سأكتب اسمه', 'yes'), (ANY, 'no')])
+    if v is None or v is BACK or v is SEARCH_NOW:
+        return v
     a['liked'] = (ask_text('اكتب اسم الأنمي الذي أعجبك' if anime else 'اكتب اسم العمل الذي أعجبك')
-                  if idx == 0 else '')
+                  if v == 'yes' else '')
     return True
 
 
-FAME_OPTS = [('أعمال مشهورة ومتداولة', 'well-known, popular titles', 'أعمال شاهدها الملايين وتتصدر الترشيحات'),
-             ('جواهر مخفية لم يسمع بها كثيرون', 'hidden gems that few people have heard of',
-              'أعمال جيدة جدًا لم تنل شهرتها، قد تكون اكتشافًا'),
-             (ANY, 'a mix, surprise me')]
-COUNTRY_OPTS = [('أمريكي', 'us'), ('كوري', 'kr'), ('تركي', 'tr'), ('عربي', 'ar'), ('أوروبي', 'eu'),
-                (ANY, 'any')]
+# ---- shared option lists ------------------------------------------------------
+ERA_OPTS = [('جديد (آخر سنتين)', 'new'), ('حديث (من 2015)', 'recent'),
+            ('الألفينات (2000–2014)', '2000s'), ('التسعينيات', '90s'),
+            ('كلاسيكي (قبل 1990)', 'classic'), (ANY, 'any')]
+MAIN_COUNTRY_OPTS = [('أمريكي', 'us'), ('أوروبي', 'eu'), ('آسيوي (كوري، ياباني، صيني...)', 'asia'),
+                     ('تركي', 'tr'), ('عربي', 'ar'), ('هندي', 'in'), (ANY, 'any')]
+ASIA_SUB_OPTS = [('كوري', 'kr'), ('ياباني', 'jp'), ('صيني', 'cn'), ('تايلندي', 'th'),
+                 ('تايواني', 'tw'), (ANY, 'any')]
+EU_SUB_OPTS = [('بريطاني', 'gb'), ('فرنسي', 'fr'), ('إسباني', 'es'), ('إيطالي', 'it'),
+               ('ألماني', 'de'), ('إسكندنافي (السويد والنرويج والدنمارك)', 'nordic'),
+               ('روسي وأوروبا الشرقية', 'east'), (ANY, 'any')]
+CART_COUNTRY_OPTS = [('أمريكي', 'us'), ('أوروبي', 'eu'), ('آسيوي (غير ياباني)', 'asia'), (ANY, 'any')]
+
+MOOD_OPTS = [
+    ('ضحك وراحة', 'laugh', 'مواقف مضحكة من البداية للنهاية، بلا حزن ولا خوف'),
+    ('تشويق وتوتر', 'tense', 'مطاردات وألغاز وخطر، ولا يُعرف ما سيحدث بعد المشهد التالي'),
+    ('تأثّر وعمق عاطفي', 'moved', 'قصص إنسانية عن الحب والفقد والعائلة، قد تُبكي'),
+    ('تفكير وتأمل', 'think', 'قصة تطرح أسئلة كبيرة عن الحياة والمجتمع وتبقى في البال بعد المشاهدة'),
+    ('مشاهدة خفيفة', 'light', 'قصة بسيطة وسهلة المتابعة، تناسب وقت الأكل أو الاسترخاء'),
+    (ANY, 'any')]
+MOOD_AR = dict((o[1], o[0]) for o in MOOD_OPTS if o[1] != 'any')
+MOOD_EN = {
+    'laugh': 'wants to laugh and feel good: funny from start to finish, no sadness, no fear',
+    'tense': 'wants suspense and tension: chases, mysteries and danger, never knowing what comes next',
+    'moved': 'wants to be emotionally moved: human stories about love, loss and family',
+    'think': 'wants something thought-provoking: big questions about life and society that stay '
+             'with you after watching',
+    'light': 'wants light, easy viewing: a simple story that is easy to follow while eating or relaxing',
+}
+MOOD_AVOID = {
+    'laugh': 'Avoid horror, war, heavy or dark crime and tragedies.',
+    'tense': 'Avoid pure comedies and pure romances.',
+    'moved': 'Avoid horror, loud action-driven titles and slapstick comedy.',
+    'think': 'Avoid slapstick comedy and mindless action.',
+    'light': 'Avoid horror, violence, complicated plots and sad stories.',
+}
+
+WHO_OPTS = [('أنا وحدي', 'alone'), ('العائلة', 'family'), ('الأصدقاء', 'friends')]
 
 
-def _is_main(a):
-    return bool(a.get('kind')) and not a.get('random') and a.get('anim') != 'anime' and bool(a.get('mode'))
+def _kids_opts(a):
+    adult_desc = ('بلا برامج أطفال' if a.get('anim') == 'cartoon'
+                  else 'بلا رسوم متحركة ولا برامج أطفال')
+    return [('لا، للكبار فقط', 'adults', adult_desc),
+            ('أعمال عائلية فقط', 'family_only', 'مثل «كيف تروّض تنينك»، بلا برامج الصغار'),
+            ('نعم، الكل', 'all', 'حتى برامج الصغار مثل «ماشا والدب»')]
 
 
-def _is_det(a):
-    return _is_main(a) and a['mode'] == 'detailed'
+EDU_EX_OPTS = [('الأغاني والمقاطع الموسيقية الكثيرة', 'music'), ('قصص الحب والإعجاب', 'love'),
+               ('الرقص', 'dance'), ('اللباس غير المحتشم', 'clothing'), ('السحر والشعوذة', 'magic'),
+               ('الألفاظ السيئة', 'language')]
+EDU_EX_EN = {'music': 'frequent songs or musical numbers (musicals)',
+             'love': 'romance, love stories or crushes',
+             'dance': 'dancing scenes', 'clothing': 'immodest clothing (swimwear, revealing outfits)',
+             'magic': 'magic, witchcraft or sorcery', 'language': 'bad language or swearing'}
+PLATFORM_OPTS = [('نتفليكس (Netflix)', 'netflix'), ('ديزني (Disney)', 'disney'),
+                 ('أبل تي في (Apple TV)', 'apple'), ('أمازون برايم (Amazon Prime)', 'amazon'),
+                 ('إتش بي أو (HBO)', 'hbo'), ('لا أريد استبعاد شيء', 'none')]
+PLATFORM_EN = {'netflix': 'Netflix', 'disney': 'Disney (incl. Pixar)', 'apple': 'Apple TV+',
+               'amazon': 'Amazon (Prime Video, Amazon Studios)', 'hbo': 'HBO'}
+PLATFORM_MARKS = {'netflix': ('netflix',), 'disney': ('disney', 'pixar'),
+                  'apple': ('apple tv', 'apple studios', 'apple original'),
+                  'amazon': ('amazon', 'prime video'), 'hbo': ('hbo',)}
+PLATFORM_NETWORK_IDS = {'netflix': 213, 'disney': 2739, 'apple': 2552, 'amazon': 1024, 'hbo': 49}
+_LOGOS = {'thread': None, 'urls': {}}
 
 
-def _is_anime(a):
-    return a.get('anim') == 'anime' and bool(a.get('kind')) and not a.get('random')
+def _fetch_platform_logos():
+    cached = cache_get('platform_logos', 30 * 86400)
+    if cached:
+        _LOGOS['urls'] = cached
+        return
+    urls = {}
+
+    def one(item):
+        code, nid = item
+        try:
+            path = tmdb('/network/%d' % nid, lang='en-US').get('logo_path') or ''
+            return code, (IMG + 'w154' + path) if path else ''
+        except Exception as e:
+            log('logo FAIL %s: %s' % (code, str(e)[:60]))
+            return code, ''
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        for code, url in ex.map(one, PLATFORM_NETWORK_IDS.items()):
+            if url:
+                urls[code] = url
+    _LOGOS['urls'] = urls
+    if len(urls) == len(PLATFORM_NETWORK_IDS):
+        _cache_force('platform_logos', urls)
 
 
-def _either(a):
-    return _is_main(a) or _is_anime(a)
+def prefetch_platform_logos():
+    """Started with the questionnaire, so the logos are ready long before that question."""
+    if _LOGOS['thread'] is None:
+        t = threading.Thread(target=_fetch_platform_logos)
+        t.daemon = True
+        _LOGOS['thread'] = t
+        t.start()
 
 
-def _det_or_anime(a):
-    return _is_det(a) or _is_anime(a)
+def _platform_icons(codes):
+    t = _LOGOS['thread']
+    if t is not None:
+        t.join(3)                      # never keep the question waiting more than 3 seconds
+    return [_LOGOS['urls'].get(c, '') for c in codes]
 
 
-def _tv(a):
-    return a.get('kind') == 'tv'
-
-
-def _movie(a):
-    return a.get('kind') == 'movie'
+SEX_EX_OPTS = [('الأعمال التي تدور حول المحتوى الجنسي', 'theme'),
+               ('المشاهد الجنسية الصريحة', 'explicit'), ('مشاهد العُري', 'nudity'),
+               ('الإيحاءات والألفاظ الجنسية', 'innuendo'), ('لا أريد استبعاد شيء', 'none')]
+SEX_EX_EN = {'theme': 'titles centred on sexual content', 'explicit': 'explicit sex scenes',
+             'nudity': 'nudity', 'innuendo': 'sexual innuendo or sexual language'}
+SEX_EX_KW = {'theme': {'erotic', 'erotica', 'sexuality', 'sex', 'sexual obsession', 'prostitution',
+                       'sex worker', 'erotic movie'},
+             'explicit': {'sex scene', 'explicit sex', 'softcore', 'erotic thriller'},
+             'nudity': {'nudity', 'female nudity', 'male nudity', 'full frontal nudity', 'topless'},
+             'innuendo': {'sexual humor', 'innuendo', 'sex comedy'}}
+EDU_EX_KW = {'dance': {'dance', 'dancing', 'dancer', 'dance performance'},
+             'magic': {'magic', 'witch', 'witchcraft', 'sorcery', 'wizard', 'sorcerer', 'magician'},
+             'clothing': {'bikini', 'nudity', 'lingerie', 'swimsuit'}}
 
 
 def _runtime_text(a):
@@ -2220,31 +2339,32 @@ def _runtime_text(a):
 
 def _runtime_opts(a):
     if _movie(a):
-        return [('أقل من ساعة ونصف', 'under 90 minutes'), ('ساعتان تقريبًا', 'about 2 hours'),
-                ('وقتي مفتوح (3 ساعات فأكثر)', 'no limit, 3 hours or more is fine')]
-    return [('حلقات قصيرة (أقل من 30 دقيقة)', 'episodes under 30 minutes'),
-            ('حلقات متوسطة (نحو 45 دقيقة)', 'episodes of about 45 minutes'),
-            ('حلقات طويلة (ساعة فأكثر)', 'episodes of 1 hour or more')]
+        return [('حتى ساعة و45 دقيقة', '105'), ('حتى ساعتين وربع', '135'), (ANY, '0')]
+    return [('حتى 30 دقيقة', '30'), ('حتى ساعة', '60'), (ANY, '0')]
+
+
+FAME_OPTS = [('مشهورة ومتداولة', 'well-known, popular titles'),
+             ('جواهر مخفية', 'hidden gems that few people have heard of'),
+             (ANY, 'a mix, surprise me')]
+CART_WANT_OPTS = [('ضحك ومرح', 'comedy and fun'), ('مغامرة وحماس', 'adventure and excitement'),
+                  ('قصة مؤثرة', 'a touching, emotional story'), ('خيال وسحر', 'fantasy and magic'),
+                  (ANY, 'any')]
+ART_OPTS = [('مجسّم ثلاثي الأبعاد (3D)، مثل بيكسار', '3D computer animation (CGI, like Pixar)'),
+            ('مرسوم باليد (2D)، مثل ديزني القديمة',
+             'traditional hand-drawn 2D animation (like classic Disney)'),
+            (ANY, 'any')]
 
 
 def _appeal_opts(a):
-    if a.get('anim') == 'anime':
-        return [('معارك وأكشن مبهر',
-                 'spectacular fights and action: combat, superpowers and large-scale scenes',
-                 'قتال وقوى خارقة ومشاهد معارك ضخمة'),
-                ('قصة عميقة ومشاعر',
-                 'deep story and emotion: plot, characters and real character growth',
-                 'حبكة متقنة وشخصيات تتطور وتؤثر في المشاهد'),
-                ('جمال الرسم والأجواء',
-                 'beautiful art and atmosphere: striking visuals, music and enchanting mood',
-                 'رسم فني جميل وموسيقى وأجواء ساحرة'),
-                (ANY, 'any')]
-    return [('أعمال ضخمة ومبهرة',
-             'big spectacle: strong visual effects, large-scale worlds and action set pieces',
-             'مشاهد مذهلة ومعارك وعوالم كبيرة'),
-            ('أعمال بسيطة ومؤثرة',
-             'simple, intimate and moving: story, acting and dialogue over effects',
-             'قصة وتمثيل وحوار، بدل المؤثرات البصرية'),
+    return [('معارك وأكشن مبهر',
+             'spectacular fights and action: combat, superpowers and large-scale scenes',
+             'قتال وقوى خارقة ومشاهد معارك ضخمة'),
+            ('قصة عميقة ومشاعر',
+             'deep story and emotion: plot, characters and real character growth',
+             'حبكة متقنة وشخصيات تتطور وتؤثر في المشاهد'),
+            ('جمال الرسم والأجواء',
+             'beautiful art and atmosphere: striking visuals, music and enchanting mood',
+             'رسم فني جميل وموسيقى وأجواء ساحرة'),
             (ANY, 'any')]
 
 
@@ -2260,15 +2380,13 @@ def _standalone_opts(a):
                 ('جزء من سلسلة أفلام أو امتداد لمسلسل',
                  'part of a film series, or a continuation of an anime series',
                  'يفضّل مشاهدة الأجزاء السابقة أولًا'), (ANY, 'any')]
-    return [('فيلم مستقل بقصة مكتملة', 'a standalone film with a complete story',
-             'قصة تبدأ وتنتهي في فيلم واحد'),
-            ('جزء من سلسلة أفلام', 'part of a film series or franchise',
-             'يفضّل مشاهدة الأجزاء السابقة أولًا'), (ANY, 'any')]
+    return [('فيلم مستقل', 'a standalone film with a complete story'),
+            ('جزء من سلسلة', 'part of a film series or franchise'), (ANY, 'any')]
 
 
 def _status_text(a):
     return ('هل تريد أن يكون الأنمي منتهيًا أم مستمرًا؟' if a.get('anim') == 'anime'
-            else 'هل تريد أن يكون العمل منتهيًا أم مستمرًا؟')
+            else 'هل تريد مسلسلًا منتهيًا أم مستمرًا؟')
 
 
 def _status_opts(a):
@@ -2276,91 +2394,303 @@ def _status_opts(a):
         return [('منتهٍ (اكتملت جميع حلقاته)', 'ended', 'يمكنك مشاهدته كاملًا الآن'),
                 ('مستمر (ما زالت حلقاته تُعرض)', 'ongoing',
                  'تصدر حلقات جديدة، وقد يلزم انتظار الباقي'), (ANY, 'any')]
-    return [('منتهٍ (اكتملت جميع مواسمه)', 'ended', 'يمكنك مشاهدته كاملًا الآن'),
-            ('مستمر (ما زالت مواسمه تُعرض)', 'ongoing',
-             'تصدر مواسم جديدة، وقد يلزم انتظار الباقي'), (ANY, 'any')]
-
-
-def _trend_text(a):
-    return ('هل تريد أنمي رائجًا هذه الأيام؟' if a.get('anim') == 'anime'
-            else 'هل تريد أعمالًا رائجة هذه الأيام؟')
+    return [('منتهٍ', 'ended'), ('مستمر', 'ongoing'), (ANY, 'any')]
 
 
 def _trend_opts(a):
-    if a.get('anim') == 'anime':
-        return [('نعم، الأنمي الذي يتحدث عنه الناس الآن', 'yes'), (ANY, 'no')]
-    return [('نعم، الأعمال التي يتحدث عنها الناس الآن', 'yes'), (ANY, 'no')]
+    return [('نعم، الأنمي الذي يتحدث عنه الناس الآن', 'yes'), (ANY, 'no')]
+
+
+# ---- mood branches: (key, question, options, multi, when) --------------------
+# options: (label, code, english) ; code 'any' = no preference
+_ANYO = (ANY, 'any', '')
+BRANCHES = {
+    'laugh': [
+        ('standup', 'هل تريد عرضًا كوميديًا حيًا على المسرح؟', [
+            ('نعم، عرض مسرحي (ستاند أب، مسرحية...)', 'yes',
+             'a live comedy show on stage: a stand-up comedy special or a filmed comedy play '
+             '(not a scripted film or series)'),
+            ('لا، فيلم أو مسلسل بقصة', 'no', 'a scripted film or series with a story, not a stage show'),
+            _ANYO], False, None),
+        ('source', 'من أين يأتيك الضحك أكثر؟', [
+            ('من الكلام والردود السريعة', 'talk', 'humour driven by dialogue, wit and quick comebacks'),
+            ('من الحركات والمواقف', 'acts', 'humour driven by physical comedy and situations'),
+            _ANYO], False, lambda a: a.get('b_standup') != 'yes'),
+        ('message', 'هل تحب أن يحمل الضحك فكرة أو رسالة؟', [
+            ('نعم، ضحك وفكرة معًا', 'yes', 'comedy that also carries an idea or a message'),
+            ('لا، ضحك للضحك فقط', 'no', 'pure comedy just for laughs, no message'),
+            _ANYO], False, lambda a: a.get('b_standup') != 'yes'),
+        ('local', 'هل تحب الكوميديا المحلية بنكاتها الخاصة أم العالمية؟', [
+            ('محلية، تعتمد على ثقافة البلد ولهجته', 'local',
+             'local comedy rooted in its own country\'s culture and dialect'),
+            ('عالمية، يفهمها أي شخص', 'global', 'universal comedy that anyone can understand'),
+            _ANYO], False, lambda a: a.get('b_standup') != 'yes'),
+        ('with', 'تريد الضحك مع ماذا؟', [
+            ('مع قصة حب', 'love', 'comedy combined with a love story (romantic comedy)'),
+            ('مع أكشن ومغامرة', 'action', 'comedy combined with action and adventure'),
+            ('مع دراما خفيفة', 'drama', 'comedy combined with light drama'),
+            ('ضحك فقط', 'pure', 'pure comedy only'),
+            _ANYO], False, lambda a: a.get('b_standup') != 'yes'),
+    ],
+    'tense': [
+        ('source', 'من أين يأتيك التشويق أكثر؟', [
+            ('من لغز أحاول حلّه مع البطل', 'puzzle', 'a mystery or puzzle to solve along with the hero'),
+            ('من مطاردة وخطر مستمر', 'chase', 'chases and constant danger'),
+            ('من ألعاب العقل ومفاجآت لا أتوقعها', 'mind', 'mind games and twists you never see coming'),
+            _ANYO], True, None),
+        ('worlds', 'ما عالم التشويق الذي يشدّك؟', [
+            ('جرائم وتحقيقات', 'crime', 'crime and investigations'),
+            ('تجسس ومخابرات', 'spy', 'espionage and intelligence agencies'),
+            ('محاكم وقضايا', 'court', 'courtrooms and legal cases'),
+            ('سرقات كبرى', 'heist', 'big heists'),
+            ('عالم الإنترنت والاختراق', 'cyber', 'the internet and hacking'),
+            _ANYO], True, None),
+        ('killer', 'هل تريد أن يبقى المجرم مجهولًا؟', [
+            ('نعم، حتى النهاية', 'hidden', 'a whodunit: the culprit stays unknown until the end'),
+            ('لا، أعرفه من البداية', 'known',
+             'the culprit is known from the start; the tension is how he gets caught'),
+            _ANYO], False,
+         lambda a: 'puzzle' in (a.get('b_source') or []) or 'crime' in (a.get('b_worlds') or [])),
+        ('hero', 'من تحب أن يكون البطل؟', [
+            ('محقق أو شرطي', 'cop', 'the hero is a detective or police officer'),
+            ('مجرم أو لص', 'crook', 'the hero is a criminal or thief'),
+            ('شخص عادي', 'ordinary', 'the hero is an ordinary person'),
+            _ANYO], False, None),
+        ('danger', 'ما حجم الخطر الذي تريده؟', [
+            ('خطر على شخص واحد', 'one', 'the danger threatens one person'),
+            ('خطر على عائلة', 'family', 'the danger threatens a family'),
+            ('خطر على مدينة أو العالم كله', 'world', 'the danger threatens a whole city or the world'),
+            _ANYO], False, None),
+        ('deceive', 'هل تحب أن يخدعك العمل؟', [
+            ('نعم، لا أثق بأي شخصية', 'yes',
+             'full of deception: you cannot trust any character'),
+            ('لا، أريد أن أعرف من الطيب ومن الشرير', 'no',
+             'clear sides: you know who is good and who is bad'),
+            _ANYO], False, None),
+        ('intensity', 'ما شدة التوتر التي تريدها؟', [
+            ('توتر خفيف ممتع', 'light', 'light, enjoyable tension'),
+            ('توتر شديد يحبس الأنفاس', 'heavy', 'intense, breath-holding tension'),
+            _ANYO], False, None),
+        ('horror', 'هل تريد أن يكون فيه رعب؟', [
+            ('لا، تشويق بلا رعب', 'no', 'no horror at all'),
+            ('رعب خفيف', 'light', 'light horror elements are welcome'),
+            ('رعب حقيقي', 'full', 'real horror'),
+            _ANYO], False, None),
+    ],
+    'moved': [
+        ('touch', 'ما الذي تريد أن يحرّك مشاعرك؟', [
+            ('قصة حب', 'love', 'a love story'), ('علاقة عائلية', 'family', 'a family relationship'),
+            ('صداقة ووفاء', 'friendship', 'friendship and loyalty'),
+            ('كفاح ونجاح رغم الصعاب', 'struggle', 'struggle and success against the odds'),
+            ('فقد وفراق', 'loss', 'loss and separation'),
+            _ANYO], True, None),
+        ('ending', 'أي نهاية تريد؟', [
+            ('سعيدة تعوّض المعاناة', 'happy', 'a happy ending that makes up for the suffering'),
+            ('حزينة مؤثرة', 'sad', 'a sad, moving ending'),
+            ('مفتوحة', 'open', 'an open ending'),
+            _ANYO], False, None),
+        ('social', 'هل تحب أن تتناول القصة قضية اجتماعية؟', [
+            ('نعم، قضية تمسّ المجتمع', 'yes', 'the story tackles a social issue'),
+            ('لا، قصة شخصية بحتة', 'no', 'a purely personal story, no social issue'),
+            _ANYO], False, None),
+    ],
+    'think': [
+        ('doc', 'هل تريد وثائقيًا أم قصة؟', [
+            ('وثائقي عن أحداث حقيقية', 'yes', 'a documentary about real events'),
+            ('فيلم أو مسلسل بقصة', 'no', 'a scripted film or series with a story (not a documentary)'),
+            _ANYO], False, None),
+        ('doc_topic', 'عن ماذا تريد الوثائقي؟', [
+            ('الطبيعة والحيوان', 'nature', 'nature and wildlife'),
+            ('الجرائم الحقيقية', 'crime', 'true crime'),
+            ('التاريخ والحضارات', 'history', 'history and civilisations'),
+            ('العلم والكون', 'science', 'science and the universe'),
+            ('شخصيات مشهورة', 'people', 'famous people'),
+            _ANYO], True, lambda a: a.get('b_doc') == 'yes'),
+        ('topic', 'ما الموضوع الذي يشدّك؟', [
+            ('الإنسان ونفسه', 'self', 'the human being and the self'),
+            ('المجتمع والعدالة', 'society', 'society and justice'),
+            ('العلم والمستقبل', 'future', 'science and the future'),
+            ('الحياة والموت', 'life', 'life and death'),
+            ('التاريخ وأحداثه', 'history', 'history and its events'),
+            _ANYO], True, lambda a: a.get('b_doc') != 'yes'),
+        ('tone', 'ما الطابع الذي تفضّله؟', [
+            ('غموض ولغز', 'mystery', 'mystery and puzzle'),
+            ('خيال علمي', 'scifi', 'science fiction'),
+            ('دراما إنسانية', 'drama', 'human drama'),
+            ('هادئ وبسيط', 'quiet', 'quiet and simple, no extra genre elements'),
+            _ANYO], False, lambda a: a.get('b_doc') != 'yes'),
+        ('moments', 'أي لحظات تحبها في العمل؟', [
+            ('حوار عميق بين الشخصيات', 'dialogue', 'deep conversations between the characters'),
+            ('أحداث تقلب ما كنت أظنه', 'twist', 'events that overturn what you assumed'),
+            ('أسئلة تبقى بلا إجابة', 'open', 'questions that remain unanswered'),
+            _ANYO], False, lambda a: a.get('b_doc') != 'yes'),
+        ('debate', 'هل تريد عملًا أثار نقاشًا بين الناس؟', [
+            ('نعم، عمل اختلف حوله الناس', 'yes', 'a title that sparked wide debate and divided people'),
+            ('لا، عمل هادئ بلا جدل', 'no', 'a calm title that was not controversial'),
+            _ANYO], False, lambda a: a.get('b_doc') != 'yes'),
+        ('strange', 'ما مدى غرابة العمل الذي تريده؟', [
+            ('مألوف وقريب', 'familiar', 'familiar and relatable'),
+            ('غريب ومختلف عن أي شيء رأيته', 'strange', 'strange and unlike anything else'),
+            _ANYO], False, lambda a: a.get('b_doc') != 'yes'),
+    ],
+    'light': [
+        ('program', 'هل تريد قصة أم برنامجًا خفيفًا؟', [
+            ('فيلم أو مسلسل بقصة', 'no', 'a scripted series with a story'),
+            ('برنامج طبخ أو سفر أو مسابقات', 'yes',
+             'a light unscripted show (cooking, travel, competition or reality programme)'),
+            _ANYO], False, lambda a: a.get('kind') == 'tv'),
+        ('program_type', 'أي برنامج تريد؟', [
+            ('طبخ', 'cooking', 'cooking'), ('سفر واستكشاف', 'travel', 'travel and exploration'),
+            ('مسابقات', 'contest', 'competitions'), ('تجديد البيوت', 'homes', 'home makeovers'),
+            _ANYO], True, lambda a: a.get('b_program') == 'yes'),
+        ('with', 'تريد الاسترخاء مع ماذا؟', [
+            ('مع ضحك خفيف', 'comedy', 'light comedy'),
+            ('مع قصة حب بسيطة', 'love', 'a simple love story'),
+            ('مع مغامرة لطيفة', 'adventure', 'a gentle adventure'),
+            ('مع يوميات هادئة', 'daily', 'calm slice-of-life'),
+            _ANYO], False, lambda a: a.get('b_program') != 'yes'),
+        ('screen', 'ما الذي تحب أن تراه على الشاشة؟', [
+            ('طبيعة ومناظر خلابة', 'nature', 'nature and beautiful scenery'),
+            ('بيوت جميلة وديكورات', 'homes', 'beautiful homes and interiors'),
+            ('مدن وشوارع حيّة', 'cities', 'lively cities and streets'),
+            _ANYO], False, None),
+        ('rewatch', 'هل تريد عملًا من الأعمال التي يعيد الناس مشاهدتها مرارًا؟', [
+            ('نعم، عمل مضمون يرتاح له الجميع', 'yes',
+             'a well-known comfort title that people rewatch again and again'),
+            ('لا، أريد شيئًا مختلفًا', 'no', 'not the usual comfort rewatches; something different'),
+            _ANYO], False, None),
+    ],
+}
+
+
+def _branch_step(mood, key, text, opts, multi, cond):
+    k = 'b_' + key
+    when = (lambda a: _is_main(a) and a.get('mood') == mood and (cond is None or cond(a)))
+    if multi:
+        fn = _mk_multi(k, text, [(o[0], o[1]) for o in opts])
+    else:
+        fn = _mk(k, text, [(o[0], o[1]) for o in opts])
+    return (when, fn, True, True)
+
+
+def _branch_en(a):
+    """English lines for every answered branch question (for the AI prompt)."""
+    out = []
+    for key, text, opts, multi, cond in BRANCHES.get(a.get('mood'), []):
+        v = a.get('b_' + key)
+        if not v or v == 'any':
+            continue
+        en = dict((o[1], o[2]) for o in opts)
+        if multi:
+            vals = [en[c] for c in v if en.get(c)]
+            if vals:
+                out.append(' / '.join(vals))
+        elif en.get(v):
+            out.append(en[v])
+    return out
+
+
+# ---- path predicates ----------------------------------------------------------
+def _is_main(a):
+    return a.get('path') in ('movie', 'tv') and bool(a.get('kind'))
+
+
+def _is_anime(a):
+    return a.get('path') == 'anime' and bool(a.get('kind'))
+
+
+def _is_cart(a):
+    return a.get('path') == 'cartoon' and bool(a.get('kind'))
+
+
+def _main_or_cart(a):
+    return _is_main(a) or _is_cart(a)
+
+
+def _any_path(a):
+    return _is_main(a) or _is_cart(a) or _is_anime(a)
+
+
+def _tv(a):
+    return a.get('kind') == 'tv'
+
+
+def _movie(a):
+    return a.get('kind') == 'movie'
+
+
+def _sn_side(a):
+    """«ابحث الآن» in the anime and cartoon paths (they have no mood branch)."""
+    return _is_anime(a) or _is_cart(a)
+
+
+def _set_maxrun(v):
+    try:
+        return int(v)
+    except Exception:
+        return 0
 
 
 SMART_STEPS = [
     (lambda a: True, _step_kind, False),
     (lambda a: a.get('path') == 'surprise', _step_surprise, False),
-    (lambda a: a.get('path') == 'anim', _step_anim_type, False),
-    (lambda a: a.get('path') == 'anim' and a.get('anim') == 'anime', _step_anime_kind, False),
-    (lambda a: a.get('path') == 'anim' and a.get('anim') == 'cartoon',
-     _mk('kind', 'هل تريد فيلمًا أم مسلسلًا؟', [('فيلم', 'movie'), ('مسلسل', 'tv')]), False),
-    (lambda a: bool(a.get('kind')) and not a.get('random') and a.get('anim') != 'anime',
-     _mk('mode', 'كيف تفضّل أن نبدأ؟',
-         [('سريع (5 أسئلة فقط)', 'quick', '5 أسئلة وتظهر لك الاقتراحات خلال دقيقة'),
-          ('مفصّل (أسئلة أكثر ونتائج أدق)', 'detailed', 'نحو 18 سؤالًا، وتكون الاقتراحات أقرب لذوقك')]), False),
-    (_is_main, _mk('country', 'من أي بلد تفضّل أن يكون العمل؟', COUNTRY_OPTS), True),
-    (_either, _mk('era', 'أي زمن تفضّل؟',
-                  lambda a: ERA_MOVIE if _movie(a) else ERA_TV), True),
-    (_is_det, _mk('with', 'مع من ستشاهد؟',
-                  [('وحدي', 'alone'), ('مع العائلة', 'family (suitable for all ages)'),
-                   ('مع الأصدقاء', 'friends')]), True),
-    (_is_det, _mk('runtime', _runtime_text, _runtime_opts), True),
-    (_is_main, _mk('mood', 'ما الشعور الذي تريده الآن؟', [
-        ('ضحك وراحة', 'wants to laugh and feel good', 'مواقف مضحكة من البداية للنهاية، بلا حزن ولا خوف'),
-        ('تشويق وتوتر', 'wants suspense and tension', 'مطاردات وألغاز وخطر، ولا يُعرف ما سيحدث بعد المشهد التالي'),
-        ('تأثّر وعمق عاطفي', 'wants to be emotionally moved', 'قصص إنسانية عن الحب والفقد والعائلة، قد تُبكي'),
-        ('تفكير وتأمل', 'wants something thought-provoking', 'قصة تطرح أسئلة كبيرة عن الحياة والمجتمع وتبقى في البال بعد المشاهدة'),
-        ('استرخاء بلا تفكير', 'wants easy, relaxing viewing that needs no concentration',
-         'قصة بسيطة وسهلة المتابعة، تناسب وقت الأكل أو الاسترخاء'),
-        (ANY, 'any')]), True),
-    (_is_det, _mk('pace', 'ما الإيقاع الذي يناسبك؟', [
-        ('هادئ وبطيء', 'slow and calm', 'مشاهد طويلة وحوارات هادئة، والأحداث تتقدم ببطء'),
-        ('متوسط', 'moderate', 'حوار وأحداث بالتساوي، لا بطيء ولا سريع'),
-        ('سريع ومشدود', 'fast-paced and gripping', 'حدث جديد كل بضع دقائق، لا يتوقف ولا تملّ منه'),
-        (ANY, 'any')]), True),
-    (_either, _step_genres, True),
-    (_is_det, _mk('real', 'ما نوع القصة؟', [
-        ('مستوحاة من أحداث حقيقية', 'based on a true story or real events'),
-        ('خيالية بالكامل', 'entirely fictional'), (ANY, 'any')]), True),
-    (_either, _mk('fame', 'ماذا تفضّل؟', FAME_OPTS), True),
-    (_det_or_anime, _step_liked, True),
-    (_is_det, _mk('world', 'أي عالم تفضّل؟', [
-        ('واقعي يشبه حياتنا', 'a realistic world like ours'),
-        ('خيالي (سحر وفضاء وفانتازيا)', 'an imaginary world: fantasy, magic or space'),
-        (ANY, 'any')]), True),
-    (_det_or_anime, _mk('appeal', lambda a: ('ما الذي يجذبك أكثر في الأنمي؟' if a.get('anim') == 'anime'
-                                              else 'ما الذي يجذبك أكثر في العمل؟'), _appeal_opts), True),
-    (_is_det, _mk('awards', 'هل تفضّل أعمالًا حاصلة على جوائز؟', [
-        ('نعم، حاصلة على جوائز (مثل الأوسكار والغولدن غلوب)',
-         'prefer award-winning titles (Oscars, Golden Globes, Emmys, major festivals)'),
-        (ANY, 'any')]), True),
-    (lambda a: _det_or_anime(a) and _movie(a),
-     _mk('standalone', _standalone_text, _standalone_opts), True),
-    (lambda a: _is_det(a) and _tv(a),
+    (lambda a: a.get('path') == 'anime', _step_anime_kind, False),
+    (lambda a: a.get('path') == 'cartoon', _step_cartoon_kind, False),
+    # ---- السؤال المحوري ----
+    (_is_main, _mk('mood', 'ما الشعور الذي تريده الآن؟', MOOD_OPTS), True),
+    (_is_cart, _mk('want', 'ما الذي تريده من العمل؟', CART_WANT_OPTS), True),
+    # ---- الأسئلة العامة ----
+    (_is_main, _mk_multi('countries', 'من أي بلد تفضّل أن يكون العمل؟ (يمكنك اختيار أكثر من بلد)',
+                         MAIN_COUNTRY_OPTS), True),
+    (lambda a: _is_main(a) and 'asia' in (a.get('countries') or []),
+     _mk_multi('asia_sub', 'أي بلد آسيوي تفضّل؟', ASIA_SUB_OPTS), True),
+    (lambda a: _is_main(a) and 'eu' in (a.get('countries') or []),
+     _mk_multi('eu_sub', 'أي بلد أوروبي تفضّل؟', EU_SUB_OPTS), True),
+    (_is_cart, _mk_multi('countries', 'من أي بلد تفضّل أن يكون العمل؟ (يمكنك اختيار أكثر من بلد)',
+                         CART_COUNTRY_OPTS), True),
+    (_any_path, _mk_multi('era', 'أي زمن تفضّل؟', ERA_OPTS), True),
+    (_is_anime, _step_genres, True),
+    (_main_or_cart, _mk('who', 'من سيشاهد؟', WHO_OPTS), True),
+    (lambda a: _main_or_cart(a) and a.get('who') in ('family', 'friends'),
+     _mk('kids', 'هل تريد تضمين أعمال الأطفال؟', _kids_opts), True),
+    (lambda a: _main_or_cart(a) and a.get('who') == 'family',
+     _mk('edu', 'هل تريد مراعاة ضوابط تربوية في الاقتراحات؟',
+         [('نعم، أريد تحديدها', 'yes'), (ANY, 'any')]), True),
+    (lambda a: _main_or_cart(a) and a.get('who') == 'family' and a.get('edu') == 'yes',
+     _mk_multi('edu_ex', 'ما الذي تريد استبعاده؟', EDU_EX_OPTS), True),
+    (lambda a: _main_or_cart(a) and a.get('who') == 'family' and a.get('edu') == 'yes',
+     _mk_multi('platforms', 'هل تريد استبعاد منصات أو استوديوهات؟', PLATFORM_OPTS,
+               none_code='none', icons=_platform_icons), True),
+    (lambda a: _main_or_cart(a) and a.get('who') == 'friends',
+     _mk_multi('sex_ex', 'هل تريد استبعاد المشاهد المخلّة؟', SEX_EX_OPTS, none_code='none'), True),
+    (_is_main, _mk('maxrun', _runtime_text, _runtime_opts, conv=_set_maxrun), True),
+    (_any_path, _mk('fame', 'هل تفضّل أعمالًا مشهورة؟', FAME_OPTS), True, _sn_side),
+    (_is_anime, _step_liked, True, True),
+    (_is_anime, _mk('appeal', 'ما الذي يجذبك أكثر في الأنمي؟', _appeal_opts), True, True),
+    (_is_cart, _mk('art', 'أي أسلوب رسم تفضّل؟', ART_OPTS), True, True),
+    (_is_cart, _step_liked, True, True),
+    (lambda a: _any_path(a) and _movie(a),
+     _mk('standalone', _standalone_text, _standalone_opts), True, _sn_side),
+    (lambda a: _is_main(a) and _tv(a),
      _mk('seasons', 'كم موسمًا تريد أن يكون المسلسل؟', [
-         ('موسم واحد قصير', 'one'), ('من موسمين إلى ثلاثة', 'few'),
-         ('طويل ومفتوح (أربعة مواسم فأكثر)', 'many'), (ANY, 'any')]), True),
+         ('موسم واحد', 'one'), ('من موسمين إلى ثلاثة', 'few'),
+         ('أربعة مواسم فأكثر', 'many'), (ANY, 'any')]), True),
     (lambda a: _is_anime(a) and _tv(a),
      _mk('episodes', 'كم حلقة تريد أن يكون الأنمي؟', [
          ('قصير (12 إلى 13 حلقة تقريبًا)', 'short'), ('متوسط (من 24 إلى 50 حلقة)', 'medium'),
-         ('طويل (أكثر من 50 حلقة)', 'long'), (ANY, 'any')]), True),
-    (lambda a: _det_or_anime(a) and _tv(a), _mk('status', _status_text, _status_opts), True),
-    (_is_det, _mk('rating', 'ما مستوى التقييم الذي يناسبك؟', [
-        ('الممتاز فقط (7.5 فأكثر)', '7.5', 'أعمال أحبها الجمهور والنقاد بدرجة عالية'),
-        ('الجيد فأكثر (6.5 فأكثر)', '6.5', 'أعمال جيدة، وقد يكون بعضها أقل إتقانًا'),
-        (ANY, 'any')]), True),
-    (_det_or_anime, _mk('trending', _trend_text, _trend_opts, conv=lambda v: v == 'yes'), True),
-    (_is_det, _mk('count', 'كم اقتراحًا تريد؟', [
-        ('5 اقتراحات', '5'), ('10 اقتراحات', '10'), ('15 اقتراحًا', '15')], conv=int), True),
+         ('طويل (أكثر من 50 حلقة)', 'long'), (ANY, 'any')]), True, True),
+    (lambda a: _any_path(a) and _tv(a), _mk('status', _status_text, _status_opts), True, _sn_side),
+    (_is_main, _step_liked, True),
+    (_is_anime, _mk('trending', 'هل تريد أنمي رائجًا هذه الأيام؟', _trend_opts,
+                    conv=lambda v: v == 'yes'), True, True),
 ]
+for _mood_key in ('laugh', 'tense', 'moved', 'think', 'light'):
+    for _b in BRANCHES[_mood_key]:
+        SMART_STEPS.append(_branch_step(_mood_key, *_b))
 
 
 def run_questionnaire():
+    prefetch_platform_logos()
     return run_flow(SMART_STEPS, {})
 
 
@@ -2404,7 +2734,7 @@ def _recall_topics(f, a):
 
 
 def _recall_detail(f, a):
-    opts = ['نعم، سأكتب تفصيلًا أتذكره', 'لا، ابحث الآن'] + ([BACK_LABEL] if f.can_back else [])
+    opts = colorize(['نعم، سأكتب تفصيلًا أتذكره', 'لا، ابحث الآن'] + ([BACK_LABEL] if f.can_back else []))
     idx = xbmcgui.Dialog().select(f.head('هل تتذكر تفصيلًا آخر تودّ كتابته؟'), opts)
     if idx < 0:
         return None
@@ -2441,7 +2771,7 @@ RECALL_STEPS = [
         ('لا أذكر', '')]), True),
     (_CARTOON, _mk('format', 'هل هو حلقات أم فيلم؟', [
         ('حلقات (مسلسل)', 'مسلسل'), ('فيلم', 'فيلم'), ('لا أذكر', '')]), True),
-    (_ALWAYS, _mk('when', 'متى شاهدتَه أو صدر تقريبًا؟', [
+    (_ALWAYS, _mk('when', 'متى شاهدته أو صدر تقريبًا؟', [
         ('قبل عام 2000', 'صدر قبل عام 2000'), ('بين 2000 و2010', 'صدر بين 2000 و2010'),
         ('بين 2010 و2020', 'صدر بين 2010 و2020'),
         ('في السنوات الأخيرة (2020 فما بعد)', 'صدر بعد عام 2020'),
@@ -2520,9 +2850,9 @@ RECALL_STEPS = [
         ('بطل واحد', 'بطل واحد'), ('ثنائي (بطل وبطلة أو صديقان)', 'ثنائي من الأبطال'),
         ('مجموعة من الأبطال', 'مجموعة من الأبطال'), ('لا أتذكر', '')]), True, True),
     (_NOT_CARTOON, _mk(
-        'profession', 'هل للبطل مهنة بارزة في القصة (مثل طبيب، شرطي... إلخ)؟', [
-        ('نعم، له مهنة واضحة ومهمة في القصة', 'للبطل مهنة واضحة ومهمة في القصة'),
-        ('لا، لا توجد مهنة بارزة', 'لا توجد مهنة بارزة للبطل'), ('لا أتذكر', '')]), True, True),
+        'profession', 'هل للبطل مهنة بارزة؟', [
+        ('نعم (مثل طبيب أو شرطي أو معلم...)', 'للبطل مهنة واضحة ومهمة في القصة'),
+        ('لا', 'لا توجد مهنة بارزة للبطل'), ('لا أتذكر', '')]), True, True),
     (_PROF_YES_FILM, _mk('prof_type', 'ما نوع هذه المهنة؟', [
         ('طبيب أو ممرض', 'مهنته طبيب أو ممرض'), ('شرطي أو محقق', 'مهنته شرطي أو محقق'),
         ('معلم', 'مهنته معلم'), ('أخرى', 'له مهنة بارزة من نوع آخر'),
@@ -2532,15 +2862,16 @@ RECALL_STEPS = [
         ('لا، الصراع داخلي أو ضد الظروف', 'الصراع في القصة داخلي أو ضد الظروف'),
         ('لا أتذكر', '')]), True, True),
     (_NOT_CARTOON, _mk(
-        'central_obj', 'هل يوجد غرض محوري بارز بالقصة (مثل سلاح، كنز... إلخ)؟', [
-        ('نعم، يوجد شيء من هذا القبيل', 'يوجد غرض أو شيء محوري بارز في القصة'),
-        ('لا، لا يوجد', 'لا يوجد غرض محوري بارز'), ('لا أتذكر', '')]), True, True),
+        'central_obj', 'هل يوجد غرض مهم في القصة؟', [
+        ('نعم (مثل سلاح أو كنز أو خاتم...)', 'يوجد غرض أو شيء محوري بارز في القصة'),
+        ('لا', 'لا يوجد غرض محوري بارز'), ('لا أتذكر', '')]), True, True),
     (_NOT_CARTOON, _mk('ending', 'هل تتذكر طبيعة نهاية العمل؟', [
         ('نهاية سعيدة', 'نهايته سعيدة'), ('نهاية حزينة أو مأساوية', 'نهايته حزينة أو مأساوية'),
         ('نهاية مفتوحة أو غامضة', 'نهايته مفتوحة أو غامضة'), ('لا أتذكر', '')]), True, True),
-    (_NOT_CARTOON, _mk('music', 'هل يحتوي العمل على غناء أو رقص بارز ضمن أحداثه؟', [
-        ('نعم', 'يحتوي على غناء أو رقص بارز'), ('لا', 'لا يحتوي على غناء أو رقص بارز'),
-        ('لا أتذكر', '')]), True, True),
+    (_NOT_CARTOON, _mk('music', 'هل فيه غناء أو رقص؟', [
+        ('نعم، في أغلب العمل', 'يحتوي على غناء أو رقص في أغلب أحداثه (عمل موسيقي)'),
+        ('نعم، في بعض المشاهد', 'يحتوي على غناء أو رقص في بعض المشاهد فقط'),
+        ('لا', 'لا يحتوي على غناء أو رقص'), ('لا أتذكر', '')]), True, True),
     (_NOT_CARTOON, _mk('palette', 'ما الطابع العام لألوان العمل وأجوائه؟', [
         ('ألوان داكنة وأجواء كئيبة', 'طابعه ألوان داكنة وأجواء كئيبة'),
         ('ألوان زاهية ومرحة', 'طابعه ألوان زاهية ومرحة'),
@@ -2562,20 +2893,20 @@ RECALL_STEPS = [
         ('قصيرة (حوالي 20-30 دقيقة)', 'طول الحلقة قصير، حوالي 20-30 دقيقة'),
         ('متوسطة (حوالي 45 دقيقة)', 'طول الحلقة متوسط، حوالي 45 دقيقة'),
         ('طويلة (ساعة فأكثر)', 'طول الحلقة ساعة فأكثر'), ('لا أتذكر', '')]), True, True),
-    (_IS_TV, _mk('ep_link', 'هل حلقاته منفصلة أم مترابطة عبر الموسم؟', [
+    (_IS_TV, _mk('ep_link', 'هل حلقاته منفصلة أم مترابطة؟', [
         ('كل حلقة قصة منفصلة', 'كل حلقة قصة منفصلة ومستقلة'),
-        ('الأحداث مترابطة عبر الموسم كله', 'الأحداث مترابطة ومتصلة عبر الموسم كله'),
+        ('الأحداث مترابطة', 'الأحداث مترابطة ومتصلة عبر الموسم كله'),
         ('لا أتذكر', '')]), True, True),
     (_IS_TV, _mk('platform', 'أين شاهدته أو أين يُعرض غالبًا؟', [
         ('منصة بث (مثل نتفليكس أو غيرها)', 'يُعرض على منصة بث'),
         ('قناة تلفزيونية عادية', 'يُعرض على قناة تلفزيونية عادية'), ('لا أتذكر', '')]), True, True),
-    (_IS_TV, _mk('total_eps', 'كم يبلغ عدد حلقات المسلسل الإجمالي تقريبًا؟', [
+    (_IS_TV, _mk('total_eps', 'كم عدد حلقاته تقريبًا؟', [
         ('قليل (أقل من 20 حلقة)', 'عدد حلقاته الإجمالي قليل، أقل من 20 حلقة'),
         ('متوسط (من 20 إلى 100 حلقة)', 'عدد حلقاته الإجمالي متوسط، بين 20 و100 حلقة'),
         ('كثير جدًا (أكثر من 100 حلقة)', 'عدد حلقاته الإجمالي كثير جدًا، أكثر من 100 حلقة'),
         ('لا أتذكر', '')]), True, True),
     (_IS_TV, _mk(
-        'locations', 'هل تدور أحداث المسلسل في مكان واحد ثابت غالبًا أم تنتقل بين أماكن متعددة؟', [
+        'locations', 'هل تدور الأحداث في مكان واحد؟', [
         ('مكان واحد ثابت غالبًا', 'تدور أحداثه في مكان واحد ثابت غالبًا'),
         ('أماكن متعددة ومتنقلة', 'تنتقل أحداثه بين أماكن متعددة'), ('لا أتذكر', '')]), True, True),
 
@@ -2584,9 +2915,9 @@ RECALL_STEPS = [
         ('بطل واحد', 'بطل واحد'), ('ثنائي (بطل وبطلة أو صديقان)', 'ثنائي من الأبطال'),
         ('مجموعة من الأبطال', 'مجموعة من الأبطال'), ('لا أتذكر', '')]), True, True),
     (_CARTOON, _mk(
-        'profession', 'هل للبطل مهنة بارزة في القصة (مثل طبيب، شرطي... إلخ)؟', [
-        ('نعم، له مهنة واضحة ومهمة في القصة', 'للبطل مهنة واضحة ومهمة في القصة'),
-        ('لا، لا توجد مهنة بارزة', 'لا توجد مهنة بارزة للبطل'), ('لا أتذكر', '')]), True, True),
+        'profession', 'هل للبطل مهنة بارزة؟', [
+        ('نعم (مثل طبيب أو شرطي أو معلم...)', 'للبطل مهنة واضحة ومهمة في القصة'),
+        ('لا', 'لا توجد مهنة بارزة للبطل'), ('لا أتذكر', '')]), True, True),
     (_PROF_YES_CARTOON, _mk('prof_type', 'ما نوع هذه المهنة؟', [
         ('طبيب أو ممرض', 'مهنته طبيب أو ممرض'), ('شرطي أو محقق', 'مهنته شرطي أو محقق'),
         ('معلم', 'مهنته معلم'), ('أخرى', 'له مهنة بارزة من نوع آخر'),
@@ -2605,7 +2936,7 @@ RECALL_STEPS = [
         ('قديم (كلاسيكي)', 'أسلوب الرسم قديم كلاسيكي'), ('حديث', 'أسلوب الرسم حديث'),
         ('كلاسيكي ثم تغيّر إلى حديث', 'أسلوب الرسم كان كلاسيكيًا ثم تغيّر إلى حديث مع الوقت'),
         ('لا أتذكر', '')]), True, True),
-    (_ANIME_EP, _mk('total_eps', 'كم يبلغ عدد حلقات العمل الإجمالي تقريبًا؟', [
+    (_ANIME_EP, _mk('total_eps', 'كم عدد حلقاته تقريبًا؟', [
         ('أقل من 26 حلقة', 'عدد حلقاته الإجمالي أقل من 26 حلقة'),
         ('من 26 إلى 100 حلقة', 'عدد حلقاته الإجمالي بين 26 و100 حلقة'),
         ('أكثر من 100 حلقة', 'عدد حلقاته الإجمالي أكثر من 100 حلقة'),
@@ -2618,8 +2949,8 @@ RECALL_STEPS = [
 
     # ---- خاصة بالكرتون غير الياباني ----
     (_CARTOON_REG, _mk(
-        'cartoon_animals', 'هل شخصيات الكرتون حيوانات مجسّمة تتصرف كالبشر أم شخصيات بشرية؟', [
-        ('حيوانات مجسّمة', 'شخصياته حيوانات مجسّمة تتصرف كالبشر'),
+        'cartoon_animals', 'هل الشخصيات حيوانات أم بشر؟', [
+        ('حيوانات تتصرف كالبشر', 'شخصياته حيوانات مجسّمة تتصرف كالبشر'),
         ('شخصيات بشرية', 'شخصياته بشرية'), ('لا أتذكر', '')]), True, True),
 
     (_ALWAYS, _recall_detail, True),
@@ -2669,6 +3000,16 @@ def _smart_summary_title(a):
         return 'أتحفني - %s' % ('أنمي' if a.get('anim') == 'anime'
                                else 'مسلسل' if a.get('kind') == 'tv' else 'فيلم')
     parts = ['مسلسل' if a.get('kind') == 'tv' else 'فيلم']
+    if a.get('mode') == 'v2':
+        if a.get('anim') == 'anime':
+            parts.append('أنمي')
+        elif a.get('anim') == 'cartoon':
+            parts.append('كرتون')
+        if a.get('mood') in MOOD_AR:
+            parts.append(MOOD_AR[a['mood']])
+        if a.get('liked'):
+            parts.append('مشابه لـ %s' % a['liked'])
+        return ' - '.join(parts)
     if a.get('anim') == 'anime':
         parts.append('أنمي')
     elif a.get('anim') == 'cartoon':
@@ -2885,6 +3226,335 @@ def _smart_ok(item, a, level=0):
     return True
 
 
+# ---- v2 (2.0.0) answers: prompt + checks ----------------------------------------
+def _year_now():
+    return time.localtime().tm_year
+
+
+def _era_range(era):
+    y = _year_now()
+    return {'new': (y - 1, y), 'recent': (2015, y - 2), '2000s': (2000, 2014),
+            '90s': (1990, 1999), 'classic': (0, 1989)}.get(era)
+
+
+def _era_ranges(era):
+    """Merged (lo, hi) ranges for one era code or a list of codes (multi-select)."""
+    codes = era if isinstance(era, list) else ([era] if era else [])
+    rngs = sorted(r for r in (_era_range(c) for c in codes) if r)
+    merged = []
+    for lo, hi in rngs:
+        if merged and lo <= merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], hi))
+        else:
+            merged.append((lo, hi))
+    return merged
+
+
+def _era_ok_v2(item, era):
+    rngs = _era_ranges(era)
+    if not rngs:
+        return True
+    first = item.get('year') or 0
+    if not first:
+        return True
+    if item.get('type') != 'tv':
+        return any(lo <= first <= hi for lo, hi in rngs)
+    st = item.get('status', '')
+    if st in ('Returning Series', 'In Production'):
+        last = _year_now()
+    else:
+        last = item.get('last_year') or first
+    return any(first <= hi and last >= lo for lo, hi in rngs)
+
+
+def _span_en(lo, hi):
+    if lo == 0:
+        return 'before %d' % (hi + 1)
+    if hi >= _year_now():
+        return 'from %d until now' % lo
+    return 'between %d and %d' % (lo, hi)
+
+
+def _era_line(a):
+    rngs = _era_ranges(a.get('era'))
+    if not rngs:
+        return 'Era: any'
+    span = ' or '.join(_span_en(lo, hi) for lo, hi in rngs)
+    if a.get('kind') == 'tv':
+        return ('Era: series that aired at some point %s (a series that started earlier or ended '
+                'later but was on air during that period also counts)' % span)
+    return 'Era: released %s' % span
+
+
+ASIA_CODES = {'kr': ({'KR'}, {'ko'}), 'jp': ({'JP'}, {'ja'}), 'cn': ({'CN', 'HK'}, {'zh', 'cn'}),
+              'th': ({'TH'}, {'th'}), 'tw': ({'TW'}, set())}
+ASIA_ALL = {'KR', 'JP', 'CN', 'HK', 'TH', 'TW', 'PH', 'VN', 'ID', 'MY', 'SG'}
+ASIA_LANGS = {'ko', 'ja', 'zh', 'cn', 'th', 'tl', 'vi', 'id', 'ms'}
+EU_SUB_CODES = {'gb': ({'GB'}, set()), 'fr': ({'FR'}, {'fr'}), 'es': ({'ES'}, set()),
+                'it': ({'IT'}, {'it'}), 'de': ({'DE', 'AT'}, {'de'}),
+                'nordic': ({'SE', 'NO', 'DK', 'FI', 'IS'}, {'sv', 'no', 'nb', 'da', 'fi', 'is'}),
+                'east': ({'RU', 'UA', 'PL', 'CZ', 'SK', 'HU', 'RO', 'BG', 'RS', 'HR', 'BY', 'SI', 'BA',
+                          'EE', 'LV', 'LT', 'MD', 'GE', 'AM'},
+                         {'ru', 'uk', 'pl', 'cs', 'sk', 'hu', 'ro', 'bg', 'sr', 'hr'})}
+INDIA_LANGS = {'hi', 'ta', 'te', 'ml', 'kn', 'bn', 'mr', 'pa'}
+COUNTRY_V2_EN = {'us': 'the United States', 'tr': 'Turkey',
+                 'ar': 'the Arab world (Arabic-language productions)', 'in': 'India'}
+ASIA_EN = {'kr': 'South Korea', 'jp': 'Japan', 'cn': 'China / Hong Kong', 'th': 'Thailand',
+           'tw': 'Taiwan'}
+EU_EN = {'gb': 'the United Kingdom', 'fr': 'France', 'es': 'Spain', 'it': 'Italy',
+         'de': 'Germany / Austria', 'nordic': 'Scandinavia (Sweden, Norway, Denmark)',
+         'east': 'Russia and Eastern Europe'}
+
+
+def _match(codes, lang, pair):
+    cs, ls = pair
+    return bool(codes & cs) or lang in ls
+
+
+def _countries_ok(item, a):
+    picked = a.get('countries') or []
+    if not picked:
+        return True
+    codes = set(item.get('countries') or [])
+    lang = item.get('lang') or ''
+    cart = a.get('path') == 'cartoon'
+    for c in picked:
+        if c == 'us' and (('US' in codes) if codes else lang == 'en'):
+            return True
+        if c == 'tr' and ('TR' in codes or lang == 'tr'):
+            return True
+        if c == 'ar' and (bool(codes & ARAB) or lang == 'ar'):
+            return True
+        if c == 'in' and ('IN' in codes or lang in INDIA_LANGS):
+            return True
+        if c == 'asia':
+            subs = [] if cart else (a.get('asia_sub') or [])
+            if subs:
+                if any(_match(codes, lang, ASIA_CODES[s]) for s in subs if s in ASIA_CODES):
+                    return True
+            elif (codes & ASIA_ALL) or lang in ASIA_LANGS:
+                return True
+        if c == 'eu':
+            subs = [] if cart else (a.get('eu_sub') or [])
+            if subs:
+                if any(_match(codes, lang, EU_SUB_CODES[s]) for s in subs if s in EU_SUB_CODES):
+                    return True
+            elif (codes & (EUROPE | {'RU'})) if codes else (lang in EU_LANGS or lang == 'ru'):
+                return True
+    return False
+
+
+def _countries_line(a):
+    picked = a.get('countries') or []
+    if not picked:
+        return ''
+    names = []
+    for c in picked:
+        if c == 'asia':
+            subs = [] if a.get('path') == 'cartoon' else (a.get('asia_sub') or [])
+            names.append(', '.join(ASIA_EN[s] for s in subs) if subs else
+                         ('East Asia except Japan' if a.get('path') == 'cartoon' else 'East Asia'))
+        elif c == 'eu':
+            subs = [] if a.get('path') == 'cartoon' else (a.get('eu_sub') or [])
+            names.append(', '.join(EU_EN[s] for s in subs) if subs else 'Europe')
+        elif c in COUNTRY_V2_EN:
+            names.append(COUNTRY_V2_EN[c])
+    return ('Country / region of origin (strict, every title must come from one of these): %s'
+            % '; '.join(names))
+
+
+KIDS_CERTS = ('TV-Y', 'TV-Y7', 'TV-Y7-FV')
+
+
+def _kw_hit(item, words):
+    kws = set(item.get('kw') or [])
+    return bool(kws & set(words))
+
+
+def _studio_hit(item, plat):
+    names = item.get('studios') or []
+    return any(m in n for n in names for m in PLATFORM_MARKS.get(plat, ()))
+
+
+def _hard_rules_ok(item, a):
+    """User exclusions: always enforced, never relaxed."""
+    g = set(item.get('genres') or [])
+    kids = a.get('kids')
+    is_kids = 10762 in g or (item.get('mpaa') or '') in KIDS_CERTS
+    if kids in ('adults', 'family_only') and is_kids:
+        return False
+    if kids == 'adults' and not a.get('anim') and 16 in g:
+        return False
+    ex = a.get('edu_ex') or []
+    if 'music' in ex and (10402 in g or _kw_hit(item, {'musical'})):
+        return False
+    if 'love' in ex and 10749 in g:
+        return False
+    for k in ('dance', 'magic', 'clothing'):
+        if k in ex and _kw_hit(item, EDU_EX_KW[k]):
+            return False
+    for plat in a.get('platforms') or []:
+        if _studio_hit(item, plat):
+            return False
+    sx = a.get('sex_ex') or []
+    if sx:
+        if item.get('adult') or (item.get('mpaa') or '') == 'NC-17':
+            return False
+        for k in sx:
+            if _kw_hit(item, SEX_EX_KW.get(k, ())):
+                return False
+    return True
+
+
+def _mood_ok(item, a, level):
+    g = set(item.get('genres') or [])
+    mood = a.get('mood')
+    if level < 2:
+        if mood in ('laugh', 'moved', 'light') and 27 in g:
+            return False
+        if mood in ('laugh', 'light') and g & {10752, 10768}:
+            return False
+        if mood == 'tense' and a.get('b_horror') == 'no' and 27 in g:
+            return False
+        if mood == 'think' and a.get('b_doc') == 'no' and 99 in g:
+            return False
+    if level < 1:
+        if mood == 'think' and a.get('b_doc') == 'yes' and 99 not in g:
+            return False
+        if mood == 'light' and a.get('b_program') == 'yes' and not (g & {10764, 10767, 99}):
+            return False
+    return True
+
+
+def _smart_ok_v2(item, a, level=0):
+    if item['type'] != a['kind']:
+        return False
+    if a.get('anim'):
+        if 16 not in (item.get('genres') or []):
+            return False
+        if (a['anim'] == 'anime') != (item.get('lang') == 'ja'):
+            return False
+    if not _era_ok_v2(item, a.get('era')):
+        return False
+    if not _countries_ok(item, a):
+        return False
+    if not _hard_rules_ok(item, a):
+        return False
+    if not _mood_ok(item, a, level):
+        return False
+    mx = int(a.get('maxrun') or 0)
+    if level < 2 and mx and item.get('runtime') and item['runtime'] > mx + 5:
+        return False
+    if a['kind'] == 'tv':
+        st = item.get('status', '')
+        if a.get('status') == 'ended' and st and st not in ('Ended', 'Canceled'):
+            return False
+        if a.get('status') == 'ongoing' and st and st not in ('Returning Series', 'In Production'):
+            return False
+        if level < 2:
+            ne = item.get('episodes', 0)
+            er = a.get('episodes', 'any')
+            if ne and ((er == 'short' and ne > 15) or (er == 'medium' and not 16 <= ne <= 50)
+                       or (er == 'long' and ne <= 50)):
+                return False
+            n = item.get('seasons', 0)
+            rule = a.get('seasons', 'any')
+            if n and ((rule == 'one' and n != 1) or (rule == 'few' and not 2 <= n <= 3)
+                      or (rule == 'many' and n < 4)):
+                return False
+    return True
+
+
+def smart_prompt_v2(a, exclude):
+    L = []
+    kind_en = 'TV series' if a['kind'] == 'tv' else 'movie'
+    if a.get('anim') == 'anime':
+        L.append('Requested content type: anime (Japanese animation) %s' % kind_en)
+    elif a.get('anim') == 'cartoon':
+        L.append('Requested content type: Western / non-Japanese animation (cartoon) %s' % kind_en)
+    else:
+        L.append('Requested content type: %s (live action)' % kind_en)
+    L.append(_era_line(a))
+    cl = _countries_line(a)
+    if cl:
+        L.append(cl)
+    if a.get('mood') in MOOD_EN:
+        L.append('Viewer mood right now: %s' % MOOD_EN[a['mood']])
+        br = _branch_en(a)
+        if br:
+            L.append('Viewer preferences for this mood (follow them closely):')
+            L.extend('- ' + x for x in br)
+        L.append(MOOD_AVOID[a['mood']])
+    if a.get('want') and a['want'] != 'any':
+        L.append('What the viewer wants from it: %s' % a['want'])
+    if a.get('art') and a['art'] != 'any':
+        L.append('Animation style: %s' % a['art'])
+    if a.get('anim') == 'anime':
+        if a.get('anime_genres'):
+            L.append('Anime genres / demographics (prefer titles combining several, otherwise '
+                     'matching at least one): %s' % ', '.join(a['anime_genres']))
+        else:
+            L.append('Anime genre: any, surprise me')
+        if a.get('episodes') in ('short', 'medium', 'long'):
+            L.append({'short': 'Length: about 12-13 episodes in total',
+                      'medium': 'Length: between 24 and 50 episodes in total',
+                      'long': 'Length: more than 50 episodes in total'}[a['episodes']])
+        if a.get('appeal') and a['appeal'] != 'any':
+            L.append('Main appeal: %s' % a['appeal'])
+    who = a.get('who')
+    if who == 'alone':
+        L.append('Watching: alone')
+    elif who == 'family':
+        L.append('Watching: with family members who are adults (a couple or relatives). This does '
+                 'NOT mean children: recommend normal titles for adults unless a rule below says otherwise.')
+    elif who == 'friends':
+        L.append('Watching: with a group of friends')
+    kids = a.get('kids')
+    if kids == 'adults':
+        L.append('No children\'s content at all%s.' % (
+            '' if a.get('anim') else ' and no animated titles'))
+    elif kids == 'family_only':
+        L.append('No content made for young children (preschool and kids shows such as Masha and '
+                 'the Bear, Peppa Pig, Cocomelon). Family titles that adults also enjoy are fine '
+                 '(e.g. How to Train Your Dragon, Pixar, Studio Ghibli, major Disney animated films).')
+    if a.get('edu_ex'):
+        L.append('Parental standards, strictly avoid titles with: %s'
+                 % '; '.join(EDU_EX_EN[k] for k in a['edu_ex'] if k in EDU_EX_EN))
+    if a.get('platforms'):
+        L.append('Do not suggest titles produced by or original to: %s'
+                 % ', '.join(PLATFORM_EN[k] for k in a['platforms'] if k in PLATFORM_EN))
+    if a.get('sex_ex'):
+        L.append('Strictly avoid: %s' % '; '.join(SEX_EX_EN[k] for k in a['sex_ex'] if k in SEX_EX_EN))
+    mx = int(a.get('maxrun') or 0)
+    if mx:
+        L.append(('Runtime: at most %d minutes' if a['kind'] == 'movie'
+                  else 'Episode length: at most %d minutes') % mx)
+    L.append('Popularity: %s' % a.get('fame', 'any'))
+    if a['kind'] == 'movie' and a.get('standalone') and a['standalone'] != 'any':
+        L.append('Franchise: %s' % a['standalone'])
+    if a['kind'] == 'tv':
+        st_line = {'ended': 'Series status: must be finished, all seasons released',
+                   'ongoing': 'Series status: must still be ongoing / returning'}.get(a.get('status'))
+        if st_line:
+            L.append(st_line)
+        if a.get('seasons') in ('one', 'few', 'many'):
+            L.append({'one': 'Seasons: exactly 1', 'few': 'Seasons: 2 to 3',
+                      'many': 'Seasons: 4 or more'}[a['seasons']])
+    if a.get('liked'):
+        L.append('Recently enjoyed (recommend similar, do not repeat it): %s' % a['liked'])
+    L.append('Prefer well-reviewed titles.')
+    L.append('Requested number of candidates: %d' % (int(a.get('count') or 10) + 4))
+    if a.get('trending'):
+        tr = trending_titles(a['kind'])
+        if tr:
+            L.append('Currently trending (prefer these when they fit): %s' % '; '.join(tr))
+    if setting_bool('exclude_explicit', True):
+        L.append(ADULT_CLAUSE)
+    if exclude:
+        L.append('Excluded titles (already suggested): %s' % '; '.join(exclude))
+    return '\n'.join(L)
+
+
 def random_recommend(a, exclude):
     """Surprise mode: no AI call, a random popular title from TMDB discover."""
     t0 = time.time()
@@ -2920,8 +3590,12 @@ def smart_recommend(a, exclude, prefer_last=False):
     if a.get('random'):
         return random_recommend(a, exclude)
     n = int(a.get('count') or 10)
+    v2 = a.get('mode') == 'v2'
+    prompt = smart_prompt_v2(a, exclude) if v2 else smart_prompt(a, exclude)
+    ok = _smart_ok_v2 if v2 else _smart_ok
+    log('smart answers: %s' % json.dumps(a, ensure_ascii=False))
     with Busy('مِرقاب يختار لك…'):
-        text = ai_generate(smart_prompt(a, exclude), system=SMART_SYSTEM, prefer_last=prefer_last)
+        text = ai_generate(prompt, system=SMART_SYSTEM, prefer_last=prefer_last)
         entries = parse_entries(text, n + 4)
         for e in entries:
             e['type'] = a['kind']
@@ -2930,19 +3604,22 @@ def smart_recommend(a, exclude, prefer_last=False):
             if not pool and err:
                 raise err
             if a['kind'] == 'tv':
-                pool = list(ex.map(_tv_details, [p for p in pool if p['type'] == 'tv']))
+                pool = [p for p in pool if p['type'] == 'tv']
+                missing = [p for p in pool if 'status' not in p]
+                if missing:
+                    list(ex.map(_tv_details, missing))
     _log_details(pool)
     chosen = []
     for level in (0, 1, 2):
         for p in pool:
-            if p not in chosen and _smart_ok(p, a, level):
+            if p not in chosen and ok(p, a, level):
                 chosen.append(p)
         if len(chosen) >= 4:
             break
     return chosen[:n]
 
 
-def show_smart(a, exclude, nonce='', more=False):
+def show_smart(a, exclude, nonce='', more=False, resume=None):
     sk = 'sess:%s' % hashlib.md5(json.dumps([a, exclude, nonce], ensure_ascii=False,
                                            sort_keys=True).encode('utf-8')).hexdigest()
     picks = cache_get(sk, 6 * 3600)           # re-entering the same page must not ask the AI again
@@ -2973,6 +3650,10 @@ def show_smart(a, exclude, nonce='', more=False):
         HANDLE, build_url(action='smart_more', a=json.dumps(a, ensure_ascii=False),
                           ex=json.dumps(shown[-30:], ensure_ascii=False), n=int(time.time())),
         more, isFolder=True)
+    if resume and cache_get('smart_resume:%s' % resume, 6 * 3600):
+        xbmcplugin.addDirectoryItem(
+            HANDLE, build_url(action='resume_smart', rt=resume),
+            _plain_item('[COLOR FFFFD700]استكمال الأسئلة[/COLOR]'), isFolder=True)
     xbmcplugin.endOfDirectory(HANDLE)
     show_timing()
 
@@ -3026,7 +3707,7 @@ def main_menu():
 def _set_mode(action, params):
     global MODE_NAME
     lab = params.get('l') or ''
-    if action in ('smart', 'smart_more'):
+    if action in ('smart', 'smart_more', 'resume_smart'):
         MODE_NAME = 'مِرقاب الذكي'
     elif action == 'recall' or (action in ('results', 'more', 'refine') and lab.startswith('الذاكرة')):
         MODE_NAME = 'مِرقاب الذاكرة'
@@ -3097,7 +3778,7 @@ def router(paramstring):
                 return xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
             resume = ans.pop('_resume', None)
             if resume and stamp:
-                cache_set('recall_resume:%s' % stamp,
+                _cache_force('recall_resume:%s' % stamp,
                          {'a': ans, 'trail': resume['trail'], 'i': resume['i']})
             q, lab = recall_query(ans)
             show_results(q, 1, lab, recall_resume=(stamp if resume else None), min_items=10)
@@ -3110,7 +3791,7 @@ def router(paramstring):
             rt = params.get('rt', '')
             saved = cache_get('recall_resume:%s' % rt, 6 * 3600) if rt else None
             if not saved:
-                ok_dialog('انتهت صلاحية استكمال هذه الأسئلة. ابدئي بحثًا جديدًا من مِرقاب الذاكرة.')
+                ok_dialog('انتهت صلاحية استكمال هذه الأسئلة. يمكنك بدء بحث جديد من مِرقاب الذاكرة.')
                 return xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
             ans = run_flow(RECALL_STEPS, dict(saved['a']), resume=(saved['trail'], saved['i']))
             if not ans:
@@ -3118,7 +3799,7 @@ def router(paramstring):
             resume2 = ans.pop('_resume', None)
             new_stamp = str(int(time.time() * 1000))
             if resume2:
-                cache_set('recall_resume:%s' % new_stamp,
+                _cache_force('recall_resume:%s' % new_stamp,
                          {'a': ans, 'trail': resume2['trail'], 'i': resume2['i']})
             q, lab = recall_query(ans)
             return show_results(q, 1, lab, recall_resume=(new_stamp if resume2 else None),
@@ -3150,15 +3831,37 @@ def router(paramstring):
             tkey = 'run:smart:%s' % params.get('t', '')
             saved = cache_get(tkey, 6 * 3600) if params.get('t') else None
             if saved:                              # same page re-opened (Back / refresh): no new questions
-                return show_smart(saved['a'], saved['ex'], saved['n'])
+                return show_smart(saved['a'], saved['ex'], saved['n'], resume=saved.get('rt') or None)
             answers = run_questionnaire()
             if not answers:
                 return xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+            resume = answers.pop('_resume', None)
+            rt = str(int(time.time() * 1000)) if resume else ''
+            if resume:
+                _cache_force('smart_resume:%s' % rt, {'a': answers, 'trail': resume['trail'], 'i': resume['i']})
             ex = [answers['liked']] if answers.get('liked') else []
             nonce = str(int(time.time()))
-            show_smart(answers, ex, nonce)
+            show_smart(answers, ex, nonce, resume=rt or None)
             if params.get('t'):
-                _cache_force(tkey, {'a': answers, 'ex': ex, 'n': nonce})
+                _cache_force(tkey, {'a': answers, 'ex': ex, 'n': nonce, 'rt': rt})
+        elif action == 'resume_smart':
+            if not ensure_keys():
+                return xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+            rt = params.get('rt', '')
+            saved = cache_get('smart_resume:%s' % rt, 6 * 3600) if rt else None
+            if not saved:
+                ok_dialog('انتهت صلاحية استكمال هذه الأسئلة. يمكنك بدء بحث جديد من مِرقاب الذكي.')
+                return xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+            prefetch_platform_logos()
+            answers = run_flow(SMART_STEPS, dict(saved['a']), resume=(saved['trail'], saved['i']))
+            if not answers:
+                return xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+            resume2 = answers.pop('_resume', None)
+            rt2 = str(int(time.time() * 1000)) if resume2 else ''
+            if resume2:
+                _cache_force('smart_resume:%s' % rt2, {'a': answers, 'trail': resume2['trail'], 'i': resume2['i']})
+            ex = [answers['liked']] if answers.get('liked') else []
+            show_smart(answers, ex, str(int(time.time())), resume=rt2 or None)
         elif action == 'smart_more':
             show_smart(json.loads(params.get('a', '{}')), json.loads(params.get('ex', '[]')),
                        params.get('n', ''), more=True)

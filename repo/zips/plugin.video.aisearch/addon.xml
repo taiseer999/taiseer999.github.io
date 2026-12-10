@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.aisearch" name="مِرقاب" version="1.9.37" provider-name="Mirqab">
+<addon id="plugin.video.aisearch" name="مِرقاب" version="2.0.0" provider-name="Mirqab">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="plugin.video.themoviedb.helper" optional="true"/>
