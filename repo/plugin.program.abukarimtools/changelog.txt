@@ -1,3 +1,16 @@
+v5.0.7  (2026-12-10)
+- FIX: AF3 reloaded every ~80 s after a reinstall on the AM9. The patch run
+  (twice), New Look and AF3's own first load each started a skinvariables
+  menu build within seconds; on that box a build took 80-117 s, every build
+  ended in a skin reload, and every reload started the next one. Now only
+  one build runs at a time: a second request in the same moment joins the
+  running build, a later one is held and started when it has finished (the
+  watchdog starts it).
+- FIX: "After an Arctic Fuse 3 update" waits until the skin has finished
+  rebuilding before it puts New Look / the section icons back.
+- FIX: New Look waits up to 5 minutes (was 90 s) for the menu build before
+  its own skin reload, so it no longer reloads in the middle of a build.
+
 v5.0.6  (2026-12-10)
 - FIX: "After an Arctic Fuse 3 update" did nothing after a same-version
   reinstall (the watchdog re-patched AF3, the Look check compared only the

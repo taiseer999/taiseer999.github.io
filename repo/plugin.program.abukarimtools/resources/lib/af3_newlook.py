@@ -327,7 +327,8 @@ def _refresh(icon_rels):
         return False
     monitor = xbmc.Monitor()
     monitor.waitForAbort(2)
-    for _ in range(90):                     # let skinvariables finish writing
+    for _ in range(300):                    # let skinvariables finish writing
+                                            # (5.0.7: 90 s was too short on an AM9)
         if not skin_rebuild.busy() or monitor.waitForAbort(1):
             break
     safe_reload_skin(reopen=False)

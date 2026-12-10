@@ -146,12 +146,64 @@ def busy():
     return ''
 
 
+# 5.0.7: one build at a time. On a slow box (Ugoos AM9: a template build took
+# 80-117 s right after an AF3 reinstall) two or three builds started within
+# seconds of each other - patcher, New Look, the skin's own first load - each
+# finished with its own stamp and ReloadSkin(), and every reload started the
+# next build: the skin reloaded every ~80 s. A rebuild asked for while one is
+# still running is now held and started once that one has finished.
+PENDING = os.path.join(ADDON_DATA, 'plugin.program.abukarimtools',
+                       'skinvariables_build.pending')
+
+
+def pending():
+    return os.path.exists(PENDING)
+
+
+def run_pending():
+    """Watchdog poll: start a held rebuild once skinvariables is quiet.
+    True if one was started. Never raises."""
+    try:
+        if not os.path.exists(PENDING) or busy():
+            return False
+        with open(PENDING, 'r', encoding='utf-8') as f:
+            skin_id = f.read().strip()
+        os.remove(PENDING)
+        if skin_id and skin_id == xbmc.getSkinDir():
+            _log('%s: held rebuild starts now' % skin_id)
+            return force(skin_id)
+    except Exception as e:
+        _log('held rebuild failed: %s' % e, xbmc.LOGWARNING)
+    return False
+
+
 def force(skin_id):
     """Rebuild skin_id's skinvariables menus now (active) or on next load."""
     stamp = _stamp()
     if skin_id == xbmc.getSkinDir():
         if not _templates_exist(skin_id):
             return False
+        reason = busy()
+        try:
+            fresh = os.path.exists(BUILD_MARKER) and \
+                time.time() - os.path.getmtime(BUILD_MARKER) < 3
+        except OSError:
+            fresh = False
+        if reason and fresh:
+            # same burst (one patch run asking twice): the build just started
+            # has not read the nodes yet - it covers this request too
+            _log('%s: joins the build started a moment ago' % skin_id)
+            return True
+        if reason:
+            try:
+                os.makedirs(os.path.dirname(PENDING), exist_ok=True)
+                with open(PENDING, 'w', encoding='utf-8') as f:
+                    f.write(skin_id)
+            except Exception as e:
+                _log('could not hold rebuild: %s' % e, xbmc.LOGWARNING)
+            _log('%s: a build is still running (%s) - this rebuild waits for it'
+                 % (skin_id, reason))
+            return True
         _note_build_started()
         xbmc.executebuiltin('Skin.SetString(%s,%s)' % (STAMP_ID, stamp))
         xbmc.executebuiltin('RunScript(script.skinvariables,run_executebuiltin='

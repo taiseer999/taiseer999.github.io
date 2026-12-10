@@ -387,6 +387,13 @@ def _watch(monitor, targets):
         # Retry a skin reload that was deferred (playback / modal dialog).
         patcher.reload_skin_if_pending()
 
+        # 5.0.7: a skin rebuild held while another build was running
+        try:
+            from resources.lib import skin_rebuild
+            skin_rebuild.run_pending()
+        except Exception as e:
+            _log('held rebuild check failed (ignored): %s' % e, xbmc.LOGWARNING)
+
         # 5.0.4: a New Look re-apply that waited for playback to stop
         if newlook_pending:
             newlook_pending = _newlook_after_af3_update()

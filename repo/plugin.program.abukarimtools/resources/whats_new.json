@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.0.7",
+   "en": [
+    "Fixed: after an Arctic Fuse 3 update or reinstall the skin could keep reloading on slower boxes. AB Tools now runs one menu rebuild at a time and puts your look back only once the skin has finished."
+   ],
+   "ar": [
+    "إصلاح: بعد تحديث Arctic Fuse 3 أو إعادة تثبيته قد تظل السمة تُعيد التحميل باستمرار على الأجهزة الأبطأ. صارت أدوات AB تُجري إعادة بناء واحدة للقوائم في كل مرة، ولا تعيد مظهرك إلا بعد أن تنتهي السمة."
+   ]
+  },
+  {
    "v": "5.0.6",
    "en": [
     "After an Arctic Fuse 3 update: now also works when the same AF3 version is installed again, and only acts when something really was removed."

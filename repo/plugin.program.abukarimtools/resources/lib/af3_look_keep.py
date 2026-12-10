@@ -210,7 +210,16 @@ def _busy(mode):
     cond = 'Player.HasMedia | Window.IsActive(fullscreenvideo)'
     if mode == 'ask':
         cond += ' | System.HasActiveModalDialog | Window.IsActive(virtualkeyboard)'
-    return xbmc.getCondVisibility(cond)
+    if xbmc.getCondVisibility(cond):
+        return True
+    # 5.0.7: not while the skin is still rebuilding its menus after the update
+    # (New Look starts a rebuild of its own; two at once made AF3 reload in a
+    # loop on a slow box)
+    try:
+        from resources.lib import skin_rebuild
+        return bool(skin_rebuild.busy() or skin_rebuild.pending())
+    except Exception:
+        return False
 
 
 def check():
