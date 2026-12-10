@@ -17,8 +17,10 @@ from .. import (
     comments,
     describe,
     descriptions,
+    favourites,
     http,
     kodi,
+    localfeed,
     localsubs,
     maintenance,
     pages,
@@ -45,6 +47,7 @@ PLOT_SETTLE = 0.3  # seconds the description's scrolling stays off after a move
 ACTION_LEFT, ACTION_RIGHT, ACTION_UP, ACTION_DOWN = 1, 2, 3, 4
 ACTION_BACK = (9, 10, 92)  # parent dir, previous menu, back
 ACTION_CONTEXT = (11, 117)  # info, context menu
+LOCAL_FEED_TILES = 100  # videos the TV interface's New uploads (the local subscriptions' feed) shows
 
 
 def resume_label(position):
@@ -293,6 +296,8 @@ class TVWindow(xbmcgui.WindowXML):
             self._settings_changed()
         elif kind == 'local':
             self._push(model.LocalScreen(entry['title'], self._local_rows), replace=True, entry=entry['id'])
+        elif kind == 'favourites':
+            self._push(model.LocalScreen(entry['title'], self._favourite_rows), replace=True, entry=entry['id'])
         elif kind == 'browse':
             desc = {'ep': 'browse', 'id': target['browse_id'], 'params': target.get('params')}
             self._push(model.Screen(desc, entry['title'], self._load_page, self._keep(target['browse_id']),
@@ -567,14 +572,34 @@ class TVWindow(xbmcgui.WindowXML):
         return rows
 
     def _local_rows(self):
-        """The local subscriptions screen: Import, then the channels followed here, GRID_COLUMNS to a row."""
-        rows = [model.Row('', [{'kind': 'action', 'title': kodi.string(30284), 'icon': 'subscriptions',
-                                'target': {'type': 'import_local'}, 'plot': kodi.string(30285)}])]
-        tiles = [parser.channel_item(c['id'], c['title'], self.banners.avatar_address(c['id']))
-                 for c in localsubs.channels()]
+        """The local subscriptions screen: Import (and New uploads, their feed, once there are channels), then the
+        channels followed here, GRID_COLUMNS to a row."""
+        followed = localsubs.channels()
+        actions = [{'kind': 'action', 'title': kodi.string(30284), 'icon': 'subscriptions',
+                    'target': {'type': 'import_local'}, 'plot': kodi.string(30285)}]
+        if followed:
+            actions.append({'kind': 'action', 'title': kodi.string(30204), 'icon': 'subscriptions',
+                            'target': {'type': 'local_feed'}, 'plot': kodi.string(30384)})
+        rows = [model.Row('', actions)]
+        tiles = [parser.channel_item(c['id'], c['title'], self.banners.avatar_address(c['id'])) for c in followed]
         for start in range(0, len(tiles), model.GRID_COLUMNS):
             rows.append(model.Row(kodi.string(30134) if start == 0 else '', tiles[start:start + model.GRID_COLUMNS],
                                   grid=True, avatars=True))
+        return rows
+
+    def _favourite_rows(self):
+        """The favourites screen: the channels, then the playlists, then the videos kept here, each newest first,
+        GRID_COLUMNS to a row; a message when there are none."""
+        kept = favourites.entries()
+        if not kept:
+            return [model.Row('', [{'kind': 'action', 'title': kodi.string(30379), 'icon': 'library',
+                                    'target': {'type': 'none'}, 'plot': ''}])]
+        rows = []
+        for kind, title_id in zip(favourites.KINDS, (30134, 30382, 30383)):
+            tiles = [favourites.as_item(entry) for entry in kept if entry['kind'] == kind]
+            for start in range(0, len(tiles), model.GRID_COLUMNS):
+                rows.append(model.Row(kodi.string(title_id) if start == 0 else '',
+                                      tiles[start:start + model.GRID_COLUMNS], grid=True, avatars=kind == 'channel'))
         return rows
 
     def _run_action(self, action):
@@ -590,6 +615,21 @@ class TVWindow(xbmcgui.WindowXML):
         elif action == 'import_local':
             if router.import_local_subscriptions():
                 self._refresh_screen()
+        elif action == 'local_feed':
+            self._push(model.LocalScreen(kodi.string(30204), self._local_feed_rows))
+
+    def _local_feed_rows(self):
+        """New uploads: the local subscriptions' newest uploads (see localfeed), newest first, GRID_COLUMNS to a row;
+        a message when there are none."""
+        channel_ids = [channel['id'] for channel in localsubs.channels()]
+        shown = localfeed.newest(channel_ids, localfeed.read_unread(channel_ids))[:LOCAL_FEED_TILES]
+        router.remember_feed(self.descriptions, shown)
+        tiles = [router.feed_item(video) for video in shown]
+        if not tiles:
+            return [model.Row('', [{'kind': 'action', 'title': kodi.string(30385), 'icon': 'subscriptions',
+                                    'target': {'type': 'none'}, 'plot': ''}])]
+        return [model.Row('', tiles[start:start + model.GRID_COLUMNS], grid=True)
+                for start in range(0, len(tiles), model.GRID_COLUMNS)]
 
     def _search(self, query):
         self.pages._remember_search(query)
@@ -763,6 +803,9 @@ class TVWindow(xbmcgui.WindowXML):
             choices.append(self._subscription_choice(channel_id, item['channel'] or item['title']))
         if channel_id:
             choices.append(self._local_choice(channel_id, item['channel'] or item['title']))
+        favourite = router.favourite_of(item, channel_id if item['kind'] == 'video' else None)
+        if favourite:
+            choices.append(self._favourite_choice(favourite))
         if not choices:
             return
         choice = xbmcgui.Dialog().contextmenu([label for label, _ in choices])
@@ -830,6 +873,23 @@ class TVWindow(xbmcgui.WindowXML):
 
     def _remove_local(self, channel_id, name):
         if router.remove_local_subscription(channel_id, name):
+            self._refresh_screen()
+
+    def _favourite_choice(self, entry):
+        """Add to favourites, or Remove from favourites (then show the screen without it, the favourites' own)."""
+        listed = (entry['kind'], entry['id']) in favourites.kept_keys()
+        label = router.favourite_entry(entry, listed)[0]
+        if listed:
+            return label, lambda: self._remove_favourite(entry)
+        return label, lambda: self._add_favourite(entry)
+
+    def _add_favourite(self, entry):
+        if favourites.add(entry):
+            xbmcgui.Dialog().notification(kodi.ADDON.getAddonInfo('name'), kodi.formatted(30380, entry['title']),
+                                          xbmcgui.NOTIFICATION_INFO, 3000)
+
+    def _remove_favourite(self, entry):
+        if favourites.remove(entry['kind'], entry['id']):
             self._refresh_screen()
 
     def _describe_soon(self):

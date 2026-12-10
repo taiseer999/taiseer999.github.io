@@ -22,6 +22,8 @@ from . import (
     history,
     http,
     kodi,
+    localfeed,
+    localsubs,
     migrate,
     overlay,
     playback,
@@ -31,6 +33,7 @@ from . import (
     relay,
     sponsorblock,
     watchlater,
+    widescreen,
 )
 from .innertube import InnerTubeError
 
@@ -47,6 +50,7 @@ SERVED = ((MANIFEST, '%s.mpd', 'application/dash+xml'),
           (HLS_PLAYLIST, '%s.m3u8', 'application/vnd.apple.mpegurl'))
 SUBTITLE = re.compile(r'^/sub/([A-Za-z0-9_-]{11})/(\d+)\.(vtt|ttml)$')
 AVATAR = re.compile(r'^%s(UC[\w-]{22})$' % art.AVATAR_PATH)
+WIDESCREEN = re.compile(r'^%s([\w-]{11})$' % widescreen.PATH)
 # Per subtitle format: (Content-Type, how a real track starts, the empty track sent instead of an error).
 SUBTITLE_REPLIES = {
     'vtt': ('text/vtt; charset=utf-8', (b'WEBVTT',), b'WEBVTT\n\n'),
@@ -91,6 +95,10 @@ class _Handler(BaseHTTPRequestHandler):
         if avatar:
             self._redirect_to_avatar(avatar.group(1))
             return
+        wide = WIDESCREEN.match(path)
+        if wide:
+            self._redirect_to_image(widescreen.picture(wide.group(1)))
+            return
         for pattern, name, content_type in SERVED:
             match = pattern.match(path)
             if match:
@@ -115,6 +123,10 @@ class _Handler(BaseHTTPRequestHandler):
         if not address:
             self.send_error(404)
             return
+        self._redirect_to_image(address)
+
+    def _redirect_to_image(self, address):
+        """Send Kodi on to a picture on YouTube's image hosts, through the relay when there's a proxy."""
         if proxy.configured():
             address = relay.image(address, self.server.server_address[1])
         self.send_response(302)
@@ -265,6 +277,15 @@ def _cleanup():
     kodi.prune_dir(kodi.TEMP_DIR, TEMP_MAX_AGE)
 
 
+def _refresh_local_feed(refresher):
+    """Read the most due local subscription's feed (see localfeed.Refresher); a failure is logged, never stops the
+    service."""
+    try:
+        refresher.tick()
+    except (OSError, ValueError) as exc:
+        kodi.log_error('could not keep the local subscriptions feed: %s' % exc)
+
+
 def _apply_overlay_keymap():
     """The overlay_button setting's keymap (see overlay.apply_keymap); a failure is logged, never stops the service."""
     try:
@@ -291,6 +312,7 @@ def run():
     tracker = history.Tracker(stopped=rating.after_playback, watched=watchlater.after_watching,
                               ended=related.after_ending)
     backfill = art.Backfill()
+    local_feed = localfeed.Refresher(lambda: [channel['id'] for channel in localsubs.channels()])
     start_at = playback.StartAt()  # noqa: F841 (Kodi calls it while it exists)
     fullscreen = playback.Fullscreen()  # noqa: F841 (Kodi calls it while it exists)
     subtitles_on = playback.SubtitlesOn()  # noqa: F841 (Kodi calls it while it exists)
@@ -309,6 +331,7 @@ def run():
             _apply_overlay_keymap()
         tracker.tick()
         backfill.tick()
+        _refresh_local_feed(local_feed)
         if time.time() - last_cleanup > 1800:
             _cleanup()
             last_cleanup = time.time()
