@@ -1,3 +1,18 @@
+v5.0.8  (2026-12-11)
+- Moonrise Player: ported again from Moonrise 2.50.0 (37e44bf); your AB
+  Tools changes kept (port.py).
+- NEW: cast and crew are fetched ahead (Moonrise 01a2ccb). Five seconds
+  after a film or episode starts, two hidden 1 px lists in the full screen
+  video make the same TMDb Helper calls as the OSD's cast and crew rows, so
+  TMDb Helper has the data cached and the first portraits are in Kodi's
+  texture cache before the OSD opens. The crew now loads with the cast, a
+  second after the OSD opens, instead of waiting for focus on the cast row.
+  Only with the Moonrise Player on; not for live TV. AF3 VideoFullScreen.xml
+  gets two includes (ABK_MR_FullScreen_Window, ABK_MR_FullScreen).
+- Moonrise: audio list no longer refreshes every 100 ms; focus ring drawn
+  from one shared include; star ratings now taken from Moonrise's texture
+  pack (the loose star images are gone upstream).
+
 v5.0.7  (2026-12-10)
 - FIX: AF3 reloaded every ~80 s after a reinstall on the AM9. The patch run
   (twice), New Look and AF3's own first load each started a skinvariables

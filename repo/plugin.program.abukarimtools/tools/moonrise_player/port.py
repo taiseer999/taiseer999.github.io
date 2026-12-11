@@ -124,7 +124,17 @@ OSD_ROOT = [ET.tostring(e, encoding='unicode') for e in osd
 SEEK_ROOT = [ET.tostring(e, encoding='unicode') for e in seek
              if isinstance(e.tag, str) and e.tag == 'include'
              and not (e.text or '').startswith('Anim_')]
-scan(OSD_CONTROLS + SEEK_CONTROLS + '\n'.join(OSD_ROOT + SEEK_ROOT) + ALL['Defaults.xml'])
+# 5.0.8: Moonrise 01a2ccb fetches the OSD's cast and crew ahead, in the full
+# screen video (VideoFullScreen.xml): the window's preload on/unload actions
+# and its MROSD_Preload include. Nothing else of that window is taken.
+fs = window('VideoFullScreen.xml')
+FS_ROOT = [ET.tostring(e, encoding='unicode') for e in fs
+           if isinstance(e.tag, str) and e.tag in ('onload', 'onunload')
+           and 'osdpreload' in (e.text or '') + ' ' + (e.text or '').replace('.', '')]
+FS_CONTROLS = '\n'.join(ET.tostring(e, encoding='unicode') for e in fs.find('controls')
+                        if isinstance(e.tag, str) and e.tag == 'include' and (e.text or '') == 'MROSD_Preload')
+assert len(FS_ROOT) == 5 and FS_CONTROLS, (len(FS_ROOT), FS_CONTROLS)
+scan(OSD_CONTROLS + SEEK_CONTROLS + '\n'.join(OSD_ROOT + SEEK_ROOT + FS_ROOT) + FS_CONTROLS + ALL['Defaults.xml'])
 print({k: len(v) for k, v in SEEN.items()})
 
 DEF_TXT = '\n'.join(body(k, n) for k in ('expression', 'variable', 'include') for n in SEEN[k])
@@ -313,6 +323,8 @@ osd_c = convert(OSD_CONTROLS)
 seek_c = convert(SEEK_CONTROLS)
 root_items = convert('\n'.join(OSD_ROOT))
 seek_root_items = convert('\n'.join(SEEK_ROOT))
+fs_root_items = convert('\n'.join(FS_ROOT))
+fs_c = convert(FS_CONTROLS)
 
 ON = 'Skin.HasSetting(abk.moonriseplayer)'
 # 4.12.138: the film's colour (AB Tools' resources/lib/moonrise_colours.py)
@@ -352,9 +364,14 @@ def group(name, inner_xml, visible):
             '        </control>\n    </include>\n' % (name, visible, ZOOM_ANIM, inner_xml))
 
 
-body_xml = (defs + '\n' + win
+# 5.0.8: full screen video - the cast / crew preload (Moonrise 01a2ccb)
+fs_win = ('    <include name="ABK_MR_FullScreen_Window">\n'
+          '        %s\n'
+          '    </include>\n') % fs_root_items.replace('\n', '\n        ')
+body_xml = (defs + '\n' + win + fs_win
             + group('ABK_MR_VideoOSD', osd_c, RUN)
-            + group('ABK_MR_SeekBar', seek_c, RUN))
+            + group('ABK_MR_SeekBar', seek_c, RUN)
+            + group('ABK_MR_FullScreen', fs_c, RUN))
 out = head + body_xml + '</includes>\n'
 ET.fromstring(out.encode('utf-8'))           # well-formed
 os.makedirs(OUT, exist_ok=True)

@@ -7458,6 +7458,30 @@ PATCHES += [
         'fallback_repl': r'\1\n    <include condition="' + _MR_ON + r'">ABK_MR_SeekBar_Window</include>',
         'description': 'AF3 Moonrise Player - seek bar window actions',
     },
+    # 5.0.8: Moonrise 01a2ccb - the OSD's cast and crew are fetched ahead in the
+    # full screen video, 5 s after playback started (ABK_MR_FullScreen*)
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'VideoFullScreen.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': 'ABK_MR_FullScreen_Window',
+        'fallback_pattern': r'(<window\b[^>]*>)',
+        'fallback_repl': r'\1\n    <include condition="' + _MR_ON + r'">ABK_MR_FullScreen_Window</include>',
+        'description': 'AF3 Moonrise Player - full screen: cast / crew preload timer',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'VideoFullScreen.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK_MR_PRELOAD -->',
+        'fallback_pattern': r'(<controls>)',
+        'fallback_repl': r'\1\n        <include condition="' + _MR_ON + r'">ABK_MR_FullScreen</include>  <!-- ABK_MR_PRELOAD -->',
+        'description': 'AF3 Moonrise Player - full screen: cast / crew preload',
+    },
     # 4.12.137: AF3's own info overlays (1152 quick info, 1153 expanded
     # info: logo, runtime, plot, ratings, ends at) drew over the Moonrise OSD
     {

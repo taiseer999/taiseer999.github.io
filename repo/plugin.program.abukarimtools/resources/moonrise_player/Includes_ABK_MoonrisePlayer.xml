@@ -26,8 +26,9 @@
 <expression name="ABK_MR_ShowWatchedMarkers">String.IsEmpty(Skin.String(abk.mr.watchedmarkers)) | String.IsEqual(Skin.String(abk.mr.watchedmarkers),both) | String.IsEqual(Skin.String(abk.mr.watchedmarkers),watched)</expression>
 <expression name="ABK_MR_ListItemWatched">Integer.IsGreater(ListItem.PlayCount,0)</expression>
 <expression name="ABK_MR_MR_HasTypeIcon">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,musicvideo)</expression>
-<expression name="ABK_MR_MROSD_On_crew">!String.IsEmpty(Window(Home).Property(abk.mr.osd.crew)) + !$EXP[ABK_MR_MROSD_IsPVR] + [VideoPlayer.Content(movies) | [VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.TvShowTitle)]]</expression>
+<expression name="ABK_MR_MROSD_On_crew">!String.IsEmpty(Window(Home).Property(abk.mr.osd.cast)) + !$EXP[ABK_MR_MROSD_IsPVR] + [VideoPlayer.Content(movies) | [VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.TvShowTitle)]]</expression>
 <expression name="ABK_MR_MROSD_PlayerDone">String.IsEqual(Window(Home).Property(abk.mr.player.done),Player.FilenameAndPath) + String.IsEqual(Window(Home).Property(abk.mr.rt.src),player) + [!VideoPlayer.Content(movies) | String.IsEmpty(VideoPlayer.UniqueID(tmdb)) | String.IsEqual(Window(Home).Property(abk.mr.heroaw.tmdb_id),VideoPlayer.UniqueID(tmdb))]</expression>
+<expression name="ABK_MR_MROSD_HasPeople">!$EXP[ABK_MR_MROSD_IsPVR] + [VideoPlayer.Content(movies) | [VideoPlayer.Content(episodes) + !String.IsEmpty(VideoPlayer.TvShowTitle)]]</expression>
 <expression name="ABK_MR_MROSD_P1_res">String.IsEqual(Skin.String(abk.mr.osdpill.1),res) | String.IsEmpty(Skin.String(abk.mr.osdpill.1))</expression>
 <expression name="ABK_MR_MROSD_P1_hdr">String.IsEqual(Skin.String(abk.mr.osdpill.1),hdr)</expression>
 <expression name="ABK_MR_MROSD_P1_audio">String.IsEqual(Skin.String(abk.mr.osdpill.1),audio)</expression>
@@ -208,7 +209,7 @@
 <expression name="ABK_MR_VidInfo_RatingsOn">!Skin.HasSetting(abk.mr.info.hide.ratings) + [[$EXP[ABK_MR_VidInfo_RHero] + !Skin.HasSetting(abk.mr.home.hideratings) + [String.IsEqual(Container(9101).ListItem.DBType,movie) | String.IsEqual(Container(9101).ListItem.DBType,tvshow)]] | [$EXP[ABK_MR_VidInfo_ROSD] + !Skin.HasSetting(abk.mr.osd.hideratings) + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + !$EXP[ABK_MR_MROSD_IsPVR]] | [$EXP[ABK_MR_VidInfo_RCard] + !Skin.HasSetting(abk.mr.home.hideratings)] | $EXP[ABK_MR_VidInfo_RLib] | [!$EXP[ABK_MR_VidInfo_RHero] + !$EXP[ABK_MR_VidInfo_RItem] + !$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_VidInfo_HasTmdb]]]</expression>
 <expression name="ABK_MR_VidInfo_RHero">Window.IsActive(home) + !Window.IsActive(movieinformation) + !$EXP[ABK_MR_VidInfo_ROSD] + !$EXP[ABK_MR_Home_CardHero]</expression>
 <expression name="ABK_MR_VidInfo_ROSD">Window.IsVisible(videoosd) | Window.IsVisible(fullscreeninfo)</expression>
-<expression name="ABK_MR_Home_CardHero">[Control.HasFocus(9120) | Control.HasFocus(9140)] + !String.IsEmpty(ListItem.Label) + !$EXP[ABK_MR_Home_IsMoreItem]</expression>
+<expression name="ABK_MR_Home_CardHero">[Control.HasFocus(9120) | Control.HasFocus(9140)] + !String.IsEmpty(ListItem.Label) + !$EXP[ABK_MR_Home_IsMoreItem] + !Skin.HasSetting(abk.mr.hero.stay)</expression>
 <expression name="ABK_MR_Home_IsMoreItem">ListItem.IsFolder + String.IsEmpty(ListItem.DBID)</expression>
 <expression name="ABK_MR_VidInfo_RCard">Window.IsActive(home) + !Window.IsActive(movieinformation) + !$EXP[ABK_MR_VidInfo_ROSD] + $EXP[ABK_MR_Home_CardHero] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</expression>
 <expression name="ABK_MR_VidInfo_RLib">Window.IsActive(videos) + !Window.IsActive(movieinformation) + !$EXP[ABK_MR_VidInfo_ROSD] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</expression>
@@ -1008,6 +1009,9 @@
 	</variable>
 <variable name="ABK_MR_MROSD_CastPath">
 		<value condition="String.IsEmpty(Window(Home).Property(abk.mr.osd.cast))"/>
+		<value>$VAR[ABK_MR_MROSD_CastPathRaw]</value>
+	</variable>
+<variable name="ABK_MR_MROSD_CastPathRaw">
 		<value condition="$EXP[ABK_MR_MROSD_IsPVR]"/>
 		<value condition="VideoPlayer.Content(movies) + !String.IsEmpty(VideoPlayer.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=cast&amp;type=movie&amp;tmdb_id=$INFO[VideoPlayer.UniqueID(tmdb)]</value>
 		<value condition="VideoPlayer.Content(movies)">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=cast&amp;type=movie&amp;query=$ESCINFO[VideoPlayer.Title]&amp;year=$INFO[VideoPlayer.Year]</value>
@@ -6559,7 +6563,7 @@
 					<onback>70049</onback>
 					<onclick>RunScript(script.skinvariables,set_player_audiostream=$VAR[ABK_MR_MROSD_StreamIndex],reload_property=abk.mr.streams)</onclick>
 					<onclick>AlarmClock(moonrisestreams,"SetProperty(abk.mr.streams,$VAR[ABK_MR_MROSD_StreamIndex]$INFO[System.Time(hh:mm:ss)],home)",00:01,silent)</onclick>
-					<itemlayout width="516" height="60" infoupdate="100">
+					<itemlayout width="516" height="60">
 						<include content="ABK_MR_MROSD_StreamItem">
 							<param name="list" value="7202"/>
 							<param name="current" value="ABK_MR_MROSD_AudioCurrent"/>
@@ -6721,7 +6725,6 @@
 				<preloaditems>1</preloaditems>
 				<scrolltime tween="sine" easing="out">260</scrolltime>
 				<onfocus>SetProperty(abk.mr.osdhold,1,home)</onfocus>
-				<onfocus>SetProperty(abk.mr.osd.crew,1,home)</onfocus>
 				<onunfocus>ClearProperty(abk.mr.osdhold,home)</onunfocus>
 				<onup>200</onup>
 				<onback>200</onback>
@@ -7024,29 +7027,39 @@
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
-				<control type="image">
-					<left>-44</left>
-					<top>-44</top>
-					<right>-44</right>
-					<bottom>-44</bottom>
-					<animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>
-					<texture border="60" colordiffuse="$VAR[ABK_MR_MR_Halo]">abk_mr/moonrise/ring_glow_$PARAM[r].png</texture>
-				<aspectratio>stretch</aspectratio></control>
-				<control type="image">
-					<left>-5</left>
-					<top>-5</top>
-					<right>-5</right>
-					<bottom>-5</bottom>
-					<texture border="32" colordiffuse="$PARAM[gap]">abk_mr/moonrise/ring_gap_$PARAM[r].png</texture>
-				<aspectratio>stretch</aspectratio></control>
-				<control type="image">
-					<left>-9</left>
-					<top>-9</top>
-					<right>-9</right>
-					<bottom>-9</bottom>
-					<texture border="36" colordiffuse="$VAR[ABK_MR_MR_Accent]">abk_mr/moonrise/ring_$PARAM[r].png</texture>
-				<aspectratio>stretch</aspectratio></control>
+				<include content="ABK_MR_MR_FocusRingImages">
+					<param name="r" value="$PARAM[r]"/>
+					<param name="gap" value="$PARAM[gap]"/>
+				</include>
 			</control>
+		</definition>
+	</include>
+<include name="ABK_MR_MR_FocusRingImages">
+		<param name="r">20</param>
+		<param name="gap">$VAR[ABK_MR_MR_Surface]</param>
+		<definition>
+			<control type="image">
+				<left>-44</left>
+				<top>-44</top>
+				<right>-44</right>
+				<bottom>-44</bottom>
+				<animation effect="fade" start="40" end="40" time="0" condition="true">Conditional</animation>
+				<texture border="60" colordiffuse="$VAR[ABK_MR_MR_Halo]">abk_mr/moonrise/ring_glow_$PARAM[r].png</texture>
+			<aspectratio>stretch</aspectratio></control>
+			<control type="image">
+				<left>-5</left>
+				<top>-5</top>
+				<right>-5</right>
+				<bottom>-5</bottom>
+				<texture border="32" colordiffuse="$PARAM[gap]">abk_mr/moonrise/ring_gap_$PARAM[r].png</texture>
+			<aspectratio>stretch</aspectratio></control>
+			<control type="image">
+				<left>-9</left>
+				<top>-9</top>
+				<right>-9</right>
+				<bottom>-9</bottom>
+				<texture border="36" colordiffuse="$VAR[ABK_MR_MR_Accent]">abk_mr/moonrise/ring_$PARAM[r].png</texture>
+			<aspectratio>stretch</aspectratio></control>
 		</definition>
 	</include>
 <include name="ABK_MR_Anim_DialogFade">
@@ -7067,6 +7080,61 @@
         <onload>SetProperty(abk.mr.rt.tmdb_id,player,home)</onload>
         <onload>ClearProperty(abk.mr.rt.osdpath,home)</onload>
     </include>
+<include name="ABK_MR_MROSD_Preload">
+		<control type="group">
+			<left>0</left>
+			<top>0</top>
+			<width>12</width>
+			<height>2</height>
+			<visible>!String.IsEmpty(Window(Home).Property(abk.mr.osd.preload)) + $EXP[ABK_MR_MROSD_HasPeople]</visible>
+			<control type="list">
+				<left>0</left>
+				<top>0</top>
+				<width>12</width>
+				<height>1</height>
+				<orientation>horizontal</orientation>
+				<preloaditems>0</preloaditems>
+				<include>ABK_MR_MROSD_PreloadLayouts</include>
+				<content target="videos">$VAR[ABK_MR_MROSD_CastPathRaw]</content>
+			</control>
+			<control type="list">
+				<left>0</left>
+				<top>1</top>
+				<width>12</width>
+				<height>1</height>
+				<orientation>horizontal</orientation>
+				<preloaditems>0</preloaditems>
+				<include>ABK_MR_MROSD_PreloadLayouts</include>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Directing&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Writing&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Production&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Camera&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Editing&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Sound&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Art&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Costume%20%26%20Make-Up&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Visual%20Effects&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Lighting&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+				<content target="videos">plugin://plugin.video.themoviedb.helper/?labelformatting=false&amp;info=crew&amp;nextpage=false&amp;limit=20&amp;filter_key=department&amp;filter_operator=eq&amp;filter_value=Crew&amp;$VAR[ABK_MR_MROSD_TmdbIdent]</content>
+			</control>
+		</control>
+	</include>
+<include name="ABK_MR_MROSD_PreloadLayouts">
+		<itemlayout width="1" height="1">
+			<control type="image">
+				<width>1</width>
+				<height>1</height>
+				<texture background="true" colordiffuse="00ffffff">$VAR[ABK_MR_VidInfo_CastArt]</texture>
+			<aspectratio>stretch</aspectratio></control>
+		</itemlayout>
+		<focusedlayout width="1" height="1">
+			<control type="image">
+				<width>1</width>
+				<height>1</height>
+				<texture background="true" colordiffuse="00ffffff">$VAR[ABK_MR_VidInfo_CastArt]</texture>
+			<aspectratio>stretch</aspectratio></control>
+		</focusedlayout>
+	</include>
 <include name="ABK_MR_MROSD_Scrims">
 		<param name="top">true</param>
 		<param name="bottomalpha">100</param>
@@ -7454,30 +7522,15 @@
 					<height>32</height>
 					<texture border="$PARAM[texborder]" colordiffuse="$PARAM[texcol]">$PARAM[tex]</texture>
 				<aspectratio>stretch</aspectratio></control>
-				<control type="group">
-					<left>13</left>
-					<include content="ABK_MR_MR_StarsInline">
-						<param name="sk" value="$PARAM[sk]"/>
-					</include>
-				</control>
-			</control>
-		</definition>
-	</include>
-<include name="ABK_MR_MR_StarsInline">
-		<param name="sk"/>
-		<param name="visible">true</param>
-		<definition>
-			<control type="group">
-				<width>122</width>
-				<height>32</height>
-				<visible>$PARAM[visible]</visible>
 				<control type="image">
+					<left>13</left>
 					<top>5</top>
 					<width>122</width>
 					<height>22</height>
 					<texture colordiffuse="$VAR[ABK_MR_MR_Ink3]">abk_mr/moonrise/stars/10.png</texture>
 				<aspectratio>stretch</aspectratio></control>
 				<control type="image">
+					<left>13</left>
 					<top>5</top>
 					<width>122</width>
 					<height>22</height>
@@ -7869,8 +7922,6 @@
         	
         <onload>ClearProperty(abk.mr.osd.cast,home)</onload>
         	
-        <onload>ClearProperty(abk.mr.osd.crew,home)</onload>
-        	
         <onload>CancelAlarm(moonrise_osdcast,true)</onload>
         	
         <onload>AlarmClock(moonrise_osdcast,SetProperty(abk.mr.osd.cast,1,home),00:01,silent)</onload>
@@ -7889,6 +7940,18 @@
         <include>ABK_MR_MROSD_BedTickOnload</include>
         	
         <onload condition="!Skin.HasSetting(abk.mr.noartcolour) + Player.HasVideo + !Pvr.IsPlayingTV">RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/moonrise_colours.py,player)</onload>
+    </include>
+    <include name="ABK_MR_FullScreen_Window">
+        <onload>ClearProperty(abk.mr.osd.preload,home)</onload>
+        	
+        <onload>CancelAlarm(moonrise_osdpreload,true)</onload>
+        	
+        <onload>AlarmClock(moonrise_osdpreload,SetProperty(abk.mr.osd.preload,1,home),00:05,silent)</onload>
+        	
+        <onunload>CancelAlarm(moonrise_osdpreload,true)</onunload>
+        	
+        <onunload>ClearProperty(abk.mr.osd.preload,home)</onunload>
+        	
     </include>
     <include name="ABK_MR_VideoOSD">
         <control type="group">
@@ -8169,6 +8232,13 @@
 			<itemgap>0</itemgap><align>left</align></control>
 		</control>
 	
+        </control>
+    </include>
+    <include name="ABK_MR_FullScreen">
+        <control type="group">
+            <visible>!Pvr.IsPlayingTV</visible>
+<include>ABK_MR_MROSD_Preload</include>
+		
         </control>
     </include>
 </includes>

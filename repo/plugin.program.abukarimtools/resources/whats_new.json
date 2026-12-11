@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.0.8",
+   "en": [
+    "Moonrise Player: cast and crew are now fetched in the background a few seconds after playback starts, so the OSD's cast and crew rows appear at once. Updated from Moonrise 2.50.0."
+   ],
+   "ar": [
+    "مشغّل Moonrise: صار الممثلون وفريق العمل يُجلبون في الخلفية بعد ثوانٍ من بدء التشغيل، فتظهر صفوفهم في OSD فورًا. حُدِّث من Moonrise 2.50.0."
+   ]
+  },
+  {
    "v": "5.0.7",
    "en": [
     "Fixed: after an Arctic Fuse 3 update or reinstall the skin could keep reloading on slower boxes. AB Tools now runs one menu rebuild at a time and puts your look back only once the skin has finished."
