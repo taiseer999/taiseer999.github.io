@@ -1,3 +1,16 @@
+v5.1.0  (2026-12-11)
+- NEW: on Arctic Fuse 3 the AB Tools page opens in AF3's own skin-settings
+  layout (the default there; View > "Skin settings style"): the sections on
+  the left, the section's cards on the right - icon, name, what is inside or
+  what it does, and its value or check mark - and a group (Look, Home screen,
+  Player, Sources and subtitles) opens as a dialog with a row per setting and
+  its description at the bottom, as AF3 opens its setting groups. Built from
+  AF3's own includes (abk_af3.xml, abk_af3_group.xml), so it takes the
+  skin's colours, fonts and focus style; the card icons are AB Tools' white
+  glyphs in AF3 extras/icons/abk/, tinted like AF3's. Needs AF3 55.12.53+;
+  elsewhere the picture view stays the default. Not mirrored for Arabic, as
+  AF3's own settings are not.
+
 v5.0.9  (2026-12-11)
 - FIX: YouTube videos failed to play ("inputstream.adaptive ... Permanent
   failure during instance creation") after earlier ones had been queued.

@@ -36,8 +36,26 @@ S_CLASSIC_DESC = 32194
 
 S_VIEW = 32660                  # "View" (4.12.174)
 S_VIEW_DESC = 32661
-VIEWS = (('tiles', 32662, 'tiles.png'), ('page', 32663, 'page.png'), ('list', S_CLASSIC, 'list.png'))
-XMLS = {'tiles': 'abk_tiles.xml', 'page': 'abk_settings.xml'}
+S_AF3VIEW = 32672               # "Skin settings style" (5.1.0)
+VIEWS = (('af3', S_AF3VIEW, 'af3.png'), ('tiles', 32662, 'tiles.png'), ('page', 32663, 'page.png'),
+         ('list', S_CLASSIC, 'list.png'))
+XMLS = {'tiles': 'abk_tiles.xml', 'page': 'abk_settings.xml', 'af3': engine.CARDS_XML}
+AF3_ID = 'skin.arctic.fuse.3'
+
+
+def af3_view_ok():
+    """5.1.0: the skin-settings layout exists only inside Arctic Fuse 3
+    (abk_af3.xml / abk_af3_group.xml in its 1080i, put there by the patcher)."""
+    if xbmc.getSkinDir() != AF3_ID:
+        return False
+    d = xbmcvfs.translatePath('special://skin/1080i/')
+    if not all(os.path.exists(os.path.join(d, f)) for f in (engine.CARDS_XML, engine.GROUP_XML)):
+        return False
+    try:                                # its includes came with AF3 55.12.53 (upstream 3.7.x)
+        with open(os.path.join(d, 'Includes_Settings.xml'), 'r', encoding='utf-8') as f:
+            return 'name="Settings_GroupDialog"' in f.read()
+    except Exception:
+        return False
 _next = []                      # view picked on the open page: opened after it closes
 
 
@@ -58,7 +76,10 @@ def view_mode():
             v = f.read().strip()
     except Exception:
         v = ''
-    return v if v in ('page', 'list') else 'tiles'
+    if v in ('page', 'list', 'tiles'):
+        return v
+    # 5.1.0: on Arctic Fuse 3 the skin-settings layout is the default
+    return 'af3' if af3_view_ok() else 'tiles'
 
 
 def set_view(mode):
@@ -69,7 +90,7 @@ def set_view(mode):
         path = engine.view_file(ADDON_ID)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as f:
-            f.write('page' if mode == 'page' else 'tiles')
+            f.write(mode if mode in ('page', 'tiles', 'af3') else 'tiles')
     except Exception as e:
         xbmc.log('[AbukarimTools Settings] cannot save the view: %s' % e, xbmc.LOGWARNING)
 
@@ -78,15 +99,17 @@ def _pick_view(page):
     """The "View" card: three pictures - Pictures / Detailed page / Classic list."""
     from resources.lib import grid_ui
     cur = view_mode()
+    views = [v for v in VIEWS if v[0] != 'af3' or af3_view_ok()]
     base = os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon(ADDON_ID).getAddonInfo('path')),
                         'resources', 'media', 'views')
     items = [{'label': T(lid), 'art': os.path.join(base, img), 'fit': 'fill', 'current': key == cur}
-             for key, lid, img in VIEWS]
-    i = grid_ui.pick(T(S_VIEW), items, preselect=[v[0] for v in VIEWS].index(cur))
-    if i < 0 or VIEWS[i][0] == cur:
+             for key, lid, img in views]
+    keys = [v[0] for v in views]
+    i = grid_ui.pick(T(S_VIEW), items, preselect=keys.index(cur) if cur in keys else 0)
+    if i < 0 or views[i][0] == cur:
         return
-    set_view(VIEWS[i][0])
-    _next[:] = [VIEWS[i][0]]
+    set_view(views[i][0])
+    _next[:] = [views[i][0]]
     page.close()
 
 
@@ -148,6 +171,15 @@ class ToolsModel(object):
         rel = menu_model.icon_rel(key)
         return self.path + rel if rel else ''
 
+    def _card_icon(self, key):
+        """5.1.0: the white glyph AF3 tints like its own setting icons
+        (resources/icons_glass, copied by the patcher to AF3 extras/icons/abk/)."""
+        rel = menu_model.ICON_FILES.get(key, '')
+        name = os.path.basename(rel)
+        if name and os.path.exists(os.path.join(self.path, 'resources', 'icons_glass', name)):
+            return 'special://skin/extras/icons/abk/' + name
+        return ''
+
     @staticmethod
     def glass_on():
         from resources.lib import glass_look
@@ -181,11 +213,13 @@ class ToolsModel(object):
                     continue
                 if mode in menu_model.GROUPS:
                     out.append({'id': mode, 'label': self._name(label_id), 'icon': self._icon(mode),
+                                'card_icon': self._card_icon(mode),
                                 'desc': T(menu_model.DESC[mode]) if mode in menu_model.DESC else '',
                                 'open': mode,
                                 'value': (lambda m=mode: menu_model.group_summary(m))})
                     continue
                 e = {'id': mode, 'label': self._name(label_id), 'icon': self._icon(mode),
+                     'card_icon': self._card_icon(mode),
                      'desc': menu_model.desc_text(mode, T),
                      'run': _run_wizard if mode == 'abukarimwizard' else
                             _toggle_glass if mode == 'ab_glass' else _plugin(mode)}
@@ -214,6 +248,8 @@ def open_window(start_cat=None):
         mode = view_mode()
         if mode == 'list':
             mode = 'tiles'              # asked for the page itself (?mode=settings_window)
+        if mode == 'af3' and not af3_view_ok():
+            mode = 'tiles'
         engine.open_page(ToolsModel(short=(mode == 'tiles')), start_cat, xml=XMLS[mode])
         if not _next:
             return

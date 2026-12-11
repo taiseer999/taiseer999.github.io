@@ -47,6 +47,7 @@ import xbmcgui
 import xbmcvfs
 
 XML = 'abk_settings.xml'
+CARDS_XML = 'abk_af3.xml'           # 5.1.0: AF3 skin-settings layout (in AF3's 1080i only)
 TOOLS_ID = 'plugin.program.abukarimtools'
 IDS = {'ltr': (9000, 9001), 'rtl': (9100, 9101)}
 ACTION_PREVIOUS_MENU = 10
@@ -162,7 +163,11 @@ class Page(xbmcgui.WindowXML):
         self.model = kwargs.get('model')
         self.start_cat = kwargs.get('start_cat')
         self.back_to_tabs = bool(kwargs.get('back_to_tabs'))   # 4.12.174 picture view
-        self.dir = direction()
+        # 5.1.0: the Arctic Fuse 3 skin-settings layout (abk_af3.xml): cards
+        # of the category on the right, a group opens as a dialog; the skin's
+        # own layout, not mirrored for Arabic
+        self.cards = bool(kwargs.get('cards'))
+        self.dir = 'ltr' if self.cards else direction()
         self.cat_id, self.item_id = IDS[self.dir]
         self.cats = []
         self.cat_pos = -1
@@ -209,9 +214,11 @@ class Page(xbmcgui.WindowXML):
 
     def _entry_item(self, e):
         li = xbmcgui.ListItem(e.get('label', ''))
-        icon = e.get('icon', '')
+        icon = e.get('card_icon', '') if self.cards and e.get('card_icon') else e.get('icon', '')
         li.setArt({'icon': icon, 'thumb': icon})
         li.setProperty('desc', e.get('desc', '') or '')
+        if self.cards:
+            return self._card_item(e, li)
         if e.get('slow'):
             li.setProperty('switch', '')
             li.setLabel2(WAIT if (e.get('value') is not None or e.get('switch') is not None) else '')
@@ -219,14 +226,46 @@ class Page(xbmcgui.WindowXML):
             self._apply_state(e, li)
         return li
 
+    # ── 5.1.0: cards (abk_af3.xml) ────────────────────────────────────────
+    def _card_item(self, e, li):
+        """A card as AF3 draws its skin-settings groups: the name, under it
+        what is inside (a group) or what it does, and on the right the value
+        or a check mark (SettingLabel2 / SettingType radiobutton)."""
+        if e.get('open'):
+            names = [x.get('label', '') for x in self._entries(e['open'])]
+            li.setLabel2(' / '.join(n for n in names if n))
+        else:
+            li.setLabel2((e.get('desc', '') or '').split('\n')[0])
+            li.setProperty('SettingEnabled', '1')
+            li.setProperty('card', '1')
+            if e.get('slow'):
+                li.setProperty('SettingLabel2', WAIT if e.get('value') is not None else '')
+            else:
+                self._apply_state(e, li)
+        return li
+
     @staticmethod
     def _apply_state(e, li):
+        if li.getProperty('card'):
+            Page._apply_card_state(e, li)
+            return
         sw = _switch_text(e.get('switch')) if e.get('switch') is not None else ''
         value = '' if sw else (_call(e.get('value'), '') or '')
         if li.getProperty('switch') != sw:
             li.setProperty('switch', sw)
         if li.getLabel2() != value:
             li.setLabel2(value)
+
+    @staticmethod
+    def _apply_card_state(e, li):
+        if e.get('switch') is not None:
+            st = _call(e.get('switch'))
+            typ, sel, value = ('radiobutton', '1' if st else '', '') if st is not None else ('', '', '')
+        else:
+            typ, sel, value = '', '', _call(e.get('value'), '') or ''
+        for k, v in (('SettingType', typ), ('SettingSelected', sel), ('SettingLabel2', value)):
+            if li.getProperty(k) != v:
+                li.setProperty(k, v)
 
     def _fill(self, entries, keep_pos=False):
         # 4.12.120: the rows first - _entry_item() reads the model and can
@@ -451,10 +490,26 @@ class Page(xbmcgui.WindowXML):
                 self._close_group()
                 return
             if row and row[0].get('open'):
-                self._open_group(row[0], pos)
+                if self.cards:
+                    self._group_dialog(row[0])
+                else:
+                    self._open_group(row[0], pos)
                 return
             if row and row[0].get('run'):
                 self._run(row[0]['run'])
+
+    def _group_dialog(self, entry):
+        """5.1.0: a group as AF3 opens one - a dialog over the page."""
+        fn = getattr(self.model, 'group', None)
+        title = _call(lambda: fn(entry['open']), '') if fn else ''
+        dlg = GroupDialog(GROUP_XML, tools_path(), 'Default', '1080i', page=self,
+                          key=entry['open'], title=title or entry.get('label', ''))
+        dlg.doModal()
+        dlg.closing = True
+        del dlg
+        if not self._gone():
+            self.refresh_until = time.time() + REFRESH_AFTER_CLICK
+            self._refresh(False)
 
     def close(self):
         self.closing = True
@@ -598,6 +653,114 @@ class Page(xbmcgui.WindowXML):
                 pass
 
 
+GROUP_XML = 'abk_af3_group.xml'
+ROWS = 9200
+
+
+class GroupDialog(xbmcgui.WindowXMLDialog):
+    """5.1.0: the settings of a group (abk_af3_group.xml) - a row each with
+    its value or check mark, the description of the focused row at the
+    bottom. Back closes it. Runs entries the way the page does."""
+
+    def __init__(self, *args, **kwargs):
+        self.page = kwargs.get('page')
+        self.key = kwargs.get('key')
+        self.title = kwargs.get('title', '')
+        self.rows = []
+        self.closing = False
+        self.lock = threading.Lock()
+        self.worker = None
+
+    def _items(self):
+        out = []
+        for e in self.page._entries(self.key):
+            li = xbmcgui.ListItem(e.get('label', ''))
+            li.setProperty('desc', e.get('desc', '') or '')
+            li.setProperty('SettingEnabled', '1')
+            li.setProperty('card', '1')
+            if e.get('slow'):
+                li.setProperty('SettingLabel2', WAIT if e.get('value') is not None else '')
+            else:
+                Page._apply_card_state(e, li)
+            out.append((e, li))
+        return out
+
+    def _fill(self, keep_pos=False):
+        rows = self._items()
+        lst = self.getControl(ROWS)
+        pos = lst.getSelectedPosition() if keep_pos else 0
+        with self.lock:
+            self.rows = rows
+        lst.reset()
+        lst.addItems([li for _e, li in rows])
+        if rows:
+            lst.selectItem(max(0, min(pos, len(rows) - 1)))
+
+    def onInit(self):
+        if self.page._gone():
+            self.close()
+            return
+        self.setProperty('group.title', self.title)
+        try:
+            self._fill()
+            self.setFocusId(ROWS)
+        except Exception as e:
+            _log('group %s: %s' % (self.key, e), xbmc.LOGWARNING)
+        if self.worker is None:
+            self.worker = threading.Thread(target=self._watch, name='abk-settings-group')
+            self.worker.daemon = True
+            self.worker.start()
+
+    def onAction(self, action):
+        if action.getId() in (ACTION_PREVIOUS_MENU, ACTION_NAV_BACK) or self.page._gone():
+            self.close()
+
+    def onClick(self, control_id):
+        if control_id != ROWS or self.page._gone():
+            return
+        pos = self.getControl(ROWS).getSelectedPosition()
+        with self.lock:
+            row = self.rows[pos] if 0 <= pos < len(self.rows) else None
+        if not row or not row[0].get('run'):
+            return
+        run = row[0]['run']
+        if isinstance(run, str) and run.lstrip().lower().startswith('activatewindow('):
+            self.close()
+        self.page._run(run)
+
+    def close(self):
+        self.closing = True
+        super().close()
+
+    def _watch(self):
+        monitor = xbmc.Monitor()
+        while not self.closing and not monitor.waitForAbort(1.0):
+            if self.closing or self.page.closing:
+                break
+            if self.page._gone():
+                try:
+                    self.close()
+                except Exception:
+                    pass
+                break
+            try:
+                if not xbmc.getCondVisibility('Window.IsVisible(%s)' % GROUP_XML):
+                    continue
+                fresh = self.page._entries(self.key)
+                with self.lock:
+                    rows = list(self.rows)
+                if [e.get('id') for e in fresh] != [e.get('id') for e, _li in rows]:
+                    self._fill(keep_pos=True)
+                    continue
+                for e, li in rows:
+                    if self.closing:
+                        return
+                    if not e.get('slow'):
+                        Page._apply_card_state(e, li)
+            except Exception:
+                pass
+
+
 def view_file(addon_id):
     return os.path.join(xbmcvfs.translatePath('special://profile/addon_data/%s/' % addon_id), 'menu_view.txt')
 
@@ -642,7 +805,7 @@ def open_page(model, start_cat=None, xml=None):
     home.setProperty(ANY_REOPEN, getattr(model, 'reopen', '') or REOPEN.get(key, ''))
     try:
         win = Page(xml or XML, tools_path(), 'Default', '1080i', model=model, start_cat=start_cat,
-                   back_to_tabs=bool(xml and xml != XML))
+                   back_to_tabs=bool(xml and xml != XML), cards=(xml == CARDS_XML))
         win.doModal()
         win.closing = True
         if win.worker is not None:

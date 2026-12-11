@@ -67,6 +67,7 @@ ID ranges:
   32620-32629  AF3 Hub Positions (4.12.168-169)
   32660-32663  Picture view (4.12.174)
   32664-32671  Look: after an Arctic Fuse 3 update (5.0.4-5.0.5)
+  32672        View: Skin settings style (5.1.0)
 """
 
 STRINGS = {
@@ -1441,7 +1442,7 @@ STRINGS = {
     32613: ('Standing on the tab opens the ArabLite interface after the same wait as the YouTube tab, and Back returns to the previous tab. The section\'s lists are set aside and come back when you choose them again.', 'الوقوف على التبويب يفتح واجهة ArabLite بعد مدة الانتظار نفسها لتبويب يوتيوب، وزر الرجوع يعيدك إلى التبويب السابق. تُحفظ قوائم القسم جانبًا وتعود عند اختيارها مجددًا.'),
     32614: ('The Arabic Section now opens ArabLite', 'أصبح القسم العربي يفتح ArabLite'),
     32660: ('View', 'طريقة العرض'),
-    32661: ('How AB Tools opens: pictures (simple), the detailed page, or the classic list.', 'كيف تُفتح AB Tools: بالصور (مبسّطة)، أو الصفحة المفصّلة، أو القائمة الكلاسيكية.'),
+    32661: ("How AB Tools opens: as Arctic Fuse 3's own skin settings, pictures (simple), the detailed page, or the classic list.", 'كيف تُفتح أدوات AB: بنمط إعدادات مظهر Arctic Fuse 3، أو بالصور (مبسّطة)، أو الصفحة المفصّلة، أو القائمة الكلاسيكية.'),
     32662: ('Pictures (simple)', 'بالصور (مبسّطة)'),
     32663: ('Detailed page', 'الصفحة المفصّلة'),
     32664: ('After an Arctic Fuse 3 update', 'بعد تحديث Arctic Fuse 3'),
@@ -1452,4 +1453,5 @@ STRINGS = {
     32669: ('Do nothing', 'لا شيء'),
     32670: ('Arctic Fuse 3 was updated to %s, which removed: %s.[CR]Apply it again now?', 'حُدِّث Arctic Fuse 3 إلى الإصدار %s، فأُزيل منه: %s.[CR]هل تريد إعادة تطبيقه الآن؟'),
     32671: ('Black and white section icons', 'أيقونات الأقسام بالأبيض والأسود'),
+    32672: ('Skin settings style', 'نمط إعدادات المظهر'),
 }

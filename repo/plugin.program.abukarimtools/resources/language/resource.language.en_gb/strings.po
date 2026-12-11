@@ -4533,7 +4533,7 @@ msgid "View"
 msgstr ""
 
 msgctxt "#32661"
-msgid "How AB Tools opens: pictures (simple), the detailed page, or the classic list."
+msgid "How AB Tools opens: as Arctic Fuse 3's own skin settings, pictures (simple), the detailed page, or the classic list."
 msgstr ""
 
 msgctxt "#32662"
@@ -4575,4 +4575,8 @@ msgstr ""
 
 msgctxt "#32671"
 msgid "Black and white section icons"
+msgstr ""
+
+msgctxt "#32672"
+msgid "Skin settings style"
 msgstr ""

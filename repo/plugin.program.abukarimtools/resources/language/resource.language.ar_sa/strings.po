@@ -4533,8 +4533,8 @@ msgid "View"
 msgstr "طريقة العرض"
 
 msgctxt "#32661"
-msgid "How AB Tools opens: pictures (simple), the detailed page, or the classic list."
-msgstr "كيف تُفتح AB Tools: بالصور (مبسّطة)، أو الصفحة المفصّلة، أو القائمة الكلاسيكية."
+msgid "How AB Tools opens: as Arctic Fuse 3's own skin settings, pictures (simple), the detailed page, or the classic list."
+msgstr "كيف تُفتح أدوات AB: بنمط إعدادات مظهر Arctic Fuse 3، أو بالصور (مبسّطة)، أو الصفحة المفصّلة، أو القائمة الكلاسيكية."
 
 msgctxt "#32662"
 msgid "Pictures (simple)"
@@ -4576,3 +4576,7 @@ msgstr "حُدِّث Arctic Fuse 3 إلى الإصدار %s، فأُزيل من�
 msgctxt "#32671"
 msgid "Black and white section icons"
 msgstr "أيقونات الأقسام بالأبيض والأسود"
+
+msgctxt "#32672"
+msgid "Skin settings style"
+msgstr "نمط إعدادات المظهر"

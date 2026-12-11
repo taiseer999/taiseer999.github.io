@@ -3761,6 +3761,35 @@ PATCHES = [
         'no_skin_reload': True,
         'description': 'AF3: AB Tools picture view (theme colours)',
     },
+    # 5.1.0: the AB Tools page in AF3's own skin-settings layout (cards, a
+    # group as a dialog) - built from AF3's includes, AF3 55.12.53+.
+] + [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', _f),
+        'inject_file': True,
+        'binary': True,
+        'replace': True,
+        'not_found_ok': True,
+        'inject_source': os.path.join('resources', 'af3_settings', _f),
+        'no_skin_reload': True,
+        'description': 'AF3: AB Tools skin-settings layout (%s)' % _f,
+    } for _f in ('abk_af3.xml', 'abk_af3_group.xml')
+] + [
+    # its card icons: AB Tools' white glyphs, tinted by AF3 like its own
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('extras', 'icons', 'abk', _f),
+        'inject_file': True,
+        'binary': True,
+        'replace': True,
+        'not_found_ok': True,
+        'inject_source': os.path.join('resources', 'icons_glass', _f),
+        'no_skin_reload': True,
+        'description': 'AF3: AB Tools card icon %s' % _f,
+    } for _f in sorted(os.listdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                'icons_glass'))) if _f.endswith('.png')
+] + [
     {
         'addon_id': 'skin.arctic.fuse.3',
         'rel_path': os.path.join('1080i', 'VideoOSD.xml'),
