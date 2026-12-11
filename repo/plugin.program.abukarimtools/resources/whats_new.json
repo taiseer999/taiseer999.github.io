@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.0.9",
+   "en": [
+    "YouTube: when you close the YouTube tab, its videos are removed from Kodi's video playlist. Played again from there they failed, and they kept the play controls showing in the menu."
+   ],
+   "ar": [
+    "يوتيوب: عند إغلاق تبويب يوتيوب تُزال مقاطعه من قائمة تشغيل الفيديو في Kodi. فقد كانت تفشل إذا شُغّلت منها مرة أخرى، وكانت تُبقي أزرار التشغيل ظاهرة في القائمة."
+   ]
+  },
+  {
    "v": "5.0.8",
    "en": [
     "Moonrise Player: cast and crew are now fetched in the background a few seconds after playback starts, so the OSD's cast and crew rows appear at once. Updated from Moonrise 2.50.0."

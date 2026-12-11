@@ -1,3 +1,12 @@
+v5.0.9  (2026-12-11)
+- FIX: YouTube videos failed to play ("inputstream.adaptive ... Permanent
+  failure during instance creation") after earlier ones had been queued.
+  The YouTube TV window leaves what it played in Kodi's video playlist; an
+  item played again from there carries stale stream properties, and AF3's
+  menu shows Prev / Play / Next for it. When the YouTube tab closes and
+  nothing plays, AB Tools now removes the YouTube items from the video
+  playlist (other items stay). New: resources/lib/yt_playlist.py.
+
 v5.0.8  (2026-12-11)
 - Moonrise Player: ported again from Moonrise 2.50.0 (37e44bf); your AB
   Tools changes kept (port.py).

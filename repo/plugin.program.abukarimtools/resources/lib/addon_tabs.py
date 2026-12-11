@@ -857,6 +857,11 @@ def _run(monitor):
                 back = _back_target(prev)
                 _log('%s closed - back to %s' % (_app(app)['addon'], back))
                 xbmc.executebuiltin('ReplaceWindow(%s)' % back)
+                if _app(app)['addon'] == 'plugin.video.youtube':
+                    # 5.0.9: stale YouTube items in the video playlist fail in
+                    # inputstream.adaptive when played again
+                    from resources.lib import yt_playlist
+                    yt_playlist.clear()
                 state = 'done'
             elif cur != target and not _is_open(app, cur) and _is_tabwin(cur):
                 state = 'idle'          # left some other way (Home key ...)
