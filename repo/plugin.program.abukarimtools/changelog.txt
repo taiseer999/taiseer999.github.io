@@ -2,6 +2,13 @@ v5.1.3  (2026-12-12)
 - NEW: ABUKARIM TOOLS in Kodi's Settings > Customisation (Arctic Fuse 3,
   Piers and Omega), beside CoreELEC, with its own "AB" icon - opens the
   AB Tools page.
+- FIX: Kodi X-Ray's person page in TMDb Helper ("films and shows with
+  this actor") failed to open - X-Ray passes the actor's English name and
+  TMDb Helper looks people up in the Kodi language (Arabic), where TMDb
+  names them in Arabic, so the exact name never matched. TMDb Helper 6
+  (query/database/tmdb_id.py) now looks people up in English, retries a
+  lookup that failed before, and takes the first hit when no name matches
+  exactly.
 
 v5.1.2  (2026-12-12)
 - NEW: Player > Kodi X-Ray - who is on screen. One entry does the whole

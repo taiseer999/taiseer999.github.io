@@ -1011,6 +1011,16 @@ PATCHES = [
         'already_patched_check': '# -- TMDbHelper Trakt QR Auth patch v7 (by ABUKARIM TOOLS) --',
         'description': 'TMDbHelper 7 api.py - Trakt QR auth dialog',
     },
+    # 5.1.3: TMDbHelper - a person looked up by an English name (Kodi X-Ray)
+    {
+        'addon_id': 'plugin.video.themoviedb.helper',
+        'rel_path': os.path.join('resources', 'tmdbhelper', 'lib', 'query', 'database', 'tmdb_id.py'),
+        'not_found_ok': True,
+        'old': 'class TableNameID(TableSearchID):\n    def __init__(self, tmdb_type, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n        self.tmdb_type = tmdb_type\n',
+        'new': 'class TableNameID(TableSearchID):\n    def __init__(self, tmdb_type, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n        self.tmdb_type = tmdb_type\n\n    # -- ABUKARIM: person lookup by name (by ABUKARIM TOOLS) --\n    # TMDb names people in the user\'s language (ar-SA: Arabic), so an English\n    # name - Kodi X-Ray\'s person page, library cast - never matched exactly and\n    # ?info=stars_in_both&tmdb_type=person&query=... failed (kodi.log\n    # 2026-12-12 18:59, "Kim Hye-soo"). People are searched in English (own\n    # cooldown key, so an old failed lookup is retried), first hit as fallback.\n    @property\n    def func_kwgs(self):\n        kwgs = super().func_kwgs\n        if self.tmdb_type == \'person\':\n            kwgs[\'language\'] = \'en-US\'\n        return kwgs\n\n    @property\n    def cooldown_keys(self):\n        keys = super().cooldown_keys\n        return (*keys, \'abk-en\') if self.tmdb_type == \'person\' else keys\n\n    @cached_property\n    def func_data_id_generator_results(self):\n        if not self.func_data_results:\n            return\n        found = next(self.func_data_id_generator, None)\n        if found or self.tmdb_type != \'person\':\n            return found\n        return self.func_data_results[0]\n',
+        'already_patched_check': '# -- ABUKARIM: person lookup by name (by ABUKARIM TOOLS) --',
+        'description': 'TMDbHelper tmdb_id.py - person by English name (Kodi X-Ray person page)',
+    },
     {
         'addon_id': 'plugin.video.themoviedb.helper',
         'rel_path': os.path.join('resources', 'tmdbhelper', 'lib', 'api', 'mdblist', 'api.py'),
