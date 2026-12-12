@@ -68,6 +68,7 @@ ID ranges:
   32660-32663  Picture view (4.12.174)
   32664-32671  Look: after an Arctic Fuse 3 update (5.0.4-5.0.5)
   32672        View: Skin settings style (5.1.0)
+  32673        Look: kept after an Arctic Fuse 3 update (5.1.1)
 """
 
 STRINGS = {
@@ -1454,4 +1455,5 @@ STRINGS = {
     32670: ('Arctic Fuse 3 was updated to %s, which removed: %s.[CR]Apply it again now?', 'حُدِّث Arctic Fuse 3 إلى الإصدار %s، فأُزيل منه: %s.[CR]هل تريد إعادة تطبيقه الآن؟'),
     32671: ('Black and white section icons', 'أيقونات الأقسام بالأبيض والأسود'),
     32672: ('Skin settings style', 'نمط إعدادات المظهر'),
+    32673: ('%s is still applied after Arctic Fuse 3 %s', 'ما زال %s مطبَّقًا بعد تحديث Arctic Fuse 3 إلى %s'),
 }

@@ -4580,3 +4580,7 @@ msgstr "أيقونات الأقسام بالأبيض والأسود"
 msgctxt "#32672"
 msgid "Skin settings style"
 msgstr "نمط إعدادات المظهر"
+
+msgctxt "#32673"
+msgid "%s is still applied after Arctic Fuse 3 %s"
+msgstr "ما زال %s مطبَّقًا بعد تحديث Arctic Fuse 3 إلى %s"

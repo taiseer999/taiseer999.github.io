@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.1.1",
+   "en": [
+    "After an Arctic Fuse 3 update that kept New Look intact, AB Tools now tells you so with a short notice. You still get the question when the update removed something."
+   ],
+   "ar": [
+    "بعد تحديث Arctic Fuse 3 الذي يُبقي «المظهر الجديد» سليمًا، صار AB Tools يُعلمك بذلك بإشعار قصير، ويبقى السؤال قائمًا إذا أزال التحديث شيئًا."
+   ]
+  },
+  {
    "v": "5.1.0",
    "en": [
     "On Arctic Fuse 3, AB Tools now looks and works like the skin's own settings: sections on the left, cards on the right, and each group opens as a dialog. You can switch views from View."

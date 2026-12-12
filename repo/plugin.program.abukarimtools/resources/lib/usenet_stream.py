@@ -1244,7 +1244,6 @@ class Server(object):
 
 
 _server = [None]
-_stopping = [False]      # 5.1.1: set by stop() - no restart after it
 
 
 # ── 4.11.6: the server runs as its OWN Python process when the box has a
@@ -1289,7 +1288,7 @@ class _External(object):
     def stop(self):
         try:
             self.proc.terminate()
-            self.proc.wait(2)
+            self.proc.wait(5)
         except Exception:
             try:
                 self.proc.kill()
@@ -1323,14 +1322,9 @@ def _start_external():
                 xbmc.log('[AbukarimTools Usenet] server: %s' % line, xbmc.LOGWARNING)
         code = proc.wait()
         if _server[0] is not None and getattr(_server[0], 'proc', None) is proc:
+            _log('NZB server process ended (%s) - restarting it inside Kodi' % code, xbmc.LOGWARNING)
             _server[0] = None
             _home().clearProperty(PORT_PROP)
-            # 5.1.1: see disc_stream - systemd ends this process first on
-            # shutdown; an in-Kodi restart then held the service past 5 s.
-            if _stopping[0] or xbmc.Monitor().abortRequested():
-                _log('NZB server process ended (%s) - Kodi is stopping, not restarted' % code)
-                return
-            _log('NZB server process ended (%s) - restarting it inside Kodi' % code, xbmc.LOGWARNING)
             _start_inside()
 
     threading.Thread(target=reader, name='abk-nzb-proc', daemon=True).start()
@@ -1351,8 +1345,6 @@ def _start_external():
 
 
 def _start_inside():
-    if _stopping[0]:
-        return 0
     s = Server()
     number = s.start()
     _server[0] = s
@@ -1365,7 +1357,6 @@ def start(monitor=None):
     """service.py: the NZB server for the rest of the session."""
     if _server[0] is not None:
         return True
-    _stopping[0] = False
     _clean_nzbs()
     try:
         number = _start_external()
@@ -1383,7 +1374,6 @@ def start(monitor=None):
 
 
 def stop():
-    _stopping[0] = True
     s = _server[0]
     _server[0] = None
     _home().clearProperty(PORT_PROP)

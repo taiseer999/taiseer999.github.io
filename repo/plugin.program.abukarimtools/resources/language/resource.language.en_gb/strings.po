@@ -4580,3 +4580,7 @@ msgstr ""
 msgctxt "#32672"
 msgid "Skin settings style"
 msgstr ""
+
+msgctxt "#32673"
+msgid "%s is still applied after Arctic Fuse 3 %s"
+msgstr ""

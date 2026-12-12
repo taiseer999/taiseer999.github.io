@@ -66,7 +66,6 @@ _MAIN_TITLE = 2                               # Kodi disc.playback: Play main mo
 
 _lock = threading.Lock()
 _server = [None]
-_stopping = [False]      # 5.1.1: set by stop_server() - no restart after it
 
 
 
@@ -425,7 +424,7 @@ class _External(object):
     def stop(self):
         try:
             self.proc.terminate()
-            self.proc.wait(2)
+            self.proc.wait(5)
         except Exception:
             try:
                 self.proc.kill()
@@ -471,18 +470,10 @@ def _start_external():
                 _log('server: %s' % line, xbmc.LOGWARNING)
         code = proc.wait()
         if _server[0] is not None and getattr(_server[0], 'proc', None) is proc:
+            _log('disc server process ended (%s) - restarting it inside Kodi' % code, xbmc.LOGWARNING)
             _server[0] = None
             _home().clearProperty(PORT_PROP)
-            # 5.1.1: on shutdown systemd sends SIGTERM to the whole kodi
-            # cgroup, so this process ends (0) before Kodi stops the service.
-            # Restarting it inside Kodi then left a serve_forever thread that
-            # held the service past Kodi's 5 s limit ("script didn't stop in
-            # 5 seconds - let's kill it", kodi.log 2026-12-12 10:46:44-49).
-            if _stopping[0] or xbmc.Monitor().abortRequested():
-                _log('disc server process ended (%s) - Kodi is stopping, not restarted' % code)
-                return
-            _log('disc server process ended (%s) - restarting it inside Kodi' % code, xbmc.LOGWARNING)
-            _start_inside('process ended')
+            _start_inside()
 
     threading.Thread(target=reader, name='abk-disc-proc', daemon=True).start()
     for _ in range(100):
@@ -501,15 +492,13 @@ def _start_external():
     return first['port']
 
 
-def _start_inside(why='no python3 found'):
-    if _stopping[0]:
-        return 0
+def _start_inside():
     from resources.lib import disc_server
     srv = disc_server.make_server(_data_file(), lambda msg, level=xbmc.LOGINFO: _log(msg, level))
     threading.Thread(target=srv.serve_forever, name='abk-disc-server', daemon=True).start()
     _server[0] = _Inside(srv)
     _home().setProperty(PORT_PROP, str(srv.server_address[1]))
-    _log('disc server on %s:%d (inside Kodi - %s)' % (HOST, srv.server_address[1], why))
+    _log('disc server on %s:%d (inside Kodi - no python3 found)' % (HOST, srv.server_address[1]))
     return srv.server_address[1]
 
 
@@ -518,8 +507,6 @@ def start_server():
         return True
     try:
         number = _start_external() or _start_inside()
-        if not number:
-            return False
         _home().setProperty(PORT_PROP, str(number))
         return True
     except Exception as e:
@@ -528,7 +515,6 @@ def start_server():
 
 
 def stop_server():
-    _stopping[0] = True
     srv = _server[0]
     _server[0] = None
     _home().clearProperty(PORT_PROP)
@@ -847,14 +833,7 @@ _players = []
 
 def start(monitor=None):
     """service.py: the disc server and the rescue, for the rest of the session."""
-    _stopping[0] = False
     start_server()
     if not _players:
         _players.append(_Rescue())
     _log('disc streams ready (rescue %s)' % ('on' if enabled() else 'off until the toggle is on'))
-
-
-def stop():
-    """service.py, on Kodi's abort: end the server; nothing restarts it."""
-    stop_server()
-    del _players[:]

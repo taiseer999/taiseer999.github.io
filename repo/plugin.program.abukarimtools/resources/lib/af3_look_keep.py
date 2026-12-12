@@ -178,6 +178,20 @@ def _todo():
         return []
 
 
+def _kept():
+    """Name of the look this AF3 copy still has whole after an update, or ''."""
+    try:
+        from resources.lib import af3_newlook
+        if af3_newlook.is_applied():
+            return T(32494)
+        if xbmc.getSkinDir() == AF3_ID and \
+                xbmc.getInfoLabel('Skin.String(NodeIcons.Mode)') == 'mono':
+            return T(32671)
+    except Exception:
+        pass
+    return ''
+
+
 def _names(todo):
     return T(32494) if todo == ['newlook'] else T(32671)
 
@@ -243,6 +257,16 @@ def check():
         todo = _todo() if mode != 'off' else []
         if not todo:
             _save(af3_stamp=stamp)
+            # 5.1.1: an update that left the look whole was silent, which read
+            # as "the question no longer shows" (the AF3 zip already carries
+            # New Look's icons). Say so once per update.
+            if last and mode != 'off':
+                kept = _kept()
+                if kept:
+                    _log('Arctic Fuse 3 %s (%s): %s still applied, nothing to put back'
+                         % (ver, 'reinstalled' if last.split('|', 1)[0] == ver else 'updated', kept))
+                    xbmcgui.Dialog().notification('Arctic Fuse 3', T(32673) % (kept, ver),
+                                                  xbmcgui.NOTIFICATION_INFO, 5000)
             return False
         if _busy(mode):
             return None
