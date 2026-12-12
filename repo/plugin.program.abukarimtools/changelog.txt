@@ -1,3 +1,24 @@
+v5.1.2  (2026-12-12)
+- NEW: Player > Kodi X-Ray - who is on screen. One entry does the whole
+  set-up as it was done by hand on the AM9: the Kodi X-Ray repository
+  (repository.kodi-xray, from the repository.taiseer mirror), Kodi X-Ray
+  itself (script.kodi.xray) from it, enabled; the face engine on this box
+  with its automatic updates; the add-on's own "Download face engine"
+  (its progress dialog); the X-Ray button - the current one (the add-on
+  maps F4 and the remote's blue button on first start) can be kept, or the
+  add-on's own chooser picks another; then a restart after a yes. A step
+  already done is skipped, so it also finishes a half-done set-up. The
+  entry shows the installed version and face engine. 64-bit devices only
+  (CoreELEC Amlogic-no, LibreELEC 12+, PCs): the engine has no 32-bit ARM
+  build.
+- NEW: Subtitle look (every player: Arctic Fuse 3, Lucent, Moonrise) has
+  Background again - None / Shadow / Box / Square box, as in Kodi's own
+  subtitle settings - with the box colour and opacity under it while a
+  box is chosen. The playing line previews each change.
+- CHANGE: the Disc Menu button of the Arctic Fuse 3 player shows the
+  Blu-ray mark, with and without the Lucent look (was a compact disc /
+  disc-with-list icon).
+
 v5.1.1  (2026-12-12)
 - FIX: after an Arctic Fuse 3 update nothing showed when the update had left
   New Look (or the black and white section icons) whole - the Piers AF3 zips

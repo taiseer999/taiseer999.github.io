@@ -48,6 +48,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'af3_hubside',
                 # 5.0.5: Look - after an Arctic Fuse 3 update (picker)
                 'af3_lookkeep',
+                # 5.1.2: Player - Kodi X-Ray set-up (dialogs only)
+                'xray_setup',
                 # 4.7.36: AF3 Disc Menu for ISO Streams (on/off switch)
                 'af3_discmenu',
                 # 4.10.9: AF3 Default OSD (on/off switch)
@@ -609,6 +611,11 @@ def router():
         from resources.lib import glass_look
         glass_look.toggle()
         xbmc.executebuiltin('Container.Refresh')
+
+    elif mode == 'xray_setup':                # 5.1.2
+        _end_directory()
+        from resources.lib import xray_setup
+        xray_setup.run()
 
     elif mode == 'af3_newlook':               # 4.12.121
         _end_directory()

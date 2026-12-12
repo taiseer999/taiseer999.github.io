@@ -2,6 +2,19 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.1.2",
+   "en": [
+    "New in Player: Kodi X-Ray. Press one button while a video plays to see who is on screen. AB Tools installs and sets up everything for you: the repository, the add-on, the face engine and its button, then offers a restart.",
+    "Subtitle look, in every player, has Background again: none, shadow, box or square box, with the box colour and opacity.",
+    "The Disc Menu button in the player now shows the Blu-ray icon."
+   ],
+   "ar": [
+    "جديد في المشغّل: Kodi X-Ray. اضغط زرًّا واحدًا أثناء تشغيل الفيديو لترى مَن في المشهد. يثبّت AB Tools كل شيء ويُعِدّه لك: المستودع، والإضافة، ومحرك الوجوه وزرّه، ثم يعرض إعادة التشغيل.",
+    "عاد خيار الخلفية إلى مظهر الترجمة في كل المشغّلات: بلا خلفية، أو ظل، أو صندوق، أو صندوق مربع، مع لون الصندوق وعتامته.",
+    "صار زر قائمة القرص في المشغّل يعرض أيقونة Blu-ray."
+   ]
+  },
+  {
    "v": "5.1.1",
    "en": [
     "After an Arctic Fuse 3 update that kept New Look intact, AB Tools now tells you so with a short notice. You still get the question when the update removed something."

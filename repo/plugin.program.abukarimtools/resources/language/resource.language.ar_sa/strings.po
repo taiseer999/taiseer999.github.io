@@ -4584,3 +4584,51 @@ msgstr "نمط إعدادات المظهر"
 msgctxt "#32673"
 msgid "%s is still applied after Arctic Fuse 3 %s"
 msgstr "ما زال %s مطبَّقًا بعد تحديث Arctic Fuse 3 إلى %s"
+
+msgctxt "#32674"
+msgid "Kodi X-Ray"
+msgstr "Kodi X-Ray"
+
+msgctxt "#32675"
+msgid "Who is on screen: press one button while a video plays to see the actors in the frame. Installs Kodi X-Ray from repository.taiseer and sets it up - the repository, the add-on, the face engine on this box and its button - then offers a restart. A step already done is skipped."
+msgstr "مَن في المشهد: اضغط زرًّا واحدًا أثناء تشغيل الفيديو لترى الممثلين الظاهرين في اللقطة. يثبّت Kodi X-Ray من repository.taiseer ويُعِدّه: المستودع، والإضافة، ومحرك التعرّف على الوجوه على هذا الجهاز، وزرّه، ثم يعرض إعادة التشغيل. تُتخطّى كل خطوة منجزة من قبل."
+
+msgctxt "#32676"
+msgid "Kodi X-Ray recognises faces on a 64-bit device (CoreELEC Amlogic-no, LibreELEC 12 or newer, or a PC). There is no face engine for this device."
+msgstr "يتعرّف Kodi X-Ray على الوجوه في الأجهزة ذات 64 بت (CoreELEC Amlogic-no، أو LibreELEC 12 فما بعده، أو الحاسوب). لا يوجد محرك وجوه لهذا الجهاز."
+
+msgctxt "#32677"
+msgid "Installing the Kodi X-Ray repository…"
+msgstr "جارٍ تثبيت مستودع Kodi X-Ray…"
+
+msgctxt "#32678"
+msgid "Installing Kodi X-Ray…"
+msgstr "جارٍ تثبيت Kodi X-Ray…"
+
+msgctxt "#32680"
+msgid "%s could not be installed. Check the connection and try again."
+msgstr "تعذّر تثبيت %s. تحقّق من الاتصال وأعد المحاولة."
+
+msgctxt "#32681"
+msgid "The face engine is not installed yet. Open Kodi X-Ray from Add-ons to download it."
+msgstr "لم يُثبَّت محرك الوجوه بعد. افتح Kodi X-Ray من الإضافات لتنزيله."
+
+msgctxt "#32682"
+msgid "X-Ray button: %s"
+msgstr "زر X-Ray: %s"
+
+msgctxt "#32683"
+msgid "Keep %s"
+msgstr "إبقاء %s"
+
+msgctxt "#32684"
+msgid "Choose another button"
+msgstr "اختيار زر آخر"
+
+msgctxt "#32685"
+msgid "Kodi X-Ray is ready. Restart the box now so it starts with its face engine and button?"
+msgstr "أصبح Kodi X-Ray جاهزًا. هل يُعاد تشغيل الجهاز الآن ليبدأ بمحرك الوجوه وزرّه؟"
+
+msgctxt "#32687"
+msgid "Not installed"
+msgstr "غير مثبّت"

@@ -173,9 +173,11 @@ ROWS = (
 # 4.12.57: the panel keeps Show, Delay, Auto sync, Height, Font, Size, Colour
 # and Position; these rows (and Shade and Kodi's own dialog) are no longer shown.
 # ROWS stays whole - presets and the setting reads still use every key.
+# 5.1.2: Background (None / Shadow / Box / Square box) is back, with the box
+# colour and opacity under it while a box is chosen - every player opens this
+# panel (AF3, Lucent and Moonrise OSDs)
 _HIDDEN = frozenset((
     'subtitles.style', 'subtitles.opacity', 'subtitles.bordersize', 'subtitles.bordercolorpick',
-    'subtitles.backgroundtype', 'subtitles.bgcolorpick', 'subtitles.bgopacity',
     'subtitles.shadowcolor', 'subtitles.shadowopacity', 'subtitles.shadowsize',
     'subtitles.blur', 'subtitles.linespacing',
 ))

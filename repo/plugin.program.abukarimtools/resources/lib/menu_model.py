@@ -82,7 +82,8 @@ GROUPS = {
                                    ('mr_logo', 32642),
                                    ('af3_discmenu', 32479),                      # Arctic Fuse 3 + Lucent
                                    ('af3_flagstyle', 32477), ('af3_osdpanel', 32482),
-                                   ('seek_preview', 30024)]),                    # every player
+                                   ('seek_preview', 30024),                      # every player
+                                   ('xray_setup', 32674)]),                      # 5.1.2: Kodi X-Ray
     # 4.12.113: the home-screen setups (widgets layout, my lists, streaming
     # services) moved here from Setup & Install, beside the tabs
     'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('af3_hubside', 32621),   # 4.12.168
@@ -147,6 +148,7 @@ ICON_FILES = {
     'af3_osdpanel': 'resources/icons/af3_lucentplayer.png',
     'af3_flagstyle':  'resources/icons/af3_flagstyle.png',
     'seek_preview':   'resources/icons/seek_preview.png',
+    'xray_setup':     'resources/icons/xray_setup.png',     # 5.1.2
     'search_folders': 'resources/icons/sources.png',
     'search_autonext': 'resources/icons/sources.png',
     'search_usenet':  'resources/icons/sources.png',
@@ -215,6 +217,7 @@ DESC = {
     'af3_hubcodecs': 32655,
     'af3_hubside': 32620,
     'af3_lookkeep': 32665,                  # 5.0.5
+    'xray_setup': 32675,                    # 5.1.2
 }
 
 # 4.12.165: which players an entry of the Player page acts on - a line put
@@ -223,6 +226,7 @@ SCOPE = {
     'af3_defaultosd': 32647, 'af3_discmenu': 32648,
     'mr_colours': 32649, 'mr_ratings': 32649, 'mr_logo': 32649,
     'af3_flagstyle': 32651, 'af3_osdpanel': 32648, 'seek_preview': 32650,
+    'xray_setup': 32650,
 }
 
 # entries shown only with these player styles (af3_playerstyle.current())
@@ -343,6 +347,9 @@ def mode_label2(mode):
         if mode == 'af3_hubside':                   # 4.12.168
             from resources.lib import af3_hubside
             return af3_hubside.mode_label()
+        if mode == 'xray_setup':                    # 5.1.2
+            from resources.lib import xray_setup
+            return xray_setup.mode_label()
         if mode == 'af3_lookkeep':                  # 5.0.5
             from resources.lib import af3_look_keep
             return af3_look_keep.mode_label()

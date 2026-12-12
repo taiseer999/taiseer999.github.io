@@ -69,6 +69,7 @@ ID ranges:
   32664-32671  Look: after an Arctic Fuse 3 update (5.0.4-5.0.5)
   32672        View: Skin settings style (5.1.0)
   32673        Look: kept after an Arctic Fuse 3 update (5.1.1)
+  32674-32687  Player: Kodi X-Ray set-up (5.1.2)
 """
 
 STRINGS = {
@@ -1456,4 +1457,16 @@ STRINGS = {
     32671: ('Black and white section icons', 'أيقونات الأقسام بالأبيض والأسود'),
     32672: ('Skin settings style', 'نمط إعدادات المظهر'),
     32673: ('%s is still applied after Arctic Fuse 3 %s', 'ما زال %s مطبَّقًا بعد تحديث Arctic Fuse 3 إلى %s'),
+    32674: ('Kodi X-Ray', 'Kodi X-Ray'),
+    32675: ('Who is on screen: press one button while a video plays to see the actors in the frame. Installs Kodi X-Ray from repository.taiseer and sets it up - the repository, the add-on, the face engine on this box and its button - then offers a restart. A step already done is skipped.', 'مَن في المشهد: اضغط زرًّا واحدًا أثناء تشغيل الفيديو لترى الممثلين الظاهرين في اللقطة. يثبّت Kodi X-Ray من repository.taiseer ويُعِدّه: المستودع، والإضافة، ومحرك التعرّف على الوجوه على هذا الجهاز، وزرّه، ثم يعرض إعادة التشغيل. تُتخطّى كل خطوة منجزة من قبل.'),
+    32676: ('Kodi X-Ray recognises faces on a 64-bit device (CoreELEC Amlogic-no, LibreELEC 12 or newer, or a PC). There is no face engine for this device.', 'يتعرّف Kodi X-Ray على الوجوه في الأجهزة ذات 64 بت (CoreELEC Amlogic-no، أو LibreELEC 12 فما بعده، أو الحاسوب). لا يوجد محرك وجوه لهذا الجهاز.'),
+    32677: ('Installing the Kodi X-Ray repository…', 'جارٍ تثبيت مستودع Kodi X-Ray…'),
+    32678: ('Installing Kodi X-Ray…', 'جارٍ تثبيت Kodi X-Ray…'),
+    32680: ('%s could not be installed. Check the connection and try again.', 'تعذّر تثبيت %s. تحقّق من الاتصال وأعد المحاولة.'),
+    32681: ('The face engine is not installed yet. Open Kodi X-Ray from Add-ons to download it.', 'لم يُثبَّت محرك الوجوه بعد. افتح Kodi X-Ray من الإضافات لتنزيله.'),
+    32682: ('X-Ray button: %s', 'زر X-Ray: %s'),
+    32683: ('Keep %s', 'إبقاء %s'),
+    32684: ('Choose another button', 'اختيار زر آخر'),
+    32685: ('Kodi X-Ray is ready. Restart the box now so it starts with its face engine and button?', 'أصبح Kodi X-Ray جاهزًا. هل يُعاد تشغيل الجهاز الآن ليبدأ بمحرك الوجوه وزرّه؟'),
+    32687: ('Not installed', 'غير مثبّت'),
 }

@@ -3849,6 +3849,20 @@ PATCHES = [
         'fallback_repl': '\\g<1>' + _AF3_DISCMENU_ICONVARS,
         'description': 'AF3 Disc Menu - icon variables (Includes_Images.xml)',
     },
+    # 5.1.2: the Disc Menu button shows the Blu-ray mark (media/abk_lucent/
+    # icons/discmenu.png) with every look, not AF3's compact disc without Lucent
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Images.xml'),
+        'not_found_ok': True,
+        'old': ('    <variable name="ABK_LucentIcon_discmenu">\n'
+                '        <value condition="Skin.HasSetting(abk.lucent)">abk_lucent/icons/discmenu.png</value>\n'
+                '        <value>special://skin/extras/icons/compact-disc.png</value>\n'),
+        'new': ('    <variable name="ABK_LucentIcon_discmenu">\n'
+                '        <value>abk_lucent/icons/discmenu.png</value>  <!-- ABK 5.1.2: Blu-ray icon -->\n'),
+        'already_patched_check': '<!-- ABK 5.1.2: Blu-ray icon -->',
+        'description': 'AF3 Disc Menu - Blu-ray icon with every look (Includes_Images.xml)',
+    },
     # 4.7.37: drop the 4.7.36 buttons (AF3 icons only, no Lucent focus);
     # the v2 block below goes in at the same place.
     {
