@@ -3863,6 +3863,29 @@ PATCHES = [
         'already_patched_check': '<!-- ABK 5.1.2: Blu-ray icon -->',
         'description': 'AF3 Disc Menu - Blu-ray icon with every look (Includes_Images.xml)',
     },
+    # 5.1.3: AB Tools in Kodi Settings > Customisation (Settings.xml, list
+    # 8300), next to CoreELEC - opens the AB Tools page (or its list view)
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Settings.xml'),
+        'not_found_ok': True,
+        'old': ('                                        <onclick>RunAddon(service.coreelec.settings)</onclick>\n'
+                '                                        <visible>System.AddonIsEnabled(service.coreelec.settings)</visible>\n'
+                '                                    </item>\n'),
+        'new': ('                                        <onclick>RunAddon(service.coreelec.settings)</onclick>\n'
+                '                                        <visible>System.AddonIsEnabled(service.coreelec.settings)</visible>\n'
+                '                                    </item>\n'
+                '                                    <!-- ABUKARIM: AB Tools in Customisation -->\n'
+                '                                    <item>\n'
+                '                                        <label>ABUKARIM TOOLS</label>\n'
+                '                                        <label2>plugin.program.abukarimtools</label2>\n'
+                '                                        <icon>special://skin/extras/icons/abk/abtools.png</icon>\n'
+                '                                        <onclick>RunAddon(plugin.program.abukarimtools)</onclick>\n'
+                '                                        <visible>System.AddonIsEnabled(plugin.program.abukarimtools)</visible>\n'
+                '                                    </item>\n'),
+        'already_patched_check': '<!-- ABUKARIM: AB Tools in Customisation -->',
+        'description': 'AF3 Settings > Customisation - AB Tools entry (Settings.xml)',
+    },
     # 4.7.37: drop the 4.7.36 buttons (AF3 icons only, no Lucent focus);
     # the v2 block below goes in at the same place.
     {

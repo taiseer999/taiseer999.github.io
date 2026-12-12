@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.1.3",
+   "en": [
+    "AB Tools now has its own entry in Kodi Settings > Customisation, beside CoreELEC."
+   ],
+   "ar": [
+    "صار لـ AB Tools بندٌ خاص في إعدادات Kodi ضمن «التخصيص»، بجانب CoreELEC."
+   ]
+  },
+  {
    "v": "5.1.2",
    "en": [
     "New in Player: Kodi X-Ray. Press one button while a video plays to see who is on screen. AB Tools installs and sets up everything for you: the repository, the add-on, the face engine and its button, then offers a restart.",
