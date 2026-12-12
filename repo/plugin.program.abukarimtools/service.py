@@ -1669,10 +1669,25 @@ def main():
              % traceback.format_exc(), xbmc.LOGERROR)
 
 
+def _stop_servers():
+    # 5.1.1: end the 127.0.0.1 disc and NZB servers ourselves on abort, so
+    # their supervisors know Kodi is stopping and do not start an in-Kodi
+    # copy that keeps this interpreter alive past Kodi's 5 s limit.
+    for name, fn in (('disc_stream', 'stop'), ('usenet_stream', 'stop')):
+        try:
+            mod = sys.modules.get('resources.lib.' + name)
+            if mod is not None:
+                getattr(mod, fn)()
+        except Exception:
+            _log('%s stop failed (ignored):\n%s' % (name, traceback.format_exc()),
+                 xbmc.LOGWARNING)
+
+
 if __name__ == '__main__':
     try:
         main()
     finally:
+        _stop_servers()
         # 4.12.122: name the threads that still hold the interpreter open.
         # kodi.log 2026-12-02 13:41 (Shield, 4.12.94 -> 4.12.116): "script
         # didn't stop in 5 seconds - let's kill it" after the watchdog had

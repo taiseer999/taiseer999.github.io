@@ -1,3 +1,13 @@
+v5.1.1  (2026-12-12)
+- FIX: Kodi killed the AB Tools service on every shutdown ("script didn't
+  stop in 5 seconds - let's kill it"). On CoreELEC, systemd ends the whole
+  Kodi process group at once, so the disc server process ended before Kodi
+  stopped the service, and its supervisor started a new copy inside Kodi
+  that kept the service alive. The disc and NZB servers are now stopped by
+  the service itself when Kodi stops, and neither is restarted while Kodi
+  is stopping. The log line after a restart now gives the real reason
+  instead of "no python3 found".
+
 v5.1.0  (2026-12-11)
 - NEW: on Arctic Fuse 3 the AB Tools page opens in AF3's own skin-settings
   layout (the default there; View > "Skin settings style"): the sections on
