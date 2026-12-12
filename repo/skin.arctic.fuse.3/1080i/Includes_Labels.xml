@@ -27,6 +27,7 @@
         <value condition="Control.IsVisible(552)">$INFO[Container(562).NumItems,, $LOCALIZE[31022]]</value>
         <value condition="Control.IsVisible(553)">$INFO[Container(563).NumItems,, $LOCALIZE[31022]]</value>
         <value condition="Control.IsVisible(554)">$INFO[Container(564).NumItems,, $LOCALIZE[31022]]</value>
+        <value condition="Control.IsVisible(555)">$INFO[Container(565).NumItems,, $LOCALIZE[31022]]</value>
         <value condition="Control.IsVisible(556)">$INFO[Container(566).NumItems,, $LOCALIZE[31022]]</value>
         <value>$INFO[Container.NumItems,, $LOCALIZE[31022]]</value>
     </variable>
@@ -42,6 +43,13 @@
         <value condition="Control.IsVisible(527)">$LOCALIZE[31135]$INFO[Container(537).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(537).NumPages]</value>
         <value condition="Control.IsVisible(528)">$LOCALIZE[31135]$INFO[Container(538).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(538).NumPages]</value>
         <value condition="Control.IsVisible(529)">$LOCALIZE[31135]$INFO[Container(539).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(539).NumPages]</value>
+        <value condition="Control.IsVisible(550)">$LOCALIZE[31135]$INFO[Container(560).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(560).NumPages]</value>
+        <value condition="Control.IsVisible(551)">$LOCALIZE[31135]$INFO[Container(561).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(561).NumPages]</value>
+        <value condition="Control.IsVisible(552)">$LOCALIZE[31135]$INFO[Container(562).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(562).NumPages]</value>
+        <value condition="Control.IsVisible(553)">$LOCALIZE[31135]$INFO[Container(563).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(563).NumPages]</value>
+        <value condition="Control.IsVisible(554)">$LOCALIZE[31135]$INFO[Container(564).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(564).NumPages]</value>
+        <value condition="Control.IsVisible(555)">$LOCALIZE[31135]$INFO[Container(565).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(565).NumPages]</value>
+        <value condition="Control.IsVisible(556)">$LOCALIZE[31135]$INFO[Container(566).CurrentPage, , $LOCALIZE[20163] ]$INFO[Container(566).NumPages]</value>
         <value>$LOCALIZE[31135]$INFO[Container.CurrentPage, , $LOCALIZE[20163] ]$INFO[Container.NumPages]</value>
     </variable>
 
@@ -76,10 +84,22 @@
         <value>$LOCALIZE[202]</value>
     </variable>
 
+    <variable name="Label_Setting_Plotline_PVR">
+        <value condition="Skin.String(Plotline.PVR,Genre)">$LOCALIZE[515]</value>
+        <value condition="Skin.String(Plotline.PVR,None)">$LOCALIZE[16018]</value>
+        <value>$LOCALIZE[19029]</value>
+    </variable>
+
     <variable name="Label_Setting_InfoTags_Style">
         <value condition="Skin.String(InfoTags.Style,Pill)">$LOCALIZE[31882]</value>
         <value condition="Skin.String(InfoTags.Style,Text)">$LOCALIZE[31329]</value>
         <value>$LOCALIZE[31942]</value>
+    </variable>
+
+    <variable name="Label_Setting_InfoTags_DurationStyle">
+        <value condition="Skin.String(InfoTags.DurationStyle,Minutes)">$LOCALIZE[180][CR]MM $LOCALIZE[31073]</value>
+        <value condition="Skin.String(InfoTags.DurationStyle,Clock)">$LOCALIZE[180][CR]HH:MM</value>
+        <value>$LOCALIZE[180][CR]H $LOCALIZE[31074] MM $LOCALIZE[31073]</value>
     </variable>
 
     <variable name="Label_Setting_Hub_LiveTV_Search">
@@ -134,6 +154,10 @@
         <value condition="Skin.String(Generic.Style,fan)">$LOCALIZE[31901]</value>
         <value condition="Skin.String(Generic.Style,reveal)">$LOCALIZE[31902]</value>
         <value condition="Skin.String(Generic.Style,wallpaper)">$LOCALIZE[31903]</value>
+        <value condition="Skin.String(Generic.Style,divided)">$LOCALIZE[31970]</value>
+        <value condition="Skin.String(Generic.Style,echo)">$LOCALIZE[31971]</value>
+        <value condition="Skin.String(Generic.Style,plinth)">$LOCALIZE[31972]</value>
+        <value condition="Skin.String(Generic.Style,plain)">$LOCALIZE[31973]</value>
         <value>$LOCALIZE[31891]</value>
     </variable>
 
@@ -188,29 +212,59 @@
 
     <!-- Viewtype selector: rows and walls describe their layout then their tiles, lists describe themselves -->
     <variable name="Label_Viewtype_Description">
-        <value condition="Integer.IsGreaterOrEqual(Container(3).ListItem.Icon,500) + Integer.IsLessOrEqual(Container(3).ListItem.Icon,506)">$LOCALIZE[31908] $VAR[Label_Viewtype_Tiles]</value>
-        <value condition="Integer.IsGreaterOrEqual(Container(3).ListItem.Icon,510) + Integer.IsLessOrEqual(Container(3).ListItem.Icon,516)">$LOCALIZE[31909] $VAR[Label_Viewtype_Tiles]</value>
-        <value condition="Integer.IsGreaterOrEqual(Container(3).ListItem.Icon,520) + Integer.IsLessOrEqual(Container(3).ListItem.Icon,526)">$LOCALIZE[31910] $VAR[Label_Viewtype_Tiles]</value>
-        <value condition="Integer.IsGreaterOrEqual(Container(3).ListItem.Icon,550) + Integer.IsLessOrEqual(Container(3).ListItem.Icon,556)">$LOCALIZE[31911] $VAR[Label_Viewtype_Tiles]</value>
-        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,580)">$LOCALIZE[31919]</value>
-        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,581)">$LOCALIZE[31920]</value>
-        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,582)">$LOCALIZE[31921]</value>
-        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,583)">$LOCALIZE[31922]</value>
-        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,584)">$LOCALIZE[31923]</value>
-        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,585)">$LOCALIZE[31924]</value>
-        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,527)">$LOCALIZE[31925]</value>
-        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,528)">$LOCALIZE[31926]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,515)">$LOCALIZE[31909][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,555)">$LOCALIZE[31911][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(6).ListItem.Icon,500) + Integer.IsLessOrEqual(Container(6).ListItem.Icon,506)">$LOCALIZE[31908][CR]$VAR[Label_Viewtype_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(6).ListItem.Icon,510) + Integer.IsLessOrEqual(Container(6).ListItem.Icon,516)">$LOCALIZE[31909][CR]$VAR[Label_Viewtype_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(6).ListItem.Icon,520) + Integer.IsLessOrEqual(Container(6).ListItem.Icon,526)">$LOCALIZE[31910][CR]$VAR[Label_Viewtype_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(6).ListItem.Icon,550) + Integer.IsLessOrEqual(Container(6).ListItem.Icon,556)">$LOCALIZE[31911][CR]$VAR[Label_Viewtype_Tiles]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,580)">$LOCALIZE[31948][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,581)">$LOCALIZE[31949][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,582)">$LOCALIZE[31949][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,583)">$LOCALIZE[31950][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,584)">$LOCALIZE[31951][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,585)">$LOCALIZE[31924][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,527)">$LOCALIZE[31925][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(Container(6).ListItem.Icon,528)">$LOCALIZE[31952][CR]$LOCALIZE[31954]</value>
     </variable>
 
     <!-- Row and wall viewtypes share their last digit for the same tile shape -->
     <variable name="Label_Viewtype_Tiles">
-        <value condition="String.EndsWith(Container(3).ListItem.Icon,0)">$LOCALIZE[31912]</value>
-        <value condition="String.EndsWith(Container(3).ListItem.Icon,1)">$LOCALIZE[31913]</value>
-        <value condition="String.EndsWith(Container(3).ListItem.Icon,2)">$LOCALIZE[31914]</value>
-        <value condition="String.EndsWith(Container(3).ListItem.Icon,3)">$LOCALIZE[31915]</value>
-        <value condition="String.EndsWith(Container(3).ListItem.Icon,4)">$LOCALIZE[31916]</value>
-        <value condition="String.EndsWith(Container(3).ListItem.Icon,5)">$LOCALIZE[31917]</value>
-        <value condition="String.EndsWith(Container(3).ListItem.Icon,6)">$LOCALIZE[31918]</value>
+        <value condition="String.EndsWith(Container(6).ListItem.Icon,0)">$LOCALIZE[31912]</value>
+        <value condition="String.EndsWith(Container(6).ListItem.Icon,1)">$LOCALIZE[31913]</value>
+        <value condition="String.EndsWith(Container(6).ListItem.Icon,2)">$LOCALIZE[31914]</value>
+        <value condition="String.EndsWith(Container(6).ListItem.Icon,3)">$LOCALIZE[31915]</value>
+        <value condition="String.EndsWith(Container(6).ListItem.Icon,4)">$LOCALIZE[31916]</value>
+        <value condition="String.EndsWith(Container(6).ListItem.Icon,5)">$LOCALIZE[31917]</value>
+        <value condition="String.EndsWith(Container(6).ListItem.Icon,6)">$LOCALIZE[31918]</value>
+    </variable>
+
+    <!-- The same descriptions for the first view of a group, drawn by the copies of the viewtype selector in the group list -->
+    <variable name="Label_Viewtype_Group_Description">
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),515)">$LOCALIZE[31909][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),555)">$LOCALIZE[31911][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Property(item.0.icon),500) + Integer.IsLessOrEqual(ListItem.Property(item.0.icon),506)">$LOCALIZE[31908][CR]$VAR[Label_Viewtype_Group_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Property(item.0.icon),510) + Integer.IsLessOrEqual(ListItem.Property(item.0.icon),516)">$LOCALIZE[31909][CR]$VAR[Label_Viewtype_Group_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Property(item.0.icon),520) + Integer.IsLessOrEqual(ListItem.Property(item.0.icon),526)">$LOCALIZE[31910][CR]$VAR[Label_Viewtype_Group_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Property(item.0.icon),550) + Integer.IsLessOrEqual(ListItem.Property(item.0.icon),556)">$LOCALIZE[31911][CR]$VAR[Label_Viewtype_Group_Tiles]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),580)">$LOCALIZE[31948][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),581)">$LOCALIZE[31949][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),582)">$LOCALIZE[31949][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),583)">$LOCALIZE[31950][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),584)">$LOCALIZE[31951][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),585)">$LOCALIZE[31924][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),527)">$LOCALIZE[31925][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),528)">$LOCALIZE[31952][CR]$LOCALIZE[31954]</value>
+    </variable>
+
+    <variable name="Label_Viewtype_Group_Tiles">
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),0)">$LOCALIZE[31912]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),1)">$LOCALIZE[31913]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),2)">$LOCALIZE[31914]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),3)">$LOCALIZE[31915]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),4)">$LOCALIZE[31916]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),5)">$LOCALIZE[31917]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),6)">$LOCALIZE[31918]</value>
     </variable>
 
     <variable name="Label_SetupWizard_WidgetGroup">
@@ -262,6 +316,20 @@
     <variable name="Label_Settings_WidgetNoResults">
         <value condition="Skin.HasSetting(Widgets.DisableNoResultsItem)">$LOCALIZE[19022]</value>
         <value>$LOCALIZE[19218]</value>
+    </variable>
+
+    <variable name="Label_Settings_WidgetPlayAction">
+        <value condition="Skin.String(HomeSwitcher.home.PlayAction,info)">$LOCALIZE[19033]</value>
+        <value condition="Skin.String(HomeSwitcher.home.PlayAction,context)">$LOCALIZE[31928]</value>
+        <value condition="Skin.String(HomeSwitcher.home.PlayAction,plot)">$LOCALIZE[207]</value>
+        <value>$LOCALIZE[571]</value>
+    </variable>
+
+    <variable name="Label_Settings_WidgetBrowseAction">
+        <value condition="Skin.String(HomeSwitcher.home.BrowseAction,info)">$LOCALIZE[19033]</value>
+        <value condition="Skin.String(HomeSwitcher.home.BrowseAction,context)">$LOCALIZE[31928]</value>
+        <value condition="Skin.String(HomeSwitcher.home.BrowseAction,plot)">$LOCALIZE[207]</value>
+        <value>$LOCALIZE[571]</value>
     </variable>
 
     <variable name="Label_ColorPicker_Type">
@@ -368,6 +436,11 @@
         <value>$LOCALIZE[31459]</value>
     </variable>
 
+    <variable name="Label_Settings_NavigationWallOrientation">
+        <value condition="Skin.HasSetting(View.HorizontalWalls)">$LOCALIZE[31989]</value>
+        <value>$LOCALIZE[31988]</value>
+    </variable>
+
     <variable name="Label_Settings_TextViewMode">
         <value condition="!Skin.HasSetting(View.UseDetailedListLabels)">$LOCALIZE[31438]</value>
         <value>$LOCALIZE[31137]</value>
@@ -404,20 +477,6 @@
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),1108) + !String.IsEmpty(Skin.String(HomeSwitcher.1108.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.1108.Spotlight.Label)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),1109) + !String.IsEmpty(Skin.String(HomeSwitcher.1109.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.1109.Spotlight.Label)]</value>
         <value>$LOCALIZE[16018]</value>
-    </variable>
-
-    <variable name="Label_HubsWindow_PlayAction">
-        <value condition="$EXP[Exp_HubsWindow_PlayAction_Info]">$LOCALIZE[19033]</value>
-        <value condition="$EXP[Exp_HubsWindow_PlayAction_Context]">$LOCALIZE[31928]</value>
-        <value condition="$EXP[Exp_HubsWindow_PlayAction_Plot]">$LOCALIZE[207]</value>
-        <value>$LOCALIZE[571]</value>
-    </variable>
-
-    <variable name="Label_HubsWindow_BrowseAction">
-        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Info]">$LOCALIZE[19033]</value>
-        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Context]">$LOCALIZE[31928]</value>
-        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Plot]">$LOCALIZE[207]</value>
-        <value>$LOCALIZE[571]</value>
     </variable>
 
     <!-- Hubs window (1115) settings header: Add hub shows the Power entry listed just above it -->
@@ -616,52 +675,6 @@
     <variable name="Label_PVRGrpMgr_HideGroup">
         <value condition="String.IsEqual(Control.GetLabel(25),_ (*))">$LOCALIZE[19022]</value>
         <value>$LOCALIZE[19218]</value>
-    </variable>
-
-    <variable name="Label_VideoInfo_DetailsItem">
-
-        <value condition="!String.IsEmpty(ListItem.Property(role))">$INFO[ListItem.Property(role)]</value>
-
-        <value condition="ListItem.IsCollection">$LOCALIZE[31236]</value>
-        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.TvShowTitle)">$INFO[ListItem.TvShowTitle]</value>
-        <value condition="[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.Director)">$INFO[ListItem.Director]</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.Property(totalepisodes)) + !String.IsEmpty(ListItem.Property(watchedepisodes))">$INFO[ListItem.Property(watchedepisodes),, $LOCALIZE[1443] ]$INFO[ListItem.Property(totalepisodes),, [LOWERCASE]$LOCALIZE[16102][/LOWERCASE]]</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.Episode)">$INFO[ListItem.Episode,, $LOCALIZE[20453]]</value>
-        <value condition="String.IsEqual(ListItem.DBType,song) + !String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]$INFO[ListItem.Album, • ,]</value>
-        <value condition="String.IsEqual(ListItem.DBType,song) + !String.IsEmpty(ListItem.AlbumArtist)">$INFO[ListItem.AlbumArtist]$INFO[ListItem.Album, • ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Artist) + !String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Artist]</value>
-        <value condition="!String.IsEmpty(ListItem.AlbumArtist) + !String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.AlbumArtist]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(Artist_Genre))">$INFO[ListItem.Property(Artist_Genre),,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(Artist_YearsActive))">$INFO[ListItem.Property(Artist_YearsActive),,]</value>
-
-        <value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
-        <value condition="!String.IsEmpty(ListItem.DBType)">[CAPITALIZE]$INFO[ListItem.DBType][/CAPITALIZE]</value>
-
-        <value condition="String.IsEqual(ListItem.FolderPath,library://video/movies/)">$LOCALIZE[14022]</value>
-        <value condition="String.IsEqual(ListItem.FolderPath,videodb://movies/)">$LOCALIZE[14022]</value>
-        <value condition="String.IsEqual(ListItem.FolderPath,library://video/tvshows/)">$LOCALIZE[14022]</value>
-        <value condition="String.IsEqual(ListItem.FolderPath,videodb://tvshows/)">$LOCALIZE[14022]</value>
-
-        <value condition="String.Contains(ListItem.FolderPath,/years/) + !String.EndsWith(ListItem.FolderPath,/years/)">$LOCALIZE[345]</value>
-
-        <value condition="String.StartsWith(ListItem.FolderPath,library://video/movies/)">$LOCALIZE[20342]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,videodb://movies/)">$LOCALIZE[20342]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,library://video/tvshows/)">$LOCALIZE[20343]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,videodb://tvshows/)">$LOCALIZE[20343]</value>
-
-        <value condition="String.EndsWith(ListItem.FolderPath,/addons.xml/)">$LOCALIZE[24001]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,addons://)">$LOCALIZE[24001]</value>
-
-        <value condition="String.EndsWith(ListItem.FolderPath,.xsp)">$LOCALIZE[559]</value>
-
-        <value condition="String.StartsWith(ListItem.FolderPath,library://music/)">$LOCALIZE[249]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,musicdb://)">$LOCALIZE[249]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,library://)">$LOCALIZE[14022]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,videodb://)">$LOCALIZE[14022]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,pvr://)">$LOCALIZE[31000]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,plugin://)">$LOCALIZE[24000]</value>
-        <value condition="ListItem.IsFolder">$LOCALIZE[20334]</value>
-        <value>$LOCALIZE[31025]</value>
     </variable>
 
     <variable name="Label_OSD_HintText">
@@ -1481,62 +1494,62 @@
     </variable>
 
     <variable name="Label_Player_Status">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Canceled)">$LOCALIZE[31490]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Ended)">$LOCALIZE[31493]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Released)">$LOCALIZE[31498]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Post Production)">$LOCALIZE[31499]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Planned)">$LOCALIZE[31504]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Returning Series)">$LOCALIZE[31381]</value>
-        <value>$LOCALIZE[13205]</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Canceled)">Cancelled</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Ended)">Ended</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Released)">Released</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Post Production)">In-Production</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Planned)">Planned</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Returning Series)">Returning</value>
+        <value>Unknown</value>
     </variable>
 
     <variable name="Label_ListItem_Status">
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">$LOCALIZE[31490]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">$LOCALIZE[31493]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">$LOCALIZE[31498]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">$LOCALIZE[31499]</value>
-        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">$LOCALIZE[31504]</value>
-        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)] + Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Episode),1) + Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Season),1)">$LOCALIZE[31545]</value>
-        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)] + Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Episode),1)">$LOCALIZE[31381]</value>
-        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Days_Until_Aired)) + Integer.IsLess(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Days_Until_Aired),7) + Integer.IsLess(Window(Home).Property(TMDbHelper.ListItem.Last_Aired.Days_From_Aired),8)">$LOCALIZE[31544]</value>
-        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Next_Aired))]">$LOCALIZE[31381]</value>
-        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)]">$LOCALIZE[31099]</value>
-        <value>$LOCALIZE[13205]</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">Cancelled</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">Ended</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">Released</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">In-Production</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">Planned</value>
+        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)] + Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Episode),1) + Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Season),1)">Premiering</value>
+        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)] + Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Episode),1)">Returning</value>
+        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Days_Until_Aired)) + Integer.IsLess(Window(Home).Property(TMDbHelper.ListItem.Next_Aired.Days_Until_Aired),7) + Integer.IsLess(Window(Home).Property(TMDbHelper.ListItem.Last_Aired.Days_From_Aired),8)">Airing</value>
+        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Next_Aired))]">Returning</value>
+        <value condition="[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)]">Last aired</value>
+        <value>Unknown</value>
     </variable>
 
     <variable name="Label_ListItem_StatusDate">
         <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Next_Aired))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Next_Aired)]</value>
         <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Last_Aired))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Last_Aired)]</value>
         <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),movie) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Premiered))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Premiered)]</value>
-        <value>$LOCALIZE[1446]</value>
+        <value>Unknown</value>
     </variable>
 
     <variable name="Label_C7000_Status">
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Canceled)">$LOCALIZE[31490]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Ended)">$LOCALIZE[31493]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Released)">$LOCALIZE[31498]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,In Production) | String.IsEqual(Container(7000).ListItem.Status,Post Production)">$LOCALIZE[31499]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Planned)">$LOCALIZE[31504]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Episode),1) + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Season),1)">$LOCALIZE[31545]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Episode),1)">$LOCALIZE[31381]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired)) + Integer.IsLess(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired),7) + Integer.IsLess(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired),8)">$LOCALIZE[31544]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))">$LOCALIZE[31381]</value>
-        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series)">$LOCALIZE[31099]</value>
-        <value>$LOCALIZE[13205]</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Canceled)">Cancelled</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Ended)">Ended</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Released)">Released</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,In Production) | String.IsEqual(Container(7000).ListItem.Status,Post Production)">In-Production</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Planned)">Planned</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Episode),1) + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Season),1)">Premiering</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Episode),1)">Returning</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired)) + Integer.IsLess(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired),7) + Integer.IsLess(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired),8)">Airing</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))">Returning</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series)">Last aired</value>
+        <value>Unknown</value>
     </variable>
 
     <variable name="Label_C7000_StatusDate">
         <value condition="!String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))">$INFO[Container(7000).ListItem.Property(Next_Aired)]</value>
         <value condition="!String.IsEmpty(Container(7000).ListItem.Property(Last_Aired))">$INFO[Container(7000).ListItem.Property(Last_Aired)]</value>
         <value condition="String.IsEqual(Container(7000).ListItem.DBType,movie) + !String.IsEmpty(Container(7000).ListItem.Premiered)">$INFO[Container(7000).ListItem.Premiered]</value>
-        <value>$LOCALIZE[1446]</value>
+        <value>Unknown</value>
     </variable>
 
     <variable name="Label_Player_StatusDate">
         <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Next_Aired))">$INFO[Window(Home).Property(TMDbHelper.Player.Next_Aired)]</value>
         <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Last_Aired))">$INFO[Window(Home).Property(TMDbHelper.Player.Last_Aired)]</value>
         <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.base_dbtype),movie) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Premiered))">$INFO[Window(Home).Property(TMDbHelper.Player.Premiered)]</value>
-        <value>$LOCALIZE[1446]</value>
+        <value>Unknown</value>
     </variable>
 
     <variable name="Label_Header_Main">
@@ -1574,7 +1587,7 @@
     </variable>
 
     <variable name="Label_Section_SortMethod">
-        <value condition="Control.HasFocus(60) | Control.HasFocus(610) | Control.HasFocus(611) | Control.HasFocus(64) | Control.HasFocus(65) | Control.HasFocus(66)">$INFO[Container.SortMethod,$LOCALIZE[31016] ,]$VAR[Label_SortLetter, [COLOR=main_fg_30]&gt;[/COLOR] ,]</value>
+        <value condition="Control.HasFocus(60) | Control.HasFocus(610) | Control.HasFocus(611) | Control.HasFocus(64) | Control.HasFocus(65)">$INFO[Container.SortMethod,$LOCALIZE[31016] ,]$VAR[Label_SortLetter, [COLOR=main_fg_30]&gt;[/COLOR] ,]</value>
         <value condition="!String.IsEmpty(Control.GetLabel(19).index(1)) | Container.Filtered">$LOCALIZE[587][CAPITALIZE]$INFO[Control.GetLabel(19).index(1), [COLOR=main_fg_30]&gt;[/COLOR] ,][/CAPITALIZE]</value>
     </variable>
 
@@ -1702,6 +1715,202 @@
     <variable name="Label_GameManual_Sub">
         <value condition="!String.IsEmpty(ListItem.Property(manual.system))">$INFO[ListItem.Property(manual.system)]$INFO[ListItem.Property(manual.region),  •  ]$INFO[ListItem.Property(manual.year),  •  ]$INFO[ListItem.Property(manual.publisher),  •  ]</value>
         <value>$INFO[ListItem.Property(manual.region)]$INFO[ListItem.Property(manual.year),  •  ]$INFO[ListItem.Property(manual.publisher),  •  ]</value>
+    </variable>
+
+    <!-- ABUKARIM: ratings-line end time in English h:mm AM/PM whatever the Kodi language/region (Middle East region gives 24h HH:mm, no AM/PM) -->
+    <variable name="Label_ABK_EndTime_EN_7398">
+        <value condition="String.Contains(Control.GetLabel(7398),AM) | String.Contains(Control.GetLabel(7398),PM)">$INFO[Control.GetLabel(7398)]</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:)">$VAR[Label_ABK_EndTime_H_7398]:$VAR[Label_ABK_EndTime_M_7398] $VAR[Label_ABK_EndTime_AP_7398]</value>
+        <value>$INFO[Control.GetLabel(7398)]</value>
+    </variable>
+    <variable name="Label_ABK_EndTime_H_7398">
+        <value condition="String.StartsWith(Control.GetLabel(7398),00:) | String.StartsWith(Control.GetLabel(7398),0:)">12</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),01:) | String.StartsWith(Control.GetLabel(7398),1:)">1</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),02:) | String.StartsWith(Control.GetLabel(7398),2:)">2</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),03:) | String.StartsWith(Control.GetLabel(7398),3:)">3</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),04:) | String.StartsWith(Control.GetLabel(7398),4:)">4</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),05:) | String.StartsWith(Control.GetLabel(7398),5:)">5</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),06:) | String.StartsWith(Control.GetLabel(7398),6:)">6</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),07:) | String.StartsWith(Control.GetLabel(7398),7:)">7</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),08:) | String.StartsWith(Control.GetLabel(7398),8:)">8</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),09:) | String.StartsWith(Control.GetLabel(7398),9:)">9</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),10:) | String.StartsWith(Control.GetLabel(7398),10:)">10</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),11:) | String.StartsWith(Control.GetLabel(7398),11:)">11</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),12:) | String.StartsWith(Control.GetLabel(7398),12:)">12</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),13:) | String.StartsWith(Control.GetLabel(7398),13:)">1</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),14:) | String.StartsWith(Control.GetLabel(7398),14:)">2</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),15:) | String.StartsWith(Control.GetLabel(7398),15:)">3</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),16:) | String.StartsWith(Control.GetLabel(7398),16:)">4</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),17:) | String.StartsWith(Control.GetLabel(7398),17:)">5</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),18:) | String.StartsWith(Control.GetLabel(7398),18:)">6</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),19:) | String.StartsWith(Control.GetLabel(7398),19:)">7</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),20:) | String.StartsWith(Control.GetLabel(7398),20:)">8</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),21:) | String.StartsWith(Control.GetLabel(7398),21:)">9</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),22:) | String.StartsWith(Control.GetLabel(7398),22:)">10</value>
+        <value condition="String.StartsWith(Control.GetLabel(7398),23:) | String.StartsWith(Control.GetLabel(7398),23:)">11</value>
+    </variable>
+    <variable name="Label_ABK_EndTime_M_7398">
+        <value condition="String.Contains(Control.GetLabel(7398),:00)">00</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:01)">01</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:02)">02</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:03)">03</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:04)">04</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:05)">05</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:06)">06</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:07)">07</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:08)">08</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:09)">09</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:10)">10</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:11)">11</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:12)">12</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:13)">13</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:14)">14</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:15)">15</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:16)">16</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:17)">17</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:18)">18</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:19)">19</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:20)">20</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:21)">21</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:22)">22</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:23)">23</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:24)">24</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:25)">25</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:26)">26</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:27)">27</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:28)">28</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:29)">29</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:30)">30</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:31)">31</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:32)">32</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:33)">33</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:34)">34</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:35)">35</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:36)">36</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:37)">37</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:38)">38</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:39)">39</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:40)">40</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:41)">41</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:42)">42</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:43)">43</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:44)">44</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:45)">45</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:46)">46</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:47)">47</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:48)">48</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:49)">49</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:50)">50</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:51)">51</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:52)">52</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:53)">53</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:54)">54</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:55)">55</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:56)">56</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:57)">57</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:58)">58</value>
+        <value condition="String.Contains(Control.GetLabel(7398),:59)">59</value>
+    </variable>
+    <variable name="Label_ABK_EndTime_AP_7398">
+        <value condition="String.StartsWith(Control.GetLabel(7398),12:) | String.StartsWith(Control.GetLabel(7398),13:) | String.StartsWith(Control.GetLabel(7398),14:) | String.StartsWith(Control.GetLabel(7398),15:) | String.StartsWith(Control.GetLabel(7398),16:) | String.StartsWith(Control.GetLabel(7398),17:) | String.StartsWith(Control.GetLabel(7398),18:) | String.StartsWith(Control.GetLabel(7398),19:) | String.StartsWith(Control.GetLabel(7398),20:) | String.StartsWith(Control.GetLabel(7398),21:) | String.StartsWith(Control.GetLabel(7398),22:) | String.StartsWith(Control.GetLabel(7398),23:)">PM</value>
+        <value>AM</value>
+    </variable>
+    <variable name="Label_ABK_EndTime_EN_7399">
+        <value condition="String.Contains(Control.GetLabel(7399),AM) | String.Contains(Control.GetLabel(7399),PM)">$INFO[Control.GetLabel(7399)]</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:)">$VAR[Label_ABK_EndTime_H_7399]:$VAR[Label_ABK_EndTime_M_7399] $VAR[Label_ABK_EndTime_AP_7399]</value>
+        <value>$INFO[Control.GetLabel(7399)]</value>
+    </variable>
+    <variable name="Label_ABK_EndTime_H_7399">
+        <value condition="String.StartsWith(Control.GetLabel(7399),00:) | String.StartsWith(Control.GetLabel(7399),0:)">12</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),01:) | String.StartsWith(Control.GetLabel(7399),1:)">1</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),02:) | String.StartsWith(Control.GetLabel(7399),2:)">2</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),03:) | String.StartsWith(Control.GetLabel(7399),3:)">3</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),04:) | String.StartsWith(Control.GetLabel(7399),4:)">4</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),05:) | String.StartsWith(Control.GetLabel(7399),5:)">5</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),06:) | String.StartsWith(Control.GetLabel(7399),6:)">6</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),07:) | String.StartsWith(Control.GetLabel(7399),7:)">7</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),08:) | String.StartsWith(Control.GetLabel(7399),8:)">8</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),09:) | String.StartsWith(Control.GetLabel(7399),9:)">9</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),10:) | String.StartsWith(Control.GetLabel(7399),10:)">10</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),11:) | String.StartsWith(Control.GetLabel(7399),11:)">11</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),12:) | String.StartsWith(Control.GetLabel(7399),12:)">12</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),13:) | String.StartsWith(Control.GetLabel(7399),13:)">1</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),14:) | String.StartsWith(Control.GetLabel(7399),14:)">2</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),15:) | String.StartsWith(Control.GetLabel(7399),15:)">3</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),16:) | String.StartsWith(Control.GetLabel(7399),16:)">4</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),17:) | String.StartsWith(Control.GetLabel(7399),17:)">5</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),18:) | String.StartsWith(Control.GetLabel(7399),18:)">6</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),19:) | String.StartsWith(Control.GetLabel(7399),19:)">7</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),20:) | String.StartsWith(Control.GetLabel(7399),20:)">8</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),21:) | String.StartsWith(Control.GetLabel(7399),21:)">9</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),22:) | String.StartsWith(Control.GetLabel(7399),22:)">10</value>
+        <value condition="String.StartsWith(Control.GetLabel(7399),23:) | String.StartsWith(Control.GetLabel(7399),23:)">11</value>
+    </variable>
+    <variable name="Label_ABK_EndTime_M_7399">
+        <value condition="String.Contains(Control.GetLabel(7399),:00)">00</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:01)">01</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:02)">02</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:03)">03</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:04)">04</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:05)">05</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:06)">06</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:07)">07</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:08)">08</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:09)">09</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:10)">10</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:11)">11</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:12)">12</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:13)">13</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:14)">14</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:15)">15</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:16)">16</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:17)">17</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:18)">18</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:19)">19</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:20)">20</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:21)">21</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:22)">22</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:23)">23</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:24)">24</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:25)">25</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:26)">26</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:27)">27</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:28)">28</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:29)">29</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:30)">30</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:31)">31</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:32)">32</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:33)">33</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:34)">34</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:35)">35</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:36)">36</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:37)">37</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:38)">38</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:39)">39</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:40)">40</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:41)">41</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:42)">42</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:43)">43</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:44)">44</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:45)">45</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:46)">46</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:47)">47</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:48)">48</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:49)">49</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:50)">50</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:51)">51</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:52)">52</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:53)">53</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:54)">54</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:55)">55</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:56)">56</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:57)">57</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:58)">58</value>
+        <value condition="String.Contains(Control.GetLabel(7399),:59)">59</value>
+    </variable>
+    <variable name="Label_ABK_EndTime_AP_7399">
+        <value condition="String.StartsWith(Control.GetLabel(7399),12:) | String.StartsWith(Control.GetLabel(7399),13:) | String.StartsWith(Control.GetLabel(7399),14:) | String.StartsWith(Control.GetLabel(7399),15:) | String.StartsWith(Control.GetLabel(7399),16:) | String.StartsWith(Control.GetLabel(7399),17:) | String.StartsWith(Control.GetLabel(7399),18:) | String.StartsWith(Control.GetLabel(7399),19:) | String.StartsWith(Control.GetLabel(7399),20:) | String.StartsWith(Control.GetLabel(7399),21:) | String.StartsWith(Control.GetLabel(7399),22:) | String.StartsWith(Control.GetLabel(7399),23:)">PM</value>
+        <value>AM</value>
     </variable>
 
 </includes>

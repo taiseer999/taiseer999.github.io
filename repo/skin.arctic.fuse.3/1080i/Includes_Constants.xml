@@ -55,11 +55,27 @@
     <constant name="view_poster_item_w">217.14</constant>
     <constant name="view_poster_movement">6</constant>
 
+    <!-- Walls: ends the panel above the third row so it does not peek -->
+    <constant name="view_small_wall_bottom">145</constant>
+
+    <!-- Poster Wall: 8 items fill 1800 -->
+    <constant name="view_poster_wall_itemlayout_h">305</constant>
+    <constant name="view_poster_wall_item_h">265</constant>
+    <constant name="view_poster_wall_itemlayout_w">225</constant>
+    <constant name="view_poster_wall_item_w">185</constant>
+
+    <!-- Square Wall: square artwork on the poster wall grid -->
+    <constant name="view_square_wall_item_w">185</constant>
+    <constant name="view_square_wall_item_h">185</constant>
+
     <constant name="view_card_item_w">731.42</constant>
     <constant name="view_card_itemlayout_w">771.42</constant>
     <constant name="view_card_movement">4</constant>
 
     <constant name="view_circle_itemlayout_w">360</constant>
+
+    <!-- Circle Wall: 6 circles of poster wall height fill 1800 -->
+    <constant name="view_circle_wall_itemlayout_w">300</constant>
 
     <constant name="view_ranked_item_w">320</constant>
 
@@ -78,6 +94,12 @@
     <constant name="view_landscape_item_h">230.625</constant>
     <constant name="view_landscape_movement">3</constant>
 
+    <!-- Landscape Wall: 5 items fill 1800; rows 5 taller than the poster wall to line up the labels -->
+    <constant name="view_landscape_wall_itemlayout_h">310</constant>
+    <constant name="view_landscape_wall_item_h">180</constant>
+    <constant name="view_landscape_wall_itemlayout_w">360</constant>
+    <constant name="view_landscape_wall_item_w">320</constant>
+
     <constant name="view_board_itemlayout_w">600</constant>
     <constant name="view_board_item_w">560</constant>
     <constant name="view_board_movement">2</constant>
@@ -86,6 +108,19 @@
 
     <constant name="view_banner_itemlayout_w">1800</constant>
     <constant name="view_banner_item_w">1760</constant>
+
+    <!-- Banner Wall: 2 items fill 1800; 3 rows end where the poster wall's 2 rows do (3 x 203.33 + 40 = 650) -->
+    <constant name="view_banner_wall_itemlayout_w">900</constant>
+    <constant name="view_banner_wall_item_w">860</constant>
+    <constant name="view_banner_wall_itemlayout_h">203</constant>
+    <constant name="view_banner_wall_item_h">163</constant>
+
+    <!-- Expanded Wall: 205 rows offset 20 so the artwork lines up with the other walls; ends the panel before the fourth row's box (290 + 3 x 205 + 20 = 925) -->
+    <!-- 2 columns of 910 across the full 1920 panel: the row's own 40 left margin, a -20 right margin and the 20 offset run the boxes 60-950 and 970-1860, 20 apart -->
+    <constant name="view_expanded_wall_itemlayout_w">910</constant>
+    <constant name="view_expanded_wall_offset_y">20</constant>
+    <constant name="-view_expanded_wall_offset_y">-20</constant>
+    <constant name="view_expanded_wall_bottom">155</constant>
 
     <constant name="view_addonbrowser_itemlayout_w">670</constant>
     <constant name="view_addonbrowser_item_w">630</constant>
@@ -100,7 +135,8 @@
     <!-- Widgets -->
     <constant name="hub_spotlight_h">40</constant>
 
-    <constant name="widget_grouplist_t_recommendations">0</constant>
+    <!-- Info dialog widgets: the grouplist top is 40 lower to clip the row above; the unsuffixed bumper, label height and items top below take the 40 back -->
+    <constant name="widget_grouplist_t_recommendations">40</constant>
     <constant name="widget_grouplist_b_recommendations">0</constant>
 
     <constant name="widget_grouplist_t_detailed">940</constant> <!-- 940 -->
@@ -111,20 +147,25 @@
     <constant name="widget_label_h_detailed">0</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
     <constant name="widget_label_text_t_detailed">50</constant>  <!-- ABUKARIM: hub widget title top (stock 20, lowered 30) -->
     <constant name="widget_items_t_detailed">10</constant>  <!-- Widget position from top (10) [70] {70} -->
+    <!-- Negative twins of widget_items_t* are used by Widget_Categories as -$PARAM[widgettop], so they never appear by name -->
+    <constant name="-widget_items_t_detailed">-10</constant>
 
     <!-- Simple hub: info dialog row spacing in a fullscreen grouplist, offset by the grouplist slide of -440 -->
-    <constant name="widget_grouplist_t_simple">440</constant>
+    <!-- The grouplist top is 40 lower to clip the row above; the bumper, label height and items top take the 40 back so rows keep their positions -->
+    <constant name="widget_grouplist_t_simple">480</constant>
     <constant name="widget_grouplist_b_simple">-440</constant>
-    <constant name="widget_tbump_h_simple">640</constant>
-    <constant name="widget_label_h_simple">-60</constant>
-    <constant name="widget_items_t_simple">70</constant>
+    <constant name="widget_tbump_h_simple">600</constant>
+    <constant name="widget_label_h_simple">-20</constant>
+    <constant name="widget_items_t_simple">30</constant>
+    <constant name="-widget_items_t_simple">-30</constant>
 
-    <constant name="widget_tbump_h">640</constant>  <!-- Bumper to address label top spacing (140) [200] [580] {640} -->
+    <!-- Unsuffixed row spacing: the include defaults, used by the info dialog widgets -->
+    <constant name="widget_tbump_h">600</constant>  <!-- Bumper to address label top spacing (140) [200] [580] {640} -->
     <constant name="widget_label_t">-580</constant>  <!-- Space from widget bottom to next widget label [-140] {-580} -->
-    <constant name="widget_label_h">-60</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
+    <constant name="widget_label_h">-20</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
     <constant name="widget_label_text_t">20</constant>  <!-- ABUKARIM: widget title top (stock) -->
-    <constant name="widget_items_t">70</constant>  <!-- Widget position from top (10) [70] {70} -->
-    <constant name="-widget_items_t">-70</constant>
+    <constant name="widget_items_t">30</constant>  <!-- Widget position from top (10) [70] {70} -->
+    <constant name="-widget_items_t">-30</constant>
     <constant name="widget_items_h">1010</constant>  <!-- Widget position from bottom (570) [570] {1010} -->
     <constant name="-widget_items_h">-1010</constant>
     <constant name="widget_items_h_gallery">1450</constant>
