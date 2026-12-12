@@ -338,6 +338,45 @@ def output_hdr_token(eoft_gamut: str) -> str:
     return ""
 
 
+_AMLOGIC_HDMITX = "/sys/class/amhdmitx"
+_is_amlogic_cache: bool | None = None
+
+
+def _is_amlogic() -> bool:
+    """Return whether Amlogic's HDMI driver is present (cached).
+
+    Only there does ``amlogic.eoft_gamut`` exist; elsewhere (macOS, Windows,
+    generic Linux) it is always empty.
+    """
+    global _is_amlogic_cache
+    if _is_amlogic_cache is None:
+        import os
+        _is_amlogic_cache = os.path.isdir(_AMLOGIC_HDMITX)
+    return _is_amlogic_cache
+
+
+def splash_hdr_token(eoft_gamut: str) -> str:
+    """Return the HDR token the splash logo shows.
+
+    On Amlogic this is the real HDMI output (``output_hdr_token``).  Off
+    Amlogic there is no output reading at all, so the source format Kodi
+    reports (``VideoPlayer.HDRType``) is used instead of always falling back
+    to SDR.
+    """
+    if eoft_gamut or _is_amlogic():
+        return output_hdr_token(eoft_gamut)
+    hdr = info("VideoPlayer.HDRType").lower()
+    if not hdr:
+        return ""
+    if "dolby" in hdr or "dovi" in hdr:
+        return "dolbyvision"
+    if "hdr10+" in hdr or "hdr10plus" in hdr:
+        return "hdr10+"
+    if "hlg" in hdr:
+        return "hlg"
+    return "hdr10"
+
+
 def get_GamutVar() -> str:
     """Return the second token of ``amlogic.eoft_gamut`` (the gamut field)."""
     parts = info("Player.Process(amlogic.eoft_gamut)").split()
