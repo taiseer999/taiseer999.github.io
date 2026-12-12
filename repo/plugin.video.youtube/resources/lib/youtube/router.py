@@ -38,11 +38,12 @@ from . import (
     qr,
     rating,
     relay,
+    sabr,
     sponsorblock,
     v7bookmarks,
     watchlater,
 )
-from .innertube import WATCH_LATER, InnerTube, InnerTubeError
+from .innertube import TV, WATCH_LATER, InnerTube, InnerTubeError
 
 BASE_URL = 'plugin://%s/' % kodi.ADDON_ID
 ROW_PAGES = 3  # pages of rows per listing at least: one page holds only three or four rows
@@ -437,10 +438,12 @@ def _audio_codecs():
     return [c for c in kodi.setting('audio_codecs').split(',') if c in mpd.SUPPORTED_AUDIO]
 
 
-def _subtitles(resp, hl):
-    """The caption tracks the Subtitles settings ask for; only one with the single_subtitle setting."""
+def _subtitles(resp, hl, fmt=None):
+    """The caption tracks the Subtitles settings ask for, in their format unless `fmt` names one; only one with
+    the single_subtitle setting."""
     subs = mpd.subtitle_tracks(resp, kodi.setting_bool('subs_asr'), _subtitle_languages(hl),
-                               mode=kodi.setting('subs_mode') or 'all', fmt=kodi.setting('subs_format') or 'vtt')
+                               mode=kodi.setting('subs_mode') or 'all',
+                               fmt=fmt or kodi.setting('subs_format') or 'vtt')
     return one_subtitle(subs, hl) if kodi.setting_bool(SINGLE_SUBTITLE) else subs
 
 
@@ -1780,26 +1783,25 @@ class Plugin(pages.Pages):
         if kodi.setting_bool('external_default') and not self.params.get('kodi'):
             return self._resolve_for_external_player(video_id)
         self.mode = playback.take_mode(video_id)
+        player_url = None
         try:
             resp, client = self.api.player(video_id)
         except (InnerTubeError, http.HTTPError) as exc:
             kodi.log('no streams for %s: %s' % (video_id, exc))
-            return self._fail_resolve(_player_error_message(exc))
+            resp, player_url = self._tv_fallback(video_id)
+            if resp is None:
+                return self._fail_resolve(_player_error_message(exc))
+            client = TV
         live = _is_live(resp)
-        if self._wants_audio_only(live):
-            path, mime = self._audio_source(video_id, resp, client['ua'], live)
-        elif self.params.get('choose'):
-            path, mime = self._chosen_source(video_id, resp, client['ua'], live)
-            if path is False:  # the viewer cancelled the choice
-                xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem(offscreen=True))
-                return None
-        else:
-            path, mime = self._stream_source(video_id, resp, client['ua'], live)
-        if not path:
+        li = self._sabr_item(video_id, resp, client, player_url) if self._wants_sabr(live) else None
+        if li is None and player_url is None:
+            li = self._adaptive_item(video_id, resp, client, live)
+        if li is False:  # the viewer cancelled the choice of quality
+            xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem(offscreen=True))
+            return None
+        if li is None:
             return self._fail_resolve(kodi.string(30120))
-        li = _stream_item(path, mime, client['ua'], from_start=live and bool(self.params.get('from_start')))
-        if not self.params.get('choose'):
-            _cap_resolution(li)
+        path = li.getPath()
         self._apply_details(li, parser.video_details(resp))
         if not live:
             sponsorblock.apply(li, video_id)
@@ -1875,6 +1877,84 @@ class Plugin(pages.Pages):
         li.setContentLookup(False)
         li.setMimeType('video/mp4')
         xbmcplugin.setResolvedUrl(self.handle, True, li)
+
+    def _adaptive_item(self, video_id, resp, client, live):
+        """The ListItem inputstream.adaptive plays: the sound only, a chosen quality or every quality. False when
+        the viewer cancels the choice of quality, None with nothing to play."""
+        if self._wants_audio_only(live):
+            path, mime = self._audio_source(video_id, resp, client['ua'], live)
+        elif self.params.get('choose'):
+            path, mime = self._chosen_source(video_id, resp, client['ua'], live)
+            if path is False:
+                return False
+        else:
+            path, mime = self._stream_source(video_id, resp, client['ua'], live)
+        if not path:
+            return None
+        li = _stream_item(path, mime, client['ua'], from_start=live and bool(self.params.get('from_start')))
+        if not self.params.get('choose'):
+            _cap_resolution(li)
+        return li
+
+    def _wants_sabr(self, live):
+        """Whether to play through inputstream.sabr (the experimental SABR playback setting, see sabr.py): for a
+        video played with its picture at every quality, while the service runs to answer its reloads."""
+        if live or self.params.get('choose') or self._wants_audio_only(live):
+            return False
+        port = xbmcgui.Window(10000).getProperty(http.PORT_PROPERTY)
+        return bool(port) and kodi.setting_bool(sabr.SETTING) and sabr.installed()
+
+    def _tv_fallback(self, video_id):
+        """When the app clients refused the video: the signed-in TV player's response and its player script's
+        address (see InnerTube.player_tv). The TV player takes the sign-in, so it plays what the account may watch
+        (members-only videos), but only over SABR, from an address whose n inputstream.sabr solves. So it's asked
+        only while signed in, for a video played with its picture through inputstream.sabr, from a version that
+        solves n. (None, None) otherwise, or when the TV player has no SABR address for it either."""
+        if not (self.api.signed_in() and self._wants_sabr(False) and sabr.solves_n()):
+            return None, None
+        try:
+            resp, player_url = self.api.player_tv(video_id)
+        except (InnerTubeError, http.HTTPError) as exc:
+            kodi.log('the TV player refused %s too: %s' % (video_id, exc))
+            return None, None
+        status = resp.get('playabilityStatus', {})
+        if status.get('status') != 'OK' or _is_live(resp) or not player_url or not sabr.streaming(resp)[0]:
+            kodi.log('the TV player gave %s for %s' % (status.get('status'), video_id))
+            return None, None
+        kodi.log('playing %s from the signed-in TV player' % video_id)
+        return resp, player_url
+
+    def _sabr_item(self, video_id, resp, client, player_url=None):
+        """The ListItem inputstream.sabr plays, with the formats the playback settings allow and the caption
+        tracks as subtitle files; None when the response has no SABR address or nothing usable. `player_url`
+        names the player script whose n inputstream.sabr solves, for an address that carries n."""
+        formats = resp.get('streamingData', {}).get('adaptiveFormats', [])
+        videos = sabr.videos(formats, kodi.setting_int('max_quality'), kodi.setting('codec') or 'any',
+                             kodi.setting_bool('allow_hdr'))
+        audios = sabr.audios(formats, _audio_codecs(), kodi.setting_bool('audio_surround'))
+        if not videos or not audios:
+            return None
+        audio = sabr.start_audio(audios, kodi.setting('audio_track') or 'original', self.api.hl,
+                                 kodi.setting('audio_codec') or 'any')
+        port = xbmcgui.Window(10000).getProperty(http.PORT_PROPERTY)
+        li = sabr.list_item(resp, client, videos, audios, sabr.start_video(videos), audio,
+                            sabr.reload_address(port, video_id, client['key']), player_url)
+        if li is None:
+            kodi.log('no SABR address for %s, playing it with inputstream.adaptive' % video_id)
+            return None
+        kodi.log('playing %s through inputstream.sabr (%s, %d video and %d audio formats)'
+                 % (video_id, client['key'], len(videos), len(audios)))
+        li.setSubtitles(self._sabr_subtitles(video_id, resp, client['ua'], port))
+        return li
+
+    def _sabr_subtitles(self, video_id, resp, ua, port):
+        """The caption tracks as WebVTT files from the service (Kodi reads no TTML file), each named with its
+        language so Kodi shows it."""
+        subs = _subtitles(resp, self.api.hl, fmt='vtt')
+        languages = [sub['lang'] for sub in subs]
+        _proxy_subtitles(video_id, subs, ua, port)
+        return ['http://127.0.0.1:%s/sub/%s/%d.%s.vtt' % (port, video_id, index, lang)
+                for index, lang in enumerate(languages)]
 
     def _wants_audio_only(self, live):
         """Whether to play the sound only: when asked to (by a menu, or audio=1 in the URL), or by the Audio
