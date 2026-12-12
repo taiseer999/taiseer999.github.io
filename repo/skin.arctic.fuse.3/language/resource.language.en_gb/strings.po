@@ -20,7 +20,6 @@ msgctxt "#31994"
 msgid "Information bar"
 msgstr ""
 
-
 msgctxt "#31000"
 msgid "Live TV / PVR"
 msgstr ""
@@ -2075,17 +2074,22 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31522"
-msgid "Hiding empty widgets may cause positioning issues after video playback."
+msgid ""
+"Hiding empty widgets may cause positioning issues after video playback."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31523"
-msgid "It is recommended to delete any unused widgets from your configuration instead of hiding them."
+msgid ""
+"It is recommended to delete any unused widgets from your configuration "
+"instead of hiding them."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31524"
-msgid "There is also an overhead refresh cost to performance associated with hiding empty widgets."
+msgid ""
+"There is also an overhead refresh cost to performance associated with hiding"
+" empty widgets."
 msgstr ""
 
 #: /1080i/Includes_Weather_Radar.xml
@@ -2458,7 +2462,7 @@ msgstr ""
 #: /1080i/Includes_Views_List.xml
 msgctxt "#31636"
 msgid "List Square"
-msgstr "
+msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31637"
@@ -2469,8 +2473,6 @@ msgstr ""
 msgctxt "#31998"
 msgid "Codec logos"
 msgstr ""
-
-#: /1080i/Includes_Extra.xml
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31995"
@@ -2508,52 +2510,70 @@ msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31644"
-msgid "This category contains the settings for the home menu, spotlight, startup and skin users."
+msgid ""
+"This category contains the settings for the home menu, spotlight, startup "
+"and skin users."
 msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31645"
-msgid "This category contains the settings for the colour scheme and backgrounds."
+msgid ""
+"This category contains the settings for the colour scheme and backgrounds."
 msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31646"
-msgid "This category contains the settings for the header, footer, context menu, text and mouse pointer."
+msgid ""
+"This category contains the settings for the header, footer, context menu, "
+"text and mouse pointer."
 msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31647"
-msgid "This category contains the settings for viewtypes, indicators, navigation, Live TV, widgets and the information dialog widgets and buttons."
+msgid ""
+"This category contains the settings for viewtypes, indicators, navigation, "
+"Live TV, widgets and the information dialog widgets and buttons."
 msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31649"
-msgid "This category contains the settings for TMDbHelper, ratings, plotlines and other media details."
+msgid ""
+"This category contains the settings for TMDbHelper, ratings, plotlines and "
+"other media details."
 msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31650"
-msgid "This category contains the settings for the video OSD, seekbar and background video."
+msgid ""
+"This category contains the settings for the video OSD, seekbar and "
+"background video."
 msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31651"
-msgid "This category contains the settings for seasonal themes and their effects."
+msgid ""
+"This category contains the settings for seasonal themes and their effects."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31653"
-msgid "Open the editor to customise the home menu shortcuts and the widgets shown for each item."
+msgid ""
+"Open the editor to customise the home menu shortcuts and the widgets shown "
+"for each item."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31654"
-msgid "When enabled, the first widget is focused when the home screen loads instead of the menu."
+msgid ""
+"When enabled, the first widget is focused when the home screen loads instead"
+" of the menu."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31655"
-msgid "Select whether the home menu is shown along the top of the screen or down the side."
+msgid ""
+"Select whether the home menu is shown along the top of the screen or down "
+"the side."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2563,22 +2583,30 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31657"
-msgid "Select what is shown in the header above the top menu: the date, the profile, or nothing."
+msgid ""
+"Select what is shown in the header above the top menu: the date, the "
+"profile, or nothing."
 msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31658"
-msgid "Select whether pressing up on the top menu opens the submenu or the options menu."
+msgid ""
+"Select whether pressing up on the top menu opens the submenu or the options "
+"menu."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31659"
-msgid "When enabled, the spotlight slides down and dims while the top menu is shown."
+msgid ""
+"When enabled, the spotlight slides down and dims while the top menu is "
+"shown."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31660"
-msgid "Select whether the spotlight button opens the information dialog or the spotlight menu."
+msgid ""
+"Select whether the spotlight button opens the information dialog or the "
+"spotlight menu."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2593,7 +2621,9 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31667"
-msgid "Select the background shown for genres, studios and people that have no artwork of their own."
+msgid ""
+"Select the background shown for genres, studios and people that have no "
+"artwork of their own."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2663,12 +2693,16 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31682"
-msgid "When enabled, widgets with a limited number of items end with a Show more item that opens the full folder."
+msgid ""
+"When enabled, widgets with a limited number of items end with a Show more "
+"item that opens the full folder."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31683"
-msgid "Select whether widgets with no items show a placeholder or are hidden. Hiding empty widgets can cause positioning issues and reduce performance."
+msgid ""
+"Select whether widgets with no items show a placeholder or are hidden. "
+"Hiding empty widgets can cause positioning issues and reduce performance."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2678,12 +2712,16 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31685"
-msgid "Select whether pressing back in a media window returns to the previous window or to the parent folder."
+msgid ""
+"Select whether pressing back in a media window returns to the previous "
+"window or to the parent folder."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31686"
-msgid "Select whether the scrollbar jumps by letter when content is sorted alphabetically, or by page."
+msgid ""
+"Select whether the scrollbar jumps by letter when content is sorted "
+"alphabetically, or by page."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2703,12 +2741,16 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31691"
-msgid "Select whether the seekbar stays visible, shows information, or hides after playback has been paused for a while."
+msgid ""
+"Select whether the seekbar stays visible, shows information, or hides after "
+"playback has been paused for a while."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31692"
-msgid "Set how long playback must be paused before the seekbar behaviour is applied."
+msgid ""
+"Set how long playback must be paused before the seekbar behaviour is "
+"applied."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2723,7 +2765,9 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31695"
-msgid "Enable the TMDbHelper service, which provides extra details, ratings and artwork for the focused item."
+msgid ""
+"Enable the TMDbHelper service, which provides extra details, ratings and "
+"artwork for the focused item."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2738,12 +2782,16 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31698"
-msgid "Select the detail shown above the plot for movies: tagline, genre, director, or nothing."
+msgid ""
+"Select the detail shown above the plot for movies: tagline, genre, director,"
+" or nothing."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31699"
-msgid "Select the detail shown above the plot for TV shows: tagline, genre, episodes, or nothing."
+msgid ""
+"Select the detail shown above the plot for TV shows: tagline, genre, "
+"episodes, or nothing."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2763,22 +2811,27 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31703"
-msgid "Select the size of the mouse pointer. The skin reloads to apply the change."
+msgid ""
+"Select the size of the mouse pointer. The skin reloads to apply the change."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31704"
-msgid "Keep the splash screen visible until the home screen widgets have loaded."
+msgid ""
+"Keep the splash screen visible until the home screen widgets have loaded."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31705"
-msgid "Load hub widgets in the background during startup so that hubs open faster."
+msgid ""
+"Load hub widgets in the background during startup so that hubs open faster."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31706"
-msgid "Allow each skin user to have their own shortcut and widget configuration, like a lightweight profile."
+msgid ""
+"Allow each skin user to have their own shortcut and widget configuration, "
+"like a lightweight profile."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2793,17 +2846,22 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31709"
-msgid "Use TMDbHelper to look up extra details and artwork for PVR programmes."
+msgid ""
+"Use TMDbHelper to look up extra details and artwork for PVR programmes."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31710"
-msgid "Decorate the interface with seasonal themes during the dates listed for each theme."
+msgid ""
+"Decorate the interface with seasonal themes during the dates listed for each"
+" theme."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31711"
-msgid "Select the style of the Christmas theme, shown from Dec 7 to Jan 7, or turn it off."
+msgid ""
+"Select the style of the Christmas theme, shown from Dec 7 to Jan 7, or turn "
+"it off."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -2838,22 +2896,29 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31718"
-msgid "Reset all skin settings to their default values. This cannot be undone."
+msgid ""
+"Reset all skin settings to their default values. This cannot be undone."
 msgstr ""
 
 #: /1080i/Custom_1115_Window_Shortcuts.xml
 msgctxt "#31719"
-msgid "This category contains the settings for the search hub layout, widgets and discover lists."
+msgid ""
+"This category contains the settings for the search hub layout, widgets and "
+"discover lists."
 msgstr ""
 
 #: /1080i/Custom_1115_Window_Shortcuts.xml
 msgctxt "#31720"
-msgid "This category contains the settings for the shortcut, submenu and widgets of this hub."
+msgid ""
+"This category contains the settings for the shortcut, submenu and widgets of"
+" this hub."
 msgstr ""
 
 #: /1080i/Custom_1115_Window_Shortcuts.xml
 msgctxt "#31721"
-msgid "This category contains the settings for the options menu tiles, power menu and tray."
+msgid ""
+"This category contains the settings for the options menu tiles, power menu "
+"and tray."
 msgstr ""
 
 #: /1080i/Dialog_DialogShortcuts.xml
@@ -2918,12 +2983,14 @@ msgstr ""
 
 #: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31735"
-msgid "Select whether channels in this hub are shown as square or landscape tiles."
+msgid ""
+"Select whether channels in this hub are shown as square or landscape tiles."
 msgstr ""
 
 #: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31736"
-msgid "Show the search or last played section in this hub, depending on the layout."
+msgid ""
+"Show the search or last played section in this hub, depending on the layout."
 msgstr ""
 
 #: /1080i/Dialog_DialogShortcuts.xml
@@ -3008,7 +3075,9 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31753"
-msgid "Run the setup wizard to choose the home layout, widgets, colours and backgrounds."
+msgid ""
+"Run the setup wizard to choose the home layout, widgets, colours and "
+"backgrounds."
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3018,7 +3087,10 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31755"
-msgid "Choose a recommended setup to get started straight away, or use the steps on the left to set things up yourself. You can change any of these later in Skin settings."
+msgid ""
+"Choose a recommended setup to get started straight away, or use the steps on"
+" the left to set things up yourself. You can change any of these later in "
+"Skin settings."
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3038,12 +3110,15 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31759"
-msgid "Choose how the main menu is arranged and what is shown at the top of Home."
+msgid ""
+"Choose how the main menu is arranged and what is shown at the top of Home."
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31760"
-msgid "Replace the Home widgets with a ready-made set. Kodi asks before your current widgets are overwritten. Customise them later in Skin settings."
+msgid ""
+"Replace the Home widgets with a ready-made set. Kodi asks before your "
+"current widgets are overwritten. Customise them later in Skin settings."
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3063,7 +3138,9 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31764"
-msgid "Movies, TV and music hubs with in progress, new and recent items from your library"
+msgid ""
+"Movies, TV and music hubs with in progress, new and recent items from your "
+"library"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3078,7 +3155,9 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31768"
-msgid "A colour scheme sets the highlight colour, window background and dialog background together. Adjust each one afterwards if you like."
+msgid ""
+"A colour scheme sets the highlight colour, window background and dialog "
+"background together. Adjust each one afterwards if you like."
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3088,7 +3167,9 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31770"
-msgid "Choose the window and dialog backgrounds and how artwork backgrounds are blurred."
+msgid ""
+"Choose the window and dialog backgrounds and how artwork backgrounds are "
+"blurred."
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3098,7 +3179,9 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31772"
-msgid "Select a choice to go back to that step. Select Finish on the left to save, rebuild the widgets and reload the skin."
+msgid ""
+"Select a choice to go back to that step. Select Finish on the left to save, "
+"rebuild the widgets and reload the skin."
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3203,12 +3286,15 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31797"
-msgid "Default settings with movies, TV and music hubs and widgets from your library"
+msgid ""
+"Default settings with movies, TV and music hubs and widgets from your "
+"library"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31798"
-msgid "Default settings with movies, TV and next aired hubs and widgets from TMDb"
+msgid ""
+"Default settings with movies, TV and next aired hubs and widgets from TMDb"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3223,7 +3309,9 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31801"
-msgid "Movies, TV and next aired hubs with trending, popular and new items from TMDb"
+msgid ""
+"Movies, TV and next aired hubs with trending, popular and new items from "
+"TMDb"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3293,7 +3381,10 @@ msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31822"
-msgid "This category contains the seasonal themes and their effects, the add-ons the skin depends on, the debugging tools and the option to reset skin settings."
+msgid ""
+"This category contains the seasonal themes and their effects, the add-ons "
+"the skin depends on, the debugging tools and the option to reset skin "
+"settings."
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
@@ -3308,7 +3399,8 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31826"
-msgid "Default settings with library hubs and widgets plus trending items from TMDb"
+msgid ""
+"Default settings with library hubs and widgets plus trending items from TMDb"
 msgstr ""
 
 #: /1080i/Includes_Actions.xml
@@ -3393,7 +3485,9 @@ msgstr ""
 
 #: /1080i/Includes_Actions.xml
 msgctxt "#31848"
-msgid "This replaces your home screen hubs, menus, widgets and spotlights with this preset. Any changes you have made to them will be lost. Continue?"
+msgid ""
+"This replaces your home screen hubs, menus, widgets and spotlights with this"
+" preset. Any changes you have made to them will be lost. Continue?"
 msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
@@ -3443,7 +3537,9 @@ msgstr ""
 
 #: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31858"
-msgid "Also search TMDb discover results for movies and tvshows alongside the search widgets."
+msgid ""
+"Also search TMDb discover results for movies and tvshows alongside the "
+"search widgets."
 msgstr ""
 
 #: /1080i/Dialog_DialogSelect.xml
@@ -3481,11 +3577,16 @@ msgid "Selector"
 msgstr ""
 
 msgctxt "#31867"
-msgid "Standard shows the results of each content type in its own row. Combined shows a single results row with a selector to choose all results or a content type or source."
+msgid ""
+"Standard shows the results of each content type in its own row. Combined "
+"shows a single results row with a selector to choose all results or a "
+"content type or source."
 msgstr ""
 
 msgctxt "#31868"
-msgid "Choose whether the combined selector lists each content type or each source alongside all results."
+msgid ""
+"Choose whether the combined selector lists each content type or each source "
+"alongside all results."
 msgstr ""
 
 #: /1080i/Dialog_DialogSelect.xml
@@ -3503,11 +3604,15 @@ msgid "Logo position"
 msgstr ""
 
 msgctxt "#31873"
-msgid "Move the logo, text and profile selector on the splash and login screens upwards."
+msgid ""
+"Move the logo, text and profile selector on the splash and login screens "
+"upwards."
 msgstr ""
 
 msgctxt "#31875"
-msgid "Show the splash screen with the current position. Press any button, click or move the mouse to close the preview."
+msgid ""
+"Show the splash screen with the current position. Press any button, click or"
+" move the mouse to close the preview."
 msgstr ""
 
 msgctxt "#31876"
@@ -3515,7 +3620,9 @@ msgid "Filter the skin settings by tag."
 msgstr ""
 
 msgctxt "#31877"
-msgid "Choose the style of the search results of each content type. Content types set to Default and results without a content type use the Default style."
+msgid ""
+"Choose the style of the search results of each content type. Content types "
+"set to Default and results without a content type use the Default style."
 msgstr ""
 
 msgctxt "#31878"
@@ -3531,7 +3638,9 @@ msgid "Adjust"
 msgstr ""
 
 msgctxt "#31881"
-msgid "Select whether the item details are shown as flags with text, as pills with text, or as pills."
+msgid ""
+"Select whether the item details are shown as flags with text, as pills with "
+"text, or as pills."
 msgstr ""
 
 msgctxt "#31882"
@@ -3589,7 +3698,8 @@ msgstr ""
 
 #: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31894"
-msgid "Select how genres, studios, countries and items without artwork are shown."
+msgid ""
+"Select how genres, studios, countries and items without artwork are shown."
 msgstr ""
 
 #: /1080i/Custom_1138_Dialog_IconStyle.xml
@@ -3619,7 +3729,7 @@ msgstr ""
 
 #: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31900"
-msgid "Corner Arc"
+msgid "Quarter"
 msgstr ""
 
 #: /1080i/Custom_1138_Dialog_IconStyle.xml
@@ -3644,7 +3754,9 @@ msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31905"
-msgid "Show the next enabled rating in place of one that is unavailable, instead of only the first ratings in the list."
+msgid ""
+"Show the next enabled rating in place of one that is unavailable, instead of"
+" only the first ratings in the list."
 msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
@@ -3669,7 +3781,9 @@ msgstr ""
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31910"
-msgid "One row of items below the details of the focused item, with categories above the row."
+msgid ""
+"One row of items below the details of the focused item, with categories "
+"above the row."
 msgstr ""
 
 #: /1080i/Includes_Labels.xml
@@ -3719,7 +3833,9 @@ msgstr ""
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31925"
-msgid "A list of categories beside the items in the selected category, with artwork and a short plot."
+msgid ""
+"A list of categories beside the items in the selected category, with artwork"
+" and a short plot."
 msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
@@ -3739,12 +3855,15 @@ msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31930"
-msgid "Choose what happens when a playable library item in a widget is clicked."
+msgid ""
+"Choose what happens when a playable library item in a widget is clicked."
 msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31931"
-msgid "Choose what happens when a library folder item, such as a show or album, in a widget is clicked."
+msgid ""
+"Choose what happens when a library folder item, such as a show or album, in "
+"a widget is clicked."
 msgstr ""
 
 #: /1080i/Dialog_DialogShortcuts.xml
@@ -3799,7 +3918,9 @@ msgid "Lyrics add-on"
 msgstr ""
 
 msgctxt "#31946"
-msgid "Choose the lyrics add-on that the lyrics button in the music OSD opens. When none is chosen, the button asks the first time."
+msgid ""
+"Choose the lyrics add-on that the lyrics button in the music OSD opens. When"
+" none is chosen, the button asks the first time."
 msgstr ""
 
 #: /1080i/Includes_Views_Combined_Wall.xml
@@ -3819,17 +3940,23 @@ msgstr ""
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31950"
-msgid "A list of items below the details of the focused item, beside its landscape artwork."
+msgid ""
+"A list of items below the details of the focused item, beside its landscape "
+"artwork."
 msgstr ""
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31951"
-msgid "A list of items below the details of the focused item, beside its landscape and poster artwork."
+msgid ""
+"A list of items below the details of the focused item, beside its landscape "
+"and poster artwork."
 msgstr ""
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31952"
-msgid "A list of items with categories above them, beside the focused item's poster."
+msgid ""
+"A list of items with categories above them, beside the focused item's "
+"poster."
 msgstr ""
 
 #: /1080i/Includes_Labels.xml
@@ -3859,12 +3986,16 @@ msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31958"
-msgid "When enabled, pressing up on the first widget or down on the last widget moves to the previous or next hub in the side menu."
+msgid ""
+"When enabled, pressing up on the first widget or down on the last widget "
+"moves to the previous or next hub in the side menu."
 msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31959"
-msgid "Select the detail shown above the plot for PVR items: channel, genre, or nothing."
+msgid ""
+"Select the detail shown above the plot for PVR items: channel, genre, or "
+"nothing."
 msgstr ""
 
 #: /1080i/Dialog_DialogSelect.xml
@@ -3894,7 +4025,8 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31965"
-msgid "A programme grid with channels across the top, beside programme details."
+msgid ""
+"A programme grid with channels across the top, beside programme details."
 msgstr ""
 
 #: /1080i/Dialog_DialogSelect.xml
@@ -3924,7 +4056,7 @@ msgstr ""
 
 #: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31971"
-msgid "Echo"
+msgid "Tilt"
 msgstr ""
 
 #: /1080i/Custom_1138_Dialog_IconStyle.xml
@@ -3979,12 +4111,16 @@ msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31982"
-msgid "Show an artwork overlay on items in the Trakt watchlist. Requires TMDbHelper."
+msgid ""
+"Show an artwork overlay on items in the Trakt watchlist. Requires "
+"TMDbHelper."
 msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31983"
-msgid "Show an artwork overlay on items in the Trakt favourites. Requires TMDbHelper."
+msgid ""
+"Show an artwork overlay on items in the Trakt favourites. Requires "
+"TMDbHelper."
 msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
@@ -4004,7 +4140,9 @@ msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31987"
-msgid "Select whether wall views scroll vertically down the screen or horizontally across it."
+msgid ""
+"Select whether wall views scroll vertically down the screen or horizontally "
+"across it."
 msgstr ""
 
 #: /1080i/Includes_Labels.xml
@@ -4024,5 +4162,17 @@ msgstr ""
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31991"
-msgid "Use the TV guide programme artwork for the blurred background when an item has no fanart."
+msgid ""
+"Use the TV guide programme artwork for the blurred background when an item "
+"has no fanart."
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31992"
+msgid "Full size panels"
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31993"
+msgid "Extend the backing panel of landscape and square views and widgets to the full height of the item, with the labels on the panel below the artwork."
 msgstr ""
