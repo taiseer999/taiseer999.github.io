@@ -7902,6 +7902,53 @@ PATCHES += [
     },
 ]
 
+# 5.2.4: the YouTube TV look (TizenTube's colours, tile size and video previews),
+# the abk_tvfix way: one injected file (resources/youtube_tv/abk_tvlook.py),
+# loaded by abk_tvfix's hook and applied at run time, every part optional;
+# settings in AB Tools (youtube_tv_look.py). Two small anchored patches make a
+# preview quiet; when a YouTube version moves those lines they skip and the
+# preview still plays (it then counts as a view / may show subtitles).
+PATCHES += [
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'tv', 'abk_tvlook.py'),
+        'old': '', 'new': '',
+        'inject_file': True,
+        'inject_source': os.path.join('resources', 'youtube_tv', 'abk_tvlook.py'),
+        'not_found_ok': True,
+        'requires_addon': 'plugin.video.youtube',
+        'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
+        'description': 'YouTube TV - look: colours, tiles, previews (abk_tvlook.py)',
+    },
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'router.py'),
+        'old': '', 'new': '',
+        'already_patched_check': '# -- ABK TV look preview (by ABUKARIM TOOLS) --',
+        'fallback_pattern': (r"(\n([ \t]+)report = kodi\.setting_bool\('report_history'\)\n"
+                             r"(?:\2[^\n]*\n){1,8}?\2xbmcplugin\.setResolvedUrl\(self\.handle, True, li\)\n)"),
+        'fallback_repl': ("\n\\2if self.params.get('preview'):  # -- ABK TV look preview (by ABUKARIM TOOLS) --\n"
+                          "\\2    xbmcplugin.setResolvedUrl(self.handle, True, li)  # tells YouTube nothing\n"
+                          "\\2    return None\\1"),
+        'not_found_ok': True,
+        'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
+        'description': 'YouTube TV - previews leave no watch history (router.py)',
+    },
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'playback.py'),
+        'old': '', 'new': '',
+        'already_patched_check': '# -- ABK TV look preview subs (by ABUKARIM TOOLS) --',
+        'fallback_pattern': r"(\n([ \t]+)if not kodi\.setting_bool\(SUBTITLES_SETTING\):\n\2    return\n)",
+        'fallback_repl': ("\\1\\2if xbmcgui.Window(10000).getProperty('youtube.preview'):"
+                          "  # -- ABK TV look preview subs (by ABUKARIM TOOLS) --\n"
+                          "\\2    return  # a preview plays without subtitles\n"),
+        'not_found_ok': True,
+        'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
+        'description': 'YouTube TV - previews without subtitles (playback.py)',
+    },
+]
+
 
 def _ensure_youtube_fonts():
     """Register / update abk_yt_* in every fontset of the active skin.

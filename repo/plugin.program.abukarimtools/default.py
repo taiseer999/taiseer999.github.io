@@ -95,6 +95,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'lucent_from_af3',
                 # 5.2.2: Moonrise rows + menu items from AF3 (dialogs only)
                 'mr_from_af3',
+                # 5.2.4: YouTube TV look (dialogs only)
+                'yt_look',
                 # 3.4.39: Lucent Theme per add-on (switch list dialog)
                 'lucent_theme',
                 # 3.4.6: Font Size (original / +5% / -5%)
@@ -701,6 +703,9 @@ def router():
     elif mode == 'lucent_from_af3':
         from resources.lib import lucent_from_af3
         lucent_from_af3.run()
+    elif mode == 'yt_look':                                # 5.2.4
+        from resources.lib import youtube_tv_look
+        youtube_tv_look.run()
     elif mode == 'mr_from_af3':                            # 5.2.2
         from resources.lib import moonrise_from_af3
         moonrise_from_af3.run()

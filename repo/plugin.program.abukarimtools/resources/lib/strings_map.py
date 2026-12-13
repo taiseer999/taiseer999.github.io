@@ -72,6 +72,7 @@ ID ranges:
   32674-32687  Player: Kodi X-Ray set-up (5.1.2)
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
+  32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
 """
 
 STRINGS = {
@@ -1487,4 +1488,33 @@ STRINGS = {
     32699: ('Menu item', 'عنصر القائمة'),
     32700: ('Left out (Moonrise holds at most 18 rows; hidden rows, stacked rows and skin expressions are not carried over):', 'لم يُنقل (تتّسع Moonrise لـ 18 صفًّا على الأكثر، ولا تُنقل الصفوف المخفيّة ولا المكدّسة ولا تعابير الواجهة):'),
     32701: ('Build the Home rows and main-menu items of the Moonrise skin from your Arctic Fuse 3 menu: the home widgets first, then the widgets of every hub (up to 18 rows), and each hub as a menu item. Run it while Moonrise is the active skin.', 'بناء صفوف الصفحة الرئيسية وعناصر القائمة الرئيسية في واجهة Moonrise من قائمة Arctic Fuse 3 لديك: ودجات الرئيسية أولًا، ثم ودجات كل قسم (حتى 18 صفًّا)، وكل قسم عنصرًا في القائمة. شغّله وMoonrise هي الواجهة النشطة.'),
+    # 5.2.4: YouTube TV look (abk_tvlook.py in plugin.video.youtube)
+    32702: ('YouTube: TV look', 'YouTube: مظهر واجهة التلفاز'),
+    32703: ('Page background', 'خلفية الصفحة'),
+    32704: ('Side menu background', 'خلفية القائمة الجانبية'),
+    32705: ('Tiles per row', 'عدد المصغّرات في الصف'),
+    32706: ('Autoplay previews', 'التشغيل التلقائي للمعاينة'),
+    32707: ('Start the preview after', 'بدء المعاينة بعد'),
+    32708: ('Preview length', 'مدة المعاينة'),
+    32709: ("YouTube's default", 'لون YouTube الافتراضي'),
+    32710: ('YouTube black', 'أسود YouTube'),
+    32711: ('Pure black (AMOLED)', 'أسود خالص (AMOLED)'),
+    32712: ('Charcoal', 'فحمي'),
+    32713: ('Deep blue', 'أزرق داكن'),
+    32714: ('Deep purple', 'بنفسجي داكن'),
+    32715: ('Deep green', 'أخضر داكن'),
+    32716: ('Choose a colour', 'اختر لونًا'),
+    32717: ('Colour as #RRGGBB (e.g. #0F0F0F)', 'اكتب اللون بصيغة ‎#RRGGBB‏ (مثل ‎#0F0F0F‏)'),
+    32718: ('That is not a colour. Type six hex digits, e.g. #0F0F0F.', 'هذا ليس لونًا صالحًا. اكتب ستّ خانات ست عشرية، مثل ‎#0F0F0F‏.'),
+    32719: ('The YouTube add-on is not installed.', 'إضافة YouTube غير مثبّتة.'),
+    32720: ("YouTube's setting", 'حسب إعداد YouTube'),
+    32721: ('Focused tile grows to', 'تكبير المصغّرة المحدّدة'),
+    32722: ('Whole video', 'الفيديو كاملًا'),
+    32723: ('Previews with sound', 'المعاينة بالصوت'),
+    32724: ('On', 'مفعّل'),
+    32725: ('Off', 'متوقّف'),
+    32726: ('s', 'ث'),
+    32727: ('Restore the defaults', 'استعادة الإعدادات الافتراضية'),
+    32728: ('Saved. It applies the next time the YouTube TV interface opens.', 'حُفظ. يُطبَّق في المرة القادمة التي تُفتح فيها واجهة التلفاز في YouTube.'),
+    32729: ("TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, and autoplay previews - the focused video plays where its picture is. Kept by AB Tools after every YouTube update.", 'مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube.'),
 }

@@ -4688,3 +4688,115 @@ msgctxt "#32701"
 msgid "Build the Home rows and main-menu items of the Moonrise skin from your Arctic Fuse 3 menu: the home widgets first, then the widgets of every hub (up to 18 rows), and each hub as a menu item. Run it while Moonrise is the active skin."
 msgstr ""
 
+msgctxt "#32702"
+msgid "YouTube: TV look"
+msgstr ""
+
+msgctxt "#32703"
+msgid "Page background"
+msgstr ""
+
+msgctxt "#32704"
+msgid "Side menu background"
+msgstr ""
+
+msgctxt "#32705"
+msgid "Tiles per row"
+msgstr ""
+
+msgctxt "#32706"
+msgid "Autoplay previews"
+msgstr ""
+
+msgctxt "#32707"
+msgid "Start the preview after"
+msgstr ""
+
+msgctxt "#32708"
+msgid "Preview length"
+msgstr ""
+
+msgctxt "#32709"
+msgid "YouTube's default"
+msgstr ""
+
+msgctxt "#32710"
+msgid "YouTube black"
+msgstr ""
+
+msgctxt "#32711"
+msgid "Pure black (AMOLED)"
+msgstr ""
+
+msgctxt "#32712"
+msgid "Charcoal"
+msgstr ""
+
+msgctxt "#32713"
+msgid "Deep blue"
+msgstr ""
+
+msgctxt "#32714"
+msgid "Deep purple"
+msgstr ""
+
+msgctxt "#32715"
+msgid "Deep green"
+msgstr ""
+
+msgctxt "#32716"
+msgid "Choose a colour"
+msgstr ""
+
+msgctxt "#32717"
+msgid "Colour as #RRGGBB (e.g. #0F0F0F)"
+msgstr ""
+
+msgctxt "#32718"
+msgid "That is not a colour. Type six hex digits, e.g. #0F0F0F."
+msgstr ""
+
+msgctxt "#32719"
+msgid "The YouTube add-on is not installed."
+msgstr ""
+
+msgctxt "#32720"
+msgid "YouTube's setting"
+msgstr ""
+
+msgctxt "#32721"
+msgid "Focused tile grows to"
+msgstr ""
+
+msgctxt "#32722"
+msgid "Whole video"
+msgstr ""
+
+msgctxt "#32723"
+msgid "Previews with sound"
+msgstr ""
+
+msgctxt "#32724"
+msgid "On"
+msgstr ""
+
+msgctxt "#32725"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32726"
+msgid "s"
+msgstr ""
+
+msgctxt "#32727"
+msgid "Restore the defaults"
+msgstr ""
+
+msgctxt "#32728"
+msgid "Saved. It applies the next time the YouTube TV interface opens."
+msgstr ""
+
+msgctxt "#32729"
+msgid "TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, and autoplay previews - the focused video plays where its picture is. Kept by AB Tools after every YouTube update."
+msgstr ""
+

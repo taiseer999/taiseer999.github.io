@@ -100,7 +100,8 @@ GROUPS = {
     'grp_look':    (32467, 32468, [('af3_newlook', 32494), ('af3_lucent', 32484), ('font_scale', 32594),
                                    ('icons_toggle', 30020), ('af3_waves', 32486),
                                    ('ab_glass', 32216),
-                                   ('af3_lookkeep', 32664)]),            # 5.0.5
+                                   ('af3_lookkeep', 32664),             # 5.0.5
+                                   ('yt_look', 32702)]),                # 5.2.4: YouTube TV look
     'grp_sources': (32471, 32472, [('search_autonext', 32489),          # 4.12.115
                                    ('search_folders', 32293), ('search_usenet', 32314),
                                    ('najd_subs', 32348), ('lucent_theme', 30800)]),
@@ -179,6 +180,7 @@ ICON_FILES = {
     'af3_lucentplayer': 'resources/icons/af3_lucentplayer.png',
     'lucent_from_af3': 'resources/icons/lucent_from_af3.png',
     'mr_from_af3':    'resources/icons/mr_from_af3.png',      # 5.2.2
+    'yt_look':        'resources/icons/yt_look.png',          # 5.2.4
     'af3_plotsize':   'resources/icons/af3_plotsize.png',
     'af3_hubside':    'resources/icons/af3_hubside.png',      # 4.12.168
     'af3_discmenu':   'resources/icons/af3_discmenu.png',
@@ -266,6 +268,7 @@ DESC = {
     'af3_lookkeep': 32665,                  # 5.0.5
     'xray_setup': 32675,                    # 5.1.2
     'mr_from_af3': 32701,                   # 5.2.2
+    'yt_look': 32729,                       # 5.2.4
 }
 
 # 4.12.165: which players an entry of the Player page acts on - a line put
@@ -398,6 +401,9 @@ def mode_label2(mode):
         if mode == 'xray_setup':                    # 5.1.2
             from resources.lib import xray_setup
             return xray_setup.mode_label()
+        if mode == 'yt_look':                       # 5.2.4
+            from resources.lib import youtube_tv_look
+            return youtube_tv_look.mode_label()
         if mode == 'af3_lookkeep':                  # 5.0.5
             from resources.lib import af3_look_keep
             return af3_look_keep.mode_label()

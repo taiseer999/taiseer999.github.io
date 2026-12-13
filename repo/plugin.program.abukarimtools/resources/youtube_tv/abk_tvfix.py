@@ -30,7 +30,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '1'
+VERSION = '3'
 OWN_PREFIX = 'abk_yt_'
 LRM = '‎'
 RLM = '‏'
@@ -346,6 +346,8 @@ def _patch_items(items, router):
 
 
 def _patch_titles(window):
+    # A subclass, not an assignment on TVWindow: Kodi 23 (Python 3.15) refuses that ("cannot modify read-only
+    # attribute"). open_window imports window.TVWindow when it opens the window, so it gets this one.
     cls = window.TVWindow
     base = cls.setProperty
 
@@ -354,7 +356,8 @@ def _patch_titles(window):
             value = clean(value)
         return base(self, key, value)
 
-    cls.setProperty = setProperty
+    window.TVWindow = type('TVWindow', (cls,), {'setProperty': setProperty, '__module__': cls.__module__,
+                                                '__doc__': cls.__doc__})
 
 
 def apply():
@@ -393,6 +396,14 @@ def wrap(open_window):
             apply()
         except Exception as exc:
             _log('not applied: %s' % exc, xbmc.LOGWARNING)
+        # 5.2.4: AB Tools' YouTube TV look (colours, tiles, previews), injected beside this file
+        try:
+            from . import abk_tvlook
+            abk_tvlook.apply()
+        except ImportError:
+            pass
+        except Exception as exc:
+            _log('TV look not applied: %s' % exc, xbmc.LOGWARNING)
         return open_window(*args, **kwargs)
     opened.__doc__ = open_window.__doc__
     return opened

@@ -1,3 +1,51 @@
+v5.2.6  (2026-12-13)
+- FIX: an AB Tools update installed while Kodi runs left the new version's
+  patches for the next boot when Kodi restarted the service itself (Kodi 23
+  does: the old service, which would have run patch_now, is stopped; the new
+  one only logged "Tools updated ... (no restart asked)" and its boot sweep
+  skipped the run the OLD version had just finished). Seen with 5.2.5: the
+  YouTube TV files stayed at abk_tvfix v2 / abk_tvlook v1, so titles and
+  previews were still skipped on Kodi 23. The restarted service now runs
+  patch_now with the new version.
+- YouTube TV look: logs what each window is laid out with (abk_tvlook v3)
+  and every save of its settings.
+
+v5.2.5  (2026-12-13)
+- FIX: YouTube TV look / Arabic TV fix on Kodi 23 (Python 3.15): setting
+  attributes on YouTube's TVWindow class fails there ("cannot modify
+  read-only attribute 'TVWindow.setProperty'", seen on the Mac test box),
+  so the titles part of abk_tvfix was skipped and the previews would have
+  been too. Both now subclass the window instead (window.TVWindow replaced
+  by a subclass, which open_window imports when it opens the window):
+  abk_tvfix v3, abk_tvlook v2.
+- Note: the look applies the next time the TV window opens after AB Tools
+  wrote abk_tvlook.py (the first open after the 5.2.4 update came 3 s
+  before the boot patch run).
+
+v5.2.4  (2026-12-13)
+- NEW: Look > YouTube: TV look - TizenTube's look for the YouTube TV
+  interface, kept across YouTube updates the way the Arabic TV fix is: one
+  injected file (resources/youtube_tv/abk_tvlook.py -> tv/abk_tvlook.py),
+  loaded by abk_tvfix's hook (abk_tvfix v2) and applied at run time - no
+  YouTube file is rewritten, every part optional and skipped with a log
+  line when a YouTube version changes what it relies on:
+  * page and side-menu background colours (YouTube's default, YouTube
+    black #0F0F0F, pure black, charcoal, deep blue / purple / green or a
+    typed #RRGGBB) - TizenTube's Main Content / Navigation Bar colours
+  * tiles per row (YouTube's setting or 3-6) and how much the focused tile
+    grows (100-115%; 100% = TizenTube's Disable enlarging thumbnails)
+  * autoplay previews (on by default, as TizenTube): a video tile that
+    keeps the focus 3 s plays where its picture is, with sound, for 40 s;
+    moving on / back / a menu ends it, picking it goes on full screen from
+    where the preview got to; never stops what is already playing; no
+    preview for live, audio-only or the external player
+  Settings in AB Tools (youtube_tv_look.py, addon_data youtube_tv_look.json),
+  read each time the TV window is laid out. Two small anchored regex patches
+  make previews quiet - router.py play(): preview=1 resolves without
+  telling YouTube (no watch history, no Watch later change, no overlay);
+  playback.py SubtitlesOn: no subtitles on a preview. A YouTube with its
+  own look settings (tv/skin.py color_settings) is left alone. Own icon.
+
 v5.2.3  (2026-12-13)
 - FIX: Moonrise: Widgets from AF3 said "No Arctic Fuse 3 menu was found"
   on a box that has one - it read the menu from addon_data/

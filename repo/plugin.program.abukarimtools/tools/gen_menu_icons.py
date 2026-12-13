@@ -244,6 +244,19 @@ def moon_rows(c):                       # 5.2.2: a crescent moon over three rows
         _stroke(c, BLUE if i == 0 else WHITE, 28)
 
 
+def yt_look(c):                         # 5.2.4: YouTube TV look - a hero playing over a row of tiles
+    _rrect(c, 70, 80, 372, 210, 34)
+    _fill(c, BLUE)
+    _play(c, 268, 185, 54, BG)
+    for i, x in enumerate((70, 201, 332)):
+        if i == 0:
+            _rrect(c, x, 330, 110, 72, 16)
+            _fill(c, WHITE)
+        else:
+            _rrect(c, x + 8, 338, 94, 56, 10)
+            _stroke(c, WHITE, 16)
+
+
 ICONS = {
     'af3_defaultosd': (defaultosd, None, 0, 0),
     'af3_osdpanel':   (osdpanel, None, 0, 0),
@@ -263,6 +276,7 @@ ICONS = {
     'ab_glass':       (glass, None, 0, 0),
     'sec_home':       (home, None, 0, 0),
     'mr_from_af3':    (moon_rows, None, 0, 0),
+    'yt_look':        (yt_look, None, 0, 0),
 }
 
 

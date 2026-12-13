@@ -1089,6 +1089,17 @@ def _recommend_restart_if_updated(monitor):
         return
 
     _log('Tools updated %s -> %s (no restart asked - 4.12.101).' % (last, current))
+    # 5.2.6: Kodi restarted this service on the update (the old one, which
+    # would have run patch_now, was stopped), and the boot sweep skips a run
+    # the OLD version finished moments ago - so the new version's patches
+    # (new injected files) waited for the next boot. Patch with it now.
+    try:
+        xbmc.executebuiltin('RunScript(special://home/addons/plugin.program.'
+                            'abukarimtools/resources/lib/patch_now.py,'
+                            'AB Tools %s update)' % current)
+        _log('Tools updated in place - patching with %s now.' % current)
+    except Exception as e:
+        _log('post-update patch run not started: %s' % e, xbmc.LOGWARNING)
     return
     try:
         from resources.lib import origin_fix
