@@ -1,3 +1,12 @@
+v5.2.3  (2026-12-13)
+- FIX: Moonrise: Widgets from AF3 said "No Arctic Fuse 3 menu was found"
+  on a box that has one - it read the menu from addon_data/
+  skin.arctic.fuse.3/, but script.skinvariables keeps AF3's hubs and
+  widgets in addon_data/script.skinvariables/nodes/skin.arctic.fuse.3/.
+  It now reads that folder first and the old one after it; "Glass:
+  Widgets from AF3" (lucent_from_af3.py) had the same mistake and is
+  fixed the same way. Both log where they looked when nothing is found.
+
 v5.2.2  (2026-12-13)
 - NEW: Skins > Moonrise: Widgets from AF3 - builds the Home rows and the
   own main-menu items of the Moonrise skin (CE-Repo/skin.moonrise) from the

@@ -34,7 +34,10 @@ import xbmcvfs
 from resources.lib.i18n import T
 
 LUCENT = 'skin.lucent'
-AF3_DATA = 'special://profile/addon_data/skin.arctic.fuse.3/'
+# 5.2.3: script.skinvariables keeps AF3's menu in its own nodes folder; the
+# skin's addon_data is where older builds had it - read the first that has it
+AF3_DATA = ('special://profile/addon_data/script.skinvariables/nodes/skin.arctic.fuse.3/',
+            'special://profile/addon_data/skin.arctic.fuse.3/')
 TITLE = 'ABUKARIM TOOLS'
 NTABS, NWIDGETS = 12, 10
 SHOW_WIDGETS = 'SetFocus(9100)'
@@ -53,13 +56,19 @@ def _log(msg):
 
 
 def _load(name):
-    path = xbmcvfs.translatePath(AF3_DATA + 'skinvariables-shortcut-%s.json' % name)
-    try:
-        with open(path, encoding='utf-8') as f:
-            data = json.load(f)
-        return data if isinstance(data, list) else []
-    except Exception:
-        return []
+    for folder in AF3_DATA:
+        path = xbmcvfs.translatePath(folder + 'skinvariables-shortcut-%s.json' % name)
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding='utf-8') as f:
+                data = json.load(f)
+        except Exception as e:
+            xbmc.log('[AbukarimTools LucentFromAF3] %s: %s' % (path, e), xbmc.LOGWARNING)
+            continue
+        if isinstance(data, list):
+            return [i for i in data if isinstance(i, dict)]
+    return []
 
 
 def _label(text):

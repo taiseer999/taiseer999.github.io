@@ -8,7 +8,7 @@ moonrise_from_af3.py - ABUKARIM TOOLS (5.2.2)
 items of the Moonrise skin (CE-Repo/skin.moonrise) from the Arctic Fuse 3
 menu this box already has - the same idea as lucent_from_af3.py:
 
-  AF3 (addon_data/skin.arctic.fuse.3)            Moonrise
+  AF3 (script.skinvariables nodes)               Moonrise
   skinvariables-shortcut-homewidgets.json    ->  custom rows (Skin.String
   skinvariables-shortcut-<window>widgets.json    CustomRow.<n>.*), max 18
   skinvariables-shortcut-hubs.json           ->  own menu items (script.
@@ -47,7 +47,10 @@ from resources.lib.i18n import T
 
 MOONRISE = 'skin.moonrise'
 AF3 = 'skin.arctic.fuse.3'
-AF3_DATA = 'special://profile/addon_data/%s/' % AF3
+# 5.2.3: script.skinvariables keeps AF3's menu in its own nodes folder; the
+# skin's addon_data is where older builds had it - read the first that has it
+AF3_DATA = ('special://profile/addon_data/script.skinvariables/nodes/skin.arctic.fuse.3/',
+            'special://profile/addon_data/skin.arctic.fuse.3/')
 AF3_HOME = 'special://home/addons/%s/' % AF3
 TITLE = 'ABUKARIM TOOLS'
 NROWS = 18                                       # Moonrise: CustomRow 1-18
@@ -71,13 +74,19 @@ def _log(msg):
 
 
 def _load(name):
-    path = xbmcvfs.translatePath(AF3_DATA + 'skinvariables-shortcut-%s.json' % name)
-    try:
-        with open(path, encoding='utf-8') as f:
-            data = json.load(f)
-        return [i for i in data if isinstance(i, dict)] if isinstance(data, list) else []
-    except Exception:
-        return []
+    for folder in AF3_DATA:
+        path = xbmcvfs.translatePath(folder + 'skinvariables-shortcut-%s.json' % name)
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding='utf-8') as f:
+                data = json.load(f)
+        except Exception as e:
+            xbmc.log('[AbukarimTools MoonriseFromAF3] %s: %s' % (path, e), xbmc.LOGWARNING)
+            continue
+        if isinstance(data, list):
+            return [i for i in data if isinstance(i, dict)]
+    return []
 
 
 def _label(text):
@@ -237,6 +246,7 @@ def run():
         xbmcgui.Dialog().ok(TITLE, T(32695))         # switch to Moonrise first
         return
     if not _load('hubs') and not _load('homewidgets'):
+        _log('no AF3 menu in %s' % ' / '.join(AF3_DATA))
         xbmcgui.Dialog().ok(TITLE, T(32095))         # no AF3 menu on this box
         return
     if not xbmcgui.Dialog().yesno(TITLE, T(32696)):  # replaces the rows and menu items?
@@ -244,6 +254,7 @@ def run():
     try:
         rows, menu, livetv, dropped = build()
         if not rows and not menu:
+            _log('AF3 menu found, but nothing to carry over')
             xbmcgui.Dialog().ok(TITLE, T(32095))
             return
         _write_rows(rows)

@@ -2,13 +2,14 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "5.2.2",
+   "v": "5.2.3",
    "en": [
     "New in Skins: Moonrise: Widgets from AF3. While Moonrise is your skin, it builds Moonrise's Home rows from your Arctic Fuse 3 widgets (home first, then every hub, up to 18 rows) and adds each hub to Moonrise's main menu."
    ],
    "ar": [
     "جديد في «الواجهات»: Moonrise: الودجات من AF3. حين تكون Moonrise هي الواجهة، يبني صفوف صفحتها الرئيسية من ودجات Arctic Fuse 3 لديك (الرئيسية أولًا، ثم كل قسم، حتى 18 صفًّا)، ويضيف كل قسم إلى قائمتها الرئيسية."
-   ]
+   ],
+   "from": "5.2.2"
   },
   {
    "v": "5.2.1",
