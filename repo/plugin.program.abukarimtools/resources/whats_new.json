@@ -2,7 +2,7 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "5.2.6",
+   "v": "5.2.7",
    "en": [
     "New in Look: YouTube: TV look - TizenTube's look for YouTube's TV interface: page and side menu colours, tiles per row and focused-tile growth, and autoplay previews where the focused video plays in place of its picture. AB Tools keeps it after every YouTube update."
    ],

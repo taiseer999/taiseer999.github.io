@@ -29,7 +29,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '3'
+VERSION = '4'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
             'sound': True}
@@ -166,6 +166,29 @@ def _patch_skin(skin):
         return render(template, *args, **kwargs)
 
     skin.render = rendered
+
+    # Two TV windows opened at once (an add-on tab firing twice) write the same file: one read it half
+    # written ("Unable to load window XML ... Failed to open file", then "Non-Existent Control 100").
+    # Write it to a file of its own and move that into place, which is atomic.
+    write_window = getattr(skin, 'write_window', None)
+    if write_window and getattr(skin, 'MEDIA', None):
+        def written(template_path, xml_name, folder, fonts, measures=None, *args, **kwargs):
+            try:
+                with open(template_path, encoding='utf-8') as handle:
+                    template = handle.read()
+                target = os.path.join(folder, 'resources', 'skins', 'Default', '1080i')
+                os.makedirs(target, exist_ok=True)
+                xml = skin.render(template, fonts, skin.MEDIA, os.path.join(skin.MEDIA, 'icon.png'), measures,
+                                  skin.skin_colors(), *args, **kwargs)
+                temp = os.path.join(target, '.%s.%d.tmp' % (xml_name, os.getpid() ^ threading.get_ident()))
+                with open(temp, 'w', encoding='utf-8') as handle:
+                    handle.write(xml)
+                os.replace(temp, os.path.join(target, xml_name))
+                return folder
+            except TypeError:
+                return write_window(template_path, xml_name, folder, fonts, measures, *args, **kwargs)
+
+        skin.write_window = written
 
 
 # ---- previews ---------------------------------------------------------------------------------------
