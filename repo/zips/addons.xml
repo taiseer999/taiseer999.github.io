@@ -621,7 +621,7 @@ updated YouTube addon URL
 				<screenshot />
 		</assets>
 	</extension>
-</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.1" provider-name="Abukarim">
+</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.2" provider-name="Abukarim">
 
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
@@ -1474,7 +1474,7 @@ v6.5.1
     <screenshot>resources/screenshot-02.jpg</screenshot>
   </assets>
 </extension>
-</addon><addon id="plugin.video.youtube" name="YouTube" version="8.0.0~beta15" provider-name="anxdpanic">
+</addon><addon id="plugin.video.youtube" name="YouTube" version="8.0.0~beta15.1" provider-name="anxdpanic">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
         <import addon="inputstream.adaptive" version="21.0.0" />

@@ -70,7 +70,8 @@ ID ranges:
   32672        View: Skin settings style (5.1.0)
   32673        Look: kept after an Arctic Fuse 3 update (5.1.1)
   32674-32687  Player: Kodi X-Ray set-up (5.1.2)
-  32688-32699  5.2.0: the AF3 page - Start, Home tabs, sections
+  32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
+  32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
 """
 
 STRINGS = {
@@ -1477,4 +1478,13 @@ STRINGS = {
     32691: ('The tabs of the Arctic Fuse 3 home screen: the Arabic section, Korean media, YouTube, Dex Hub and DexWorld. Turn each one on or off.', 'تبويبات الصفحة الرئيسية في Arctic Fuse 3: القسم العربي، والمحتوى الكوري، ويوتيوب، وDex Hub، وDexWorld. فعّل كل تبويب أو أوقفه.'),
     32692: ('The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, hub positions, your lists, streaming services rows, plot text size, watched percentage, codec badges and auto trailers.', 'الصفحة الرئيسية في Arctic Fuse 3 وصفحات الأفلام والمسلسلات: ترتيب الودجات، ومواضع الأقسام، وقوائمي، وصفوف خدمات البث، وحجم خط القصة، ونسبة المشاهدة، وشارات الترميز، والتريلرات التلقائية.'),
     32693: ('Open', 'فتح'),
+    # 5.2.2: Moonrise - rows and menu items from AF3
+    32694: ('Moonrise: Widgets from AF3', 'Moonrise: الودجات من AF3'),
+    32695: ('Switch to the Moonrise skin first, then run this again.', 'انتقل إلى واجهة Moonrise أولًا، ثم أعد تشغيل هذا الخيار.'),
+    32696: ('Build the Moonrise Home rows and menu items from your Arctic Fuse 3 widgets and hubs?[CR][CR]This replaces the current custom rows and own menu items of Moonrise.', 'هل تريد بناء صفوف الصفحة الرئيسية وعناصر القائمة في Moonrise من ودجات Arctic Fuse 3 وأقسامه؟[CR][CR]سيحلّ هذا محلّ الصفوف المخصّصة وعناصر القائمة الخاصة الحالية في Moonrise.'),
+    32697: ('Could not build the Moonrise rows: %s', 'تعذّر بناء صفوف Moonrise: %s'),
+    32698: ('Moonrise ready: %d rows, %d menu items. The skin reloads once if the number of rows changed.', 'أصبحت Moonrise جاهزة: %d صفًّا و%d عنصرًا في القائمة. يُعاد تحميل الواجهة مرة واحدة إذا تغيّر عدد الصفوف.'),
+    32699: ('Menu item', 'عنصر القائمة'),
+    32700: ('Left out (Moonrise holds at most 18 rows; hidden rows, stacked rows and skin expressions are not carried over):', 'لم يُنقل (تتّسع Moonrise لـ 18 صفًّا على الأكثر، ولا تُنقل الصفوف المخفيّة ولا المكدّسة ولا تعابير الواجهة):'),
+    32701: ('Build the Home rows and main-menu items of the Moonrise skin from your Arctic Fuse 3 menu: the home widgets first, then the widgets of every hub (up to 18 rows), and each hub as a menu item. Run it while Moonrise is the active skin.', 'بناء صفوف الصفحة الرئيسية وعناصر القائمة الرئيسية في واجهة Moonrise من قائمة Arctic Fuse 3 لديك: ودجات الرئيسية أولًا، ثم ودجات كل قسم (حتى 18 صفًّا)، وكل قسم عنصرًا في القائمة. شغّله وMoonrise هي الواجهة النشطة.'),
 }

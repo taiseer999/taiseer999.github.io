@@ -93,6 +93,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'af3_lucentplayer',
                 # 4.7.28: Lucent menu + widgets from AF3 (dialogs only)
                 'lucent_from_af3',
+                # 5.2.2: Moonrise rows + menu items from AF3 (dialogs only)
+                'mr_from_af3',
                 # 3.4.39: Lucent Theme per add-on (switch list dialog)
                 'lucent_theme',
                 # 3.4.6: Font Size (original / +5% / -5%)
@@ -699,6 +701,9 @@ def router():
     elif mode == 'lucent_from_af3':
         from resources.lib import lucent_from_af3
         lucent_from_af3.run()
+    elif mode == 'mr_from_af3':                            # 5.2.2
+        from resources.lib import moonrise_from_af3
+        moonrise_from_af3.run()
     elif mode == 'lucent_theme':
         from resources.lib import lucent_toggle
         lucent_toggle.run()

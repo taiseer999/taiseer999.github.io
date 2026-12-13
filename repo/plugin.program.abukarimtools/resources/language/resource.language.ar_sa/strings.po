@@ -4656,3 +4656,35 @@ msgctxt "#32693"
 msgid "Open"
 msgstr "فتح"
 
+msgctxt "#32694"
+msgid "Moonrise: Widgets from AF3"
+msgstr "Moonrise: الودجات من AF3"
+
+msgctxt "#32695"
+msgid "Switch to the Moonrise skin first, then run this again."
+msgstr "انتقل إلى واجهة Moonrise أولًا، ثم أعد تشغيل هذا الخيار."
+
+msgctxt "#32696"
+msgid "Build the Moonrise Home rows and menu items from your Arctic Fuse 3 widgets and hubs?[CR][CR]This replaces the current custom rows and own menu items of Moonrise."
+msgstr "هل تريد بناء صفوف الصفحة الرئيسية وعناصر القائمة في Moonrise من ودجات Arctic Fuse 3 وأقسامه؟[CR][CR]سيحلّ هذا محلّ الصفوف المخصّصة وعناصر القائمة الخاصة الحالية في Moonrise."
+
+msgctxt "#32697"
+msgid "Could not build the Moonrise rows: %s"
+msgstr "تعذّر بناء صفوف Moonrise: %s"
+
+msgctxt "#32698"
+msgid "Moonrise ready: %d rows, %d menu items. The skin reloads once if the number of rows changed."
+msgstr "أصبحت Moonrise جاهزة: %d صفًّا و%d عنصرًا في القائمة. يُعاد تحميل الواجهة مرة واحدة إذا تغيّر عدد الصفوف."
+
+msgctxt "#32699"
+msgid "Menu item"
+msgstr "عنصر القائمة"
+
+msgctxt "#32700"
+msgid "Left out (Moonrise holds at most 18 rows; hidden rows, stacked rows and skin expressions are not carried over):"
+msgstr "لم يُنقل (تتّسع Moonrise لـ 18 صفًّا على الأكثر، ولا تُنقل الصفوف المخفيّة ولا المكدّسة ولا تعابير الواجهة):"
+
+msgctxt "#32701"
+msgid "Build the Home rows and main-menu items of the Moonrise skin from your Arctic Fuse 3 menu: the home widgets first, then the widgets of every hub (up to 18 rows), and each hub as a menu item. Run it while Moonrise is the active skin."
+msgstr "بناء صفوف الصفحة الرئيسية وعناصر القائمة الرئيسية في واجهة Moonrise من قائمة Arctic Fuse 3 لديك: ودجات الرئيسية أولًا، ثم ودجات كل قسم (حتى 18 صفًّا)، وكل قسم عنصرًا في القائمة. شغّله وMoonrise هي الواجهة النشطة."
+

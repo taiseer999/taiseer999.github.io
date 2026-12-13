@@ -39,6 +39,7 @@ from . import (
     rating,
     relay,
     sabr,
+    seekpreview,
     sponsorblock,
     v7bookmarks,
     watchlater,
@@ -383,6 +384,16 @@ def _is_live(resp):
     data = resp.get('streamingData', {})
     return bool(resp.get('videoDetails', {}).get('isLive')) or bool(
         data.get('hlsManifestUrl') and not any(f.get('initRange') for f in data.get('adaptiveFormats', [])))
+
+
+# The player client whose live HLS carries the sound in each variant's own segments.
+MUXED_LIVE_CLIENT = 'android'
+
+
+def _demuxed_hls(resp):
+    """Whether a live stream's HLS keeps its sound apart: video-only variants, the sound as separate renditions
+    of packed audio (AAC with an ID3 timestamp, segment by segment). The Apple clients get it that way."""
+    return '/demuxed/1/' in (resp.get('streamingData', {}).get('hlsManifestUrl') or '')
 
 
 def _subtitle_languages(hl):
@@ -1793,6 +1804,8 @@ class Plugin(pages.Pages):
                 return self._fail_resolve(_player_error_message(exc))
             client = TV
         live = _is_live(resp)
+        if live and client is not TV:
+            resp, client = self._muxed_live(video_id, resp, client)
         li = self._sabr_item(video_id, resp, client, player_url) if self._wants_sabr(live) else None
         if li is None and player_url is None:
             li = self._adaptive_item(video_id, resp, client, live)
@@ -1812,7 +1825,7 @@ class Plugin(pages.Pages):
         watch_later = watchlater.how(bool(self.params.get('wl')))
         if self.api.signed_in() and (report or rating.enabled() or watch_later):
             history.publish(video_id, path, report=report, watch_later=watch_later)
-        overlay.expect(video_id, path, live)
+        overlay.expect(video_id, path, live, None if live else seekpreview.board(resp))
         xbmcplugin.setResolvedUrl(self.handle, True, li)
 
     def overlay(self):
@@ -1894,6 +1907,10 @@ class Plugin(pages.Pages):
         li = _stream_item(path, mime, client['ua'], from_start=live and bool(self.params.get('from_start')))
         if not self.params.get('choose'):
             _cap_resolution(li)
+            if live and mime == HLS_MIME:
+                # ISA's adaptive start picks a live HLS variant by a guess at the bandwidth and, on Kodi 21, stays
+                # there: 480p30 of a 1080p60 stream. Fixed resolution plays the best variant within the cap.
+                li.setProperty(ISA + '.stream_selection_type', 'fixed-res')
         return li
 
     def _wants_sabr(self, live):
@@ -1971,6 +1988,24 @@ class Plugin(pages.Pages):
     def _fail_resolve(self, message):
         self._notify(message, error=True)
         xbmcplugin.setResolvedUrl(self.handle, False, xbmcgui.ListItem(offscreen=True))
+
+    def _muxed_live(self, video_id, resp, client):
+        """A live stream from the Android client when the one in hand keeps its sound apart (see _demuxed_hls):
+        inputstream.adaptive on Kodi 21 can't line packed audio up with the video, so the stream plays without
+        sound. The Android client's variants carry their sound in the same MPEG-TS segments. What's in hand
+        when that client has no such stream."""
+        if not _demuxed_hls(resp) or client.get('key') == MUXED_LIVE_CLIENT:
+            return resp, client
+        try:
+            other, other_client = self.api.player_as(video_id, MUXED_LIVE_CLIENT)
+        except (InnerTubeError, http.HTTPError) as exc:
+            kodi.log('live %s: no %s stream (%s)' % (video_id, MUXED_LIVE_CLIENT, exc))
+            return resp, client
+        if other and _is_live(other) and other.get('streamingData', {}).get('hlsManifestUrl') \
+                and not _demuxed_hls(other):
+            kodi.log('live %s: playing the %s stream, its sound in the video segments' % (video_id, MUXED_LIVE_CLIENT))
+            return other, other_client
+        return resp, client
 
     def _stream_source(self, video_id, resp, ua, live):
         """(path, mime) to play: the local DASH manifest, else YouTube's HLS manifest, else (None, None)."""
@@ -2292,8 +2327,12 @@ class Plugin(pages.Pages):
         xbmc.executebuiltin('Container.Refresh')
 
     def rate(self):
-        """Rate in a video's context menu."""
-        rating.from_menu(self.params['v'], self.api)
+        """Rate in a video's context menu; with status=LIKE or DISLIKE, a player's one-press button."""
+        status = self.params.get('status', '').upper()
+        if status in ('LIKE', 'DISLIKE'):
+            rating.toggle(self.params['v'], status, self.api)
+        else:
+            rating.from_menu(self.params['v'], self.api)
 
     def refresh(self):
         """Load the listing again from YouTube: pages are cached for a while, so drop the cache first."""

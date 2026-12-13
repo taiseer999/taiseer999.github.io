@@ -40,6 +40,9 @@ MORE_AT = 6  # load more of a row once the focus is this close to its end
 PLAY_WAIT = 60  # seconds to wait for a chosen video to start before giving up on following it
 PLAY_POLL = 2  # seconds between readings of the playback position
 ENDED_WAIT = 2  # seconds Kodi has, once the player stops, to say playback ended
+# Pages that list the watch history: built again once a video stops, so it goes to the front of History.
+HISTORY_PAGES = ('FEhistory', 'FElibrary', 'FEmy_youtube')
+HISTORY_WAIT = 3  # seconds YouTube has, once a video stops, to take the service's last report of it
 ENDED_STEP = 0.25
 PLOT_SCROLL = 'plot.scroll'  # set while the description may scroll (see _restart_plot_scroll)
 PLOT_SETTLE = 0.3  # seconds the description's scrolling stays off after a move
@@ -667,16 +670,16 @@ class TVWindow(xbmcgui.WindowXML):
             playback.request_mode(video_id, router.other_mode())
         in_watch_later = watchlater.tile_listed(item, self._screen_id())
         playback.request_fullscreen(video_id)
-        xbmc.executebuiltin('PlayMedia(%s)' % router.url_for('play', v=video_id, t=start or None,
+        xbmc.executebuiltin('PlayMedia(%s,noresume)' % router.url_for('play', v=video_id, t=start or None,
                                                               choose=1 if choose else None,
                                                               from_start=1 if from_start else None,
                                                               wl=1 if in_watch_later else None))
         if item['live'] or item.get('upcoming'):
             return  # a stream keeps no progress: its position is only where the live edge was
-        threading.Thread(target=self._follow_playback, args=(video_id, item['title']),
+        threading.Thread(target=self._follow_playback, args=(video_id, item['title'], item['duration']),
                          name='youtube-tv-progress').start()
 
-    def _follow_playback(self, video_id, title):
+    def _follow_playback(self, video_id, title, duration=0):
         """Note how far into the video playback gets, then show it on its tiles. Kodi doesn't say where a
         video was stopped, so the position is read every couple of seconds while it plays."""
         player = xbmc.Player()
@@ -706,11 +709,31 @@ class TVWindow(xbmcgui.WindowXML):
                 break
             if monitor.waitForAbort(PLAY_POLL):
                 return
-        percent = model.watched_percent(position, total)
+        percent = model.watched_percent(position, total, duration)
         if percent:
             self._mark_watched(video_id, percent)
         if related.wanted() and self._ended_since(ends, monitor) and related.nothing_follows(monitor, player):
             self._show_related_after(video_id, title)
+        self._reload_history(monitor)
+
+    def _lists_history(self):
+        """Whether the shown page lists the watch history that playback from here adds to: signed in, with
+        Watch history on (the service tells YouTube what was watched)."""
+        screen = self.screen
+        return bool(screen and (getattr(screen, 'desc', None) or {}).get('id') in HISTORY_PAGES and
+                    auth.active_account()[0] and kodi.setting_bool('report_history'))
+
+    def _reload_history(self, monitor):
+        """After playback, fetch the Library or History page again once YouTube has the watch, so the video
+        moves to the front of History; the cached page would keep the old order for its PAGE_TTL. Nothing
+        happens when another page shows by then, or playback started again."""
+        if not self._lists_history():
+            return
+        shown = self.screen
+        if monitor.waitForAbort(HISTORY_WAIT) or self.screen is not shown or xbmc.Player().isPlaying():
+            return
+        kodi.Cache.prune(0)  # the cached pages hold the old order
+        self._guarded(self._rebuild_screen)
 
     def _ended_since(self, ends, monitor):
         """Whether Kodi said playback ended (played to the end, not stopped) since the watcher counted `ends`.

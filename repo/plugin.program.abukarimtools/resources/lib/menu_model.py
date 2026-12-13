@@ -65,6 +65,7 @@ CATEGORIES = [
     ('profiles', 32473, 'cat_profiles', [
         ('skin_switch',     30009),
         ('lucent_from_af3', 32089),
+        ('mr_from_af3',     32694),         # 5.2.2: Moonrise rows + menu from AF3
         ('profile_export',  30596),
         ('profile_restore', 30597),
     ]),
@@ -177,6 +178,7 @@ ICON_FILES = {
     'af3_lucent':     'resources/icons/af3_lucent.png',
     'af3_lucentplayer': 'resources/icons/af3_lucentplayer.png',
     'lucent_from_af3': 'resources/icons/lucent_from_af3.png',
+    'mr_from_af3':    'resources/icons/mr_from_af3.png',      # 5.2.2
     'af3_plotsize':   'resources/icons/af3_plotsize.png',
     'af3_hubside':    'resources/icons/af3_hubside.png',      # 4.12.168
     'af3_discmenu':   'resources/icons/af3_discmenu.png',
@@ -263,6 +265,7 @@ DESC = {
     'af3_hubside': 32620,
     'af3_lookkeep': 32665,                  # 5.0.5
     'xray_setup': 32675,                    # 5.1.2
+    'mr_from_af3': 32701,                   # 5.2.2
 }
 
 # 4.12.165: which players an entry of the Player page acts on - a line put

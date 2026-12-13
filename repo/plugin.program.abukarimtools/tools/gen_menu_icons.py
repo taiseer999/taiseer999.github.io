@@ -232,6 +232,18 @@ def globe_tab(c):                       # DexWorld: a globe in a tab
 
 
 # name -> (cairo painter, text overlay or None, text size, text y-centre)
+def moon_rows(c):                       # 5.2.2: a crescent moon over three rows
+    import math as _m
+    c.arc(236, 180, 100, 0, 2 * _m.pi)
+    _fill(c)
+    c.arc(290, 146, 88, 0, 2 * _m.pi)
+    _fill(c, BG)
+    for i, y in enumerate((338, 392, 446)):
+        c.move_to(126, y)
+        c.line_to(386 - i * 70, y)
+        _stroke(c, BLUE if i == 0 else WHITE, 28)
+
+
 ICONS = {
     'af3_defaultosd': (defaultosd, None, 0, 0),
     'af3_osdpanel':   (osdpanel, None, 0, 0),
@@ -250,6 +262,7 @@ ICONS = {
     'af3_lookkeep':   (lookkeep, None, 0, 0),
     'ab_glass':       (glass, None, 0, 0),
     'sec_home':       (home, None, 0, 0),
+    'mr_from_af3':    (moon_rows, None, 0, 0),
 }
 
 

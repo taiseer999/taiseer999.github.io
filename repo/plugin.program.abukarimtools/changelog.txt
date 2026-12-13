@@ -1,3 +1,22 @@
+v5.2.2  (2026-12-13)
+- NEW: Skins > Moonrise: Widgets from AF3 - builds the Home rows and the
+  own main-menu items of the Moonrise skin (CE-Repo/skin.moonrise) from the
+  Arctic Fuse 3 menu on this box, as "Glass: Widgets from AF3" does for
+  Lucent (resources/lib/moonrise_from_af3.py). Rows: the home widgets
+  first, then the widgets of every enabled hub in hub order, up to
+  Moonrise's 18 (Skin.String CustomRow.<n>.Path/Label/Target/Addon/Art);
+  a repeated label gets its hub's name in front; Landscape / Gatefold /
+  Square / Wide styles -> landscape cards, the rest posters. Each hub is a
+  menu item (script.skinvariables node skin.moonrise/custommenu) opening
+  its own path, its TMDb Helper Browse entry, its first sub-menu entry or
+  its first widget; the Live TV hub turns on Moonrise's own Live TV item.
+  Hidden and Stacked Folder rows and $INFO/$VAR paths are left out and
+  listed; AF3's special://skin/ playlists point to the AF3 folder. Then
+  Moonrise's rowsgen.py builds the slots and reloads the skin once when
+  their number changed. Moonrise must be the active skin; replaces its
+  current custom rows and own menu items (asked first). Own icon
+  (tools/gen_menu_icons.py moon_rows).
+
 v5.2.1  (2026-12-13)
 - CHANGE: Search All - the pills under the title (year, rating, MPAA,
   genres, episode code) have a darker background, readable on a bright
