@@ -1,0 +1,406 @@
+# Kodi Media Center language file
+msgid ""
+msgstr ""
+"Project-Id-Version: service.screenrec.pro\n"
+"Language: ar_sa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30100"
+msgid "Video"
+msgstr "الفيديو"
+
+msgctxt "#30101"
+msgid "Resolution (Kodi mode only)"
+msgstr "الدقة (وضع Kodi فقط)"
+
+msgctxt "#30102"
+msgid "Frame rate (fps)"
+msgstr "معدل الإطارات (إطار/ثانية)"
+
+msgctxt "#30103"
+msgid "Quality"
+msgstr "الجودة"
+
+msgctxt "#30104"
+msgid "Encoder"
+msgstr "المُرمِّز"
+
+msgctxt "#30105"
+msgid "Encoder CPU priority"
+msgstr "أولوية المعالج للترميز"
+
+msgctxt "#30106"
+msgid "Encoder preset"
+msgstr "سرعة الترميز (preset)"
+
+msgctxt "#30110"
+msgid "854x480 (light)"
+msgstr "854x480 (خفيف)"
+
+msgctxt "#30111"
+msgid "1280x720 (recommended)"
+msgstr "1280x720 (موصى به)"
+
+msgctxt "#30113"
+msgid "640x360 (lightest)"
+msgstr "640x360 (الأخف)"
+
+msgctxt "#30114"
+msgid "960x540 (medium)"
+msgstr "960x540 (متوسط)"
+
+msgctxt "#30115"
+msgid "24"
+msgstr "24"
+
+msgctxt "#30116"
+msgid "25"
+msgstr "25"
+
+msgctxt "#30117"
+msgid "30"
+msgstr "30"
+
+msgctxt "#30120"
+msgid "Low (small file)"
+msgstr "منخفضة (ملف صغير)"
+
+msgctxt "#30121"
+msgid "Medium"
+msgstr "متوسطة"
+
+msgctxt "#30122"
+msgid "High"
+msgstr "عالية"
+
+msgctxt "#30125"
+msgid "Software x264 (reliable)"
+msgstr "برمجي x264 (مضمون)"
+
+msgctxt "#30126"
+msgid "Hardware v4l2 (experimental)"
+msgstr "عتادي v4l2 (تجريبي)"
+
+msgctxt "#30130"
+msgid "Low (protects playback)"
+msgstr "منخفضة (تحمي تشغيل الفيديو)"
+
+msgctxt "#30131"
+msgid "Medium"
+msgstr "متوسطة"
+
+msgctxt "#30132"
+msgid "High (may affect playback)"
+msgstr "عالية (قد تؤثر على التشغيل)"
+
+msgctxt "#30135"
+msgid "ultrafast (lightest)"
+msgstr "ultrafast (الأخف)"
+
+msgctxt "#30136"
+msgid "superfast"
+msgstr "superfast"
+
+msgctxt "#30137"
+msgid "veryfast (heavier, smaller)"
+msgstr "veryfast (أثقل وأصغر حجماً)"
+
+msgctxt "#30140"
+msgid "During video: follow the video frame rate"
+msgstr "أثناء الفيديو: اتبع معدل الفيديو تلقائياً"
+
+msgctxt "#30141"
+msgid "Capture threads (more = smoother, heavier)"
+msgstr "عدد خيوط الالتقاط (أكثر = أسلس وأثقل)"
+
+msgctxt "#30142"
+msgid "Constant frame rate CFR (default VFR is more accurate)"
+msgstr "توقيت ثابت CFR (الافتراضي: متغير VFR أدق)"
+
+msgctxt "#30143"
+msgid "Sync accuracy with the video"
+msgstr "دقة التزامن مع الفيديو"
+
+msgctxt "#30144"
+msgid "Economy (one read per frame)"
+msgstr "توفير (قراءة واحدة لكل إطار)"
+
+msgctxt "#30145"
+msgid "1"
+msgstr "1"
+
+msgctxt "#30146"
+msgid "2"
+msgstr "2"
+
+msgctxt "#30147"
+msgid "3"
+msgstr "3"
+
+msgctxt "#30148"
+msgid "4"
+msgstr "4"
+
+msgctxt "#30149"
+msgid "Balanced (x1.5) - recommended"
+msgstr "متوازن (×1.5) - موصى به"
+
+msgctxt "#30150"
+msgid "Smoothest (x2, heavier on CPU)"
+msgstr "أسلس (×2، أثقل على المعالج)"
+
+msgctxt "#30200"
+msgid "Saving and control"
+msgstr "الحفظ والتحكم"
+
+msgctxt "#30201"
+msgid "Save folder"
+msgstr "مجلد الحفظ"
+
+msgctxt "#30202"
+msgid "Countdown before start (s)"
+msgstr "العدّ التنازلي قبل البدء (ثانية)"
+
+msgctxt "#30203"
+msgid "Max duration in minutes (0 = unlimited)"
+msgstr "أقصى مدة بالدقائق (0 = بلا حد)"
+
+msgctxt "#30204"
+msgid "Stop when free space is below (MB)"
+msgstr "إيقاف عند انخفاض المساحة الحرة عن (ميجابايت)"
+
+msgctxt "#30205"
+msgid "Start/stop hotkey"
+msgstr "اختصار تشغيل/إيقاف التسجيل"
+
+msgctxt "#30206"
+msgid "Show notifications"
+msgstr "إظهار الإشعارات"
+
+msgctxt "#30207"
+msgid "Finalize to standard MP4"
+msgstr "تحويل الملف النهائي إلى MP4 قياسي"
+
+msgctxt "#30210"
+msgid "None"
+msgstr "بدون"
+
+msgctxt "#30211"
+msgid "Red button"
+msgstr "الزر الأحمر"
+
+msgctxt "#30212"
+msgid "Green button"
+msgstr "الزر الأخضر"
+
+msgctxt "#30213"
+msgid "Yellow button"
+msgstr "الزر الأصفر"
+
+msgctxt "#30214"
+msgid "Blue button"
+msgstr "الزر الأزرق"
+
+msgctxt "#30215"
+msgid "REC button"
+msgstr "زر التسجيل REC"
+
+msgctxt "#30216"
+msgid "Keyboard F9"
+msgstr "لوحة المفاتيح F9"
+
+msgctxt "#30217"
+msgid "Keyboard F10"
+msgstr "لوحة المفاتيح F10"
+
+msgctxt "#30300"
+msgid "Tools"
+msgstr "أدوات"
+
+msgctxt "#30301"
+msgid "Test capture (image + report)"
+msgstr "اختبار الالتقاط (صورة + تقرير)"
+
+msgctxt "#30302"
+msgid "Install / update hotkey"
+msgstr "تثبيت / تحديث الاختصار"
+
+msgctxt "#30303"
+msgid "Open recordings folder"
+msgstr "فتح مجلد التسجيلات"
+
+msgctxt "#30304"
+msgid "Send problem report (WhatsApp / Telegram / email)"
+msgstr "إرسال تقرير مشكلة (واتساب / تيليجرام / بريد)"
+
+msgctxt "#30305"
+msgid "Verbose log (debug)"
+msgstr "سجل تفصيلي (Debug)"
+
+msgctxt "#30400"
+msgid "Recording starts in {} s"
+msgstr "سيبدأ التسجيل بعد {} ثوانٍ"
+
+msgctxt "#30401"
+msgid "Recording started"
+msgstr "بدأ التسجيل"
+
+msgctxt "#30402"
+msgid "Saving recording ..."
+msgstr "جارٍ حفظ التسجيل ..."
+
+msgctxt "#30403"
+msgid "Saved: {}"
+msgstr "تم الحفظ: {}"
+
+msgctxt "#30404"
+msgid "No active recording"
+msgstr "لا يوجد تسجيل نشط"
+
+msgctxt "#30405"
+msgid "A recording is active or being saved"
+msgstr "يوجد تسجيل نشط أو قيد الحفظ"
+
+msgctxt "#30406"
+msgid "FFmpeg not found"
+msgstr "لم يتم العثور على FFmpeg"
+
+msgctxt "#30407"
+msgid "Recording failed, check the logs"
+msgstr "فشل التسجيل، راجع السجلات"
+
+msgctxt "#30408"
+msgid "Recording stopped: low free space"
+msgstr "توقف التسجيل: المساحة الحرة منخفضة"
+
+msgctxt "#30409"
+msgid "Recording stopped: maximum duration reached"
+msgstr "توقف التسجيل: بلغ الحد الأقصى للمدة"
+
+msgctxt "#30410"
+msgid "Service not ready. Restart Kodi or enable the add-on."
+msgstr "الخدمة غير جاهزة. أعد تشغيل Kodi أو فعّل الإضافة."
+
+msgctxt "#30411"
+msgid "This Kodi build lacks composite RenderCapture"
+msgstr "هذا الإصدار من Kodi لا يدعم الالتقاط المركّب (RenderCapture)"
+
+msgctxt "#30412"
+msgid "Hotkey updated. Restart Kodi if it does not work."
+msgstr "تم تحديث الاختصار. إن لم يعمل أعد تشغيل Kodi."
+
+msgctxt "#30413"
+msgid "Hardware encoder unavailable, using software"
+msgstr "المرمّز العتادي غير متاح، تم استخدام البرمجي"
+
+msgctxt "#30414"
+msgid "Merged {} parts into one file"
+msgstr "تم دمج {} أجزاء في ملف واحد"
+
+msgctxt "#30415"
+msgid "Could not merge parts, files kept separately"
+msgstr "تعذّر دمج الأجزاء، الملفات محفوظة منفصلة"
+
+msgctxt "#30416"
+msgid "Log bundle created:\n{}"
+msgstr "تم إنشاء حزمة السجلات:\n{}"
+
+msgctxt "#30417"
+msgid "No frames were captured. Run the capture test in settings."
+msgstr "لم تُلتقط أي إطارات. شغّل اختبار الالتقاط من الإعدادات."
+
+msgctxt "#30418"
+msgid "Cannot write to the save folder"
+msgstr "تعذّر الكتابة في مجلد الحفظ"
+
+msgctxt "#30419"
+msgid "Not enough free space"
+msgstr "المساحة الحرة غير كافية"
+
+msgctxt "#30420"
+msgid "Encoder restarted after an interruption"
+msgstr "حدث انقطاع في الترميز وتمت إعادة تشغيله"
+
+msgctxt "#30421"
+msgid "Capture test report"
+msgstr "تقرير اختبار الالتقاط"
+
+msgctxt "#30430"
+msgid "Open this link in your phone browser (same Wi-Fi):\n\n{}\n\nPress OK when finished to close the page."
+msgstr "افتح هذا الرابط في متصفح هاتفك (على نفس شبكة الواي فاي):\n\n{}\n\nاضغط موافق عند الانتهاء لإغلاق الصفحة."
+
+msgctxt "#30431"
+msgid "Could not start the report page"
+msgstr "تعذّر تشغيل صفحة التقرير"
+
+msgctxt "#30432"
+msgid "Measuring starts in {} s. Go back to the video and leave it playing (takes about 30 s)."
+msgstr "سيبدأ القياس بعد {} ثوانٍ. ارجع إلى الفيديو الآن واتركه يعمل (يستغرق القياس نحو نصف دقيقة)."
+
+msgctxt "#30433"
+msgid "Scan the code with your phone camera"
+msgstr "امسح الرمز بكاميرا جوالك"
+
+msgctxt "#30434"
+msgid "1. Open the phone camera"
+msgstr "١. افتح كاميرا الجوال"
+
+msgctxt "#30435"
+msgid "2. Point it at the code"
+msgstr "٢. وجّهها نحو الرمز"
+
+msgctxt "#30436"
+msgid "3. Tap the link that appears"
+msgstr "٣. اضغط على الرابط الذي يظهر"
+
+msgctxt "#30437"
+msgid "Phone and TV must be on the same Wi-Fi"
+msgstr "الجوال والتلفاز على نفس شبكة الواي فاي"
+
+msgctxt "#30438"
+msgid "Press Back to close"
+msgstr "اضغط رجوع للإغلاق"
+
+msgctxt "#30439"
+msgid "Or type the link manually:"
+msgstr "أو اكتب الرابط يدوياً:"
+
+msgctxt "#30440"
+msgid "Self-check: the page works (OK)"
+msgstr "فحص ذاتي: الصفحة تعمل (OK)"
+
+msgctxt "#30441"
+msgid "Self-check failed: {}"
+msgstr "فحص ذاتي فشل: {}"
+
+msgctxt "#30450"
+msgid "Direct capture test (experimental)"
+msgstr "اختبار الالتقاط المباشر (تجريبي)"
+
+msgctxt "#30452"
+msgid "Capture source"
+msgstr "مصدر الالتقاط"
+
+msgctxt "#30453"
+msgid "Kodi mode (tone-maps HDR to SDR, slower)"
+msgstr "وضع Kodi (يحوّل HDR إلى SDR، أبطأ)"
+
+msgctxt "#30454"
+msgid "Direct 1080p (smoothest, for SDR)"
+msgstr "مباشر 1080p (الأسلس، لـ SDR)"
+
+msgctxt "#30455"
+msgid "Auto: direct, switches to Kodi mode for HDR/DV (recommended)"
+msgstr "تلقائي: مباشر، ويتحول لوضع Kodi مع HDR/DV (موصى به)"
+
+msgctxt "#30460"
+msgid "Direct capture unavailable ({}). Using Kodi mode."
+msgstr "الالتقاط المباشر غير متاح ({}). استُخدم وضع Kodi."
+
+msgctxt "#30470"
+msgid "Manual performance tuning (experts: disables auto-tuning)"
+msgstr "ضبط يدوي للأداء (للخبراء: يعطّل الضبط التلقائي)"
+

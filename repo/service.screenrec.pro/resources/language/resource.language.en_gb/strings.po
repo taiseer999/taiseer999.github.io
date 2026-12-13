@@ -1,0 +1,406 @@
+# Kodi Media Center language file
+msgid ""
+msgstr ""
+"Project-Id-Version: service.screenrec.pro\n"
+"Language: en_gb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30100"
+msgid "Video"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Resolution (Kodi mode only)"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Frame rate (fps)"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Quality"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Encoder"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Encoder CPU priority"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Encoder preset"
+msgstr ""
+
+msgctxt "#30110"
+msgid "854x480 (light)"
+msgstr ""
+
+msgctxt "#30111"
+msgid "1280x720 (recommended)"
+msgstr ""
+
+msgctxt "#30113"
+msgid "640x360 (lightest)"
+msgstr ""
+
+msgctxt "#30114"
+msgid "960x540 (medium)"
+msgstr ""
+
+msgctxt "#30115"
+msgid "24"
+msgstr ""
+
+msgctxt "#30116"
+msgid "25"
+msgstr ""
+
+msgctxt "#30117"
+msgid "30"
+msgstr ""
+
+msgctxt "#30120"
+msgid "Low (small file)"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Medium"
+msgstr ""
+
+msgctxt "#30122"
+msgid "High"
+msgstr ""
+
+msgctxt "#30125"
+msgid "Software x264 (reliable)"
+msgstr ""
+
+msgctxt "#30126"
+msgid "Hardware v4l2 (experimental)"
+msgstr ""
+
+msgctxt "#30130"
+msgid "Low (protects playback)"
+msgstr ""
+
+msgctxt "#30131"
+msgid "Medium"
+msgstr ""
+
+msgctxt "#30132"
+msgid "High (may affect playback)"
+msgstr ""
+
+msgctxt "#30135"
+msgid "ultrafast (lightest)"
+msgstr ""
+
+msgctxt "#30136"
+msgid "superfast"
+msgstr ""
+
+msgctxt "#30137"
+msgid "veryfast (heavier, smaller)"
+msgstr ""
+
+msgctxt "#30140"
+msgid "During video: follow the video frame rate"
+msgstr ""
+
+msgctxt "#30141"
+msgid "Capture threads (more = smoother, heavier)"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Constant frame rate CFR (default VFR is more accurate)"
+msgstr ""
+
+msgctxt "#30143"
+msgid "Sync accuracy with the video"
+msgstr ""
+
+msgctxt "#30144"
+msgid "Economy (one read per frame)"
+msgstr ""
+
+msgctxt "#30145"
+msgid "1"
+msgstr ""
+
+msgctxt "#30146"
+msgid "2"
+msgstr ""
+
+msgctxt "#30147"
+msgid "3"
+msgstr ""
+
+msgctxt "#30148"
+msgid "4"
+msgstr ""
+
+msgctxt "#30149"
+msgid "Balanced (x1.5) - recommended"
+msgstr ""
+
+msgctxt "#30150"
+msgid "Smoothest (x2, heavier on CPU)"
+msgstr ""
+
+msgctxt "#30200"
+msgid "Saving and control"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Save folder"
+msgstr ""
+
+msgctxt "#30202"
+msgid "Countdown before start (s)"
+msgstr ""
+
+msgctxt "#30203"
+msgid "Max duration in minutes (0 = unlimited)"
+msgstr ""
+
+msgctxt "#30204"
+msgid "Stop when free space is below (MB)"
+msgstr ""
+
+msgctxt "#30205"
+msgid "Start/stop hotkey"
+msgstr ""
+
+msgctxt "#30206"
+msgid "Show notifications"
+msgstr ""
+
+msgctxt "#30207"
+msgid "Finalize to standard MP4"
+msgstr ""
+
+msgctxt "#30210"
+msgid "None"
+msgstr ""
+
+msgctxt "#30211"
+msgid "Red button"
+msgstr ""
+
+msgctxt "#30212"
+msgid "Green button"
+msgstr ""
+
+msgctxt "#30213"
+msgid "Yellow button"
+msgstr ""
+
+msgctxt "#30214"
+msgid "Blue button"
+msgstr ""
+
+msgctxt "#30215"
+msgid "REC button"
+msgstr ""
+
+msgctxt "#30216"
+msgid "Keyboard F9"
+msgstr ""
+
+msgctxt "#30217"
+msgid "Keyboard F10"
+msgstr ""
+
+msgctxt "#30300"
+msgid "Tools"
+msgstr ""
+
+msgctxt "#30301"
+msgid "Test capture (image + report)"
+msgstr ""
+
+msgctxt "#30302"
+msgid "Install / update hotkey"
+msgstr ""
+
+msgctxt "#30303"
+msgid "Open recordings folder"
+msgstr ""
+
+msgctxt "#30304"
+msgid "Send problem report (WhatsApp / Telegram / email)"
+msgstr ""
+
+msgctxt "#30305"
+msgid "Verbose log (debug)"
+msgstr ""
+
+msgctxt "#30400"
+msgid "Recording starts in {} s"
+msgstr ""
+
+msgctxt "#30401"
+msgid "Recording started"
+msgstr ""
+
+msgctxt "#30402"
+msgid "Saving recording ..."
+msgstr ""
+
+msgctxt "#30403"
+msgid "Saved: {}"
+msgstr ""
+
+msgctxt "#30404"
+msgid "No active recording"
+msgstr ""
+
+msgctxt "#30405"
+msgid "A recording is active or being saved"
+msgstr ""
+
+msgctxt "#30406"
+msgid "FFmpeg not found"
+msgstr ""
+
+msgctxt "#30407"
+msgid "Recording failed, check the logs"
+msgstr ""
+
+msgctxt "#30408"
+msgid "Recording stopped: low free space"
+msgstr ""
+
+msgctxt "#30409"
+msgid "Recording stopped: maximum duration reached"
+msgstr ""
+
+msgctxt "#30410"
+msgid "Service not ready. Restart Kodi or enable the add-on."
+msgstr ""
+
+msgctxt "#30411"
+msgid "This Kodi build lacks composite RenderCapture"
+msgstr ""
+
+msgctxt "#30412"
+msgid "Hotkey updated. Restart Kodi if it does not work."
+msgstr ""
+
+msgctxt "#30413"
+msgid "Hardware encoder unavailable, using software"
+msgstr ""
+
+msgctxt "#30414"
+msgid "Merged {} parts into one file"
+msgstr ""
+
+msgctxt "#30415"
+msgid "Could not merge parts, files kept separately"
+msgstr ""
+
+msgctxt "#30416"
+msgid "Log bundle created:\n{}"
+msgstr ""
+
+msgctxt "#30417"
+msgid "No frames were captured. Run the capture test in settings."
+msgstr ""
+
+msgctxt "#30418"
+msgid "Cannot write to the save folder"
+msgstr ""
+
+msgctxt "#30419"
+msgid "Not enough free space"
+msgstr ""
+
+msgctxt "#30420"
+msgid "Encoder restarted after an interruption"
+msgstr ""
+
+msgctxt "#30421"
+msgid "Capture test report"
+msgstr ""
+
+msgctxt "#30430"
+msgid "Open this link in your phone browser (same Wi-Fi):\n\n{}\n\nPress OK when finished to close the page."
+msgstr ""
+
+msgctxt "#30431"
+msgid "Could not start the report page"
+msgstr ""
+
+msgctxt "#30432"
+msgid "Measuring starts in {} s. Go back to the video and leave it playing (takes about 30 s)."
+msgstr ""
+
+msgctxt "#30433"
+msgid "Scan the code with your phone camera"
+msgstr ""
+
+msgctxt "#30434"
+msgid "1. Open the phone camera"
+msgstr ""
+
+msgctxt "#30435"
+msgid "2. Point it at the code"
+msgstr ""
+
+msgctxt "#30436"
+msgid "3. Tap the link that appears"
+msgstr ""
+
+msgctxt "#30437"
+msgid "Phone and TV must be on the same Wi-Fi"
+msgstr ""
+
+msgctxt "#30438"
+msgid "Press Back to close"
+msgstr ""
+
+msgctxt "#30439"
+msgid "Or type the link manually:"
+msgstr ""
+
+msgctxt "#30440"
+msgid "Self-check: the page works (OK)"
+msgstr ""
+
+msgctxt "#30441"
+msgid "Self-check failed: {}"
+msgstr ""
+
+msgctxt "#30450"
+msgid "Direct capture test (experimental)"
+msgstr ""
+
+msgctxt "#30452"
+msgid "Capture source"
+msgstr ""
+
+msgctxt "#30453"
+msgid "Kodi mode (tone-maps HDR to SDR, slower)"
+msgstr ""
+
+msgctxt "#30454"
+msgid "Direct 1080p (smoothest, for SDR)"
+msgstr ""
+
+msgctxt "#30455"
+msgid "Auto: direct, switches to Kodi mode for HDR/DV (recommended)"
+msgstr ""
+
+msgctxt "#30460"
+msgid "Direct capture unavailable ({}). Using Kodi mode."
+msgstr ""
+
+msgctxt "#30470"
+msgid "Manual performance tuning (experts: disables auto-tuning)"
+msgstr ""
+

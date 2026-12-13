@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+  <section id="service.screenrec.pro">
+
+    <category id="video" label="30100">
+      <group id="1">
+        <setting id="manual_tuning" type="boolean" label="30470">
+          <level>3</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="capture_mode" type="integer" label="30452">
+          <level>3</level>
+          <default>2</default>
+          <constraints>
+            <options>
+              <option label="30453">0</option>
+              <option label="30454">1</option>
+              <option label="30455">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="resolution" type="integer" label="30101">
+          <level>3</level>
+          <default>4</default>
+          <constraints>
+            <options>
+              <option label="30113">3</option>
+              <option label="30110">0</option>
+              <option label="30114">4</option>
+              <option label="30111">1</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="fps" type="integer" label="30102">
+          <level>3</level>
+          <default>2</default>
+          <constraints>
+            <options>
+              <option label="30115">0</option>
+              <option label="30116">1</option>
+              <option label="30117">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="follow_video" type="boolean" label="30140">
+          <level>3</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="workers" type="integer" label="30141">
+          <level>3</level>
+          <default>2</default>
+          <constraints>
+            <options>
+              <option label="30145">1</option>
+              <option label="30146">2</option>
+              <option label="30147">3</option>
+              <option label="30148">4</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="quality" type="integer" label="30103">
+          <level>0</level>
+          <default>2</default>
+          <constraints>
+            <options>
+              <option label="30120">0</option>
+              <option label="30121">1</option>
+              <option label="30122">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="encoder" type="integer" label="30104">
+          <level>3</level>
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30125">0</option>
+              <option label="30126">1</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="preset" type="integer" label="30106">
+          <level>3</level>
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30135">0</option>
+              <option label="30136">1</option>
+              <option label="30137">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="oversample" type="integer" label="30143">
+          <level>3</level>
+          <default>1</default>
+          <constraints>
+            <options>
+              <option label="30144">0</option>
+              <option label="30149">1</option>
+              <option label="30150">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="cfr" type="boolean" label="30142">
+          <level>3</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="priority" type="integer" label="30105">
+          <level>3</level>
+          <default>1</default>
+          <constraints>
+            <options>
+              <option label="30130">0</option>
+              <option label="30131">1</option>
+              <option label="30132">2</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+      </group>
+    </category>
+
+    <category id="saving" label="30200">
+      <group id="1">
+        <setting id="save_path" type="path" label="30201">
+          <level>0</level>
+          <default>/storage/videos/</default>
+          <constraints>
+            <writable>true</writable>
+          </constraints>
+          <control type="button" format="path">
+            <heading>30201</heading>
+          </control>
+        </setting>
+        <setting id="countdown" type="integer" label="30202">
+          <level>0</level>
+          <default>3</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>1</step>
+            <maximum>10</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="max_minutes" type="integer" label="30203">
+          <level>0</level>
+          <default>0</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>5</step>
+            <maximum>240</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="min_free_mb" type="integer" label="30204">
+          <level>0</level>
+          <default>500</default>
+          <constraints>
+            <minimum>100</minimum>
+            <step>100</step>
+            <maximum>5000</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="remux" type="boolean" label="30207">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="notify" type="boolean" label="30206">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="hotkey" type="integer" label="30205">
+          <level>0</level>
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30210">0</option>
+              <option label="30211">1</option>
+              <option label="30212">2</option>
+              <option label="30213">3</option>
+              <option label="30214">4</option>
+              <option label="30215">5</option>
+              <option label="30216">6</option>
+              <option label="30217">7</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="act_keymap" type="action" label="30302">
+          <level>0</level>
+          <data>RunScript(service.screenrec.pro,install_keymap)</data>
+          <control type="button" format="action"/>
+        </setting>
+      </group>
+    </category>
+
+    <category id="tools" label="30300">
+      <group id="1">
+        <setting id="act_test" type="action" label="30301">
+          <level>0</level>
+          <data>RunScript(service.screenrec.pro,test)</data>
+          <control type="button" format="action"/>
+        </setting>
+        <setting id="act_vdin" type="action" label="30450">
+          <level>0</level>
+          <data>RunScript(service.screenrec.pro,vdin_test)</data>
+          <control type="button" format="action"/>
+        </setting>
+        <setting id="act_folder" type="action" label="30303">
+          <level>0</level>
+          <data>RunScript(service.screenrec.pro,open_folder)</data>
+          <control type="button" format="action"/>
+        </setting>
+        <setting id="act_logs" type="action" label="30304">
+          <level>0</level>
+          <data>RunScript(service.screenrec.pro,send_report)</data>
+          <control type="button" format="action"/>
+        </setting>
+        <setting id="profile_version" type="integer" label="30300">
+          <level>4</level>
+          <default>0</default>
+          <control type="edit" format="integer"/>
+        </setting>
+        <setting id="debug" type="boolean" label="30305">
+          <level>0</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+
+  </section>
+</settings>
