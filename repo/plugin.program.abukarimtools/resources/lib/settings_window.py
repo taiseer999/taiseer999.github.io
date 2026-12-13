@@ -149,12 +149,21 @@ def _classic(page):
     xbmc.executebuiltin('ActivateWindow(Programs,"plugin://%s/?view=list",return)' % ADDON_ID)
 
 
+# 5.2.0: name prefixes a card of the AF3 page leaves out (the section says it)
+_CARD_PREFIXES = ('Search All', '\u0627\u0644\u0628\u062d\u062b \u0627\u0644\u0634\u0627\u0645\u0644',
+                  'Arctic Fuse 3', 'Light Player',
+                  '\u0627\u0644\u0645\u0634\u063a\u0651\u0644 \u0627\u0644\u062e\u0641\u064a\u0641')
+
+
 class ToolsModel(object):
     title = 'ABUKARIM TOOLS'
     key = 'tools'
 
-    def __init__(self, short=False):
+    def __init__(self, short=False, flat=False):
         self.short = short              # 4.12.174: picture view - shorter names
+        # 5.2.0: Arctic Fuse 3 page - menu_model.SECTIONS in the left column,
+        # each setting a picture card of its own (no group dialogs)
+        self.flat = flat
         addon = xbmcaddon.Addon(ADDON_ID)
         self.version = addon.getAddonInfo('version')
         p = xbmcvfs.translatePath(addon.getAddonInfo('path'))
@@ -165,6 +174,13 @@ class ToolsModel(object):
         t = T(label_id)
         if self.short:
             t = re.sub(r'\s*[(（][^()（）]*[)）]\s*$', '', t).strip() or t
+        if self.flat:
+            # 5.2.0: the section already says where - "Search All: my
+            # folders" is "my folders" on its card in Sources and subtitles
+            for pre in _CARD_PREFIXES:
+                if t.startswith(pre + ':') and len(t) > len(pre) + 2:
+                    t = t[len(pre) + 1:].strip()
+                    break
         return t
 
     def _icon(self, key):
@@ -186,13 +202,36 @@ class ToolsModel(object):
         return glass_look.is_on()
 
     def categories(self):
+        if self.flat:
+            return self._sections() + self._tail()
         out = [{'key': key, 'label': T(label_id), 'icon': self._icon(icon_key),
                 'desc': T(menu_model.CATEGORY_DESC[key]) if key in menu_model.CATEGORY_DESC else ''}
                for key, label_id, icon_key, _items in menu_model.CATEGORIES]
-        out.append({'key': 'support', 'label': T(S_SUPPORT), 'icon': self._icon('support'),
-                    'desc': T(menu_model.CATEGORY_DESC['support']), 'run': _plugin('support')})
-        out.append({'key': 'view', 'label': T(S_VIEW), 'icon': self._icon('cat_toggle'),
-                    'desc': T(S_VIEW_DESC), 'run': _pick_view})
+        return out + self._tail()
+
+    def _tail(self):
+        return [{'key': 'support', 'label': T(S_SUPPORT), 'icon': self._icon('support'),
+                 'desc': T(menu_model.CATEGORY_DESC['support']), 'run': _plugin('support')},
+                {'key': 'view', 'label': T(S_VIEW), 'icon': self._icon('cat_toggle'),
+                 'desc': T(S_VIEW_DESC), 'run': _pick_view}]
+
+    def _sections(self):
+        return [{'key': key, 'label': T(label_id), 'icon': self._icon(icon_key), 'desc': T(desc_id)}
+                for key, label_id, icon_key, desc_id, _items in menu_model.SECTIONS]
+
+    def _start_cards(self):
+        """5.2.0: "Start" - a picture card per section; under its name the
+        first few settings inside (as AF3's Settings landing page shows
+        "Edit menu / Setup wizard"). A click opens the section."""
+        out = []
+        for key, label_id, icon_key, desc_id, items in menu_model.SECTIONS:
+            if items is None:
+                continue
+            names = [self._name(lid) for mode, lid in items if menu_model.visible(mode)]
+            out.append({'id': 'sec:' + key, 'label': T(label_id), 'icon': self._icon(icon_key),
+                        'card_icon': self._card_icon(icon_key), 'desc': T(desc_id),
+                        'label2': ' / '.join(names[:3]) + (' …' if len(names) > 3 else ''),
+                        'jump': key})
         return out
 
     back_label = property(lambda self: T(32285))
@@ -203,33 +242,42 @@ class ToolsModel(object):
         return T(g[0]) if g else ''
 
     def entries(self, key):
+        if self.flat:
+            if key == 'start':
+                return self._start_cards()
+            items = menu_model.section_items(key)
+            if items is not None:
+                return self._rows(items)
         cats = list(menu_model.CATEGORIES) + [(k, g[0], k, g[2]) for k, g in menu_model.GROUPS.items()]
         for cat_key, _label, _icon, items in cats:
             if cat_key != key:
                 continue
-            out = []
-            for mode, label_id in items:
-                if not menu_model.visible(mode):
-                    continue
-                if mode in menu_model.GROUPS:
-                    out.append({'id': mode, 'label': self._name(label_id), 'icon': self._icon(mode),
-                                'card_icon': self._card_icon(mode),
-                                'desc': T(menu_model.DESC[mode]) if mode in menu_model.DESC else '',
-                                'open': mode,
-                                'value': (lambda m=mode: menu_model.group_summary(m))})
-                    continue
-                e = {'id': mode, 'label': self._name(label_id), 'icon': self._icon(mode),
-                     'card_icon': self._card_icon(mode),
-                     'desc': menu_model.desc_text(mode, T),
-                     'run': _run_wizard if mode == 'abukarimwizard' else
-                            _toggle_glass if mode == 'ab_glass' else _plugin(mode)}
-                if menu_model.switch_state(mode) is not None:
-                    e['switch'] = (lambda m=mode: menu_model.switch_state(m))
-                else:
-                    e['value'] = (lambda m=mode: menu_model.mode_label2(m) or '')
-                out.append(e)
-            return out
+            return self._rows(items)
         return []
+
+    def _rows(self, items):
+        out = []
+        for mode, label_id in items:
+            if not menu_model.visible(mode):
+                continue
+            if mode in menu_model.GROUPS:
+                out.append({'id': mode, 'label': self._name(label_id), 'icon': self._icon(mode),
+                            'card_icon': self._card_icon(mode),
+                            'desc': T(menu_model.DESC[mode]) if mode in menu_model.DESC else '',
+                            'open': mode,
+                            'value': (lambda m=mode: menu_model.group_summary(m))})
+                continue
+            e = {'id': mode, 'label': self._name(label_id), 'icon': self._icon(mode),
+                 'card_icon': self._card_icon(mode),
+                 'desc': menu_model.desc_text(mode, T),
+                 'run': _run_wizard if mode == 'abukarimwizard' else
+                        _toggle_glass if mode == 'ab_glass' else _plugin(mode)}
+            if menu_model.switch_state(mode) is not None:
+                e['switch'] = (lambda m=mode: menu_model.switch_state(m))
+            else:
+                e['value'] = (lambda m=mode: menu_model.mode_label2(m) or '')
+            out.append(e)
+        return out
 
 
 def _toggle_glass(page):
@@ -239,7 +287,7 @@ def _toggle_glass(page):
     page.restyle()
 
 
-def open_window(start_cat=None):
+def open_window(start_cat=None, from_settings=False):
     # 4.12.174: the picture view by default; a view picked on the page opens
     # here once the page has closed (same process - no second launch racing
     # the page's open-guard)
@@ -250,7 +298,10 @@ def open_window(start_cat=None):
             mode = 'tiles'              # asked for the page itself (?mode=settings_window)
         if mode == 'af3' and not af3_view_ok():
             mode = 'tiles'
-        engine.open_page(ToolsModel(short=(mode == 'tiles')), start_cat, xml=XMLS[mode])
+        if from_settings and not start_cat and mode == 'af3':
+            start_cat = 'start'         # 5.2.0: from Settings > Customisation: the section cards
+        engine.open_page(ToolsModel(short=(mode in ('tiles', 'af3')), flat=(mode == 'af3')),
+                         start_cat, xml=XMLS[mode])
         if not _next:
             return
         if _next[0] == 'list':

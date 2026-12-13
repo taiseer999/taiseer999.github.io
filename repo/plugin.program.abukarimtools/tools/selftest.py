@@ -275,6 +275,38 @@ try:
             fail('%s differs from tools/gen_tiles_window.py - run the generator'
                  % os.path.relpath(path, ROOT))
     print('Picture view: generator == shipped (%d files)' % len(gen_tw.outputs()))
+    # 5.2.0: the Arctic Fuse 3 page (picture cards), same rule
+    spec = importlib.util.spec_from_file_location(
+        'abk_gen_af3', os.path.join(ROOT, 'tools', 'gen_af3_page.py'))
+    gen_af = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen_af)
+    for path, xml in gen_af.outputs().items():
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                same = f.read() == xml
+        except Exception:
+            same = False
+        if not same:
+            fail('%s differs from tools/gen_af3_page.py - run the generator'
+                 % os.path.relpath(path, ROOT))
+    print('AF3 page: generator == shipped (%d files)' % len(gen_af.outputs()))
+    # every section of menu_model.SECTIONS has its strings and its icon
+    sys.modules.setdefault('xbmc', types.ModuleType('xbmc'))
+    sys.path.insert(0, ROOT)
+    from resources.lib import menu_model as _mm
+    from resources.lib.strings_map import STRINGS as _S
+    for _k, _lid, _ik, _did, _items in _mm.SECTIONS:
+        for _sid in (_lid, _did):
+            if _sid not in _S:
+                fail('menu_model.SECTIONS %s: string %s missing' % (_k, _sid))
+        if not os.path.exists(os.path.join(ROOT, _mm.ICON_FILES.get(_ik, '-'))):
+            fail('menu_model.SECTIONS %s: no icon' % _k)
+        for _m, _l in (_items or []):
+            if _l not in _S:
+                fail('menu_model.SECTIONS %s: string %s missing' % (_k, _l))
+            if not os.path.exists(os.path.join(ROOT, _mm.ICON_FILES.get(_m, '-'))):
+                fail('menu_model.SECTIONS %s: %s has no icon' % (_k, _m))
+    print('AF3 page: %d sections' % len(_mm.SECTIONS))
 except Exception as e:
     fail('settings window generator check: %s' % e)
 

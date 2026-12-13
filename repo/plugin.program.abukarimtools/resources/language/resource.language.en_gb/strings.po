@@ -69,7 +69,7 @@ msgid "Maintenance"
 msgstr ""
 
 msgctxt "#30017"
-msgid "التخصيصات"
+msgid "Customizations"
 msgstr ""
 
 msgctxt "#30018"
@@ -4544,7 +4544,6 @@ msgctxt "#32663"
 msgid "Detailed page"
 msgstr ""
 
-
 msgctxt "#32664"
 msgid "After an Arctic Fuse 3 update"
 msgstr ""
@@ -4632,3 +4631,28 @@ msgstr ""
 msgctxt "#32687"
 msgid "Not installed"
 msgstr ""
+
+msgctxt "#32688"
+msgid "Start"
+msgstr ""
+
+msgctxt "#32689"
+msgid "Every section of AB Tools at a glance. Pick one to open it."
+msgstr ""
+
+msgctxt "#32690"
+msgid "Home tabs"
+msgstr ""
+
+msgctxt "#32691"
+msgid "The tabs of the Arctic Fuse 3 home screen: the Arabic section, Korean media, YouTube, Dex Hub and DexWorld. Turn each one on or off."
+msgstr ""
+
+msgctxt "#32692"
+msgid "The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, hub positions, your lists, streaming services rows, plot text size, watched percentage, codec badges and auto trailers."
+msgstr ""
+
+msgctxt "#32693"
+msgid "Open"
+msgstr ""
+

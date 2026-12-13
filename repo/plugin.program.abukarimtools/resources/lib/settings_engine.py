@@ -214,8 +214,12 @@ class Page(xbmcgui.WindowXML):
 
     def _entry_item(self, e):
         li = xbmcgui.ListItem(e.get('label', ''))
-        icon = e.get('card_icon', '') if self.cards and e.get('card_icon') else e.get('icon', '')
+        # 5.2.0: the AF3 page shows pictures - the entry's own (colour)
+        # icon; the white glyph AF3 tints stays at hand as 'glyph'
+        icon = e.get('icon', '')
         li.setArt({'icon': icon, 'thumb': icon})
+        if e.get('card_icon'):
+            li.setProperty('glyph', e['card_icon'])
         li.setProperty('desc', e.get('desc', '') or '')
         if self.cards:
             return self._card_item(e, li)
@@ -230,7 +234,14 @@ class Page(xbmcgui.WindowXML):
     def _card_item(self, e, li):
         """A card as AF3 draws its skin-settings groups: the name, under it
         what is inside (a group) or what it does, and on the right the value
-        or a check mark (SettingLabel2 / SettingType radiobutton)."""
+        or a check mark (SettingLabel2 / SettingType radiobutton).
+        5.2.0: picture cards (abk_af3.xml) read 'switch' (on / off) and
+        SettingLabel2 (the value); a section card of "Start" ('jump') shows
+        what is inside it under its name (Label2, 'kind' = section)."""
+        if e.get('jump'):
+            li.setLabel2(e.get('label2', '') or '')
+            li.setProperty('kind', 'section')
+            return li
         if e.get('open'):
             names = [x.get('label', '') for x in self._entries(e['open'])]
             li.setLabel2(' / '.join(n for n in names if n))
@@ -246,6 +257,8 @@ class Page(xbmcgui.WindowXML):
 
     @staticmethod
     def _apply_state(e, li):
+        if e.get('jump'):                   # 5.2.0: a section card has no state
+            return
         if li.getProperty('card'):
             Page._apply_card_state(e, li)
             return
@@ -263,7 +276,9 @@ class Page(xbmcgui.WindowXML):
             typ, sel, value = ('radiobutton', '1' if st else '', '') if st is not None else ('', '', '')
         else:
             typ, sel, value = '', '', _call(e.get('value'), '') or ''
-        for k, v in (('SettingType', typ), ('SettingSelected', sel), ('SettingLabel2', value)):
+        sw = ('on' if sel else 'off') if typ else ''
+        for k, v in (('SettingType', typ), ('SettingSelected', sel), ('SettingLabel2', value),
+                     ('switch', sw)):
             if li.getProperty(k) != v:
                 li.setProperty(k, v)
 
@@ -489,6 +504,9 @@ class Page(xbmcgui.WindowXML):
             if row and row[0].get('back'):
                 self._close_group()
                 return
+            if row and row[0].get('jump'):          # 5.2.0: a section card of "Start"
+                self._jump(row[0]['jump'])
+                return
             if row and row[0].get('open'):
                 if self.cards:
                     self._group_dialog(row[0])
@@ -497,6 +515,18 @@ class Page(xbmcgui.WindowXML):
                 return
             if row and row[0].get('run'):
                 self._run(row[0]['run'])
+
+    def _jump(self, key):
+        """5.2.0: open a section from its card - selected in the left
+        column, its cards shown and focused."""
+        pos = next((i for i, c in enumerate(self.cats)
+                    if c.get('key') == key and not c.get('run')), -1)
+        if pos < 0:
+            return
+        self._ctl(self.cat_id).selectItem(pos)
+        self._show_category(pos)
+        if self._ctl(self.item_id).size():
+            self.setFocusId(self.item_id)
 
     def _group_dialog(self, entry):
         """5.1.0: a group as AF3 opens one - a dialog over the page."""
@@ -804,6 +834,8 @@ def open_page(model, start_cat=None, xml=None):
     home.clearProperty(ANY_CLOSING)
     home.setProperty(ANY_REOPEN, getattr(model, 'reopen', '') or REOPEN.get(key, ''))
     try:
+        # back_to_tabs: Back on the cards goes to the sections first (picture
+        # view 4.12.174; the AF3 page too since 5.2.0)
         win = Page(xml or XML, tools_path(), 'Default', '1080i', model=model, start_cat=start_cat,
                    back_to_tabs=bool(xml and xml != XML), cards=(xml == CARDS_XML))
         win.doModal()

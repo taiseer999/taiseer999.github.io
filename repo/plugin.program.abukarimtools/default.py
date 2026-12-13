@@ -410,11 +410,17 @@ def router():
     if mode == 'settings_window':
         # 4.8.23: handle -1 invocation; the window runs here until closed.
         # 4.8.61: after an update, What's New first (once).
+        from resources.lib import settings_window
+        # 5.2.0: from=settings - the ABUKARIM TOOLS entry of Kodi's Settings >
+        # Customisation opens the page right over Settings (Back returns
+        # there); with the classic list picked under View, the list instead
+        if params.get('from') == 'settings' and not settings_window.enabled():
+            xbmc.executebuiltin('ActivateWindow(Programs,"plugin://%s/?view=list",return)' % ADDON_ID)
+            return
         if not params.get('cat'):
             from resources.lib import whats_new
             whats_new.maybe_show()
-        from resources.lib import settings_window
-        settings_window.open_window(params.get('cat'))
+        settings_window.open_window(params.get('cat'), from_settings=(params.get('from') == 'settings'))
         return
 
     if mode == 'menu_sweep':

@@ -70,6 +70,7 @@ ID ranges:
   32672        View: Skin settings style (5.1.0)
   32673        Look: kept after an Arctic Fuse 3 update (5.1.1)
   32674-32687  Player: Kodi X-Ray set-up (5.1.2)
+  32688-32699  5.2.0: the AF3 page - Start, Home tabs, sections
 """
 
 STRINGS = {
@@ -91,7 +92,7 @@ STRINGS = {
     30014: ("Setup & Install",                  "الإعداد والتنصيب"),
     30015: ("Patching",                         "التعديلات والترقيعات"),
     30016: ("Maintenance",                      "الصيانة والتنظيف"),
-    30017: ("التخصيصات",                             "التخصيصات"),
+    30017: ("Customizations",                        "التخصيصات"),
     30018: ("Rebuild Add-on Database",          "إعادة بناء قاعدة بيانات الإضافات"),
     30023: ("Update TMDb Helper Players",       "تحديث مشغّلات TMDb Helper"),
     30024: ("Seek Preview",                      "معاينة التقديم"),
@@ -1469,4 +1470,11 @@ STRINGS = {
     32684: ('Choose another button', 'اختيار زر آخر'),
     32685: ('Kodi X-Ray is ready. Restart the box now so it starts with its face engine and button?', 'أصبح Kodi X-Ray جاهزًا. هل يُعاد تشغيل الجهاز الآن ليبدأ بمحرك الوجوه وزرّه؟'),
     32687: ('Not installed', 'غير مثبّت'),
+    # 5.2.0: the AB Tools page on Arctic Fuse 3 - sections listed directly, with pictures
+    32688: ('Start', 'البداية'),
+    32689: ('Every section of AB Tools at a glance. Pick one to open it.', 'أقسام أدوات AB كلها في لمحة واحدة. اختر قسمًا لفتحه.'),
+    32690: ('Home tabs', 'تبويبات الصفحة الرئيسية'),
+    32691: ('The tabs of the Arctic Fuse 3 home screen: the Arabic section, Korean media, YouTube, Dex Hub and DexWorld. Turn each one on or off.', 'تبويبات الصفحة الرئيسية في Arctic Fuse 3: القسم العربي، والمحتوى الكوري، ويوتيوب، وDex Hub، وDexWorld. فعّل كل تبويب أو أوقفه.'),
+    32692: ('The Arctic Fuse 3 home screen and its movie and show pages: widgets layout, hub positions, your lists, streaming services rows, plot text size, watched percentage, codec badges and auto trailers.', 'الصفحة الرئيسية في Arctic Fuse 3 وصفحات الأفلام والمسلسلات: ترتيب الودجات، ومواضع الأقسام، وقوائمي، وصفوف خدمات البث، وحجم خط القصة، ونسبة المشاهدة، وشارات الترميز، والتريلرات التلقائية.'),
+    32693: ('Open', 'فتح'),
 }

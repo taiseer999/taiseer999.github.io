@@ -3896,6 +3896,20 @@ PATCHES = [
         'already_patched_check': '<!-- ABUKARIM: AB Tools in Customisation -->',
         'description': 'AF3 Settings > Customisation - AB Tools entry (Settings.xml)',
     },
+    # 5.2.0: the entry opens the AB Tools page right over Settings (on its
+    # "Start" cards) - Back returns to Settings, not to an empty Programs
+    # listing as RunAddon left it
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Settings.xml'),
+        'not_found_ok': True,
+        'old': ('                                        <icon>special://skin/extras/icons/abk/abtools.png</icon>\n'
+                '                                        <onclick>RunAddon(plugin.program.abukarimtools)</onclick>\n'),
+        'new': ('                                        <icon>special://skin/extras/icons/abk/abtools.png</icon>\n'
+                '                                        <onclick>RunPlugin(plugin://plugin.program.abukarimtools/?mode=settings_window&amp;from=settings)</onclick>  <!-- ABK 5.2.0: over Settings -->\n'),
+        'already_patched_check': '<!-- ABK 5.2.0: over Settings -->',
+        'description': 'AF3 Settings > Customisation - AB Tools opens over Settings (Settings.xml)',
+    },
     # 4.7.37: drop the 4.7.36 buttons (AF3 icons only, no Lucent focus);
     # the v2 block below goes in at the same place.
     {

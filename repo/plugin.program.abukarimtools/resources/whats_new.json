@@ -2,6 +2,19 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.0",
+   "en": [
+    "On Arctic Fuse 3, AB Tools in Settings > Customisation is simpler and in pictures: Start shows every section as a card, and every setting is a card of its own with its icon and On / Off or its value - one click, no more group windows.",
+    "Home screen is now two sections: Home screen and Home tabs.",
+    "The ABUKARIM TOOLS entry in Settings opens right over Settings, and Back takes you back there."
+   ],
+   "ar": [
+    "على Arctic Fuse 3 صارت أدوات AB في الإعدادات ضمن «التخصيص» أبسط وبالصور: تعرض «البداية» كل قسم في بطاقة، وصار لكل إعداد بطاقته الخاصة بأيقونته وحالته (مفعّل أو متوقف) أو قيمته، بنقرة واحدة ومن غير نوافذ مجموعات.",
+    "صارت الصفحة الرئيسية قسمين: «الصفحة الرئيسية» و«تبويبات الصفحة الرئيسية».",
+    "يفتح بند ABUKARIM TOOLS في الإعدادات الصفحةَ فوق الإعدادات مباشرةً، ويعيدك زر الرجوع إليها."
+   ]
+  },
+  {
    "v": "5.1.3",
    "en": [
     "AB Tools now has its own entry in Kodi Settings > Customisation, beside CoreELEC.",

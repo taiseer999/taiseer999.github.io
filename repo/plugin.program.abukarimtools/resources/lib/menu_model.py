@@ -106,6 +106,47 @@ GROUPS = {
 }
 
 
+# 5.2.0: the AB Tools page on Arctic Fuse 3 (settings_window, view 'af3')
+# lists every section in its left column - the four groups of
+# Customizations are sections of their own, the Home screen group is split
+# into its layout and its tabs - so a setting is one click away and shows
+# its state on its own picture card; no group dialog in between. "Start"
+# comes first: a card per section (AF3's own Settings landing page).
+# (key, label id, icon key, description id, [(mode, label id)] or None)
+HOME_TABS = ('arabic_hub', 'korean_toggle', 'youtube_tab', 'dexhub_tab', 'dexhub_dexworld')
+
+
+def _cat(key):
+    for k, _l, _i, items in CATEGORIES:
+        if k == key:
+            return list(items)
+    return []
+
+
+SECTIONS = [
+    ('start',       32688, 'start',       32689, None),
+    ('grp_look',    32467, 'grp_look',    32468, list(GROUPS['grp_look'][2])),
+    ('sec_home',    32465, 'sec_home',    32692,
+     [i for i in GROUPS['grp_home'][2] if i[0] not in HOME_TABS]),
+    ('sec_tabs',    32690, 'sec_tabs',    32691,
+     sorted([i for i in GROUPS['grp_home'][2] if i[0] in HOME_TABS],
+            key=lambda i: HOME_TABS.index(i[0]))),
+    ('grp_player',  32463, 'grp_player',  32652, list(GROUPS['grp_player'][2])),
+    ('grp_sources', 32471, 'grp_sources', 32472, list(GROUPS['grp_sources'][2])),
+    ('setup',       30014, 'cat_setup',   32140, _cat('setup')),
+    ('patch',       30015, 'cat_patch',   32141, _cat('patch')),
+    ('maint',       30016, 'cat_maint',   32142, _cat('maint')),
+    ('profiles',    32473, 'cat_profiles', 32474, _cat('profiles')),
+]
+
+
+def section_items(key):
+    for k, _l, _i, _d, items in SECTIONS:
+        if k == key:
+            return list(items or [])
+    return None
+
+
 def group_items(key):
     g = GROUPS.get(key)
     return list(g[2]) if g else []
@@ -122,14 +163,14 @@ ICON_FILES = {
     'first_run':      'resources/icons/first_run.png',
     'dplex_toggle':   'resources/icons/dplex_toggle.png',
     'korean_toggle':  'resources/icons/korean_toggle.png',
-    'youtube_tab':    'resources/icons/grp_tabs.png',
-    'arabic_hub':     'resources/icons/grp_tabs.png',
-    'dexhub_tab':     'resources/icons/grp_tabs.png',
-    'dexhub_dexworld': 'resources/icons/grp_tabs.png',
+    'youtube_tab':    'resources/icons/youtube_tab.png',     # 5.2.0: own icons (gen_menu_icons.py)
+    'arabic_hub':     'resources/icons/arabic_hub.png',
+    'dexhub_tab':     'resources/icons/dexhub_tab.png',
+    'dexhub_dexworld': 'resources/icons/dexhub_dexworld.png',
     'icons_toggle':   'resources/icons/icons_toggle.png',
     'af3_newlook':    'resources/icons/icons_toggle.png',
-    'af3_lookkeep':   'resources/icons/remote_refresh.png',   # 5.0.5
-    'ab_glass':       'resources/icons/lucent_theme.png',
+    'af3_lookkeep':   'resources/icons/af3_lookkeep.png',     # 5.0.5
+    'ab_glass':       'resources/icons/ab_glass.png',
     'lucent_theme':   'resources/icons/lucent_theme.png',
     'af3_trailers':   'resources/icons/af3_trailers.png',
     'af3_waves':      'resources/icons/af3_waves.png',
@@ -139,19 +180,19 @@ ICON_FILES = {
     'af3_plotsize':   'resources/icons/af3_plotsize.png',
     'af3_hubside':    'resources/icons/af3_hubside.png',      # 4.12.168
     'af3_discmenu':   'resources/icons/af3_discmenu.png',
-    'af3_defaultosd': 'resources/icons/af3_lucentplayer.png',
-    'mr_colours':     'resources/icons/af3_lucentplayer.png',
-    'af3_hubcodecs':  'resources/icons/af3_plotsize.png',
-    'mr_ratings':     'resources/icons/af3_lucentplayer.png',
-    'mr_logo':        'resources/icons/af3_lucentplayer.png',
-    'af3_percent': 'resources/icons/af3_lucentplayer.png',
-    'af3_osdpanel': 'resources/icons/af3_lucentplayer.png',
+    'af3_defaultosd': 'resources/icons/af3_defaultosd.png',
+    'mr_colours':     'resources/icons/mr_colours.png',
+    'af3_hubcodecs':  'resources/icons/af3_hubcodecs.png',
+    'mr_ratings':     'resources/icons/mr_ratings.png',
+    'mr_logo':        'resources/icons/mr_logo.png',
+    'af3_percent':    'resources/icons/af3_percent.png',
+    'af3_osdpanel':   'resources/icons/af3_osdpanel.png',
     'af3_flagstyle':  'resources/icons/af3_flagstyle.png',
     'seek_preview':   'resources/icons/seek_preview.png',
     'xray_setup':     'resources/icons/xray_setup.png',     # 5.1.2
-    'search_folders': 'resources/icons/sources.png',
-    'search_autonext': 'resources/icons/sources.png',
-    'search_usenet':  'resources/icons/sources.png',
+    'search_folders': 'resources/icons/search_folders.png',
+    'search_autonext': 'resources/icons/search_autonext.png',
+    'search_usenet':  'resources/icons/search_usenet.png',
     'najd_subs':      'resources/icons/najd_subs.png',
     'font_scale':     'resources/icons/font_scale.png',
     'origin_fix':     'resources/icons/sources.png',
@@ -186,6 +227,10 @@ ICON_FILES = {
     'grp_home':       'resources/icons/grp_tabs.png',
     'grp_look':       'resources/icons/grp_fonts.png',
     'grp_sources':    'resources/icons/sources.png',
+    # 5.2.0: sections of the Arctic Fuse 3 page
+    'sec_home':       'resources/icons/sec_home.png',
+    'sec_tabs':       'resources/icons/grp_tabs.png',
+    'start':          'resources/icons/cat_toggle.png',
 }
 
 # Settings-window description of each entry / category (strings 32140-32199).

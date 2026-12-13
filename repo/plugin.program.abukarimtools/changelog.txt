@@ -1,3 +1,37 @@
+v5.2.0  (2026-12-13)
+- CHANGE: the AB Tools page on Arctic Fuse 3 (Settings > Customisation >
+  ABUKARIM TOOLS, and the "Skin settings style" view) is simpler and in
+  pictures. The left column lists the sections themselves - Start, Look,
+  Home screen, Home tabs, Player, Sources and subtitles, Setup & Install,
+  Patching, Maintenance, Skins - instead of Customizations holding four
+  groups that opened as dialogs. Every setting is a picture card of its
+  own, four a row: its icon, its name and its state (a green On pill, Off,
+  or its value), so a setting is one click away and its state shows
+  without opening anything. The description of the focused card sits at
+  the foot of the box. Built from AF3's settings frame (header, sections
+  column, box, focus style), as before.
+- NEW: Start - the first section: a card per section with the first
+  settings inside it under its name (as AF3's own Settings page shows its
+  categories); a click opens that section.
+- CHANGE: Home screen is split in two sections: Home screen (widgets
+  layout, hub positions, my lists, streaming services, plot size, watched
+  percentage, codec badges, auto trailers) and Home tabs (Arabic section,
+  Korean media, YouTube, Dex Hub, DexWorld).
+- CHANGE: card names leave out what the section already says ("Search
+  All: my folders" is "my folders" in Sources and subtitles).
+- NEW: own icons for the entries that shared one - Default info line,
+  Panel background, Light Player colours / ratings / logo, Watched
+  percentage, Codec badges, YouTube / Dex Hub / DexWorld / Arabic tabs,
+  Search All next stream / folders / Usenet, After an AF3 update, AB Tools
+  glass look, and the Home screen section (tools/gen_menu_icons.py).
+- CHANGE: the ABUKARIM TOOLS entry of Settings > Customisation opens the
+  page right over Settings, on Start; Back on the cards goes to the
+  sections column, Back there returns to Settings (RunAddon used to leave
+  an empty Programs listing behind). With the classic list picked under
+  View, the entry opens the list.
+- FIX: the "Customizations" category had its Arabic name in English too.
+- Other views (Pictures, Detailed page, Classic list) are unchanged.
+
 v5.1.3  (2026-12-12)
 - NEW: ABUKARIM TOOLS in Kodi's Settings > Customisation (Arctic Fuse 3,
   Piers and Omega), beside CoreELEC, with its own "AB" icon - opens the
