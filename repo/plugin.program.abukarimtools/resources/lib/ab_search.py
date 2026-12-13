@@ -2018,10 +2018,12 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         for key, prop in (('4K', '4k'), ('1080P', '1080'), ('720P', '720'), ('SD', 'sd')):
             self.setProperty('abs.sum_%s' % prop, str(counts[key]))
             # 4.12.98: the resolution flag (chosen flags style) in place of the text
-            icon = MEDIA + 'lucent/flags/%s.png' % key
+            # 5.2.1: with the Lucent flags, a colour per resolution (flags_sum,
+            # tools/gen_res_summary.py) - 4K green, 1080p blue, 720p orange, SD slate
+            icon = MEDIA + 'lucent/flags_sum/%s.png' % key
             if th is not None and hasattr(th, 'badge_path'):
                 try:
-                    icon = th.badge_path(key, MEDIA + 'lucent/flags/') or icon
+                    icon = th.badge_path(key, MEDIA + 'lucent/flags_sum/') or icon
                 except Exception:
                     pass
             self.setProperty('abs.sumicon_%s' % prop, icon)

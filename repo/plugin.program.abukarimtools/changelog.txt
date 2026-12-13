@@ -1,3 +1,13 @@
+v5.2.1  (2026-12-13)
+- CHANGE: Search All - the pills under the title (year, rating, MPAA,
+  genres, episode code) have a darker background, readable on a bright
+  backdrop (gen_lucent.title_block dark=True; the Lucent source windows of
+  the add-ons keep theirs).
+- CHANGE: Search All - the streams-per-resolution summary under the plot
+  has a colour per resolution: 4K green, 1080p blue, 720p orange, SD slate
+  (lucent/flags_sum, tools/gen_res_summary.py). A chosen FR-Badges style
+  keeps its own badges.
+
 v5.2.0  (2026-12-13)
 - CHANGE: the AB Tools page on Arctic Fuse 3 (Settings > Customisation >
   ABUKARIM TOOLS, and the "Skin settings style" view) is simpler and in

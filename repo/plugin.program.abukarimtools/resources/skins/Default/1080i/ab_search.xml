@@ -86,8 +86,8 @@
                     <aligny>center</aligny>
                     <textcolor>FFFFFFFF</textcolor>
                     <disabledcolor>FFFFFFFF</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="2EFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="2EFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="99000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="99000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>[B]$INFO[Window.Property(lucent.ep_code)][/B]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.ep_code))</visible>
@@ -100,8 +100,8 @@
                     <aligny>center</aligny>
                     <textcolor>FFDCE2E7</textcolor>
                     <disabledcolor>FFDCE2E7</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="73000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="73000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>$INFO[Window.Property(lucent.year)]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.year))</visible>
@@ -114,8 +114,8 @@
                     <aligny>center</aligny>
                     <textcolor>FFDCE2E7</textcolor>
                     <disabledcolor>FFDCE2E7</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="73000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="73000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>★ $INFO[Window.Property(lucent.rating)]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.rating))</visible>
@@ -128,8 +128,8 @@
                     <aligny>center</aligny>
                     <textcolor>FFDCE2E7</textcolor>
                     <disabledcolor>FFDCE2E7</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44_edge.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44_edge.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="73000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="73000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>$INFO[Window.Property(lucent.mpaa)]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.mpaa))</visible>
@@ -142,8 +142,8 @@
                     <aligny>center</aligny>
                     <textcolor>FFDCE2E7</textcolor>
                     <disabledcolor>FFDCE2E7</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="1AFFFFFF">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="73000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="73000000">special://home/addons/plugin.program.abukarimtools/resources/lucent/media/lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>$INFO[Window.Property(lucent.genre)]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.genre)) + String.IsEmpty(Window.Property(lucent.ep_code))</visible>

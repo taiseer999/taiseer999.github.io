@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.1",
+   "en": [
+    "Search All: darker pills under the title, and a colour per resolution in the summary (4K green, 1080p blue, 720p orange, SD grey)."
+   ],
+   "ar": [
+    "البحث الشامل: خلفية أغمق للكبسولات أسفل العنوان، ولون مختلف لكل دقة في الملخص (4K أخضر، و1080p أزرق، و720p برتقالي، وSD رمادي)."
+   ]
+  },
+  {
    "v": "5.2.0",
    "en": [
     "On Arctic Fuse 3, AB Tools in Settings > Customisation is simpler and in pictures: Start shows every section as a card, and every setting is a card of its own with its icon and On / Off or its value - one click, no more group windows.",

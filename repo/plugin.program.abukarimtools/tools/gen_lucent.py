@@ -65,9 +65,13 @@ def backdrop(fanart):
 ''' % {'bg': BG, 'fanart': fanart}
 
 
-def pill(label, visible, edge=False, bright=False):
+def pill(label, visible, edge=False, bright=False, dark=False):
     tex = 'lucent/pill44_edge.png' if edge else 'lucent/pill44.png'
     diffuse = '2EFFFFFF' if bright else '1AFFFFFF'
+    if dark:
+        # 5.2.1: Search All - darker pills, readable on a bright backdrop
+        tex = 'lucent/pill44.png'
+        diffuse = '99000000' if bright else '73000000'
     color = 'FFFFFFFF' if bright else 'FFDCE2E7'
     return '''
                 <control type="button">
@@ -86,7 +90,7 @@ def pill(label, visible, edge=False, bright=False):
                 </control>''' % {'c': color, 'd': diffuse, 't': tex, 'l': label, 'v': visible}
 
 
-def title_block(fade_cond=None, extra_anim='', ep_title=True, top=96, logo_h=220, pills_top=252):
+def title_block(fade_cond=None, extra_anim='', ep_title=True, top=96, logo_h=220, pills_top=252, dark=False):
     """Logo / title, meta pills and episode title (top of the left column).
     ep_title=False: no episode title line (Search All shows it under the plot)."""
     W = 'Window.Property(lucent.%s)'
@@ -143,11 +147,11 @@ def title_block(fade_cond=None, extra_anim='', ep_title=True, top=96, logo_h=220
         'title_top': logo_h - 160, 'pills_top': pills_top,
         'logo': W % 'clearlogo', 'show': W % 'show_title',
         'pills': ''.join([
-            pill('[B]$INFO[%s][/B]' % (W % 'ep_code'), '!String.IsEmpty(%s)' % (W % 'ep_code'), bright=True),
-            pill('$INFO[%s]' % (W % 'year'), '!String.IsEmpty(%s)' % (W % 'year')),
-            pill('★ $INFO[%s]' % (W % 'rating'), '!String.IsEmpty(%s)' % (W % 'rating')),
-            pill('$INFO[%s]' % (W % 'mpaa'), '!String.IsEmpty(%s)' % (W % 'mpaa'), edge=True),
-            pill('$INFO[%s]' % (W % 'genre'), '!String.IsEmpty(%s) + String.IsEmpty(%s)' % (W % 'genre', W % 'ep_code')),
+            pill('[B]$INFO[%s][/B]' % (W % 'ep_code'), '!String.IsEmpty(%s)' % (W % 'ep_code'), bright=True, dark=dark),
+            pill('$INFO[%s]' % (W % 'year'), '!String.IsEmpty(%s)' % (W % 'year'), dark=dark),
+            pill('★ $INFO[%s]' % (W % 'rating'), '!String.IsEmpty(%s)' % (W % 'rating'), dark=dark),
+            pill('$INFO[%s]' % (W % 'mpaa'), '!String.IsEmpty(%s)' % (W % 'mpaa'), edge=True, dark=dark),
+            pill('$INFO[%s]' % (W % 'genre'), '!String.IsEmpty(%s) + String.IsEmpty(%s)' % (W % 'genre', W % 'ep_code'), dark=dark),
         ])}
 
 
@@ -2756,7 +2760,7 @@ def _ab_search_window_raw():
     <controls>%(bg)s%(title)s%(plot)s%(episode)s%(status)s%(top)s%(body)s
     </controls>
 </window>
-''' % {'bg': _ab_backdrop(), 'title': hide_left(title_block(ep_title=False, top=AB_TOP, logo_h=AB_LOGO_H,
+''' % {'bg': _ab_backdrop(), 'title': hide_left(title_block(ep_title=False, dark=True, top=AB_TOP, logo_h=AB_LOGO_H,
                                                                           pills_top=AB_LOGO_H + 18)),
        'plot': hide_left(plot), 'episode': hide_left(episode),
        'status': hide_left(status + specs), 'top': top_title, 'body': body}
