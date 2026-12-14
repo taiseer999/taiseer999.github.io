@@ -2,6 +2,17 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.10",
+   "en": [
+    "New Look: updated to the current Piers setup - Dex Hub now comes just before Add-ons, and the Home, Movies and Korean widgets that were landscape are posters. Apply the New Look again (Look > New Look) to get it.",
+    "YouTube and Dex Hub tabs: the place you give them in the hubs menu now stays after a restart (they used to go back to the end)."
+   ],
+   "ar": [
+    "المظهر الجديد: حُدِّث إلى إعداد Piers الحالي، فصار Dex Hub قبل الإضافات مباشرةً، وصارت ودجات الصفحة الرئيسية والأفلام والكوري التي كانت أفقية ملصقاتٍ عمودية. طبّق المظهر الجديد مرة أخرى (المظهر > المظهر الجديد) للحصول عليه.",
+    "تبويبا يوتيوب وDex Hub: يبقى الموضع الذي تضعهما فيه في قائمة الأقسام بعد إعادة التشغيل (كانا يعودان إلى آخر القائمة)."
+   ]
+  },
+  {
    "v": "5.2.9",
    "en": [
     "YouTube TV look: when a video ends, the next suggested video plays after a short countdown (press any key to cancel), as on YouTube. You can turn it off in YouTube: TV look."

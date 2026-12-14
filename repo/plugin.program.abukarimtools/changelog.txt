@@ -1,4 +1,14 @@
-v5.2.9  (2026-12-14)
+v5.2.10  (2026-12-14)
+- New Look: the shipped Arctic Fuse 3 menus refreshed from the reference box
+  (script.skinvariables addon_data, 2026-12-14): Dex Hub now sits just
+  before Add-ons (Movies, TV, Korean, Arabic Section, Custom, Next Aired /
+  Live TV off, YouTube, Dex Hub, Add-ons), and the Home widgets (2), the
+  Movies hub widgets (3) and the Korean hub widget (1) that were Landscape
+  are Poster. Takes effect when the New Look is applied again.
+- FIX: the YouTube / Dex Hub tabs kept their place in the hubs menu only
+  until the next boot - the boot sync moved them back to the end, after
+  Add-ons. A tab already in the menu now stays where it is; only a newly
+  turned on tab goes at the end.
 - YouTube TV look: autoplay, as YouTube's. A video played to its end in the
   TV interface goes on to the first of its related videos: the related
   videos show (YouTube's own "related after playback" screen, now on with
@@ -7,8 +17,6 @@ v5.2.9  (2026-12-14)
   was left if watched part way. It chains, so playback goes on from video
   to video. Not after a live stream, nor when something else starts
   playing. New toggle "Play the next suggested video" (on). abk_tvlook v6.
-
-v5.2.8  (2026-12-14)
 - YouTube TV look: a preview that plays its whole length (Preview length)
   with nobody moving on goes on full screen from where it got to, as
   picking the tile does (watch history, resume point, what follows). New

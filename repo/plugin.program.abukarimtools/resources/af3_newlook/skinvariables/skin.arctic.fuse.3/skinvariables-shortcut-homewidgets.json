@@ -5,7 +5,7 @@
         "icon": "special://skin/extras/icons/inprogress.png",
         "target": "videos",
         "guid": "guid-6a233edb",
-        "widget_style": "Landscape",
+        "widget_style": "Poster",
         "widget_limit": "",
         "widget_combined": "False"
     },
@@ -23,7 +23,7 @@
         "icon": "special://skin/extras/icons/list-ol.png",
         "target": "",
         "guid": "guid-a9bac87e",
-        "widget_style": "Landscape",
+        "widget_style": "Poster",
         "disabled": ""
     },
     {

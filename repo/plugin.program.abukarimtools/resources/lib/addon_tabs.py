@@ -553,27 +553,41 @@ def _entry(app):
 
 
 def _sync_menu(cfg):
-    """Hubs menu = the user's hubs + one entry per enabled tab (at the end,
-    menu positions 8/9). True when written."""
+    """Hubs menu = the user's hubs + one entry per enabled tab. A tab already
+    in the menu stays where it is (5.2.10: New Look has Dex Hub before
+    Add-ons - the boot sync moved it back to the end); a new one goes at the
+    end. True when written."""
     data, before = _hubs_data()
     if data is None:
         raise PatchError('the AF3 hubs menu was not found')
-    keep = [it for it in data if not (isinstance(it, dict) and str(it.get('window')) in WINDOWS)]
-    old = dict((str(it.get('window')), it) for it in data
-               if isinstance(it, dict) and str(it.get('window')) in WINDOWS)
+    others = [it for it in data if not (isinstance(it, dict) and str(it.get('window')) in WINDOWS)]
     want = [a for a in ORDER if cfg.get(a)]
-    if len(keep) + len(want) > 10:
-        raise PatchError('the hubs menu has %d entries - no room for a new tab' % len(keep))
-    for a in want:
+    if len(others) + len(want) > 10:
+        raise PatchError('the hubs menu has %d entries - no room for a new tab' % len(others))
+
+    def _fixed(a, prev):
         e = _entry(a)
-        prev = old.get(APPS[a]['window'])
         if prev:
             # kept as the user / AF3's editor left it (name, icon, extra keys);
             # only what the tab needs to work is put back
             e = dict(prev, path=e['path'], target=e['target'], window=e['window'],
                      slot=e['slot'], disabled='')
             e.pop('guid', None)
-        keep.append(e)
+        return e
+
+    keep, placed = [], set()
+    for it in data:
+        w = str(it.get('window')) if isinstance(it, dict) else None
+        if w in WINDOWS:
+            a = APP_OF[w]
+            if a in want and a not in placed:
+                keep.append(_fixed(a, it))
+                placed.add(a)
+            continue
+        keep.append(it)
+    for a in want:
+        if a not in placed:
+            keep.append(_fixed(a, None))
     return _write_list(HUBS_FILE, keep, before)
 
 

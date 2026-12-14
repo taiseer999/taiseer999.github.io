@@ -31,7 +31,7 @@
         "icon": "special://skin/extras/icons/list-ol.png",
         "target": "",
         "guid": "guid-359811fc",
-        "widget_style": "Landscape"
+        "widget_style": "Poster"
     },
     {
         "label": "movies genres",
@@ -47,7 +47,7 @@
         "icon": "special://skin/extras/icons/list-ol.png",
         "target": "",
         "guid": "guid-870169ed",
-        "widget_style": "Landscape"
+        "widget_style": "Poster"
     },
     {
         "label": "Movies Networks",
@@ -63,6 +63,6 @@
         "icon": "special://skin/extras/icons/list-ol.png",
         "target": "",
         "guid": "guid-ab2708e9",
-        "widget_style": "Landscape"
+        "widget_style": "Poster"
     }
 ]
