@@ -1,5 +1,12 @@
 [
     {
+        "icon": "flags/monochrome/ratings/imdb.png",
+        "label": "IMDb",
+        "path": "IMDb_Rating",
+        "target": "",
+        "guid": "guid-9621268b"
+    },
+    {
         "icon": "flags/monochrome/ratings/trakt.png",
         "label": "Trakt",
         "path": "Trakt_Rating",
@@ -33,13 +40,6 @@
         "path": "RottenTomatoes_Rating",
         "target": "",
         "guid": "guid-9afa64cd"
-    },
-    {
-        "icon": "flags/monochrome/ratings/imdb.png",
-        "label": "IMDb",
-        "path": "IMDb_Rating",
-        "target": "",
-        "guid": "guid-9621268b"
     },
     {
         "icon": "flags/monochrome/ratings/mdblist.png",

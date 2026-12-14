@@ -37,6 +37,12 @@ af3_look_keep.py (Look > "After an Arctic Fuse 3 update": Ask / Apply
 automatically / Do nothing) calls apply(silent=True, auto=True): no new
 backup (Restore still goes back to the look before New Look) and the first
 apply's saved hub settings stay what Restore puts back.
+
+5.2.11 - skin_settings.json covers the whole hub / home setup of the
+reference box, not only the homeswitcher.* values that were set: also the
+unset ones (Reset, so the box ends up as the reference), hub.* (what each
+hub shows), spotlight.*, widgets.*, ratings.* and customrating.* (the ratings
+order, with the ratings* menus). Never abk.* (AB Tools' own) or the theme.
 """
 
 import json

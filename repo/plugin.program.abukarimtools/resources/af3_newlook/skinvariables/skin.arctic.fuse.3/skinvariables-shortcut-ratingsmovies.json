@@ -1,5 +1,12 @@
 [
     {
+        "icon": "flags/monochrome/ratings/imdb.png",
+        "label": "IMDb",
+        "path": "IMDb_Rating",
+        "target": "",
+        "guid": "guid-069cdd1f"
+    },
+    {
         "icon": "flags/monochrome/ratings/trakt.png",
         "label": "Trakt",
         "path": "Trakt_Rating",
@@ -78,12 +85,5 @@
         "path": "UserRating",
         "target": "infolabel",
         "guid": "guid-467e9378"
-    },
-    {
-        "icon": "flags/monochrome/ratings/imdb.png",
-        "label": "IMDb",
-        "path": "IMDb_Rating",
-        "target": "",
-        "guid": "guid-069cdd1f"
     }
 ]

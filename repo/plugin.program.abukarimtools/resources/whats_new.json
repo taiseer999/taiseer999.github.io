@@ -2,15 +2,16 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "5.2.10",
+   "v": "5.2.11",
    "en": [
-    "New Look: updated to the current Piers setup - Dex Hub now comes just before Add-ons, and the Home, Movies and Korean widgets that were landscape are posters. Apply the New Look again (Look > New Look) to get it.",
+    "New Look: redone to the current Piers setup - Dex Hub just before Add-ons, Board widgets on Home, posters in the Movies and Korean hubs, IMDb first in the ratings, and the hubs' own settings (what each hub shows, spotlight, widget and ratings options) set with them. Apply the New Look again (Look > New Look) to get it.",
     "YouTube and Dex Hub tabs: the place you give them in the hubs menu now stays after a restart (they used to go back to the end)."
    ],
    "ar": [
-    "المظهر الجديد: حُدِّث إلى إعداد Piers الحالي، فصار Dex Hub قبل الإضافات مباشرةً، وصارت ودجات الصفحة الرئيسية والأفلام والكوري التي كانت أفقية ملصقاتٍ عمودية. طبّق المظهر الجديد مرة أخرى (المظهر > المظهر الجديد) للحصول عليه.",
+    "المظهر الجديد: أُعيد بناؤه وفق إعداد Piers الحالي: Dex Hub قبل الإضافات مباشرةً، وودجات الصفحة الرئيسية بنمط Board، وملصقات عمودية في قسمَي الأفلام والكوري، وIMDb أولًا في التقييمات. وتُضبط معها إعدادات الأقسام نفسها (ما يعرضه كل قسم، والواجهة البارزة، وخيارات الودجات والتقييمات). طبّق المظهر الجديد مرة أخرى (المظهر > المظهر الجديد) للحصول عليه.",
     "تبويبا يوتيوب وDex Hub: يبقى الموضع الذي تضعهما فيه في قائمة الأقسام بعد إعادة التشغيل (كانا يعودان إلى آخر القائمة)."
-   ]
+   ],
+   "from": "5.2.10"
   },
   {
    "v": "5.2.9",
