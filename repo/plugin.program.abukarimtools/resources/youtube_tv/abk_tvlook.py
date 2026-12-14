@@ -14,7 +14,8 @@ addon_data/plugin.program.abukarimtools/youtube_tv_look.json and read every time
   tiles     tiles per row (3-6, or YouTube's own setting) and how much the focused tile grows (100-115%,
             TizenTube's Disable enlarging thumbnails is 100%)
   previews  the focused video plays where its picture is once its tile keeps the focus a moment, with sound,
-            for a while (TizenTube's video previews); picking it goes on full screen from there
+            for a while (TizenTube's video previews); picking it, or letting the preview run its whole length,
+            goes on full screen from there
 
 Every part is optional: when a YouTube version changed what a part relies on, that part is skipped and logged and
 the window still opens. A preview asks the play route with preview=1; AB Tools' small router.py patch makes that
@@ -29,10 +30,10 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '4'
+VERSION = '5'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
-            'sound': True}
+            'sound': True, 'fullscreen': True}
 ZOOMS = (100, 105, 110, 115)
 COLUMNS = (3, 4, 5, 6)
 PROPERTY = 'abk.preview'  # the window's, while a preview is asked for or plays (the template shows it then)
@@ -77,6 +78,7 @@ def config():
                 cfg['zoom'] = data.get('zoom') if data.get('zoom') in ZOOMS else DEFAULTS['zoom']
                 cfg['previews'] = bool(data.get('previews', DEFAULTS['previews']))
                 cfg['sound'] = bool(data.get('sound', DEFAULTS['sound']))
+                cfg['fullscreen'] = bool(data.get('fullscreen', DEFAULTS['fullscreen']))
                 cfg['delay'] = min(max(int(data.get('delay', 3)), 1), 10)
                 cfg['length'] = min(max(int(data.get('length', 40)), 0), 600)
         except (OSError, ValueError, TypeError) as exc:
@@ -199,6 +201,7 @@ class Previews(object):
         self._timer = None
         self._token = 0
         self._playing = None
+        self._item = None  # the tile whose video previews (for going on full screen)
         self._muted = False
         self._lock = threading.RLock()
 
@@ -251,7 +254,7 @@ class Previews(object):
             duration, pct = item.get('duration') or 0, item.get('watched_pct') or 0
             if duration and 0 < pct < getattr(self.window, 'threshold', 90):
                 start = duration * pct // 100  # on from where it was left
-            self._playing = video_id
+            self._playing, self._item = video_id, item
             self.window.setProperty(PROPERTY, video_id)
             xbmcgui.Window(10000).setProperty(HOME_PROPERTY, video_id)
             if not config()['sound'] and not xbmc.getCondVisibility('Player.Muted'):
@@ -282,7 +285,10 @@ class Previews(object):
         length, started = config()['length'], time.time()
         while ours() and token == self._token and self._playing == video_id:
             if length and time.time() - started >= length:
-                self.stop()
+                if config()['fullscreen']:
+                    self._go_full_screen(token, video_id)  # watched the whole preview: on with the video
+                else:
+                    self.stop()
                 return
             if monitor.waitForAbort(POLL):
                 return
@@ -305,6 +311,21 @@ class Previews(object):
             except RuntimeError:
                 pass
             self._end()
+
+    def _go_full_screen(self, token, video_id):
+        """The preview played its length with nobody moving on: the video goes on full screen from there, as
+        picking it would (watch history, resume point, what follows it)."""
+        with self._lock:
+            if token != self._token or self._playing != video_id:
+                return
+            item = self._item
+            at = self.take_over(video_id)
+        if item and at:
+            _log('preview of %s watched to its end - on full screen from %ds' % (video_id, at))
+            try:
+                self.window._guarded(self.window._play, item, at)
+            except (RuntimeError, AttributeError) as exc:
+                _log('full screen: %s' % exc, xbmc.LOGWARNING)
 
     def take_over(self, video_id):
         at = None

@@ -1,3 +1,11 @@
+v5.2.8  (2026-12-14)
+- YouTube TV look: a preview that plays its whole length (Preview length)
+  with nobody moving on goes on full screen from where it got to, as
+  picking the tile does (watch history, resume point, what follows). New
+  toggle "Full screen after the whole preview" (on); off ends the preview
+  as before. With length "Whole video" the preview plays out in place.
+  abk_tvlook v5.
+
 v5.2.7  (2026-12-13)
 - FIX: YouTube TV window failed to open ("Unable to load window XML ...
   Failed to open file", then "Non-Existent Control 100") when two TV windows

@@ -73,6 +73,7 @@ ID ranges:
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
+  32730        YouTube TV look: full screen after a whole preview (5.2.8)
 """
 
 STRINGS = {
@@ -1517,4 +1518,6 @@ STRINGS = {
     32727: ('Restore the defaults', 'استعادة الإعدادات الافتراضية'),
     32728: ('Saved. It applies the next time the YouTube TV interface opens.', 'حُفظ. يُطبَّق في المرة القادمة التي تُفتح فيها واجهة التلفاز في YouTube.'),
     32729: ("TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, and autoplay previews - the focused video plays where its picture is. Kept by AB Tools after every YouTube update.", 'مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube.'),
+    # 5.2.8
+    32730: ('Full screen after the whole preview', 'ملء الشاشة بعد انتهاء المعاينة'),
 }

@@ -4800,3 +4800,7 @@ msgctxt "#32729"
 msgid "TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, and autoplay previews - the focused video plays where its picture is. Kept by AB Tools after every YouTube update."
 msgstr "مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube."
 
+msgctxt "#32730"
+msgid "Full screen after the whole preview"
+msgstr "ملء الشاشة بعد انتهاء المعاينة"
+
