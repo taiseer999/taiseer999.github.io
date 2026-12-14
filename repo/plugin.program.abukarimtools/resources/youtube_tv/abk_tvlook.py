@@ -16,6 +16,8 @@ addon_data/plugin.program.abukarimtools/youtube_tv_look.json and read every time
   previews  the focused video plays where its picture is once its tile keeps the focus a moment, with sound,
             for a while (TizenTube's video previews); picking it, or letting the preview run its whole length,
             goes on full screen from there
+  autoplay  a video played to its end goes on to the first of its related videos after a short countdown
+            (any key cancels), as YouTube's autoplay
 
 Every part is optional: when a YouTube version changed what a part relies on, that part is skipped and logged and
 the window still opens. A preview asks the play route with preview=1; AB Tools' small router.py patch makes that
@@ -30,16 +32,17 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '5'
+VERSION = '6'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
-            'sound': True, 'fullscreen': True}
+            'sound': True, 'fullscreen': True, 'autoplay': True}
 ZOOMS = (100, 105, 110, 115)
 COLUMNS = (3, 4, 5, 6)
 PROPERTY = 'abk.preview'  # the window's, while a preview is asked for or plays (the template shows it then)
 HOME_PROPERTY = 'youtube.preview'  # Home window's, for the service (no subtitles on a preview)
 KEEP_PLAYING = (0, 7, 88, 89, 91, 100, 107)  # select (onClick takes over), volume, mute, mouse
 START_WAIT = 20
+UP_NEXT_WAIT = 6  # seconds the next video is announced before it plays (any key cancels)
 POLL = 0.25
 NO_DIALOG = 9999
 _state = {'applied': False, 'mtime': None, 'cfg': dict(DEFAULTS), 'laid_out': None}
@@ -79,6 +82,7 @@ def config():
                 cfg['previews'] = bool(data.get('previews', DEFAULTS['previews']))
                 cfg['sound'] = bool(data.get('sound', DEFAULTS['sound']))
                 cfg['fullscreen'] = bool(data.get('fullscreen', DEFAULTS['fullscreen']))
+                cfg['autoplay'] = bool(data.get('autoplay', DEFAULTS['autoplay']))
                 cfg['delay'] = min(max(int(data.get('delay', 3)), 1), 10)
                 cfg['length'] = min(max(int(data.get('length', 40)), 0), 600)
         except (OSError, ValueError, TypeError) as exc:
@@ -372,6 +376,14 @@ def _patch_window(window_mod, router):
     on_init, on_action, on_click = cls.onInit, cls.onAction, cls.onClick
     now_playing, close = cls._show_now_playing, cls.close
     columns_changed = getattr(cls, '_columns_changed', None)
+    show_related = getattr(cls, '_show_related_after', None)
+    related = getattr(window_mod, 'related', None)
+    if show_related and related and hasattr(related, 'wanted'):
+        # Autoplay: a video played to its end goes on to a related one, as YouTube does. The window only looks
+        # for related videos after a video when YouTube's "related after playback" setting is on: on with
+        # autoplay too.
+        wanted = related.wanted
+        related.wanted = lambda: config()['autoplay'] or wanted()
 
     def onInit(self):  # noqa: N802 (Kodi API)
         self._abk_window_id = xbmcgui.getCurrentWindowId()
@@ -379,6 +391,7 @@ def _patch_window(window_mod, router):
         _previews(self).schedule()
 
     def onAction(self, action):  # noqa: N802
+        self.__dict__['_abk_key_at'] = time.time()  # a key cancels the next video's countdown
         keep = action.getId() in KEEP_PLAYING
         if not keep:
             _previews(self).stop()  # moving on, going back, a menu: the preview ends
@@ -414,10 +427,16 @@ def _patch_window(window_mod, router):
         _previews(self).stop()
         close(self)
 
+    def _show_related_after(self, video_id, title):
+        show_related(self, video_id, title)  # the related videos, as a screen of their own
+        if config()['autoplay']:
+            _up_next(self, video_id, router, related)
+
     # A subclass, not assignments on TVWindow: on Kodi 23 (Python 3.15) setting attributes on the window class
     # fails ("cannot modify read-only attribute"). open_window imports window.TVWindow when it opens the window,
     # so it gets this one.
     members = {'onInit': onInit, 'onAction': onAction, 'onClick': onClick,
+               **({'_show_related_after': _show_related_after} if show_related else {}),
                '_show_now_playing': _show_now_playing, 'close': close_,
                '__module__': cls.__module__, '__doc__': cls.__doc__}
     if columns_changed:
@@ -428,6 +447,39 @@ def _patch_window(window_mod, router):
         members['_columns_changed'] = _columns_changed
     LookWindow = type('TVWindow', (cls,), members)
     window_mod.TVWindow = LookWindow
+
+
+def _up_next(window, ended, router, related):
+    """After `ended` played to its end and its related videos show: announce the first of them, then play it
+    unless a key was pressed meanwhile (the viewer stays on the related videos then)."""
+    try:
+        screen = window.stack[-1] if window.stack else None
+        items = [i for row in (screen.rows if screen else []) for i in row.items]
+    except (AttributeError, IndexError):
+        return
+    nxt = next((i for i in items if i.get('kind') == 'video' and not i.get('live') and not i.get('upcoming')
+                and router.video_id_of(i) not in (None, ended)), None)
+    if not nxt:
+        return
+    arabic = xbmc.getLanguage(xbmc.ISO_639_1) == 'ar'
+    heading = 'التالي خلال %d ث' % UP_NEXT_WAIT if arabic else 'Up next in %d s' % UP_NEXT_WAIT
+    hint = 'اضغط أي زر للإلغاء' if arabic else 'Press any key to cancel'
+    xbmcgui.Dialog().notification(heading, '%s - %s' % (nxt.get('title') or '', hint), xbmcgui.NOTIFICATION_INFO,
+                                  UP_NEXT_WAIT * 1000, False)
+    asked = time.time()
+    monitor = xbmc.Monitor()
+    while time.time() - asked < UP_NEXT_WAIT:
+        if monitor.waitForAbort(0.25):
+            return
+        if window.__dict__.get('_abk_key_at', 0) > asked or xbmc.Player().isPlaying():
+            _log('up next cancelled')
+            return
+    if hasattr(related, 'tv_open') and not related.tv_open():
+        return  # the TV window closed meanwhile
+    _log('up next after %s: %s' % (ended, router.video_id_of(nxt)))
+    duration, pct = nxt.get('duration') or 0, nxt.get('watched_pct') or 0
+    start = duration * pct // 100 if duration and 0 < pct < getattr(window, 'threshold', 90) else 0
+    window._guarded(window._play, nxt, start)
 
 
 # ---- wiring -----------------------------------------------------------------------------------------

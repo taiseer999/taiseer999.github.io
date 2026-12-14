@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.9",
+   "en": [
+    "YouTube TV look: when a video ends, the next suggested video plays after a short countdown (press any key to cancel), as on YouTube. You can turn it off in YouTube: TV look."
+   ],
+   "ar": [
+    "مظهر واجهة التلفاز في YouTube: عند انتهاء الفيديو يُشغَّل الفيديو المقترح التالي بعد عدّ تنازلي قصير (اضغط أي زر للإلغاء)، كما في YouTube. يمكنك إيقافه من «YouTube: مظهر واجهة التلفاز»."
+   ]
+  },
+  {
    "v": "5.2.8",
    "en": [
     "YouTube TV look: a preview you leave playing to the end of its length now goes on full screen from there. You can turn this off in YouTube: TV look."

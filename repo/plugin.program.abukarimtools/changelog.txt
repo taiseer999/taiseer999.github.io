@@ -1,3 +1,13 @@
+v5.2.9  (2026-12-14)
+- YouTube TV look: autoplay, as YouTube's. A video played to its end in the
+  TV interface goes on to the first of its related videos: the related
+  videos show (YouTube's own "related after playback" screen, now on with
+  autoplay too), a notification names the next video for 6 s (any key
+  cancels and stays on the related videos), then it plays - from where it
+  was left if watched part way. It chains, so playback goes on from video
+  to video. Not after a live stream, nor when something else starts
+  playing. New toggle "Play the next suggested video" (on). abk_tvlook v6.
+
 v5.2.8  (2026-12-14)
 - YouTube TV look: a preview that plays its whole length (Preview length)
   with nobody moving on goes on full screen from where it got to, as

@@ -23,7 +23,7 @@ from resources.lib.i18n import T
 TITLE = 'ABUKARIM TOOLS'
 PATH = xbmcvfs.translatePath('special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json')
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
-            'sound': True, 'fullscreen': True}
+            'sound': True, 'fullscreen': True, 'autoplay': True}
 # (colour, label id): '' = YouTube's own; None = type one
 PRESETS = (('', 32709), ('#0F0F0F', 32710), ('#000000', 32711), ('#181818', 32712),
            ('#0B1A2A', 32713), ('#1A0F24', 32714), ('#0E1F17', 32715), (None, 32716))
@@ -112,6 +112,7 @@ def run():
             ('length', '%s: %s' % (T(32708), ('%d %s' % (cfg['length'], secs)) if cfg['length'] else T(32722))),
             ('sound', '%s: %s' % (T(32723), _on(cfg['sound']))),
             ('fullscreen', '%s: %s' % (T(32730), _on(cfg['fullscreen']))),
+            ('autoplay', '%s: %s' % (T(32731), _on(cfg['autoplay']))),
             ('reset', T(32727)),
         ]
         pick = xbmcgui.Dialog().select(T(32702), [r[1] for r in rows])
@@ -125,7 +126,7 @@ def run():
             value = _choose(T(32705), COLUMNS, [T(32720) if c == 0 else str(c) for c in COLUMNS], cfg['columns'])
         elif key == 'zoom':
             value = _choose(T(32721), ZOOMS, ['%d%%' % z for z in ZOOMS], cfg['zoom'])
-        elif key in ('previews', 'sound', 'fullscreen'):
+        elif key in ('previews', 'sound', 'fullscreen', 'autoplay'):
             value = not cfg[key]
         elif key == 'delay':
             value = _choose(T(32707), DELAYS, ['%d %s' % (d, secs) for d in DELAYS], cfg['delay'])
