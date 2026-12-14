@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
-msgctxt "#31994"
+msgctxt "#31919"
 msgid "Information bar"
 msgstr "شريط المعلومات"
 
@@ -2356,7 +2356,7 @@ msgctxt "#31609"
 msgid "Show CoreELEC logo above date"
 msgstr "اظهار شعار CoreELEC "
 
-msgctxt "#31997"
+msgctxt "#31921"
 msgid "Colored system stats icons (RAM / CPU / connection)"
 msgstr ""
 "أيقونات ملونة (ذاكرة الوصول العشوائي / وحدة المعالجة المركزية / الاتصال)"
@@ -2472,16 +2472,16 @@ msgid "Trailer provider"
 msgstr "مزود الفيديو الدعائي "
 
 #: /1080i/Includes_SkinSettings.xml
-msgctxt "#31998"
+msgctxt "#31922"
 msgid "Codec logos"
 msgstr "شعارات الترميز"
 
 #: /1080i/SkinSettings.xml
-msgctxt "#31995"
+msgctxt "#31920"
 msgid "Left"
 msgstr "يسار"
 
-msgctxt "#31999"
+msgctxt "#31923"
 msgid "Media flags style"
 msgstr "نمط شارات الوسائط"
 
@@ -3720,13 +3720,6 @@ msgctxt "#31880"
 msgid "Adjust"
 msgstr "ضبط"
 
-msgctxt "#31881"
-msgid ""
-"Select whether the item details are shown as flags with text, as pills with "
-"text, or as pills."
-msgstr ""
-"اختر طريقة عرض تفاصيل العنصر: أعلامًا مع نص، أو أقراصًا مع نص، أو أقراصًا."
-
 msgctxt "#31882"
 msgid "Pill"
 msgstr "أقراص"
@@ -4280,3 +4273,27 @@ msgid ""
 msgstr ""
 "مدّ اللوح الخلفي في طرق العرض والودجات الأفقية والمربعة إلى كامل ارتفاع "
 "العنصر، مع وضع العناوين على اللوح أسفل الصورة."
+
+msgctxt "#31994"
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgctxt "#31995"
+msgid "Sync"
+msgstr "مزامنة"
+
+msgctxt "#31996"
+msgid "Subline"
+msgstr "السطر الفرعي"
+
+msgctxt "#31997"
+msgid "Select the detail shown below the title in detailed text labels for movies: director or genre."
+msgstr "اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للأفلام: المخرج أو النوع."
+
+msgctxt "#31998"
+msgid "Select the detail shown below the title in detailed text labels for TV shows: episodes or genre."
+msgstr "اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للمسلسلات: الحلقات أو النوع."
+
+msgctxt "#31999"
+msgid "Select the detail shown below the title in detailed text labels for seasons: episodes or genre."
+msgstr "اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للمواسم: الحلقات أو النوع."
