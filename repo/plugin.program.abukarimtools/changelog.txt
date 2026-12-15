@@ -1,3 +1,41 @@
+v5.2.13  (2026-12-15)
+- Glass Theme: the add-ons' source windows (Fen Light, Red Light, POV,
+  BetterPOV, Umbrella) match Search All in full, not only its sides:
+  * the right column as Search All's: logo / title from y 48 (150 px box),
+    dark pills under it, the plot in Search All's size (font abk_srch_m),
+    shorter with the episode name under it for episodes, and the Selected
+    stream tiles where Search All lists the add-ons (y 566);
+  * Search All's fixed-size fonts (abk_srch_*) in the whole window, so the
+    cards and the header read the same as in Search All;
+  * the hint lines ("RIGHT to filter ...", "Press RIGHT to filter") are
+    gone - the Filter pill in the panel header says it, as in Search All.
+  Control ids unchanged.
+
+v5.2.12  (2026-12-15)
+- Glass Theme: the source window of each add-on (Fen Light, Red Light, POV,
+  BetterPOV, Umbrella - results and uncached) is laid out as Search All:
+  * the glass stream panel on the left (x 56), the title, pills, plot and
+    Selected stream tiles in the right-hand column, the backdrop's dark side
+    on the right (Search All 4.12.116 layout);
+  * the panel header: "Streams", a Filter pill (outlined while a filter is
+    on; RIGHT on the list still opens the add-on's filter) and the count;
+  * Umbrella: Back and its uncached-list button sit in the panel header
+    (UP from the first stream, DOWN back to the list), as Search All's
+    header buttons;
+  * Fen Light / Red Light: LEFT from the list no longer jumps to the stock
+    filter list (now on the far side) - RIGHT filters, as before.
+  Control ids unchanged.
+- Glass Theme: the scraping screen of Red Light, POV / BetterPOV and
+  Umbrella is now Fen Light's: title, pills and plot top left, a glass card
+  bottom left with the heading and total, the progress bar, the 4K / 1080P
+  / 720P / SD tiles and the status text. Red Light keeps its resolver and
+  resume modes (buttons 3010-3012), POV its yes / no buttons (10 / 11, in
+  the tiles' place), Umbrella its icon-only and hidden modes. The source
+  grid of the Fen Light+ style screens is gone from these windows (its
+  panel 7700 stays, unseen, for the add-ons' feed).
+  Takes effect when the Glass Theme is applied again (it re-applies itself
+  after the AB Tools update).
+
 v5.2.11  (2026-12-14)
 - New Look redone from the reference box (skin.arctic.fuse.3 settings.xml
   and script.skinvariables addon_data, 2026-12-14 16:30):

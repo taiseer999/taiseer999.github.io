@@ -496,12 +496,13 @@ def stream_list(lid, visible, profile, scroll_id):
                 <texturesliderbarfocus colordiffuse="FFFFFFFF" border="3">lucent/pill6.png</texturesliderbarfocus>%(vis)s
             </control>
             <control type="label">
-                <right>40</right>
-                <top>30</top>
-                <width>300</width>
+                <left>%(cntl)d</left>
+                <top>26</top>
+                <width>%(cntw)d</width>
                 <height>50</height>
                 <font>font12</font>
                 <align>right</align>
+                <aligny>center</aligny>
                 <textcolor>FFBDC8D1</textcolor>
                 <label>$INFO[Container(%(id)s).CurrentItem]$INFO[Container(%(id)s).NumItems, / ,]</label>%(vis)s
             </control>
@@ -524,6 +525,7 @@ def stream_list(lid, visible, profile, scroll_id):
                 </focusedlayout>
             </control>
 ''' % {'id': lid, 'sid': scroll_id, 'vis': vis, 'nav': nav, 'right': profile.get('onright', lid),
+           'cntl': SR_CNT_L, 'cntw': SR_CNT_W,
            'idle': card('idle', profile), 'dim': card('dim', profile), 'active': card('active', profile)}
 
 
@@ -536,7 +538,7 @@ SP_TOP = 624                           # heading; tiles 680 .. 992
 SP_TILE_H, SP_GAP = 96, 12
 
 
-def sp_panel(list_ids, fade_cond=None):
+def sp_panel(list_ids, fade_cond=None, top=SP_TOP):
     def val(key):
         return ''.join('$INFO[Container(%s).ListItem.Property(lucent.sp_%s)]' % (lid, key) for lid in list_ids)
 
@@ -656,10 +658,110 @@ def sp_panel(list_ids, fade_cond=None):
             <control type="group">
                 <top>56</top>%(tiles)s
             </control>
-        </control>''' % {'hide': hide, 'top': SP_TOP, 'lang': val('lang'), 'tiles': ''.join(tiles)}
+        </control>''' % {'hide': hide, 'top': top, 'lang': val('lang'), 'tiles': ''.join(tiles)}
+
+
+# 5.2.12: the single add-on source window in Search All's layout - the glass
+# stream panel on the left (x 56, as Search All 4.12.116), title / plot /
+# stream details in the right column, a header with the stream count and a
+# Filter pill (RIGHT opens the add-on's filter, as before).
+SR_PANEL_W = 984
+SR_CNT_W = 160
+SR_CNT_L = SR_PANEL_W - 40 - SR_CNT_W               # 784
+SR_FILTER_W = 170
+SR_FILTER_L = SR_CNT_L - 16 - SR_FILTER_W           # 598
+
+
+def filter_pill(active=None):
+    """Header pill as Search All's Filter button: not focusable (the add-on's
+    own RIGHT handler filters), outlined while a filter is on."""
+    edge = ''
+    if active:
+        edge = '''
+            <control type="image">
+                <left>%(l)d</left>
+                <top>29</top>
+                <width>%(w)d</width>
+                <height>44</height>
+                <texture border="22,0,22,0">lucent/pill52_edge.png</texture>
+                <colordiffuse>99FFFFFF</colordiffuse>
+                <visible>%(a)s</visible>
+            </control>''' % {'l': SR_FILTER_L, 'w': SR_FILTER_W, 'a': active}
+    return '''
+            <!-- Filter (as Search All's header button): RIGHT on the list -->
+            <control type="button">
+                <left>%(l)d</left>
+                <top>29</top>
+                <width>%(w)d</width>
+                <height>44</height>
+                <font>font12</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFDCE2E7</textcolor>
+                <disabledcolor>FFDCE2E7</disabledcolor>
+                <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturenofocus>
+                <texturefocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturefocus>
+                <enable>false</enable>
+                <label>[B]Filter  ▸[/B]</label>
+            </control>%(edge)s''' % {'l': SR_FILTER_L, 'w': SR_FILTER_W, 'edge': edge}
+
+
+def _info_column(xml):
+    """Search All 4.12.116: the title / plot / details column on the right."""
+    return '''
+        <control type="group">
+            <left>%d</left>%s
+        </control>''' % (AB_INFO_SHIFT, xml)
+
+
+def sa_info(profile, fade_cond):
+    """The right column as Search All draws it: logo / title from y 48, the
+    pills, the plot in Search All's size (shorter with the episode name under
+    it), then the Selected stream tiles where Search All lists the add-ons."""
+    ep = 'Window.Property(lucent.ep_title)'
+    has_ep = '!String.IsEmpty(%s)' % ep
+    plot = '$INFO[Window.Property(lucent.plot)]'
+    episode = '''
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="350" delay="180">WindowOpen</animation>
+            <animation effect="fade" end="0" time="250">WindowClose</animation>
+            <visible>%(has)s</visible>
+            <left>96</left>
+            <top>%(top)d</top>
+            <width>700</width>
+            <control type="image">
+                <top>4</top>
+                <width>4</width>
+                <height>42</height>
+                <texture>lucent/white.png</texture>
+                <colordiffuse>80FFFFFF</colordiffuse>
+            </control>
+            <control type="label">
+                <left>20</left>
+                <top>2</top>
+                <width>680</width>
+                <height>46</height>
+                <font>font27</font>
+                <aligny>center</aligny>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>[B]$INFO[%(ep)s][/B]</label>
+            </control>
+        </control>''' % {'has': has_ep, 'top': AB_EP_TOP, 'ep': ep}
+    return ''.join([
+        title_block(ep_title=False, dark=True, top=AB_TOP, logo_h=AB_LOGO_H, pills_top=AB_LOGO_H + 18),
+        plot_block(plot, top=AB_PLOT_TOP, height=AB_PLOT_H_EP, visible=has_ep, font='font27', fade_cond=fade_cond),
+        plot_block(plot, top=AB_PLOT_TOP, height=AB_PLOT_H_DONE, visible='!' + has_ep, font='font27',
+                   fade_cond=fade_cond),
+        episode,
+        sp_panel([lid for lid, _v, _s in profile['lists']], fade_cond=fade_cond, top=AB_LIST_TOP),
+    ])
 
 
 def results_window(profile):
+    return ab_fonts(_results_window(profile))
+
+
+def _results_window(profile):
     lists = ''.join(stream_list(lid, vis, profile, sid) for lid, vis, sid in profile['lists'])
     left_extra = profile.get('left_extra', '')
     fade_cond = profile.get('plot_fade_cond')
@@ -674,26 +776,26 @@ def results_window(profile):
         <height>1080</height>
     </coordinates>
     <defaultcontrol always="true">%(default)s</defaultcontrol>
-    <controls>%(bg)s%(title)s%(plot)s%(specs)s%(left_extra)s
-        <!-- ============ Right: glass stream panel ============ -->
+    <controls>%(bg)s%(info)s
+        <!-- ============ Left: glass stream panel (as Search All) ============ -->
         <control type="group">
             <animation effect="fade" start="0" end="100" time="350" delay="150">WindowOpen</animation>
-            <animation effect="slide" start="120,0" end="0,0" time="400" delay="150" tween="cubic" easing="out">WindowOpen</animation>
-            <animation effect="slide" end="200,0" time="300" tween="cubic" easing="in">WindowClose</animation>
+            <animation effect="slide" start="-120,0" end="0,0" time="400" delay="150" tween="cubic" easing="out">WindowOpen</animation>
+            <animation effect="slide" end="-200,0" time="300" tween="cubic" easing="in">WindowClose</animation>
             <animation effect="fade" end="0" time="300">WindowClose</animation>
-            <left>880</left>
+            <left>%(pl)d</left>
             <top>56</top>
-            <width>984</width>
+            <width>%(pw)d</width>
             <height>968</height>%(glass)s
             <control type="label">
                 <left>40</left>
-                <top>30</top>
-                <width>600</width>
+                <top>26</top>
+                <width>%(hw)d</width>
                 <height>50</height>
                 <font>font27</font>
                 <textcolor>FFFFFFFF</textcolor>
                 <label>[B]Streams[/B]</label>
-            </control>
+            </control>%(header)s%(filter)s
             <control type="label">
                 <left>40</left>
                 <top>72</top>
@@ -715,11 +817,11 @@ def results_window(profile):
     </controls>
 </window>
 ''' % {'name': profile['name'], 'default': profile['lists'][0][0],
-           'bg': backdrop('$INFO[Window.Property(lucent.fanart)]'),
-           'title': title_block(),
-           'plot': plot_block('$INFO[Window.Property(lucent.plot)]', height=SP_PLOT_H, fade_cond=fade_cond),
-           'specs': sp_panel([lid for lid, _v, _s in profile['lists']], fade_cond=fade_cond),
-           'left_extra': left_extra, 'glass': glass(0, 0, 984, 968),
+           'bg': _ab_backdrop(),
+           'info': _info_column(sa_info(profile, fade_cond) + left_extra),
+           'pl': AB_PANEL_LEFT, 'pw': SR_PANEL_W, 'hw': 200,
+           'header': profile.get('header', ''), 'filter': filter_pill(profile.get('filter_on')),
+           'glass': glass(0, 0, SR_PANEL_W, 968),
            'subhead': profile['subhead'], 'lists': lists, 'hidden': profile.get('hidden', '')}
 
 
@@ -883,6 +985,115 @@ def fen_playback(name, counts, percent_expr, resume_percent_expr, resume_buttons
     return window_shell(name, 'scraping / resolving', body)
 
 
+# 5.2.12: Fen Light's scraping screen for the other add-ons - title, pills and
+# plot top left, a glass card bottom left (heading + total, bar, the 4K / 1080P
+# / 720P / SD tiles, the status text). Each keeps its own control ids; the
+# source grid (panel 7700) is kept unseen so the add-on's feed finds it.
+CHIPS_HIDDEN = '''
+        <!-- the add-on's source-grid feed writes here; not shown on this screen -->
+        <control type="panel" id="7700">
+            <width>1</width>
+            <height>1</height>
+            <visible>false</visible>
+            <itemlayout width="1" height="1" />
+            <focusedlayout width="1" height="1" />
+        </control>'''
+
+
+def shifted_status(cid, tiles=None):
+    """The add-on's status textbox under the bar; moves down under the tiles
+    while they show (one control, so its id stays unique)."""
+    return textbox(cid, 128, 84, color='FFDCE2E7').replace(
+        '<textcolor>FFDCE2E7</textcolor>',
+        '<textcolor>FFDCE2E7</textcolor>\n                <animation effect="slide" end="0,104" time="0" '
+        'condition="%s">Conditional</animation>' % (tiles or COUNTS_ON), 1)
+
+
+def fen_style_progress(name, fanart, inner, height=344, plot_alt=None, extra=''):
+    """The body of a Fen Light style scraping window (backdrop, title, plot, card)."""
+    plot = '$INFO[Window.Property(lucent.plot)]'
+    if plot_alt:
+        body_plot = (plot_block(plot, top=476, height=130, visible='!' + plot_alt[1])
+                     + plot_block(plot_alt[0], top=476, height=130, visible=plot_alt[1]))
+    else:
+        body_plot = plot_block(plot, top=476, height=130)
+    return ''.join([backdrop(fanart), title_block(), body_plot, progress_card(inner, height=height), extra])
+
+
+def redlight_fen_playback(counts, percent_prop, resume_percent_prop):
+    """Red Light sources_playback.xml as Fen Light's (same window modes, textboxes
+    2001 / 2002, resume buttons 3010-3012 in grouplist 3001)."""
+    xml = fen_playback('Red Light', counts, percent_prop, resume_percent_prop, resume_buttons_redlight())
+    return xml.replace('\n    </controls>', CHIPS_HIDDEN + '\n    </controls>', 1)
+
+
+def pov_fen_progress():
+    """POV / BetterPOV progress_media.xml as Fen Light's scraping screen. Keeps
+    textbox 2000, progress 5000 and the yes / no buttons 10 / 11."""
+    p = 'Window.Property(tikiskins.source_progress.%s)'
+    buttons_on = 'String.IsEqual(%s,true)' % (p % 'buttons')
+    has_heading = '!String.IsEmpty(%s)' % (LC % 'heading')
+    inner = ''.join([
+        header('$INFO[%s]' % (LC % 'heading'), has_heading,
+               right='$INFO[%s]' % (LC % 'c_total')).replace(
+            '<label>[B]$INFO[Window.Property(lucent.c_total)][/B]</label>\n                <visible>%s</visible>' % has_heading,
+            '<label>[B]$INFO[Window.Property(lucent.c_total)][/B]</label>\n                <visible>%s + %s</visible>' % (has_heading, COUNTS_ON)),
+        native_progress('5000', 96),
+        # a yes / no question takes the tiles' place
+        counts_row(PARSED_TILES, 128, COUNTS_ON + ' + !' + buttons_on),
+        shifted_status('2000', COUNTS_ON + ' + !' + buttons_on),
+        button_row([
+            action_button('10', '$INFO[%s]' % (p % 'true_button'), nav='\n                    <onright>11</onright>\n                    <onleft>11</onleft>'),
+            action_button('11', '$INFO[%s]' % (p % 'false_button'), nav='\n                    <onright>10</onright>\n                    <onleft>10</onleft>'),
+        ], 248, visible=buttons_on),
+    ])
+    return window_shell('POV', 'progress', fen_style_progress('POV', '$INFO[%s]' % (p % 'fanart'), inner,
+                                                              extra=CHIPS_HIDDEN))
+
+
+def umbrella_fen_progress():
+    """Umbrella source_progress.xml as Fen Light's scraping screen. Keeps
+    textbox 2001, the percent / icon-only / hidden modes."""
+    shown = '!String.IsEqual(Window.Property(umbrella.icononly),true) + !String.IsEqual(Window.Property(umbrella.isHidden),true)'
+    icon_only = 'String.IsEqual(Window.Property(umbrella.icononly),true) + !String.IsEqual(Window.Property(umbrella.isHidden),true)'
+    pct = 'Window().Property(percent)'
+    inner = ''.join([
+        header('$INFO[%s]' % (LC % 'heading'), right='$INFO[%s]%%' % pct),
+        segmented_bar(pct, top=96, left=40),
+        counts_row(PARSED_TILES, 128, COUNTS_ON),
+        shifted_status('2001'),
+    ])
+    body = '''
+        <control type="group">
+            <visible>%(shown)s</visible>%(main)s
+        </control>
+        <!-- Icon-only mode: small glass pill top right -->
+        <control type="group">
+            <visible>%(icon)s</visible>
+            <right>48</right>
+            <top>36</top>
+            <width>220</width>
+            <height>56</height>
+            <control type="image">
+                <texture border="28">lucent/pill60.png</texture>
+                <colordiffuse>E0162532</colordiffuse>
+            </control>%(spin)s
+            <control type="label">
+                <left>56</left>
+                <width>150</width>
+                <height>56</height>
+                <font>font12</font>
+                <aligny>center</aligny>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>[B]$INFO[%(pct)s]%%[/B]</label>
+            </control>
+        </control>''' % {
+        'shown': shown, 'icon': icon_only, 'pct': pct,
+        'main': fen_style_progress('Umbrella', '$INFO[Window.Property(umbrella.fanart)]', inner).replace('\n', '\n    '),
+        'spin': spinner('true', 24, 20)}
+    return window_shell('Umbrella', 'progress', body)
+
+
 # ───────────────────────── profiles ─────────────────────────
 
 def fen_results_profile(name):
@@ -944,30 +1155,13 @@ def fen_results_profile(name):
                     </control>
                 </focusedlayout>
             </control>
-            <control type="label">
-                <top>528</top>
-                <width>700</width>
-                <height>40</height>
-                <font>font12</font>
-                <textcolor>FF8F9BA6</textcolor>
-                <label>▶  Press RIGHT to filter</label>
-                <visible>!Control.HasFocus(2100) + !String.IsEqual(Window.Property(filter_applied),true)</visible>
-            </control>
-            <control type="label">
-                <top>528</top>
-                <width>700</width>
-                <height>40</height>
-                <font>font12</font>
-                <textcolor>FFDCE2E7</textcolor>
-                <label>Filter active  ·  press BACK to clear</label>
-                <visible>!Control.HasFocus(2100) + String.IsEqual(Window.Property(filter_applied),true)</visible>
-            </control>
         </control>
 ''' % {'bg': BG}
     return {
         'name': name,
         'lists': [('2000', fmt % 'list', '2060'), ('2001', fmt % 'rows', '2063'), ('2002', fmt % 'widelist', '2064')],
-        'list_nav': '\n                <onleft>2100</onleft>',
+        'list_nav': '',
+        'filter_on': 'String.IsEqual(Window.Property(filter_applied),true)',
         'full_prop': 'perform_full_search', 'full_label': 'Perform Full Search',
         'subhead': '[UPPERCASE]$INFO[Window.Property(total_results)] Results $INFO[Window.Property(filters_ignored)] $INFO[Window.Property(filter_info)][/UPPERCASE]',
         'left_extra': filter_list, 'plot_fade_cond': 'Control.HasFocus(2100)',
@@ -990,54 +1184,58 @@ def pov_results_profile():
         'full_prop': 'tikiskins.perform_full_search',
         'full_label': '$INFO[ListItem.Property(tikiskins.start_full_scrape)]',
         'subhead': '[UPPERCASE]$INFO[Window.Property(tikiskins.total_results)] Results$INFO[Window.Property(tikiskins.scrape_time),  ·  ,s] $INFO[Window.Property(tikiskins.filters_ignored)][/UPPERCASE]',
-        'left_extra': '''
-        <control type="label">
-            <left>96</left>
-            <top>1004</top>
-            <width>720</width>
-            <height>40</height>
-            <font>font12</font>
-            <textcolor>FF8F9BA6</textcolor>
-            <label>RIGHT to filter  ·  MENU for options  ·  INFO for details</label>
-        </control>''',
+        'left_extra': '',  # 5.2.12: no hint line (Search All has none; the header shows Filter)
     }
 
 
+def header_button(cid, label, visible=None, nav=''):
+    """A 44 px pill button in the stream panel header (Search All's Expand / Filter look)."""
+    vis = '\n                    <visible>%s</visible>' % visible if visible else ''
+    return '''
+                <control type="button" id="%(id)s">
+                    <width>auto</width>
+                    <height>44</height>
+                    <font>font12</font>
+                    <textoffsetx>22</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFDCE2E7</textcolor>
+                    <focusedcolor>FF%(bg)s</focusedcolor>
+                    <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="FFFFFFFF">lucent/pill44.png</texturefocus>
+                    <pulseonselect>false</pulseonselect>
+                    <label>[B]%(l)s[/B]</label>%(nav)s%(vis)s
+                </control>''' % {'id': cid, 'bg': BG, 'l': label, 'vis': vis, 'nav': nav}
+
+
 def umbrella_results_profile(list_id, what, buttons=True):
-    extra = ''
-    nav = ''
+    header = nav = ''
     if buttons:
-        nav = '\n                <onleft>2090</onleft>'
-        extra = '''
-        <!-- ============ Action pills ============ -->
-        <control type="group">
-            <animation effect="fade" start="0" end="100" time="350" delay="150">WindowOpen</animation>
-            <animation effect="fade" end="0" time="250">WindowClose</animation>
-            <left>96</left>
-            <top>1000</top>%s
-        </control>''' % button_row([
-            action_button('2051', 'Back', 'String.IsEqual(Window().Property(umbrella.sourcebackbutton),1)'),
-            action_button('2001', '$ADDON[plugin.video.umbrella 32639]'),
-        ], 0, gid='2090').replace('<left>40</left>', '<left>0</left>', 1).replace(
-            '<itemgap>16</itemgap>', '<itemgap>16</itemgap>\n                <onright>%s</onright>\n                <onup>%s</onup>' % (list_id, list_id))
+        # 5.2.12: Back / the uncached-list button in the panel header; UP from
+        # the first stream reaches them, DOWN goes back to the list
+        nav = '\n                <onup>2090</onup>'
+        header = '''
+            <control type="grouplist" id="2090">
+                <left>230</left>
+                <top>29</top>
+                <width>%(w)d</width>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <ondown>%(lid)s</ondown>%(buttons)s
+            </control>''' % {'w': SR_FILTER_L - 16 - 230, 'lid': list_id, 'buttons': ''.join([
+            header_button('2051', 'Back', 'String.IsEqual(Window().Property(umbrella.sourcebackbutton),1)'),
+            header_button('2001', '$ADDON[plugin.video.umbrella 32639]'),
+        ])}
     return {
         'name': 'Umbrella (%s)' % what,
         'lists': [(list_id, None, '5060')],
         'list_nav': nav,
+        'header': header,
+        'filter_on': '!String.IsEmpty(Window.Property(lucent.filter_info))',
         'full_prop': 'lucent.never_set', 'full_label': '',
         'subhead': '[UPPERCASE]$INFO[Window().Property(umbrella.total_results)] Results$INFO[Window.Property(lucent.filter_info),  ·  Filter: ,  ·  BACK to clear][/UPPERCASE]',
-        # 4.8.51: the stream tiles take the space; the action pills sit under
-        # them, the hint only where there are no pills
-        'left_extra': extra + ('' if buttons else '''
-        <control type="label">
-            <left>96</left>
-            <top>1004</top>
-            <width>720</width>
-            <height>40</height>
-            <font>font12</font>
-            <textcolor>FF8F9BA6</textcolor>
-            <label>RIGHT to filter  ·  MENU for options  ·  INFO for details</label>
-        </control>'''),
+        'left_extra': '',  # 5.2.12: no hint line (Search All has none; the header shows Filter)
     }
 
 
@@ -2809,15 +3007,15 @@ def build():
     files['fenlight/sources_playback.xml'] = fen_playback('Fen Light', fen_counts, 'Window.Property(percent)',
                                                           'Window.Property(percent)', resume_buttons_fen())
     files['redlight/sources_results.xml'] = results_window(fen_results_profile('Red Light'))
-    files['redlight/sources_playback.xml'] = redlight_playback(
+    files['redlight/sources_playback.xml'] = redlight_fen_playback(      # 5.2.12: Fen Light's look
         rl_counts, rl % 'percent', 'Window.Property(resume_timeout_percent)')
     files['pov/sources_results.xml'] = results_window(pov_results_profile())
-    files['pov/progress_media.xml'] = pov_progress()
+    files['pov/progress_media.xml'] = pov_fen_progress()          # 5.2.12
     files['pov/contextmenu.xml'] = pov_contextmenu()
     files['shared/lucent_select.xml'] = lucent_select()
     files['umbrella/source_results.xml'] = results_window(umbrella_results_profile('2000', 'results'))
     files['umbrella/uncached_results.xml'] = results_window(umbrella_results_profile('2001', 'uncached', buttons=False))
-    files['umbrella/source_progress.xml'] = umbrella_progress()
+    files['umbrella/source_progress.xml'] = umbrella_fen_progress()   # 5.2.12
     ab_path = os.path.join(ROOT, 'resources', 'skins', 'Default', '1080i', 'ab_search.xml')
     # 4.12.172: the backdrop and the glass panels take the Glass Look's
     # colours (ab_search._glass_colors sets abs.bg_<alpha> / abs.panel_<alpha>)

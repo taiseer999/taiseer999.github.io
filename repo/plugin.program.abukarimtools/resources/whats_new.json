@@ -2,6 +2,18 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.13",
+   "en": [
+    "Glass Theme: each add-on's stream window now looks the same as Search All - streams on the left, the title, plot and stream details on the right, the same fonts and sizes, Filter in the header.",
+    "Glass Theme: Red Light, POV, BetterPOV and Umbrella now search with Fen Light's screen."
+   ],
+   "ar": [
+    "السمة الزجاجية: نافذة المصادر في كل إضافة صارت مطابقة لنافذة «كل المصادر»: المصادر يسارًا، والعنوان والقصة وتفاصيل المصدر يمينًا، بالخطوط والمقاسات نفسها، والفلتر في الأعلى.",
+    "السمة الزجاجية: صارت Red Light وPOV وBetterPOV وUmbrella تعرض شاشة البحث عن المصادر بشكل Fen Light."
+   ],
+   "from": "5.2.12"
+  },
+  {
    "v": "5.2.11",
    "en": [
     "New Look: redone to the current Piers setup - Dex Hub just before Add-ons, Board widgets on Home, posters in the Movies and Korean hubs, IMDb first in the ratings, and the hubs' own settings (what each hub shows, spotlight, widget and ratings options) set with them. Apply the New Look again (Look > New Look) to get it.",

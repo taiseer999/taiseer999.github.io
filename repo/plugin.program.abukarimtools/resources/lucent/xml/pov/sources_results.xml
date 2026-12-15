@@ -22,8 +22,9 @@
                 <texture background="true">$INFO[Window.Property(lucent.fanart)]</texture>
             </control>
             <control type="image">
+                <left>420</left>
                 <width>1500</width>
-                <texture>lucent/grad_left.png</texture>
+                <texture flipx="true">lucent/grad_left.png</texture>
                 <colordiffuse>F50B1119</colordiffuse>
             </control>
             <control type="image">
@@ -43,33 +44,35 @@
             </control>
         </control>
 
+        <control type="group">
+            <left>1028</left>
         <!-- ============ Left column: logo / title / meta ============ -->
         <control type="group">
             <animation effect="fade" start="0" end="100" time="350" delay="100">WindowOpen</animation>
             <animation effect="slide" start="-60,0" end="0,0" time="350" delay="100" tween="cubic" easing="out">WindowOpen</animation>
             <animation effect="fade" end="0" time="250">WindowClose</animation>
             <left>96</left>
-            <top>96</top>
+            <top>48</top>
             <width>720</width>
             <control type="image">
                 <width>560</width>
-                <height>220</height>
+                <height>150</height>
                 <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 <texture>$INFO[Window.Property(lucent.clearlogo)]</texture>
                 <visible>!String.IsEmpty(Window.Property(lucent.clearlogo))</visible>
             </control>
             <control type="textbox">
-                <top>60</top>
+                <top>-10</top>
                 <width>720</width>
                 <height>160</height>
-                <font>font37</font>
+                <font>abk_srch_l</font>
                 <textcolor>FFFFFFFF</textcolor>
                 <aligny>bottom</aligny>
                 <label>[B]$INFO[Window.Property(lucent.show_title)][/B]</label>
                 <visible>String.IsEmpty(Window.Property(lucent.clearlogo))</visible>
             </control>
             <control type="grouplist">
-                <top>252</top>
+                <top>168</top>
                 <height>44</height>
                 <width>720</width>
                 <orientation>horizontal</orientation>
@@ -78,13 +81,13 @@
                 <control type="button">
                     <width>auto</width>
                     <height>44</height>
-                    <font>font12</font>
+                    <font>abk_srch_s</font>
                     <textoffsetx>20</textoffsetx>
                     <aligny>center</aligny>
                     <textcolor>FFFFFFFF</textcolor>
                     <disabledcolor>FFFFFFFF</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="2EFFFFFF">lucent/pill44.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="2EFFFFFF">lucent/pill44.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="99000000">lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="99000000">lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>[B]$INFO[Window.Property(lucent.ep_code)][/B]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.ep_code))</visible>
@@ -92,13 +95,13 @@
                 <control type="button">
                     <width>auto</width>
                     <height>44</height>
-                    <font>font12</font>
+                    <font>abk_srch_s</font>
                     <textoffsetx>20</textoffsetx>
                     <aligny>center</aligny>
                     <textcolor>FFDCE2E7</textcolor>
                     <disabledcolor>FFDCE2E7</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="73000000">lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="73000000">lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>$INFO[Window.Property(lucent.year)]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.year))</visible>
@@ -106,13 +109,13 @@
                 <control type="button">
                     <width>auto</width>
                     <height>44</height>
-                    <font>font12</font>
+                    <font>abk_srch_s</font>
                     <textoffsetx>20</textoffsetx>
                     <aligny>center</aligny>
                     <textcolor>FFDCE2E7</textcolor>
                     <disabledcolor>FFDCE2E7</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="73000000">lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="73000000">lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>★ $INFO[Window.Property(lucent.rating)]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.rating))</visible>
@@ -120,13 +123,13 @@
                 <control type="button">
                     <width>auto</width>
                     <height>44</height>
-                    <font>font12</font>
+                    <font>abk_srch_s</font>
                     <textoffsetx>20</textoffsetx>
                     <aligny>center</aligny>
                     <textcolor>FFDCE2E7</textcolor>
                     <disabledcolor>FFDCE2E7</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44_edge.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="1AFFFFFF">lucent/pill44_edge.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="73000000">lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="73000000">lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>$INFO[Window.Property(lucent.mpaa)]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.mpaa))</visible>
@@ -134,50 +137,83 @@
                 <control type="button">
                     <width>auto</width>
                     <height>44</height>
-                    <font>font12</font>
+                    <font>abk_srch_s</font>
                     <textoffsetx>20</textoffsetx>
                     <aligny>center</aligny>
                     <textcolor>FFDCE2E7</textcolor>
                     <disabledcolor>FFDCE2E7</disabledcolor>
-                    <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturenofocus>
-                    <texturefocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturefocus>
+                    <texturenofocus border="22" colordiffuse="73000000">lucent/pill44.png</texturenofocus>
+                    <texturefocus border="22" colordiffuse="73000000">lucent/pill44.png</texturefocus>
                     <enable>false</enable>
                     <label>$INFO[Window.Property(lucent.genre)]</label>
                     <visible>!String.IsEmpty(Window.Property(lucent.genre)) + String.IsEmpty(Window.Property(lucent.ep_code))</visible>
                 </control>
-            </control>
-            <control type="label">
-                <top>320</top>
-                <width>720</width>
-                <height>44</height>
-                <font>font27</font>
-                <textcolor>FFFFFFFF</textcolor>
-                <label>[B]$INFO[Window.Property(lucent.ep_title)][/B]</label>
-                <visible>!String.IsEmpty(Window.Property(lucent.ep_title))</visible>
             </control>
         </control>
 
         <control type="group">
             <animation effect="fade" start="0" end="100" time="350" delay="150">WindowOpen</animation>
             <animation effect="fade" end="0" time="250">WindowClose</animation>
+            <visible>!String.IsEmpty(Window.Property(lucent.ep_title))</visible>
             <left>96</left>
-            <top>476</top>
+            <top>282</top>
             <control type="textbox">
                 <width>700</width>
-                <height>130</height>
-                <font>font12</font>
+                <height>140</height>
+                <font>abk_srch_m</font>
                 <textcolor>FFBDC8D1</textcolor>
                 <label>$INFO[Window.Property(lucent.plot)]</label>
                 <autoscroll delay="6000" time="2500" repeat="8000">true</autoscroll>
             </control>
         </control>
 
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="350" delay="150">WindowOpen</animation>
+            <animation effect="fade" end="0" time="250">WindowClose</animation>
+            <visible>!!String.IsEmpty(Window.Property(lucent.ep_title))</visible>
+            <left>96</left>
+            <top>282</top>
+            <control type="textbox">
+                <width>700</width>
+                <height>266</height>
+                <font>abk_srch_m</font>
+                <textcolor>FFBDC8D1</textcolor>
+                <label>$INFO[Window.Property(lucent.plot)]</label>
+                <autoscroll delay="6000" time="2500" repeat="8000">true</autoscroll>
+            </control>
+        </control>
+
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="350" delay="180">WindowOpen</animation>
+            <animation effect="fade" end="0" time="250">WindowClose</animation>
+            <visible>!String.IsEmpty(Window.Property(lucent.ep_title))</visible>
+            <left>96</left>
+            <top>440</top>
+            <width>700</width>
+            <control type="image">
+                <top>4</top>
+                <width>4</width>
+                <height>42</height>
+                <texture>lucent/white.png</texture>
+                <colordiffuse>80FFFFFF</colordiffuse>
+            </control>
+            <control type="label">
+                <left>20</left>
+                <top>2</top>
+                <width>680</width>
+                <height>46</height>
+                <font>abk_srch_m</font>
+                <aligny>center</aligny>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>[B]$INFO[Window.Property(lucent.ep_title)][/B]</label>
+            </control>
+        </control>
         <!-- ============ Left: details of the focused stream (4.8.51, as in Search All) ============ -->
         <control type="group">
             <animation effect="fade" start="0" end="100" time="350" delay="200">WindowOpen</animation>
             <animation effect="fade" end="0" time="250">WindowClose</animation>
             <left>96</left>
-            <top>624</top>
+            <top>566</top>
             <width>700</width>
             <control type="label">
                 <width>420</width>
@@ -836,22 +872,14 @@
                 </control>
             </control>
         </control>
-        <control type="label">
-            <left>96</left>
-            <top>1004</top>
-            <width>720</width>
-            <height>40</height>
-            <font>font12</font>
-            <textcolor>FF8F9BA6</textcolor>
-            <label>RIGHT to filter  ·  MENU for options  ·  INFO for details</label>
         </control>
-        <!-- ============ Right: glass stream panel ============ -->
+        <!-- ============ Left: glass stream panel (as Search All) ============ -->
         <control type="group">
             <animation effect="fade" start="0" end="100" time="350" delay="150">WindowOpen</animation>
-            <animation effect="slide" start="120,0" end="0,0" time="400" delay="150" tween="cubic" easing="out">WindowOpen</animation>
-            <animation effect="slide" end="200,0" time="300" tween="cubic" easing="in">WindowClose</animation>
+            <animation effect="slide" start="-120,0" end="0,0" time="400" delay="150" tween="cubic" easing="out">WindowOpen</animation>
+            <animation effect="slide" end="-200,0" time="300" tween="cubic" easing="in">WindowClose</animation>
             <animation effect="fade" end="0" time="300">WindowClose</animation>
-            <left>880</left>
+            <left>56</left>
             <top>56</top>
             <width>984</width>
             <height>968</height>
@@ -877,19 +905,35 @@
             </control>
             <control type="label">
                 <left>40</left>
-                <top>30</top>
-                <width>600</width>
+                <top>26</top>
+                <width>200</width>
                 <height>50</height>
-                <font>font27</font>
+                <font>abk_srch_m</font>
                 <textcolor>FFFFFFFF</textcolor>
                 <label>[B]Streams[/B]</label>
+            </control>
+            <!-- Filter (as Search All's header button): RIGHT on the list -->
+            <control type="button">
+                <left>598</left>
+                <top>29</top>
+                <width>170</width>
+                <height>44</height>
+                <font>abk_srch_s</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFDCE2E7</textcolor>
+                <disabledcolor>FFDCE2E7</disabledcolor>
+                <texturenofocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturenofocus>
+                <texturefocus border="22" colordiffuse="1AFFFFFF">lucent/pill44.png</texturefocus>
+                <enable>false</enable>
+                <label>[B]Filter  ▸[/B]</label>
             </control>
             <control type="label">
                 <left>40</left>
                 <top>72</top>
                 <width>900</width>
                 <height>26</height>
-                <font>font12</font>
+                <font>abk_srch_s</font>
                 <textcolor>FF8F9BA6</textcolor>
                 <label>[UPPERCASE]$INFO[Window.Property(tikiskins.total_results)] Results$INFO[Window.Property(tikiskins.scrape_time),  ·  ,s] $INFO[Window.Property(tikiskins.filters_ignored)][/UPPERCASE]</label>
             </control>
@@ -916,12 +960,13 @@
                 <visible>String.StartsWith(Window.Property(tikiskins.window_style),list)</visible>
             </control>
             <control type="label">
-                <right>40</right>
-                <top>30</top>
-                <width>300</width>
+                <left>784</left>
+                <top>26</top>
+                <width>160</width>
                 <height>50</height>
-                <font>font12</font>
+                <font>abk_srch_s</font>
                 <align>right</align>
+                <aligny>center</aligny>
                 <textcolor>FFBDC8D1</textcolor>
                 <label>$INFO[Container(2000).CurrentItem]$INFO[Container(2000).NumItems, / ,]</label>
                 <visible>String.StartsWith(Window.Property(tikiskins.window_style),list)</visible>
@@ -974,7 +1019,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFDCE2E7</textcolor>
@@ -997,7 +1042,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -1020,7 +1065,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>CCFFFFFF</textcolor>
                             <label>$INFO[ListItem.Property(lucent.title)]</label>
                         </control>
@@ -1029,7 +1074,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FF8F9BA6</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -1108,7 +1153,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>CCFFFFFF</textcolor>
@@ -1157,7 +1202,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFDCE2E7</textcolor>
@@ -1180,7 +1225,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -1203,7 +1248,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>CCFFFFFF</textcolor>
                             <label>$INFO[ListItem.Property(lucent.title)]</label>
                         </control>
@@ -1212,7 +1257,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FF8F9BA6</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -1291,7 +1336,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>CCFFFFFF</textcolor>
@@ -1349,7 +1394,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FF0B1119</textcolor>
@@ -1372,7 +1417,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -1395,7 +1440,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(lucent.title)][/B]</label>
                         </control>
@@ -1404,7 +1449,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FFDCE2E7</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -1483,7 +1528,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
@@ -1509,12 +1554,13 @@
                 <visible>String.StartsWith(Window.Property(tikiskins.window_style),infolist)</visible>
             </control>
             <control type="label">
-                <right>40</right>
-                <top>30</top>
-                <width>300</width>
+                <left>784</left>
+                <top>26</top>
+                <width>160</width>
                 <height>50</height>
-                <font>font12</font>
+                <font>abk_srch_s</font>
                 <align>right</align>
+                <aligny>center</aligny>
                 <textcolor>FFBDC8D1</textcolor>
                 <label>$INFO[Container(2001).CurrentItem]$INFO[Container(2001).NumItems, / ,]</label>
                 <visible>String.StartsWith(Window.Property(tikiskins.window_style),infolist)</visible>
@@ -1567,7 +1613,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFDCE2E7</textcolor>
@@ -1590,7 +1636,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -1613,7 +1659,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>CCFFFFFF</textcolor>
                             <label>$INFO[ListItem.Property(lucent.title)]</label>
                         </control>
@@ -1622,7 +1668,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FF8F9BA6</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -1701,7 +1747,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>CCFFFFFF</textcolor>
@@ -1750,7 +1796,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFDCE2E7</textcolor>
@@ -1773,7 +1819,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -1796,7 +1842,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>CCFFFFFF</textcolor>
                             <label>$INFO[ListItem.Property(lucent.title)]</label>
                         </control>
@@ -1805,7 +1851,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FF8F9BA6</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -1884,7 +1930,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>CCFFFFFF</textcolor>
@@ -1942,7 +1988,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FF0B1119</textcolor>
@@ -1965,7 +2011,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -1988,7 +2034,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(lucent.title)][/B]</label>
                         </control>
@@ -1997,7 +2043,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FFDCE2E7</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -2076,7 +2122,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
@@ -2102,12 +2148,13 @@
                 <visible>String.StartsWith(Window.Property(tikiskins.window_style),widelist)</visible>
             </control>
             <control type="label">
-                <right>40</right>
-                <top>30</top>
-                <width>300</width>
+                <left>784</left>
+                <top>26</top>
+                <width>160</width>
                 <height>50</height>
-                <font>font12</font>
+                <font>abk_srch_s</font>
                 <align>right</align>
+                <aligny>center</aligny>
                 <textcolor>FFBDC8D1</textcolor>
                 <label>$INFO[Container(2002).CurrentItem]$INFO[Container(2002).NumItems, / ,]</label>
                 <visible>String.StartsWith(Window.Property(tikiskins.window_style),widelist)</visible>
@@ -2160,7 +2207,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFDCE2E7</textcolor>
@@ -2183,7 +2230,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -2206,7 +2253,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>CCFFFFFF</textcolor>
                             <label>$INFO[ListItem.Property(lucent.title)]</label>
                         </control>
@@ -2215,7 +2262,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FF8F9BA6</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -2294,7 +2341,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>CCFFFFFF</textcolor>
@@ -2343,7 +2390,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFDCE2E7</textcolor>
@@ -2366,7 +2413,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -2389,7 +2436,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>CCFFFFFF</textcolor>
                             <label>$INFO[ListItem.Property(lucent.title)]</label>
                         </control>
@@ -2398,7 +2445,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FF8F9BA6</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -2477,7 +2524,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>CCFFFFFF</textcolor>
@@ -2535,7 +2582,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FF0B1119</textcolor>
@@ -2558,7 +2605,7 @@
                             <top>20</top>
                             <width>124</width>
                             <height>42</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <align>center</align>
                             <aligny>center</aligny>
                             <textcolor>FFFFFFFF</textcolor>
@@ -2581,7 +2628,7 @@
                             <top>12</top>
                             <width>712</width>
                             <height>40</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FFFFFFFF</textcolor>
                             <label>[B]$INFO[ListItem.Property(lucent.title)][/B]</label>
                         </control>
@@ -2590,7 +2637,7 @@
                             <top>46</top>
                             <width>712</width>
                             <height>34</height>
-                            <font>font12</font>
+                            <font>abk_srch_s</font>
                             <textcolor>FFDCE2E7</textcolor>
                             <label>[UPPERCASE]$INFO[ListItem.Property(lucent.meta)][/UPPERCASE]</label>
                         </control>
@@ -2669,7 +2716,7 @@
                         <left>40</left>
                         <width>824</width>
                         <height>124</height>
-                        <font>font12</font>
+                        <font>abk_srch_s</font>
                         <align>center</align>
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
