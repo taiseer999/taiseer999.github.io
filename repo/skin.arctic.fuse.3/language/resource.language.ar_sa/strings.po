@@ -4274,26 +4274,44 @@ msgstr ""
 "مدّ اللوح الخلفي في طرق العرض والودجات الأفقية والمربعة إلى كامل ارتفاع "
 "العنصر، مع وضع العناوين على اللوح أسفل الصورة."
 
+#: /1080i/Includes_StartUp.xml
 msgctxt "#31994"
 msgid "Login"
 msgstr "تسجيل الدخول"
 
+#: /1080i/Includes_DialogInfo.xml
 msgctxt "#31995"
 msgid "Sync"
 msgstr "مزامنة"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31996"
 msgid "Subline"
 msgstr "السطر الفرعي"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31997"
-msgid "Select the detail shown below the title in detailed text labels for movies: director or genre."
-msgstr "اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للأفلام: المخرج أو النوع."
+msgid ""
+"Select the detail shown below the title in detailed text labels for movies: "
+"director or genre."
+msgstr ""
+"اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للأفلام: "
+"المخرج أو النوع."
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31998"
-msgid "Select the detail shown below the title in detailed text labels for TV shows: episodes or genre."
-msgstr "اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للمسلسلات: الحلقات أو النوع."
+msgid ""
+"Select the detail shown below the title in detailed text labels for TV "
+"shows: episodes or genre."
+msgstr ""
+"اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للمسلسلات: "
+"الحلقات أو النوع."
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31999"
-msgid "Select the detail shown below the title in detailed text labels for seasons: episodes or genre."
-msgstr "اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للمواسم: الحلقات أو النوع."
+msgid ""
+"Select the detail shown below the title in detailed text labels for seasons:"
+" episodes or genre."
+msgstr ""
+"اختر التفصيل الذي يظهر تحت العنوان في التسميات النصية المفصّلة للمواسم: "
+"الحلقات أو النوع."
