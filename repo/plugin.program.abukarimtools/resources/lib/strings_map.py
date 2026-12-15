@@ -75,6 +75,7 @@ ID ranges:
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
+  32732-32733  Look: AB Tools skin-style icons (5.2.16)
 """
 
 STRINGS = {
@@ -1523,4 +1524,7 @@ STRINGS = {
     32730: ('Full screen after the whole preview', 'ملء الشاشة بعد انتهاء المعاينة'),
     # 5.2.9
     32731: ('Play the next suggested video', 'تشغيل الفيديو المقترح التالي'),
+    # 5.2.16
+    32732: ('AB Tools: Skin-Style Icons', 'أدوات AB: أيقونات بنمط السكن'),
+    32733: ("AB Tools' icons in Arctic Fuse 3's own style - white glyphs like the skin's setting icons - in AB Tools and on its cards in the skin settings. Off: the original icons.", 'أيقونات أدوات AB بنمط أيقونات Arctic Fuse 3 نفسها، أي رموز بيضاء مثل أيقونات إعدادات السكن، داخل الإضافة وعلى بطاقاتها في إعدادات السكن. عند الإيقاف تعود الأيقونات الأصلية.'),
 }

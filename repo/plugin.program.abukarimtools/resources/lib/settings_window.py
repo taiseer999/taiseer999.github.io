@@ -271,13 +271,21 @@ class ToolsModel(object):
                  'card_icon': self._card_icon(mode),
                  'desc': menu_model.desc_text(mode, T),
                  'run': _run_wizard if mode == 'abukarimwizard' else
-                        _toggle_glass if mode == 'ab_glass' else _plugin(mode)}
+                        _toggle_glass if mode == 'ab_glass' else
+                        _toggle_skin_icons if mode == 'skin_icons' else _plugin(mode)}
             if menu_model.switch_state(mode) is not None:
                 e['switch'] = (lambda m=mode: menu_model.switch_state(m))
             else:
                 e['value'] = (lambda m=mode: menu_model.mode_label2(m) or '')
             out.append(e)
         return out
+
+
+def _toggle_skin_icons(page):
+    """5.2.16: flip the skin-style icon set and redraw the page in place."""
+    from resources.lib import glass_look
+    glass_look.toggle_skin_icons()
+    page.restyle()
 
 
 def _toggle_glass(page):

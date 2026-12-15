@@ -1,3 +1,31 @@
+v5.2.16  (2026-12-15)
+- New switch: Look > "AB Tools: Skin-Style Icons" (off by default). On, every
+  AB Tools icon comes from a second set drawn in Arctic Fuse 3's own style
+  (Font Awesome 6 Solid white glyphs, tools/gen_skin_icons.py, 105 icons):
+  resources/icons_fa (tiles, AB Tools' menus and windows) and
+  resources/icons_fa_glass (the glass look and the AB Tools cards in AF3's
+  skin settings). glass_look.icon() picks the set; the patcher takes the AF3
+  card icons from the chosen set, and switching copies them into AF3
+  extras/icons/abk/ at once. Off: the original icons, as before. Font Awesome
+  Free icons are CC BY 4.0 (resources/licenses/NOTICE-icons.txt).
+- AF3 Glass Look: the star rating stayed on the glass plate in the Piers AF3 -
+  its Pillbox style and Default OSD tags draw the stars through
+  Info_Line_StarRating_Tags_ABK, which 5.2.15 did not cover. That include
+  asks for the solid pill too now.
+
+v5.2.15  (2026-12-15)
+- AF3 Glass Look: three things back to Arctic Fuse 3's own look while the
+  Glass Look is on:
+  * the star-rating pill on the info line - solid pill with dark stars
+    again (on the glass plate the dark stars were unreadable on grey).
+    Info_Line_Pill_Box gets an "abk_solid" param (default false), the glass
+    plate include skips solid pills, and the stars pill asks for one; the
+    other icon pills stay glass;
+  * the Spotlight Play and More Information circles - solid circle with a
+    dark icon again (Includes_ABK_Lucent.xml ABK_Lucent_GlassCircle /
+    ABK_Lucent_GlassCircleIcon now carry AF3's own textures).
+  Takes effect after the patches run (Kodi restart or Apply Patches).
+
 v5.2.14  (2026-12-15)
 - Najd Smart Subtitles (service.subtitles.najdsmart): new patch - no
   feedback screen after playback. When a movie / episode ends (or is

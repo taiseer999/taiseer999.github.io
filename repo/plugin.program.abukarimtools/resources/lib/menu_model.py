@@ -100,6 +100,7 @@ GROUPS = {
     'grp_look':    (32467, 32468, [('af3_newlook', 32494), ('af3_lucent', 32484), ('font_scale', 32594),
                                    ('icons_toggle', 30020), ('af3_waves', 32486),
                                    ('ab_glass', 32216),
+                                   ('skin_icons', 32732),               # 5.2.16
                                    ('af3_lookkeep', 32664),             # 5.0.5
                                    ('yt_look', 32702)]),                # 5.2.4: YouTube TV look
     'grp_sources': (32471, 32472, [('search_autonext', 32489),          # 4.12.115
@@ -173,6 +174,7 @@ ICON_FILES = {
     'af3_newlook':    'resources/icons/icons_toggle.png',
     'af3_lookkeep':   'resources/icons/af3_lookkeep.png',     # 5.0.5
     'ab_glass':       'resources/icons/ab_glass.png',
+    'skin_icons':     'resources/icons/skin_icons.png',
     'lucent_theme':   'resources/icons/lucent_theme.png',
     'af3_trailers':   'resources/icons/af3_trailers.png',
     'af3_waves':      'resources/icons/af3_waves.png',
@@ -259,7 +261,7 @@ DESC = {
     'seek_preview': 32186, 'font_scale': 32187, 'search_folders': 32294,
     'search_usenet': 32315, 'search_autonext': 32493, 'najd_subs': 32349,
     'profile_export': 32188, 'profile_restore': 32189,
-    'ab_glass': 32217, 'af3_flagstyle': 32240, 'af3_defaultosd': 32310, 'af3_percent': 32372, 'af3_osdpanel': 32442,
+    'ab_glass': 32217, 'skin_icons': 32733, 'af3_flagstyle': 32240, 'af3_defaultosd': 32310, 'af3_percent': 32372, 'af3_osdpanel': 32442,
     'grp_player': 32652, 'grp_home': 32466, 'grp_look': 32468,
     'grp_sources': 32472, 'af3_newlook': 32495,
     'mr_colours': 32644, 'mr_ratings': 32645, 'mr_logo': 32646,
@@ -333,6 +335,9 @@ def switch_state(mode):
         if mode == 'ab_glass':
             from resources.lib import glass_look
             return glass_look.is_on()
+        if mode == 'skin_icons':
+            from resources.lib import glass_look
+            return glass_look.skin_icons_on()
         if mode == 'af3_waves':
             from resources.lib import af3_waves_toggle
             return bool(af3_waves_toggle.waves_on())

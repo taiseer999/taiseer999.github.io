@@ -2230,6 +2230,48 @@ PATCHES = [
         'already_patched_check': '<!-- ABUKARIM: Lucent glass pill icon -->',
         'description': 'AF3 Lucent Look - glass info pills (icon plate, 3.5.7)',
     },
+    # 5.2.15: the star-rating pill keeps AF3's own solid look with the Glass
+    # Look on (dark stars on a solid pill - on the glass plate they were dark on
+    # grey). Info_Line_Pill_Box gets an "abk_solid" switch (default false), the
+    # glass plate include above skips a solid pill, and the stars ask for one.
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '    <include name="Info_Line_Pill_Box">\n        <definition>',
+        'new': '    <include name="Info_Line_Pill_Box">\n        <param name="abk_solid">false</param>  <!-- ABUKARIM: solid pill switch -->\n        <definition>',
+        'already_patched_check': '<!-- ABUKARIM: solid pill switch -->',
+        'description': 'AF3 Lucent Look - solid pill switch (Info_Line_Pill_Box)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '<include condition="Skin.HasSetting(abk.lucent)">ABK_Lucent_GlassPillBg</include>  <!-- ABUKARIM: Lucent glass pill icon -->',
+        'new': '<include condition="Skin.HasSetting(abk.lucent) + !$PARAM[abk_solid]">ABK_Lucent_GlassPillBg</include>  <!-- ABUKARIM: Lucent glass pill icon --><!-- ABUKARIM: solid pills stay solid -->',
+        'already_patched_check': '<!-- ABUKARIM: solid pills stay solid -->',
+        'description': 'AF3 Lucent Look - glass plate skips solid pills',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '            <include content="Info_Line_Pill_Box" condition="$PARAM[tags]">\n                <param name="colordiffuse">$PARAM[colordiffuse]</param>\n                <width>140</width>',
+        'new': '            <include content="Info_Line_Pill_Box" condition="$PARAM[tags]">\n                <param name="colordiffuse">$PARAM[colordiffuse]</param>\n                <param name="abk_solid">true</param>  <!-- ABUKARIM: star pill solid -->\n                <width>140</width>',
+        'already_patched_check': '<!-- ABUKARIM: star pill solid -->',
+        'description': 'AF3 Lucent Look - star-rating pill stays solid',
+    },
+    # 5.2.16: the Piers AF3 draws the stars of the Pillbox style and of the
+    # Default OSD tags through its own Info_Line_StarRating_Tags_ABK - solid too.
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '    <include name="Info_Line_StarRating_Tags_ABK">\n        <param name="visible">true</param>\n        <definition>\n            <include content="Info_Line_Pill_Box">\n                <param name="colordiffuse">$PARAM[colordiffuse]</param>\n',
+        'new': '    <include name="Info_Line_StarRating_Tags_ABK">\n        <param name="visible">true</param>\n        <definition>\n            <include content="Info_Line_Pill_Box">\n                <param name="colordiffuse">$PARAM[colordiffuse]</param>\n                <param name="abk_solid">true</param>  <!-- ABUKARIM: star pill solid (Tags_ABK) -->\n',
+        'already_patched_check': '<!-- ABUKARIM: star pill solid (Tags_ABK) -->',
+        'description': 'AF3 Lucent Look - star-rating pill stays solid (Pillbox / Default OSD)',
+    },
     {
         'addon_id': 'skin.arctic.fuse.3',
         'rel_path': os.path.join('1080i', 'Includes_Hubs.xml'),
@@ -5935,6 +5977,12 @@ def _apply_patch(patch):
         # relative to the add-on root) so patcher.py stays readable.
         if patch.get('binary'):
             src_rel = patch.get('inject_source')
+            if src_rel and src_rel.replace('\\', '/').startswith('resources/icons_glass/'):
+                try:                            # 5.2.16: skin-style icon set chosen
+                    from resources.lib import glass_look
+                    src_rel = glass_look.card_source(src_rel)
+                except Exception:
+                    pass
             if src_rel:
                 src_abs = os.path.join(
                     xbmcvfs.translatePath('special://home/addons/'

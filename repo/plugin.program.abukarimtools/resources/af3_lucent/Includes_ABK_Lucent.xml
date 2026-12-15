@@ -29,13 +29,16 @@
             <texture colordiffuse="FFFFFFFF">$PARAM[icon]</texture>
         </definition>
     </include>
+    <!-- 5.2.15: the Spotlight Play / More Information circles keep AF3's own
+         look with the Glass Look on (solid circle, dark icon) - these give
+         AF3's default textures back to the patched-in includes. -->
     <include name="ABK_Lucent_GlassCircle">
-        <texture colordiffuse="38FFFFFF">diffuse/circle/circle_120.png</texture>
+        <texture colordiffuse="main_fg_100">diffuse/circle/circle_120.png</texture>
     </include>
     <include name="ABK_Lucent_GlassCircleIcon">
         <param name="image"></param>
         <definition>
-            <texture background="true" colordiffuse="FFFFFFFF">$PARAM[image]</texture>
+            <texture background="true" colordiffuse="main_bg_90">$PARAM[image]</texture>
         </definition>
     </include>
 

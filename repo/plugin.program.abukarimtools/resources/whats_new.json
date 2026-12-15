@@ -2,16 +2,20 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "5.2.14",
+   "v": "5.2.16",
    "en": [
     "Glass Theme: each add-on's stream window now looks the same as Search All - streams on the left, the title, plot and stream details on the right, the same fonts and sizes, Filter in the header.",
     "Glass Theme: Red Light, POV, BetterPOV and Umbrella now search with Fen Light's screen.",
-    "Najd Smart Subtitles no longer shows its subtitle-timing question after a movie or episode."
+    "Najd Smart Subtitles no longer shows its subtitle-timing question after a movie or episode.",
+    "Glass Look: the star rating and the Play / More Information buttons keep Arctic Fuse 3's original look.",
+    "New in Look: Skin-Style Icons - AB Tools' icons in Arctic Fuse 3's own style, switchable back to the originals."
    ],
    "ar": [
     "السمة الزجاجية: نافذة المصادر في كل إضافة صارت مطابقة لنافذة «كل المصادر»: المصادر يسارًا، والعنوان والقصة وتفاصيل المصدر يمينًا، بالخطوط والمقاسات نفسها، والفلتر في الأعلى.",
     "السمة الزجاجية: صارت Red Light وPOV وBetterPOV وUmbrella تعرض شاشة البحث عن المصادر بشكل Fen Light.",
-    "لم تعد ترجمة نجد تعرض سؤال توقيت الترجمة بعد انتهاء الفيلم أو الحلقة."
+    "لم تعد ترجمة نجد تعرض سؤال توقيت الترجمة بعد انتهاء الفيلم أو الحلقة.",
+    "المظهر الزجاجي: صار تقييم النجوم وزرا «تشغيل» و«مزيد من المعلومات» بشكل Arctic Fuse 3 الأصلي.",
+    "جديد في قسم المظهر: أيقونات بنمط السكن، وهي أيقونات أدوات AB بأسلوب أيقونات Arctic Fuse 3، ويمكن الرجوع منها إلى الأيقونات الأصلية."
    ],
    "from": "5.2.12"
   },

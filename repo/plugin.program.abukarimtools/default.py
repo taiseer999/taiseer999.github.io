@@ -67,6 +67,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'af3_flagstyle',
                 # 4.8.57: AB Tools glass look (on/off switch, test)
                 'ab_glass',
+                # 5.2.16: skin-style icon set (on/off switch)
+                'skin_icons',
                 # 4.12.121: AF3 New Look (dialogs only)
                 'af3_newlook',
                 # 4.8.12: Seek Preview (options page)
@@ -620,6 +622,11 @@ def router():
     elif mode == 'ab_glass':
         from resources.lib import glass_look
         glass_look.toggle()
+        xbmc.executebuiltin('Container.Refresh')
+
+    elif mode == 'skin_icons':                # 5.2.16
+        from resources.lib import glass_look
+        glass_look.toggle_skin_icons()
         xbmc.executebuiltin('Container.Refresh')
 
     elif mode == 'xray_setup':                # 5.1.2

@@ -4808,3 +4808,11 @@ msgctxt "#32731"
 msgid "Play the next suggested video"
 msgstr "تشغيل الفيديو المقترح التالي"
 
+msgctxt "#32732"
+msgid "AB Tools: Skin-Style Icons"
+msgstr "أدوات AB: أيقونات بنمط السكن"
+
+msgctxt "#32733"
+msgid "AB Tools' icons in Arctic Fuse 3's own style - white glyphs like the skin's setting icons - in AB Tools and on its cards in the skin settings. Off: the original icons."
+msgstr "أيقونات أدوات AB بنمط أيقونات Arctic Fuse 3 نفسها، أي رموز بيضاء مثل أيقونات إعدادات السكن، داخل الإضافة وعلى بطاقاتها في إعدادات السكن. عند الإيقاف تعود الأيقونات الأصلية."
+

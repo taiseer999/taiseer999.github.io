@@ -1,0 +1,5 @@
+AB Tools' skin-style icons (resources/icons_fa, resources/icons_fa_glass)
+are drawn from Font Awesome Free 6 Solid glyphs (tools/gen_skin_icons.py).
+
+Font Awesome Free icons by Fonticons, Inc. - CC BY 4.0
+https://fontawesome.com/license/free
