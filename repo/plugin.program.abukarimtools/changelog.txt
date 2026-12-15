@@ -1,3 +1,13 @@
+v5.2.14  (2026-12-15)
+- Najd Smart Subtitles (service.subtitles.najdsmart): new patch - no
+  feedback screen after playback. When a movie / episode ends (or is
+  stopped past 60 %) Najd asked "how was the subtitle timing?"
+  (autoservice.py _after_episode -> _ask_timing); the question is taken
+  out whatever Najd's own "ask_timing" setting says. Subtitles, sync and
+  reports from Najd's settings work as before. Exact match against Najd
+  2.9.7.29, regex fallback for later versions, re-applied after a Najd
+  update like every patch.
+
 v5.2.13  (2026-12-15)
 - Glass Theme: the add-ons' source windows (Fen Light, Red Light, POV,
   BetterPOV, Umbrella) match Search All in full, not only its sides:

@@ -4123,6 +4123,18 @@ PATCHES = [
      'new': "\t\texpiry, meta = self.jsloads(cache_data)\n\t\ttry:\n\t\t\tif int(expiry) < current_time: return None\n\t\texcept (TypeError, ValueError): return None  # ABK: text expiry from metacache.db\n",
      'already_patched_check': '# ABK: text expiry from metacache.db',
      'description': 'POV meta_cache.py - text expiry in the memory cache no longer breaks source search'},
+    # ── Najd Smart Subtitles: no feedback screen after a movie / episode (5.2.14) ──
+    # After playback ends (or stops past 60 %) Najd asks "how was the subtitle
+    # timing?" (autoservice.py _after_episode -> _ask_timing). Taken out here,
+    # whatever its own "ask_timing" setting says; subtitles work as before.
+    {'addon_id': 'service.subtitles.najdsmart', 'not_found_ok': True,
+     'rel_path': 'autoservice.py',
+     'old': "        if setting_bool('ask_timing', True):\n            ans = self._ask_timing(fb['video'])\n",
+     'new': "        if False and setting_bool('ask_timing', True):  # ABK: no Najd feedback screen after playback\n            ans = self._ask_timing(fb['video'])\n",
+     'already_patched_check': '# ABK: no Najd feedback screen after playback',
+     'fallback_pattern': r"( +)if setting_bool\('ask_timing', True\):\n",
+     'fallback_repl': "\\1if False and setting_bool('ask_timing', True):  # ABK: no Najd feedback screen after playback\n",
+     'description': 'Najd Smart Subtitles autoservice.py - no subtitle-timing question after playback'},
     # 4.5.4: the real cause - a metacache.db made by an older POV has its
     # columns in another order (... meta, expires instead of ... expires, meta).
     # POV inserts by position, so meta lands in "expires" and the timestamp in
