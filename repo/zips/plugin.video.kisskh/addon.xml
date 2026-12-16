@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.kisskh" version="1.0.1" name="KissKH" provider-name="BetterPOV">
+	<requires>
+		<import addon="xbmc.python" version="3.0.0" />
+	</requires>
+	<extension point="xbmc.python.pluginsource" library="main.py">
+		<provides>video</provides>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Asian dramas and movies listed on kisskh.co</summary>
+		<description lang="en_GB">Browse and search the shows on kisskh.co (latest, most popular, top rated, by country) and play their episodes with the site's subtitles. No account or debrid service needed. Unofficial: not made by or affiliated with kisskh.co.</description>
+		<disclaimer lang="en_GB">This add-on does not host any videos. It reads the public lists and links of kisskh.co and stops working when that site changes or closes.</disclaimer>
+		<platform>all</platform>
+		<license>GPL-3.0-only</license>
+		<source>https://betterpov.vercel.app/</source>
+		<news>1.0.1: first release.</news>
+		<assets>
+			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
+		</assets>
+	</extension>
+</addon>
