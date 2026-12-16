@@ -76,6 +76,7 @@ ID ranges:
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
   32732-32733  Look: AB Tools skin-style icons (5.2.16)
+  32734-32745  YouTube TV look: clock, screen dimming, DeArrow (5.2.18)
 """
 
 STRINGS = {
@@ -1519,7 +1520,7 @@ STRINGS = {
     32726: ('s', 'ث'),
     32727: ('Restore the defaults', 'استعادة الإعدادات الافتراضية'),
     32728: ('Saved. It applies the next time the YouTube TV interface opens.', 'حُفظ. يُطبَّق في المرة القادمة التي تُفتح فيها واجهة التلفاز في YouTube.'),
-    32729: ("TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, and autoplay previews - the focused video plays where its picture is. Kept by AB Tools after every YouTube update.", 'مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube.'),
+    32729: ("TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, autoplay previews (the focused video plays where its picture is), a clock, screen dimming and DeArrow titles. Kept by AB Tools after every YouTube update.", 'مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته، وساعة، وتعتيم الشاشة، وعناوين DeArrow. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube.'),
     # 5.2.8
     32730: ('Full screen after the whole preview', 'ملء الشاشة بعد انتهاء المعاينة'),
     # 5.2.9
@@ -1527,4 +1528,17 @@ STRINGS = {
     # 5.2.16
     32732: ('AB Tools: Skin-Style Icons', 'أدوات AB: أيقونات بنمط السكن'),
     32733: ("AB Tools' icons in Arctic Fuse 3's own style - white glyphs like the skin's setting icons - in AB Tools and on its cards in the skin settings. Off: the original icons.", 'أيقونات أدوات AB بنمط أيقونات Arctic Fuse 3 نفسها، أي رموز بيضاء مثل أيقونات إعدادات السكن، داخل الإضافة وعلى بطاقاتها في إعدادات السكن. عند الإيقاف تعود الأيقونات الأصلية.'),
+    # 5.2.18: YouTube TV look - clock, screen dimming, DeArrow
+    32734: ('Clock', 'الساعة'),
+    32735: ("Kodi's time format", 'تنسيق الوقت في Kodi'),
+    32736: ('24-hour', 'نظام 24 ساعة'),
+    32737: ('12-hour', 'نظام 12 ساعة'),
+    32738: ('Clock shows seconds', 'إظهار الثواني في الساعة'),
+    32739: ('Dim the screen after', 'تعتيم الشاشة بعد'),
+    32740: ('Never', 'أبدًا'),
+    32741: ('min', 'د'),
+    32742: ('Dimming strength', 'شدّة التعتيم'),
+    32743: ('DeArrow (titles without clickbait)', 'DeArrow (عناوين غير مضلِّلة)'),
+    32744: ('Titles', 'العناوين'),
+    32745: ('Titles and thumbnails', 'العناوين والصور المصغّرة'),
 }

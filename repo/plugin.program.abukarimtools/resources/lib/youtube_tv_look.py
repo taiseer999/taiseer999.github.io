@@ -2,12 +2,13 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 """
-youtube_tv_look.py - ABUKARIM TOOLS (5.2.4)
+youtube_tv_look.py - ABUKARIM TOOLS (5.2.4, 5.2.18)
 
 "YouTube: TV look" - the settings of abk_tvlook.py, the file AB Tools injects
 into plugin.video.youtube (resources/youtube_tv/abk_tvlook.py): TizenTube's
-page and side-menu colours, tiles per row and focused-tile growth, and video
-previews. Stored as one JSON file in AB Tools' addon_data, which the YouTube
+page and side-menu colours, tiles per row and focused-tile growth, video
+previews, and (5.2.18) its clock, screen dimming and DeArrow titles/thumbnails.
+Stored as one JSON file in AB Tools' addon_data, which the YouTube
 TV window reads each time it is laid out, so nothing inside YouTube's settings
 changes and a YouTube update loses nothing.
 """
@@ -23,7 +24,8 @@ from resources.lib.i18n import T
 TITLE = 'ABUKARIM TOOLS'
 PATH = xbmcvfs.translatePath('special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json')
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
-            'sound': True, 'fullscreen': True, 'autoplay': True}
+            'sound': True, 'fullscreen': True, 'autoplay': True,
+            'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0}
 # (colour, label id): '' = YouTube's own; None = type one
 PRESETS = (('', 32709), ('#0F0F0F', 32710), ('#000000', 32711), ('#181818', 32712),
            ('#0B1A2A', 32713), ('#1A0F24', 32714), ('#0E1F17', 32715), (None, 32716))
@@ -31,6 +33,10 @@ COLUMNS = (0, 3, 4, 5, 6)
 ZOOMS = (100, 105, 110, 115)
 DELAYS = (1, 2, 3, 5, 8, 10)
 LENGTHS = (20, 40, 60, 120, 0)
+CLOCKS = ((0, 32725), (1, 32735), (2, 32736), (3, 32737))
+DIMS = (0, 1, 2, 5, 10, 15, 30)
+DIM_LEVELS = (50, 70, 80, 90)
+DEARROWS = ((0, 32725), (1, 32744), (2, 32745))
 
 
 def load():
@@ -113,6 +119,17 @@ def run():
             ('sound', '%s: %s' % (T(32723), _on(cfg['sound']))),
             ('fullscreen', '%s: %s' % (T(32730), _on(cfg['fullscreen']))),
             ('autoplay', '%s: %s' % (T(32731), _on(cfg['autoplay']))),
+            ('clock', '%s: %s' % (T(32734), T(dict(CLOCKS).get(cfg['clock'], 32725)))),
+        ]
+        if cfg['clock'] in (2, 3):
+            rows.append(('clock_secs', '%s: %s' % (T(32738), _on(cfg['clock_secs']))))
+        rows += [
+            ('dim', '%s: %s' % (T(32739), ('%d %s' % (cfg['dim'], T(32741))) if cfg['dim'] else T(32740))),
+        ]
+        if cfg['dim']:
+            rows.append(('dim_level', '%s: %d%%' % (T(32742), cfg['dim_level'])))
+        rows += [
+            ('dearrow', '%s: %s' % (T(32743), T(dict(DEARROWS).get(cfg['dearrow'], 32725)))),
             ('reset', T(32727)),
         ]
         pick = xbmcgui.Dialog().select(T(32702), [r[1] for r in rows])
@@ -126,7 +143,15 @@ def run():
             value = _choose(T(32705), COLUMNS, [T(32720) if c == 0 else str(c) for c in COLUMNS], cfg['columns'])
         elif key == 'zoom':
             value = _choose(T(32721), ZOOMS, ['%d%%' % z for z in ZOOMS], cfg['zoom'])
-        elif key in ('previews', 'sound', 'fullscreen', 'autoplay'):
+        elif key in ('clock', 'dearrow'):
+            pairs = CLOCKS if key == 'clock' else DEARROWS
+            value = _choose(T(32734 if key == 'clock' else 32743), [v for v, _l in pairs],
+                            [T(l) for _v, l in pairs], cfg[key])
+        elif key == 'dim':
+            value = _choose(T(32739), DIMS, ['%d %s' % (d, T(32741)) if d else T(32740) for d in DIMS], cfg['dim'])
+        elif key == 'dim_level':
+            value = _choose(T(32742), DIM_LEVELS, ['%d%%' % d for d in DIM_LEVELS], cfg['dim_level'])
+        elif key in ('previews', 'sound', 'fullscreen', 'autoplay', 'clock_secs'):
             value = not cfg[key]
         elif key == 'delay':
             value = _choose(T(32707), DELAYS, ['%d %s' % (d, secs) for d in DELAYS], cfg['delay'])

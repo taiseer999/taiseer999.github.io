@@ -18,6 +18,12 @@ addon_data/plugin.program.abukarimtools/youtube_tv_look.json and read every time
             goes on full screen from there
   autoplay  a video played to its end goes on to the first of its related videos after a short countdown
             (any key cancels), as YouTube's autoplay
+  clock     the time at the top right (TizenTube's clock): Kodi's own format, 24-hour or 12-hour, seconds or
+            not; it steps aside while a preview plays
+  dimming   after some minutes without a key the window darkens (TizenTube's screen dimming); the first key
+            only brings it back
+  DeArrow   the community's titles (and, if wanted, its thumbnails) in place of clickbait ones, from DeArrow
+            (dearrow.ajay.app), looked up in the background for the tiles on screen
 
 Every part is optional: when a YouTube version changed what a part relies on, that part is skipped and logged and
 the window still opens. A preview asks the play route with preview=1; AB Tools' small router.py patch makes that
@@ -27,15 +33,27 @@ import os
 import re
 import threading
 import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '6'
+VERSION = '7'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
-            'sound': True, 'fullscreen': True, 'autoplay': True}
+            'sound': True, 'fullscreen': True, 'autoplay': True,
+            'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0}
+CLOCKS = (0, 1, 2, 3)  # off, Kodi's format, 24-hour, 12-hour
+DIMS = (0, 1, 2, 5, 10, 15, 30)  # minutes without a key before the window darkens (0: never)
+DIM_LEVELS = (50, 70, 80, 90)
+DEARROWS = (0, 1, 2)  # off, titles, titles and thumbnails
+DIM_PROPERTY = 'abk.dim'
+DEARROW_API = 'https://sponsor.ajay.app/api/branding?videoID=%s'
+DEARROW_THUMB = 'https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=%s&time=%s'
+DEARROW_WORKERS = 4
+DEARROW_TIMEOUT = 6
 ZOOMS = (100, 105, 110, 115)
 COLUMNS = (3, 4, 5, 6)
 PROPERTY = 'abk.preview'  # the window's, while a preview is asked for or plays (the template shows it then)
@@ -85,6 +103,11 @@ def config():
                 cfg['autoplay'] = bool(data.get('autoplay', DEFAULTS['autoplay']))
                 cfg['delay'] = min(max(int(data.get('delay', 3)), 1), 10)
                 cfg['length'] = min(max(int(data.get('length', 40)), 0), 600)
+                cfg['clock'] = data.get('clock') if data.get('clock') in CLOCKS else 0
+                cfg['clock_secs'] = bool(data.get('clock_secs', False))
+                cfg['dim'] = data.get('dim') if data.get('dim') in DIMS else 0
+                cfg['dim_level'] = data.get('dim_level') if data.get('dim_level') in DIM_LEVELS else 80
+                cfg['dearrow'] = data.get('dearrow') if data.get('dearrow') in DEARROWS else 0
         except (OSError, ValueError, TypeError) as exc:
             _log('settings unreadable (%s) - defaults' % exc, xbmc.LOGWARNING)
         _state['mtime'], _state['cfg'] = mtime, cfg
@@ -92,7 +115,9 @@ def config():
 
 
 def _look(cfg):
-    return cfg['bg'], cfg['rail'], cfg['columns'], cfg['zoom'], cfg['previews']
+    """What the window's layout is made from: a change lays it out again."""
+    return (cfg['bg'], cfg['rail'], cfg['columns'], cfg['zoom'], cfg['previews'], cfg['clock'], cfg['clock_secs'],
+            bool(cfg['dim']), cfg['dim_level'])
 
 
 # ---- colours, tiles, the preview's place: the template ----------------------------------------------
@@ -137,7 +162,45 @@ def transform(template, cfg):
         else:
             _state['no_hero'] = True
             _log('previews: the window has no place for them in this version - off', xbmc.LOGWARNING)
+    extra = _clock(cfg) + _dim_layer(cfg)
+    if extra:
+        end = template.find('</controls>')
+        if end < 0:
+            _log('clock / dimming: the window has no controls block in this version - off', xbmc.LOGWARNING)
+        else:
+            template = template[:end] + extra + template[end:]
     return template
+
+
+def _clock_format(cfg):
+    secs = cfg['clock_secs']
+    return {1: '', 2: '(hh:mm:ss)' if secs else '(hh:mm)',
+            3: '(h:mm:ss xx)' if secs else '(h:mm xx)'}.get(cfg['clock'], '')
+
+
+def _clock(cfg):
+    """The time at the top right, where the busy pill shows (that wins), away while a preview plays there."""
+    if not cfg['clock']:
+        return ''
+    return ('<control type="label"><left>1380</left><top>22</top><width>500</width><height>60</height>'
+            '<align>right</align><aligny>center</aligny><font>@font:row_title@</font>'
+            '<textcolor>@color:text:FFFFFFFF@</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll>'
+            '<label>$INFO[System.Time%s]</label>'
+            '<visible>String.IsEmpty(Window.Property(busy)) + String.IsEmpty(Window.Property(%s))</visible>'
+            '<animation effect="fade" time="200">VisibleChange</animation></control>\n'
+            % (_clock_format(cfg), PROPERTY))
+
+
+def _dim_layer(cfg):
+    """Black over everything at the chosen strength, while the window is dimmed."""
+    if not cfg['dim']:
+        return ''
+    return ('<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height>'
+            '<texture colordiffuse="%02X000000">@media@/white.png</texture>'
+            '<visible>!String.IsEmpty(Window.Property(%s))</visible>'
+            '<animation effect="fade" time="900">Visible</animation>'
+            '<animation effect="fade" time="150">Hidden</animation></control>\n'
+            % (round(cfg['dim_level'] * 255 / 100.0), DIM_PROPERTY))
 
 
 def _patch_skin(skin):
@@ -368,7 +431,8 @@ _NS = {}
 
 def _patch_window(window_mod, router):
     cls = window_mod.TVWindow
-    for name in ('onAction', 'onClick', 'onInit', '_row', '_play', '_guarded', '_show_now_playing', 'close'):
+    for name in ('onAction', 'onClick', 'onInit', '_row', '_play', '_guarded', '_show_now_playing', 'close',
+                 '_show_rows', '_more_items', '_tile'):
         if not hasattr(cls, name):
             raise AttributeError('TVWindow.%s missing' % name)
     rows = getattr(window_mod, 'ROWS')
@@ -387,11 +451,15 @@ def _patch_window(window_mod, router):
 
     def onInit(self):  # noqa: N802 (Kodi API)
         self._abk_window_id = xbmcgui.getCurrentWindowId()
+        self.__dict__['_abk_key_at'] = time.time()
         on_init(self)
         _previews(self).schedule()
+        _Dimmer.start(self)
 
     def onAction(self, action):  # noqa: N802
         self.__dict__['_abk_key_at'] = time.time()  # a key cancels the next video's countdown
+        if _Dimmer.wake(self):
+            return  # the first key after dimming only brings the window back
         keep = action.getId() in KEEP_PLAYING
         if not keep:
             _previews(self).stop()  # moving on, going back, a menu: the preview ends
@@ -425,6 +493,8 @@ def _patch_window(window_mod, router):
 
     def close_(self):
         _previews(self).stop()
+        _Dimmer.stop(self)
+        _DeArrow.shutdown()
         close(self)
 
     def _show_related_after(self, video_id, title):
@@ -435,7 +505,24 @@ def _patch_window(window_mod, router):
     # A subclass, not assignments on TVWindow: on Kodi 23 (Python 3.15) setting attributes on the window class
     # fails ("cannot modify read-only attribute"). open_window imports window.TVWindow when it opens the window,
     # so it gets this one.
+    show_rows, more_items, make_tile = cls._show_rows, cls._more_items, cls._tile
+
+    def _show_rows(self):
+        show_rows(self)
+        _DeArrow.soon(self)
+
+    def _more_items(self):
+        more_items(self)
+        _DeArrow.soon(self)
+
+    def _tile(self, row, item):
+        li = make_tile(self, row, item)
+        if item.get('kind') == 'video':
+            _DeArrow.dress(li, router.video_id_of(item))  # known already: no flash of the old title
+        return li
+
     members = {'onInit': onInit, 'onAction': onAction, 'onClick': onClick,
+               '_show_rows': _show_rows, '_more_items': _more_items, '_tile': _tile,
                **({'_show_related_after': _show_related_after} if show_related else {}),
                '_show_now_playing': _show_now_playing, 'close': close_,
                '__module__': cls.__module__, '__doc__': cls.__doc__}
@@ -447,6 +534,182 @@ def _patch_window(window_mod, router):
         members['_columns_changed'] = _columns_changed
     LookWindow = type('TVWindow', (cls,), members)
     window_mod.TVWindow = LookWindow
+
+
+class _Dimmer(object):
+    """TizenTube's screen dimming: the window darkens after the chosen minutes without a key, not while a
+    preview plays or a dialog is up; the first key brings it back and does nothing else."""
+    CHECK = 5  # seconds between looks
+
+    @classmethod
+    def start(cls, window):
+        if window.__dict__.get('_abk_dimmer') or not config()['dim']:
+            return
+        stop = threading.Event()
+        window.__dict__['_abk_dimmer'] = stop
+        threading.Thread(target=cls._run, args=(window, stop), name='abk-yt-dim', daemon=True).start()
+
+    @classmethod
+    def stop(cls, window):
+        stop = window.__dict__.pop('_abk_dimmer', None)
+        if stop:
+            stop.set()
+        cls._clear(window)
+
+    @staticmethod
+    def _clear(window):
+        try:
+            window.clearProperty(DIM_PROPERTY)
+        except RuntimeError:
+            pass
+
+    @classmethod
+    def wake(cls, window):
+        try:
+            dimmed = bool(window.getProperty(DIM_PROPERTY))
+        except RuntimeError:
+            return False
+        if dimmed:
+            cls._clear(window)
+        return dimmed
+
+    @classmethod
+    def _run(cls, window, stop):
+        monitor = xbmc.Monitor()
+        while not stop.is_set() and not monitor.waitForAbort(cls.CHECK):
+            minutes = config()['dim']
+            if not minutes:
+                continue
+            try:
+                if window.getProperty(DIM_PROPERTY):
+                    continue
+                if time.time() - window.__dict__.get('_abk_key_at', time.time()) < minutes * 60:
+                    continue
+                if xbmcgui.getCurrentWindowId() != window.__dict__.get('_abk_window_id'):
+                    continue  # playing full screen or elsewhere: nothing to dim
+                if xbmcgui.getCurrentWindowDialogId() != NO_DIALOG or _previews(window).active():
+                    continue
+                window.setProperty(DIM_PROPERTY, '1')
+                _log('dimmed after %d min without a key' % minutes)
+            except RuntimeError:
+                return  # the window is gone
+
+
+def _clean(text):
+    """abk_tvfix's clean-up (emoji out) when it is there."""
+    try:
+        from . import abk_tvfix
+        return abk_tvfix.clean(text), abk_tvfix.is_rtl(text)
+    except Exception:
+        return text, False
+
+
+class _DeArrow(object):
+    """DeArrow (dearrow.ajay.app): titles, and if wanted thumbnails, that the community wrote in place of the
+    uploader's. Looked up in the background for the tiles on screen, kept for the session; a video with nothing
+    better keeps its own. Thumbnails are DeArrow's frame of the video, used only once its server has made it."""
+    _found = {}  # video id -> (title or '', thumbnail address or '')
+    _asked = set()
+    _lock = threading.Lock()
+    _pool = None
+    _MARK = re.compile(r'(^|\s)>(?=\S)')  # DeArrow's "keep this word's case" mark
+
+    @classmethod
+    def dress(cls, li, video_id):
+        mode = config()['dearrow']
+        found = cls._found.get(video_id) if mode and video_id else None
+        if not found:
+            return
+        title, thumb = found
+        try:
+            if title:
+                text, rtl = _clean(title)
+                li.setLabel(text)
+                li.setProperty('rtl', '1' if rtl else '')
+            if thumb and mode == 2:
+                li.setArt({'thumb': thumb})
+        except RuntimeError:
+            pass
+
+    @classmethod
+    def soon(cls, window):
+        if not config()['dearrow']:
+            return
+        wanted = []
+        try:
+            for slot in (0, 1):
+                row = window._row(slot)
+                if not row or not row.listitems:
+                    continue
+                for item, li in zip(row.items, row.listitems):
+                    video_id = _NS['router'].video_id_of(item) if item.get('kind') == 'video' else None
+                    if not video_id:
+                        continue
+                    if video_id in cls._found:
+                        cls.dress(li, video_id)
+                    else:
+                        wanted.append((video_id, li))
+        except (AttributeError, RuntimeError, KeyError) as exc:
+            _log('DeArrow: %s' % exc, xbmc.LOGWARNING)
+            return
+        with cls._lock:
+            wanted = [(v, li) for v, li in wanted if v not in cls._asked]
+            cls._asked.update(v for v, _li in wanted)
+            if not wanted:
+                return
+            if cls._pool is None:
+                cls._pool = ThreadPoolExecutor(DEARROW_WORKERS, thread_name_prefix='abk-yt-dearrow')
+        for video_id, li in wanted:
+            cls._pool.submit(cls._look_up, video_id, li)
+
+    @classmethod
+    def shutdown(cls):
+        """The window closes: look-ups not started yet are dropped (asked again next time), so the add-on's
+        script ends at once instead of waiting on them."""
+        with cls._lock:
+            pool, cls._pool = cls._pool, None
+            cls._asked = {v for v in cls._asked if v in cls._found}
+        if pool:
+            pool.shutdown(wait=False, cancel_futures=True)
+
+    @staticmethod
+    def _get(url):
+        req = urllib.request.Request(url, headers={'User-Agent': 'Kodi AB-Tools DeArrow'})
+        return urllib.request.urlopen(req, timeout=DEARROW_TIMEOUT)
+
+    @classmethod
+    def _pick(cls, entries):
+        """The entry DeArrow would show: the first, unless it is the uploader's own or voted down."""
+        first = entries[0] if entries else None
+        if not isinstance(first, dict) or first.get('original'):
+            return None
+        if not first.get('locked') and (first.get('votes') or 0) < 0:
+            return None
+        return first
+
+    @classmethod
+    def _look_up(cls, video_id, li):
+        title = thumb = ''
+        try:
+            with cls._get(DEARROW_API % video_id) as reply:
+                data = json.loads(reply.read().decode('utf-8'))
+            chosen = cls._pick(data.get('titles') or [])
+            if chosen and chosen.get('title'):
+                title = cls._MARK.sub(r'\1', chosen['title']).strip()
+            chosen = cls._pick(data.get('thumbnails') or [])
+            if chosen and chosen.get('timestamp') is not None and config()['dearrow'] == 2:
+                url = DEARROW_THUMB % (video_id, chosen['timestamp'])
+                with cls._get(url) as reply:
+                    if reply.status == 200 and reply.headers.get_content_type().startswith('image/'):
+                        thumb = url  # made already: Kodi fetches it the same way
+        except Exception as exc:  # DeArrow down or slow: the video keeps its own title
+            _log('DeArrow %s: %s' % (video_id, exc), xbmc.LOGDEBUG)
+            with cls._lock:
+                cls._asked.discard(video_id)
+            return
+        cls._found[video_id] = (title, thumb)
+        if title or thumb:
+            cls.dress(li, video_id)
 
 
 def _up_next(window, ended, router, related):

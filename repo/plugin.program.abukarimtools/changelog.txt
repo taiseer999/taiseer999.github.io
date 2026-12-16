@@ -1,3 +1,22 @@
+v5.2.18  (2026-12-16)
+- YouTube TV look (abk_tvlook.py v7), three more of TizenTube's settings,
+  each off by default, on the YouTube: TV look page:
+  * Clock - the time at the top right of the TV window: Kodi's own format,
+    24-hour or 12-hour, with or without seconds. It gives way to the busy
+    pill, and hides while a preview plays under it.
+  * Dim the screen after 1-30 minutes without a key, at 50-90%; the first
+    key only brings the window back. Not while a preview plays or a dialog
+    is up, and not while playback is full screen.
+  * DeArrow - the community's titles (and, if chosen, its thumbnails) in
+    place of clickbait ones, from sponsor.ajay.app, looked up in the
+    background (4 at a time) for the tiles on screen and kept for the
+    session. A thumbnail is used only once DeArrow's server has made it; a
+    video with nothing better keeps its own title and picture. Titles go
+    through abk_tvfix's clean-up (emoji, right-to-left alignment).
+  Clock and dimming are part of the window's layout: changing them lays the
+  open window out again. SponsorBlock is not added here: YouTube 8.x has it
+  built in (YouTube settings > Playback > SponsorBlock).
+
 v5.2.17  (2026-12-16)
 - AF3 hubs (Standard layout), rows with a Stacked row under them (Stacked
   Folder and the other "follows the row above" widgets): the parent row

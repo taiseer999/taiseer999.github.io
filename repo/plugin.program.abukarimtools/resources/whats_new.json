@@ -2,6 +2,19 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.18",
+   "en": [
+    "YouTube TV look: a clock at the top right - Kodi's format, 24-hour or 12-hour, with or without seconds.",
+    "YouTube TV look: the screen dims after the minutes you choose without a key; the first key brings it back.",
+    "YouTube TV look: DeArrow - clear titles written by viewers in place of clickbait ones, and their thumbnails if you want them."
+   ],
+   "ar": [
+    "مظهر واجهة التلفاز في YouTube: ساعة في أعلى اليمين، بتنسيق Kodi أو بنظام 24 ساعة أو 12 ساعة، مع الثواني أو بدونها.",
+    "مظهر واجهة التلفاز في YouTube: تُعتَّم الشاشة بعد عدد الدقائق الذي تختاره دون ضغط أي زر، وأول ضغطة تعيدها.",
+    "مظهر واجهة التلفاز في YouTube: ‏DeArrow، أي عناوين واضحة يكتبها المشاهدون بدل العناوين المضلِّلة، مع صورها المصغّرة إن أردت."
+   ]
+  },
+  {
    "v": "5.2.17",
    "en": [
     "Glass Theme: each add-on's stream window now looks the same as Search All - streams on the left, the title, plot and stream details on the right, the same fonts and sizes, Filter in the header.",

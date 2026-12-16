@@ -4797,8 +4797,8 @@ msgid "Saved. It applies the next time the YouTube TV interface opens."
 msgstr "حُفظ. يُطبَّق في المرة القادمة التي تُفتح فيها واجهة التلفاز في YouTube."
 
 msgctxt "#32729"
-msgid "TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, and autoplay previews - the focused video plays where its picture is. Kept by AB Tools after every YouTube update."
-msgstr "مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube."
+msgid "TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, autoplay previews (the focused video plays where its picture is), a clock, screen dimming and DeArrow titles. Kept by AB Tools after every YouTube update."
+msgstr "مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته، وساعة، وتعتيم الشاشة، وعناوين DeArrow. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube."
 
 msgctxt "#32730"
 msgid "Full screen after the whole preview"
@@ -4815,4 +4815,52 @@ msgstr "أدوات AB: أيقونات بنمط السكن"
 msgctxt "#32733"
 msgid "AB Tools' icons in Arctic Fuse 3's own style - white glyphs like the skin's setting icons - in AB Tools and on its cards in the skin settings. Off: the original icons."
 msgstr "أيقونات أدوات AB بنمط أيقونات Arctic Fuse 3 نفسها، أي رموز بيضاء مثل أيقونات إعدادات السكن، داخل الإضافة وعلى بطاقاتها في إعدادات السكن. عند الإيقاف تعود الأيقونات الأصلية."
+
+msgctxt "#32734"
+msgid "Clock"
+msgstr "الساعة"
+
+msgctxt "#32735"
+msgid "Kodi's time format"
+msgstr "تنسيق الوقت في Kodi"
+
+msgctxt "#32736"
+msgid "24-hour"
+msgstr "نظام 24 ساعة"
+
+msgctxt "#32737"
+msgid "12-hour"
+msgstr "نظام 12 ساعة"
+
+msgctxt "#32738"
+msgid "Clock shows seconds"
+msgstr "إظهار الثواني في الساعة"
+
+msgctxt "#32739"
+msgid "Dim the screen after"
+msgstr "تعتيم الشاشة بعد"
+
+msgctxt "#32740"
+msgid "Never"
+msgstr "أبدًا"
+
+msgctxt "#32741"
+msgid "min"
+msgstr "د"
+
+msgctxt "#32742"
+msgid "Dimming strength"
+msgstr "شدّة التعتيم"
+
+msgctxt "#32743"
+msgid "DeArrow (titles without clickbait)"
+msgstr "DeArrow (عناوين غير مضلِّلة)"
+
+msgctxt "#32744"
+msgid "Titles"
+msgstr "العناوين"
+
+msgctxt "#32745"
+msgid "Titles and thumbnails"
+msgstr "العناوين والصور المصغّرة"
 
