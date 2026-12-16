@@ -23,6 +23,7 @@ SHOWS_MAX = 60
 RECHECK_SECONDS = 6 * 3600  # إعادة فحص المسلسل المُلحَق به (بانتظار حلقة جديدة)
 MAX_ENTRIES = 60
 MIN_SECONDS = 60  # أقل من دقيقة: لا يُحفظ (بداية عابرة)
+MIN_TOTAL = 120  # مقطع أقصر من دقيقتين (رسالة خطأ أو مقطع بديل من المصدر) لا يُعدّ مشاهدة
 DONE_PCT = 90.0  # من هنا يُعدّ العمل منتهيًا
 RESUME_MIN = 30  # لا يُعرض الاستئناف قبل 30 ثانية
 ROW_MAX = 20
@@ -85,6 +86,10 @@ def save_position(ctx, entry, position, duration):
     """يعيد 'done' إذا انتهى العمل (≥ 90%)، 'saved' إذا حُفظ الموضع، '' إذا كانت البداية قصيرة."""
     pct = (position * 100.0 / duration) if duration else 0.0
     key = entry_key(entry)
+    if duration and duration < MIN_TOTAL:
+        # 2.5.3: مقطع من 15 ثانية بدل الحلقة (kodi.log 2026-12-14: «الحلقة 1 0:14/0:15 -> done») كان
+        # يُسجَّل حلقةً منتهية فتُحذف من المتابعة وتُضاف الحلقة التالية؛ لا يُحتسب.
+        return ""
     if pct >= DONE_PCT:
         _update(ctx, lambda d: d.pop(key, None))
         return "done"
@@ -294,21 +299,40 @@ def next_episode(ctx, fetch_json, src, entry):
                 fanart=entry.get("fanart") or meta.get("background") or "")
 
 
-def watch(ctx, entry, resume_seconds=0, resume_pct=0.0, trakt=None, fetch_json=None, src=None, on_done=None):
+def _base(path):
+    return (path or "").split("|", 1)[0]
+
+
+def _current_file(player):
+    try:
+        return player.getPlayingFile() if player.isPlayingVideo() else ""
+    except RuntimeError:
+        return ""
+
+
+def watch(ctx, entry, resume_seconds=0, resume_pct=0.0, trakt=None, fetch_json=None, src=None, on_done=None,
+          url="", previous=None):
     """يراقب التشغيل الذي بدأ للتو: يستأنف من الموضع، يرسل scrobble، ويحفظ الموضع عند التوقف.
-    يعمل في نفس المفسّر (بعد setResolvedUrl أو Player().play) حتى ينتهي التشغيل."""
+    يعمل في نفس المفسّر (بعد setResolvedUrl أو Player().play) حتى ينتهي التشغيل.
+
+    url: الرابط الذي طُلب تشغيله؛ previous: الملف الذي كان يعمل قبل طلب التشغيل (None = يُقرأ الآن).
+    2.5.3: كان المراقب يلتقط أي فيديو يعمل، فإن بقي الملف السابق يعمل لحظةَ بدء الجديد (اختيار رابط
+    آخر بعد انتهاء الأول) سجّل موضع الملف السابق باسم الحلقة الجديدة، وعمل مراقبان معًا على حلقة واحدة."""
     player, monitor = xbmc.Player(), xbmc.Monitor()
+    if previous is None:
+        previous = _current_file(player)
+    same_link = bool(url) and _base(previous) == _base(url)
+    playing_file = ""
     for _ in range(240):  # حتى 60 ثانية لبدء التشغيل
-        if player.isPlayingVideo():
+        current = _current_file(player)
+        if current and (current != previous or same_link or (url and _base(current) == _base(url))):
+            playing_file = current
             break
         if monitor.waitForAbort(0.25):
             return
     else:
+        ctx.log(f"progress: {entry.get('title')} - playback did not start, nothing recorded", xbmc.LOGWARNING)
         return
-    try:
-        playing_file = player.getPlayingFile()
-    except RuntimeError:
-        playing_file = ""
     total = 0.0
     for _ in range(80):
         try:

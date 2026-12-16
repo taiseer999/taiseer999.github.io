@@ -839,9 +839,15 @@ class Home(xbmcgui.WindowXML):
             return
         fanart, focus = "", self.getFocusId()
         if focus in ROW_IDS:
-            listitem = self._ctl(focus).getSelectedItem()
-            if listitem:
-                fanart = listitem.getProperty("fanart")
+            # 2.5.3: من بياناتنا لا من ListItem. هذا الخيط الخلفي كان يقرأ getSelectedItem().getProperty()
+            # بينما يفرّغ _fill_row الصف نفسه (control.reset() بعد العودة من التشغيل)، فيقرأ Kodi عنصرًا
+            # محذوفًا: SIGSEGV في CGUIListItem::GetProperty (crash log 2026-12-14 20:59).
+            n = ROW_IDS.index(focus)
+            with self._row_lock:
+                row = self._row_items[n]
+                pos = self._ctl(focus).getSelectedPosition() if row else -1
+                if row and 0 <= pos < len(row[1]):
+                    fanart = row[1][pos].get("fanart") or row[0]
         self._prop("home.bg", fanart or self._prop_cache.get("home.fanart", ""))
 
     def _listitem(self, item, fanart):
@@ -902,6 +908,7 @@ class Home(xbmcgui.WindowXML):
         if not picked:
             return
         _, stream, url = picked
+        previous = progress._current_file(xbmc.Player())  # 2.5.3: المراقب ينتظر الملف الجديد لا السابق
         xbmc.Player().play(url, self.api["make_play_item"](url, stream, entry))
         self._guard_focus()
         tr = trakt.Trakt(self.ctx)
@@ -910,7 +917,7 @@ class Home(xbmcgui.WindowXML):
             "resume_seconds": resume if resume > 0 else 0, "resume_pct": -resume if resume < 0 else 0.0,
             "trakt": tr if tr.scrobble_enabled() else None, "fetch_json": self.api["fetch_json"],
             "src": self.ctx.resolve_source(entry["src"]) if entry.get("src") else None,
-            "on_done": self.after_change,
+            "on_done": self.after_change, "url": url, "previous": previous,
         }).start()  # ليس daemon: يكمل حفظ الموضع حتى لو أُغلقت النافذة أثناء التشغيل
 
     def _entry_from_item(self, listitem, **extra):

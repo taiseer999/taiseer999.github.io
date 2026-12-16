@@ -1,3 +1,16 @@
+v5.2.19  (2026-12-16)
+- YouTube TV fix (abk_tvfix.py v4): YouTube's kodi.save_json wrote every
+  file through one fixed '<name>.tmp', so two describe threads saving
+  descriptions.json at once shared it and the second failed
+  (FileNotFoundError: descriptions.json.tmp -> descriptions.json). Replaced
+  at run time with a temp name per process + thread and a lock; nothing
+  inside YouTube is edited, so it survives YouTube's daily updates.
+- Service exit: the "still running at exit" line now lists daemon threads
+  too, each with the file:line it is stuck on and its thread id (the id in
+  Kodi's "waiting on thread ..."). kodi.log 2026-12-11 17:50: the service
+  was killed after 5 s and Kodi then crashed in CVideoPlayer::OnExit, with
+  no thread named.
+
 v5.2.18  (2026-12-16)
 - YouTube TV look (abk_tvlook.py v7), three more of TizenTube's settings,
   each off by default, on the YouTube: TV look page:

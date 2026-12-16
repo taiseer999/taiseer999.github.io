@@ -1688,12 +1688,25 @@ if __name__ == '__main__':
         # kodi.log 2026-12-02 13:41 (Shield, 4.12.94 -> 4.12.116): "script
         # didn't stop in 5 seconds - let's kill it" after the watchdog had
         # already stopped - a non-daemon thread was still running.
+        # 5.2.19: daemon threads too, each with the line it is stuck on. Kodi waits on
+        # every Python thread of the script, daemon or not (kodi.log 2026-12-11 17:50:
+        # "waiting on thread 545694575904" -> killed after 5 s -> SIGSEGV in
+        # CVideoPlayer::OnExit), and the old line named none of them.
         try:
-            _left = [t.name for t in threading.enumerate()
-                     if t is not threading.main_thread() and t.is_alive() and not t.daemon]
+            import sys as _sys
+            _frames = _sys._current_frames()
+            _left = []
+            for t in threading.enumerate():
+                if t is threading.main_thread() or not t.is_alive():
+                    continue
+                _f = _frames.get(t.ident)
+                _where = ('%s:%d %s' % (os.path.basename(_f.f_code.co_filename), _f.f_lineno,
+                                        _f.f_code.co_name)) if _f else '?'
+                _left.append('%s%s (%s, ident %s)' % (t.name, '' if t.daemon else ' [non-daemon]',
+                                                      _where, t.ident))
             if _left:
                 xbmc.log('[AbukarimTools Service] still running at exit: %s'
-                         % ', '.join(_left), xbmc.LOGWARNING)
+                         % '; '.join(_left), xbmc.LOGWARNING)
         except Exception:
             pass
         # 3.2.16: free the heartbeat when this copy stops (add-on update /

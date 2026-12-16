@@ -282,8 +282,12 @@ def make_play_item(url, stream, entry=None):
             tag.setEpisode(int(entry["episode"]))
         if entry.get("plot"):
             tag.setPlot(entry["plot"])
-        if entry.get("imdb"):
-            tag.setUniqueIDs({"imdb": entry["imdb"]}, "imdb")
+        # 2.5.3: tmdb أيضًا، لإضافات الترجمة (Najd) حين لا يكون للعمل اسم لاتيني يُبحث به
+        ids = {k: str(entry[k]) for k in ("imdb", "tmdb") if entry.get(k)}
+        if ids:
+            tag.setUniqueIDs(ids, "imdb" if "imdb" in ids else "tmdb")
+        if is_ep and entry.get("imdb"):
+            tag.setIMDBNumber(entry["imdb"])
     return li
 
 

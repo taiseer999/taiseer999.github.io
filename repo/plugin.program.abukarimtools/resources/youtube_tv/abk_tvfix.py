@@ -30,7 +30,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '3'
+VERSION = '4'
 OWN_PREFIX = 'abk_yt_'
 LRM = '‎'
 RLM = '‏'
@@ -360,6 +360,39 @@ def _patch_titles(window):
                                                 '__doc__': cls.__doc__})
 
 
+def _patch_save_json(kodi):
+    """kodi.save_json wrote every file through one fixed '<name>.tmp': two threads saving the same
+    file at once (the TV window's describe threads with descriptions.json) shared it, and the second
+    os.replace() failed with FileNotFoundError. Same behaviour, but a temp name per process + thread
+    and one lock per process, so a save can never lose its temp file to another."""
+    if getattr(kodi.save_json, '_abk', False):
+        return
+    import json
+    import threading
+    profile, ensure_dir = kodi.PROFILE, kodi._ensure_dir   # missing in a changed version -> part skipped
+    lock = threading.Lock()
+
+    def save_json(name, data):
+        ensure_dir(profile)
+        path = os.path.join(profile, name)
+        tmp = '%s.%d.%d.tmp' % (path, os.getpid(), threading.get_ident())
+        with lock:
+            try:
+                with open(tmp, 'w', encoding='utf-8') as handle:
+                    json.dump(data, handle)
+                os.replace(tmp, path)
+            finally:
+                if os.path.exists(tmp):
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
+
+    save_json._abk = True
+    save_json.__doc__ = kodi.save_json.__doc__
+    kodi.save_json = save_json
+
+
 def apply():
     if _state['applied']:
         return
@@ -367,6 +400,12 @@ def apply():
     import importlib
     tv = __name__.rpartition('.')[0]
     yt = tv.rpartition('.')[0]
+    # 5.2.19: independent of the window fixes below (runs even on a YouTube that has those itself)
+    try:
+        _patch_save_json(importlib.import_module(yt + '.kodi'))
+        _log('jsonsave: safe temp files')
+    except Exception as exc:
+        _log('jsonsave skipped: %s' % exc, xbmc.LOGWARNING)
     try:
         skin = importlib.import_module(tv + '.skin')
     except Exception as exc:
