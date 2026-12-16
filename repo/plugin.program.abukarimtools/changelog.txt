@@ -1,3 +1,16 @@
+v5.2.17  (2026-12-16)
+- AF3 hubs (Standard layout), rows with a Stacked row under them (Stacked
+  Folder and the other "follows the row above" widgets): the parent row
+  focused, both rows rise 300 px so the stacked row is fully on screen (the
+  parent's info panel fades, the risen row covers it); the stacked row
+  focused, the parent row above fades out. af3_stack_rows.py patches the
+  generator (base/home_widgets_standard.xml + home_widgets_combined_info.xml:
+  lists of the stacked rows and their parents built from the menu;
+  parts/widgets_grouplist / widgets_row / widgets_combined_info templates) and
+  1080i/Includes_Hubs.xml (Hub_Widgets_Grouplist slide, Hub_Combined_Info
+  fade). The generator is not in skinvariables' hash, so a change forces a
+  menu rebuild. Values missing before the rebuild format to "[ false]".
+
 v5.2.16  (2026-12-15)
 - New switch: Look > "AB Tools: Skin-Style Icons" (off by default). On, every
   AB Tools icon comes from a second set drawn in Arctic Fuse 3's own style

@@ -8697,6 +8697,32 @@ def _apply_set(group=None, addon_ids=None):
         else:
             failed += 1
 
+    # 5.2.17: AF3 hub rows with a Stacked row under them - both rows rise
+    # when the parent is focused, the parent hides when the stacked row is -
+    # see af3_stack_rows.py. Generator files changed -> menus rebuilt.
+    if not addon_ids or 'skin.arctic.fuse.3' in _scope:
+        try:
+            from resources.lib import af3_stack_rows
+            ok, msg, wrote, regen = af3_stack_rows.apply()
+        except Exception as e:
+            ok, msg, wrote, regen = False, '[skin.arctic.fuse.3] stacked rows crashed: %s' % e, False, False
+        _log(msg)
+        results.append((ok, msg))
+        if ok:
+            succeeded += 1
+            if wrote:
+                changed += 1
+                if regen:
+                    try:
+                        from resources.lib import skin_rebuild
+                        skin_rebuild.force('skin.arctic.fuse.3')
+                    except Exception:
+                        pass
+                if _is_active_skin('skin.arctic.fuse.3'):
+                    _mark_skin_reload()
+        else:
+            failed += 1
+
     # 4.12.83: Dex Hub's DexWorld tab back in after a Dex Hub update, like a
     # patch, while its switch is on - see dexhub_dexworld_tab.py.
     if not addon_ids or 'plugin.video.dexhub' in _scope:
