@@ -6,6 +6,7 @@ Browsing (guide, browse, search, next) uses the TVHTML5 client, the same client 
 uses, so menus and shelves match the TV app. The TVHTML5 player needs the player JavaScript to
 decipher stream URLs, so streams come from clients that return direct URLs.
 """
+import base64
 import json
 import random
 import string
@@ -392,13 +393,21 @@ class InnerTube:
 
     def resolve_channel(self, handle):
         """The channel id (UC...) a channel handle names, or None."""
+        browse_id = self._resolve_url('https://www.youtube.com/' + handle).get('browseEndpoint', {}).get('browseId')
+        return browse_id if (browse_id or '').startswith('UC') else None
+
+    def clip(self, clip_id):
+        """(video id, start seconds, end seconds) of a clip (youtube.com/clip/<id>), or None."""
+        watch = self._resolve_url('https://www.youtube.com/clip/' + clip_id).get('watchEndpoint', {})
+        times = clip_range(watch.get('params') or '')
+        return (watch['videoId'],) + times if watch.get('videoId') and times else None
+
+    def _resolve_url(self, url):
+        """The endpoint YouTube resolves one of its web addresses to ({} when it can't), signed out."""
         try:
-            resp = self._post('navigation/resolve_url', {'url': 'https://www.youtube.com/' + handle}, TV,
-                              use_auth=False)
+            return self._post('navigation/resolve_url', {'url': url}, TV, use_auth=False).get('endpoint', {})
         except InnerTubeError:
-            return None
-        browse_id = resp.get('endpoint', {}).get('browseEndpoint', {}).get('browseId') or ''
-        return browse_id if browse_id.startswith('UC') else None
+            return {}
 
     def player_tracking(self, video_id):
         """A TV player response (TV_HISTORY's) for the signed-in account. Its streams need signature
@@ -441,8 +450,11 @@ class InnerTube:
         cpn = new_cpn()
         api = API
         status = {}
+        renewed = False  # the visitor id, once per play (see _readable_on)
         for client in PLAYER_CLIENTS:
             resp, status = self._player_on(api, video_id, cpn, client)
+            if resp and not renewed:
+                resp, status, renewed = self._readable_on(api, video_id, cpn, client, resp, status)
             if resp:
                 return resp, client
             if status.get('status') == 'LOGIN_REQUIRED' and api == API:
@@ -467,6 +479,23 @@ class InnerTube:
         raise InnerTubeError(reason or 'unplayable', bot_check=_is_bot_check(status),
                              members_only=_is_members_only(status))
 
+    def _readable_on(self, api, video_id, cpn, client, resp, status):
+        """(response, status, whether the visitor id was renewed) for a client's response, once its streams have been
+        tried (see streams_refused). Refused, the visitor id is renewed and the client asked again; still refused,
+        it's (None, a status saying so) for the next client to take over. On 2026-12-16 YouTube refused the visionOS
+        client's audio (HTTP 403, after its first megabyte or at once) for a visitor id kept two days, while the
+        same video's streams from a fresh one read through: every video stalled a few seconds in, once the sound in
+        the buffer ran out."""
+        if not streams_refused(resp, client):
+            return resp, status, False
+        kodi.log('player: %s streams refused, asking again with a new visitor id' % client['key'])
+        self.visitor_data(refresh=True)
+        resp, status = self._player_on(api, video_id, cpn, client)
+        if resp and streams_refused(resp, client):
+            kodi.log('player: %s streams still refused' % client['key'])
+            return None, {'reason': 'streams refused'}, True
+        return resp, status, True
+
     def _player_on(self, api, video_id, cpn, client):
         """One client's player request. (response, None) when it has streams Kodi can play, else
         (None, its playabilityStatus); a failed request reads as a status whose reason is the error."""
@@ -483,6 +512,35 @@ class InnerTube:
             return resp, None
         kodi.log('player: %s gave %s (%s)' % (client['key'], status.get('status'), unplayable_reason(status)))
         return None, status
+
+
+# Where streams_refused reads: refusals came after the first megabyte or at once, so a byte past it catches both.
+TRY_AT = 1 << 20
+TRY_TIMEOUT = 8
+
+
+def streams_refused(resp, client):
+    """Whether YouTube refuses a response's streams: two bytes of its best audio format, TRY_AT in (or its last two),
+    answered with HTTP 403. Anything else (they read, no format to try, as for a live stream, or no answer at all)
+    counts as not refused, so this never holds a play back."""
+    fmt = _audio_to_try(resp)
+    if fmt is None:
+        return False
+    length = int(fmt['contentLength'])
+    start = min(TRY_AT, max(0, length - 2))
+    try:
+        http.request(fmt['url'], headers={'User-Agent': client['ua'], 'Range': 'bytes=%d-%d' % (start, start + 1)},
+                     timeout=TRY_TIMEOUT)
+    except http.HTTPError as exc:
+        return exc.status == 403
+    return False
+
+
+def _audio_to_try(resp):
+    """The best audio format with an address and a length (live streams' have none), or None."""
+    audio = [f for f in resp.get('streamingData', {}).get('adaptiveFormats', [])
+             if f.get('url') and f.get('contentLength') and (f.get('mimeType') or '').startswith('audio/')]
+    return max(audio, key=lambda f: f.get('bitrate') or 0) if audio else None
 
 
 def _player_body(video_id, cpn, client):
@@ -530,6 +588,53 @@ def selected_channel_handle(resp):
             handle = text(item.get('channelHandle'))
             return handle if handle.startswith('@') else None
     return None
+
+
+def clip_range(params):
+    """(start, end) in seconds of a clip, from the params of the watch endpoint its address resolves to: field 50
+    holds the clip, its fields 2 and 3 the start and end in milliseconds (then its id, title and description).
+    None when they aren't there."""
+    try:
+        clip = next((value for number, value in protobuf_fields(_urlsafe_b64(params)) if number == 50), None)
+        times = {number: value for number, value in protobuf_fields(clip or b'') if number in (2, 3)}
+    except (ValueError, IndexError):
+        return None
+    if not isinstance(times.get(2), int) or not isinstance(times.get(3), int) or times[3] <= times[2]:
+        return None
+    return times[2] / 1000.0, times[3] / 1000.0
+
+
+def _urlsafe_b64(value):
+    return base64.urlsafe_b64decode(value + '=' * (-len(value) % 4))
+
+
+def protobuf_fields(data):
+    """(field number, value) of a protobuf message's varint and length-delimited fields, in order: an int for a
+    varint, bytes otherwise. Raises ValueError on any other wire type."""
+    at = 0
+    while at < len(data):
+        key, at = _varint(data, at)
+        number, wire = key >> 3, key & 7
+        if wire == 0:
+            value, at = _varint(data, at)
+        elif wire == 2:
+            length, at = _varint(data, at)
+            value, at = data[at:at + length], at + length
+        else:
+            raise ValueError('protobuf wire type %d' % wire)
+        yield number, value
+
+
+def _varint(data, at):
+    """(value, position after it) of the varint at `at`."""
+    value = shift = 0
+    while True:
+        byte = data[at]
+        at += 1
+        value |= (byte & 0x7f) << shift
+        shift += 7
+        if byte < 0x80:
+            return value, at
 
 
 def new_cpn():
