@@ -44,6 +44,7 @@
 		<setting id="aiostreams.meta" type="text" default="" visible="false" />
 		<setting id="usenet.provider" type="text" default="" visible="false" />
 		<setting id="usenet.indexers" type="text" default="" visible="false" />
+		<setting id="usenet.imported" type="bool" default="false" visible="false" />
 		<setting id="ai.gemini_key" type="text" default="" visible="false" />
 		<setting id="ai.groq_key" type="text" default="" visible="false" />
 		<setting id="ai.cerebras_key" type="text" default="" visible="false" />

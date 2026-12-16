@@ -113,6 +113,15 @@ def _close_settings_page():
 	except Exception as e:
 		log_utils.error(f"settings page close failed: {e}")
 
+def _viewer(mode):
+	"""4.3.4: the Account Viewer as one dialog (acctvwr/viewer_ui.py) - no Programs listing."""
+	from acctvwr import viewer_ui
+	viewer_ui.show(mode)
+
+def _viewer_lines(title, icon, text_func):
+	from acctvwr import viewer_ui
+	viewer_ui.show_lines(title, icon, text_func)
+
 def _open_listing(builtin):
 	_close_settings_page()
 	execute(builtin)
@@ -276,7 +285,7 @@ elif action == 'traktRevoke':                                                   
 elif action == 'traktViewer':                                                                           # View authorizations
         control.closeAll()                                                                              # Required to close info dialog when opening AM Lite from programs menu
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=trakt",return)')            # Activate view authorizations window
+        _viewer('trakt')            # Activate view authorizations window
 
 #MDBLIST
 elif action == 'mdblistAuth':                                                                           
@@ -381,7 +390,7 @@ elif action == 'mdblistRevoke':
 elif action == 'mdblistViewer':
         control.closeAll()
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=mdblist",return)')
+        _viewer('mdblist')
     
 #REAL-DEBRID
 elif action == 'realdebridAcct':                                                                        # View account info
@@ -454,7 +463,7 @@ elif action == 'realdebridRevoke':                                              
 elif action == 'realdebridViewer':                                                                      # View authorizations
         control.closeAll()
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=realdebrid",return)')       # Activate view authorizations window
+        _viewer('realdebrid')       # Activate view authorizations window
 
 #PREMIUMIZE
 elif action == 'premiumizeAcct':
@@ -526,7 +535,7 @@ elif action == 'premiumizeRevoke':
 elif action == 'premiumizeViewer':
         control.closeAll()
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=premiumize",return)')
+        _viewer('premiumize')
 
 #ALL-DEBRID
 elif action == 'alldebridAcct':
@@ -600,7 +609,7 @@ elif action == 'alldebridRevoke':
 elif action == 'alldebridViewer':
         control.closeAll()
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=alldebrid",return)')
+        _viewer('alldebrid')
 
 #EASY DEBRID
 elif action == 'easydebridAuth':
@@ -659,7 +668,7 @@ elif action == 'easydebridRevoke':
 elif action == 'easydebridViewer':
         control.closeAll()
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=easydebrid",return)')
+        _viewer('easydebrid')
         
 #TORBOX
 elif action == 'torboxAcct':										# View account info
@@ -733,7 +742,7 @@ elif action == 'torboxRevoke':
 elif action == 'torboxViewer':
         control.closeAll()
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=torbox",return)')
+        _viewer('torbox')
                 
 #OFFCLOUD
 elif action == 'offcloudAuth':
@@ -792,7 +801,7 @@ elif action == 'offcloudRevoke':
 elif action == 'offcloudViewer':
         control.closeAll()
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=offcloud",return)')
+        _viewer('offcloud')
 
 #EASYNEWS
 elif action == 'easynewsAuth':
@@ -854,7 +863,7 @@ elif action == 'easynewsRevoke':
 elif action == 'easynewsViewer':
         control.closeAll()
         xbmc.sleep(300)
-        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=easynews",return)')
+        _viewer('easynews')
              
 #SUBTITLE ACCOUNTS
 elif action == 'subtitlesAuth':
@@ -900,12 +909,7 @@ elif action == 'subtitlesViewer':
         control.closeAll()
         xbmc.sleep(300)
         from acctmgr.modules.sync import subtitles_sync
-        from acctmgr.windows.textviewer import TextViewerXML
-        windows = TextViewerXML('textviewer.xml', control.addonPath(),
-                                heading='[B]AM Lite - Subtitle Authorizations[/B]',
-                                text=subtitles_sync.Auth().status_lines())
-        windows.run()
-        del windows
+        _viewer_lines('Subtitles', 'svc_subtitles.png', lambda: subtitles_sync.Auth().status_lines())
 
 #AIOSTREAMS SERVER
 elif action == 'aiostreamsAuth':
@@ -953,15 +957,10 @@ elif action == 'aiostreamsViewer':
         control.closeAll()
         xbmc.sleep(300)
         if True:                                    # Account Viewer is built into AB Wizard
-            _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=aiostreams",return)')
+            _viewer('aiostreams')
             raise SystemExit
         from acctmgr.modules.sync import aiostreams_sync
-        from acctmgr.windows.textviewer import TextViewerXML
-        windows = TextViewerXML('textviewer.xml', control.addonPath(),
-                                heading='[B]AM Lite - AIOStreams Authorizations[/B]',
-                                text=aiostreams_sync.Auth().status_lines())
-        windows.run()
-        del windows
+        _viewer_lines('AIOStreams', 'svc_aiostreams.png', lambda: aiostreams_sync.Auth().status_lines())
 
 #AIOMETADATA (optional, AIOStreams add-on)
 elif action == 'aiostreamsMeta':
@@ -1009,21 +1008,13 @@ elif action == 'usenetViewer':
         control.closeAll()
         xbmc.sleep(300)
         from acctmgr.modules.sync import usenet_sync
-        from acctmgr.windows.textviewer import TextViewerXML
-        windows = TextViewerXML('textviewer.xml', control.addonPath(), heading='[B]Usenet - Authorizations[/B]',
-                                text=usenet_sync.Auth().status_lines())
-        windows.run()
-        del windows
+        _viewer_lines('Usenet', 'svc_usenet.png', lambda: usenet_sync.Auth().status_lines())
 
 elif action == 'dexhubViewer':
         control.closeAll()
         xbmc.sleep(300)
         from acctmgr.modules.sync import dexhub_sync
-        from acctmgr.windows.textviewer import TextViewerXML
-        windows = TextViewerXML('textviewer.xml', control.addonPath(), heading='[B]Dex Hub - Authorizations[/B]',
-                                text='\n'.join(dexhub_sync.status_lines()))
-        windows.run()
-        del windows
+        _viewer_lines('Dex Hub', 'accounts.png', lambda: '\n'.join(dexhub_sync.status_lines()))
 
 elif action == 'ShowSupported_Usenet':
 	from acctmgr.modules import changelog
@@ -1066,12 +1057,7 @@ elif action == 'aiViewer':
         control.closeAll()
         xbmc.sleep(300)
         from acctmgr.modules.sync import ai_sync
-        from acctmgr.windows.textviewer import TextViewerXML
-        windows = TextViewerXML('textviewer.xml', control.addonPath(),
-                                heading='[B]AI Servers - Authorizations[/B]',
-                                text=ai_sync.Auth().status_lines())
-        windows.run()
-        del windows
+        _viewer_lines('AI Servers', 'svc_ai.png', lambda: ai_sync.Auth().status_lines())
 
 #REVOKE ALL SERVICES
 elif action == 'allRevoke':
@@ -1306,7 +1292,7 @@ elif action == 'extInstall':
                                         xbmc.sleep(300)
                                         control.closeAll()
                                         xbmc.sleep(300)
-                                        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+                                        _viewer('extscrapers')
                 else:
                         control.closeAll()
                         xbmc.sleep(200)
@@ -1343,7 +1329,7 @@ elif action == 'extInstall':
                                         xbmc.sleep(300)
                                         control.closeAll()
                                         xbmc.sleep(300)
-                                        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+                                        _viewer('extscrapers')
                 else:
                         control.closeAll()
                         xbmc.sleep(200)
@@ -1380,7 +1366,7 @@ elif action == 'extInstall':
                                         xbmc.sleep(300)
                                         control.closeAll()
                                         xbmc.sleep(300)
-                                        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+                                        _viewer('extscrapers')
                 else:
                         control.closeAll()
                         xbmc.sleep(200)
@@ -1417,7 +1403,7 @@ elif action == 'extInstall':
                                         xbmc.sleep(300)
                                         control.closeAll()
                                         xbmc.sleep(300)
-                                        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+                                        _viewer('extscrapers')
                 else:
                         control.closeAll()
                         xbmc.sleep(200)
@@ -1506,7 +1492,7 @@ elif action == 'extViewer':
                 raise SystemExit
 	control.closeAll()
 	xbmc.sleep(300)
-	_open_listing('ActivateWindow(Videos,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+	_viewer('extscrapers')
 
 #MAXQL
 elif action == 'setUHD':

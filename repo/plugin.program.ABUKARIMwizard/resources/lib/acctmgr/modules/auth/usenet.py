@@ -66,6 +66,68 @@ def api_url(text):
     return u
 
 
+# ------------------------------------------------------------------ import from AB Tools
+ABT_FILE = 'special://profile/addon_data/plugin.program.abukarimtools/usenet.json'
+
+
+def abtools_config():
+    """AB Tools' Search All: Usenet login as (provider, [indexers]) in the wizard's
+    form, or ({}, []) when it has none."""
+    try:
+        import xbmcvfs
+        with open(xbmcvfs.translatePath(ABT_FILE), 'r', encoding='utf-8') as f:
+            data = json.load(f)
+    except Exception:
+        return {}, []
+    if not isinstance(data, dict):
+        return {}, []
+    prov = {}
+    for p in data.get('providers') or []:
+        if isinstance(p, dict) and p.get('host'):
+            ssl_on = p.get('ssl', True) not in (False, 'false', 0, '0')
+            try:
+                port = int(p.get('port') or (563 if ssl_on else 119))
+            except (TypeError, ValueError):
+                port = 563 if ssl_on else 119
+            try:
+                conns = int(p.get('conns') or 20)
+            except (TypeError, ValueError):
+                conns = 20
+            prov = {'host': str(p['host']).strip(), 'port': port, 'ssl': ssl_on, 'user': str(p.get('user') or ''),
+                    'password': str(p.get('pass') or p.get('password') or ''), 'conns': max(1, min(100, conns))}
+            break                                   # the wizard keeps one news server: the first
+    idxs = []
+    for i in data.get('indexers') or []:
+        if isinstance(i, dict) and i.get('url'):
+            url = api_url(i['url'])
+            name = str(i.get('name') or urllib.parse.urlsplit(url).hostname or 'Newznab')
+            idxs.append({'name': name, 'url': url, 'key': str(i.get('key') or '').strip()})
+    return prov, idxs
+
+
+def import_abtools(quiet=False):
+    """Merge AB Tools' news server / indexers into the wizard. Returns how many
+    entries were new. The wizard's own entries win (a server it already has
+    is kept, an indexer it already has keeps its key)."""
+    a_prov, a_idxs = abtools_config()
+    prov, idxs = master()
+    added = 0
+    if a_prov and not prov:
+        prov = a_prov
+        added += 1
+    have = {i['url'].rstrip('/') for i in idxs}
+    for i in a_idxs:
+        if i['url'].rstrip('/') not in have and i['key']:
+            idxs.append(i)
+            have.add(i['url'].rstrip('/'))
+            added += 1
+    if added:
+        _save(prov=prov, idxs=idxs)
+        xbmc.log('AM Lite [Usenet]: %d entr%s imported from AB Tools' % (added, 'y' if added == 1 else 'ies'),
+                 xbmc.LOGINFO)
+    return added
+
+
 # ------------------------------------------------------------------ checks
 def check_nntp(host, port, use_ssl, user, password):
     """(ok, message). Greeting 200/201, AUTHINFO USER 381 (or 281), AUTHINFO PASS 281."""
@@ -170,13 +232,24 @@ class Usenet:
             rows = ['News server (provider)   [%s]' % (prov.get('host') or 'not set')]
             rows += ['Indexer: %s   [%s]' % (i.get('name') or i['url'], urllib.parse.urlsplit(i['url']).hostname or '')
                      for i in idxs]
-            rows += ['Add an indexer', '[B]Done[/B]']
+            a_prov, a_idxs = abtools_config()
+            have = {i['url'].rstrip('/') for i in idxs}
+            can_import = bool((a_prov and not prov) or any(i['url'].rstrip('/') not in have for i in a_idxs))
+            rows += ['Add an indexer']
+            if can_import:
+                rows += ['Import from AB Tools']
+            rows += ['[B]Done[/B]']
             pick = xbmcgui.Dialog().select('Usenet', rows)
             if pick < 0 or pick == len(rows) - 1:
                 break
+            if can_import and pick == len(rows) - 2:
+                n = import_abtools()
+                self._notify('%d imported from AB Tools' % n if n else 'Nothing new in AB Tools')
+                changed = changed or bool(n)
+                continue
             if pick == 0:
                 changed = self._edit_provider(prov) or changed
-            elif pick == len(rows) - 2:
+            elif pick == len(rows) - (3 if can_import else 2):
                 changed = self._edit_indexer(None) or changed
             else:
                 changed = self._edit_indexer(pick - 1) or changed

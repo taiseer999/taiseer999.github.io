@@ -1377,6 +1377,42 @@ msgctxt "#30436"
 msgid "Set your news server and Newznab indexers once - checked, then pushed to AB Tools (Search All) and Dex Hub."
 msgstr "اضبط خادم الأخبار ومفهرسات Newznab مرة واحدة، فيُتحقَّق منها ثم تُرسَل إلى أدوات أبو كريم (البحث الشامل) وDex Hub."
 
+msgctxt "#30440"
+msgid "%d of %d add-ons authorized"
+msgstr "%d من %d إضافات مفعّلة"
+
+msgctxt "#30441"
+msgid "OK  open its settings   ·   Menu  more   ·   Back  close"
+msgstr "موافق  إعدادات الإضافة   ·   القائمة  المزيد   ·   رجوع  إغلاق"
+
+msgctxt "#30442"
+msgid "Not installed"
+msgstr "غير مثبّتة"
+
+msgctxt "#30443"
+msgid "Not synced"
+msgstr "غير متزامنة"
+
+msgctxt "#30444"
+msgid "None of the add-ons for this account is installed."
+msgstr "لا توجد إضافة مثبّتة تدعم هذا الحساب."
+
+msgctxt "#30445"
+msgid "Back  close"
+msgstr "رجوع  إغلاق"
+
+msgctxt "#30446"
+msgid "External Providers"
+msgstr "المزوّدات الخارجية"
+
+msgctxt "#30447"
+msgid "Not set"
+msgstr "غير مضبوط"
+
+msgctxt "#30448"
+msgid "Set"
+msgstr "مضبوط"
+
 msgctxt "#30994"
 msgid "Download failed - the build file is incomplete or is not a valid zip.[CR]Nothing was changed on this box. Check your connection and try again."
 msgstr "فشل التنزيل؛ ملف البيلد غير مكتمل أو ليس ملف zip صالحًا.[CR]لم يُغيَّر أي شيء على هذا الجهاز. تحقّق من اتصالك ثم أعد المحاولة."

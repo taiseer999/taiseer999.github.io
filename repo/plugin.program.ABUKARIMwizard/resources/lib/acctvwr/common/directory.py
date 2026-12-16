@@ -3,6 +3,9 @@ import sys
 from urllib.parse import quote_plus
 from acctvwr.common.config import CONFIG
 
+# 4.3.4: viewer_ui.py collects the rows here instead of a Kodi file list
+CAPTURE = None
+
 def set_view():
     auto_view = CONFIG.get_setting('auto-view')
 
@@ -20,6 +23,9 @@ def add_separator(middle='',icon=CONFIG.ADDON_SEP_ICON, description='View Your A
             fluff = int((40 - len(middle)) / 2)
             ret = "{0}{1}{2}".format(ret[:fluff], middle, ret[:fluff + 2])
 
+        if CAPTURE is not None:
+            CAPTURE.append({'sep': True})
+            return
         add_file(ret[:40],icon=CONFIG.ADDON_SEP_ICON, description='View Your Authorizations')
 
 def add_file(display, params=None, menu=None, description=CONFIG.ADDONTITLE, overwrite=True,
@@ -33,6 +39,10 @@ def add_dir(display, params=None, menu=None, description=CONFIG.ADDONTITLE, over
     _add_menu_item(display, params, menu, description, overwrite, fanart, icon, themeit, isFolder)
 
 def _add_menu_item(display, params, menu, description, overwrite, fanart, icon, themeit, isFolder):
+    if CAPTURE is not None:
+        CAPTURE.append({'display': themeit.format(display) if themeit else display, 'params': params or {},
+                        'menu': menu, 'icon': icon, 'description': description})
+        return True
     u = sys.argv[0]
 
     if params is not None:

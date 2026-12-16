@@ -1,3 +1,29 @@
+v4.3.5
+- Usenet import from AB Tools (auth/usenet.py import_abtools): AB Tools'
+  usenet.json (Search All: Usenet) -> the wizard's Usenet section. Once by
+  itself at service start (migrate._import_usenet, flag usenet.imported;
+  turns the Usenet startup sync on), and any time from Accounts > Usenet >
+  "Import from AB Tools" (shown while AB Tools has something the wizard
+  lacks). The wizard keeps one news server (AB Tools' first); every indexer
+  with a key comes over; the wizard's own entries win.
+- An indexer is one indexer with or without /api at the end of its address
+  (https://api.nzbgeek.info = https://api.nzbgeek.info/api) in the AB Tools
+  and Dex Hub sync - no duplicate after the import.
+
+v4.3.4
+- Account Viewer redone (acctvwr/viewer_ui.py + abk_acctview.xml). The old
+  one was a Kodi file list in Programs ("Name - Authorized" rows, blue "Open
+  Name Settings" rows, dashed separators). Now one dialog over the page:
+  the service's icon and name, "n of m add-ons authorized", then a card per
+  add-on - its icon, name, a green / red / grey status pill. OK opens its
+  settings, the context menu lists its other actions (Change Scraper
+  Package ...), the cards refresh when the settings close. Fed by the same
+  gui/menu.py code (directory.CAPTURE collects its rows).
+- The text overviews (Subtitles, AI Servers, Usenet, Dex Hub, AIOStreams)
+  use the same dialog: each "name: status" line is a card, long statuses
+  move to the card's second line.
+- No more Programs listing for the viewer, so no settings-page juggling.
+
 v4.3.3
 - Two identical AB Wizard icons in Kodi's Add-ons: the xbmc.python.script
   entry added in 4.3.0 (for RunScript) is a second Kodi entry with the same

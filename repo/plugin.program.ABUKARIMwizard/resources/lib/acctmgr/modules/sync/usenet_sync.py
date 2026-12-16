@@ -64,7 +64,8 @@ def _same_host(a, b):
 
 
 def _same_url(a, b):
-    return str(a or '').rstrip('/') == str(b or '').rstrip('/')
+    """https://api.nzbgeek.info and https://api.nzbgeek.info/api are one indexer."""
+    return usenet.api_url(a).lower() == usenet.api_url(b).lower()
 
 
 def _abt_push(prov, idxs):

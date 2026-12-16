@@ -312,6 +312,11 @@ def revoke_aiostreams(manifest):
 
 
 # ------------------------------------------------------------------ Usenet
+def _url(u):
+    from acctmgr.modules.auth.usenet import api_url
+    return api_url(u).lower()
+
+
 def push_usenet(provider, indexers):
     """provider: {host, port, ssl, user, password, conns}; indexers: [{name, url, key}]."""
     if not installed() or not (provider or indexers):
@@ -332,7 +337,7 @@ def push_usenet(provider, indexers):
                 changed = True
         for idx in indexers or []:
             row = {'name': idx.get('name') or '', 'url': idx.get('url') or '', 'key': idx.get('key') or ''}
-            old = next((i for i in idxs if str(i.get('url') or '').rstrip('/') == row['url'].rstrip('/')), None)
+            old = next((i for i in idxs if _url(i.get('url')) == _url(row['url'])), None)
             if old is None:
                 idxs.append(row)
                 changed = True
@@ -358,9 +363,9 @@ def revoke_usenet(provider, indexers):
         pwd = (provider or {}).get('password') or ''
         provs = [p for p in (data.get('providers') or []) if isinstance(p, dict)
                  and not (host and str(p.get('host') or '').lower() == host and (p.get('password') or '') == pwd)]
-        keys = {(str(i.get('url') or '').rstrip('/'), i.get('key') or '') for i in indexers or []}
+        keys = {(_url(i.get('url')), i.get('key') or '') for i in indexers or []}
         idxs = [i for i in (data.get('indexers') or []) if isinstance(i, dict)
-                and (str(i.get('url') or '').rstrip('/'), i.get('key') or '') not in keys]
+                and (_url(i.get('url')), i.get('key') or '') not in keys]
         if len(provs) != len(data.get('providers') or []) or len(idxs) != len(data.get('indexers') or []):
             data['providers'], data['indexers'] = provs, idxs
             _write('usenet.json', data)
@@ -377,7 +382,7 @@ def usenet_status(provider, indexers):
                  and (p.get('password') or '') == (provider.get('password') or '')
                  for p in data.get('providers') or [] if isinstance(p, dict))
     for idx in indexers or []:
-        ok = ok and any(str(i.get('url') or '').rstrip('/') == idx['url'].rstrip('/') and i.get('key') == idx['key']
+        ok = ok and any(_url(i.get('url')) == _url(idx['url']) and i.get('key') == idx['key']
                         for i in data.get('indexers') or [] if isinstance(i, dict))
     return ok
 
@@ -424,5 +429,5 @@ def status_lines():
             out.append('   Usenet:  %s' % (G % 'synced' if usenet_status(prov, idxs) else R % 'not synced'))
     except Exception:
         pass
-    out.append('   Premiumize:  %s' % (N % 'Dex Hub needs a Premiumize API key - link it inside Dex Hub'))
+    out.append('   Premiumize:  %s' % (N % 'API key - link it in Dex Hub'))
     return out

@@ -165,11 +165,31 @@ def _retire_old_addons():
         _log('%s disabled - now built into AB Wizard' % addon_id)
 
 
+def _import_usenet():
+    """4.3.5: once - the Usenet login AB Tools (Search All: Usenet) already has
+    becomes the wizard's, so the Accounts > Usenet section starts filled."""
+    wiz = xbmcaddon.Addon(WIZARD_ID)
+    if wiz.getSetting('usenet.imported') == 'true':
+        return
+    try:
+        from acctmgr.modules.auth import usenet
+        n = usenet.import_abtools()
+        if n:
+            wiz.setSetting('sync.nzb.service', 'true')
+            _log('Usenet: %d entr%s imported from AB Tools' % (n, 'y' if n == 1 else 'ies'))
+    finally:
+        wiz.setSetting('usenet.imported', 'true')
+
+
 def run():
     try:
         _migrate_data()
     except Exception as e:
         _log('failed: %s' % e, xbmc.LOGERROR)
+    try:
+        _import_usenet()
+    except Exception as e:
+        _log('Usenet import failed: %s' % e, xbmc.LOGERROR)
     try:
         _retire_old_addons()
     except Exception as e:
