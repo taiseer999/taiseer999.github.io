@@ -1,9 +1,10 @@
 
-Subtitle API keys are pushed to:
+Subtitle accounts are pushed to:
 
-1.  a4kSubtitles            - SubDL key, SubSource key
-2.  Najd Smart Subtitles    - SubDL key, SubSource key
+1.  a4kSubtitles            - SubDL key, SubSource key, OpenSubtitles.com login
+2.  Najd Smart Subtitles    - SubDL key, SubSource key, OpenSubtitles.com login
+                              (+ your own OpenSubtitles API key - Najd needs one)
 3.  SubDL.com               - SubDL key
+4.  OpenSubtitles.com       - OpenSubtitles.com login (+ your own API key, if any)
 
-OpenSubtitles is not handled by AM - set it in each add-on if you use it.
-Each key is checked on its server before it is saved.
+Each key / login is checked on its server before it is saved.

@@ -1014,7 +1014,11 @@ elif action == 'dexhubViewer':
         control.closeAll()
         xbmc.sleep(300)
         from acctmgr.modules.sync import dexhub_sync
-        _viewer_lines('Dex Hub', 'accounts.png', lambda: '\n'.join(dexhub_sync.status_lines()))
+        try:
+                _dex_icon = xbmcaddon.Addon(dexhub_sync.DEX).getAddonInfo('icon')
+        except Exception:
+                _dex_icon = 'accounts.png'
+        _viewer_lines('Dex Hub', _dex_icon, lambda: '\n'.join(dexhub_sync.status_lines()))
 
 elif action == 'ShowSupported_Usenet':
 	from acctmgr.modules import changelog

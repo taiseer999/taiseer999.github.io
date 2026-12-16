@@ -93,11 +93,17 @@ def configure(service):
         return False
     addon = xbmcaddon.Addon(HELPER)
     for key in SYNC_KEYS:
+        try:
+            same = addon.getSettingString(key) == service
+        except Exception:
+            same = False
+        if same:
+            continue                       # 4.3.6: no write = no TMDb Helper settings reload
         addon.setSettingString(key, service)
         if addon.getSettingString(key) != service:
             raise RuntimeError('TMDb Helper setting verification failed: ' + key)
     # Trakt supports stats, MDBList does not. Do not overwrite stats for MDBList.
-    if service == 'trakt':
+    if service == 'trakt' and addon.getSettingString('sync_provider_stats') != 'trakt':
         addon.setSettingString('sync_provider_stats', 'trakt')
         if addon.getSettingString('sync_provider_stats') != 'trakt':
             raise RuntimeError('TMDb Helper setting verification failed: sync_provider_stats')

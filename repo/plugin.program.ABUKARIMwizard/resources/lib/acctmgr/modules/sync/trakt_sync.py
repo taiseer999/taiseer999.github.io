@@ -14,7 +14,7 @@ from acctmgr.modules.db import trakt_db
 joinPath = os.path.join
 exists = xbmcvfs.exists
 translatePath = xbmcvfs.translatePath
-addon_id = xbmcaddon.Addon().getAddonInfo('id')
+addon_id = 'plugin.program.ABUKARIMwizard'
 addon = xbmcaddon.Addon(addon_id)
 addoninfo = addon.getAddonInfo
 

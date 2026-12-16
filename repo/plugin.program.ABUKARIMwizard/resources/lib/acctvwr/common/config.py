@@ -15,7 +15,7 @@ class Config:
         self.init_settings()
 
     def init_meta(self):
-        self.ADDON_ID = xbmcaddon.Addon().getAddonInfo('id')
+        self.ADDON_ID = 'plugin.program.ABUKARIMwizard'
         self.ADDON = xbmcaddon.Addon(self.ADDON_ID)
         self.ADDON_NAME = self.ADDON.getAddonInfo('name')
         self.ADDON_VERSION = self.ADDON.getAddonInfo('version')
@@ -55,13 +55,13 @@ class Config:
         self.KEEPOLDLOG = self.get_setting('oldlog') == 'true'
         self.KEEPCRASHLOG = self.get_setting('crashlog') == 'true'
 
-    def get_setting(self, key, id=xbmcaddon.Addon().getAddonInfo('id')):
+    def get_setting(self, key, id='plugin.program.ABUKARIMwizard'):
         try:
             return xbmcaddon.Addon(id).getSetting(key)
         except:
             return False
 
-    def set_setting(self, key, value, id=xbmcaddon.Addon().getAddonInfo('id')):
+    def set_setting(self, key, value, id='plugin.program.ABUKARIMwizard'):
         try:
             return xbmcaddon.Addon(id).setSetting(key, value)
         except:

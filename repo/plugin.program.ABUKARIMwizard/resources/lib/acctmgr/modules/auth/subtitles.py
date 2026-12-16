@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Subtitle accounts for AM Lite: SubDL and SubSource API keys.
-(OpenSubtitles is not handled - each add-on keeps its own OpenSubtitles login.)
+"""Subtitle accounts: SubDL and SubSource API keys and (4.3.7) the
+OpenSubtitles.com login (username, password, optional own API key).
 
 Each one is entered once here, checked live against its API, and then pushed
 by sync/subtitles_sync.py to every installed subtitle add-on.
@@ -23,9 +23,11 @@ ADDON_NAME = 'Subtitles'
 TIMEOUT = 20
 UA = 'AM Lite (Kodi)'
 
-SETTING_KEYS = ('subs.subdl_key', 'subs.subsource_key')
-# Left by AM 1.2.1f (OpenSubtitles support was removed in 1.2.1h) - cleared, never used.
-LEGACY_KEYS = ('subs.os_user', 'subs.os_pass', 'subs.os_key')
+SETTING_KEYS = ('subs.subdl_key', 'subs.subsource_key', 'subs.os_user', 'subs.os_pass', 'subs.os_key')
+LEGACY_KEYS = ()
+# The public key of the official OpenSubtitles.com Kodi add-on (its APIKey default) -
+# used to check a login when the user has no API key of their own.
+OS_PUBLIC_KEY = 'qo2wQs1PXwIHJsXvIiWXu1ZbVjaboPh6'
 
 
 class CheckError(Exception):
@@ -82,6 +84,25 @@ def check_subsource(key):
     return True, 'API key works'
 
 
+def check_opensubtitles(user, password, key=''):
+    try:
+        d = _http('https://api.opensubtitles.com/api/v1/login',
+                  headers={'Api-Key': key or OS_PUBLIC_KEY, 'User-Agent': 'AB Wizard v4.3'},
+                  json_body={'username': user, 'password': password})
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            return False, 'Wrong username or password'
+        if e.code == 403:
+            return False, 'API key rejected' if key else 'OpenSubtitles refused the check'
+        return False, _err(e)
+    except Exception as e:
+        return False, _err(e)
+    if d.get('token'):
+        level = ((d.get('user') or {}).get('level') or '').strip()
+        return True, 'Login works' + (' (%s)' % level if level else '')
+    return False, d.get('message') or 'Login rejected'
+
+
 class Subtitles:
 
     def _notify(self, message):
@@ -119,14 +140,19 @@ class Subtitles:
         """Pick a service, enter and check it. Returns True if anything was saved."""
         saved = False
         while True:
+            os_user = control.setting('subs.os_user')
             rows = [
                 'SubDL API key   [%s]' % self._status('subs.subdl_key'),
                 'SubSource API key   [%s]' % self._status('subs.subsource_key'),
+                'OpenSubtitles.com   [%s]' % (os_user or '[COLOR FF8F9BA6]not set[/COLOR]'),
                 '[B]Done[/B]',
             ]
             pick = xbmcgui.Dialog().select('Subtitle accounts', rows)
-            if pick < 0 or pick == 2:
+            if pick < 0 or pick == 3:
                 break
+            if pick == 2:
+                saved = self._auth_opensubtitles() or saved
+                continue
             if pick == 0:
                 saved = self._auth_key('SubDL API key', 'subs.subdl_key', check_subdl,
                                        'https://subdl.com/panel/api') or saved
@@ -135,6 +161,46 @@ class Subtitles:
                                        'https://subsource.net/api-docs') or saved
         return saved
 
+
+    def _auth_opensubtitles(self):
+        cur = control.setting('subs.os_user')
+        if cur:
+            act = xbmcgui.Dialog().select('OpenSubtitles.com', ['Change the login', 'Remove'])
+            if act < 0:
+                return False
+            if act == 1:
+                from acctmgr.modules.sync import subtitles_sync
+                subtitles_sync.Auth().revoke_opensubtitles()
+                for k in ('subs.os_user', 'subs.os_pass', 'subs.os_key'):
+                    control.setSetting(k, '')
+                self._notify('OpenSubtitles.com removed')
+                return True
+        user = self._kb('OpenSubtitles.com username', cur)
+        if not user:
+            return False
+        password = self._kb('OpenSubtitles.com password', '')
+        if not password:
+            return False
+        key = control.setting('subs.os_key')
+        if xbmcgui.Dialog().yesno(ADDON_NAME, 'Do you have an API key of your own (opensubtitles.com > API consumers)?'
+                                  '\nNajd needs one to use OpenSubtitles; the other add-ons have a built-in key.', nolabel='No', yeslabel='Yes'):
+            key = self._key_entry('OpenSubtitles API key', key, 'https://www.opensubtitles.com/consumers') or ''
+        else:
+            key = ''
+        progress = xbmcgui.DialogProgress()
+        progress.create(ADDON_NAME, 'Checking the OpenSubtitles.com login ...')
+        try:
+            ok, msg = check_opensubtitles(user, password, key)
+        finally:
+            progress.close()
+        if not ok:
+            xbmcgui.Dialog().ok(ADDON_NAME, 'OpenSubtitles.com: %s' % msg)
+            return False
+        control.setSetting('subs.os_user', user)
+        control.setSetting('subs.os_pass', password)
+        control.setSetting('subs.os_key', key)
+        self._notify('OpenSubtitles.com: %s' % msg)
+        return True
 
     def _auth_key(self, label, setting_id, checker, help_url):
         key = self._key_entry(label, control.setting(setting_id), help_url)

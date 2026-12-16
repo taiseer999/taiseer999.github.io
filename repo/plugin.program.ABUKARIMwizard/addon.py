@@ -13,10 +13,12 @@ def _account_manager(params):
     argv it has always read ('action=X', 'query=Y', ...)."""
     import runpy
     from urllib.parse import parse_qsl
-    sys.argv = [os.path.join(_ROOT, 'am.py')] + ['%s=%s' % (k, v) for k, v in parse_qsl(params)
-                                                 if '=' not in v]
+    # argv[0] stays the plugin:// URL: xbmcaddon.Addon() with no id finds the
+    # add-on from it (4.3.5 set it to am.py's path -> "No valid addon id",
+    # kodi.log 2026-12-16 18:00:31).
+    sys.argv = [sys.argv[0]] + ['%s=%s' % (k, v) for k, v in parse_qsl(params) if '=' not in v]
     try:
-        runpy.run_path(sys.argv[0], run_name='__main__')
+        runpy.run_path(os.path.join(_ROOT, 'am.py'), run_name='__main__')
     except SystemExit:
         pass
 

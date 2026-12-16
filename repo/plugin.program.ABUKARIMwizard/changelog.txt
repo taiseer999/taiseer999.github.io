@@ -1,3 +1,31 @@
+v4.3.7
+- Accounts > Subtitles: OpenSubtitles.com is back. Username + password (+ an
+  API key of your own, optional), checked with OpenSubtitles' /login, then
+  pushed to: OpenSubtitles.com (OSuser / OSpass / APIKey only when your own),
+  a4kSubtitles (opensubtitles.username / .password, enabled), Najd
+  (os_user / os_pass / os_key, use_opensubtitles). Najd uses OpenSubtitles
+  only with your own key - the viewer says so when none is set. Remove /
+  Revoke clears only what still holds the wizard's login; OpenSubtitles.com
+  gets its built-in key back. AM 1.2.1h's "drop the OpenSubtitles login"
+  clean-up is gone (it would have erased the new login at every sync).
+- Accounts > Dex Hub - linked accounts: most likely the 4.3.5 "No valid
+  addon id" error every viewer hit (fixed in 4.3.6) - it opens in tests.
+  The page now uses Dex Hub's icon, the Arabic state words, and a failed
+  status read shows as a line instead of stopping the page.
+
+v4.3.6
+- kodi.log 2026-12-16 18:00:31 / 18:00:39: Subtitles and AIOStreams viewers
+  (every ?action= run) failed - RuntimeError "No valid addon id could be
+  obtained" in acctvwr/common/config.py (xbmcaddon.Addon() with no id).
+  addon.py replaced sys.argv[0] (the plugin:// URL Kodi reads the add-on
+  from) with am.py's path. It now keeps argv[0] and runs am.py by path.
+  acctvwr config and trakt_sync name the wizard's id outright as well.
+- TMDb Helper "Invalid setting type" tracebacks (update_sync_actions) at
+  every boot, right after "AM Lite [TMDb MDBList]": the startup sync wrote
+  the MDBList provider key and the six sync_provider_* settings every time,
+  each write making TMDb Helper re-read its sync settings. They are written
+  only when they differ now (tmdbh_mdblist.set_key, tmdbh_choice.configure).
+
 v4.3.5
 - Usenet import from AB Tools (auth/usenet.py import_abtools): AB Tools'
   usenet.json (Search All: Usenet) -> the wizard's Usenet section. Once by

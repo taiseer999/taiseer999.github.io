@@ -84,7 +84,10 @@ def set_key(key):
     if not enabled():
         raise RuntimeError('MDBList provider not installed/enabled')
     addon = xbmcaddon.Addon(PROVIDER)
-    addon.setSettingString('apikey', key)
+    # 4.3.6: write only a changed key - every write makes TMDb Helper re-read
+    # its sync settings (kodi.log 2026-12-16: "Invalid setting type" at boot)
+    if addon.getSettingString('apikey') != key:
+        addon.setSettingString('apikey', key)
     if addon.getSettingString('apikey') != key:
         raise RuntimeError('MDBList provider API key verification failed')
 

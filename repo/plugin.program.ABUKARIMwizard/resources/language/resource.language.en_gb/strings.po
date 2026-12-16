@@ -1383,6 +1383,10 @@ msgctxt "#30448"
 msgid "Set"
 msgstr ""
 
+msgctxt "#30449"
+msgid "Not in the wizard"
+msgstr ""
+
 msgctxt "#30994"
 msgid "Download failed - the build file is incomplete or is not a valid zip.[CR]Nothing was changed on this box. Check your connection and try again."
 msgstr ""

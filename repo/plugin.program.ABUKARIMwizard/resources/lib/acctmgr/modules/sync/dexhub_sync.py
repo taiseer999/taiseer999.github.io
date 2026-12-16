@@ -389,6 +389,14 @@ def usenet_status(provider, indexers):
 
 # ------------------------------------------------------------------ overview (viewer)
 def status_lines():
+    try:
+        return _status_lines()
+    except Exception as e:
+        log_utils.error('Dex Hub status failed: %s' % e)
+        return ['[B]Dex Hub[/B]', 'Status:  [COLOR FFE05252]could not be read (%s)[/COLOR]' % e]
+
+
+def _status_lines():
     if not installed():
         return ['Dex Hub:  [COLOR FF8F9BA6]not installed[/COLOR]']
     G, R, N = '[COLOR FF3FD17A]%s[/COLOR]', '[COLOR FFE05252]%s[/COLOR]', '[COLOR FF8F9BA6]%s[/COLOR]'

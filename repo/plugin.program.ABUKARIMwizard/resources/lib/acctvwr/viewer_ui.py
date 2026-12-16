@@ -102,6 +102,10 @@ def _status_word(state, text):
         return S(30447) or text
     if t == 'set':
         return S(30448) or text
+    if t == 'added':
+        return S(30405) or text
+    if t == 'not in the wizard':
+        return S(30449) or text
     return text
 
 
@@ -309,5 +313,5 @@ def show(mode):
 
 def show_lines(title, icon_name, text_func):
     """An overview made of status_lines() text."""
-    icon = _icon(icon_name)
+    icon = icon_name if os.path.isabs(icon_name or '') else _icon(icon_name)
     _open(title, icon, lambda: _line_rows(text_func(), icon))
