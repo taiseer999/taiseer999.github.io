@@ -161,7 +161,7 @@ def function_monitor(func, query='0.0'):
 def refresh_debugReversed():
 	if window.getProperty('acctmgr.debug.reversed') != setting('debug.reversed'):
 		window.setProperty('acctmgr.debug.reversed', setting('debug.reversed'))
-		execute('RunScript(plugin.program.ABUKARIMwizard, action=tools_clearLogFile)')
+		execute('RunPlugin(plugin://plugin.program.ABUKARIMwizard/?action=tools_clearLogFile)')
 
 def autoupdate_on():
         xbmc.executeJSONRPC('{"jsonrpc":"2.0","method":"Settings.SetSettingValue","params":{"setting":"general.addonupdates","value":0},"id":1}')

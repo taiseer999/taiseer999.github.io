@@ -12,6 +12,9 @@ AI server keys are pushed to:
        Gemini
 5.  SubDL.com (service.subtitles.subdl-com)
        TMDb key
+6.  Dex Hub (plugin.video.dexhub)
+       Gemini, Groq, OpenRouter, OpenAI, DeepSeek, Grok, Claude, Mistral,
+       TMDb key  (which service each Dex Hub feature uses stays its choice)
 
 Only the keys are written - models, provider order and AI on/off switches
 stay as each add-on has them.

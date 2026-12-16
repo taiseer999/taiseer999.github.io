@@ -2,7 +2,7 @@
 built into AB Wizard (formerly the separate script.module.acctmgr "AM" and
 script.module.acctvwr "Account Viewer" add-ons).
 
-Every action is a RunScript() call into the wizard's own am.py, which
+Every action is a RunPlugin(...?action=...) call into the wizard's own am.py, which
 authorizes the service once (QR / device code) and then syncs the token to
 every supported add-on.  The menu reads the wizard's settings to show which
 services are already authorized.
@@ -50,6 +50,7 @@ SERVICES = [
                    tuple('ai.%s_key' % p for p in ('gemini', 'groq', 'cerebras', 'openrouter', 'openai',
                                                    'deepseek', 'grok', 'claude', 'mistral', 'tmdb', 'omdb')),
                                                                                False, 'AI'),
+    ('usenet',     'Usenet',      ('usenet.provider', 'usenet.indexers'),      False, 'Usenet'),
     ('trakt',      'Trakt',       ('trakt.username', 'trakt.token'),           True,  'Trakt'),
     ('simkl',      'Simkl',       ('simkl.username', 'simkl.token'),           True,  'Simkl'),
     ('mdblist',    'MDBList',     ('mdblist.username', 'mdblist.apikey'),      False, 'MDBList'),
@@ -82,11 +83,11 @@ def _am_icon(key):
 
 
 # Services shown only when the bundled Account Manager ships their module.
-_NEEDS_MODULE = {'simkl': 'simkl.py', 'aiostreams': 'aiostreams.py', 'subtitles': 'subtitles.py', 'ai': 'ai.py'}
+_NEEDS_MODULE = {'simkl': 'simkl.py', 'aiostreams': 'aiostreams.py', 'subtitles': 'subtitles.py', 'ai': 'ai.py', 'usenet': 'usenet.py'}
 # Account Viewer is built in: every service has its viewer.
 _AM_VIEWER = tuple(s[0] for s in SERVICES)
 # Services where "Authorize" stays offered after the first account (several accounts in one).
-_MULTI = ('subtitles', 'ai')
+_MULTI = ('subtitles', 'ai', 'usenet')
 
 
 def _am_supports(key):
@@ -98,7 +99,7 @@ def _am_supports(key):
 
 
 def _run(action):
-    return f'RunScript({AM_ID}, action={action})'
+    return f'RunPlugin(plugin://{AM_ID}/?action={action})'
 
 
 def _status(am, key):
@@ -111,6 +112,16 @@ def _status(am, key):
             except Exception:
                 pass
         return '%s (%d)' % (local_string(30405), n) if n else ''
+    if key == 'usenet':                                 # the news server's host
+        import json as _json
+        try:
+            prov = _json.loads(am.getSetting('usenet.provider') or '{}')
+            idxs = _json.loads(am.getSetting('usenet.indexers') or '[]')
+        except Exception:
+            prov, idxs = {}, []
+        if not (prov or idxs):
+            return ''
+        return '%s + %d' % (prov.get('host') or '-', len(idxs))
     for sid in _BY_KEY[key][2]:
         try:
             val = am.getSetting(sid)
@@ -158,6 +169,9 @@ def authorize_menu():
             desc = local_string(30408).format(label)                              # Not authorized
         add_dir(COLOR2(row), '', 27, icon, addon_fanart, COLOR2(desc), name2=key)
 
+    if _has('plugin.video.dexhub'):
+        add_dir(COLOR2(local_string(30434)), _run('dexhubViewer'), 25, DEBRID_ICON, addon_fanart,
+                COLOR2(local_string(30435)), isFolder=False)                      # Dex Hub - what it holds
     add_dir(COLOR2(local_string(30420)), _run('allRevoke'), 25, DEBRID_ICON, addon_fanart,
             COLOR2(local_string(30421)), isFolder=False)                          # Revoke all
     add_dir(COLOR2(local_string(30422)), '', 40, DEBRID_ICON, addon_fanart,
@@ -196,11 +210,11 @@ def authorize_submenu(name, icon=None):
                 COLOR2(local_string(30417)), isFolder=False)                       # Revoke
         if key in _MULTI:
             add_dir(COLOR2(local_string(30424).format(label)), _run(f'{key}Auth'), 25, icon, addon_fanart,
-                    COLOR2(local_string(30433 if key == 'ai' else 30409)), isFolder=False)  # Add / edit accounts
+                    COLOR2(local_string({'ai': 30433, 'usenet': 30436}.get(key, 30409))), isFolder=False)  # Add / edit accounts
     else:
         add_dir(COLOR4(f'[B]{label}[/B]   [{local_string(30407)}]'), '', '', icon, addon_fanart,
                 COLOR2(local_string(30408).format(label)), isFolder=False)
-        auth_desc = local_string(30425) if key == 'trakt' else local_string(30433 if key == 'ai' else 30409)
+        auth_desc = local_string(30425) if key == 'trakt' else local_string({'ai': 30433, 'usenet': 30436}.get(key, 30409))
         add_dir(COLOR2(local_string(30424).format(label)), _run(f'{key}Auth'), 25, icon, addon_fanart,
                 COLOR2(auth_desc), isFolder=False)                                # Authorize
 

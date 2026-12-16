@@ -14,6 +14,11 @@
   tmdb         tmdb_key           -                 -                   -              TMDBApiKey
   omdb         omdb_key           -                 -                   -              -
 
+Dex Hub: the AI keys go into its ai.json "services" (Gemini, Groq, OpenRouter,
+OpenAI, DeepSeek, Grok, Claude, Mistral - via dexhub_sync) and the TMDb key
+into its tmdb_api_key setting. Which service and model each Dex Hub feature
+uses stays Dex Hub's choice.
+
 Only the keys are written. Models, provider order and on/off switches stay as
 each add-on has them - except a4kSubtitles, whose provider is set to OpenAI
 (the only provider of its list the Account Manager holds) when the OpenAI key
@@ -26,6 +31,7 @@ import xbmcvfs
 
 from acctmgr.modules import log_utils
 from acctmgr.modules.auth import ai
+from acctmgr.modules.sync import dexhub_sync
 
 translatePath = xbmcvfs.translatePath
 exists = xbmcvfs.exists
@@ -42,6 +48,7 @@ SUPPORTED = (
     ('a4kSubtitles', A4K),
     ('TMDbHelper - Gemini', GEMINI),
     ('SubDL.com', SUBDL),
+    ('Dex Hub', dexhub_sync.DEX),
 )
 
 # add-on -> {AM key id: add-on setting id}
@@ -55,11 +62,15 @@ MAP = {
     A4K: {'openai': 'general.ai_api_key'},
     GEMINI: {'gemini': 'apikey'},
     SUBDL: {'tmdb': 'TMDBApiKey'},
+    dexhub_sync.DEX: {'tmdb': 'tmdb_api_key'},       # + ai.json (dexhub_sync)
 }
 
 # Shown on "Supported add-ons" / the viewer: which keys each add-on takes.
 def keys_for(addon_id):
-    return [ai.label(k) for k in MAP[addon_id]]
+    keys = list(MAP[addon_id])
+    if addon_id == dexhub_sync.DEX:
+        keys = list(dexhub_sync.AI) + keys
+    return [ai.label(k) for k in keys]
 
 
 def installed(addon_id):
@@ -91,6 +102,7 @@ class Auth:
                         xbmc.sleep(50)
             except Exception as e:
                 log_utils.error('%s AI keys sync failed: %s' % (name, e))
+        dexhub_sync.push_ai(m)
 
     def _clear(self, pids):
         m = ai.master()
@@ -104,6 +116,7 @@ class Auth:
                         addon.setSetting(sid, '')
             except Exception as e:
                 log_utils.error('%s AI keys revoke failed: %s' % (name, e))
+        dexhub_sync.revoke_ai(m, pids)
 
     def revoke_one(self, pid):
         self._clear((pid,))
@@ -124,6 +137,17 @@ class Auth:
                 lines.append('%s:  [COLOR FF8F9BA6]not installed[/COLOR]' % name)
                 continue
             wanted = _wanted(addon_id, m)
+            if addon_id == dexhub_sync.DEX:
+                st = dexhub_sync.ai_status(m)
+                if st is not None:
+                    try:
+                        bad = [k for k, v in wanted.items() if xbmcaddon.Addon(addon_id).getSetting(k) != v]
+                    except Exception:
+                        bad = list(wanted)
+                    n = sum(1 for k in dexhub_sync.AI if m.get(k)) + len(wanted)
+                    lines.append('%s:  %s' % (name, ('[COLOR FF3FD17A]synced (%d key%s)[/COLOR]' % (n, '' if n == 1 else 's'))
+                                              if st and not bad else '[COLOR FFE05252]not synced[/COLOR]'))
+                    continue
             if not wanted:
                 lines.append('%s:  [COLOR FF8F9BA6]no key for it yet[/COLOR]  (%s)'
                              % (name, ', '.join(keys_for(addon_id))))

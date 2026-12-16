@@ -319,6 +319,15 @@ def SyncManager():  # Auto-sync credentials with recently installed/supported ad
 				ai_sync.Auth().ai_auth()
 	except Exception:
 		log_utils.error("Startup AI Servers Startup Sync FAILED")
+
+	try:
+		if control.setting('sync.nzb.service')=='true':
+			from acctmgr.modules.sync import usenet_sync
+			from acctmgr.modules.auth import usenet
+			if usenet.authorized():
+				usenet_sync.Auth().usenet_auth()
+	except Exception:
+		log_utils.error("Startup Usenet Startup Sync FAILED")
 		
 def compute_file_hash(path): # Compute a simple hash of a file's contents to detect changes
 	if not os.path.exists(path):

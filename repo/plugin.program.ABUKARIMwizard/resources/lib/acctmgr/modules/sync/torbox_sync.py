@@ -222,3 +222,6 @@ class Auth:
                         addon.setSetting(k, v)
         except Exception as e:
             log_utils.error(f"ResolveURL TorBox Failed: {e}")
+        # ========================= Dex Hub =========================
+        from acctmgr.modules.sync import dexhub_sync
+        dexhub_sync.push_debrid('torbox')

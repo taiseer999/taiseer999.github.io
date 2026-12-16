@@ -1,3 +1,43 @@
+v4.3.3
+- Two identical AB Wizard icons in Kodi's Add-ons: the xbmc.python.script
+  entry added in 4.3.0 (for RunScript) is a second Kodi entry with the same
+  name - Kodi gives an add-on one name, so it cannot be renamed on its own.
+  The script entry is gone; the Account Manager runs through the plugin:
+  plugin://plugin.program.ABUKARIMwizard/?action=<action> (RunPlugin),
+  addon.py hands it to am.py with the argv am.py always read. Every
+  RunScript(plugin.program.ABUKARIMwizard, action=...) in settings.xml,
+  menus and the Account Manager now uses RunPlugin.
+- Accounts: Dex Hub (plugin.video.dexhub) in the sync (dexhub_sync.py),
+  writing only Dex Hub's own files:
+    Real-Debrid / AllDebrid / TorBox -> debrid.json (RD with its refresh
+      token and client, so Dex Hub renews it itself)
+    EasyNews                         -> easynews.json
+    AI keys                          -> ai.json services (Gemini, Groq,
+      OpenRouter, OpenAI, DeepSeek, Grok, Claude=anthropic, Mistral)
+    TMDb key                         -> tmdb_api_key
+    AIOStreams                       -> a Dex Hub source, through Dex Hub's
+      own headless route action=add_provider&manifest_url=...
+    AIOMetadata                      -> community_aio_url
+    Usenet                           -> usenet.json
+  Trakt and MDBList already reached Dex Hub. Premiumize is left out (Dex Hub
+  takes an API key, the Account Manager holds an OAuth token). Revoke removes
+  only what still holds the wizard's value. Accounts > "Dex Hub - linked
+  accounts" shows what Dex Hub holds.
+- Accounts > Usenet (new): one news server (NNTP login checked with
+  AUTHINFO) + Newznab indexers (key checked with t=caps), pushed to AB Tools'
+  usenet.json (Search All: Usenet / NZB server) and Dex Hub's usenet.json.
+  Servers and indexers added inside those add-ons by hand stay.
+
+v4.3.2
+- Accounts > View Authorized Add-ons (Account Viewer) "crashed": kodi.log
+  2026-12-16 17:11:15-18 - the viewer list opened in Programs over the
+  open settings page, the page then closed itself ("another window took
+  over"), Kodi re-initialised Programs on the wizard root and the page came
+  straight back. Every viewer / External Providers listing in am.py now
+  closes the settings page first (AB Tools engine close_pages), then opens
+  the list - the rule the engine already applies to its own ActivateWindow
+  entries. Back from the list returns to the settings page.
+
 v4.3.1
 - Accounts > AI Servers (new). One API key per provider - Gemini, Groq,
   Cerebras, OpenRouter, OpenAI, DeepSeek, Grok, Claude, Mistral - plus the

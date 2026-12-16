@@ -17,3 +17,4 @@
 17. ResolveURL
 18. Premiumizer
 19. Realizer
+20. Dex Hub (Real-Debrid, AllDebrid - Premiumize is linked inside Dex Hub with an API key)

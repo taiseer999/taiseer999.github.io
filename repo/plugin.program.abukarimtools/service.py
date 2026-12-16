@@ -1607,6 +1607,17 @@ def main():
         _log('Najd check failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 5.2.21: the old Account Manager / Account Viewer add-ons are built into
+    # AB Wizard 4.3.0+ - remove them once the wizard has moved the accounts
+    # and nothing else imports them. Background thread, delayed, waits out
+    # first-run and playback. Fenced.
+    try:
+        from resources.lib import am_retire
+        am_retire.start_boot(monitor)
+    except Exception:
+        _log('Old Account Manager removal failed to start (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # 4.7.22: Search All - when the episode it played ends by itself, Kodi's
     # replay of the launching TMDbHelper item searches the NEXT episode.
     try:

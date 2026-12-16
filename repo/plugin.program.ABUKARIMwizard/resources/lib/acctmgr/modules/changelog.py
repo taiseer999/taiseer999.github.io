@@ -169,3 +169,15 @@ def get_supported_ai():
 	windows = TextViewerXML('textviewer.xml', acctmgr_path, heading=heading, text=text)
 	windows.run()
 	del windows
+
+
+def get_supported_usenet():
+	acctmgr_path = addonPath()
+	changelogfile = joinPath(supported_path, 'supported_usenet.txt')
+	r = open(changelogfile, 'r', encoding='utf-8', errors='ignore')
+	text = r.read()
+	r.close()
+	heading = '[B]Account Manager - Supported Add-ons[/B]'
+	windows = TextViewerXML('textviewer.xml', acctmgr_path, heading=heading, text=text)
+	windows.run()
+	del windows

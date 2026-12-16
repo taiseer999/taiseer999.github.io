@@ -192,7 +192,9 @@ class WizardModel(object):
             out.append(e('svc_' + key, label, au._am_icon(key), self._svc_desc(key, label),
                          (lambda page, k=key: _account_actions(k)),
                          value=(lambda k=key: _account_state(k))))
-        out.append(e('revoke_all', S(30420), self.icon('accounts'), S(30421), 'RunScript(%s, action=allRevoke)' % au.AM_ID))
+        if au._has('plugin.video.dexhub'):
+            out.append(e('dexhub', S(30434), self.icon('accounts'), S(30435), au._run('dexhubViewer')))
+        out.append(e('revoke_all', S(30420), self.icon('accounts'), S(30421), au._run('allRevoke')))
         out.append(e('am_settings', S(30422), self.icon('advanced'), S(30423), run(40)))
         return out
 

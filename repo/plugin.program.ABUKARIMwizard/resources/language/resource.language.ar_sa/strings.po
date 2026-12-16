@@ -1365,6 +1365,18 @@ msgctxt "#30433"
 msgid "Enter each API key once (from your phone or the remote). It is checked, then pushed to AI Search, Najd, a4kSubtitles, TMDbHelper Gemini and SubDL."
 msgstr "أدخل كل مفتاح API مرة واحدة (من هاتفك أو بجهاز التحكم)، فيُتحقَّق منه ثم يُرسَل إلى AI Search ونجد وa4kSubtitles وTMDbHelper Gemini وSubDL."
 
+msgctxt "#30434"
+msgid "Dex Hub - linked accounts"
+msgstr "Dex Hub - الحسابات المرتبطة"
+
+msgctxt "#30435"
+msgid "What Dex Hub holds from the wizard: Real-Debrid, AllDebrid, TorBox, EasyNews, AI keys, AIOStreams, AIOMetadata, Usenet."
+msgstr "ما يحمله Dex Hub من المعالج: Real-Debrid وAllDebrid وTorBox وEasyNews ومفاتيح الذكاء الاصطناعي وAIOStreams وAIOMetadata وUsenet."
+
+msgctxt "#30436"
+msgid "Set your news server and Newznab indexers once - checked, then pushed to AB Tools (Search All) and Dex Hub."
+msgstr "اضبط خادم الأخبار ومفهرسات Newznab مرة واحدة، فيُتحقَّق منها ثم تُرسَل إلى أدوات أبو كريم (البحث الشامل) وDex Hub."
+
 msgctxt "#30994"
 msgid "Download failed - the build file is incomplete or is not a valid zip.[CR]Nothing was changed on this box. Check your connection and try again."
 msgstr "فشل التنزيل؛ ملف البيلد غير مكتمل أو ليس ملف zip صالحًا.[CR]لم يُغيَّر أي شيء على هذا الجهاز. تحقّق من اتصالك ثم أعد المحاولة."
@@ -2199,3 +2211,7 @@ msgstr "[COLOR FFF5C518]-- الترجمات --[/COLOR]"
 msgctxt "#40212"
 msgid "[COLOR FF8B5CF6]-- AI Servers --[/COLOR]"
 msgstr "[COLOR FF8B5CF6]-- خوادم الذكاء الاصطناعي --[/COLOR]"
+
+msgctxt "#40213"
+msgid "[COLOR FF4FC3F7]-- Usenet --[/COLOR]"
+msgstr "[COLOR FF4FC3F7]-- Usenet --[/COLOR]"

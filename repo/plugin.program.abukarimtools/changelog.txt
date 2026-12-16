@@ -1,3 +1,13 @@
+v5.2.21  (2026-12-16)
+- New am_retire.py: removes script.module.acctmgr and script.module.acctvwr
+  (add-on folders, addon_data, cached zips in addons/packages, then
+  UpdateLocalAddons) - only when AB Wizard 4.3.0+ is installed and its
+  am.migrated setting is true (the accounts were moved into the wizard), and
+  no other installed add-on still imports either of them. Boot thread, 60 s
+  delay, waits out first-run setup and playback; nothing to do once both are
+  gone.
+- Build Cleanup: script.module.acctmgr is no longer protected.
+
 v5.2.20  (2026-12-16)
 - Account Manager moved into AB Wizard 4.3.0 (script.module.acctmgr retired).
   Search All's EasyNews login copy (ab_search._en_login) and the Disc Menu's

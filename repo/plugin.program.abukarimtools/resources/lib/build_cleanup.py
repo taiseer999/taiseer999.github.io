@@ -64,7 +64,6 @@ SELF_ID = 'plugin.program.abukarimtools'
 KEEP = {
     SELF_ID,
     'plugin.program.ABUKARIMwizard',
-    'script.module.acctmgr',
     'script.module.abscrapers',
 }
 

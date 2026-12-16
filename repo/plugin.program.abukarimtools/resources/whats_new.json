@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.21",
+   "en": [
+    "The old Account Manager and Account Viewer add-ons are removed by themselves once AB Wizard has moved your accounts into it - nothing to do."
+   ],
+   "ar": [
+    "تُزال إضافتا مدير الحسابات وعارض الحسابات القديمتان تلقائيًا بعد أن ينقل معالج أبو كريم حساباتك إليه، دون أي إجراء منك."
+   ]
+  },
+  {
    "v": "5.2.20",
    "from": "5.2.19",
    "en": [

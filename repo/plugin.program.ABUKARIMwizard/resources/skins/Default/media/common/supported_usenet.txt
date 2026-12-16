@@ -1,0 +1,9 @@
+
+Usenet (one news server + Newznab indexers) is pushed to:
+
+1.  AB Tools (Search All: Usenet)  - news server + indexers (usenet.json)
+2.  Dex Hub                         - news server + indexers (usenet.json)
+
+The news server login is checked on the server (NNTP AUTHINFO) and each
+indexer key on its Newznab API (t=caps) before it is saved.
+Servers and indexers you added inside those add-ons yourself stay.

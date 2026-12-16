@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """AB Wizard - built-in Account Manager (formerly script.module.acctmgr).
 
-Entry point for RunScript(plugin.program.ABUKARIMwizard, action=...).
+Run by addon.py for plugin://plugin.program.ABUKARIMwizard/?action=... (RunPlugin) -
+the wizard has one Kodi entry only (4.3.3: no separate script entry, which
+showed a second, identical icon in Add-ons).
 """
 import os as _os
 import sys as _sys
@@ -90,6 +92,31 @@ def isinstalled(addonid):
 	else:
 		return False
     
+def _close_settings_page():
+	"""4.3.2: the wizard's settings page (AB Tools' settings engine, a modal
+	window over Programs) must be gone BEFORE a viewer listing opens. Opened
+	on top of it, Kodi showed the listing, the page then closed itself as
+	"another window took over" and Kodi re-initialised Programs on the wizard
+	root - straight back to the page (kodi.log 2026-12-16 17:11:15-18, the
+	viewer looked like it crashed). Same rule the engine applies to its own
+	ActivateWindow entries."""
+	try:
+		import importlib.util
+		path = translatePath('special://home/addons/plugin.program.abukarimtools/resources/lib/settings_engine.py')
+		if not os.path.isfile(path):
+			return
+		spec = importlib.util.spec_from_file_location('abk_settings_engine', path)
+		eng = importlib.util.module_from_spec(spec)
+		spec.loader.exec_module(eng)
+		if hasattr(eng, 'close_pages'):
+			eng.close_pages()
+	except Exception as e:
+		log_utils.error(f"settings page close failed: {e}")
+
+def _open_listing(builtin):
+	_close_settings_page()
+	execute(builtin)
+
 control.set_active_monitor()
 
 params = {}
@@ -249,7 +276,7 @@ elif action == 'traktRevoke':                                                   
 elif action == 'traktViewer':                                                                           # View authorizations
         control.closeAll()                                                                              # Required to close info dialog when opening AM Lite from programs menu
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=trakt",return)')            # Activate view authorizations window
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=trakt",return)')            # Activate view authorizations window
 
 #MDBLIST
 elif action == 'mdblistAuth':                                                                           
@@ -354,7 +381,7 @@ elif action == 'mdblistRevoke':
 elif action == 'mdblistViewer':
         control.closeAll()
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=mdblist",return)')
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=mdblist",return)')
     
 #REAL-DEBRID
 elif action == 'realdebridAcct':                                                                        # View account info
@@ -394,6 +421,8 @@ elif action == 'realdebridRevoke':                                              
         xbmc.sleep(300)
         yes = dialog.yesno('AB Wizard', 'Are you sure?', 'No', 'Yes')
         if yes:
+                from acctmgr.modules.sync import dexhub_sync
+                dexhub_sync.revoke_debrid('realdebrid')                                  # Dex Hub (debrid.json / easynews.json)
                 if exists(var.chk_fenlt):                                                               # Do nothing if Fen Light is NOT installed and authorized
                         chk_auth_fenlt = chk_auth_db.chk_auth(var.fenlt_settings_db, "rd.token")
                         if chk_auth_fenlt not in ('empty_setting', '', None):         
@@ -425,7 +454,7 @@ elif action == 'realdebridRevoke':                                              
 elif action == 'realdebridViewer':                                                                      # View authorizations
         control.closeAll()
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=realdebrid",return)')       # Activate view authorizations window
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=realdebrid",return)')       # Activate view authorizations window
 
 #PREMIUMIZE
 elif action == 'premiumizeAcct':
@@ -497,7 +526,7 @@ elif action == 'premiumizeRevoke':
 elif action == 'premiumizeViewer':
         control.closeAll()
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=premiumize",return)')
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=premiumize",return)')
 
 #ALL-DEBRID
 elif action == 'alldebridAcct':
@@ -538,6 +567,8 @@ elif action == 'alldebridRevoke':
         xbmc.sleep(300)
         yes = dialog.yesno('AB Wizard', 'Are you sure?', 'No', 'Yes')
         if yes:
+                from acctmgr.modules.sync import dexhub_sync
+                dexhub_sync.revoke_debrid('alldebrid')                                  # Dex Hub (debrid.json / easynews.json)
                 if exists(var.chk_fenlt):
                         chk_auth_fenlt = chk_auth_db.chk_auth(var.fenlt_settings_db, "ad.token")
                         if chk_auth_fenlt not in ('empty_setting', '', None):
@@ -569,7 +600,7 @@ elif action == 'alldebridRevoke':
 elif action == 'alldebridViewer':
         control.closeAll()
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=alldebrid",return)')
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=alldebrid",return)')
 
 #EASY DEBRID
 elif action == 'easydebridAuth':
@@ -628,7 +659,7 @@ elif action == 'easydebridRevoke':
 elif action == 'easydebridViewer':
         control.closeAll()
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=easydebrid",return)')
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=easydebrid",return)')
         
 #TORBOX
 elif action == 'torboxAcct':										# View account info
@@ -669,6 +700,8 @@ elif action == 'torboxRevoke':
         xbmc.sleep(300)
         yes = dialog.yesno('AB Wizard', 'Are you sure?', 'No', 'Yes')
         if yes:
+                from acctmgr.modules.sync import dexhub_sync
+                dexhub_sync.revoke_debrid('torbox')                                  # Dex Hub (debrid.json / easynews.json)
                 if exists(var.chk_fenlt):
                         chk_auth_fenlt = chk_auth_db.chk_auth(var.fenlt_settings_db, "tb.token")
                         if chk_auth_fenlt not in ('empty_setting', '', None):
@@ -700,7 +733,7 @@ elif action == 'torboxRevoke':
 elif action == 'torboxViewer':
         control.closeAll()
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=torbox",return)')
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=torbox",return)')
                 
 #OFFCLOUD
 elif action == 'offcloudAuth':
@@ -759,7 +792,7 @@ elif action == 'offcloudRevoke':
 elif action == 'offcloudViewer':
         control.closeAll()
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=offcloud",return)')
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=offcloud",return)')
 
 #EASYNEWS
 elif action == 'easynewsAuth':
@@ -794,6 +827,8 @@ elif action == 'easynewsRevoke':
         xbmc.sleep(300)
         yes = dialog.yesno('AB Wizard', 'Are you sure?', 'No', 'Yes')
         if yes:
+                from acctmgr.modules.sync import dexhub_sync
+                dexhub_sync.revoke_easynews()                                  # Dex Hub (debrid.json / easynews.json)
                 if exists(var.chk_fenlt):
                         easynews_db.revoke(var.fenlt_settings_db)                                                           
                         xbmc.sleep(200)
@@ -819,7 +854,7 @@ elif action == 'easynewsRevoke':
 elif action == 'easynewsViewer':
         control.closeAll()
         xbmc.sleep(300)
-        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=easynews",return)')
+        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=easynews",return)')
              
 #SUBTITLE ACCOUNTS
 elif action == 'subtitlesAuth':
@@ -918,7 +953,7 @@ elif action == 'aiostreamsViewer':
         control.closeAll()
         xbmc.sleep(300)
         if True:                                    # Account Viewer is built into AB Wizard
-            execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=aiostreams",return)')
+            _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=aiostreams",return)')
             raise SystemExit
         from acctmgr.modules.sync import aiostreams_sync
         from acctmgr.windows.textviewer import TextViewerXML
@@ -940,6 +975,59 @@ elif action == 'aiostreamsMeta':
                         aiostreams_sync.Auth().aiostreams_auth()
                 control.notification('AIOStreams', 'Sync Complete!', icon=aio_icon)
         xbmc.executebuiltin('Container.Refresh')
+
+#USENET (news server + Newznab indexers)
+elif action == 'usenetAuth':
+        from acctmgr.modules.auth import usenet
+        if usenet.Usenet().auth():
+                control.notification('Usenet', 'Sync in progress, please wait!', icon=usenet.nzb_icon)
+                from acctmgr.modules.sync import usenet_sync
+                usenet_sync.Auth().usenet_auth()
+                control.setSetting('sync.nzb.service', 'true' if usenet.authorized() else 'false')
+                control.notification('Usenet', 'Sync Complete!', icon=usenet.nzb_icon)
+        xbmc.executebuiltin('Container.Refresh')
+
+elif action == 'usenetReSync':
+        from acctmgr.modules.auth import usenet
+        from acctmgr.modules.sync import usenet_sync
+        control.function_monitor(usenet_sync.Auth().usenet_auth)
+        control.notification('Usenet', 'Sync Complete!', icon=usenet.nzb_icon)
+
+elif action == 'usenetRevoke':
+        control.closeAll()
+        xbmc.sleep(300)
+        if dialog.yesno('AB Wizard', 'Remove the Usenet login from the wizard, AB Tools and Dex Hub?', 'No', 'Yes'):
+                from acctmgr.modules.sync import usenet_sync
+                from acctmgr.modules.auth import usenet
+                usenet_sync.Auth().usenet_revoke()
+                usenet.Usenet().revoke_am()
+                control.setSetting('sync.nzb.service', 'false')
+                dialog.notification('Usenet', 'All Add-ons Revoked!', usenet.nzb_icon, 3000)
+        xbmc.executebuiltin('Container.Refresh')
+
+elif action == 'usenetViewer':
+        control.closeAll()
+        xbmc.sleep(300)
+        from acctmgr.modules.sync import usenet_sync
+        from acctmgr.windows.textviewer import TextViewerXML
+        windows = TextViewerXML('textviewer.xml', control.addonPath(), heading='[B]Usenet - Authorizations[/B]',
+                                text=usenet_sync.Auth().status_lines())
+        windows.run()
+        del windows
+
+elif action == 'dexhubViewer':
+        control.closeAll()
+        xbmc.sleep(300)
+        from acctmgr.modules.sync import dexhub_sync
+        from acctmgr.windows.textviewer import TextViewerXML
+        windows = TextViewerXML('textviewer.xml', control.addonPath(), heading='[B]Dex Hub - Authorizations[/B]',
+                                text='\n'.join(dexhub_sync.status_lines()))
+        windows.run()
+        del windows
+
+elif action == 'ShowSupported_Usenet':
+	from acctmgr.modules import changelog
+	changelog.get_supported_usenet()
 
 #AI SERVERS (API keys)
 elif action == 'aiAuth':
@@ -1001,7 +1089,7 @@ elif action == 'allRevoke':
                 'easynews.password',
                 'aiostreams.uuid',
                 'subs.subdl_key', 'subs.subsource_key',
-                'aiostreams.meta',
+                'aiostreams.meta', 'usenet.provider', 'usenet.indexers',
         ) + tuple('ai.%s_key' % p for p in ('gemini', 'groq', 'cerebras', 'openrouter', 'openai',
                                               'deepseek', 'grok', 'claude', 'mistral', 'tmdb', 'omdb'))
 
@@ -1093,6 +1181,24 @@ elif action == 'allRevoke':
                 if exists(chk):
                         revoke_all_for_addon(settings_db, addon_name)
                         xbmc.sleep(200)
+
+        try:
+                from acctmgr.modules.sync import dexhub_sync
+                for _svc in dexhub_sync.DEBRID:
+                        dexhub_sync.revoke_debrid(_svc)
+                dexhub_sync.revoke_easynews()
+        except Exception as e:
+                log_utils.error(f"Dex Hub revoke all failed: {e}")
+
+        try:
+                from acctmgr.modules.sync import usenet_sync
+                from acctmgr.modules.auth import usenet
+                if usenet.authorized():
+                        usenet_sync.Auth().usenet_revoke()
+                        usenet.Usenet().revoke_am()
+                        control.setSetting('sync.nzb.service', 'false')
+        except Exception as e:
+                log_utils.error(f"Usenet revoke all failed: {e}")
 
         try:
                 from acctmgr.modules.sync import ai_sync
@@ -1200,7 +1306,7 @@ elif action == 'extInstall':
                                         xbmc.sleep(300)
                                         control.closeAll()
                                         xbmc.sleep(300)
-                                        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+                                        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
                 else:
                         control.closeAll()
                         xbmc.sleep(200)
@@ -1237,7 +1343,7 @@ elif action == 'extInstall':
                                         xbmc.sleep(300)
                                         control.closeAll()
                                         xbmc.sleep(300)
-                                        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+                                        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
                 else:
                         control.closeAll()
                         xbmc.sleep(200)
@@ -1274,7 +1380,7 @@ elif action == 'extInstall':
                                         xbmc.sleep(300)
                                         control.closeAll()
                                         xbmc.sleep(300)
-                                        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+                                        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
                 else:
                         control.closeAll()
                         xbmc.sleep(200)
@@ -1311,7 +1417,7 @@ elif action == 'extInstall':
                                         xbmc.sleep(300)
                                         control.closeAll()
                                         xbmc.sleep(300)
-                                        execute('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+                                        _open_listing('ActivateWindow(10001,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
                 else:
                         control.closeAll()
                         xbmc.sleep(200)
@@ -1400,7 +1506,7 @@ elif action == 'extViewer':
                 raise SystemExit
 	control.closeAll()
 	xbmc.sleep(300)
-	execute('ActivateWindow(Videos,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
+	_open_listing('ActivateWindow(Videos,"plugin://plugin.program.ABUKARIMwizard/?avmode=extscrapers",return)')
 
 #MAXQL
 elif action == 'setUHD':

@@ -336,3 +336,6 @@ class Auth:
         except Exception as e:
             log_utils.error(f"Realizer Real-Debrid Failed: {e}")
             
+        # ========================= Dex Hub =========================
+        from acctmgr.modules.sync import dexhub_sync
+        dexhub_sync.push_debrid('realdebrid')

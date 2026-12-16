@@ -6,6 +6,9 @@ Supported add-ons and where each keeps the server:
                                            (+ meta_url = optional AIOMetadata manifest)
   * POV        (plugin.video.pov)        - settings.xml  provider.aiostreams / aio.*
   * Red Light  (plugin.video.redlight)   - settings.db   provider.aiostreams / aiostreams.*
+  * Dex Hub    (plugin.video.dexhub)     - AIOStreams added as a source (Dex Hub's
+                                           add_provider route), AIOMetadata in its
+                                           community_aio_url (via dexhub_sync)
   * AB Scrapers (script.module.abscrapers) - settings.xml scraper login (aiostreams.*)
                                              + AIOStreams player login (aiostreams_instance / aio.*)
 """
@@ -21,6 +24,7 @@ from acctmgr.modules import var
 from acctmgr.modules import control
 from acctmgr.modules import log_utils
 from acctmgr.modules.auth.aiostreams import preset_name
+from acctmgr.modules.sync import dexhub_sync
 
 exists = xbmcvfs.exists
 translatePath = xbmcvfs.translatePath
@@ -140,6 +144,7 @@ def clear_meta(old_meta):
                 addon.setSetting('meta_url', '')
     except Exception as e:
         log_utils.error('AIOStreams add-on AIOMetadata clear failed: %s' % e)
+    dexhub_sync.revoke_setting('community_aio_url', old_meta)
 
 
 class Auth:
@@ -154,8 +159,11 @@ class Auth:
                     addon.setSetting('meta_url', m['meta'])
         except Exception as e:
             log_utils.error('AIOStreams add-on AIOMetadata sync failed: %s' % e)
+        dexhub_sync.push_setting('community_aio_url', m['meta'])
         if not (m['url'] and m['uuid'] and m['password']):
             return
+        # Dex Hub: AIOStreams as one of its sources
+        dexhub_sync.push_aiostreams(m['manifest'])
         name = preset_name(m['url'])
 
         # ========================= AIOStreams (Kodi client) =========================
@@ -233,6 +241,13 @@ class Auth:
             log_utils.error('AB Scrapers AIOStreams sync failed: %s' % e)
 
     def aiostreams_revoke(self):
+        # Dex Hub (its own dialog asks before the source goes)
+        try:
+            m = master()
+            dexhub_sync.revoke_setting('community_aio_url', m['meta'])
+            dexhub_sync.revoke_aiostreams(m['manifest'])
+        except Exception as e:
+            log_utils.error('Dex Hub AIOStreams revoke failed: %s' % e)
         # AIOStreams client
         try:
             if exists(chk_aio):
@@ -312,4 +327,15 @@ class Auth:
                 ok = False
             lines.append('%s:  %s' % (label, '[COLOR FF3FD17A]authorized[/COLOR]' if ok
                                       else '[COLOR FFE05252]not synced[/COLOR]'))
+        if dexhub_sync.installed():
+            ok = (not m['manifest'] or bool(dexhub_sync.aio_provider(m['manifest'])))
+            if m['meta']:
+                try:
+                    ok = ok and xbmcaddon.Addon(dexhub_sync.DEX).getSetting('community_aio_url') == m['meta']
+                except Exception:
+                    ok = False
+            lines.append('Dex Hub:  %s' % ('[COLOR FF3FD17A]authorized[/COLOR]' if ok
+                                           else '[COLOR FFE05252]not synced[/COLOR]'))
+        else:
+            lines.append('Dex Hub:  [COLOR FF8F9BA6]not installed[/COLOR]')
         return '\n'.join(lines)
