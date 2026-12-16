@@ -1,3 +1,44 @@
+v4.3.1
+- Accounts > AI Servers (new). One API key per provider - Gemini, Groq,
+  Cerebras, OpenRouter, OpenAI, DeepSeek, Grok, Claude, Mistral - plus the
+  TMDb and OMDb keys AI Search needs. Each key is entered once (phone or
+  remote), checked live on its server, then pushed to:
+    AI Search (plugin.video.aisearch)    Gemini Groq Cerebras OpenRouter
+                                         OpenAI DeepSeek Grok TMDb OMDb
+    Najd Smart Subtitles                 Gemini Groq OpenRouter OpenAI
+                                         DeepSeek Grok Claude Mistral
+    a4kSubtitles                         OpenAI (provider set to OpenAI)
+    TMDbHelper - Gemini                  Gemini
+    SubDL.com                            TMDb
+  Only keys are written; models, provider order and AI on/off switches stay
+  as each add-on has them. Revoke clears a key only where it still holds the
+  wizard's value. Startup sync switch: Accounts - Sync > AI Servers.
+- AIOStreams: optional AIOMetadata manifest URL (asked after authorizing,
+  or AIOStreams > AIOMetadata) -> AIOStreams add-on meta_url.
+- Revoke All covers the AI keys and AIOMetadata.
+
+v4.3.0
+- Account Manager (script.module.acctmgr 1.2.1h) and Account Viewer
+  (script.module.acctvwr 1.1.6b) merged into AB Wizard - both add-ons are
+  retired; the wizard needs nothing else for accounts.
+  * Code: resources/lib/acctmgr and resources/lib/acctvwr; RunScript entry
+    am.py (RunScript(plugin.program.ABUKARIMwizard, action=...)); the viewer
+    runs through the wizard plugin with ?avmode=... .
+  * Settings: AM's tabs are now the "Accounts" tabs of the wizard settings;
+    AM strings, dialogs (QR / Trakt select / MDBList / TMDb Helper players),
+    icons, players and xmls ship inside the wizard.
+  * Service: the AM service (Trakt refresh, startup sync, Trakt monitor)
+    runs in a thread of the wizard service. AM's own update check against
+    the Zaxxon repo removed.
+  * Migration on first start: every saved AM setting (tokens, usernames,
+    sync switches) and the other files in addon_data/script.module.acctmgr
+    (trakt_sync_list.json ...) are copied into the wizard, once. The old
+    add-ons are then disabled when nothing else installed imports them.
+  * Accounts live in the wizard's own data, which build installs and Fresh
+    Start never wipe - the Account Manager entry in Save Data is gone.
+  * Requires script.module.requests and script.module.qrcode.
+  * Licence now GPL-3.0-or-later (AM and Viewer are GPL-3).
+
 v4.2.13
 - Restore Build: no error when there is no backup yet. kodi.log 2026-12-03
   14:47:48 (NVIDIA Shield): restore_menu() listed .kodi/backups before the

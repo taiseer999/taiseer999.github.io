@@ -459,14 +459,14 @@ class Session(object):
 
 # ───────────────────────── EasyNews ─────────────────────────
 # plugin.video.easynewsx keeps its login in general.username / .password;
-# Account Manager (script.module.acctmgr, easynews_sync "Easynews Video")
+# Account Manager (built into AB Wizard 4.3.0+, before that script.module.acctmgr; easynews_sync "Easynews Video")
 # writes it there. The search is members.easynews.com's solr search with the
 # parameters Fen Light's EasyNews scraper uses (relevance order, video files
 # only, spam filter); every row carries the members /dl/ link that the
 # add-on's /play route resolves.
 
 _EN_ID = 'plugin.video.easynewsx'
-_EN_AM = 'script.module.acctmgr'
+_EN_AM = ('plugin.program.ABUKARIMwizard', 'script.module.acctmgr')   # AB Wizard 4.3.0+ first, retired AM as fallback
 _EN_SEARCH = 'https://members.easynews.com/2.0/search/solr-search/advanced'
 _EN_EXT = ('mkv', 'mp4', 'avi', 'm4v', 'ts', 'm2ts', 'mts', 'mov', 'wmv', 'webm', 'mpg', 'mpeg', 'divx', 'xvid', 'flv',
            'vob', 'iso')
@@ -496,12 +496,16 @@ def _en_login():
         return '', ''
     if user and pwd:
         return user, pwd
-    try:
-        am = _en_addon(_EN_AM)
-        am_user = (am.getSetting('easynews.username') or '').strip()
-        am_pwd = am.getSetting('easynews.password') or ''
-    except Exception:
-        am_user = am_pwd = ''
+    am_user = am_pwd = ''
+    for am_id in _EN_AM:
+        try:
+            am = _en_addon(am_id)
+            am_user = (am.getSetting('easynews.username') or '').strip()
+            am_pwd = am.getSetting('easynews.password') or ''
+        except Exception:
+            am_user = am_pwd = ''
+        if am_user and am_pwd:
+            break
     if am_user and am_pwd:
         try:
             addon.setSetting('general.username', am_user)

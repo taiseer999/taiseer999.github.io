@@ -589,30 +589,34 @@ updated YouTube addon URL
     <description lang="tr_TR">The Movie Database (TMDb), topluluk tarafından oluşturulmuş bir film ve TV veritabanıdır. Her bir veri parçası, 2008 yılına dayanan muhteşem topluluğumuz tarafından eklenmiştir. TMDb'nin güçlü uluslararası odağı ve veri genişliği büyük ölçüde benzersizdir ve inanılmaz derecede gurur duyduğumuz bir şeydir. Basitçe söylemek gerekirse, topluluk içinde yaşıyor ve nefes alıyoruz ve bizi farklı kılan da tam olarak bu.</description>
     <description lang="zh_CN">TMDb 是一个由网络社区创建的影视数据库。每一条数据都是由我们令人惊叹的社区添加的，可以追溯到2008年。TMDb 强大的国际关注度和数据广度在很大程度上是无与伦比的，我们对此感到无比自豪。简单地说，我们生活在社区中，呼吸着社区的气息，这正是我们与众不同的原因。</description>
   </extension>
-</addon><addon id="plugin.program.ABUKARIMwizard" name="AB Wizard" version="4.2.13" provider-name="Slam, Sarge, Funsterbe, BYB، ABUKARIM">
+</addon><addon id="plugin.program.ABUKARIMwizard" name="AB Wizard" version="4.3.1" provider-name="Slam, Sarge, Funsterbe, BYB, Zaxxon709، ABUKARIM">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0.1" />
 		<import addon="plugin.program.abukarimtools" version="4.8.40" />
+		<import addon="script.module.requests" version="2.19.1" />
+		<import addon="script.module.qrcode" />
 	</requires>
 	<extension point="xbmc.python.pluginsource" library="addon.py">
 		<provides>executable</provides>
 	</extension>
+	
+	<extension point="xbmc.python.script" library="am.py" />
 	<extension point="xbmc.service" library="service.py" start="login" />
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">AB Wizard - install, update and maintain ABUKARIM Kodi builds</summary>
 		<summary lang="ar_SA">معالج أبو كريم - تثبيت بيلدات أبو كريم لكودي وتحديثها وصيانتها</summary>
-		<description lang="en_GB">ABUKARIM Wizard is the official installer and maintenance tool for ABUKARIM Kodi builds, with full English and Arabic support.[CR][CR][B]Builds[/B][CR]- Fresh install or update a build without wiping (No-Wipe), plus Patch GUI to refresh skin and GUI files in place.[CR]- Mandatory ABUKARIM TOOLS backup before any build install - no backup, no install.[CR]- Update notification when a new build version is released.[CR][CR][B]Accounts - Account Authorization[/B][CR]- Powered by Account Manager: Real-Debrid, Premiumize, AllDebrid, TorBox, Easy Debrid, OffCloud, Easynews, AIOStreams server, subtitle API keys (SubDL, SubSource), Trakt, Simkl and MDBList - authorize, view status, re-sync and revoke.[CR]- Keep your Trakt, debrid, EasyNewsX, AIOStreams, AB Scrapers and subtitle add-on data across build installs.[CR][CR][B]Maintenance[/B][CR]- Cleaning tools: cache, packages, thumbnails, crash logs, databases, Fresh Start and scheduled auto-clean.[CR]- Addon tools: remove, enable/disable, force-refresh repos, force-update addons, whitelist.[CR]- Logging, speed test, network and system info, backup/restore and advanced settings presets by RAM size.[CR][CR][B]Arabic ready[/B][CR]Installs an Arabic-capable fallback font so menus and dialogs display correctly in any skin.[CR][CR]Based on Simple Wizard by Slam, Sarge, Funsterbe and BYB. Requires ABUKARIM TOOLS (installed automatically). Support: buymeacoffee.com/taiseer999</description>
-		<description lang="ar_SA">معالج أبو كريم هو أداة التثبيت والصيانة الرسمية لبيلدات أبو كريم لكودي، ويدعم اللغتين العربية والإنجليزية دعمًا كاملًا.[CR][CR][B]البيلدات[/B][CR]- تثبيت جديد للبيلد أو تحديثه دون مسح البيانات، مع خيار ترقيع الواجهة لتحديث ملفات الواجهة والسمة في مكانها.[CR]- نسخة احتياطية إلزامية عبر أدوات أبو كريم قبل أي تثبيت؛ فلا تثبيت بلا نسخة احتياطية.[CR]- تنبيه عند صدور إصدار جديد من البيلد.[CR][CR][B]الحسابات - مصادقة الحسابات[/B][CR]- بالاعتماد على مدير الحسابات: Real-Debrid وPremiumize وAllDebrid وTorBox وEasy Debrid وOffCloud وEasynews وخادم AIOStreams ومفاتيح الترجمة (SubDL وSubSource) وTrakt وSimkl وMDBList؛ مصادقة الحسابات وعرض حالتها وإعادة مزامنتها وإلغاؤها.[CR]- الاحتفاظ ببيانات Trakt وخدمات الديبريد وEasyNewsX وAIOStreams وAB Scrapers وإضافات الترجمة عند تثبيت البيلد.[CR][CR][B]الصيانة[/B][CR]- أدوات التنظيف: ذاكرة التخزين المؤقت والحزم والصور المصغرة وسجلات الأعطال وقواعد البيانات، والبدء من جديد، والتنظيف التلقائي المجدول.[CR]- أدوات الإضافات: الحذف والتفعيل والتعطيل، وتحديث المستودعات والإضافات قسرًا، والقائمة البيضاء.[CR]- السجلات، واختبار السرعة، ومعلومات الشبكة والنظام، والنسخ الاحتياطي والاستعادة، وإعدادات متقدمة جاهزة بحسب حجم الذاكرة.[CR][CR][B]جاهز للعربية[/B][CR]يثبّت خطًا احتياطيًا يدعم العربية لتظهر القوائم والنوافذ بوضوح في أي سمة.[CR][CR]مبني على Simple Wizard من تطوير Slam وSarge وFunsterbe وBYB. يتطلب أدوات أبو كريم (تُثبَّت تلقائيًا). الدعم: buymeacoffee.com/taiseer999</description>
+		<description lang="en_GB">ABUKARIM Wizard is the official installer and maintenance tool for ABUKARIM Kodi builds, with full English and Arabic support.[CR][CR][B]Builds[/B][CR]- Fresh install or update a build without wiping (No-Wipe), plus Patch GUI to refresh skin and GUI files in place.[CR]- Mandatory ABUKARIM TOOLS backup before any build install - no backup, no install.[CR]- Update notification when a new build version is released.[CR][CR][B]Accounts - Account Authorization[/B][CR]- Built-in Account Manager and Account Viewer (no extra add-ons): Real-Debrid, Premiumize, AllDebrid, TorBox, Easy Debrid, OffCloud, Easynews, AIOStreams server (+ AIOMetadata), subtitle API keys (SubDL, SubSource), AI server keys, Trakt, Simkl and MDBList - authorize, view status, re-sync and revoke.[CR]- Keep your Trakt, debrid, EasyNewsX, AIOStreams, AB Scrapers and subtitle add-on data across build installs.[CR][CR][B]Maintenance[/B][CR]- Cleaning tools: cache, packages, thumbnails, crash logs, databases, Fresh Start and scheduled auto-clean.[CR]- Addon tools: remove, enable/disable, force-refresh repos, force-update addons, whitelist.[CR]- Logging, speed test, network and system info, backup/restore and advanced settings presets by RAM size.[CR][CR][B]Arabic ready[/B][CR]Installs an Arabic-capable fallback font so menus and dialogs display correctly in any skin.[CR][CR]Based on Simple Wizard by Slam, Sarge, Funsterbe and BYB. Requires ABUKARIM TOOLS (installed automatically). Support: buymeacoffee.com/taiseer999</description>
+		<description lang="ar_SA">معالج أبو كريم هو أداة التثبيت والصيانة الرسمية لبيلدات أبو كريم لكودي، ويدعم اللغتين العربية والإنجليزية دعمًا كاملًا.[CR][CR][B]البيلدات[/B][CR]- تثبيت جديد للبيلد أو تحديثه دون مسح البيانات، مع خيار ترقيع الواجهة لتحديث ملفات الواجهة والسمة في مكانها.[CR]- نسخة احتياطية إلزامية عبر أدوات أبو كريم قبل أي تثبيت؛ فلا تثبيت بلا نسخة احتياطية.[CR]- تنبيه عند صدور إصدار جديد من البيلد.[CR][CR][B]الحسابات - مصادقة الحسابات[/B][CR]- مدير الحسابات وعارض الحسابات مدمجان في المعالج (دون إضافات إضافية): Real-Debrid وPremiumize وAllDebrid وTorBox وEasy Debrid وOffCloud وEasynews وخادم AIOStreams (مع AIOMetadata) ومفاتيح الترجمة (SubDL وSubSource) ومفاتيح خوادم الذكاء الاصطناعي وTrakt وSimkl وMDBList؛ مصادقة الحسابات وعرض حالتها وإعادة مزامنتها وإلغاؤها.[CR]- الاحتفاظ ببيانات Trakt وخدمات الديبريد وEasyNewsX وAIOStreams وAB Scrapers وإضافات الترجمة عند تثبيت البيلد.[CR][CR][B]الصيانة[/B][CR]- أدوات التنظيف: ذاكرة التخزين المؤقت والحزم والصور المصغرة وسجلات الأعطال وقواعد البيانات، والبدء من جديد، والتنظيف التلقائي المجدول.[CR]- أدوات الإضافات: الحذف والتفعيل والتعطيل، وتحديث المستودعات والإضافات قسرًا، والقائمة البيضاء.[CR]- السجلات، واختبار السرعة، ومعلومات الشبكة والنظام، والنسخ الاحتياطي والاستعادة، وإعدادات متقدمة جاهزة بحسب حجم الذاكرة.[CR][CR][B]جاهز للعربية[/B][CR]يثبّت خطًا احتياطيًا يدعم العربية لتظهر القوائم والنوافذ بوضوح في أي سمة.[CR][CR]مبني على Simple Wizard من تطوير Slam وSarge وFunsterbe وBYB. يتطلب أدوات أبو كريم (تُثبَّت تلقائيًا). الدعم: buymeacoffee.com/taiseer999</description>
 		<disclaimer lang="en_GB">This addon contains no content</disclaimer>
 		<disclaimer lang="ar_SA">لا تحتوي هذه الإضافة على أي محتوى</disclaimer>
 		<language>en</language>
 		<platform>all</platform>
-		<license>GPL-2.0-or-later</license>
+		<license>GPL-3.0-or-later</license>
 		<forum />
 		<website /> 
 		<email />
 		<source />
-		<news>v4.2.13: Restore Build no longer fails when there is no backup yet. v4.2.12: Patch GUI logs how many files the patch really changed. v4.2.11: Reload Skin closes the settings page first (no crash). v4.2.10: Patch GUI fixed - files land in the right folder and Kodi closes to apply them (no live skin reload). v4.2.9: Build update fixed - no live skin swap outside Windows (it reloaded AF3 and Kodi died before the wipe); the build now overwrites existing files and the version is saved only after a good extract. v4.2.7: Subtitles keys via Account Manager 1.2.1h. v4.2.5: AIOStreams account also reaches AB Scrapers (Account Manager 1.2.1d); Save Trakt &amp; Debrid Data keeps AB Scrapers settings. v4.2.4: Accounts - AIOStreams server (via Account Manager 1.2.1c), synced to AIOStreams, POV and Red Light. Save Trakt &amp; Debrid Data keeps EasyNewsX and AIOStreams too. v4.2.2: Glass Look (test) - with AB Tools 4.8.57 Toggles &gt; AB Tools: Glass Look on, the wizard's icons are white glass with no background and its page is see-through.</news>
+		<news>v4.3.1: Accounts - new AI Servers (Gemini, Groq, Cerebras, OpenRouter, OpenAI, DeepSeek, Grok, Claude, Mistral, plus TMDb / OMDb keys) synced to AI Search, Najd, a4kSubtitles, TMDbHelper Gemini and SubDL; AIOStreams gains an optional AIOMetadata URL. v4.3.0: Account Manager and Account Viewer are now built into AB Wizard - script.module.acctmgr and script.module.acctvwr are no longer needed. Your saved accounts move over automatically on first start and the old add-ons are disabled. v4.2.13: Restore Build no longer fails when there is no backup yet. v4.2.12: Patch GUI logs how many files the patch really changed. v4.2.11: Reload Skin closes the settings page first (no crash). v4.2.10: Patch GUI fixed - files land in the right folder and Kodi closes to apply them (no live skin reload).</news>
 		<assets>
 				<icon>resources/icon.png</icon>
 				<fanart>resources/fanart.jpg</fanart>
@@ -621,7 +625,7 @@ updated YouTube addon URL
 				<screenshot />
 		</assets>
 	</extension>
-</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.19" provider-name="Abukarim">
+</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.20" provider-name="Abukarim">
 
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
@@ -657,7 +661,7 @@ updated YouTube addon URL
     <summary lang="ar_SA">أدوات أبوكريم - حزمة متكاملة لصيانة كودي وإدارة الواجهات</summary>
     <description lang="ar_SA">أدوات أبوكريم هي أداة شاملة لإدارة نظام كودي لديك. تجمع بين مثبّت الواجهات ومبدّل الواجهات، والنسخ الاحتياطي الكامل لبيانات المستخدم واستعادتها، ووصولاً سريعاً إلى معالج أبوكريم وأدوات الصيانة فيه (التنظيف الشامل وحذف الصور المصغّرة القديمة). كما تتضمّن أداة ترقيع مدمجة تُبقي الإضافات الشائعة (Seren وTinyPPI وArctic Fuse 3 وTMDbHelper وRedLight وغيرها) تعمل بشكل صحيح على CoreELEC وكودي، وتعيد تطبيق إصلاحاتها تلقائياً بعد تحديث تلك الإضافات. وتشمل أيضاً أدوات صيانة مفيدة مثل اختبار السرعة واختبار أداء المعالج وإعادة بناء قاعدة بيانات الإضافات.</description>
     <license>LicenseRef-ABTools (personal use only, no redistribution - see LICENSE.txt)</license>
-    <news>v5.2.18: YouTube TV look - a clock, screen dimming after minutes without a key, and DeArrow titles / thumbnails in place of clickbait ones. v5.2.17: Arctic Fuse 3 hubs - a row with a Stacked row under it now rises so the stacked row shows in full, and hides when the stacked row is focused. v5.2.16: new switch Look &gt; Skin-Style Icons (Arctic Fuse 3's own icon style); the star rating stays solid in the Pillbox / Default OSD styles too. v5.2.15: Glass Look - the star rating and the Play / More Information circles keep Arctic Fuse 3's own look. v5.2.14: Najd Smart Subtitles no longer asks about the subtitle timing after a movie or episode. v5.2.13: Glass Theme - the add-ons' stream windows now match Search All in full: its title / plot column, fonts and sizes. v5.2.12: Glass Theme - each add-on's source window laid out as Search All (streams on the left, title and plot on the right, Filter in the header); Red Light, POV, BetterPOV and Umbrella search with Fen Light's screen. v5.2.1: Search All - darker info pills, a colour per resolution in the summary. v5.2.0: on Arctic Fuse 3 (Settings &gt; Customisation) AB Tools opens as pictures - Start shows every section, each setting is a card with its icon and On / Off or its value, no more group dialogs. v4.12.174: AB Tools opens as pictures - section tabs and option cards with On / Off; detailed page and classic list under View.</news>
+    <news>v5.2.20: Account Manager is now built into AB Wizard 4.3.0 - Search All (EasyNews) and the Disc Menu (debrid accounts) read it there, with the retired script.module.acctmgr as fallback. v5.2.18: YouTube TV look - a clock, screen dimming after minutes without a key, and DeArrow titles / thumbnails in place of clickbait ones. v5.2.17: Arctic Fuse 3 hubs - a row with a Stacked row under it now rises so the stacked row shows in full, and hides when the stacked row is focused. v5.2.16: new switch Look &gt; Skin-Style Icons (Arctic Fuse 3's own icon style); the star rating stays solid in the Pillbox / Default OSD styles too. v5.2.15: Glass Look - the star rating and the Play / More Information circles keep Arctic Fuse 3's own look. v5.2.14: Najd Smart Subtitles no longer asks about the subtitle timing after a movie or episode. v5.2.13: Glass Theme - the add-ons' stream windows now match Search All in full: its title / plot column, fonts and sizes. v5.2.12: Glass Theme - each add-on's source window laid out as Search All (streams on the left, title and plot on the right, Filter in the header); Red Light, POV, BetterPOV and Umbrella search with Fen Light's screen. v5.2.1: Search All - darker info pills, a colour per resolution in the summary.</news>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
@@ -3597,7 +3601,7 @@ v.3.3.7
         <description lang="en">Light IMDb Ratings Update runs as a Kodi service to update the ratings and votes for movies and TV shows (including episodes) using the IMDb Non-Commercial Dataset for ratings (information courtesy of IMDb, https://www.imdb.com, in compliance with related copyright and conditions of use). Additionally, it also updates the Top 250 for movies by obtaining the information from IMDb Top250.Informer site. The update can be run manually or scheduled once a week and it will run as soon as possible after a scheduled start is missed. Please check the add-on thread in the Kodi forum for more details.</description>
         <description lang="it">Light IMDb Ratings Update viene eseguito come un servizio di Kodi per aggiornare le valutazioni ed i voti di film e serie TV (inclusi gli episodi) utilizzando il Dataset Non-Commerciale per le valutazioni di IMDb (informazioni fornite da IMDb, https://www.imdb.com, nel rispetto dei relativi diritti d'autore e condizioni d'uso). Inoltre, aggiorna anche la Top 250 dei film ottenendo le informazioni dal sito IMDb Top250.Informer. L'aggiornamento può essere eseguito manualmente o pianificato una volta alla settimana e sarà avviato appena possibile se un avvio pianificato non viene eseguito. Per ulteriori dettagli si veda il thread dell'add-on nel forum di Kodi.</description>
     </extension>
-</addon><addon id="script.module.abscrapers" name="AB Scrapers" version="1.2.2" provider-name="ABUKARIM">
+</addon><addon id="script.module.abscrapers" name="AB Scrapers" version="1.2.3" provider-name="ABUKARIM">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.requests" />
@@ -3622,48 +3626,8 @@ v.3.3.7
 			<fanart>fanart.jpg</fanart>
 			<clearlogo>clearlogo.png</clearlogo>
 		</assets>
-		<news>v1.2.2 - Gears engine updated to 1.7.1: AIOStreams searches Meteor, MediaFusion, Zilean and Bitmagnet (plus SeaDex / nekoBT for anime), dead mirrors removed, the last good mirror asked first. New Gears providers: Cache Money (on), HazMat Cloud, 0Magnet, BitCQ (off). Non-English releases are marked; new filter to hide them (off). v1.1.7 - New ISO filter (Filters &gt; ISO releases): show all, hide ISO releases or ISO releases only; optional full-disc releases. v1.1.6 - Fix: AB Search All froze Kodi when a provider never answered (BTDig, LimeTorrents). Every provider now has a hard time limit (15 s, Settings), Fen Light, Umbrella and Red Light share one search per provider instead of running all providers three times, scraper database waits cut from 60 s to 8 s. v1.1.5 - Gears engine updated to 1.6.5: 6 new providers, off by default - Youplex, FileMood, TorrentKitty (movies, episodes, season packs) and the anime providers SubsPlease, nekoBT, TsukiHime (absolute episode numbers understood). 60 providers in total. v1.1.4 - [SF-DIAG] diagnostics (Knaben, KONTRAST, LimeTorrents, Snowfl) only with Kodi debug logging. BTDig, MagnetDL and BitTorrented give up after 6 s instead of 10, so a dead site no longer keeps the calling add-on open after its search. v1.1.3 - Providers that returned nothing are now off by default (AnimeTosho, BitTorrented, BTDig, EXT.to, KONTRAST, MagnetDL, NNM-Club, Snowfl, TorrentDownloads, TorrentFunk, TorrentsDB, TorSeek, Zooqle); LimeTorrents Auto uses Gears only; new defaults also reach existing installs for toggles you never changed. New icon, fanart and clearlogo. v1.1.2 - CocoScrapers engine updated to 1.0.44: TV episodes also match by air date (daily / talk shows released as 2026.10.22), EZTV moved to the JSON API and now runs with Gears, Rutor searches single episodes. AIOStreams player fixed: no longer returns nothing when its own login is empty. v1.1.1 - New "Check provider access": shows per provider whether it is blocked for you (DNS, connection cut, block page), banned (403), rate-limited, behind Cloudflare, down or dead, with the fix. v1.1.0 - CocoScrapers engine updated to 1.0.43: newest upstream provider code, 3 new providers (BitCQ, isoHunt, TorrentQuest), AIOStreams login and MediaFusion instance. v1.0.3 - New filter for repeated results (same release name and size under different hashes, e.g. Comet), on by default. v1.0.2 - Provider trace in kodi.log (which add-on called, each provider result count, time, errors). v1.0.1 - Telegram: always-on logging, real error shown on screen, provider auto-enabled after linking. v1.0.0 - first release: CocoScrapers 1.0.39 + Gears Scrapers 1.6.2 + Magneto 6.10.04 merged into AB Scrapers.</news>
+		<news>v1.2.3 - AIOStreams player takes the debrid accounts from the Account Manager built into AB Wizard 4.3.0 (the old Account Manager add-on is the fallback). v1.2.2 - Gears engine updated to 1.7.1: AIOStreams searches Meteor, MediaFusion, Zilean and Bitmagnet (plus SeaDex / nekoBT for anime), dead mirrors removed, the last good mirror asked first. New Gears providers: Cache Money (on), HazMat Cloud, 0Magnet, BitCQ (off). Non-English releases are marked; new filter to hide them (off). v1.1.7 - New ISO filter (Filters &gt; ISO releases): show all, hide ISO releases or ISO releases only; optional full-disc releases. v1.1.6 - Fix: AB Search All froze Kodi when a provider never answered (BTDig, LimeTorrents). Every provider now has a hard time limit (15 s, Settings), Fen Light, Umbrella and Red Light share one search per provider instead of running all providers three times, scraper database waits cut from 60 s to 8 s. v1.1.5 - Gears engine updated to 1.6.5: 6 new providers, off by default - Youplex, FileMood, TorrentKitty (movies, episodes, season packs) and the anime providers SubsPlease, nekoBT, TsukiHime (absolute episode numbers understood). 60 providers in total. v1.1.4 - [SF-DIAG] diagnostics (Knaben, KONTRAST, LimeTorrents, Snowfl) only with Kodi debug logging. BTDig, MagnetDL and BitTorrented give up after 6 s instead of 10, so a dead site no longer keeps the calling add-on open after its search.</news>
 	</extension>
-</addon><addon id="script.module.acctmgr" version="1.2.1h" name="[COLOR dodgerblue][B]Account Manager[/B][/COLOR] [COLOR white][B]Lite[/B][/COLOR]" provider-name="Zaxxon709">
-	<requires>
-		<import addon="xbmc.python" version="3.0.0" />
-		<import addon="script.module.requests" version="2.19.1" />
-		<import addon="script.module.acctvwr" version="1.1.6b" />
-		<import addon="script.module.qrcode" />
-	</requires>
-	<extension point="xbmc.service" library="lib/startup.py" start="startup" />
-	<extension point="xbmc.python.script" library="lib/default.py">
-		<provides>executable</provides>
-	</extension>
-	<extension point="xbmc.python.module" library="lib" />
-	<extension point="xbmc.addon.metadata">
-		<reuselanguageinvoker>false</reuselanguageinvoker>
-		<summary lang="en">Account Manager Lite</summary>
-		<description>A utility designed to centralize the authorization of various third-party streaming services across multiple Kodi add-ons.</description>
-		<platform>all</platform>
-		<license>GNU GENERAL PUBLIC LICENSE. Version 3, 29 June 2007</license>
-		<disclaimer lang="en">The author is not responsible for the use of this addon. [CR]The author is in no way affiliated with Kodi, Team Kodi, or the XBMC Foundation.[CR]This is a Non-profit resource, organized solely for educational purposes which is protected under the Fair-Use doctrine of the Copyright Act, Specifically section 107, which does promote freedom of expression, by permitting the unlicensed use of copyright-protected works.</disclaimer>
-		<assets>
-			<icon>icon.png</icon>
-			<fanart>fanart.png</fanart>
-		</assets>
-	</extension>
-</addon><addon id="script.module.acctvwr" name="[COLOR dodgerblue][B]Account[/B][/COLOR] [COLOR white][B]Viewer[/B][/COLOR]" version="1.1.6b" provider-name="Zaxxon709">
-    <extension point="xbmc.python.pluginsource" library="default.py">
-    </extension>
-    <extension point="xbmc.python.module" library="resources" />
-    <extension point="xbmc.addon.metadata">
-        <summary lang="en">Account Viewer - AM Lite Dependency</summary>
-        <description lang="en">A centralized viewer for your authorized accounts. Easily check debrid, Trakt and other connected services across supported add-ons.</description>
-        <platform>all</platform>
-        <news>1.1.6b - AIOStreams authorizations view (AIOStreams, POV, Red Light, AB Scrapers) for AM Lite 1.2.1e. AB Scrapers added to External Providers: shown as synced and offered first in Change Scraper Package for Fen Light, The Gears, Red Light and Umbrella. Fixed a crash in the external-provider database error path.</news>
-        <reuselanguageinvoker>false</reuselanguageinvoker>
-        <source>https://</source>
-	<assets>
-		<icon>icon.png</icon>
-		<fanart>fanart.png</fanart>
-	</assets>
-    </extension>
 </addon><addon id="script.module.addon.signals" name="Addon Signals" version="0.0.6+matrix.1" provider-name="Rick Phillips (ruuk)">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />

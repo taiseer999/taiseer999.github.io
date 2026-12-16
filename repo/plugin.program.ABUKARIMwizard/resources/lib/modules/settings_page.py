@@ -373,6 +373,8 @@ def _account_actions(key):
             rows.append((S(30424).format(label), au._run('%sAuth' % key)))
     else:
         rows.append((S(30424).format(label), au._run('%sAuth' % key)))
+    if key == 'aiostreams':
+        rows.append((S(30430), au._run('aiostreamsMeta')))
     rows.append((S(30426), au._run('ShowSupported_%s' % supported)))
     pick = xbmcgui.Dialog().select(label, [r[0] for r in rows])
     if pick >= 0:

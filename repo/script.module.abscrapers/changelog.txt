@@ -1,3 +1,8 @@
+[B]AB Scrapers v1.2.3[/B]
+- AIOStreams player: debrid keys come from the Account Manager built into
+  AB Wizard 4.3.0 (plugin.program.ABUKARIMwizard); the retired
+  script.module.acctmgr is read only when the wizard holds none.
+
 [B]AB Scrapers v1.2.2[/B]
 - Gears engine updated 1.6.5 -> 1.7.1.
 - AIOStreams (Gears): searches Meteor, MediaFusion, Zilean and Bitmagnet through

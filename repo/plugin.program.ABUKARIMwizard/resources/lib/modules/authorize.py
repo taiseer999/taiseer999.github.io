@@ -1,9 +1,11 @@
-"""Debrid / Trakt authorization menu - driven entirely by Account Manager
-(script.module.acctmgr, "AM").
+"""Debrid / Trakt authorization menu - driven by the Account Manager that is
+built into AB Wizard (formerly the separate script.module.acctmgr "AM" and
+script.module.acctvwr "Account Viewer" add-ons).
 
-Every action is a RunScript() call into AM, which authorizes the service once
-(QR / device code) and then syncs the token to every supported add-on.  The
-menu reads AM's own settings to show which services are already authorized.
+Every action is a RunScript() call into the wizard's own am.py, which
+authorizes the service once (QR / device code) and then syncs the token to
+every supported add-on.  The menu reads the wizard's settings to show which
+services are already authorized.
 """
 import os
 import sys
@@ -16,8 +18,8 @@ from .addonvar import addon_name, addon_icon, addon_fanart, addon_path, local_st
 from .utils import add_dir
 from .colors import colors
 
-AM_ID = 'script.module.acctmgr'
-AM_VIEWER_ID = 'script.module.acctvwr'
+AM_ID = xbmcaddon.Addon().getAddonInfo('id')     # the Account Manager lives in AB Wizard itself
+AM_VIEWER_ID = AM_ID
 
 COLOR1 = colors.color_text1
 COLOR2 = colors.color_text2
@@ -44,6 +46,10 @@ SERVICES = [
     ('easynews',   'Easynews',    ('easynews.username',),                      False, 'Easynews'),
     ('aiostreams', 'AIOStreams',  ('aiostreams.url', 'aiostreams.uuid'),       False, 'AIOStreams'),
     ('subtitles',  'Subtitles',   ('subs.subdl_key', 'subs.subsource_key'),    False, 'Subtitles'),
+    ('ai',         local_string(30432),
+                   tuple('ai.%s_key' % p for p in ('gemini', 'groq', 'cerebras', 'openrouter', 'openai',
+                                                   'deepseek', 'grok', 'claude', 'mistral', 'tmdb', 'omdb')),
+                                                                               False, 'AI'),
     ('trakt',      'Trakt',       ('trakt.username', 'trakt.token'),           True,  'Trakt'),
     ('simkl',      'Simkl',       ('simkl.username', 'simkl.token'),           True,  'Simkl'),
     ('mdblist',    'MDBList',     ('mdblist.username', 'mdblist.apikey'),      False, 'MDBList'),
@@ -58,6 +64,11 @@ def _has(addon_id):
 
 def _am():
     try:
+        from acctmgr import migrate                # one-time move from the retired add-ons
+        migrate.ensure()
+    except Exception:
+        pass
+    try:
         return xbmcaddon.Addon(AM_ID)
     except Exception:
         return None
@@ -70,19 +81,19 @@ def _am_icon(key):
     return _glass(path if os.path.isfile(path) else DEBRID_ICON)
 
 
-# Services added to AM after its first release: shown only when the installed AM ships them.
-_NEEDS_MODULE = {'simkl': 'simkl.py', 'aiostreams': 'aiostreams.py', 'subtitles': 'subtitles.py'}
-# Services whose viewer is built into AM itself (no Account Viewer needed).
-_AM_VIEWER = ('aiostreams', 'subtitles')
+# Services shown only when the bundled Account Manager ships their module.
+_NEEDS_MODULE = {'simkl': 'simkl.py', 'aiostreams': 'aiostreams.py', 'subtitles': 'subtitles.py', 'ai': 'ai.py'}
+# Account Viewer is built in: every service has its viewer.
+_AM_VIEWER = tuple(s[0] for s in SERVICES)
 # Services where "Authorize" stays offered after the first account (several accounts in one).
-_MULTI = ('subtitles',)
+_MULTI = ('subtitles', 'ai')
 
 
 def _am_supports(key):
     mod = _NEEDS_MODULE.get(key)
     if not mod:
         return True
-    path = xbmcvfs.translatePath(f'special://home/addons/{AM_ID}/lib/acctmgr/modules/auth/{mod}')
+    path = os.path.join(addon_path, 'resources', 'lib', 'acctmgr', 'modules', 'auth', mod)
     return os.path.isfile(path)
 
 
@@ -92,6 +103,14 @@ def _run(action):
 
 def _status(am, key):
     """Return the account label if the service is authorized in AM, else ''."""
+    if key == 'ai':                                     # several keys: show how many
+        n = 0
+        for sid in _BY_KEY[key][2]:
+            try:
+                n += 1 if am.getSetting(sid) else 0
+            except Exception:
+                pass
+        return '%s (%d)' % (local_string(30405), n) if n else ''
     for sid in _BY_KEY[key][2]:
         try:
             val = am.getSetting(sid)
@@ -177,39 +196,26 @@ def authorize_submenu(name, icon=None):
                 COLOR2(local_string(30417)), isFolder=False)                       # Revoke
         if key in _MULTI:
             add_dir(COLOR2(local_string(30424).format(label)), _run(f'{key}Auth'), 25, icon, addon_fanart,
-                    COLOR2(local_string(30409)), isFolder=False)                  # Add / edit accounts
+                    COLOR2(local_string(30433 if key == 'ai' else 30409)), isFolder=False)  # Add / edit accounts
     else:
         add_dir(COLOR4(f'[B]{label}[/B]   [{local_string(30407)}]'), '', '', icon, addon_fanart,
                 COLOR2(local_string(30408).format(label)), isFolder=False)
-        auth_desc = local_string(30425) if key == 'trakt' else local_string(30409)
+        auth_desc = local_string(30425) if key == 'trakt' else local_string(30433 if key == 'ai' else 30409)
         add_dir(COLOR2(local_string(30424).format(label)), _run(f'{key}Auth'), 25, icon, addon_fanart,
                 COLOR2(auth_desc), isFolder=False)                                # Authorize
 
+    if key == 'aiostreams':
+        add_dir(COLOR2(local_string(30430)), _run('aiostreamsMeta'), 25, icon, addon_fanart,
+                COLOR2(local_string(30431)), isFolder=False)                  # AIOMetadata (optional)
     add_dir(COLOR2(local_string(30426)), _run(f'ShowSupported_{supported}'), 25, icon, addon_fanart,
             COLOR2(local_string(30427)), isFolder=False)                          # Supported add-ons
 
 
 def open_am_settings():
-    if _am() is None:
-        install_am()
-        return
+    # Account Manager settings are the "Accounts" tabs of the wizard's own settings.
     xbmc.executebuiltin(f'Addon.OpenSettings({AM_ID})')
 
 
 def install_am():
-    if _has(AM_ID):
-        xbmc.executebuiltin('Container.Refresh')
-        return
-    xbmc.executebuiltin(f'InstallAddon({AM_ID})', True)
-    monitor = xbmc.Monitor()
-    for _ in range(60):                                   # up to ~30 s
-        if _has(AM_ID) or monitor.abortRequested():
-            break
-        if xbmc.getCondVisibility('Window.IsTopMost(yesnodialog)'):
-            xbmc.executebuiltin('SendClick(yesnodialog,11)')
-        monitor.waitForAbort(0.5)
-    if _has(AM_ID):
-        xbmcgui.Dialog().notification(addon_name, local_string(30428), addon_icon, 3000)
-        xbmc.executebuiltin('Container.Refresh')
-    else:
-        xbmcgui.Dialog().ok(addon_name, local_string(30429))
+    """Kept for old menu links (mode 41): the Account Manager is built in now."""
+    xbmc.executebuiltin('Container.Refresh')

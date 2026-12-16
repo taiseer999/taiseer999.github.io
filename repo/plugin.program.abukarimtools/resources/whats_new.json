@@ -2,6 +2,18 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.20",
+   "from": "5.2.19",
+   "en": [
+    "YouTube: descriptions are saved reliably again when several videos load at once.",
+    "Accounts now come from the Account Manager built into AB Wizard 4.3.0 - Search All's EasyNews login and the Disc Menu's debrid accounts keep working without the old Account Manager add-on."
+   ],
+   "ar": [
+    "YouTube: يُحفظ وصف المقاطع بثبات من جديد عند تحميل عدة مقاطع في وقت واحد.",
+    "صارت الحسابات تُقرأ من مدير الحسابات المدمج في معالج أبو كريم 4.3.0، فيبقى حساب EasyNews في البحث الشامل وحسابات الديبريد في قائمة القرص عاملين دون إضافة مدير الحسابات القديمة."
+   ]
+  },
+  {
    "v": "5.2.18",
    "en": [
     "YouTube TV look: a clock at the top right - Kodi's format, 24-hour or 12-hour, with or without seconds.",

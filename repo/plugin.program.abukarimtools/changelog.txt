@@ -1,3 +1,10 @@
+v5.2.20  (2026-12-16)
+- Account Manager moved into AB Wizard 4.3.0 (script.module.acctmgr retired).
+  Search All's EasyNews login copy (ab_search._en_login) and the Disc Menu's
+  debrid tokens (disc_debrid.token) now read plugin.program.ABUKARIMwizard
+  first and fall back to script.module.acctmgr, so both keep working before
+  and after the wizard update.
+
 v5.2.19  (2026-12-16)
 - YouTube TV fix (abk_tvfix.py v4): YouTube's kodi.save_json wrote every
   file through one fixed '<name>.tmp', so two describe threads saving

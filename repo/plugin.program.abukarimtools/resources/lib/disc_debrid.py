@@ -14,8 +14,8 @@ button shows while that .m2ts plays. Pressing it:
   1. takes the torrent hash of the release picked in Search All
      (ab_search -> remember_pick, Home abk.disc.pick),
   2. lists the torrent's files from the debrid account linked in Account
-     Manager (script.module.acctmgr: alldebrid.token / torbox.token /
-     premiumize.token),
+     Manager (built into AB Wizard since 4.3.0, before that
+     script.module.acctmgr: alldebrid.token / torbox.token / premiumize.token),
   3. has disc_stream serve the disc folder on 127.0.0.1: every file is a
      redirect to its debrid link, asked for the first time Kodi reads that
      file (index.bdmv, MovieObject.bdmv and the playlists are asked at once),
@@ -35,7 +35,8 @@ import xbmcgui
 
 PICK_PROP = 'abk.disc.pick'
 PICK_MAX_AGE = 12 * 3600
-AM_ID = 'script.module.acctmgr'
+# Account Manager: built into AB Wizard 4.3.0+; the retired add-on is the fallback.
+AM_IDS = ('plugin.program.ABUKARIMwizard', 'script.module.acctmgr')
 AGENT = 'abtools'
 AD_API = 'https://api.alldebrid.com'
 TB_API = 'https://api.torbox.app/v1/api'
@@ -152,12 +153,19 @@ def source_id(pick):
 def token(code):
     try:
         from resources.lib import paths
-        if not paths.has_addon(AM_ID):
-            return ''
         import xbmcaddon
-        return (xbmcaddon.Addon(AM_ID).getSetting(_TOKEN_KEY[code]) or '').strip()
     except Exception:
         return ''
+    for am_id in AM_IDS:
+        try:
+            if not paths.has_addon(am_id):
+                continue
+            value = (xbmcaddon.Addon(am_id).getSetting(_TOKEN_KEY[code]) or '').strip()
+        except Exception:
+            value = ''
+        if value:
+            return value
+    return ''
 
 
 def _call(url, tok, data=None, timeout=30):

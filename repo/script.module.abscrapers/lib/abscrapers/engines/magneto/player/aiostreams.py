@@ -12,7 +12,9 @@ public_instance = (
 	'https://aiostreamsfortheweebsstable.midnightignite.me'
 )
 
-# AIOStreams service id -> Account Manager (script.module.acctmgr) setting ids, first non-empty wins
+# AIOStreams service id -> Account Manager setting ids, first non-empty wins.
+# The Account Manager is built into AB Wizard 4.3.0+; the retired script.module.acctmgr is the fallback.
+AM_IDS = ('plugin.program.ABUKARIMwizard', 'script.module.acctmgr')
 DEBRID_KEYS = (
 	('realdebrid', ('realdebrid.token', 'rd.token')),
 	('alldebrid', ('alldebrid.token', 'ad.token')),
@@ -24,20 +26,21 @@ DEBRID_KEYS = (
 
 def debrid_services():
 	"""Debrid keys authorized in Account Manager, as AIOStreams 'services' entries."""
-	try:
-		import xbmcaddon
-		am = xbmcaddon.Addon('script.module.acctmgr')
-	except Exception:
-		return []
-	services = []
-	for service_id, setting_ids in DEBRID_KEYS:
-		for setting_id in setting_ids:
-			try: value = (am.getSetting(setting_id) or '').strip()
-			except Exception: value = ''
-			if value:
-				services.append({'id': service_id, 'enabled': True, 'credentials': {'apiKey': value}})
-				break
-	return services
+	import xbmcaddon
+	for am_id in AM_IDS:
+		try: am = xbmcaddon.Addon(am_id)
+		except Exception: continue
+		services = []
+		for service_id, setting_ids in DEBRID_KEYS:
+			for setting_id in setting_ids:
+				try: value = (am.getSetting(setting_id) or '').strip()
+				except Exception: value = ''
+				if value:
+					services.append({'id': service_id, 'enabled': True, 'credentials': {'apiKey': value}})
+					break
+		if services:
+			return services
+	return []
 
 def internal_results(provider, sources):
 	set_property(int_window_prop % provider, json.dumps(sources))

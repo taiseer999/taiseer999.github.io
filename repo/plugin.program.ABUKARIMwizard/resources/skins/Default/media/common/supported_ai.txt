@@ -1,0 +1,18 @@
+
+AI server keys are pushed to:
+
+1.  AI Search (plugin.video.aisearch)
+       Gemini, Groq, Cerebras, OpenRouter, OpenAI, DeepSeek, Grok,
+       TMDb key, OMDb key
+2.  Najd Smart Subtitles (service.subtitles.najdsmart)
+       Gemini, Groq, OpenRouter, OpenAI, DeepSeek, Grok, Claude, Mistral
+3.  a4kSubtitles (service.subtitles.a4ksubtitles)
+       OpenAI  (AI provider set to OpenAI)
+4.  TMDbHelper - Gemini (script.module.tmdbhelper.sync.gemini)
+       Gemini
+5.  SubDL.com (service.subtitles.subdl-com)
+       TMDb key
+
+Only the keys are written - models, provider order and AI on/off switches
+stay as each add-on has them.
+Each key is checked on its server before it is saved.
