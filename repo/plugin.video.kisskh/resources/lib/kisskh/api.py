@@ -156,4 +156,6 @@ def check_video(url, hls, headers):
 	if not lines[0].strip().startswith('#EXTM3U'): raise VideoUnavailable('%s sent no playlist' % urlsplit(url).netloc)
 	if len(raw) >= PROBE_SIZE: lines = lines[:-1] # the last line may be cut off
 	first = next((l.strip() for l in lines if l.strip() and not l.startswith('#')), None)
-	if first: first_bytes(urljoin(url, first))
+	if first:
+		seg = first_bytes(urljoin(url, first))
+		if seg[:8] == b'\x89PNG\r\n\x1a\n': log('first segment starts with a PNG header (%d bytes read): the proxy removes it' % len(seg))

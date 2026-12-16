@@ -3,7 +3,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import parse_qsl, urlencode
 import xbmc, xbmcgui, xbmcplugin
-from . import api, library, subs
+from . import api, library, proxy, subs
 from .common import ADDON, FANART, ICON, NAME, USER_AGENT, log, notify, ok, setting_int
 
 SITE_PAGES = 3 # site pages (10 shows each) per Kodi page
@@ -182,11 +182,16 @@ class Router:
 
 	def do_play(self):
 		show_id, ep_id = self.int_param('id'), self.int_param('ep')
-		item = playable(show_id, ep_id)
+		item, server = playable(show_id, ep_id)
 		xbmcplugin.setResolvedUrl(self.handle, item is not None, item or xbmcgui.ListItem())
+		if server: server.serve_until_stopped() # the proxy lives in this process: keep it up while the episode plays
 
 def playable(show_id, ep_id):
-	"""The ListItem Kodi should play for this episode, or None after telling the user why not."""
+	"""(ListItem Kodi should play for this episode, or None after telling the user why not; the running proxy.Proxy
+	for an HLS stream, else None)."""
+	return _playable(show_id, ep_id) or (None, None)
+
+def _playable(show_id, ep_id):
 	try: stream = api.stream(ep_id)
 	except api.SiteChanged as e:
 		log('stream %d: %s' % (ep_id, e), xbmc.LOGERROR)
@@ -209,7 +214,16 @@ def playable(show_id, ep_id):
 	except api.ApiError: show = {'id': show_id, 'title': '', 'thumb': '', 'plot': '', 'type': '', 'date': '', 'episodes': []}
 	ep = next((e for e in show['episodes'] if e['id'] == ep_id), None) or {'id': ep_id, 'number': 0, 'subs': 1}
 
-	li = xbmcgui.ListItem(path='%s|%s' % (stream['url'], urlencode(headers)))
+	server = None
+	if stream['hls']: # through the local proxy: Kodi's FFmpeg refuses the servers' *.png segment names
+		try:
+			server = proxy.Proxy(headers)
+			path = server.url(stream['url'])
+		except OSError as e:
+			log('proxy could not start (%r): playing directly' % e, xbmc.LOGWARNING)
+			server, path = None, '%s|%s' % (stream['url'], urlencode(headers))
+	else: path = '%s|%s' % (stream['url'], urlencode(headers))
+	li = xbmcgui.ListItem(path=path)
 	li.setArt({'thumb': show['thumb'] or ICON, 'icon': show['thumb'] or ICON, 'fanart': show['thumb'] or FANART})
 	_set_info(li, _episode_info(show, ep))
 	li.setContentLookup(False)
@@ -223,7 +237,7 @@ def playable(show_id, ep_id):
 			log('subtitles %d: %s' % (ep_id, e), xbmc.LOGWARNING)
 			notify('Subtitles could not be loaded')
 	if show['title']: library.record(show, ep['number'])
-	return li
+	return li, server
 
 def _is_movie(show):
 	return show.get('type') == 'Movie' and len(show['episodes']) <= 1

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.kisskh" version="1.0.1" name="KissKH" provider-name="BetterPOV">
+<addon id="plugin.video.kisskh" version="1.0.2" name="KissKH" provider-name="BetterPOV">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 	</requires>
@@ -13,7 +13,7 @@
 		<platform>all</platform>
 		<license>GPL-3.0-only</license>
 		<source>https://betterpov.vercel.app/</source>
-		<news>1.0.1: first release.</news>
+		<news>1.0.2: HLS episodes play again in Kodi 21+/22 (local proxy for the servers' .png segment names). 1.0.1: first release.</news>
 		<assets>
 			<icon>icon.png</icon>
 			<fanart>fanart.jpg</fanart>
