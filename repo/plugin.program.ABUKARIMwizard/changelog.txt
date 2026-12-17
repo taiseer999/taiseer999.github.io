@@ -1,3 +1,21 @@
+v4.4.0
+- Accounts > Collect accounts from add-ons (also in Accounts - Tools): the
+  reverse of a sync. Looks in the installed add-ons for every account the
+  Account Manager pushes out and copies it back into the wizard - all but
+  Trakt. Found accounts are listed with the add-on they come from; pick
+  the ones to take, then optionally push them to every add-on.
+    Real-Debrid / AllDebrid / Premiumize / TorBox / OffCloud: Fen Light,
+      Red Light, The Gears, POV, BetterPOV, Umbrella, ResolveURL, Dex Hub
+    Easynews: + EasyNewsX, Dex Hub      MDBList: TMDbHelper provider, Dex
+      Hub, The Gears (API key); Red Light, POV, Umbrella (login)
+    AIOStreams: POV, BetterPOV, Red Light, AB Scrapers (+ server check for
+      the manifest)   AIOMetadata: AIOStreams, Dex Hub
+    Subtitles: a4kSubtitles, Najd, OpenSubtitles.com, SubDL.com
+    AI servers: AI Search, Najd, TMDbHelper Gemini, SubDL, a4k, Dex Hub
+    Usenet: AB Tools, Dex Hub
+  A service the wizard already holds is never overwritten, and each one is
+  taken whole from a single add-on (token, refresh, user of one login).
+
 v4.3.9
 - Backup / Restore: the accounts did not come back after a restore. Since
   4.3.0 the Account Manager keeps them in the wizard's own settings.xml, and

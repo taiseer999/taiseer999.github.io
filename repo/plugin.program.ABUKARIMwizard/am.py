@@ -1064,6 +1064,10 @@ elif action == 'aiViewer':
         _viewer_lines('AI Servers', 'svc_ai.png', lambda: ai_sync.Auth().status_lines())
 
 #REVOKE ALL SERVICES
+elif action == 'collectAccounts':                                                                      # 4.4.0: add-ons -> wizard (all but Trakt)
+        from acctmgr.modules import harvest
+        harvest.run()
+
 elif action == 'allRevoke':
         token_keys = (
                 'trakt.token',

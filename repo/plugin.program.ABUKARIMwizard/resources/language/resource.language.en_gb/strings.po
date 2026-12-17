@@ -1387,6 +1387,26 @@ msgctxt "#30449"
 msgid "Not in the wizard"
 msgstr ""
 
+msgctxt "#30450"
+msgid "Collect accounts from add-ons"
+msgstr ""
+
+msgctxt "#30451"
+msgid "Nothing new found - the wizard already holds every account the add-ons have (Trakt is not collected)."
+msgstr ""
+
+msgctxt "#30452"
+msgid "%d account(s) collected.[CR]Push them to every add-on now?"
+msgstr ""
+
+msgctxt "#30453"
+msgid "Done"
+msgstr ""
+
+msgctxt "#30454"
+msgid "Copies the accounts found in the installed add-ons back into the wizard - all but Trakt. Accounts the wizard already holds are kept."
+msgstr ""
+
 msgctxt "#30994"
 msgid "Download failed - the build file is incomplete or is not a valid zip.[CR]Nothing was changed on this box. Check your connection and try again."
 msgstr ""

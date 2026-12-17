@@ -172,6 +172,8 @@ def authorize_menu():
     if _has('plugin.video.dexhub'):
         add_dir(COLOR2(local_string(30434)), _run('dexhubViewer'), 25, DEBRID_ICON, addon_fanart,
                 COLOR2(local_string(30435)), isFolder=False)                      # Dex Hub - what it holds
+    add_dir(COLOR2(local_string(30450)), _run('collectAccounts'), 25, DEBRID_ICON, addon_fanart,
+            COLOR2(local_string(30454)), isFolder=False)                          # Collect from add-ons
     add_dir(COLOR2(local_string(30420)), _run('allRevoke'), 25, DEBRID_ICON, addon_fanart,
             COLOR2(local_string(30421)), isFolder=False)                          # Revoke all
     add_dir(COLOR2(local_string(30422)), '', 40, DEBRID_ICON, addon_fanart,

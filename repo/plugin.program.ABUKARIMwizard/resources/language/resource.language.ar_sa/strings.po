@@ -1417,6 +1417,26 @@ msgctxt "#30449"
 msgid "Not in the wizard"
 msgstr "ليس في المعالج"
 
+msgctxt "#30450"
+msgid "Collect accounts from add-ons"
+msgstr "جمع الحسابات من الإضافات"
+
+msgctxt "#30451"
+msgid "Nothing new found - the wizard already holds every account the add-ons have (Trakt is not collected)."
+msgstr "لم يُعثر على جديد: المعالج يحمل كل الحسابات الموجودة في الإضافات (لا يُجمع Trakt)."
+
+msgctxt "#30452"
+msgid "%d account(s) collected.[CR]Push them to every add-on now?"
+msgstr "جُمع %d من الحسابات.[CR]هل تريد نشرها إلى كل الإضافات الآن؟"
+
+msgctxt "#30453"
+msgid "Done"
+msgstr "تم"
+
+msgctxt "#30454"
+msgid "Copies the accounts found in the installed add-ons back into the wizard - all but Trakt. Accounts the wizard already holds are kept."
+msgstr "ينسخ الحسابات الموجودة في الإضافات المثبتة إلى المعالج، عدا Trakt. الحسابات التي يحملها المعالج تبقى كما هي."
+
 msgctxt "#30994"
 msgid "Download failed - the build file is incomplete or is not a valid zip.[CR]Nothing was changed on this box. Check your connection and try again."
 msgstr "فشل التنزيل؛ ملف البيلد غير مكتمل أو ليس ملف zip صالحًا.[CR]لم يُغيَّر أي شيء على هذا الجهاز. تحقّق من اتصالك ثم أعد المحاولة."

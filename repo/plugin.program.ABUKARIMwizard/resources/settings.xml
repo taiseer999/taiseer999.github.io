@@ -221,6 +221,8 @@
 		<setting type="action" label="View what Dex Hub holds" option="close" action="RunPlugin(plugin://plugin.program.ABUKARIMwizard/?action=dexhubViewer)" />
 	</category>
 	<category label="Accounts - Tools">
+		<setting type="lsep" label="Collect accounts" />
+		<setting type="action" label="30450" option="close" action="RunPlugin(plugin://plugin.program.ABUKARIMwizard/?action=collectAccounts)"  visible="true" />
 		<!-- Set Max Resolution -->
 		<setting type="lsep" label="Set Max Resolution" />
 		<setting type="action" label="Set 4K Max" option="close" action="RunPlugin(plugin://plugin.program.ABUKARIMwizard/?action=setUHD)"  visible="true" />
