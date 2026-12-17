@@ -11,6 +11,8 @@ picture of every option (resources/flagstyle_samples/<style>.png):
     auto        (default) follows "AF3: Lucent Look": Lucent badges while the
                 Lucent Look is on, the classic colour badges otherwise
     colorful    the classic colour badges (resource.images.af3.classicflags)
+    retro       Retro Logos: the old glossy brand logos of the classic Kodi
+                media-flags pack (Dolby, dts, DivX, Blu-ray ...) - 5.2.24
     lucent      white glass pills like the Lucent info pills  \
     glass       FR-Badges Glass          \
     blackwhite  FR-Badges Black & White   |  resource.images.af3.frbadges
@@ -68,7 +70,8 @@ DEFAULT = 'auto'
 CLASSIC = 'colorful'
 # (style, label id, description id shown under the label in the picker)
 # 4.12.54: Glass Vibrant, Pastel, Glow Bar, Pixel (resource.images.af3.frbadges 1.0.18)
-STYLES = (('auto', 32242, 32243), ('colorful', 32231, 32244), ('lucent', 32241, 32245),
+# 5.2.24: Retro Logos - the classic Kodi media-flags logos (resource.images.af3.frbadges 1.0.20)
+STYLES = (('auto', 32242, 32243), ('colorful', 32231, 32244), ('retro', 32751, 32752), ('lucent', 32241, 32245),
           ('glass', 32232, 32246), ('glassvibrant', 32385, 32386), ('solid', 32251, 32252),
           ('frost', 32253, 32254), ('whiteblack', 32234, 32248), ('blackwhite', 32233, 32247),
           ('minimal', 32235, 32249), ('pastel', 32387, 32388), ('light', 32236, 32250),

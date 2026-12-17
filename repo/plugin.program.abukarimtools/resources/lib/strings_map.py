@@ -1114,7 +1114,7 @@ STRINGS = {
     32237: ('OSD flags style: %s', 'نمط شارات التشغيل: %s'),
     32238: ('The flags style add-on could not be installed. Check the connection and try again.', 'تعذّر تثبيت إضافة نمط الشارات. تحقّق من الاتصال ثم أعد المحاولة.'),
     32239: ('This Arctic Fuse 3 version does not support flag styles yet. Update the skin, then choose the style again.', 'لا يدعم هذا الإصدار من Arctic Fuse 3 أنماط الشارات بعد. حدِّث الواجهة ثم اختر النمط مرة أخرى.'),
-    32240: ('The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look.', 'مظهر شارات الترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3 وأسفل الشاشة: تلقائي أو الملوّنة الكلاسيكية أو المظهر الزجاجي أو أحد أنماط FR-Badges (زجاجي، مصمت، زجاج مُثلَّج، أبيض وأسود، أسود وأبيض، بسيط، فاتح، أيقونات داكنة، أيقونات فاتحة، مقسوم، أيقونات نيون، نص أبيض، نص أسود) أو إيقاف. أيّ اختيار غير «تلقائي» يتقدّم على المظهر الزجاجي.'),
+    32240: ('The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look.', 'مظهر شارات الترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3 وأسفل الشاشة: تلقائي أو الملوّنة الكلاسيكية أو الشعارات العتيقة أو المظهر الزجاجي أو أحد أنماط FR-Badges (زجاجي، مصمت، زجاج مُثلَّج، أبيض وأسود، أسود وأبيض، بسيط، فاتح، أيقونات داكنة، أيقونات فاتحة، مقسوم، أيقونات نيون، نص أبيض، نص أسود) أو إيقاف. أيّ اختيار غير «تلقائي» يتقدّم على المظهر الزجاجي.'),
     32241: ('Glass Look', 'المظهر الزجاجي'),
     32242: ('Automatic', 'تلقائي'),
     32243: ('Glass badges while the Glass Look is on, classic colourful otherwise', 'شارات زجاجية عند تفعيل المظهر الزجاجي، والملوّنة الكلاسيكية في غير ذلك'),
@@ -1548,4 +1548,6 @@ STRINGS = {
     32748: ('Video playback restored.', 'عاد تشغيل الفيديو إلى العمل.'),
     32749: ('Video playback could not be restored without restarting Kodi.', 'تعذّرت استعادة تشغيل الفيديو دون إعادة تشغيل Kodi.'),
     32750: ('Done - play the video again.', 'تمّ، شغّل الفيديو مرة أخرى.'),
+    32751: ('Retro Logos', 'الشعارات العتيقة'),
+    32752: ('The glossy brand logos of the classic Kodi media flags: Dolby, dts, DivX, Blu-ray, HD DVD ...', 'شعارات العلامات اللامعة من شارات Kodi الكلاسيكية: Dolby وdts وDivX وBlu-ray وHD DVD ...'),
 }

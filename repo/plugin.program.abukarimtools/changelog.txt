@@ -1,3 +1,33 @@
+v5.2.25  (2026-12-17)
+- Retro Logos (resource.images.af3.frbadges 1.0.21): no borrowed badges left
+  in the player row - TS, MKV, AVI, MULTI, AV1, VP9, OPUS, ISO, IMAX, REMUX,
+  CAM, SCR, HC, HDRip, Hybrid, 5.1.4 / 7.1.4, HFR, VHS and every language
+  badge (audio + subtitle: ARA / ARABIC, ENG / ENGLISH ...) are drawn in the
+  pack's own look (tools/frbadges/retro_chrome.py: chrome word, small blue
+  second line).
+- Subtitle language badge (player row, pause card, footer): Kodi leaves
+  VideoPlayer.SubtitlesLanguage empty for subtitles an add-on loads (Najd,
+  a4k ...), so the badge never showed. stream_badges.py now sets
+  abk.lp.sublang every 2 s from JSON-RPC currentsubtitle (its language, else
+  its name / file name: 'Arabic', '.ar.srt'); the skin reads it first
+  (ABK_LP_SubLangImg). Subtitles on with no language found: the subtitles
+  badge (other/subt) instead of nothing.
+- MULTI (audio) only when the file has two or more tagged audio languages:
+  untagged tracks no longer count as different languages.
+
+v5.2.24  (2026-12-17)
+- Flags Style (نمط شارات التشغيل): new style "Retro Logos" (retro), second
+  after Classic colourful - the glossy brand logos of the classic Kodi
+  media-flags pack (Dolby Digital / Plus / TrueHD / Atmos / Vision, dts /
+  dts-HD / dts:X, DivX, Xvid, H.264, HEVC, Blu-ray, HD DVD, HDTV, web tv,
+  HD 1080p / 4K Ultra / 8K, 7.1 rings, aspect-ratio screens ...), in the
+  player OSD, the pause card, the footer, Search All and the source windows.
+  Ships in resource.images.af3.frbadges 1.0.20 (now required).
+  Languages stay on the uniform text pills (the pack has 20 country flags
+  and no Arabic); what it has no logo for (AV1, VP9, Opus, MKV, ISO, IMAX,
+  CAM ...) keeps the classic fallback badge / Lucent pill like every style.
+- tools/frbadges/make_retro.py builds the set; make_previews.py draws its card.
+
 v5.2.23  (2026-12-17)
 - New isa_rescue.py: inputstream.adaptive "Permanent failure during instance
   creation" (Kodi 22 RC2; kodi.log 12-06, 12-12, 12-16, 12-17 - always the

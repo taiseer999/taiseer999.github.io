@@ -623,7 +623,7 @@ updated YouTube addon URL
 				<screenshot />
 		</assets>
 	</extension>
-</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.23" provider-name="Abukarim">
+</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.25" provider-name="Abukarim">
 
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
@@ -642,7 +642,7 @@ updated YouTube addon URL
     <import addon="script.module.parsers" version="1.0.0" />
     <import addon="script.module.python.twitch" version="3.0.2" />
     
-    <import addon="resource.images.af3.frbadges" version="1.0.18" />
+    <import addon="resource.images.af3.frbadges" version="1.0.21" />
     
     <import addon="resource.images.af3.classicflags" version="1.0.0" />
   </requires>
@@ -659,7 +659,7 @@ updated YouTube addon URL
     <summary lang="ar_SA">أدوات أبوكريم - حزمة متكاملة لصيانة كودي وإدارة الواجهات</summary>
     <description lang="ar_SA">أدوات أبوكريم هي أداة شاملة لإدارة نظام كودي لديك. تجمع بين مثبّت الواجهات ومبدّل الواجهات، والنسخ الاحتياطي الكامل لبيانات المستخدم واستعادتها، ووصولاً سريعاً إلى معالج أبوكريم وأدوات الصيانة فيه (التنظيف الشامل وحذف الصور المصغّرة القديمة). كما تتضمّن أداة ترقيع مدمجة تُبقي الإضافات الشائعة (Seren وTinyPPI وArctic Fuse 3 وTMDbHelper وRedLight وغيرها) تعمل بشكل صحيح على CoreELEC وكودي، وتعيد تطبيق إصلاحاتها تلقائياً بعد تحديث تلك الإضافات. وتشمل أيضاً أدوات صيانة مفيدة مثل اختبار السرعة واختبار أداء المعالج وإعادة بناء قاعدة بيانات الإضافات.</description>
     <license>LicenseRef-ABTools (personal use only, no redistribution - see LICENSE.txt)</license>
-    <news>v5.2.23: When inputstream.adaptive stops loading (Permanent failure), AB Tools retries the video at once with the fixes that need no Kodi restart, and keeps a debug log of the retry. v5.2.22: YouTube plays the Arabic audio track when a video has one, else English, else the original - switch in YouTube: TV look. v5.2.21: The old Account Manager and Account Viewer add-ons are removed once AB Wizard 4.3.0+ has moved your accounts into itself. v5.2.20: Account Manager is now built into AB Wizard 4.3.0 - Search All (EasyNews) and the Disc Menu (debrid accounts) read it there, with the retired script.module.acctmgr as fallback. v5.2.18: YouTube TV look - a clock, screen dimming after minutes without a key, and DeArrow titles / thumbnails in place of clickbait ones. v5.2.17: Arctic Fuse 3 hubs - a row with a Stacked row under it now rises so the stacked row shows in full, and hides when the stacked row is focused. v5.2.16: new switch Look &gt; Skin-Style Icons (Arctic Fuse 3's own icon style); the star rating stays solid in the Pillbox / Default OSD styles too. v5.2.15: Glass Look - the star rating and the Play / More Information circles keep Arctic Fuse 3's own look. v5.2.14: Najd Smart Subtitles no longer asks about the subtitle timing after a movie or episode. v5.2.13: Glass Theme - the add-ons' stream windows now match Search All in full: its title / plot column, fonts and sizes.</news>
+    <news>v5.2.25: Retro Logos - TS, MULTI, MKV, AV1, ISO and the language badges drawn in the same retro look; the subtitle language badge now shows for add-on subtitles (Najd, a4k); MULTI only for really different audio languages. v5.2.24: New playback badges style "Retro Logos" in Flags Style - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD ...). v5.2.23: When inputstream.adaptive stops loading (Permanent failure), AB Tools retries the video at once with the fixes that need no Kodi restart, and keeps a debug log of the retry. v5.2.22: YouTube plays the Arabic audio track when a video has one, else English, else the original - switch in YouTube: TV look. v5.2.21: The old Account Manager and Account Viewer add-ons are removed once AB Wizard 4.3.0+ has moved your accounts into itself. v5.2.20: Account Manager is now built into AB Wizard 4.3.0 - Search All (EasyNews) and the Disc Menu (debrid accounts) read it there, with the retired script.module.acctmgr as fallback. v5.2.18: YouTube TV look - a clock, screen dimming after minutes without a key, and DeArrow titles / thumbnails in place of clickbait ones. v5.2.17: Arctic Fuse 3 hubs - a row with a Stacked row under it now rises so the stacked row shows in full, and hides when the stacked row is focused. v5.2.16: new switch Look &gt; Skin-Style Icons (Arctic Fuse 3's own icon style); the star rating stays solid in the Pillbox / Default OSD styles too.</news>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
@@ -2599,17 +2599,17 @@ By using or contributing to this repository, you agree that the developer is not
             <icon>icon.png</icon>
         </assets>
     </extension>
-</addon><addon id="resource.images.af3.frbadges" name="AF3 OSD Flags Styles (FR-Badges)" version="1.0.19" provider-name="ABUKARIM">
+</addon><addon id="resource.images.af3.frbadges" name="AF3 OSD Flags Styles (FR-Badges)" version="1.0.21" provider-name="ABUKARIM">
     <requires>
         <import addon="kodi.resource" version="1.0.0" />
     </requires>
     <extension point="kodi.resource.images" compile="false" type="flags" />
     <extension point="xbmc.addon.metadata">
-        <news>1.0.19: Lucent - the grey glass and plain white badges are coloured by kind (resolution, source, video / audio codec, channels, container, bit depth, aspect ratio, HDR, language), still see-through. 1.0.18: Four new FR-Badges looks - Glass Vibrant (the glossy candy pills), Pastel, Glow Bar and Pixel. Solid follows FR-Badges to flat single-colour pills. New DD+ / Atmos DD+ artwork. IMAX player pill and the 1.00 / 1.19 / 1.43 / 1.50 / 1.90 aspect-ratio badges are back in every style; Neon Icon's Dolby Vision 2 pill redrawn. 1.0.16: Neon Icon refreshed from FR-Badges HEAD (new language flags).</news>
-        <summary lang="en_GB">Lucent plus 17 FR-Badges styles of media-flag badges for Arctic Fuse 3 (Piers)</summary>
-        <summary lang="ar_SA">شارات الوسائط بنمط لوسنت و17 نمطاً من FR-Badges لواجهة Arctic Fuse 3 (Piers)</summary>
-        <description lang="en_GB">Eighteen looks for the codec, HDR, audio, channel, source, aspect-ratio and language badges in the Arctic Fuse 3 Piers player OSD and footer, laid out like resource.images.af3.classicflags/colorful. Chosen in AB Tools (Toggles &gt; AF3: OSD Flags Style). Badge artwork: FR-Badges by farizmohd70 (MIT licence, github.com/farizmohd70/FR-Badges); aspect-ratio badges drawn to match. Each style also carries a lucent_player/ copy named like the AF3 Lucent Player pills; lucent/lucent_player holds the Lucent pills themselves (from the Lucent skin by djdirty60, GPL-2.0-or-later).</description>
-        <description lang="ar_SA">ثمانية عشر نمطاً لشارات الترميز وHDR والصوت والقنوات والمصدر ونسبة العرض واللغة في شاشة التشغيل وأسفل الشاشة في نسخة Piers من Arctic Fuse 3، بنفس ترتيب مجلدات الشارات الكلاسيكية. يُختار النمط من AB Tools (التبديلات &gt; AF3: نمط شارات التشغيل). رسوم الشارات: FR-Badges من farizmohd70 (رخصة MIT).</description>
+        <news>1.0.21: Retro Logos - TS, MULTI, MKV, AV1, ISO, IMAX, REMUX and every language badge drawn in the pack's own chrome look instead of borrowed pills. 1.0.20: New style Retro Logos (retro/) - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD, HD 1080p / 4K Ultra, 7.1 rings, aspect-ratio screens). 1.0.19: Lucent - the grey glass and plain white badges are coloured by kind (resolution, source, video / audio codec, channels, container, bit depth, aspect ratio, HDR, language), still see-through. 1.0.18: Four new FR-Badges looks - Glass Vibrant (the glossy candy pills), Pastel, Glow Bar and Pixel. Solid follows FR-Badges to flat single-colour pills. New DD+ / Atmos DD+ artwork. IMAX player pill and the 1.00 / 1.19 / 1.43 / 1.50 / 1.90 aspect-ratio badges are back in every style; Neon Icon's Dolby Vision 2 pill redrawn. 1.0.16: Neon Icon refreshed from FR-Badges HEAD (new language flags).</news>
+        <summary lang="en_GB">Lucent, Retro Logos and 17 FR-Badges styles of media-flag badges for Arctic Fuse 3 (Piers)</summary>
+        <summary lang="ar_SA">شارات الوسائط بنمط لوسنت والشعارات العتيقة و17 نمطاً من FR-Badges لواجهة Arctic Fuse 3 (Piers)</summary>
+        <description lang="en_GB">Nineteen looks for the codec, HDR, audio, channel, source, aspect-ratio and language badges in the Arctic Fuse 3 Piers player OSD and footer, laid out like resource.images.af3.classicflags/colorful. Chosen in AB Tools (Toggles &gt; AF3: OSD Flags Style). Badge artwork: FR-Badges by farizmohd70 (MIT licence, github.com/farizmohd70/FR-Badges); aspect-ratio badges drawn to match. Each style also carries a lucent_player/ copy named like the AF3 Lucent Player pills; lucent/lucent_player holds the Lucent pills themselves (from the Lucent skin by djdirty60, GPL-2.0-or-later). retro/ holds the logos of the classic Kodi media-flags pack.</description>
+        <description lang="ar_SA">تسعة عشر نمطاً لشارات الترميز وHDR والصوت والقنوات والمصدر ونسبة العرض واللغة في شاشة التشغيل وأسفل الشاشة في نسخة Piers من Arctic Fuse 3، بنفس ترتيب مجلدات الشارات الكلاسيكية. يُختار النمط من AB Tools (التبديلات &gt; AF3: نمط شارات التشغيل). رسوم الشارات: FR-Badges من farizmohd70 (رخصة MIT).</description>
         <platform>all</platform>
         <license>MIT</license>
         <source>https://github.com/farizmohd70/FR-Badges</source>

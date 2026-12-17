@@ -70,8 +70,9 @@ EXTRAS = (EXTRA_MARK + '\n'
           + _img(110, '$VAR[ABK_LP_ExtraDir]/aspectratio/$INFO[VideoPlayer.VideoAspect].png', '!String.IsEmpty(VideoPlayer.VideoAspect)')
           + _img(160, '$VAR[ABK_LP_ExtraDir]/other/language/$INFO[VideoPlayer.AudioLanguage].png', '!String.IsEmpty(VideoPlayer.AudioLanguage)',
                  '$VAR[ABK_LP_ExtraDir]/other/language/fallback.png')
-          + _img(160, '$VAR[ABK_LP_ExtraDir]/other/language/$INFO[VideoPlayer.SubtitlesLanguage].png',
-                 'VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)',
+          # 5.2.25: abk.lp.sublang (stream_badges.py) first - add-on subtitles have no infolabel language
+          + _img(160, '$VAR[ABK_LP_SubLangImg]',
+                 'VideoPlayer.SubtitlesEnabled',
                  '$VAR[ABK_LP_ExtraDir]/other/language/fallback.png'))
 
 

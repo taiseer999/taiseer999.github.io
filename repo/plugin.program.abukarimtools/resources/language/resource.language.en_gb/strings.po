@@ -3089,7 +3089,7 @@ msgid "This Arctic Fuse 3 version does not support flag styles yet. Update the s
 msgstr ""
 
 msgctxt "#32240"
-msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
+msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
 msgstr ""
 
 msgctxt "#32241"
@@ -4882,5 +4882,13 @@ msgstr ""
 
 msgctxt "#32750"
 msgid "Done - play the video again."
+msgstr ""
+
+msgctxt "#32751"
+msgid "Retro Logos"
+msgstr ""
+
+msgctxt "#32752"
+msgid "The glossy brand logos of the classic Kodi media flags: Dolby, dts, DivX, Blu-ray, HD DVD ..."
 msgstr ""
 

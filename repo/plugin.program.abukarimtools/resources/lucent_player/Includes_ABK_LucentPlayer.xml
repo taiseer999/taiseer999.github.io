@@ -23,6 +23,15 @@
         <value>flags/colorful</value>
     </variable>
 
+    <!-- 5.2.25: subtitle language badge - Kodi leaves VideoPlayer.SubtitlesLanguage empty for
+         subtitles an add-on loads (Najd, a4k ...); stream_badges.py reads it from JSON-RPC
+         (abk.lp.sublang). Language still unknown: the subtitles badge. -->
+    <variable name="ABK_LP_SubLangImg">
+        <value condition="!String.IsEmpty(Window(Home).Property(abk.lp.sublang))">$VAR[ABK_LP_ExtraDir]/other/language/$INFO[Window(Home).Property(abk.lp.sublang)].png</value>
+        <value condition="!String.IsEmpty(VideoPlayer.SubtitlesLanguage)">$VAR[ABK_LP_ExtraDir]/other/language/$INFO[VideoPlayer.SubtitlesLanguage].png</value>
+        <value>$VAR[ABK_LP_ExtraDir]/other/subt.png</value>
+    </variable>
+
     <!-- 4.8.69: AF3 OSD Flags Style (af3_flagstyle.py) -->
     <variable name="ABK_LP_FlagDir">
         <value condition="String.IsEqual(Skin.String(abk.flagstyle),off)">abk_lp/flags</value>
@@ -379,8 +388,8 @@
                     <width>128</width>
                     <height>41</height>
                     <aspectratio>keep</aspectratio>
-                    <texture background="true" fallback="$VAR[ABK_LP_ExtraDir]/other/language/fallback.png">$VAR[ABK_LP_ExtraDir]/other/language/$INFO[VideoPlayer.SubtitlesLanguage].png</texture>
-                    <visible>VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)</visible>
+                    <texture background="true" fallback="$VAR[ABK_LP_ExtraDir]/other/language/fallback.png">$VAR[ABK_LP_SubLangImg]</texture>
+                    <visible>VideoPlayer.SubtitlesEnabled</visible>
                 </control>
                 </control>
             <control type="label">
@@ -782,8 +791,8 @@
                     <width>128</width>
                     <height>41</height>
                     <aspectratio>keep</aspectratio>
-                    <texture background="true" fallback="$VAR[ABK_LP_ExtraDir]/other/language/fallback.png">$VAR[ABK_LP_ExtraDir]/other/language/$INFO[VideoPlayer.SubtitlesLanguage].png</texture>
-                    <visible>VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)</visible>
+                    <texture background="true" fallback="$VAR[ABK_LP_ExtraDir]/other/language/fallback.png">$VAR[ABK_LP_SubLangImg]</texture>
+                    <visible>VideoPlayer.SubtitlesEnabled</visible>
                 </control>
                 </control>
             </control>
@@ -1120,8 +1129,8 @@
                     <width>128</width>
                     <height>41</height>
                     <aspectratio>keep</aspectratio>
-                    <texture background="true" fallback="$VAR[ABK_LP_ExtraDir]/other/language/fallback.png">$VAR[ABK_LP_ExtraDir]/other/language/$INFO[VideoPlayer.SubtitlesLanguage].png</texture>
-                    <visible>VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)</visible>
+                    <texture background="true" fallback="$VAR[ABK_LP_ExtraDir]/other/language/fallback.png">$VAR[ABK_LP_SubLangImg]</texture>
+                    <visible>VideoPlayer.SubtitlesEnabled</visible>
                 </control>
                 </control>
                 <control type="label" id="14508">

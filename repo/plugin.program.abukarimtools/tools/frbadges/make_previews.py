@@ -102,6 +102,9 @@ def card(style):
         k = int(r * 0.7)
         d.line((c[0] - k, c[1] + k, c[0] + k, c[1] - k), fill=(255, 255, 255, 235), width=14)
         im.alpha_composite(lay)
+    elif style == 'retro':                         # 5.2.24: no AV1 / REMUX logo in the pack
+        rows = [['4K', 'HDR10', 'DV', 'HDR10+'], ['ATMOS', 'TRUEHD', 'DTS-X', 'DD+'], ['HEVC', 'AVC', '7.1', 'BLURAY']]
+        grid(im, [pills(lp(style), r, PH) for r in rows], SIDE, W - SIDE)
     else:
         grid(im, [pills(lp(style), r, PH) for r in ROWS], SIDE, W - SIDE)
     player_bar(im, light)
@@ -111,7 +114,7 @@ def card(style):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     ONLY = sys.argv[3:]                            # 1.0.18: optional style names (just the new / changed cards)
-    for st in ONLY or ('auto', 'colorful', 'lucent', 'glass', 'glassvibrant', 'solid', 'frost', 'whiteblack', 'blackwhite',
+    for st in ONLY or ('auto', 'colorful', 'retro', 'lucent', 'glass', 'glassvibrant', 'solid', 'frost', 'whiteblack', 'blackwhite',
                        'minimal', 'pastel', 'light', 'icondark', 'iconlight', 'split', 'neonicon', 'textwhite',
                        'textblack', 'glowbar', 'pixel', 'off'):
         card(st).quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(
