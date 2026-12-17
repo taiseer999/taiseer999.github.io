@@ -1,3 +1,17 @@
+v5.2.29  (2026-12-17)
+- Two Kodi crashes fixed (crash logs 2026-12-17 10:45:49 and 10:50:46):
+  * Skin rebuilds started by AB Tools (AF3 update, New Look, hubs, tabs) no
+    longer let script.skinvariables reload the skin by itself 45-120 s later,
+    whatever was on screen. That reload landed 2 s after Last Played opened
+    and crashed Kodi. The build now runs with no_reload; AB Tools reloads the
+    skin once the build is done and no add-on window, dialog or OSD is up.
+  * The guarded skin reload also waits while any add-on window (ids
+    13000-13099: Last Played, YouTube TV, source lists) is open.
+  * YouTube TV look v8: previews use one Player / Monitor for the whole
+    window. New ones made in short-lived threads were freed while Kodi still
+    had their "playback stopped" call queued - Kodi crashed when a preview
+    ended (SIGBUS in makePendingCalls).
+
 v5.2.28  (2026-12-17)
 - Arctic Fuse 3 3.8.1 (Piers 55.12.65 / Omega 55.12.46) reworked the OSD:
   gradient focus highlights and progress bars, and the stream / plot popups

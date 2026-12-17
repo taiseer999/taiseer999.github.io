@@ -25,11 +25,13 @@ ABUKARIM Wizard's Patch GUI bump Shortcuts.RebuildDateTime first - so do we.
                      are rebuilt the next time that skin loads.
 """
 
+import json
 import os
 import re
 import time
 
 import xbmc
+import xbmcgui
 import xbmcvfs
 
 ADDON_DATA = xbmcvfs.translatePath('special://profile/addon_data/')
@@ -146,6 +148,108 @@ def busy():
     return ''
 
 
+# ---------------------------------------------------------------------------
+# 5.2.29: our builds no longer let script.skinvariables reload the skin itself.
+# Its ReloadSkin() comes 45-120 s after the build starts, whatever is on screen
+# then; under an open add-on window (Last Played, YouTube TV, a source list) it
+# crashed Kodi (SIGSEGV, crash log 2026-12-17 10:45:49: AF3 update -> New Look
+# -> rebuild -> reload 2 s after Last Played opened). We run the skin's own
+# build list from a copy that adds no_reload=true to the template build, and
+# owe the reload: once the build has written its files, the patcher's guarded
+# reload (no add-on window, dialog or OSD up) does it.
+# ---------------------------------------------------------------------------
+NO_RELOAD_JSON = os.path.join(ADDON_DATA, 'plugin.program.abukarimtools',
+                              'skinvariables_build_noreload.json')
+RELOAD_OWED = os.path.join(ADDON_DATA, 'plugin.program.abukarimtools',
+                           'skinvariables_build.reload')
+RELOAD_OWED_MAX = 900   # s: a build that never wrote anything owes nothing
+
+
+def _no_reload_copy(skin_id):
+    """Path of the skin's build list with no_reload=true on every template build,
+    or '' when that cannot be made (then the skin's own list runs, as before)."""
+    try:
+        src = xbmcvfs.translatePath('special://home/addons/%s/shortcuts/'
+                                    'skinvariables-build-templates.json' % skin_id)
+        with open(src, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        hits = [0]
+
+        def walk(v):
+            if isinstance(v, str):
+                if 'action=buildtemplate' in v and 'no_reload' not in v:
+                    hits[0] += 1
+                    return v + '&no_reload=true'
+                return v
+            if isinstance(v, list):
+                return [walk(x) for x in v]
+            if isinstance(v, dict):
+                return {k: (walk(x) if k != 'infolabels' else x) for k, x in v.items()}
+            return v
+
+        data = walk(data)
+        if not hits[0]:
+            return ''
+        os.makedirs(os.path.dirname(NO_RELOAD_JSON), exist_ok=True)
+        with open(NO_RELOAD_JSON, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        return NO_RELOAD_JSON
+    except Exception as e:
+        _log('%s: no-reload build list failed (%s) - the build reloads itself'
+             % (skin_id, e), xbmc.LOGWARNING)
+        return ''
+
+
+def _owe_reload():
+    try:
+        os.makedirs(os.path.dirname(RELOAD_OWED), exist_ok=True)
+        with open(RELOAD_OWED, 'w', encoding='utf-8') as f:
+            f.write(xbmc.getSkinDir())
+    except Exception as e:
+        _log('could not note owed reload: %s' % e, xbmc.LOGWARNING)
+
+
+def reload_owed():
+    """Watchdog poll: once a no-reload build has written its files, hand the
+    reload to the patcher's guarded one. True if handed over. Never raises."""
+    try:
+        if not os.path.exists(RELOAD_OWED):
+            return False
+        owed_at = os.path.getmtime(RELOAD_OWED)
+        with open(RELOAD_OWED, 'r', encoding='utf-8') as f:
+            skin = f.read().strip()
+        if skin and skin != xbmc.getSkinDir():
+            os.remove(RELOAD_OWED)               # other skin now: it loaded fresh
+            return False
+        if busy():
+            return False
+        if last_generated_write() < owed_at:
+            if time.time() - owed_at > RELOAD_OWED_MAX:
+                os.remove(RELOAD_OWED)           # nothing was written: nothing to show
+            return False
+        os.remove(RELOAD_OWED)
+        from resources.lib import patcher
+        patcher._mark_skin_reload()              # newer than the build's files
+        _log('build finished - skin reload handed to the guarded reload')
+        return True
+    except Exception as e:
+        _log('owed reload check failed: %s' % e, xbmc.LOGWARNING)
+        return False
+
+
+def addon_window_open():
+    """True while a script window/dialog (Kodi ids 13000-13099: Last Played,
+    YouTube TV, source lists, AB Tools pages) is on screen. ReloadSkin() under
+    one rebuilds it while its script keeps the old controls - Kodi crashes."""
+    try:
+        for wid in (xbmcgui.getCurrentWindowId(), xbmcgui.getCurrentWindowDialogId()):
+            if 13000 <= wid <= 13099:
+                return True
+    except Exception:
+        pass
+    return False
+
+
 # 5.0.7: one build at a time. On a slow box (Ugoos AM9: a template build took
 # 80-117 s right after an AF3 reinstall) two or three builds started within
 # seconds of each other - patcher, New Look, the skin's own first load - each
@@ -206,10 +310,14 @@ def force(skin_id):
             return True
         _note_build_started()
         xbmc.executebuiltin('Skin.SetString(%s,%s)' % (STAMP_ID, stamp))
+        build_list = _no_reload_copy(skin_id)
+        if build_list:
+            _owe_reload()
         xbmc.executebuiltin('RunScript(script.skinvariables,run_executebuiltin='
-                            'special://skin/shortcuts/skinvariables-build-templates.json,'
-                            'use_rules)')
-        _log('%s: rebuild started (active skin, stamp %s)' % (skin_id, stamp))
+                            '%s,use_rules)' % (build_list or
+                            'special://skin/shortcuts/skinvariables-build-templates.json'))
+        _log('%s: rebuild started (active skin, stamp %s%s)'
+             % (skin_id, stamp, ', reload held for a safe moment' if build_list else ''))
         return True
     try:
         return _mark_settings_file(skin_id, stamp)

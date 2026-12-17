@@ -8485,6 +8485,14 @@ def reload_skin_if_pending():
                                   'Window.IsActive(busydialog) | '
                                   'Window.IsActive(busydialognocancel)'):
             return False
+        # 5.2.29: never under an add-on's own window (Last Played, YouTube TV,
+        # a source list): ReloadSkin there crashed Kodi (2026-12-17 10:45:49).
+        try:
+            from resources.lib import skin_rebuild as _sr
+            if _sr.addon_window_open():
+                return False
+        except Exception:
+            pass
         # 4.10.5: never under the open AB Tools page. A ReloadSkin() there
         # rebuilds the window while its script keeps the old controls: the
         # category list still moves (skin side) but the item list on the left

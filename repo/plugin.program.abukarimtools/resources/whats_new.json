@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.29",
+   "en": [
+    "Fixed two Kodi crashes: the skin no longer reloads under an open add-on window (Last Played, YouTube TV) after a menu rebuild, and YouTube TV previews no longer crash Kodi when they end."
+   ],
+   "ar": [
+    "إصلاح انهيارين في كودي: لم تعد الواجهة تُعاد تحميلها فوق نافذة إضافة مفتوحة (آخر ما شوهد، يوتيوب TV) بعد إعادة بناء القوائم، ولم تعد معاينات يوتيوب TV تُسقط كودي عند انتهائها."
+   ]
+  },
+  {
    "v": "5.2.28",
    "en": [
     "Ready for the new Arctic Fuse 3 (3.8.1): the Lucent Look glass player buttons, its own progress bar and the OSD panel background work again."

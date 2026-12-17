@@ -40,8 +40,30 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '7'
+VERSION = '8'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
+
+# v8 (AB Tools 5.2.29): ONE xbmc.Player and ONE xbmc.Monitor for the whole window, kept until the
+# script ends. Each preview made new ones in short-lived threads (timer, watcher, stop); one freed
+# while Kodi still had its onPlayBackStopped queued crashed Kodi in makePendingCalls() when the
+# preview ended (SIGBUS, crash log 2026-12-17 10:50:46).
+_SHARED = {}
+_SHARED_LOCK = threading.Lock()
+
+
+def _player():
+    with _SHARED_LOCK:
+        if 'player' not in _SHARED:
+            _SHARED['player'] = xbmc.Player()
+        return _SHARED['player']
+
+
+def _monitor():
+    with _SHARED_LOCK:
+        if 'monitor' not in _SHARED:
+            _SHARED['monitor'] = xbmc.Monitor()
+        return _SHARED['monitor']
+
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
             'sound': True, 'fullscreen': True, 'autoplay': True,
             'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0}
@@ -309,7 +331,7 @@ class Previews(object):
             try:
                 if xbmcgui.getCurrentWindowId() != getattr(self.window, '_abk_window_id', None):
                     return
-                if xbmcgui.getCurrentWindowDialogId() != NO_DIALOG or xbmc.Player().isPlaying():
+                if xbmcgui.getCurrentWindowDialogId() != NO_DIALOG or _player().isPlaying():
                     return  # a menu is up, or something plays: never cut off what the viewer started
                 focused = self._focused()
             except (RuntimeError, AttributeError, KeyError):
@@ -332,7 +354,7 @@ class Previews(object):
         threading.Thread(target=self._watch, args=(token, video_id), name='abk-yt-preview').start()
 
     def _watch(self, token, video_id):
-        monitor, player = xbmc.Monitor(), xbmc.Player()
+        monitor, player = _monitor(), _player()
 
         def ours():
             try:
@@ -371,7 +393,7 @@ class Previews(object):
             video_id = self._playing
             if not video_id:
                 return
-            player = xbmc.Player()
+            player = _player()
             try:
                 if player.isPlaying() and video_id in player.getPlayingFile():
                     player.stop()
@@ -398,7 +420,7 @@ class Previews(object):
         at = None
         if video_id and video_id == self._playing:
             try:
-                player = xbmc.Player()
+                player = _player()
                 if player.isPlaying() and video_id in player.getPlayingFile():
                     at = int(player.getTime()) or None
             except RuntimeError:
@@ -575,7 +597,7 @@ class _Dimmer(object):
 
     @classmethod
     def _run(cls, window, stop):
-        monitor = xbmc.Monitor()
+        monitor = _monitor()
         while not stop.is_set() and not monitor.waitForAbort(cls.CHECK):
             minutes = config()['dim']
             if not minutes:
@@ -730,11 +752,11 @@ def _up_next(window, ended, router, related):
     xbmcgui.Dialog().notification(heading, '%s - %s' % (nxt.get('title') or '', hint), xbmcgui.NOTIFICATION_INFO,
                                   UP_NEXT_WAIT * 1000, False)
     asked = time.time()
-    monitor = xbmc.Monitor()
+    monitor = _monitor()
     while time.time() - asked < UP_NEXT_WAIT:
         if monitor.waitForAbort(0.25):
             return
-        if window.__dict__.get('_abk_key_at', 0) > asked or xbmc.Player().isPlaying():
+        if window.__dict__.get('_abk_key_at', 0) > asked or _player().isPlaying():
             _log('up next cancelled')
             return
     if hasattr(related, 'tv_open') and not related.tv_open():

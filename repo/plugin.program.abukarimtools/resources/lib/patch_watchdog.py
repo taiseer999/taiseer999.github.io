@@ -383,6 +383,13 @@ def _watch(monitor, targets):
         except Exception as e:
             _log('static-target poll failed (ignored): %s' % e, xbmc.LOGWARNING)
 
+        # 5.2.29: a rebuild of ours that finished owes its skin reload
+        try:
+            from resources.lib import skin_rebuild as _sr
+            _sr.reload_owed()
+        except Exception as e:
+            _log('owed reload check failed (ignored): %s' % e, xbmc.LOGWARNING)
+
         # Retry a skin reload that was deferred (playback / modal dialog).
         patcher.reload_skin_if_pending()
 
