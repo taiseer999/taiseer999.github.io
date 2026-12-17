@@ -871,15 +871,54 @@ def force_restart(reason=''):
     """
     _log('Force restart%s via ABUKARIM Wizard > Maintenance > Force Close'
          % (' (%s)' % reason if reason else ''))
+    _persist_gui_settings()
     if not _is_coreelec():
         _notify_quit()
-    xbmc.sleep(1500)          # let Kodi write pending settings / the notification show
+    xbmc.sleep(1500)          # let the notification show
     wiz = xbmcvfs.translatePath('special://home/addons/%s/addon.xml' % WIZARD_ID)
     if os.path.isfile(wiz):
         xbmc.executebuiltin('RunPlugin(plugin://%s/?mode=18)' % WIZARD_ID)
         xbmc.sleep(5000)
         _log('wizard Force Close did not exit Kodi - exiting directly')
     os._exit(1)
+
+
+# 5.2.27: a force close (os._exit) skips Kodi's save of guisettings.xml, so
+# every GUI setting changed in memory since the last save was lost on the
+# restart: kodi.log 2026-12-17 09:47:26 "colours Lucent Glass -> Lucent Glass
+# AMOLED", Font & Size forced the restart at 09:48:00, and the box came back
+# on "Lucent Glass" (lucent_keep then took that as the user's choice). These
+# are the settings our tools change right before a restart.
+_KEEP_ON_RESTART = ('lookandfeel.skin', 'lookandfeel.skincolors',
+                    'lookandfeel.font', 'lookandfeel.skintheme',
+                    'locale.language')
+
+
+def _persist_gui_settings():
+    """Write Kodi's current values of _KEEP_ON_RESTART (and, through the save
+    trigger, every other in-memory setting) to guisettings.xml before the
+    force close. Never raises."""
+    try:
+        import json
+        values = {}
+        for sid in _KEEP_ON_RESTART:
+            try:
+                r = json.loads(xbmc.executeJSONRPC(json.dumps({
+                    'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.GetSettingValue',
+                    'params': {'setting': sid}})))
+                v = r.get('result', {}).get('value')
+            except Exception:
+                v = None
+            if isinstance(v, str) and v:
+                values[sid] = v
+        from resources.lib import settings_flush
+        if settings_flush.flush(values):
+            _log('GUI settings saved before the restart: %s' % values)
+        else:
+            _log('GUI settings may not survive the restart: %s' % values,
+                 xbmc.LOGWARNING)
+    except Exception as e:
+        _log('GUI settings save before restart failed: %s' % e, xbmc.LOGWARNING)
 
 
 def _restart_kodi():

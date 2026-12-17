@@ -1,3 +1,11 @@
+v5.2.27  (2026-12-17)
+- Glass / font / language changes now survive the restart that applies them.
+  Every AB Tools restart is a force close, which skips Kodi's save of
+  guisettings.xml, so a change Kodi only held in memory was lost: the Lucent
+  Glass AMOLED colours came back as plain Lucent Glass after Font & Size
+  restarted Kodi. The restart now saves the skin, colour theme, font, theme
+  and language (and everything else Kodi holds) to guisettings.xml first.
+
 v5.2.26  (2026-12-17)
 - Fresh install: AB Tools sat idle after the first boot. The box started with
   a first-run lock left over from an earlier session (kodi.log: "TinyPPI
