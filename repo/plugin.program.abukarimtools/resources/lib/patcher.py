@@ -2463,6 +2463,15 @@ PATCHES = [
         'already_patched_check': '<!-- ABUKARIM: Lucent OSD buttons -->',
         'description': 'AF3 Lucent Look - glass OSD buttons',
     },
+    {   # 5.2.28: AF3 3.8.1 (d882c45) - the round OSD buttons focus with the _H gradient highlight
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Defaults.xml'),
+        'not_found_ok': True,
+        'old': '<include>Texture_Circle_Highlight_Focus_H</include>\n            <texturenofocus colordiffuse="$PARAM[back_colordiffuse]">common/circle.png</texturenofocus>',
+        'new': '<include condition="Skin.HasSetting(abk.lucent)">ABK_Lucent_OSD_Button_Textures</include>  <!-- ABUKARIM: Lucent OSD buttons -->\n            <include>Texture_Circle_Highlight_Focus_H</include>\n            <texturenofocus colordiffuse="$PARAM[back_colordiffuse]">common/circle.png</texturenofocus>',
+        'already_patched_check': '<!-- ABUKARIM: Lucent OSD buttons -->',
+        'description': 'AF3 Lucent Look - glass OSD buttons (3.8.1)',
+    },
     {
         'addon_id': 'skin.arctic.fuse.3',
         'rel_path': os.path.join('1080i', 'Includes_OSD.xml'),
@@ -2535,6 +2544,23 @@ PATCHES = [
         'already_patched_check': 'Player.HasMedia + !Pvr.IsPlayingTv + !Skin.HasSetting(abk.lucent)',
         'description': 'AF3 Lucent Look - AF3 progress bar off',
     },
+    {   # 5.2.28: AF3 3.8.1 (d882c45) - the bars are Object_ProgressBar includes with a gradient
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_OSD.xml'),
+        'not_found_ok': True,
+        'old': ('<param name="info">Player.Progress</param>\n'
+                '            <param name="percent">Control.GetLabel(499)</param>\n'
+                '            <width>100%</width>\n'
+                '            <height>12</height>\n'
+                '            <visible>Player.HasMedia + !Pvr.IsPlayingTv</visible>'),
+        'new': ('<param name="info">Player.Progress</param>\n'
+                '            <param name="percent">Control.GetLabel(499)</param>\n'
+                '            <width>100%</width>\n'
+                '            <height>12</height>\n'
+                '            <visible>Player.HasMedia + !Pvr.IsPlayingTv + !Skin.HasSetting(abk.lucent)</visible>'),
+        'already_patched_check': 'Player.HasMedia + !Pvr.IsPlayingTv + !Skin.HasSetting(abk.lucent)',
+        'description': 'AF3 Lucent Look - AF3 progress bar off (3.8.1)',
+    },
     {
         'addon_id': 'skin.arctic.fuse.3',
         'rel_path': os.path.join('1080i', 'Includes_OSD.xml'),
@@ -2543,6 +2569,23 @@ PATCHES = [
         'new': '<info>PVR.EpgEventProgress</info>\n            <visible>Pvr.IsPlayingTv + !Skin.HasSetting(abk.lucent)</visible>',
         'already_patched_check': '<visible>Pvr.IsPlayingTv + !Skin.HasSetting(abk.lucent)</visible>',
         'description': 'AF3 Lucent Look - AF3 live TV bar off',
+    },
+    {   # 5.2.28: AF3 3.8.1 (d882c45)
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_OSD.xml'),
+        'not_found_ok': True,
+        'old': ('<param name="info">PVR.EpgEventProgress</param>\n'
+                '            <param name="percent">Control.GetLabel(498)</param>\n'
+                '            <width>100%</width>\n'
+                '            <height>12</height>\n'
+                '            <visible>Pvr.IsPlayingTv</visible>'),
+        'new': ('<param name="info">PVR.EpgEventProgress</param>\n'
+                '            <param name="percent">Control.GetLabel(498)</param>\n'
+                '            <width>100%</width>\n'
+                '            <height>12</height>\n'
+                '            <visible>Pvr.IsPlayingTv + !Skin.HasSetting(abk.lucent)</visible>'),
+        'already_patched_check': '<visible>Pvr.IsPlayingTv + !Skin.HasSetting(abk.lucent)</visible>',
+        'description': 'AF3 Lucent Look - AF3 live TV bar off (3.8.1)',
     },
 
     # ── AF3: Lucent Look, phase 3 (4.6.10) - the info page ──
@@ -3063,6 +3106,15 @@ PATCHES = [
         'new': '\n                <param name="icon">$VAR[ABK_LucentIcon_info]</param>',
         'already_patched_check': '\n                <param name="icon">$VAR[ABK_LucentIcon_info]</param>',
         'description': 'AF3 Lucent Look - popup icon info (button)',
+    },
+    {   # 5.2.28: AF3 3.8.1 (d882c45) - the buttons sit in their own group beside the plot popup
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Custom_1145_OSD_InfoPanel.xml'),
+        'not_found_ok': True,
+        'old': '\n                    <param name="icon">special://skin/extras/icons/info2.png</param>',
+        'new': '\n                    <param name="icon">$VAR[ABK_LucentIcon_info]</param>',
+        'already_patched_check': '<param name="icon">$VAR[ABK_LucentIcon_info]</param>',
+        'description': 'AF3 Lucent Look - popup icon info (button) (3.8.1)',
     },
     {
         'addon_id': 'skin.arctic.fuse.3',
@@ -6216,6 +6268,11 @@ _OSDPANEL_ROW_ANCHOR = ('            <control type="group">\n'
                         '                    <param name="id">$PARAM[id]</param>\n'
                         '                </include>\n'
                         '                <include content="DialogSettings_OSD_Heading">')
+_OSDPANEL_ROW_ANCHOR_381 = ('            <control type="group">\n'
+                            '                <include content="OSD_Stream_ListSlide">\n'
+                            '                    <param name="id">$PARAM[id]</param>\n'
+                            '                </include>\n'
+                            '                <include content="OSD_Heading">')
 PATCHES += [
     {
         'addon_id': 'skin.arctic.fuse.3',
@@ -6246,6 +6303,17 @@ PATCHES += [
                 '            </include>\n' + _OSDPANEL_ROW_ANCHOR),
         'already_patched_check': '<!-- ABUKARIM: OSD panel background -->',
         'description': 'AF3 OSD panel background - audio / subtitle / video lists',
+    },
+    {   # 5.2.28: AF3 3.8.1 (d882c45) renamed DialogSettings_OSD_Heading -> OSD_Heading
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_OSD.xml'),
+        'not_found_ok': True,
+        'old': _OSDPANEL_ROW_ANCHOR_381,
+        'new': ('            <include content="ABK_OSD_StreamPanelBg">  <!-- ABUKARIM: OSD panel background -->\n'
+                '                <param name="id">$PARAM[id]</param>\n'
+                '            </include>\n' + _OSDPANEL_ROW_ANCHOR_381),
+        'already_patched_check': '<!-- ABUKARIM: OSD panel background -->',
+        'description': 'AF3 OSD panel background - audio / subtitle / video lists (3.8.1)',
     },
     {
         'addon_id': 'skin.arctic.fuse.3',
@@ -6317,6 +6385,9 @@ PATCHES += [
                 '            <include>DialogSettings_OSD_Heading</include>\n'
                 '            <include>DialogSettings_OSD_List</include>'),
         'already_patched_check': '<!-- ABUKARIM: OSD settings panel -->',
+        # 5.2.28: AF3 3.8.1 (d882c45) dropped DialogSettings_OSD - the OSD settings
+        # open as the standard dialog with its own background panel, so there is
+        # nothing to put behind them there (not_found_ok: skipped)
         'description': 'AF3 OSD panel background - audio / subtitle / video settings',
     },
     {   # first texturenofocus wins: placed before the Lucent Look one

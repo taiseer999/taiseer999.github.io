@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.28",
+   "en": [
+    "Ready for the new Arctic Fuse 3 (3.8.1): the Lucent Look glass player buttons, its own progress bar and the OSD panel background work again."
+   ],
+   "ar": [
+    "جاهز لإصدار Arctic Fuse 3 الجديد (3.8.1): عادت أزرار المشغّل الزجاجية في مظهر Lucent وشريط تقدّمه وخلفية لوحات المشغّل إلى العمل."
+   ]
+  },
+  {
    "v": "5.2.25",
    "en": [
     "New playback badges style: Retro Logos - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD ...), with the language, container and other badges drawn in the same look. Choose it in Flags Style.",
