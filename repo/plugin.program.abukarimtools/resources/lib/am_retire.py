@@ -126,7 +126,7 @@ def start_boot(monitor, delay=60):
         except Exception:
             lock = ''
         for _ in range(120):                  # up to ~1 h
-            busy = (lock and os.path.exists(lock)) or xbmc.getCondVisibility('Player.HasMedia')
+            busy = (lock and patcher.first_run_lock_active()) or xbmc.getCondVisibility('Player.HasMedia')
             if not busy:
                 break
             if monitor.waitForAbort(30):

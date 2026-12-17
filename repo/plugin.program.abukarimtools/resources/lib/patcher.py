@@ -8351,6 +8351,19 @@ _SV_DEFER_PROP = 'abk.skin_reload.sv_wait_since'   # Home window: shared by serv
 _SV_MAX_DEFER  = 300                                # s: never wait longer than this
 
 
+def first_run_lock_active(max_age=7200):
+    """5.2.26: True only while a first-run of THIS Kodi session holds the lock
+    (service.py writes 'pid:<kodi pid>'). A lock left by an earlier session -
+    crash, power cut, a build that shipped one - never blocks anything."""
+    try:
+        if time.time() - os.path.getmtime(_FIRST_RUN_LOCK_FILE) >= max_age:
+            return False
+        with open(_FIRST_RUN_LOCK_FILE, 'r') as f:
+            return f.read().strip() == 'pid:%d' % os.getpid()
+    except Exception:
+        return False
+
+
 def _is_active_skin(addon_id):
     try:
         return addon_id == xbmc.getSkinDir()
@@ -8382,8 +8395,7 @@ def reload_skin_if_pending():
             # The user switched skins since; the new skin loaded fresh files.
             os.remove(_SKIN_RELOAD_MARKER)
             return False
-        if (os.path.exists(_FIRST_RUN_LOCK_FILE) and
-                time.time() - os.path.getmtime(_FIRST_RUN_LOCK_FILE) < 7200):
+        if first_run_lock_active():
             return False                      # never under first-run dialogs
         # 4.12.56: during playback only while the plain video shows (no OSD,
         # seek bar or dialog). Before, the reload waited for playback to end,

@@ -1,3 +1,13 @@
+v5.2.26  (2026-12-17)
+- Fresh install: AB Tools sat idle after the first boot. The box started with
+  a first-run lock left over from an earlier session (kodi.log: "TinyPPI
+  check: setup running" with no setup started), and while that lock looked
+  fresh the auto-patch watchdog waited up to 2 h and the TinyPPI, flag
+  badges, subtitle, Najd, settings and old Account Manager checks all held
+  back. The lock now names the Kodi process that wrote it; the service drops
+  any lock from an earlier Kodi session the moment it starts, and every check
+  counts only a lock from the running session.
+
 v5.2.25  (2026-12-17)
 - Retro Logos (resource.images.af3.frbadges 1.0.21): no borrowed badges left
   in the player row - TS, MKV, AVI, MULTI, AV1, VP9, OPUS, ISO, IMAX, REMUX,

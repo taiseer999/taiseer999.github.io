@@ -226,7 +226,7 @@ def _save_state(state):
 def _first_run_active():
     try:
         from resources.lib import patcher
-        return os.path.exists(patcher._FIRST_RUN_LOCK_FILE)
+        return patcher.first_run_lock_active()      # 5.2.26
     except Exception:
         return False
 

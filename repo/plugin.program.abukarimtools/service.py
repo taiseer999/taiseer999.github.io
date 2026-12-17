@@ -136,6 +136,8 @@ def _lock_is_stale():
         age = time.time() - os.path.getmtime(LOCK_FILE)
     except OSError:
         return False  # doesn't exist -> not stale, just absent
+    if _lock_owner() != _LOCK_OWNER:
+        return True   # 5.2.26: written by an earlier Kodi session
     return age > STALE_LOCK_SECONDS
 
 
@@ -155,6 +157,38 @@ def _clear_stale_lock(context):
             pass
         return False
     return True
+
+
+# 5.2.26: the lock names the Kodi process that wrote it. Every add-on's Python
+# runs inside kodi.bin, so os.getpid() is the same for the whole session and
+# changes on every Kodi start. No first-run survives a Kodi restart, so a lock
+# from another process is always abandoned - fresh install log 2026-12-17
+# 09:01: the build booted with a leftover lock ("TinyPPI check: setup running"
+# with no run started), which parked the auto-patch watchdog for 2 h and held
+# back TinyPPI / flags / Najd / settings checks. The 30-min age rule alone
+# could not catch it: the lock was minutes old.
+_LOCK_OWNER = 'pid:%d' % os.getpid()
+
+
+def _lock_owner():
+    try:
+        with open(LOCK_FILE, 'r') as f:
+            return f.read().strip()
+    except OSError:
+        return None
+
+
+def _clear_foreign_lock():
+    """Boot: drop a first-run lock left by an earlier Kodi session."""
+    owner = _lock_owner()
+    if owner is None or owner == _LOCK_OWNER:
+        return
+    _log('Leftover first-run lock from an earlier session (%s) - removed.'
+         % (owner or 'no owner'), xbmc.LOGWARNING)
+    try:
+        os.remove(LOCK_FILE)
+    except OSError:
+        pass
 
 
 def _log(msg, level=xbmc.LOGINFO):
@@ -554,7 +588,7 @@ def run_first_run_sequence(monitor):
 
     try:
         with open(LOCK_FILE, 'w') as f:
-            f.write('running')
+            f.write(_LOCK_OWNER)
     except OSError:
         pass
 
@@ -621,7 +655,7 @@ def run_now(monitor=None, remove_flag=True, force=False, mode=None):
 
     try:
         with open(LOCK_FILE, 'w') as f:
-            f.write('running')
+            f.write(_LOCK_OWNER)
     except OSError:
         pass
 
@@ -1234,6 +1268,13 @@ def _tinyppi_boot(monitor):
 
 def main():
     monitor = xbmc.Monitor()
+
+    # 5.2.26: before anything reads the lock (watchdog, TinyPPI, settings,
+    # flags, Najd ...). Fenced.
+    try:
+        _clear_foreign_lock()
+    except Exception:
+        pass
 
     # 3.1.10: prove in the log that the service launched (on the AM9 it
     # silently never started on some boots), and publish a heartbeat that the

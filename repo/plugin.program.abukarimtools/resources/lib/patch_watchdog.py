@@ -235,8 +235,7 @@ def first_run_active():
     a lock older than 2 h is an abandoned one from a crash). Sweeps and their
     toasts must not run under the setup dialogs."""
     try:
-        return (os.path.exists(_FIRST_RUN_LOCK) and
-                time.time() - os.path.getmtime(_FIRST_RUN_LOCK) < 7200)
+        return patcher.first_run_lock_active()      # 5.2.26: this session only
     except Exception:
         return False
 

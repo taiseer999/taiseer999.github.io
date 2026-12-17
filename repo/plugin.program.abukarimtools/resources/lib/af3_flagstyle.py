@@ -406,7 +406,7 @@ def start_boot_ensure(monitor, delay=110):
         except Exception:
             patcher, lock = None, ''
         for _ in range(60):
-            if not ((lock and os.path.exists(lock)) or xbmc.getCondVisibility('Player.HasMedia')):
+            if not ((lock and patcher.first_run_lock_active()) or xbmc.getCondVisibility('Player.HasMedia')):
                 break
             if monitor.waitForAbort(30):
                 return
