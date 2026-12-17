@@ -1543,4 +1543,9 @@ STRINGS = {
     32745: ('Titles and thumbnails', 'العناوين والصور المصغّرة'),
     # 5.2.22: YouTube audio language switch (hooks in mpd.py / sabr.py)
     32746: ('Arabic audio (else English)', 'الصوت العربي (وإلا فالإنجليزي)'),
+    # 5.2.23: inputstream.adaptive rescue (isa_rescue.py)
+    32747: ('Restoring video playback...', 'جارٍ استعادة تشغيل الفيديو...'),
+    32748: ('Video playback restored.', 'عاد تشغيل الفيديو إلى العمل.'),
+    32749: ('Video playback could not be restored without restarting Kodi.', 'تعذّرت استعادة تشغيل الفيديو دون إعادة تشغيل Kodi.'),
+    32750: ('Done - play the video again.', 'تمّ، شغّل الفيديو مرة أخرى.'),
 }

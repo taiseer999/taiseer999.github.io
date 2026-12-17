@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.23",
+   "en": [
+    "When YouTube stops playing with 'Permanent failure', AB Tools tries the video again at once with fixes that need no Kodi restart."
+   ],
+   "ar": [
+    "عندما يتوقف تشغيل YouTube بخطأ Permanent failure، تعيد أدوات AB تشغيل الفيديو فورًا بعد إصلاحات لا تحتاج إلى إعادة تشغيل Kodi."
+   ]
+  },
+  {
    "v": "5.2.22",
    "en": [
     "YouTube: videos play their Arabic audio track when they have one, otherwise English, otherwise the original language. Switch it off in YouTube: TV look > Arabic audio (else English)."

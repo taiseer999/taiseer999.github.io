@@ -182,9 +182,16 @@ def run(auto=False):
         DP.update(pct, T(30184) % addon_id)
         _log('Processing: %s' % addon_id)
 
-        if _addon_installed(addon_id):
+        # 5.2.23: a system copy (special://xbmc/addons, e.g. CoreELEC's own) is
+        # never doubled in special://home/addons - Kodi ignores the lower one
+        # on every scan, and a second inputstream.adaptive was on disk each time
+        # it failed ("Permanent failure", isa_rescue.py)
+        system_copy = os.path.isdir(os.path.join(
+            xbmcvfs.translatePath('special://xbmc/addons/'), addon_id))
+        if _addon_installed(addon_id) or system_copy:
             msg_line = T(30185) % addon_id
-            _log('%s already installed, skipping.' % addon_id)
+            _log('%s already installed%s, skipping.'
+                 % (addon_id, ' (system copy)' if system_copy else ''))
             results.append((True, msg_line))
             continue
 

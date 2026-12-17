@@ -4868,3 +4868,19 @@ msgctxt "#32746"
 msgid "Arabic audio (else English)"
 msgstr ""
 
+msgctxt "#32747"
+msgid "Restoring video playback..."
+msgstr ""
+
+msgctxt "#32748"
+msgid "Video playback restored."
+msgstr ""
+
+msgctxt "#32749"
+msgid "Video playback could not be restored without restarting Kodi."
+msgstr ""
+
+msgctxt "#32750"
+msgid "Done - play the video again."
+msgstr ""
+

@@ -1,0 +1,329 @@
+# -*- coding: utf-8 -*-
+# SPDX-License-Identifier: LicenseRef-ABTools
+# Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
+"""isa_rescue.py - ABUKARIM TOOLS 5.2.23
+
+inputstream.adaptive "Permanent failure", put right without restarting Kodi.
+
+kodi.log 2026-12-06, 12-12, 12-16 and 12-17 (Kodi 22 RC2, AM9): a YouTube video
+stops, Kodi unloads inputstream.adaptive ("Dll Destroyed"), and the next load
+fails at once - "inputstream.adaptive returned bad status "Permanent failure"
+during instance creation" - and so does every load after it until Kodi
+restarts. Kodi 22's own code (AddonDll.cpp) returns that status, never the
+add-on; at info level the only failure that leaves no other line is the
+library path of the add-on coming up empty. What Kodi does there is only in a
+debug log, which was never on when it happened.
+
+So, the moment the failure is seen (a playback error with that line in the
+log), this:
+  1. turns Kodi's debug log on for the rescue only, so the next try writes
+     why the load fails (kept in addon_data/.../isa_rescue.log);
+  2. tries the video again as it is, then after each step that needs no
+     restart, until one plays:
+       rescan  - UpdateLocalAddons: Kodi reads every add-on's information
+                 again, the library path included;
+       toggle  - inputstream.adaptive disabled and enabled again;
+  3. turns the debug log back off and says what worked.
+A YouTube video is played again; any other add-on's link is not (that would
+search its sources again), but the steps still run and the next play tells.
+One rescue at a time, and none for 10 minutes once every step failed.
+
+Also: inputstream.adaptive in special://home/addons that Kodi ignores (the
+system copy in /usr/share/kodi/addons is higher - "will be ignored" on every
+add-on scan; put there by the Binary Installer) is moved to addon_data, out of
+Kodi's way. Never raises.
+"""
+import json
+import os
+import re
+import shutil
+import threading
+import time
+
+import xbmc
+import xbmcgui
+import xbmcvfs
+
+ISA = 'inputstream.adaptive'
+FAIL = b'inputstream.adaptive returned bad status "Permanent failure"'
+OPEN_ERROR = re.compile(rb'error opening \[(.+?)\]')
+YT = 'plugin://plugin.video.youtube/'
+LOG = xbmcvfs.translatePath('special://logpath/kodi.log')
+DATA = xbmcvfs.translatePath('special://profile/addon_data/plugin.program.abukarimtools/')
+NOTES = os.path.join(DATA, 'isa_rescue.log')
+NOTES_MAX = 400 * 1024
+BUSY = 'abk.isa_rescue.busy'          # home window: one rescue at a time, across service copies
+TRY_WAIT = 25.0                       # seconds a retry gets to start playing
+GIVE_UP = 600.0                       # after every step failed: no new rescue for 10 min
+TITLE = 'ABUKARIM TOOLS'
+
+_state = {'pos': -1, 'gave_up': 0.0}
+_players = []
+
+
+def _log(msg, level=xbmc.LOGINFO):
+    xbmc.log('[AbukarimTools ISARescue] %s' % msg, level)
+
+
+def _T(sid, fallback):
+    try:
+        from resources.lib.i18n import T
+        return T(sid) or fallback
+    except Exception:
+        return fallback
+
+
+def _rpc(method, params=None):
+    try:
+        return json.loads(xbmc.executeJSONRPC(json.dumps(
+            {'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params or {}})))
+    except Exception:
+        return {}
+
+
+def _home():
+    return xbmcgui.Window(10000)
+
+
+# ---- the log ----------------------------------------------------------------------------------------
+
+def _size():
+    try:
+        return os.path.getsize(LOG)
+    except OSError:
+        return -1
+
+
+def _read_from(pos):
+    """kodi.log from byte `pos` on (all of it when the log was started again), and its size now."""
+    size = _size()
+    if size < 0:
+        return b'', pos
+    if pos < 0 or size < pos:
+        pos = 0
+    if size == pos:
+        return b'', size
+    try:
+        with open(LOG, 'rb') as handle:
+            handle.seek(pos)
+            return handle.read(size - pos), size
+    except OSError:
+        return b'', pos
+
+
+def _new_failure():
+    """(True, url) when the log written since the last look has the failure, else (False, '')."""
+    chunk, _state['pos'] = _read_from(_state['pos'])
+    at = chunk.rfind(FAIL)
+    if at < 0:
+        return False, ''
+    found = OPEN_ERROR.search(chunk, at)
+    return True, found.group(1).decode('utf-8', 'replace') if found else ''
+
+
+def _keep_notes(start, title):
+    """The log written during the rescue (debug lines included) into isa_rescue.log, newest last."""
+    chunk, _pos = _read_from(start)
+    if not chunk:
+        return
+    try:
+        os.makedirs(DATA, exist_ok=True)
+        old = b''
+        if os.path.exists(NOTES):
+            with open(NOTES, 'rb') as handle:
+                old = handle.read()
+        text = old + ('\n===== %s =====\n' % title).encode('utf-8') + chunk
+        with open(NOTES, 'wb') as handle:
+            handle.write(text[-NOTES_MAX:])
+    except OSError as e:
+        _log('notes not kept: %s' % e, xbmc.LOGWARNING)
+
+
+# ---- debug log for the rescue ------------------------------------------------------------------------
+
+def _debug(on):
+    """Turns Kodi's debug log on/off; returns what it was."""
+    res = _rpc('Settings.GetSettingValue', {'setting': 'debug.showloginfo'})
+    was = bool((res.get('result') or {}).get('value'))
+    if was != on:
+        _rpc('Settings.SetSettingValue', {'setting': 'debug.showloginfo', 'value': on})
+    return was
+
+
+# ---- the steps -----------------------------------------------------------------------------------------
+
+def _step_rescan(monitor):
+    xbmc.executebuiltin('UpdateLocalAddons', True)
+    return not monitor.waitForAbort(3)
+
+
+def _step_toggle(monitor):
+    off = _rpc('Addons.SetAddonEnabled', {'addonid': ISA, 'enabled': False})
+    if off.get('result') != 'OK':
+        _log('%s cannot be disabled (%s) - toggle skipped' % (ISA, off.get('error') or off))
+        return None
+    monitor.waitForAbort(1.5)
+    on = _ensure_enabled()
+    if not on:
+        _log('%s could not be enabled again!' % ISA, xbmc.LOGERROR)
+    return on and not monitor.waitForAbort(1.5)
+
+
+def _enabled():
+    res = _rpc('Addons.GetAddonDetails', {'addonid': ISA, 'properties': ['enabled']})
+    return bool(((res.get('result') or {}).get('addon') or {}).get('enabled'))
+
+
+def _ensure_enabled():
+    """inputstream.adaptive enabled (it is never left off); True when it is."""
+    for _ in range(4):
+        if _enabled():
+            return True
+        _rpc('Addons.SetAddonEnabled', {'addonid': ISA, 'enabled': True})
+        xbmc.sleep(500)
+    return _enabled()
+
+
+STEPS = (('as is', None), ('rescan', _step_rescan), ('toggle', _step_toggle))
+
+
+def _try_play(url, monitor):
+    """Plays `url`; True once a video plays, False when the failure comes back, None on abort."""
+    mark = _size()
+    xbmc.Player().play(url)
+    start = time.monotonic()
+    while time.monotonic() - start < TRY_WAIT:
+        if monitor.waitForAbort(0.5):
+            return None
+        try:
+            if xbmc.Player().isPlayingVideo():
+                return True
+        except Exception:
+            pass
+        chunk, _pos = _read_from(mark)
+        if FAIL in chunk:
+            return False
+    return False
+
+
+def _rescue(url):
+    monitor = xbmc.Monitor()
+    home = _home()
+    replay = url.startswith(YT) and 'preview=' not in url
+    start = _size()
+    was_debug = _debug(True)
+    worked = None
+    try:
+        xbmc.executebuiltin('Dialog.Close(okdialog)')          # Kodi's "playback failed"
+        xbmcgui.Dialog().notification(TITLE, _T(32747, 'Restoring video playback...'),
+                                      xbmcgui.NOTIFICATION_INFO, 4000)
+        for name, step in STEPS:
+            if step is not None:
+                done = step(monitor)
+                if done is False:
+                    return
+                if done is None:
+                    continue
+            if not replay:
+                _log('step "%s" done; %s is not replayed (not a YouTube video)' % (name, url or 'the link'))
+                continue
+            _log('trying %s again after step "%s"' % (url, name))
+            result = _try_play(url, monitor)
+            if result is None:
+                return
+            if result:
+                worked = name
+                break
+        if worked:
+            _log('playback back without a restart - step "%s" did it' % worked)
+            xbmcgui.Dialog().notification(TITLE, _T(32748, 'Video playback restored.'),
+                                          xbmcgui.NOTIFICATION_INFO, 4000)
+        elif not replay:
+            xbmcgui.Dialog().notification(TITLE, _T(32750, 'Done - play the video again.'),
+                                          xbmcgui.NOTIFICATION_INFO, 5000)
+        else:
+            _state['gave_up'] = time.monotonic()
+            _log('every step failed - inputstream.adaptive needs a Kodi restart this time',
+                 xbmc.LOGWARNING)
+            xbmcgui.Dialog().notification(
+                TITLE, _T(32749, 'Video playback could not be restored without restarting Kodi.'),
+                xbmcgui.NOTIFICATION_WARNING, 7000)
+    finally:
+        _ensure_enabled()
+        if not was_debug:
+            _debug(False)
+        _keep_notes(start, '%s  %s  (%s)' % (time.strftime('%Y-%m-%d %H:%M:%S'), url,
+                                             'worked: ' + worked if worked else 'not restored'))
+        _state['pos'] = _size()           # the rescue's own failures are not new ones
+        home.clearProperty(BUSY)
+
+
+def _on_error():
+    xbmc.sleep(400)                       # let Kodi write the lines
+    failed, url = _new_failure()
+    if not failed:
+        return
+    if _state['gave_up'] and time.monotonic() - _state['gave_up'] < GIVE_UP:
+        _log('failure again - every step failed %d s ago, not trying now'
+             % (time.monotonic() - _state['gave_up']))
+        return
+    home = _home()
+    busy = home.getProperty(BUSY)
+    if busy and time.time() - float(busy or 0) < 120:
+        return
+    home.setProperty(BUSY, str(time.time()))
+    _log('inputstream.adaptive "Permanent failure" on %s - rescuing' % (url or 'a video'))
+    try:
+        _rescue(url)
+    except Exception as e:
+        home.clearProperty(BUSY)
+        _log('rescue stopped: %s' % e, xbmc.LOGERROR)
+
+
+class _Watch(xbmc.Player):
+
+    def onPlayBackError(self):
+        if not _home().getProperty(BUSY):
+            threading.Thread(target=_on_error, name='abk-isa-rescue', daemon=True).start()
+
+
+# ---- the copy Kodi ignores -----------------------------------------------------------------------------
+
+def _version(folder):
+    try:
+        with open(os.path.join(folder, 'addon.xml'), encoding='utf-8', errors='replace') as handle:
+            head = handle.read(4096)
+        found = re.search(r'<addon\b[^>]*\bversion="([^"]+)"', head)
+        return tuple(int(p) if p.isdigit() else 0 for p in re.split(r'[.~+-]', found.group(1))) \
+            if found else None
+    except OSError:
+        return None
+
+
+def _move_ignored_copy():
+    system = os.path.join(xbmcvfs.translatePath('special://xbmc/addons/'), ISA)
+    home = os.path.join(xbmcvfs.translatePath('special://home/addons/'), ISA)
+    if not (os.path.isdir(system) and os.path.isdir(home)) or os.path.realpath(system) == os.path.realpath(home):
+        return
+    sys_v, home_v = _version(system), _version(home)
+    if not sys_v or not home_v or home_v >= sys_v:
+        return                            # Kodi uses the one in home: leave it
+    target = os.path.join(DATA, 'ignored_addons', ISA)
+    try:
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        if os.path.exists(target):
+            shutil.rmtree(target, ignore_errors=True)
+        shutil.move(home, target)
+        _log('%s %s in special://home/addons (ignored - system copy %s) moved to %s'
+             % (ISA, '.'.join(map(str, home_v)), '.'.join(map(str, sys_v)), target))
+    except Exception as e:
+        _log('ignored copy not moved: %s' % e, xbmc.LOGWARNING)
+
+
+def start(monitor=None):
+    """service.py: once per service start."""
+    _state['pos'] = _size()
+    _move_ignored_copy()
+    if not _players:
+        _players.append(_Watch())
+    _log('watching for inputstream.adaptive "Permanent failure"')

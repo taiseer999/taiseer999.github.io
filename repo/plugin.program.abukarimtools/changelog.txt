@@ -1,3 +1,18 @@
+v5.2.23  (2026-12-17)
+- New isa_rescue.py: inputstream.adaptive "Permanent failure during instance
+  creation" (Kodi 22 RC2; kodi.log 12-06, 12-12, 12-16, 12-17 - always the
+  first load after the DLL was unloaded, then every load until a restart).
+  On the playback error with that line in kodi.log: Kodi's debug log is
+  turned on for the rescue only, the YouTube video is played again as is,
+  then after UpdateLocalAddons, then after inputstream.adaptive is disabled
+  and enabled (never left disabled), until one plays. Debug log back off;
+  the log of the rescue is kept in addon_data/.../isa_rescue.log. Other
+  add-ons' links are not replayed (the steps still run). One rescue at a
+  time (home property), none for 10 min after every step failed.
+- inputstream.adaptive in special://home/addons that Kodi ignores (system copy
+  higher) is moved to addon_data/.../ignored_addons at service start.
+- Binary Installer: never installs a binary add-on that has a system copy.
+
 v5.2.22  (2026-12-17)
 - YouTube audio language: a video starts on its Arabic audio track when
   YouTube offers one, else English, else its original (YouTube's own "Audio

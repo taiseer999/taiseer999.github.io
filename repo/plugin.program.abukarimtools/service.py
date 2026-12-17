@@ -1637,6 +1637,16 @@ def main():
         _log('Disc streams failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 5.2.23: inputstream.adaptive "Permanent failure" (Kodi 22) - retried
+    # with the steps that need no restart, with a debug log of the retry
+    # (isa_rescue.py). Fenced.
+    try:
+        from resources.lib import isa_rescue
+        isa_rescue.start(monitor)
+    except Exception:
+        _log('ISA rescue failed to start (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # 4.11.0: Usenet for Search All - the 127.0.0.1 NZB server that streams
     # an NZB straight from the news server (usenet_stream.py). Idles until a
     # pick asks it to open a release. Fenced.
