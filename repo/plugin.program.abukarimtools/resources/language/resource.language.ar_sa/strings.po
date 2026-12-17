@@ -4864,3 +4864,7 @@ msgctxt "#32745"
 msgid "Titles and thumbnails"
 msgstr "العناوين والصور المصغّرة"
 
+msgctxt "#32746"
+msgid "Arabic audio (else English)"
+msgstr "الصوت العربي (وإلا فالإنجليزي)"
+

@@ -1,3 +1,18 @@
+v5.2.22  (2026-12-17)
+- YouTube audio language: a video starts on its Arabic audio track when
+  YouTube offers one, else English, else its original (YouTube's own "Audio
+  track" setting is followed then). Run-time hooks appended to the end of
+  plugin.video.youtube's mpd.py (_main_audio_test / _audio_set: DASH, every
+  player) and sabr.py (start_audio / list_item / audio_entry: the TV player
+  over inputstream.sabr); no edits inside YouTube's own code, put back after
+  every YouTube update. The chosen track is also the one marked default and
+  original, so Kodi's "Preferred audio language" on Original / Media default
+  keeps it. A version without these functions logs a warning and plays as
+  before.
+- Switch: YouTube: TV look > "Arabic audio (else English)" (on by default,
+  'audio_ar' in youtube_tv_look.json, read at every playback). Off: YouTube's
+  own choice, as before.
+
 v5.2.21  (2026-12-16)
 - New am_retire.py: removes script.module.acctmgr and script.module.acctvwr
   (add-on folders, addon_data, cached zips in addons/packages, then

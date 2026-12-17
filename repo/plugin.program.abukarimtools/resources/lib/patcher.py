@@ -8010,6 +8010,147 @@ PATCHES += [
 ]
 
 
+# 5.2.22: YouTube's audio language - a video starts on its Arabic track when
+# YouTube offers one, else on English, else on its original (YouTube's own
+# "Audio track" setting is then followed). Switch: AB Tools > YouTube: TV look >
+# Arabic audio (else English) - 'audio_ar' in youtube_tv_look.json, read at
+# every playback, on by default; off = YouTube's own choice, as before. Nothing inside YouTube's code is
+# edited: a hook appended to the end of mpd.py (DASH manifests, every player)
+# and of sabr.py (the TV player over inputstream.sabr) wraps the functions
+# that pick the starting track, at run time. The chosen track is also the one
+# marked default and original, so Kodi's "Preferred audio language" set to
+# "Original stream language" or "Media default" keeps it too. A YouTube
+# version without these functions logs it and plays as before.
+_YT_AUDIO_MARK = '# -- ABK audio language (by ABUKARIM TOOLS) -- v2'
+# v2 (switch) replaces a first hook still at the end of the file (it had no switch)
+_YT_AUDIO_TAIL = r'\s*(?:# -- ABK audio language \(by ABUKARIM TOOLS\) --[\s\S]*)?\Z'
+_YT_AUDIO_MPD_HOOK = (
+    '\n\n' + _YT_AUDIO_MARK + '\n'
+    '# Arabic audio when the video has it, else English, else the original. Put back after every update.\n'
+    "ABK_AUDIO_LANGS = ('ar', 'en')\n"
+    "ABK_AUDIO_SWITCH = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'\n"
+    "_abk_audio_state = {'on': True}\n"
+    '\n'
+    '\n'
+    'def _abk_audio_on():\n'
+    '    """AB Tools > YouTube: TV look > Arabic audio (else English); on when not set."""\n'
+    '    try:\n'
+    '        import json as _abk_json\n'
+    '        import xbmcvfs as _abk_xbmcvfs\n'
+    "        with open(_abk_xbmcvfs.translatePath(ABK_AUDIO_SWITCH), encoding='utf-8') as handle:\n"
+    "            on = _abk_json.load(handle).get('audio_ar', True) is not False\n"
+    '    except Exception:\n'
+    '        on = True\n'
+    "    _abk_audio_state['on'] = on\n"
+    '    return on\n'
+    '\n'
+    '\n'
+    'def _abk_audio_pick(keys):\n'
+    '    """Of (language, name, original, ...) track keys, a test for the track to start on, or None (also when\n'
+    '    the switch is off)."""\n'
+    '    if not _abk_audio_on():\n'
+    '        return None\n'
+    '    keys = list(keys)\n'
+    '    for want in ABK_AUDIO_LANGS:\n'
+    "        found = [k for k in keys if str(k[0] or '').split('-')[0].lower() == want]\n"
+    '        if found:\n'
+    '            found.sort(key=lambda k: (not k[2], any(w in str(k[1]).lower() for w in (\'descri\', \'commentary\'))))\n'
+    '            pick = tuple(found[0][:3])\n'
+    '            return lambda key, pick=pick: tuple(key[:3]) == pick\n'
+    '    return None\n'
+    '\n'
+    '\n'
+    'try:\n'
+    "    if '_abk_main_audio_test' in globals():  # hooked twice: keep the first one\n"
+    "        raise NameError('already hooked')\n"
+    '    _abk_main_audio_test = _main_audio_test\n'
+    '    _abk_audio_set = _audio_set\n'
+    '\n'
+    '    def _main_audio_test(groups, audio_pref, ui_lang):\n'
+    '        try:\n'
+    '            test = _abk_audio_pick(groups)\n'
+    '        except Exception:\n'
+    '            test = None\n'
+    '        return test or _abk_main_audio_test(groups, audio_pref, ui_lang)\n'
+    '\n'
+    '    def _audio_set(set_id, key, group, main):\n'
+    '        # the track played is the one marked original too: Kodi\'s "Original stream language" follows it\n'
+    "        if not _abk_audio_state['on']:\n"
+    '            return _abk_audio_set(set_id, key, group, main)\n'
+    '        return _abk_audio_set(set_id, tuple(key[:2]) + (bool(main),) + tuple(key[3:]), group, main)\n'
+    'except NameError as _abk_exc:\n'
+    '    import xbmc as _abk_xbmc\n'
+    "    _abk_xbmc.log('[plugin.video.youtube] ABK audio language not loaded (mpd): %s' % _abk_exc,\n"
+    '                  _abk_xbmc.LOGWARNING)\n')
+_YT_AUDIO_SABR_HOOK = (
+    '\n\n' + _YT_AUDIO_MARK + '\n'
+    '# The TV player starts on the same track as mpd.py (Arabic, else English, else the original).\n'
+    'try:\n'
+    "    if '_abk_start_audio' in globals():  # hooked twice: keep the first one\n"
+    "        raise NameError('already hooked')\n"
+    '    _abk_start_audio = start_audio\n'
+    '    _abk_audio_entry = audio_entry\n'
+    '    _abk_list_item = list_item\n'
+    "    _abk_chosen = {'track': None}\n"
+    '\n'
+    "    def start_audio(offered, audio_pref='original', ui_lang='en', audio_codec='any'):\n"
+    "        pick = getattr(mpd, '_abk_audio_pick', None)\n"
+    '        try:\n'
+    '            test = pick([mpd._audio_language(f) for f in offered]) if pick and offered else None\n'
+    '        except Exception:\n'
+    '            test = None\n'
+    '        track = [f for f in offered if test(mpd._audio_language(f))] if test else []\n'
+    '        if not track:\n'
+    '            return _abk_start_audio(offered, audio_pref, ui_lang, audio_codec)\n'
+    "        family = getattr(mpd, '_audio_family', None)\n"
+    '        preferred = [f for f in track if family and family(f) == audio_codec] or track\n'
+    "        return max(preferred, key=lambda f: f.get('bitrate', 0))\n"
+    '\n'
+    '    def list_item(*args, **kwargs):\n'
+    "        audio = args[5] if len(args) > 5 else kwargs.get('audio')\n"
+    "        on = getattr(mpd, '_abk_audio_on', lambda: False)()\n"
+    "        _abk_chosen['track'] = mpd._audio_language(audio) if audio and on else None\n"
+    '        try:\n'
+    '            return _abk_list_item(*args, **kwargs)\n'
+    '        finally:\n'
+    "            _abk_chosen['track'] = None\n"
+    '\n'
+    '    def audio_entry(fmt):\n'
+    '        # the track played is marked default + original (d, o), so Kodi keeps it\n'
+    '        text = _abk_audio_entry(fmt)\n'
+    "        parts = text.split('|')\n"
+    "        if _abk_chosen['track'] is None or len(parts) != 6:\n"
+    '            return text\n'
+    "        flags = parts[3].replace('d', '').replace('o', '')\n"
+    "        parts[3] = ('do' + flags) if mpd._audio_language(fmt) == _abk_chosen['track'] else flags\n"
+    "        return '|'.join(parts)\n"
+    'except NameError as _abk_exc:\n'
+    '    import xbmc as _abk_xbmc\n'
+    "    _abk_xbmc.log('[plugin.video.youtube] ABK audio language not loaded (sabr): %s' % _abk_exc,\n"
+    '                  _abk_xbmc.LOGWARNING)\n')
+PATCHES += [
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'mpd.py'),
+        'old': '', 'new': '',
+        'already_patched_check': _YT_AUDIO_MARK,
+        'fallback_pattern': _YT_AUDIO_TAIL,
+        'fallback_repl': _YT_AUDIO_MPD_HOOK.replace('\\', '\\\\'),
+        'not_found_ok': True,
+        'description': 'YouTube - audio: Arabic, else English, else original (mpd.py)',
+    },
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'sabr.py'),
+        'old': '', 'new': '',
+        'already_patched_check': _YT_AUDIO_MARK,
+        'fallback_pattern': _YT_AUDIO_TAIL,
+        'fallback_repl': _YT_AUDIO_SABR_HOOK.replace('\\', '\\\\'),
+        'not_found_ok': True,
+        'description': 'YouTube TV player - audio: Arabic, else English, else original (sabr.py)',
+    },
+]
+
 def _ensure_youtube_fonts():
     """Register / update abk_yt_* in every fontset of the active skin.
     Returns (all_present, wrote). Never raises."""

@@ -1541,4 +1541,6 @@ STRINGS = {
     32743: ('DeArrow (titles without clickbait)', 'DeArrow (عناوين غير مضلِّلة)'),
     32744: ('Titles', 'العناوين'),
     32745: ('Titles and thumbnails', 'العناوين والصور المصغّرة'),
+    # 5.2.22: YouTube audio language switch (hooks in mpd.py / sabr.py)
+    32746: ('Arabic audio (else English)', 'الصوت العربي (وإلا فالإنجليزي)'),
 }
