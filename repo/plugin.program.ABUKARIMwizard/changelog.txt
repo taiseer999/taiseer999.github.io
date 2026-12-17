@@ -1,3 +1,13 @@
+v4.3.9
+- Backup / Restore: the accounts did not come back after a restore. Since
+  4.3.0 the Account Manager keeps them in the wizard's own settings.xml, and
+  the restore never wipes the wizard's data folder and skips files that
+  already exist - so the backup's copy was never written. The restore now
+  takes the account settings from the backup (the wizard's own settings -
+  build, backup folder ... - stay as they are). Backups made before 4.3.0
+  (accounts in addon_data/script.module.acctmgr) are read too, with the old
+  Account Manager's extra files (trakt_sync_list.json ...).
+
 v4.3.8
 - TMDb Helper: the sync provider was forced to MDBList at every boot when
   Trakt was signed in inside TMDb Helper (its Trakt provider) and not in the

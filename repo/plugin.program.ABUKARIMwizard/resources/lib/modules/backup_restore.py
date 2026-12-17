@@ -153,6 +153,10 @@ def restore_build(zippath):
                         xbmc.log(f'Error extracting {filename} - {e}', xbmc.LOGINFO)
                     dp.update(progress_percentage, f'{local_string(30034)}...\n{progress_percentage}%\n{filename}')
                     counter += 1
+                try:
+                    _restore_accounts(z)
+                except Exception as e:
+                    xbmc.log(f'[AB Wizard] Restore accounts failed: {e}', xbmc.LOGERROR)
                 dp.update(100, local_string(30035))  # Done Extracting
                 xbmcgui.Dialog().ok('Restore', 'Restore Complete')
                 setting_set('firstrun', 'true')
@@ -161,3 +165,68 @@ def restore_build(zippath):
             xbmcgui.Dialog().ok('Restore', 'Backup Not Found')
     else:
         return False
+
+
+def _restore_accounts(z):
+    """4.3.9: bring the saved accounts back from the backup.
+
+    The wizard's own data folder is never wiped before a restore and the
+    extract skips files that exist, so the backup's
+    addon_data/plugin.program.ABUKARIMwizard/settings.xml - where the
+    Account Manager keeps every account since 4.3.0 - was never restored.
+    Older backups keep them in addon_data/script.module.acctmgr instead.
+    Only account settings are taken; the wizard's own (build, backup folder
+    ...) stay as they are."""
+    import tempfile
+    try:
+        from acctmgr import migrate
+    except Exception as e:
+        xbmc.log(f'[AB Wizard] Restore accounts: {e}', xbmc.LOGERROR)
+        return 0
+    names = set(z.namelist())
+    new_xml = f'userdata/addon_data/{addon_id}/settings.xml'
+    old_dir = f'userdata/addon_data/{migrate.OLD_AM}/'
+    own = migrate._wizard_ids()
+    values = {}
+    tmp = tempfile.mkdtemp()
+    try:
+        if old_dir + 'settings.xml' in names:          # backup made before 4.3.0
+            z.extract(old_dir + 'settings.xml', tmp)
+            for k, v in migrate._read_old_settings(os.path.join(tmp, old_dir, 'settings.xml')).items():
+                if k not in own and k not in migrate._SKIP:
+                    values[k] = v
+        if new_xml in names:                            # 4.3.0 and newer - wins
+            z.extract(new_xml, tmp)
+            for k, v in migrate._read_old_settings(os.path.join(tmp, new_xml)).items():
+                if k not in own:
+                    values[k] = v
+    except Exception as e:
+        xbmc.log(f'[AB Wizard] Restore accounts: reading backup failed: {e}', xbmc.LOGERROR)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    if not values:
+        return 0
+    import xbmcaddon
+    wiz = xbmcaddon.Addon(addon_id)
+    n = 0
+    for k, v in values.items():
+        try:
+            if wiz.getSetting(k) != v:
+                wiz.setSetting(k, v)
+                n += 1
+        except Exception as e:
+            xbmc.log(f'[AB Wizard] Restore accounts: {k}: {e}', xbmc.LOGWARNING)
+    wiz.setSetting(migrate.FLAG, 'true')
+    # the old Account Manager's extra files (trakt_sync_list.json ...) too
+    for name in names:
+        if name.startswith(old_dir) and not name.endswith('/') and not name.endswith('settings.xml'):
+            dst = os.path.join(home, 'userdata', 'addon_data', addon_id, name[len(old_dir):])
+            if not os.path.exists(dst):
+                try:
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    with z.open(name) as src, open(dst, 'wb') as out:
+                        shutil.copyfileobj(src, out)
+                except Exception as e:
+                    xbmc.log(f'[AB Wizard] Restore accounts: {name}: {e}', xbmc.LOGWARNING)
+    xbmc.log(f'[AB Wizard] Restore accounts: {n} setting(s) restored', xbmc.LOGINFO)
+    return n
