@@ -1,3 +1,11 @@
+v4.3.8
+- TMDb Helper: the sync provider was forced to MDBList at every boot when
+  Trakt was signed in inside TMDb Helper (its Trakt provider) and not in the
+  wizard - the wizard saw MDBList as the only provider. Trakt signed in
+  inside TMDb Helper now counts: with both, the current TMDb Helper choice
+  (or the one picked in the wizard) is kept. Once, at the first boot of
+  4.3.8, a sync the wizard had switched to MDBList goes back to Trakt.
+
 v4.3.7
 - Accounts > Subtitles: OpenSubtitles.com is back. Username + password (+ an
   API key of your own, optional), checked with OpenSubtitles' /login, then

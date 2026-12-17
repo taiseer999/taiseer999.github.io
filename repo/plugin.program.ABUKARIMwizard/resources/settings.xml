@@ -41,6 +41,7 @@
     	</category>
 	<category label="Accounts">
 		<setting id="am.migrated" type="bool" default="false" visible="false" />
+		<setting id="am.tmdbh_repair_438" type="bool" default="false" visible="false" />
 		<setting id="aiostreams.meta" type="text" default="" visible="false" />
 		<setting id="usenet.provider" type="text" default="" visible="false" />
 		<setting id="usenet.indexers" type="text" default="" visible="false" />

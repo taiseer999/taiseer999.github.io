@@ -21,12 +21,36 @@ def trakt_selected():
     return bool(control.setting('trakt.token') and tmdbh_provider.selected())
 
 
+TRAKT_PROVIDER = 'script.module.tmdbhelper.sync.trakt'
+
+
+def helper_trakt_authorized():
+    """Trakt signed in inside TMDb Helper itself (not through the wizard).
+
+    4.3.8: kodi.log 2026-12-17 - Trakt was signed in in TMDb Helper, the wizard
+    had no Trakt token, so MDBList counted as the only provider and every boot
+    forced TMDb Helper's sync over to MDBList.
+    """
+    for addon_id, key in ((TRAKT_PROVIDER, 'token'), (HELPER, 'trakt_token')):
+        try:
+            if xbmc.getCondVisibility('System.HasAddon(%s)' % addon_id) and \
+                    xbmcaddon.Addon(addon_id).getSettingString(key).strip():
+                return True
+        except Exception:
+            pass
+    return False
+
+
+def trakt_authorized():
+    return trakt_selected() or helper_trakt_authorized()
+
+
 def mdblist_authorized():
     return bool(control.setting('mdblist.apikey'))
 
 
 def both_authorized():
-    return available() and trakt_selected() and mdblist_authorized()
+    return available() and trakt_authorized() and mdblist_authorized()
 
 
 def current():
@@ -62,7 +86,7 @@ def prompt_if_both():
     """
     if not both_authorized():
         return
-    if not (provider_ready('trakt') and provider_ready('mdblist')):
+    if not ((not trakt_selected() or provider_ready('trakt')) and provider_ready('mdblist')):
         xbmc.log('AM Lite [TMDb]: Sync-provider choice deferred until both providers are ready', xbmc.LOGINFO)
         return
     current_choice = current()
@@ -86,6 +110,32 @@ def preferred(service):
     if service == 'trakt':
         return trakt_selected()
     return mdblist_authorized()
+
+
+def repair_forced_mdblist():
+    """One-time (4.3.8): give Trakt back the sync if the wizard forced MDBList
+    while Trakt was signed in inside TMDb Helper and no choice was ever made."""
+    if control.setting('am.tmdbh_repair_438') == 'true':
+        return
+    control.setSetting('am.tmdbh_repair_438', 'true')
+    if not available() or control.setting(PREFERENCE) in ('trakt', 'mdblist'):
+        return
+    if not helper_trakt_authorized():
+        return
+    try:
+        if xbmcaddon.Addon(HELPER).getSettingString('sync_provider_watched') != 'mdblist':
+            return
+    except Exception:
+        return
+    control.setSetting(PREFERENCE, 'trakt')
+    addon = xbmcaddon.Addon(HELPER)
+    for key in SYNC_KEYS + ('sync_provider_stats',):
+        try:
+            if addon.getSettingString(key) != 'trakt':
+                addon.setSettingString(key, 'trakt')
+        except Exception:
+            pass
+    xbmc.log('AM Lite [TMDb]: sync provider given back to Trakt (signed in inside TMDb Helper)', xbmc.LOGINFO)
 
 
 def configure(service):

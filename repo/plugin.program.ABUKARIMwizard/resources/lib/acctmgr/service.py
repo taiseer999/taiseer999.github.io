@@ -509,6 +509,12 @@ def run():
 			xbmc.log('AM Lite [TMDb Trakt install]: startup handler failed: %s' % exc, xbmc.LOGERROR)
 	if not abort_requested():
 		try:
+			from acctmgr.modules.sync import tmdbh_choice
+			tmdbh_choice.repair_forced_mdblist()
+		except Exception as exc:
+			xbmc.log('AM Lite [TMDb]: repair failed: %s' % exc, xbmc.LOGERROR)
+	if not abort_requested():
+		try:
 			from acctmgr.modules.sync import tmdbh_mdblist
 			tmdbh_mdblist.startup_install()
 		except Exception as exc:
