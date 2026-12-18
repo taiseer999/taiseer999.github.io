@@ -327,8 +327,10 @@ class Engine(object):
                 return
             self.segs = segs
             _home().setProperty(SEG_PROP, json.dumps({'v': video_id, 'segs': [[s, e, c] for s, e, c, _a in segs]}))
-            if segs:
-                _log('%s: %d SponsorBlock segment(s)' % (video_id, len(segs)))
+            if sb_active(self.cfg):              # 5.2.35: logged for every video, none found too
+                _log('%s: %d SponsorBlock segment(s)%s' % (
+                    video_id, len(segs), (' - ' + ', '.join('%s %d-%ds' % (c, s, e) for s, e, c, _a in segs))
+                    if segs else ''))
         threading.Thread(target=run, name='abk-tt-sponsorblock', daemon=True).start()
 
     def _reset(self):
@@ -388,6 +390,8 @@ class Engine(object):
         if video != self.video:
             self._reset()
             self.video = video
+            _log('YouTube video %s playing (speed %s, SponsorBlock %s)' % (
+                video, self.cfg['tt_speed'], 'on' if sb_active(self.cfg) else 'off'))
             if not _home().getProperty(LIVE_PROP):
                 self._lookup(video)
         try:
@@ -647,6 +651,7 @@ def open_bar(fallback=''):
     """The keymap's button: the bar over a YouTube video, the button's normal job otherwise."""
     video = _home().getProperty(VIDEO_PROP)
     cfg = load()
+    _log('bar button: video=%r has_video=%s' % (video, _is('Player.HasVideo')))
     if not cfg['tt_on'] or not video or not _is('Player.HasVideo') or _home().getProperty(OPEN_PROP):
         if fallback:
             xbmc.executebuiltin(fallback)

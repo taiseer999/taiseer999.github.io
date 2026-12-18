@@ -1,3 +1,26 @@
+v5.2.36  (2026-12-18)
+- Video add-ons that still ask for the retired Account Manager are pointed
+  at AB Wizard (am_redirect.py). kodi.log 2026-12-18 20:51-20:53: Fen Light,
+  POV and Umbrella logged "Unknown addon id 'script.module.acctmgr'" about
+  once a second each and started their own services only ~2 minutes after
+  Kodi, waiting for the Account Manager's Trakt start-up state - which AB
+  Wizard 4.3.0+ now keeps (same setting ids). While script.module.acctmgr is
+  not installed and AB Wizard carries the Account Manager, every
+  plugin.video.* .py that names 'script.module.acctmgr' gets AB Wizard's id
+  there; nothing else changes. Checked at every start of AB Tools' service
+  (an add-on update is fixed again); applies from the next Kodi start.
+
+v5.2.35  (2026-12-18)
+- Playback Rescue no longer stops a script that is only waiting a moment.
+  kodi.log 2026-12-18 20:52:18 (Mac): it stopped TMDbHelper's script.py,
+  because two short waits of DIFFERENT TMDbHelper invokers 50 s apart were
+  counted as one wait. Waits are now kept per invoker, and only an unbroken
+  run of "waiting on thread" lines (no gap over 10 s) of 20 s with nothing
+  playing counts as stuck. The 19:32-19:45 case is still caught.
+- TizenTube player: kodi.log now names each YouTube video it sees, its
+  SponsorBlock segments (also when there are none) and each press of the bar
+  button, so a bar that does not open can be traced.
+
 v5.2.34  (2026-12-18)
 - YouTube: TizenTube player (tt_player.py) - TizenTube's player
   (reisxd/TizenTube, TizenTubeCobalt) for plugin.video.youtube 8 videos.

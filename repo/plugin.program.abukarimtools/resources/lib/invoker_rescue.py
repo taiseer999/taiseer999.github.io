@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
-"""invoker_rescue.py - ABUKARIM TOOLS 5.2.33
+"""invoker_rescue.py - ABUKARIM TOOLS 5.2.33 (5.2.35: per invoker, unbroken waits only)
 
 Playback Rescue: get playback working again without restarting Kodi.
 
@@ -48,6 +48,7 @@ POLL = 2.0
 STUCK_IDLE = 20.0          # automatic: seconds of "waiting" with nothing playing
 FRESH = 6.0                # a "waiting" line this recent means the invoker is still waiting
 REPEAT = 60.0              # the same add-on is stopped at most once a minute
+GAP = 10.0                 # seconds between two "waiting" lines of one invoker that end a run
 
 KEYMAP_DIR = 'special://profile/keymaps/'
 KEYMAP_PATH = KEYMAP_DIR + 'abk-playback-rescue.xml'
@@ -137,26 +138,36 @@ def _read_new():
 
 
 def _update_waiting():
+    """5.2.35: one entry per invoker (its id and path), and one unbroken run of its
+    "waiting on thread" lines - kodi.log 2026-12-18 20:52:18 (Mac): two short waits of
+    DIFFERENT TMDbHelper script.py invokers 50 s apart were taken for one stuck script."""
     for m in WAIT_RE.finditer(_read_new()):
         path = m.group(3)
         if not _target(path):
             continue
-        ts = _ts(m.group(1))
-        first, _last = _waiting.get(path, (ts, ts))
-        _waiting[path] = (min(first, ts), ts)
+        ts, key = _ts(m.group(1)), (m.group(2), path)
+        first, last = _waiting.get(key, (ts, ts))
+        if ts - last > GAP:                      # a new wait of this invoker
+            first = ts
+        _waiting[key] = (min(first, ts), ts)
     now = time.time()
-    for path in [p for p, (_f, last) in _waiting.items() if now - last > 120]:
-        del _waiting[path]
+    for key in [k for k, (_f, last) in _waiting.items() if now - last > 120]:
+        del _waiting[key]
 
 
 def _still_waiting(fresh=FRESH):
-    now = time.time()
-    return [p for p, (_f, last) in _waiting.items() if now - last <= fresh]
+    """{path: seconds it has waited without a break} of invokers still waiting."""
+    now, out = time.time(), {}
+    for (_inv, path), (first, last) in _waiting.items():
+        if now - last <= fresh:
+            out[path] = max(out.get(path, 0.0), last - first)
+    return out
 
 
 def _stop(path):
     _stopped[path] = time.time()
-    _waiting.pop(path, None)
+    for key in [k for k in _waiting if k[1] == path]:
+        del _waiting[key]
     _log('stopping stuck add-on script: %s' % path, xbmc.LOGWARNING)
     xbmc.executebuiltin('StopScript(%s)' % path)
 
@@ -186,7 +197,7 @@ def rescue_now():
     _state['pos'] = -1
     _waiting.clear()
     _update_waiting()
-    stuck = _still_waiting(fresh=4.0)
+    stuck = list(_still_waiting(fresh=4.0))
     for path in stuck:
         _stop(path)
     if stuck:
@@ -208,9 +219,8 @@ def _tick():
     if _state['idle_since'] is None:
         _state['idle_since'] = now
     idle = now - _state['idle_since']
-    for path in _still_waiting():
-        first, _last = _waiting[path]
-        if (idle >= STUCK_IDLE and now - first >= STUCK_IDLE
+    for path, waited in _still_waiting().items():
+        if (idle >= STUCK_IDLE and waited >= STUCK_IDLE
                 and now - _stopped.get(path, 0) > REPEAT):
             _stop(path)
             xbmcgui.Dialog().notification(

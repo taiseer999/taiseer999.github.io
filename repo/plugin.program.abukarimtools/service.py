@@ -1659,6 +1659,17 @@ def main():
         _log('Old Account Manager removal failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 5.2.36: video add-ons that still ask for script.module.acctmgr (Fen Light,
+    # POV, Umbrella: "Unknown addon id" every second at start-up while they wait
+    # for its Trakt state) are pointed at AB Wizard's built-in Account Manager
+    # (am_redirect.py). Background thread. Fenced.
+    try:
+        from resources.lib import am_redirect
+        threading.Thread(target=am_redirect.run, name='abk-am-redirect', daemon=True).start()
+    except Exception:
+        _log('Account Manager redirect failed to start (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # 4.7.22: Search All - when the episode it played ends by itself, Kodi's
     # replay of the launching TMDbHelper item searches the NEXT episode.
     try:
