@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AB Tools 5.2.34: YouTube - TizenTube player, the SponsorBlock Skip button
+     (tt_player.py SkipPrompt): bottom right over the video, OK skips. -->
+<window type="dialog">
+    <defaultcontrol always="true">10</defaultcontrol>
+    <coordinates><left>0</left><top>0</top><width>1920</width><height>1080</height></coordinates>
+    <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="180"/><effect type="slide" start="60,0" end="0,0" tween="cubic" easing="out" time="220"/></animation>
+    <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160"/></animation>
+    <controls>
+        <control type="button" id="10">
+            <left>1344</left><top>860</top><width>480</width><height>76</height>
+            <font>font_mini_bold</font>
+            <textcolor>FF0F0F0F</textcolor><focusedcolor>FF0F0F0F</focusedcolor>
+            <texturefocus border="30" colordiffuse="FFFFFFFF">abk_tt_pill.png</texturefocus>
+            <texturenofocus border="30" colordiffuse="E6FFFFFF">abk_tt_pill.png</texturenofocus>
+            <align>center</align><aligny>center</aligny>
+            <label>$INFO[Window.Property(label)]</label>
+            <onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>
+        </control>
+    </controls>
+</window>

@@ -4900,3 +4900,167 @@ msgctxt "#32754"
 msgid "Player reset - play the video again."
 msgstr ""
 
+msgctxt "#32755"
+msgid "TizenTube player"
+msgstr ""
+
+msgctxt "#32756"
+msgid "Button that opens the player bar"
+msgstr ""
+
+msgctxt "#32757"
+msgid "Long-press OK"
+msgstr ""
+
+msgctxt "#32758"
+msgid "Down"
+msgstr ""
+
+msgctxt "#32759"
+msgid "Red button"
+msgstr ""
+
+msgctxt "#32760"
+msgid "No button"
+msgstr ""
+
+msgctxt "#32761"
+msgid "Playback speed"
+msgstr ""
+
+msgctxt "#32762"
+msgid "Normal"
+msgstr ""
+
+msgctxt "#32763"
+msgid "SponsorBlock"
+msgstr ""
+
+msgctxt "#32764"
+msgid "SponsorBlock categories"
+msgstr ""
+
+msgctxt "#32765"
+msgid "Skip automatically"
+msgstr ""
+
+msgctxt "#32766"
+msgid "Ask (Skip button)"
+msgstr ""
+
+msgctxt "#32767"
+msgid "Skip notices"
+msgstr ""
+
+msgctxt "#32768"
+msgid "Hide the bar after"
+msgstr ""
+
+msgctxt "#32769"
+msgid "Skipped:"
+msgstr ""
+
+msgctxt "#32770"
+msgid "Skip %s"
+msgstr ""
+
+msgctxt "#32771"
+msgid "Jump to highlight"
+msgstr ""
+
+msgctxt "#32772"
+msgid "Speed needs Kodi's \\"Sync playback to display\\" setting. Turn it on now?"
+msgstr ""
+
+msgctxt "#32773"
+msgid "Sponsor"
+msgstr ""
+
+msgctxt "#32774"
+msgid "Self-promotion"
+msgstr ""
+
+msgctxt "#32775"
+msgid "Interaction reminder"
+msgstr ""
+
+msgctxt "#32776"
+msgid "Intro"
+msgstr ""
+
+msgctxt "#32777"
+msgid "Outro"
+msgstr ""
+
+msgctxt "#32778"
+msgid "Preview / recap"
+msgstr ""
+
+msgctxt "#32779"
+msgid "Hook"
+msgstr ""
+
+msgctxt "#32780"
+msgid "Filler"
+msgstr ""
+
+msgctxt "#32781"
+msgid "Non-music section"
+msgstr ""
+
+msgctxt "#32782"
+msgid "Highlight"
+msgstr ""
+
+msgctxt "#32783"
+msgid "Previous"
+msgstr ""
+
+msgctxt "#32784"
+msgid "Play / Pause"
+msgstr ""
+
+msgctxt "#32785"
+msgid "Next"
+msgstr ""
+
+msgctxt "#32786"
+msgid "Speed"
+msgstr ""
+
+msgctxt "#32787"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "#32788"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#32789"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#32790"
+msgid "Quality"
+msgstr ""
+
+msgctxt "#32791"
+msgid "Comments"
+msgstr ""
+
+msgctxt "#32792"
+msgid "Related videos"
+msgstr ""
+
+msgctxt "#32793"
+msgid "Rate"
+msgstr ""
+
+msgctxt "#32794"
+msgid "SponsorBlock"
+msgstr ""
+
+msgctxt "#32795"
+msgid "Stats"
+msgstr ""
+

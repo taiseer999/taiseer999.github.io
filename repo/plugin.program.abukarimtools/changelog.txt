@@ -1,3 +1,25 @@
+v5.2.34  (2026-12-18)
+- YouTube: TizenTube player (tt_player.py) - TizenTube's player
+  (reisxd/TizenTube, TizenTubeCobalt) for plugin.video.youtube 8 videos.
+  TizenTube Cobalt itself is an Android TV app and cannot run inside Kodi /
+  CoreELEC, so its player is rebuilt on Kodi's VideoPlayer; nothing in
+  YouTube's files changes. On the YouTube TV look page > TizenTube player:
+  * Player bar (abk_ttplayer.xml) over a YouTube video, opened by long-press
+    OK (or Down / Red / none): title, channel, red seek bar with the
+    SponsorBlock segments in their colours, and round buttons - previous,
+    play/pause, next, speed, chapters, subtitles, audio, quality, comments,
+    related, rate, SponsorBlock on/off, stats. Up = seek bar (Left/Right
+    10 s). Hides after 6 s without a key. On any other video the button
+    keeps its normal job (keymaps/abk-tizentube-player.xml).
+  * SponsorBlock as TizenTube: per category skip automatically, offer a
+    Skip button (abk_ttskip.xml; intro and outro by default) or leave it;
+    a notice per skip; "Jump to highlight" near the start. Looked up by
+    hash prefix. YouTube's own SponsorBlock is turned off while this one is
+    on and put back after.
+  * Speed kept for every YouTube video (Kodi tempo 0.8-1.5; asks to turn
+    on "Sync playback to display", which tempo needs).
+- YouTube TV look page saves no longer drop keys it does not own.
+
 v5.2.33  (2026-12-18)
 - Playback Rescue (invoker_rescue.py): playback that keeps failing no longer
   needs a Kodi restart. kodi.log / crash log 2026-12-18 19:23-19:46: a plugin

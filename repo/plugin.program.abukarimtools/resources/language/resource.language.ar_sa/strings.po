@@ -4900,3 +4900,167 @@ msgctxt "#32754"
 msgid "Player reset - play the video again."
 msgstr "أُعيد ضبط المشغّل، شغّل الفيديو مرة أخرى."
 
+msgctxt "#32755"
+msgid "TizenTube player"
+msgstr "مشغّل TizenTube"
+
+msgctxt "#32756"
+msgid "Button that opens the player bar"
+msgstr "الزر الذي يفتح شريط المشغّل"
+
+msgctxt "#32757"
+msgid "Long-press OK"
+msgstr "ضغطة مطوّلة على موافق"
+
+msgctxt "#32758"
+msgid "Down"
+msgstr "السهم السفلي"
+
+msgctxt "#32759"
+msgid "Red button"
+msgstr "الزر الأحمر"
+
+msgctxt "#32760"
+msgid "No button"
+msgstr "بلا زر"
+
+msgctxt "#32761"
+msgid "Playback speed"
+msgstr "سرعة التشغيل"
+
+msgctxt "#32762"
+msgid "Normal"
+msgstr "عادية"
+
+msgctxt "#32763"
+msgid "SponsorBlock"
+msgstr "SponsorBlock (تخطّي المقاطع)"
+
+msgctxt "#32764"
+msgid "SponsorBlock categories"
+msgstr "فئات SponsorBlock"
+
+msgctxt "#32765"
+msgid "Skip automatically"
+msgstr "تخطٍّ تلقائي"
+
+msgctxt "#32766"
+msgid "Ask (Skip button)"
+msgstr "سؤال (زر التخطّي)"
+
+msgctxt "#32767"
+msgid "Skip notices"
+msgstr "إشعارات التخطّي"
+
+msgctxt "#32768"
+msgid "Hide the bar after"
+msgstr "إخفاء الشريط بعد"
+
+msgctxt "#32769"
+msgid "Skipped:"
+msgstr "تُخُطّي:"
+
+msgctxt "#32770"
+msgid "Skip %s"
+msgstr "تخطّي %s"
+
+msgctxt "#32771"
+msgid "Jump to highlight"
+msgstr "الانتقال إلى أبرز لحظة"
+
+msgctxt "#32772"
+msgid "Speed needs Kodi's \\"Sync playback to display\\" setting. Turn it on now?"
+msgstr "تتطلّب سرعة التشغيل تفعيل خيار «مزامنة التشغيل مع الشاشة» في Kodi. أتريد تفعيله الآن؟"
+
+msgctxt "#32773"
+msgid "Sponsor"
+msgstr "إعلان راعٍ"
+
+msgctxt "#32774"
+msgid "Self-promotion"
+msgstr "ترويج ذاتي"
+
+msgctxt "#32775"
+msgid "Interaction reminder"
+msgstr "تذكير بالتفاعل"
+
+msgctxt "#32776"
+msgid "Intro"
+msgstr "المقدّمة"
+
+msgctxt "#32777"
+msgid "Outro"
+msgstr "الخاتمة"
+
+msgctxt "#32778"
+msgid "Preview / recap"
+msgstr "معاينة أو ملخّص"
+
+msgctxt "#32779"
+msgid "Hook"
+msgstr "التشويق الافتتاحي"
+
+msgctxt "#32780"
+msgid "Filler"
+msgstr "حشو خارج الموضوع"
+
+msgctxt "#32781"
+msgid "Non-music section"
+msgstr "مقطع غير موسيقي"
+
+msgctxt "#32782"
+msgid "Highlight"
+msgstr "أبرز لحظة"
+
+msgctxt "#32783"
+msgid "Previous"
+msgstr "السابق"
+
+msgctxt "#32784"
+msgid "Play / Pause"
+msgstr "تشغيل / إيقاف مؤقّت"
+
+msgctxt "#32785"
+msgid "Next"
+msgstr "التالي"
+
+msgctxt "#32786"
+msgid "Speed"
+msgstr "السرعة"
+
+msgctxt "#32787"
+msgid "Chapters"
+msgstr "الفصول"
+
+msgctxt "#32788"
+msgid "Subtitles"
+msgstr "الترجمة"
+
+msgctxt "#32789"
+msgid "Audio"
+msgstr "الصوت"
+
+msgctxt "#32790"
+msgid "Quality"
+msgstr "الجودة"
+
+msgctxt "#32791"
+msgid "Comments"
+msgstr "التعليقات"
+
+msgctxt "#32792"
+msgid "Related videos"
+msgstr "فيديوهات ذات صلة"
+
+msgctxt "#32793"
+msgid "Rate"
+msgstr "التقييم"
+
+msgctxt "#32794"
+msgid "SponsorBlock"
+msgstr "SponsorBlock"
+
+msgctxt "#32795"
+msgid "Stats"
+msgstr "الإحصاءات"
+

@@ -2,6 +2,17 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.34",
+   "en": [
+    "YouTube: TizenTube player - long-press OK on a YouTube video for TizenTube's player bar: speed, chapters, subtitles, audio, quality, comments, related videos, rating and the red seek bar with SponsorBlock's segments.",
+    "SponsorBlock the TizenTube way: each category skipped by itself, offered with a Skip button, or left alone, plus Jump to highlight. Settings: YouTube TV look > TizenTube player."
+   ],
+   "ar": [
+    "مشغّل TizenTube ليوتيوب: اضغط مطوّلًا على موافق أثناء تشغيل فيديو من يوتيوب ليظهر شريط مشغّل TizenTube، وفيه السرعة والفصول والترجمة والصوت والجودة والتعليقات والفيديوهات ذات الصلة والتقييم، وشريط التقدّم الأحمر مع مقاطع SponsorBlock.",
+    "SponsorBlock بأسلوب TizenTube: كل فئة إمّا تُتخطّى تلقائيًا، وإمّا يظهر لها زر تخطٍّ، وإمّا تُترك، مع الانتقال إلى أبرز لحظة. الإعدادات في: مظهر واجهة التلفاز ليوتيوب > مشغّل TizenTube."
+   ]
+  },
+  {
    "v": "5.2.33",
    "en": [
     "Playback Rescue: when playback keeps failing, long-press Stop on the remote instead of restarting Kodi. An add-on left stuck after its video ended is also stopped by itself."

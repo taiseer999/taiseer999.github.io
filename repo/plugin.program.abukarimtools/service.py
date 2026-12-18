@@ -1698,6 +1698,16 @@ def main():
         _log('Playback rescue failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 5.2.34: YouTube - TizenTube player: the bar's keymap and the engine
+    # (SponsorBlock skips / Skip button, kept speed) for plugin.video.youtube
+    # videos (tt_player.py). Fenced.
+    try:
+        from resources.lib import tt_player
+        tt_player.start(monitor)
+    except Exception:
+        _log('TizenTube player failed to start (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # 4.11.0: Usenet for Search All - the 127.0.0.1 NZB server that streams
     # an NZB straight from the news server (usenet_stream.py). Idles until a
     # pick asks it to open a release. Fenced.

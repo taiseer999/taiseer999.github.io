@@ -56,9 +56,19 @@ def load():
 
 
 def save(cfg):
+    # 5.2.34: keep the keys this page does not own (the TizenTube player's tt_*)
+    data = {}
+    try:
+        with open(PATH, encoding='utf-8') as handle:
+            data = json.load(handle) or {}
+    except Exception:
+        pass
+    if not isinstance(data, dict):
+        data = {}
+    data.update(cfg)
     os.makedirs(os.path.dirname(PATH), exist_ok=True)
     with open(PATH, 'w', encoding='utf-8') as handle:
-        json.dump(cfg, handle, indent=1)
+        json.dump(data, handle, indent=1)
     xbmc.log('[AbukarimTools YouTubeTVLook] saved: %s' % json.dumps(cfg), xbmc.LOGINFO)
 
 
@@ -67,6 +77,14 @@ def _color_label(value):
         if color is not None and color.upper() == (value or '').upper():
             return T(label)
     return (value or '').upper()
+
+
+def _tt_on():
+    try:
+        from resources.lib import tt_player
+        return tt_player.load()['tt_on']
+    except Exception:
+        return False
 
 
 def _on(flag):
@@ -135,6 +153,7 @@ def run():
         rows += [
             ('dearrow', '%s: %s' % (T(32743), T(dict(DEARROWS).get(cfg['dearrow'], 32725)))),
             ('audio_ar', '%s: %s' % (T(32746), _on(cfg['audio_ar']))),
+            ('tt', '%s: %s' % (T(32755), _on(_tt_on()))),   # 5.2.34: TizenTube player (tt_player.py)
             ('reset', T(32727)),
         ]
         pick = xbmcgui.Dialog().select(T(32702), [r[1] for r in rows])
@@ -142,6 +161,11 @@ def run():
             break
         key = rows[pick][0]
         value = None
+        if key == 'tt':
+            from resources.lib import tt_player
+            tt_player.settings_page()
+            cfg = load()          # the TizenTube page writes the same file
+            continue
         if key in ('bg', 'rail'):
             value = _pick_color(cfg[key])
         elif key == 'columns':
