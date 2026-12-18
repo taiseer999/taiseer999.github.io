@@ -1599,4 +1599,5 @@ STRINGS = {
     32798: ('OK opens the bar (in place of the OSD)', 'زر موافق يفتح الشريط (بدل قائمة المشغّل)'),
     32799: ('Extra button for the bar (long press)', 'زر إضافي للشريط (ضغطة مطوّلة)'),
     32800: ('Take over OK / Up / Down while YouTube plays', 'تخصيص موافق والأعلى والأسفل للشريط أثناء تشغيل يوتيوب'),
+    32801: ('Stop', 'إيقاف'),
 }

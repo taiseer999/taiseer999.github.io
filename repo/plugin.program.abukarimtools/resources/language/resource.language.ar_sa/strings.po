@@ -5080,3 +5080,7 @@ msgctxt "#32800"
 msgid "Take over OK / Up / Down while YouTube plays"
 msgstr "تخصيص موافق والأعلى والأسفل للشريط أثناء تشغيل يوتيوب"
 
+msgctxt "#32801"
+msgid "Stop"
+msgstr "إيقاف"
+

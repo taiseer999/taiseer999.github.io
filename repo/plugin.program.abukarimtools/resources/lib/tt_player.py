@@ -504,7 +504,7 @@ BAR_X, BAR_W, BAR_Y = 96, 1728, 906
 
 
 class Bar(xbmcgui.WindowXMLDialog):
-    ITEMS = (('prev', 'prev', 32783), ('play', 'pause', 32784), ('next', 'next', 32785),
+    ITEMS = (('prev', 'prev', 32783), ('play', 'pause', 32784), ('stop', 'stop', 32801), ('next', 'next', 32785),
              ('speed', 'speed', 32786), ('chapters', 'chapters', 32787), ('captions', 'captions', 32788),
              ('audio', 'audio', 32789), ('quality', 'quality', 32790), ('comments', 'comments', 32791),
              ('related', 'related', 32792), ('like', 'like', 32793), ('sponsorblock', 'sponsorblock', 32794),
@@ -634,6 +634,9 @@ class Bar(xbmcgui.WindowXMLDialog):
             xbmc.executebuiltin('PlayerControl(Play)')
             xbmc.sleep(250)
             self._fill()
+        elif key == 'stop':                      # 5.2.38
+            self.shut()
+            xbmc.executebuiltin('PlayerControl(Stop)')
         elif key == 'prev':
             try:
                 if player.getTime() > 5 or not _is('Playlist.HasPrevious'):

@@ -1,3 +1,6 @@
+v5.2.38  (2026-12-18)
+- TizenTube player bar: Stop button, after Play / Pause.
+
 v5.2.37  (2026-12-18)
 - TizenTube player: OK opens the bar, as in TizenTube. kodi.log 2026-12-18
   21:04 (AM9): the engine saw the YouTube video, but long-pressing OK on the
