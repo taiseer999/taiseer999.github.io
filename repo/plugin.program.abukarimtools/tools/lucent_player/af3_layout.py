@@ -81,8 +81,11 @@ def main(path):
     vis.addnext(etree.Comment(' ABK_LP_SPEEDFLAGS: out of the way of the speed / offset ruler '))
     # 4.12.123: hidden while a lower panel (chapters / bookmarks / cast / crew) is open
     pvis = etree.Element('visible')
+    # 5.2.32: also while AF3 3.8.4+ shows its info / audio / subtitle / video cards
+    # (1145-1148) above the OSD controls - they sit on the same band
     pvis.text = ('![Window.IsVisible(1140) | Window.IsVisible(1141) | '
-                 'Window.IsVisible(videobookmarks)]')
+                 'Window.IsVisible(videobookmarks) | Window.IsVisible(1145) | '
+                 'Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148)]')
     pvis.tail = '  '
     flags.insert(flags.index(vis) + 2, pvis)
     pvis.addnext(etree.Comment(' ABK_LP_PANELFLAGS: hidden while a lower panel is open '))

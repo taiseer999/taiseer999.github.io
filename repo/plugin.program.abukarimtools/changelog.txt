@@ -1,3 +1,11 @@
+v5.2.32  (2026-12-18)
+- Lucent Player: the format badge row under the title steps aside while
+  Arctic Fuse 3 3.8.4+ shows its player info / audio / subtitle / video
+  cards (windows 1145-1148). The cards now sit on the same band above the
+  OSD controls and the badges were drawn through them.
+  (AF3 Piers 55.12.68 / Omega 55.12.49 also hide the plot and ratings
+  overlay while the player info cards are open.)
+
 v5.2.31  (2026-12-18)
 - Lucent Look keeps the stock Arctic Fuse 3 star colours on the info line:
   gold stars (yellow_star) when colour ratings are on, white stars otherwise,
