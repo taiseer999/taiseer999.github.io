@@ -1595,4 +1595,8 @@ STRINGS = {
     32793: ('Rate', 'التقييم'),
     32794: ('SponsorBlock', 'SponsorBlock'),
     32795: ('Stats', 'الإحصاءات'),
+    32797: ('Player controls', 'أزرار المشغّل'),
+    32798: ('OK opens the bar (in place of the OSD)', 'زر موافق يفتح الشريط (بدل قائمة المشغّل)'),
+    32799: ('Extra button for the bar (long press)', 'زر إضافي للشريط (ضغطة مطوّلة)'),
+    32800: ('Take over OK / Up / Down while YouTube plays', 'تخصيص موافق والأعلى والأسفل للشريط أثناء تشغيل يوتيوب'),
 }

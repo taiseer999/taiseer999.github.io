@@ -5064,3 +5064,19 @@ msgctxt "#32795"
 msgid "Stats"
 msgstr ""
 
+msgctxt "#32797"
+msgid "Player controls"
+msgstr ""
+
+msgctxt "#32798"
+msgid "OK opens the bar (in place of the OSD)"
+msgstr ""
+
+msgctxt "#32799"
+msgid "Extra button for the bar (long press)"
+msgstr ""
+
+msgctxt "#32800"
+msgid "Take over OK / Up / Down while YouTube plays"
+msgstr ""
+

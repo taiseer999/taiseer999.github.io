@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
-"""tt_player.py - ABUKARIM TOOLS 5.2.34
+"""tt_player.py - ABUKARIM TOOLS 5.2.34 (5.2.37: OK in place of the OSD, keymap guard)
 
 "YouTube: TizenTube player" - TizenTube's player (reisxd/TizenTube, TizenTubeCobalt)
 for plugin.video.youtube 8 videos in Kodi.
@@ -60,6 +60,8 @@ LIVE_PROP = 'plugin.video.youtube.live'
 LIKE_PROP = 'plugin.video.youtube.like_status'
 SEG_PROP = 'abk.tt.segments'                 # Home: {"v": id, "segs": [[start, end, category], ...]}
 OPEN_PROP = 'abk.tt.bar_open'
+OPENING_PROP = 'abk.tt.bar_opening'         # engine: time it asked for the bar (OK in place of the OSD)
+OSD_PASS_PROP = 'abk.tt.osd_pass'           # the bar's Player controls button: let the skin OSD through once
 CONFIG = xbmcvfs.translatePath('special://profile/addon_data/%s/youtube_tv_look.json' % ADDON_ID)
 API = 'https://sponsor.ajay.app/api/skipSegments/'
 ICON = os.path.join(ADDON_PATH, 'icon.png')
@@ -92,8 +94,13 @@ BUTTON_LABELS = ((0, 32760), (1, 32757), (2, 32758), (3, 32759))
 KEYMAP_DIR = 'special://profile/keymaps/'
 KEYMAP_PATH = KEYMAP_DIR + 'abk-tizentube-player.xml'
 SCRIPT = 'special://home/addons/%s/resources/lib/tt_player.py' % ADDON_ID
+# 5.2.37: keys taken over only while a YouTube video plays (written when it starts, removed when it
+# ends). Named to load after every other keymap (Kodi reads them alphabetically; later wins).
+YT_KEYMAP_PATH = KEYMAP_DIR + 'zzzzz-abk-tizentube-youtube.xml'
+YT_KEYS = ((('keyboard', 'return'), ('keyboard', 'enter'), ('keyboard', 'up'), ('keyboard', 'down'),
+            ('remote', 'select'), ('remote', 'enter'), ('remote', 'up'), ('remote', 'down')))
 
-DEFAULTS = {'tt_on': True, 'tt_button': 1, 'tt_speed': 1.0, 'tt_sb': True, 'tt_sb_cats': dict(DEFAULT_CATS),
+DEFAULTS = {'tt_on': True, 'tt_keys': True, 'tt_osd': True, 'tt_button': 1, 'tt_speed': 1.0, 'tt_sb': True, 'tt_sb_cats': dict(DEFAULT_CATS),
             'tt_toasts': True, 'tt_hide': 6, 'tt_yt_sb_saved': None}
 
 
@@ -304,6 +311,8 @@ class Engine(object):
         self.prompt_until = 0.0
         self.prompt_from = 0.0
         self.prompt_yes = None
+        self.guard_at = 0.0
+        self.keys_on = None                     # None: remove a keymap left by a crash at the first tick
 
     # settings: read again when the file changed
     def refresh_cfg(self):
@@ -383,7 +392,12 @@ class Engine(object):
     def tick(self):
         self.refresh_cfg()
         video = _home().getProperty(VIDEO_PROP)
-        if not self.cfg['tt_on'] or not video or not _is('Player.HasVideo'):
+        playing = bool(self.cfg['tt_on'] and video and _is('Player.HasVideo'))
+        want_keys = playing and self.cfg['tt_keys'] and not _is('Window.IsActive(%s)' % TV_WINDOW)
+        if want_keys != self.keys_on:
+            self.keys_on = want_keys
+            youtube_keys(want_keys)
+        if not playing:
             if self.video:
                 self._reset()
             return
@@ -400,6 +414,7 @@ class Engine(object):
             return
         if _is('Window.IsActive(%s)' % TV_WINDOW):      # a preview in YouTube's TV window
             return
+        self._osd_takeover()
         # TizenTube keeps the chosen speed for every video
         if not self.tempo_done and pos > 0.5:
             self.tempo_done = True
@@ -432,17 +447,54 @@ class Engine(object):
             elif pos >= end:
                 self.done.add(key)              # passed by (seeked over / started after it)
 
+    def _osd_takeover(self):
+        """5.2.37: TizenTube's OK - the skin's OSD opened over a YouTube video becomes the bar.
+        kodi.log 2026-12-18 21:04 (AM9): long-pressing OK on the Ugoos remote never reached the keymap."""
+        home = _home()
+        if not self.cfg['tt_osd'] or not _is('Window.IsActive(videoosd)'):
+            if home.getProperty(OSD_PASS_PROP) and not _is('Window.IsActive(videoosd)') \
+                    and time.time() - float(home.getProperty(OSD_PASS_PROP) or 0) > 2:
+                home.clearProperty(OSD_PASS_PROP)        # the OSD it let through has closed
+            return
+        if home.getProperty(OSD_PASS_PROP) or home.getProperty(OPEN_PROP):
+            return
+        try:
+            asked = float(home.getProperty(OPENING_PROP) or 0)
+        except ValueError:
+            asked = 0
+        if time.time() - asked < 3:
+            return
+        home.setProperty(OPENING_PROP, str(time.time()))
+        xbmc.executebuiltin('Dialog.Close(videoosd,true)')
+        xbmc.executebuiltin('RunScript(%s,bar)' % SCRIPT)
+
+    def _guard_keymaps(self):
+        """5.2.37: put AB Tools' keymaps back when something removed them (kodi.log 2026-12-18 21:08:
+        after Keymap Editor saved, Kodi loaded gen.xml only)."""
+        if time.time() - self.guard_at < 20:
+            return
+        self.guard_at = time.time()
+        sync_keymap(self.cfg)
+        try:
+            from resources.lib import invoker_rescue
+            invoker_rescue.sync_keymap()
+        except Exception:
+            pass
+
     def loop(self):
         sync_youtube_sponsorblock(self.cfg)
         _log('engine started')
         while not self.monitor.abortRequested():
             try:
                 self.tick()
+                self._guard_keymaps()
             except Exception as e:
                 _log('tick failed (ignored): %s' % e, xbmc.LOGWARNING)
-            if self.monitor.waitForAbort(0.4):
+            fast = self.video and self.cfg['tt_osd']     # catch the OSD before it is seen
+            if self.monitor.waitForAbort(0.15 if fast else 0.4):
                 break
         self._close_prompt()
+        youtube_keys(False)
 
 
 # ---- the player bar ----------------------------------------------------------------------------------
@@ -456,7 +508,7 @@ class Bar(xbmcgui.WindowXMLDialog):
              ('speed', 'speed', 32786), ('chapters', 'chapters', 32787), ('captions', 'captions', 32788),
              ('audio', 'audio', 32789), ('quality', 'quality', 32790), ('comments', 'comments', 32791),
              ('related', 'related', 32792), ('like', 'like', 32793), ('sponsorblock', 'sponsorblock', 32794),
-             ('info', 'info', 32795))
+             ('info', 'info', 32795), ('osd', 'more', 32797))
 
     def __init__(self, *args, **kwargs):
         self.video = kwargs.get('video', '')
@@ -468,6 +520,7 @@ class Bar(xbmcgui.WindowXMLDialog):
     # -- layout
     def onInit(self):  # noqa: N802
         _home().setProperty(OPEN_PROP, '1')
+        _home().clearProperty(OPENING_PROP)
         speed = float(self.cfg['tt_speed'] or 1.0)
         self.setProperty('speed', '' if abs(speed - 1.0) < 0.01 else speed_label(speed))
         self._fill()
@@ -639,6 +692,10 @@ class Bar(xbmcgui.WindowXMLDialog):
         elif key == 'info':
             self.shut()
             xbmc.executebuiltin('Action(PlayerProcessInfo)')
+        elif key == 'osd':                       # the skin's own player controls, once
+            _home().setProperty(OSD_PASS_PROP, str(time.time()))
+            self.shut()
+            xbmc.executebuiltin('ActivateWindow(videoosd)')
 
     def shut(self):
         if self.alive:
@@ -653,6 +710,7 @@ def open_bar(fallback=''):
     cfg = load()
     _log('bar button: video=%r has_video=%s' % (video, _is('Player.HasVideo')))
     if not cfg['tt_on'] or not video or not _is('Player.HasVideo') or _home().getProperty(OPEN_PROP):
+        _home().clearProperty(OPENING_PROP)
         if fallback:
             xbmc.executebuiltin(fallback)
         return
@@ -679,6 +737,40 @@ def keymap_xml(button):
             '         on anything else the button does its normal job. -->\n'
             '    <FullscreenVideo>\n%s    </FullscreenVideo>\n'
             '</keymap>\n') % body
+
+
+def youtube_keymap_xml():
+    action = 'RunScript(%s,bar,Action(OSD))' % SCRIPT      # not a YouTube video after all: Kodi's own OSD
+    devices = {}
+    for device, key in YT_KEYS:
+        devices.setdefault(device, []).append('            <%s>%s</%s>\n' % (key, action, key))
+    body = ''.join('        <%s>\n%s        </%s>\n' % (d, ''.join(k), d) for d, k in devices.items())
+    return ('<keymap>\n'
+            '    <!-- AB Tools - YouTube: TizenTube player. Only while a YouTube video plays: OK, Up and\n'
+            '         Down open the player bar (Left / Right still seek). Removed when it ends. -->\n'
+            '    <FullscreenVideo>\n%s    </FullscreenVideo>\n'
+            '</keymap>\n') % body
+
+
+def youtube_keys(on):
+    """Write (on) or remove (off) the while-YouTube-plays keymap; Kodi reads its keymaps again on a change."""
+    try:
+        exists = xbmcvfs.exists(YT_KEYMAP_PATH)
+        if on and not exists:
+            xbmcvfs.mkdirs(KEYMAP_DIR)
+            fh = xbmcvfs.File(YT_KEYMAP_PATH, 'w')
+            try:
+                fh.write(youtube_keymap_xml())
+            finally:
+                fh.close()
+        elif not on and exists:
+            xbmcvfs.delete(YT_KEYMAP_PATH)
+        else:
+            return
+        xbmc.executebuiltin('Action(reloadkeymaps)')
+        _log('YouTube keys %s' % ('taken over (OK / Up / Down = bar)' if on else 'given back'))
+    except Exception as e:
+        _log('YouTube keys failed (ignored): %s' % e, xbmc.LOGWARNING)
 
 
 def sync_keymap(cfg=None):
@@ -725,7 +817,9 @@ def settings_page():
         rows = [('tt_on', '%s: %s' % (T(32755, 'TizenTube player'), on(cfg['tt_on'])))]
         if cfg['tt_on']:
             rows += [
-                ('tt_button', '%s: %s' % (T(32756), T(dict(BUTTON_LABELS).get(int(cfg['tt_button']), 32760)))),
+                ('tt_keys', '%s: %s' % (T(32800, 'Take over OK / Up / Down while YouTube plays'), on(cfg['tt_keys']))),
+                ('tt_osd', '%s: %s' % (T(32798, 'OK opens the bar (in place of the OSD)'), on(cfg['tt_osd']))),
+                ('tt_button', '%s: %s' % (T(32799), T(dict(BUTTON_LABELS).get(int(cfg['tt_button']), 32760)))),
                 ('tt_speed', '%s: %s' % (T(32761), speed_label(float(cfg['tt_speed'] or 1.0)))),
                 ('tt_sb', '%s: %s' % (T(32763), on(cfg['tt_sb']))),
             ]
@@ -736,7 +830,7 @@ def settings_page():
         if pick < 0:
             break
         key = rows[pick][0]
-        if key in ('tt_on', 'tt_sb', 'tt_toasts'):
+        if key in ('tt_on', 'tt_keys', 'tt_osd', 'tt_sb', 'tt_toasts'):
             cfg[key] = not cfg[key]
         elif key == 'tt_button':
             values = [v for v, _l in BUTTON_LABELS]

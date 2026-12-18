@@ -5064,3 +5064,19 @@ msgctxt "#32795"
 msgid "Stats"
 msgstr "الإحصاءات"
 
+msgctxt "#32797"
+msgid "Player controls"
+msgstr "أزرار المشغّل"
+
+msgctxt "#32798"
+msgid "OK opens the bar (in place of the OSD)"
+msgstr "زر موافق يفتح الشريط (بدل قائمة المشغّل)"
+
+msgctxt "#32799"
+msgid "Extra button for the bar (long press)"
+msgstr "زر إضافي للشريط (ضغطة مطوّلة)"
+
+msgctxt "#32800"
+msgid "Take over OK / Up / Down while YouTube plays"
+msgstr "تخصيص موافق والأعلى والأسفل للشريط أثناء تشغيل يوتيوب"
+

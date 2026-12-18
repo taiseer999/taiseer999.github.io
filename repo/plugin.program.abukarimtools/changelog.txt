@@ -1,3 +1,20 @@
+v5.2.37  (2026-12-18)
+- TizenTube player: OK opens the bar, as in TizenTube. kodi.log 2026-12-18
+  21:04 (AM9): the engine saw the YouTube video, but long-pressing OK on the
+  Ugoos remote never reached the keymap. Now the skin's OSD, when it opens
+  over a YouTube video, is closed at once and the bar opens in its place
+  (switch "OK opens the bar", on by default); the bar's new Player controls
+  button lets the skin's OSD through once. The long-press button stays as an
+  extra way in.
+- TizenTube player: new switch "Take over OK / Up / Down while YouTube
+  plays" (on): while a YouTube video plays, keymaps/
+  zzzzz-abk-tizentube-youtube.xml (read after every other keymap) maps OK,
+  Up and Down in full screen to the bar; Left / Right still seek. Removed
+  the moment the video ends, so every other video keeps its keys.
+- AB Tools' keymaps (TizenTube bar, Playback Rescue) are put back within
+  20 s when something removes them: after Keymap Editor saved at 21:08 Kodi
+  loaded gen.xml only.
+
 v5.2.36  (2026-12-18)
 - Video add-ons that still ask for the retired Account Manager are pointed
   at AB Wizard (am_redirect.py). kodi.log 2026-12-18 20:51-20:53: Fen Light,
