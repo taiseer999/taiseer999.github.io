@@ -2,6 +2,24 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.31",
+   "en": [
+    "Glass Look shows the star rating in Arctic Fuse 3's own colours: gold stars with colour ratings, instead of the white star pill."
+   ],
+   "ar": [
+    "صار المظهر الزجاجي يعرض نجوم التقييم بألوان Arctic Fuse 3 الأصلية: نجوم ذهبية عند تفعيل التقييمات الملوّنة، بدل كبسولة النجوم البيضاء."
+   ]
+  },
+  {
+   "v": "5.2.30",
+   "en": [
+    "Ready for Arctic Fuse 3 3.8.4: the Lucent Look focus colour and the shortcut editor icons work again."
+   ],
+   "ar": [
+    "جاهز لإصدار Arctic Fuse 3 ‏3.8.4: عاد لون التركيز في مظهر Lucent وأيقونات محرّر الاختصارات إلى العمل."
+   ]
+  },
+  {
    "v": "5.2.29",
    "en": [
     "Fixed two Kodi crashes: the skin no longer reloads under an open add-on window (Last Played, YouTube TV) after a menu rebuild, and YouTube TV previews no longer crash Kodi when they end."

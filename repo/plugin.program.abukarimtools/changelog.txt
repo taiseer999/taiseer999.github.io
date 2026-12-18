@@ -1,3 +1,20 @@
+v5.2.31  (2026-12-18)
+- Lucent Look keeps the stock Arctic Fuse 3 star colours on the info line:
+  gold stars (yellow_star) when colour ratings are on, white stars otherwise,
+  in place of the Pillbox style's solid white pill with dark stars. Pill
+  style keeps AF3's own star pill.
+
+v5.2.30  (2026-12-18)
+- Arctic Fuse 3 3.8.4 (Piers 55.12.66 / Omega 55.12.47) keeps the highlight
+  colour, gradient and "revert selected text" per skin user. Two Lucent Look
+  patches lost their anchors; each now has a 3.8.4 twin (old ones stay):
+    Lucent focus (ColorHighlight) - now in Includes_DefaultPalette.xml and
+      in the skin-user palette template
+    Shortcut editor: focused row icon keeps its colours
+      ($EXP[Exp_RevertSelectedText])
+  The OSD panel background patch has nothing to sit behind on 3.8.4 (the
+  audio / subtitle / video lists are now cards) and is skipped there.
+
 v5.2.29  (2026-12-17)
 - Two Kodi crashes fixed (crash logs 2026-12-17 10:45:49 and 10:50:46):
   * Skin rebuilds started by AB Tools (AF3 update, New Look, hubs, tabs) no

@@ -2272,6 +2272,45 @@ PATCHES = [
         'already_patched_check': '<!-- ABUKARIM: star pill solid (Tags_ABK) -->',
         'description': 'AF3 Lucent Look - star-rating pill stays solid (Pillbox / Default OSD)',
     },
+    # 5.2.31: Lucent Look keeps the stock AF3 star colours on the info line -
+    # gold (yellow_star) with colour ratings, white otherwise - instead of the
+    # Pillbox style's solid white star pill with dark stars.
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '                <param name="colordiffuse">yellow_star</param>\n                <param name="rating">$PARAM[rating]</param>\n                <param name="visible">$PARAM[visible] + !Skin.HasSetting(Info.EnablePillboxStyle)</param>\n',
+        'new': '                <param name="colordiffuse">yellow_star</param>\n                <param name="rating">$PARAM[rating]</param>\n                <param name="visible">$PARAM[visible] + [!Skin.HasSetting(Info.EnablePillboxStyle) | Skin.HasSetting(abk.lucent)]</param>  <!-- ABUKARIM: Lucent stock stars a -->\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent stock stars a -->',
+        'description': 'AF3 Lucent Look - stock star colours (gold stars)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '                <param name="colordiffuse">$PARAM[colordiffuse]_90</param>\n                <param name="rating">$PARAM[rating]</param>\n                <param name="visible">$PARAM[visible] + !Skin.HasSetting(Info.EnablePillboxStyle)</param>\n                <param name="left">-10</param>\n',
+        'new': '                <param name="colordiffuse">$PARAM[colordiffuse]_90</param>\n                <param name="rating">$PARAM[rating]</param>\n                <param name="visible">$PARAM[visible] + [!Skin.HasSetting(Info.EnablePillboxStyle) | Skin.HasSetting(abk.lucent)]</param>  <!-- ABUKARIM: Lucent stock stars b -->\n                <param name="left">-10</param>\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent stock stars b -->',
+        'description': 'AF3 Lucent Look - stock star colours (Text style stars)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '            <include content="Info_Line_Divider" condition="!$PARAM[tags] + $PARAM[divider]">\n                <param name="visible">$PARAM[visible] + !Skin.HasSetting(Info.EnablePillboxStyle)</param>\n',
+        'new': '            <include content="Info_Line_Divider" condition="!$PARAM[tags] + $PARAM[divider]">\n                <param name="visible">$PARAM[visible] + [!Skin.HasSetting(Info.EnablePillboxStyle) | Skin.HasSetting(abk.lucent)]</param>  <!-- ABUKARIM: Lucent stock stars c -->\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent stock stars c -->',
+        'description': 'AF3 Lucent Look - stock star colours (Text style divider)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Info.xml'),
+        'not_found_ok': True,
+        'old': '                <param name="visible">$PARAM[visible] + Skin.HasSetting(Info.EnablePillboxStyle)</param>\n',
+        'new': '                <param name="visible">$PARAM[visible] + Skin.HasSetting(Info.EnablePillboxStyle) + !Skin.HasSetting(abk.lucent)</param>  <!-- ABUKARIM: Lucent stock stars d -->\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent stock stars d -->',
+        'description': 'AF3 Lucent Look - stock star colours (no white star pill)',
+    },
     {
         'addon_id': 'skin.arctic.fuse.3',
         'rel_path': os.path.join('1080i', 'Includes_Hubs.xml'),
@@ -2350,6 +2389,17 @@ PATCHES = [
         'new': 'end="ff333333" condition="!Skin.HasSetting(abk.lucent) + !String.IsEqual(ListItem.Property(disabled),True) + $PARAM[selected] + !Skin.HasSetting(RevertSelectedText)">Conditional</animation>  <!-- ABUKARIM: Lucent shortcut icon -->\n',
         'already_patched_check': '<!-- ABUKARIM: Lucent shortcut icon -->',
         'description': 'AF3 Lucent Look - shortcut editor: the focused row icon keeps its colours',
+    },
+    # 5.2.30: AF3 3.8.4 (Piers 55.12.66 / Omega 55.12.47) reads "revert
+    # selected text" through $EXP[Exp_RevertSelectedText] (per skin user).
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Layouts.xml'),
+        'not_found_ok': True,
+        'old': 'end="ff333333" condition="!String.IsEqual(ListItem.Property(disabled),True) + $PARAM[selected] + !$EXP[Exp_RevertSelectedText]">Conditional</animation>\n',
+        'new': 'end="ff333333" condition="!Skin.HasSetting(abk.lucent) + !String.IsEqual(ListItem.Property(disabled),True) + $PARAM[selected] + !$EXP[Exp_RevertSelectedText]">Conditional</animation>  <!-- ABUKARIM: Lucent shortcut icon -->\n',
+        'already_patched_check': '<!-- ABUKARIM: Lucent shortcut icon -->',
+        'description': 'AF3 Lucent Look - shortcut editor: the focused row icon keeps its colours (3.8.4)',
     },
     {
         'addon_id': 'skin.arctic.fuse.3',
@@ -2651,6 +2701,27 @@ PATCHES = [
         'fallback_pattern': '(<variable name="ColorHighlight">\\n)        <value condition="Skin\\.HasSetting\\(abk\\.lucent\\)">[0-9a-fA-F]{8}</value>  <!-- ABUKARIM: Lucent focus -->\\n',
         'fallback_repl': '\\g<1>        <value condition="Skin.HasSetting(abk.lucent) + !Skin.HasSetting(abk.lucent.ownfocus)">ffffffff</value>  <!-- ABUKARIM: Lucent focus -->\n',
         'description': 'AF3 Lucent Look - Lucent focus (ColorHighlight)',
+    },
+    # 5.2.30: AF3 3.8.4 moved ColorHighlight out of Includes_Colors.xml: the
+    # default palette (no skin user) and the per-skin-user template that
+    # skinvariables turns into each user's palette.
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_DefaultPalette.xml'),
+        'not_found_ok': True,
+        'old': '<variable name="ColorHighlight">\n        <value condition="!',
+        'new': '<variable name="ColorHighlight">\n        <value condition="Skin.HasSetting(abk.lucent) + !Skin.HasSetting(abk.lucent.ownfocus)">ffffffff</value>  <!-- ABUKARIM: Lucent focus -->\n        <value condition="!',
+        'already_patched_check': '<variable name="ColorHighlight">\n        <value condition="Skin.HasSetting(abk.lucent) + !Skin.HasSetting(abk.lucent.ownfocus)">ffffffff</value>  <!-- ABUKARIM: Lucent focus -->',
+        'description': 'AF3 Lucent Look - Lucent focus (ColorHighlight, 3.8.4 default palette)',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('shortcuts', 'skinvariables-skinusers.xmltemplate'),
+        'not_found_ok': True,
+        'old': '<variable name="ColorHighlight">\n        <value condition="!',
+        'new': '<variable name="ColorHighlight">\n        <value condition="Skin.HasSetting(abk.lucent) + !Skin.HasSetting(abk.lucent.ownfocus)">ffffffff</value>  <!-- ABUKARIM: Lucent focus -->\n        <value condition="!',
+        'already_patched_check': '<variable name="ColorHighlight">\n        <value condition="Skin.HasSetting(abk.lucent) + !Skin.HasSetting(abk.lucent.ownfocus)">ffffffff</value>  <!-- ABUKARIM: Lucent focus -->',
+        'description': 'AF3 Lucent Look - Lucent focus (ColorHighlight, 3.8.4 skin users)',
     },
     {
         'addon_id': 'skin.arctic.fuse.3',
