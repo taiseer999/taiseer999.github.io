@@ -4892,3 +4892,11 @@ msgctxt "#32752"
 msgid "The glossy brand logos of the classic Kodi media flags: Dolby, dts, DivX, Blu-ray, HD DVD ..."
 msgstr "شعارات العلامات اللامعة من شارات Kodi الكلاسيكية: Dolby وdts وDivX وBlu-ray وHD DVD ..."
 
+msgctxt "#32753"
+msgid "Stopped stuck add-on:"
+msgstr "أُوقفت إضافة عالقة:"
+
+msgctxt "#32754"
+msgid "Player reset - play the video again."
+msgstr "أُعيد ضبط المشغّل، شغّل الفيديو مرة أخرى."
+

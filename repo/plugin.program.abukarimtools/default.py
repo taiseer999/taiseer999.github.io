@@ -804,6 +804,7 @@ _RUN_SCRIPTS = {
     'trailers':     'trailers.py',
     'trailer_play': 'trailer_play.py',
     'firstrun':     'run.py',
+    'rescue':       'resources/lib/invoker_rescue.py',   # 5.2.33: Playback Rescue
 }
 
 

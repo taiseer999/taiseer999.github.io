@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.33",
+   "en": [
+    "Playback Rescue: when playback keeps failing, long-press Stop on the remote instead of restarting Kodi. An add-on left stuck after its video ended is also stopped by itself."
+   ],
+   "ar": [
+    "إنعاش التشغيل: إذا تكرّر فشل التشغيل فاضغط مطوّلًا على زر الإيقاف في جهاز التحكّم بدل إعادة تشغيل Kodi. كما تُوقَف تلقائيًا أيّ إضافة تبقى عالقة بعد انتهاء الفيديو."
+   ]
+  },
+  {
    "v": "5.2.32",
    "en": [
     "Lucent Player: the format badges no longer overlap the player info, audio, subtitle and video cards of the new Arctic Fuse 3."

@@ -1688,6 +1688,16 @@ def main():
         _log('ISA rescue failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 5.2.33: Playback Rescue - an add-on left "waiting on thread" after its
+    # video ended is stopped (StopScript) once nothing plays; long-press Stop
+    # does it on demand (invoker_rescue.py). Fenced.
+    try:
+        from resources.lib import invoker_rescue
+        invoker_rescue.start(monitor)
+    except Exception:
+        _log('Playback rescue failed to start (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # 4.11.0: Usenet for Search All - the 127.0.0.1 NZB server that streams
     # an NZB straight from the news server (usenet_stream.py). Idles until a
     # pick asks it to open a release. Fenced.

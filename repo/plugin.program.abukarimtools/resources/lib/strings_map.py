@@ -1550,4 +1550,7 @@ STRINGS = {
     32750: ('Done - play the video again.', 'تمّ، شغّل الفيديو مرة أخرى.'),
     32751: ('Retro Logos', 'الشعارات العتيقة'),
     32752: ('The glossy brand logos of the classic Kodi media flags: Dolby, dts, DivX, Blu-ray, HD DVD ...', 'شعارات العلامات اللامعة من شارات Kodi الكلاسيكية: Dolby وdts وDivX وBlu-ray وHD DVD ...'),
+    # 5.2.33: Playback Rescue (invoker_rescue.py)
+    32753: ('Stopped stuck add-on:', 'أُوقفت إضافة عالقة:'),
+    32754: ('Player reset - play the video again.', 'أُعيد ضبط المشغّل، شغّل الفيديو مرة أخرى.'),
 }

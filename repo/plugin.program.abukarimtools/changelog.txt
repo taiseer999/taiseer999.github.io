@@ -1,3 +1,17 @@
+v5.2.33  (2026-12-18)
+- Playback Rescue (invoker_rescue.py): playback that keeps failing no longer
+  needs a Kodi restart. kodi.log / crash log 2026-12-18 19:23-19:46: a plugin
+  that plays through its own 127.0.0.1 proxy left its script "waiting on
+  thread" for good after the stream stalled; every later play from it failed
+  until Kodi was restarted (SIGABRT 19:46:02).
+  * Long-press Stop on the remote (or X on a keyboard) - or
+    RunScript(plugin.program.abukarimtools, rescue): stops the player, clears
+    the playlists, closes dialogs and stops (StopScript) any plugin/script
+    still waiting on threads. Keymap: keymaps/abk-playback-rescue.xml.
+  * Automatic: the same stop once nothing has played for 20 s and the add-on
+    is still waiting. Never while a video plays (the proxy is serving it).
+  AB Tools itself and service add-ons are never touched.
+
 v5.2.32  (2026-12-18)
 - Lucent Player: the format badge row under the title steps aside while
   Arctic Fuse 3 3.8.4+ shows its player info / audio / subtitle / video

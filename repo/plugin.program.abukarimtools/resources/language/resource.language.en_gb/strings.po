@@ -4892,3 +4892,11 @@ msgctxt "#32752"
 msgid "The glossy brand logos of the classic Kodi media flags: Dolby, dts, DivX, Blu-ray, HD DVD ..."
 msgstr ""
 
+msgctxt "#32753"
+msgid "Stopped stuck add-on:"
+msgstr ""
+
+msgctxt "#32754"
+msgid "Player reset - play the video again."
+msgstr ""
+
