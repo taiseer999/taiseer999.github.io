@@ -1,3 +1,9 @@
+v5.2.43  (2026-12-19)
+- Search All no longer reloads the skin for its fonts while another
+  add-on's window (Last Played, a source list, YouTube TV) or a dialog is
+  open - the reload-under-a-script-window crash of 2026-12-17. The reload
+  is left to the patcher's guarded one.
+
 v5.2.42  (2026-12-19)
 - YouTube player bar (field report, 5.2.41 on the AM9): Description and
   Subscribe showed as two empty circles and play / pause was no bigger than

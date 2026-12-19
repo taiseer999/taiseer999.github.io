@@ -1584,6 +1584,21 @@ def _fonts_ready():
         wrote = False
         if not ok:
             _present, wrote = patcher._ensure_search_fonts()
+        # 5.2.43: never ReloadSkin under another add-on's window (Search All
+        # started from Last Played, a source list, YouTube TV) or a dialog -
+        # the same reload-under-a-script-window crash as 2026-12-17 10:45:49.
+        # Leave the reload to the patcher's guarded one; Search All opens
+        # with the fonts of the last load this one time.
+        if wrote or os.path.exists(patcher._SKIN_RELOAD_MARKER):
+            from resources.lib import skin_rebuild
+            if skin_rebuild.addon_window_open() or xbmc.getCondVisibility(
+                    'System.HasActiveModalDialog | Window.IsActive(busydialog) | '
+                    'Window.IsActive(busydialognocancel)'):
+                if wrote:
+                    patcher._mark_skin_reload()
+                _log('Search All fonts: an add-on window or dialog is open - '
+                     'skin reload left to the guarded reload')
+                return
         # 4.12.100: written but not loaded yet - a patch run wrote Font.xml and
         # its skin reload was still waiting (a dialog was up), so Kodi drew
         # Search All with the fonts of the last load (Mac kodi.log 2026-12-01
