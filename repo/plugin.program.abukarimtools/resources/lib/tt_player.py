@@ -506,9 +506,12 @@ class Engine(object):
 # 5.2.41: the buttons and look of YouTube's TV app (December 2026) - see abk_ttplayer.xml.
 
 SEEK = 300
-L_CHANNEL, L_TRANSPORT, L_ACTIONS, L_TOOLS = 101, 102, 103, 104
+L_CHANNEL, L_TEXT, L_TRANSPORT, L_ACTIONS, L_TOOLS = 101, 105, 102, 103, 104
 CAPSULES = {L_ACTIONS: 203, L_TOOLS: 204}
-LISTS = (L_CHANNEL, L_TRANSPORT, L_ACTIONS, L_TOOLS)               # left to right
+LISTS = (L_CHANNEL, L_TEXT, L_TRANSPORT, L_ACTIONS, L_TOOLS)       # left to right
+# the centre list (abk_ttplayer.xml 102, items 112 wide): play / pause on the middle of the screen, stop on
+# the channel side - [stop, prev, play, next] from x 680, or in Arabic [prev, play, next, stop] from x 792
+TRANSPORT_X = {False: 680, True: 792}
 BAR_X, BAR_W, BAR_Y, BAR_H = 96, 1728, 878, 6
 CHAPTER_GAP = 4
 RTL_LANGS = ('ar', 'he', 'fa', 'ur')
@@ -519,8 +522,10 @@ STAMP = re.compile(r'^\s*[\[(]?((?:\d{1,2}:)?\d{1,2}:\d{2})[\])]?\s*[-–—:|.]
 
 # (key, icon, label id) per list, left to right
 GROUPS = {
-    L_CHANNEL: (('channel', '', 32850), ('description', '', 32849), ('subscribe', '', 32847)),
-    L_TRANSPORT: (('prev', 'yt_prev', 32783), ('play', 'yt_pause', 32784), ('next', 'yt_next', 32785)),
+    L_CHANNEL: (('channel', '', 32850),),
+    L_TEXT: (('description', '', 32849), ('subscribe', '', 32847)),
+    L_TRANSPORT: (('stop', 'yt_stop', 32801), ('prev', 'yt_prev', 32783), ('play', 'yt_pause', 32784),
+                  ('next', 'yt_next', 32785)),
     L_ACTIONS: (('like', 'yt_like', 32846), ('dislike', 'yt_dislike', 32845), ('comments', 'yt_comments', 32791),
                 ('ask', 'yt_ask', 32844), ('save', 'yt_save', 32843), ('thanks', 'yt_thanks', 32842)),
     L_TOOLS: (('captions', 'yt_cc', 32788), ('settings', 'yt_settings', 32841)),
@@ -606,6 +611,11 @@ class Bar(xbmcgui.WindowXMLDialog):
         self.facts = video_facts(self.video)
         self.chapters = chapters_from(self.facts.get('d') or xbmc.getInfoLabel('VideoPlayer.Plot'), self.total)
         self.setProperty('meta', self._meta())
+        try:
+            ctl = self.getControl(L_TRANSPORT)
+            ctl.setPosition(TRANSPORT_X[self.rtl], ctl.getY())
+        except Exception:
+            pass
         if self.rtl:
             self._mirror()
         self._fill()
@@ -614,7 +624,7 @@ class Bar(xbmcgui.WindowXMLDialog):
         self._tick_bar()
         try:
             self.setFocusId(L_TRANSPORT)
-            self.getControl(L_TRANSPORT).selectItem(1)        # play / pause first, as YouTube
+            self.getControl(L_TRANSPORT).selectItem(self._play_index())   # play / pause first, as YouTube
         except Exception:
             pass
         threading.Thread(target=self._timer, name='abk-tt-bar', daemon=True).start()
@@ -626,11 +636,17 @@ class Bar(xbmcgui.WindowXMLDialog):
         if digits and int(digits):
             parts.append(T(32851, '%s views') % count_label(int(digits)))
         parts.append(self.facts.get('t') or '')
-        return '  •  '.join(p for p in parts if p)
+        parts = [p for p in parts if p]
+        if self.rtl:        # right-to-left marks: Kodi's bidi otherwise moves "131" out of "131 ألف مشاهدة"
+            return '\u200f' + '\u200f  •  \u200f'.join(parts) + '\u200f'
+        return '  •  '.join(parts)
+
+    def _play_index(self):
+        return 1 if self.rtl else 2
 
     def _mirror(self):
         """Right-to-left: the row mirrored (YouTube's Arabic player), each list's items reversed in _fill."""
-        for cid in LISTS + tuple(CAPSULES.values()):
+        for cid in [c for c in LISTS if c != L_TRANSPORT] + list(CAPSULES.values()):
             try:
                 ctl = self.getControl(cid)
                 ctl.setPosition(1920 - ctl.getX() - ctl.getWidth(), ctl.getY())
@@ -676,8 +692,11 @@ class Bar(xbmcgui.WindowXMLDialog):
             if icon:
                 li.setProperty('icon', 'abk_tt_%s.png' % icon)
             items.append(li)
-        # YouTube's Arabic player mirrors the row but keeps previous / play / next as they are
-        return items[::-1] if self.rtl and cid != L_TRANSPORT else items
+        if cid == L_TRANSPORT:
+            # YouTube's Arabic player mirrors the row but keeps previous / play / next as they are; stop goes
+            # to the channel side
+            return items[1:] + items[:1] if self.rtl else items
+        return items[::-1] if self.rtl else items
 
     def _fill(self, only=None):
         self.like = _home().getProperty(LIKE_PROP)
@@ -694,7 +713,7 @@ class Bar(xbmcgui.WindowXMLDialog):
                 inner = 0 if cid in (L_ACTIONS, L_TOOLS) else len(items) - 1
                 pos = (len(items) - 1 - inner) if self.rtl else inner
                 if cid == L_TRANSPORT:
-                    pos = 1
+                    pos = self._play_index()
             ctl.selectItem(max(0, min(pos, len(items) - 1)))
 
     # -- the seek bar: one piece per chapter (YouTube's gaps), played part white, the rest dimmed
@@ -842,6 +861,9 @@ class Bar(xbmcgui.WindowXMLDialog):
             xbmc.executebuiltin('PlayerControl(Play)')
             xbmc.sleep(250)
             self._fill(L_TRANSPORT)
+        elif key == 'stop':
+            self.shut()
+            xbmc.executebuiltin('PlayerControl(Stop)')
         elif key == 'prev':
             try:
                 if player.getTime() > 5 or not _is('Playlist.HasPrevious'):
@@ -949,8 +971,7 @@ class Bar(xbmcgui.WindowXMLDialog):
                                              T(32724, 'On') if sb_active(self.cfg) else T(32725, 'Off'))),
                 ('related', T(32792, 'Related videos')),
                 ('info', T(32795, 'Stats')),
-                ('osd', T(32797, 'Player controls')),
-                ('stop', T(32801, 'Stop'))]
+                ('osd', T(32797, 'Player controls'))]
         pick = xbmcgui.Dialog().select(T(32841, 'Settings'), [r[1] for r in rows])
         if pick < 0:
             return
@@ -992,9 +1013,6 @@ class Bar(xbmcgui.WindowXMLDialog):
             _home().setProperty(OSD_PASS_PROP, str(time.time()))
             self.shut()
             xbmc.executebuiltin('ActivateWindow(videoosd)')
-        elif key == 'stop':
-            self.shut()
-            xbmc.executebuiltin('PlayerControl(Stop)')
 
     def shut(self):
         if self.alive:

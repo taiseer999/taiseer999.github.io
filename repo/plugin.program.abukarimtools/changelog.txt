@@ -1,3 +1,17 @@
+v5.2.42  (2026-12-19)
+- YouTube player bar (field report, 5.2.41 on the AM9): Description and
+  Subscribe showed as two empty circles and play / pause was no bigger than
+  previous / next. Kodi checks a list's itemlayout condition once for the
+  whole list, not per item, so every button got the first layout. Each list
+  now has one layout with per-button visibles; Description / Subscribe are a
+  list of their own (105) beside the avatar.
+- New Stop button in the middle group, on the channel side of previous
+  (right of next in Arabic); play / pause stays in the middle of the screen.
+  Stop left the Settings menu.
+- Arabic: the line under the title keeps its order when it mixes Arabic and
+  Latin (right-to-left marks around each part: "131 ألف مشاهدة" no longer
+  split by "Hend Sabry").
+
 v5.2.41  (2026-12-19)
 - TizenTube player bar now looks and works like YouTube's TV app (December
   2026 player):

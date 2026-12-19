@@ -2,13 +2,14 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "5.2.41",
+   "v": "5.2.42",
    "en": [
-    "YouTube's TizenTube player bar now has the look and the buttons of YouTube's TV app: avatar, Description and Subscribe; a big play / pause between previous and next; like, dislike, comments, Ask (key moments), save and Super Thanks; CC and settings - with a white seek bar cut at the chapters. Mirrored for Arabic."
+    "YouTube's TizenTube player bar now has the look and the buttons of YouTube's TV app: avatar, Description and Subscribe; stop, previous, a big play / pause and next; like, dislike, comments, Ask (key moments), save and Super Thanks; CC and settings - with a white seek bar cut at the chapters. Mirrored for Arabic."
    ],
    "ar": [
-    "أصبح شريط مشغّل TizenTube في يوتيوب بمظهر تطبيق يوتيوب للتلفاز وأزراره: صورة القناة والوصف والاشتراك، وزر تشغيل وإيقاف مؤقّت كبير بين السابق والتالي، والإعجاب وعدم الإعجاب والتعليقات واسأل (اللحظات الرئيسية) والحفظ والشكر المميّز، ثم الترجمة والإعدادات، مع شريط تقدّم أبيض مقسَّم على الفصول. ومعكوس الاتجاه للعربية."
-   ]
+    "أصبح شريط مشغّل TizenTube في يوتيوب بمظهر تطبيق يوتيوب للتلفاز وأزراره: صورة القناة والوصف والاشتراك، ثم الإيقاف والسابق وزر تشغيل وإيقاف مؤقّت كبير والتالي، والإعجاب وعدم الإعجاب والتعليقات واسأل (اللحظات الرئيسية) والحفظ والشكر المميّز، ثم الترجمة والإعدادات، مع شريط تقدّم أبيض مقسَّم على الفصول. ومعكوس الاتجاه للعربية."
+   ],
+   "from": "5.2.41"
   },
   {
    "v": "5.2.40",

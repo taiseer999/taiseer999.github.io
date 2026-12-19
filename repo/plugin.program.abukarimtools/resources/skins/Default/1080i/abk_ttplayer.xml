@@ -2,8 +2,8 @@
 <!-- AB Tools 5.2.41: YouTube - TizenTube player bar (tt_player.py Bar), in the look of YouTube's TV app
      (December 2026): title and channel line at the top, a white seek bar cut at the chapters, and one row
      of buttons -
-        101  channel avatar, Description, Subscribe
-        102  previous, play / pause (big white circle), next
+        101  channel avatar      105  Description, Subscribe
+        102  stop, previous, play / pause (big white circle), next
         103  like, dislike, comments, Ask, save, Super Thanks   (one capsule, 203)
         104  subtitles (CC), settings                           (one capsule, 204)
      Laid out left to right here; with an Arabic (right-to-left) Kodi, tt_player.py mirrors the row and the
@@ -77,13 +77,14 @@
             <onup>noop</onup><onleft>noop</onleft><onright>noop</onright><ondown>102</ondown>
         </control>
 
-        <!-- 101: channel avatar, Description, Subscribe -->
+        <!-- 101: channel avatar. Kodi checks an itemlayout's condition once for the whole list (5.2.41 field
+             report: every item got the first layout), so each list here has ONE layout and per-item visibles. -->
         <control type="list" id="101">
-            <left>86</left><top>918</top><width>464</width><height>96</height>
+            <left>86</left><top>918</top><width>84</width><height>96</height>
             <orientation>horizontal</orientation>
-            <onup>300</onup><onleft>noop</onleft><onright>102</onright><ondown>noop</ondown>
+            <onup>300</onup><onleft>noop</onleft><onright>105</onright><ondown>noop</ondown>
             <scrolltime>0</scrolltime>
-            <itemlayout width="84" height="96" condition="String.IsEqual(ListItem.Property(kind),avatar)">
+            <itemlayout width="84" height="96">
                 <control type="image">
                     <left>10</left><top>16</top><width>64</width><height>64</height>
                     <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
@@ -100,7 +101,7 @@
                     <aspectratio>scale</aspectratio>
                 </control>
             </itemlayout>
-            <focusedlayout width="84" height="96" condition="String.IsEqual(ListItem.Property(kind),avatar)">
+            <focusedlayout width="84" height="96">
                 <control type="image">
                     <left>4</left><top>10</top><width>76</width><height>76</height>
                     <texture>abk_tt_circle.png</texture>
@@ -122,7 +123,15 @@
                     <aspectratio>scale</aspectratio>
                 </control>
             </focusedlayout>
-            <itemlayout width="190" height="96" condition="String.IsEqual(ListItem.Property(kind),text)">
+        </control>
+
+        <!-- 105: Description, Subscribe -->
+        <control type="list" id="105">
+            <left>170</left><top>918</top><width>380</width><height>96</height>
+            <orientation>horizontal</orientation>
+            <onup>300</onup><onleft>101</onleft><onright>102</onright><ondown>noop</ondown>
+            <scrolltime>0</scrolltime>
+            <itemlayout width="190" height="96">
                 <control type="image">
                     <left>10</left><top>14</top><width>170</width><height>68</height>
                     <texture border="34" colordiffuse="59FFFFFF">abk_tt_capsule.png</texture>
@@ -134,16 +143,16 @@
                     <label>$INFO[ListItem.Label]</label>
                 </control>
             </itemlayout>
-            <focusedlayout width="190" height="96" condition="String.IsEqual(ListItem.Property(kind),text)">
+            <focusedlayout width="190" height="96">
                 <control type="image">
                     <left>10</left><top>14</top><width>170</width><height>68</height>
                     <texture border="34" colordiffuse="59FFFFFF">abk_tt_capsule.png</texture>
-                    <visible>!Control.HasFocus(101)</visible>
+                    <visible>!Control.HasFocus(105)</visible>
                 </control>
                 <control type="image">
                     <left>10</left><top>14</top><width>170</width><height>68</height>
                     <texture border="34">abk_tt_capsule.png</texture>
-                    <visible>Control.HasFocus(101)</visible>
+                    <visible>Control.HasFocus(105)</visible>
                     <animation effect="zoom" start="94" end="100" center="auto" time="140" tween="cubic" easing="out">Focus</animation>
                 </control>
                 <control type="label">
@@ -151,88 +160,95 @@
                     <font>font_mini_bold</font><textcolor>FFFFFFFF</textcolor>
                     <align>center</align><aligny>center</aligny>
                     <label>$INFO[ListItem.Label]</label>
-                    <visible>!Control.HasFocus(101)</visible>
+                    <visible>!Control.HasFocus(105)</visible>
                 </control>
                 <control type="label">
                     <left>22</left><top>14</top><width>146</width><height>68</height>
                     <font>font_mini_bold</font><textcolor>FF0F0F0F</textcolor>
                     <align>center</align><aligny>center</aligny>
                     <label>$INFO[ListItem.Label]</label>
-                    <visible>Control.HasFocus(101)</visible>
+                    <visible>Control.HasFocus(105)</visible>
                 </control>
             </focusedlayout>
         </control>
 
-        <!-- 102: previous, play / pause, next - play / pause in the middle of the screen -->
+        <!-- 102: stop, previous, play / pause (big, in the middle of the screen), next. tt_player.py places it:
+             stop on the channel side (left here, right in Arabic). -->
         <control type="list" id="102">
-            <left>798</left><top>918</top><width>324</width><height>124</height>
+            <left>680</left><top>918</top><width>448</width><height>96</height>
             <orientation>horizontal</orientation>
-            <onup>300</onup><onleft>101</onleft><onright>103</onright><ondown>noop</ondown>
+            <onup>300</onup><onleft>105</onleft><onright>103</onright><ondown>noop</ondown>
             <scrolltime>0</scrolltime>
-            <itemlayout width="124" height="124" condition="String.IsEqual(ListItem.Property(kind),big)">
+            <itemlayout width="112" height="96">
                 <control type="image">
-                    <left>14</left><top>0</top><width>96</width><height>96</height>
+                    <left>20</left><top>12</top><width>72</width><height>72</height>
                     <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                    <visible>!String.IsEqual(ListItem.Property(kind),big)</visible>
                 </control>
                 <control type="image">
-                    <left>40</left><top>26</top><width>44</width><height>44</height>
+                    <left>38</left><top>30</top><width>36</width><height>36</height>
                     <texture>$INFO[ListItem.Property(icon)]</texture>
+                    <visible>!String.IsEqual(ListItem.Property(kind),big)</visible>
+                </control>
+                <control type="image">
+                    <left>8</left><top>0</top><width>96</width><height>96</height>
+                    <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                    <visible>String.IsEqual(ListItem.Property(kind),big)</visible>
+                </control>
+                <control type="image">
+                    <left>34</left><top>26</top><width>44</width><height>44</height>
+                    <texture>$INFO[ListItem.Property(icon)]</texture>
+                    <visible>String.IsEqual(ListItem.Property(kind),big)</visible>
                 </control>
             </itemlayout>
-            <focusedlayout width="124" height="124" condition="String.IsEqual(ListItem.Property(kind),big)">
-                <control type="image">
-                    <left>14</left><top>0</top><width>96</width><height>96</height>
-                    <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
-                    <visible>!Control.HasFocus(102)</visible>
+            <focusedlayout width="112" height="96">
+                <control type="group">
+                    <visible>!String.IsEqual(ListItem.Property(kind),big)</visible>
+                    <control type="image">
+                        <left>20</left><top>12</top><width>72</width><height>72</height>
+                        <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                        <visible>!Control.HasFocus(102)</visible>
+                    </control>
+                    <control type="image">
+                        <left>20</left><top>12</top><width>72</width><height>72</height>
+                        <texture>abk_tt_circle.png</texture>
+                        <visible>Control.HasFocus(102)</visible>
+                        <animation effect="zoom" start="88" end="100" center="auto" time="140" tween="cubic" easing="out">Focus</animation>
+                    </control>
+                    <control type="image">
+                        <left>38</left><top>30</top><width>36</width><height>36</height>
+                        <texture>$INFO[ListItem.Property(icon)]</texture>
+                        <visible>!Control.HasFocus(102)</visible>
+                    </control>
+                    <control type="image">
+                        <left>38</left><top>30</top><width>36</width><height>36</height>
+                        <texture colordiffuse="FF0F0F0F">$INFO[ListItem.Property(icon)]</texture>
+                        <visible>Control.HasFocus(102)</visible>
+                    </control>
                 </control>
-                <control type="image">
-                    <left>14</left><top>0</top><width>96</width><height>96</height>
-                    <texture>abk_tt_circle.png</texture>
-                    <visible>Control.HasFocus(102)</visible>
-                    <animation effect="zoom" start="90" end="100" center="auto" time="140" tween="cubic" easing="out">Focus</animation>
-                </control>
-                <control type="image">
-                    <left>40</left><top>26</top><width>44</width><height>44</height>
-                    <texture>$INFO[ListItem.Property(icon)]</texture>
-                    <visible>!Control.HasFocus(102)</visible>
-                </control>
-                <control type="image">
-                    <left>40</left><top>26</top><width>44</width><height>44</height>
-                    <texture colordiffuse="FF0F0F0F">$INFO[ListItem.Property(icon)]</texture>
-                    <visible>Control.HasFocus(102)</visible>
-                </control>
-            </focusedlayout>
-            <itemlayout width="100" height="124">
-                <control type="image">
-                    <left>14</left><top>12</top><width>72</width><height>72</height>
-                    <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
-                </control>
-                <control type="image">
-                    <left>32</left><top>30</top><width>36</width><height>36</height>
-                    <texture>$INFO[ListItem.Property(icon)]</texture>
-                </control>
-            </itemlayout>
-            <focusedlayout width="100" height="124">
-                <control type="image">
-                    <left>14</left><top>12</top><width>72</width><height>72</height>
-                    <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
-                    <visible>!Control.HasFocus(102)</visible>
-                </control>
-                <control type="image">
-                    <left>14</left><top>12</top><width>72</width><height>72</height>
-                    <texture>abk_tt_circle.png</texture>
-                    <visible>Control.HasFocus(102)</visible>
-                    <animation effect="zoom" start="88" end="100" center="auto" time="140" tween="cubic" easing="out">Focus</animation>
-                </control>
-                <control type="image">
-                    <left>32</left><top>30</top><width>36</width><height>36</height>
-                    <texture>$INFO[ListItem.Property(icon)]</texture>
-                    <visible>!Control.HasFocus(102)</visible>
-                </control>
-                <control type="image">
-                    <left>32</left><top>30</top><width>36</width><height>36</height>
-                    <texture colordiffuse="FF0F0F0F">$INFO[ListItem.Property(icon)]</texture>
-                    <visible>Control.HasFocus(102)</visible>
+                <control type="group">
+                    <visible>String.IsEqual(ListItem.Property(kind),big)</visible>
+                    <control type="image">
+                        <left>8</left><top>0</top><width>96</width><height>96</height>
+                        <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                        <visible>!Control.HasFocus(102)</visible>
+                    </control>
+                    <control type="image">
+                        <left>8</left><top>0</top><width>96</width><height>96</height>
+                        <texture>abk_tt_circle.png</texture>
+                        <visible>Control.HasFocus(102)</visible>
+                        <animation effect="zoom" start="90" end="100" center="auto" time="140" tween="cubic" easing="out">Focus</animation>
+                    </control>
+                    <control type="image">
+                        <left>34</left><top>26</top><width>44</width><height>44</height>
+                        <texture>$INFO[ListItem.Property(icon)]</texture>
+                        <visible>!Control.HasFocus(102)</visible>
+                    </control>
+                    <control type="image">
+                        <left>34</left><top>26</top><width>44</width><height>44</height>
+                        <texture colordiffuse="FF0F0F0F">$INFO[ListItem.Property(icon)]</texture>
+                        <visible>Control.HasFocus(102)</visible>
+                    </control>
                 </control>
             </focusedlayout>
         </control>

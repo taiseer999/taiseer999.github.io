@@ -205,6 +205,11 @@ def transport():
         ctx.set_line_width(1.4)
         ctx.stroke()
         save(surf, name)
+    # stop (5.2.42): a rounded square
+    surf, ctx = surface()
+    rrect(ctx, 5.5, 5.5, 13, 13, 1.6)
+    ctx.fill()
+    save(surf, 'yt_stop')
 
 
 def pill():
