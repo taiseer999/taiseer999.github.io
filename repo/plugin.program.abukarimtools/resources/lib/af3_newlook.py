@@ -43,6 +43,21 @@ reference box, not only the homeswitcher.* values that were set: also the
 unset ones (Reset, so the box ends up as the reference), hub.* (what each
 hub shows), spotlight.*, widgets.*, ratings.* and customrating.* (the ratings
 order, with the ratings* menus). Never abk.* (AB Tools' own) or the theme.
+
+5.2.39 - the reference box of December 2026 (menus, widgets of every hub,
+the Arabic Section as widgets - not ArabLite - and the YouTube tab):
+  * skin_settings.json now holds the WHOLE AF3 setup of that box (look, info
+    lines, OSD, flags, AB Tools' abk.* look switches ...), minus what belongs
+    to one box (build stamps, weather, skin users, hashes). The full list is
+    set on a manual apply; the re-apply after an AF3 update (auto) still sets
+    only the hub / home part (AUTO_PREFIXES), so later choices stay.
+  * abtools_prefs.json - AB Tools' own choices of that box (add-on tabs, OSD
+    flags style, font and size, hub positions, YouTube TV look, auto trailers,
+    seek preview, Glass Look state and colour theme, after-update mode). Set
+    on a manual apply only, then one patch pass puts them on the skin. No
+    accounts, keys or Usenet servers are in it.
+  * The Arabic Section (1109) is always left as widgets: ArabLite off for
+    that hub and its set-aside widgets dropped (New Look brings its own).
 """
 
 import json
@@ -390,10 +405,16 @@ def _set_skin(sid, typ, val):
         xbmc.executebuiltin('Skin.SetString(%s,%s)' % (sid, _quote(val)))
 
 
-def _apply_skin_settings():
+AUTO_PREFIXES = ('homeswitcher.', 'hub.', 'spotlight.', 'widgets.', 'ratings.', 'customrating.')
+
+
+def _apply_skin_settings(auto=False):
     """Set the reference hub settings on the active AF3; returns the previous
-    values ([id, type, value]) or None when AF3 is not the active skin."""
+    values ([id, type, value]) or None when AF3 is not the active skin.
+    auto (5.2.39): only the hub / home part (AUTO_PREFIXES)."""
     items = _skin_settings()
+    if auto:
+        items = [it for it in items if it[0].lower().startswith(AUTO_PREFIXES)]
     if not items:
         return []
     if xbmc.getSkinDir() != AF3_ID:
@@ -447,6 +468,131 @@ def _af3_version():
 
 
 # ---------------------------------------------------------------------------
+# 5.2.39: Arabic Section as widgets, AB Tools' own choices
+# ---------------------------------------------------------------------------
+
+def _arabic_widgets():
+    """The Arabic Section hub (1109) shows its widgets, never ArabLite."""
+    try:
+        from resources.lib import addon_tabs, arabic_hub
+        cfg = addon_tabs.load_config()
+        if cfg.get(arabic_hub.APP):
+            cfg[arabic_hub.APP] = False
+            addon_tabs._save_config(cfg)
+            _log('Arabic Section: ArabLite off - widgets')
+        if os.path.exists(arabic_hub.STASH):
+            os.remove(arabic_hub.STASH)     # New Look's own 1109 widgets win
+    except Exception as e:
+        _log('Arabic Section not set to widgets: %s' % e, xbmc.LOGWARNING)
+
+
+def _prefs():
+    path = os.path.join(_addon_path(), 'resources', 'af3_newlook', 'abtools_prefs.json')
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception as e:
+        _log('AB Tools settings not read: %s' % e, xbmc.LOGWARNING)
+        return {}
+
+
+def _apply_prefs():
+    """AB Tools' choices of the reference box. Returns the colour theme to set
+    afterwards ('' = leave it). Each step on its own: one failure skips one."""
+    p = _prefs()
+    if not p:
+        return ''
+
+    def step(name, fn):
+        try:
+            fn()
+            _log('setting: %s' % name)
+        except Exception as e:
+            _log('setting %s failed: %s' % (name, e), xbmc.LOGWARNING)
+
+    if isinstance(p.get('addon_tabs'), dict):
+        def _tabs():
+            from resources.lib import addon_tabs
+            cfg = addon_tabs.load_config()
+            cfg.update(p['addon_tabs'])
+            addon_tabs._save_config(cfg)
+            addon_tabs.sync(cfg, rebuild=False)     # New Look rebuilds once, at the end
+        step('add-on tabs', _tabs)
+    if 'flagstyle' in p:
+        def _flags():
+            from resources.lib import af3_flagstyle
+            af3_flagstyle.set_style(p['flagstyle'])
+            af3_flagstyle.sync_skin_string(p['flagstyle'])
+        step('OSD flags style', _flags)
+    if 'font_face' in p:
+        step('font', lambda: __import__('resources.lib.font_face', fromlist=['x']).set_choice(p['font_face']))
+    if 'font_scale' in p:
+        step('font size', lambda: __import__('resources.lib.font_scale', fromlist=['x']).set_mode(p['font_scale']))
+    if 'hubside_left' in p:
+        step('hub positions', lambda: __import__('resources.lib.af3_hubside', fromlist=['x']).set_left(p['hubside_left']))
+    if isinstance(p.get('youtube_tv_look'), dict):
+        def _yt():
+            from resources.lib import youtube_tv_look
+            cfg = youtube_tv_look.load()
+            cfg.update(p['youtube_tv_look'])
+            youtube_tv_look.save(cfg)
+        step('YouTube TV look', _yt)
+    if isinstance(p.get('trailers'), dict):
+        def _tr():
+            from resources.lib.af3_trailers import config
+            cfg = config.load() if hasattr(config, 'load') else {}
+            cfg.update(p['trailers'])
+            config.save(cfg)
+            if cfg.get('enabled'):
+                from resources.lib import af3_trailers_toggle as t
+                t._ensure_engine()              # its skin entries come with the patch pass below
+        step('auto trailers', _tr)
+    if isinstance(p.get('seek_preview'), dict):
+        def _sp():
+            from resources.lib.seek_preview import engine
+            cfg = engine.load_config()
+            cfg.update(p['seek_preview'])
+            if cfg.get('enabled'):
+                from resources.lib import seek_preview_toggle
+                if not seek_preview_toggle._ensure_ffmpeg():
+                    cfg['enabled'] = False
+            engine.save_config(cfg)
+        step('seek preview', _sp)
+    if p.get('look_keep'):
+        step('after an AF3 update', lambda: __import__('resources.lib.af3_look_keep', fromlist=['x'])._save(mode=p['look_keep']))
+    colors = ''
+    lucent = p.get('lucent')
+    if isinstance(lucent, dict) and xbmc.getSkinDir() == AF3_ID:
+        def _lu():
+            from resources.lib import lucent_keep, lucent_back
+            state = lucent_keep._load()
+            state['snap'] = dict(lucent)
+            state['sig'] = lucent_keep._signature()
+            lucent_keep._save(state)
+            lucent_back.sync_keymap(bool(lucent.get('abk.lucentplayer')))
+        step('Glass Look', _lu)
+        want = lucent.get('colors') or ''
+        try:
+            from resources.lib import lucent_keep
+            if want and lucent_keep._theme_present(want) and lucent_keep._colors() != want:
+                colors = want
+        except Exception:
+            pass
+    return colors
+
+
+def _patch_pass():
+    """One patch pass so the choices above reach the skin files."""
+    try:
+        from resources.lib import patch_watchdog
+        changed, failed = patch_watchdog.patch_after_install(reason='New Look')
+        _log('patch pass: %d written, %d failed' % (changed, failed))
+    except Exception as e:
+        _log('patch pass failed: %s' % e, xbmc.LOGWARNING)
+
+
+# ---------------------------------------------------------------------------
 # entry points
 # ---------------------------------------------------------------------------
 
@@ -482,7 +628,12 @@ def apply(silent=False, auto=False):
             if not silent and not dlg.yesno(title, T(32507)):
                 return False
     counts = {k: _copy(v) for k, v in plan.items()}
-    prev = _apply_skin_settings()                 # 4.12.170
+    _arabic_widgets()                             # 5.2.39
+    prev = _apply_skin_settings(auto=auto)        # 4.12.170 (5.2.39: all of it unless auto)
+    colors = ''
+    if not auto and prev is not None:             # 5.2.39: AB Tools' own choices
+        colors = _apply_prefs()
+        _patch_pass()
     if prev and not auto:
         _save_state(True, skin_prev=prev)
     _log('applied: icons %d/%d, tmdbh nodes %d/%d, af3 menus %d/%d' % (
@@ -497,6 +648,12 @@ def apply(silent=False, auto=False):
                          xbmcgui.NOTIFICATION_INFO, 4000)
     if not _refresh([rel for _s, _d, rel in plan['icons']]):
         dlg.notification(title, T(32505), xbmcgui.NOTIFICATION_INFO, 4000)
+    if colors:                                    # 5.2.39: last - Kodi reloads the skin itself
+        try:
+            from resources.lib import lucent_keep
+            lucent_keep.apply_colors(colors)
+        except Exception as e:
+            _log('colour theme not set: %s' % e, xbmc.LOGWARNING)
     return True
 
 

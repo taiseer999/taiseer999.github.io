@@ -1,36 +1,109 @@
 [
     {
-        "label": "\u0623\u0641\u0644\u0627\u0645",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=AbukarimMovies.json&basedir=special%3A%2F%2Fprofile%2Faddon_data%2Fplugin.video.themoviedb.helper%2Fnodes%2F&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
+        "label": "Korean Movies  AbuKarim",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Movies%20%20AbuKarim&list_slug=korean-movies-abukarim-26374953&plugin_category=Korean%20Movies%20%20AbuKarim&tmdb_type=both&user_slug=taiseer999",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
         "target": "videos",
-        "guid": "guid-e7c1b642",
-        "widget_style": "Landscape"
+        "guid": "guid-420a1db9",
+        "widget_style": "Tetraptych"
     },
     {
-        "label": "Stacked Folder",
-        "path": "Stacked_Folder",
-        "icon": "special://skin/extras/icons/list-ol.png",
-        "target": "",
-        "guid": "guid-465078d4",
-        "widget_style": "Poster"
-    },
-    {
-        "label": "\u0645\u0633\u0644\u0633\u0644\u0627\u062a",
-        "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=koreantvab.json&basedir=special%3A%2F%2Fprofile%2Faddon_data%2Fplugin.video.themoviedb.helper%2Fnodes%2F&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "label": "Korean Thriller",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Thriller&list_slug=korean-thriller&plugin_category=Korean%20Thriller&tmdb_type=both&user_slug=tekaarika",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
         "target": "videos",
-        "submenu": [],
-        "widgets": [],
-        "guid": "guid-dd6445be",
-        "widget_style": "Landscape"
+        "guid": "guid-99df9fff"
     },
     {
-        "label": "Stacked Folder",
-        "path": "Stacked_Folder",
-        "icon": "special://skin/extras/icons/list-ol.png",
-        "target": "",
-        "guid": "guid-e1373f7d",
-        "widget_style": "Landscape"
+        "label": "Korean Action Adventure",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Action%20Adventure&list_slug=korean-action-adventure&plugin_category=Korean%20Action%20Adventure&tmdb_type=both&user_slug=vipulxgupta",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-6eddb44a"
+    },
+    {
+        "label": "korean",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=korean&list_slug=korean&plugin_category=korean&tmdb_type=both&user_slug=mrkool741",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-f35cbc26"
+    },
+    {
+        "label": "Latest Korean Movies",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75496&list_name=Latest%20Korean%20Movies&plugin_category=Latest%20Korean%20Movies",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-e4d9a0d7",
+        "widget_style": "Tetraptych"
+    },
+    {
+        "label": "Trending Korean Movies [mdblist.com]",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=57897&list_name=Trending%20Korean%20Movies%20%5bmdblist.com%5d&plugin_category=Trending%20Korean%20Movies%20%5bmdblist.com%5d",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-95809840"
+    },
+    {
+        "label": "New Korean Movies",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=4528&list_name=New%20Korean%20Movies&plugin_category=New%20Korean%20Movies",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-1de2961d"
+    },
+    {
+        "label": "Korean Drama AbuKarim",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Drama%20AbuKarim&list_slug=korean-drama-abukarim&plugin_category=Korean%20Drama%20AbuKarim&tmdb_type=both&user_slug=taiseer999",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-3972337d"
+    },
+    {
+        "label": "Top Kdramas",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Top%20Kdramas&list_slug=top-kdramas&plugin_category=Top%20Kdramas&tmdb_type=both&user_slug=khandra",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-48d4f35f"
+    },
+    {
+        "label": "Korean Dramas",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Dramas&list_slug=korean-dramas-972cb8da-2c37-436c-acb4-4de43a79ae73&plugin_category=Korean%20Dramas&tmdb_type=both&user_slug=dandiandi",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-b436af22"
+    },
+    {
+        "label": "Korean Dramas",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Dramas&list_slug=korean-dramas&plugin_category=Korean%20Dramas&tmdb_type=both&user_slug=xscaredycat",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-c2e8f522"
+    },
+    {
+        "label": "Latest Korean Shows Aired",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75490&list_name=Latest%20Korean%20Shows%20Aired&plugin_category=Latest%20Korean%20Shows%20Aired",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-0bed6666"
+    },
+    {
+        "label": "Popular Korean Shows This Month",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=78213&list_name=Popular%20Korean%20Shows%20This%20Month&plugin_category=Popular%20Korean%20Shows%20This%20Month",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-4b500e54"
+    },
+    {
+        "label": "Upcoming Korean Shows",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75586&list_name=Upcoming%20Korean%20Shows&plugin_category=Upcoming%20Korean%20Shows",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-97b6aa83"
+    },
+    {
+        "label": "Korean Thriller Shows",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75566&list_name=Korean%20Thriller%20Shows&plugin_category=Korean%20Thriller%20Shows",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
+        "target": "videos",
+        "guid": "guid-adb85238"
     }
 ]

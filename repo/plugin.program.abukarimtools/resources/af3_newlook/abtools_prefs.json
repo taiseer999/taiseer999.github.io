@@ -1,0 +1,56 @@
+{
+ "_doc": "AB Tools settings of the reference box, set by New Look (manual apply only). No accounts or keys here.",
+ "addon_tabs": {
+  "youtube": true,
+  "dexhub": false,
+  "arablite": false,
+  "delay": "wait"
+ },
+ "flagstyle": "retro",
+ "font_face": "منادي",
+ "font_scale": "smaller",
+ "hubside_left": 8,
+ "youtube_tv_look": {
+  "bg": "#0F0F0F",
+  "rail": "#0F0F0F",
+  "columns": 3,
+  "zoom": 105,
+  "previews": true,
+  "delay": 10,
+  "length": 40,
+  "sound": true,
+  "fullscreen": true,
+  "autoplay": false,
+  "clock": 1,
+  "clock_secs": false,
+  "dim": 0,
+  "dim_level": 80,
+  "dearrow": 1,
+  "audio_ar": true
+ },
+ "trailers": {
+  "enabled": true,
+  "sound": true,
+  "delay": 3,
+  "quality": 720,
+  "show": "buttons",
+  "source": "youtube",
+  "show_v": 2
+ },
+ "seek_preview": {
+  "enabled": true,
+  "size": 1,
+  "ahead": 1,
+  "hidesubs": true,
+  "step": 10
+ },
+ "look_keep": "auto",
+ "lucent": {
+  "abk.lucent": true,
+  "abk.lucent.glass": "",
+  "abk.lucent.ownfocus": true,
+  "abk.lucentplayer": true,
+  "abk.moonriseplayer": false,
+  "colors": "Lucent Glass AMOLED"
+ }
+}

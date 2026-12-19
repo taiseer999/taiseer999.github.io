@@ -79,15 +79,6 @@
         "disabled": ""
     },
     {
-        "label": "Dex Hub",
-        "icon": "special://home/addons/plugin.video.dexhub/resources/media/af3/dexhub_section.png",
-        "path": "RunPlugin(plugin://plugin.video.dexhub/?action=home_ui)",
-        "target": "",
-        "window": "1976",
-        "slot": "76",
-        "disabled": ""
-    },
-    {
         "label": "الإضافات",
         "icon": "special://skin/extras/icons/addon.png",
         "path": "",

@@ -1,3 +1,24 @@
+v5.2.39  (2026-12-19)
+- New Look updated from the reference box (December 2026):
+  * All 19 AF3 menu files copied as they are on that box - the widgets of
+    every hub in their current order (Korean hub: 15 lists; Arabic Section:
+    7 Arabic lists), YouTube tab, no Dex Hub tab.
+  * The Arabic Section is a widgets hub again: New Look turns ArabLite off
+    for it and drops the widgets ArabLite had set aside.
+  * The whole AF3 setup of that box (664 skin settings: look, focus colour,
+    info lines, OSD, flags, Glass Look and Lucent Player switches ...) is set
+    on a manual apply. Box-only values (build stamps, weather, skin users,
+    hashes) are left out. The re-apply after an AF3 update sets only the
+    hub / home part, as before.
+  * AB Tools' own choices of that box: add-on tabs (YouTube on, Dex Hub and
+    ArabLite off, wait before opening), OSD flags style Retro, font Monadi,
+    font size smaller, hub positions, YouTube TV look, auto trailers, seek
+    preview, after-update mode, Glass Look colour theme. Set on a manual
+    apply only, followed by one patch pass. No accounts, keys or Usenet
+    servers are copied.
+  * "Restore previous look" puts the menus and skin settings back; AB Tools'
+    own choices stay as New Look set them.
+
 v5.2.38  (2026-12-18)
 - TizenTube player bar: Stop button, after Play / Pause.
 

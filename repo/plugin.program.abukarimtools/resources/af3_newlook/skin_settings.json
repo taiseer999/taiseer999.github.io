@@ -1,1402 +1,3327 @@
 [
- [
-  "customrating.movies.item01",
-  "string",
-  "IMDb"
- ],
- [
-  "customrating.movies.item02",
-  "string",
-  "RottenTomatoesUser"
- ],
- [
-  "customrating.movies.item03",
-  "string",
-  "Trakt"
- ],
- [
-  "customrating.movies.item04",
-  "string",
-  "Awards"
- ],
- [
-  "customrating.movies.item05",
-  "string",
-  "GoldenGlobe"
- ],
- [
-  "customrating.movies.item06",
-  "string",
-  "Emmy"
- ],
- [
-  "customrating.movies.item07",
-  "string",
-  ""
- ],
- [
-  "customrating.movies.item08",
-  "string",
-  ""
- ],
- [
-  "customrating.tvshows.item01",
-  "string",
-  "IMDb"
- ],
- [
-  "customrating.tvshows.item02",
-  "string",
-  "RottenTomatoesUser"
- ],
- [
-  "customrating.tvshows.item03",
-  "string",
-  "Trakt"
- ],
- [
-  "customrating.tvshows.item04",
-  "string",
-  "Awards"
- ],
- [
-  "customrating.tvshows.item05",
-  "string",
-  "GoldenGlobe"
- ],
- [
-  "customrating.tvshows.item06",
-  "string",
-  "Emmy"
- ],
- [
-  "customrating.tvshows.item07",
-  "string",
-  ""
- ],
- [
-  "customrating.tvshows.item08",
-  "string",
-  ""
- ],
- [
-  "home.label",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1101.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1101.icon",
-  "string",
-  "special://skin/extras/icons/film.png"
- ],
- [
-  "HomeSwitcher.1101.Mode",
-  "string",
-  "Standard"
- ],
- [
-  "homeswitcher.1101.name",
-  "string",
-  "أفلام"
- ],
- [
-  "homeswitcher.1101.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1101.Shortcut.Path",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1101.shortcut.target",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1101.Spotlight.icon",
-  "string",
-  "image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fgenre.png/"
- ],
- [
-  "HomeSwitcher.1101.Spotlight.Label",
-  "string",
-  "عشوائي الأفلام الصنف"
- ],
- [
-  "HomeSwitcher.1101.Spotlight.Limit",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1101.Spotlight.Path",
-  "string",
-  "plugin://plugin.video.themoviedb.helper/?info=random_genres&tmdb_type=movie&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
- ],
- [
-  "HomeSwitcher.1101.Spotlight.SortMethod",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1101.Spotlight.SortOrder",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1101.spotlight.target",
-  "string",
-  "videos"
- ],
- [
-  "homeswitcher.1101.toggle",
-  "string",
-  "true"
- ],
- [
-  "homeswitcher.1101.type",
-  "string",
-  "Custom"
- ],
- [
-  "homeswitcher.1101.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.1102.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1102.icon",
-  "string",
-  "special://skin/extras/icons/tv.png"
- ],
- [
-  "HomeSwitcher.1102.Mode",
-  "string",
-  "Standard"
- ],
- [
-  "homeswitcher.1102.name",
-  "string",
-  "مسلسلات"
- ],
- [
-  "homeswitcher.1102.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1102.Shortcut.Path",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1102.shortcut.target",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1102.Spotlight.icon",
-  "string",
-  "image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fgenre.png/"
- ],
- [
-  "HomeSwitcher.1102.Spotlight.Label",
-  "string",
-  "عشوائي المسلسلات الصنف"
- ],
- [
-  "HomeSwitcher.1102.Spotlight.Limit",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1102.Spotlight.Path",
-  "string",
-  "plugin://plugin.video.themoviedb.helper/?info=random_genres&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
- ],
- [
-  "HomeSwitcher.1102.Spotlight.SortMethod",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1102.Spotlight.SortOrder",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1102.spotlight.target",
-  "string",
-  "videos"
- ],
- [
-  "homeswitcher.1102.toggle",
-  "string",
-  "true"
- ],
- [
-  "homeswitcher.1102.type",
-  "string",
-  "Custom"
- ],
- [
-  "homeswitcher.1102.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.1103.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1103.icon",
-  "string",
-  "special://skin/extras/icons/kdramaw.png"
- ],
- [
-  "HomeSwitcher.1103.Mode",
-  "string",
-  "Standard"
- ],
- [
-  "homeswitcher.1103.name",
-  "string",
-  "كوري"
- ],
- [
-  "homeswitcher.1103.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1103.Shortcut.Path",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1103.shortcut.target",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1103.Spotlight.icon",
-  "string",
-  "image://https%3a%2f%2fraw.githubusercontent.com%2fThe-Red-Wizard%2fTheRedWizard.github.io%2fmain%2fpackages%2fmedia%2ficons%2flanguages.png/"
- ],
- [
-  "HomeSwitcher.1103.Spotlight.Label",
-  "string",
-  "Korean"
- ],
- [
-  "HomeSwitcher.1103.Spotlight.Limit",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1103.Spotlight.Path",
-  "string",
-  "plugin://plugin.video.redlight/?mode=build_movie_list&action=tmdb_movies_languages&key_id=ko&category_name=Korean"
- ],
- [
-  "HomeSwitcher.1103.Spotlight.SortMethod",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1103.Spotlight.SortOrder",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1103.spotlight.target",
-  "string",
-  "videos"
- ],
- [
-  "homeswitcher.1103.toggle",
-  "string",
-  "true"
- ],
- [
-  "homeswitcher.1103.type",
-  "string",
-  "Custom"
- ],
- [
-  "homeswitcher.1103.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.1104.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1104.icon",
-  "string",
-  "special://skin/extras/icons/plex.png"
- ],
- [
-  "HomeSwitcher.1104.Mode",
-  "string",
-  "Standard"
- ],
- [
-  "homeswitcher.1104.name",
-  "string",
-  "مخصص"
- ],
- [
-  "homeswitcher.1104.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1104.Shortcut.icon",
-  "string",
-  "image://special%3a%2f%2fhome%2faddons%2fplugin.video.dplex%2fresources%2fmedia%2ficon.png/"
- ],
- [
-  "HomeSwitcher.1104.Shortcut.label",
-  "string",
-  "DPlex"
- ],
- [
-  "HomeSwitcher.1104.Shortcut.Path",
-  "string",
-  "plugin://plugin.video.dplex/?content_type=video"
- ],
- [
-  "homeswitcher.1104.shortcut.target",
-  "string",
-  "videos"
- ],
- [
-  "HomeSwitcher.1104.Spotlight.Label",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1104.Spotlight.Path",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1104.spotlight.target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1104.toggle",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1104.type",
-  "string",
-  "Custom"
- ],
- [
-  "homeswitcher.1104.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "HomeSwitcher.1105.Mode",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1105.Shortcut.Path",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1105.shortcut.target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1105.toggle",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1105.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.1106.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1106.icon",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1106.mode",
-  "string",
-  "Standard"
- ],
- [
-  "HomeSwitcher.1106.Name",
-  "string",
-  "البثّ التالي"
- ],
- [
-  "homeswitcher.1106.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1106.Shortcut.Path",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1106.Shortcut.Target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1106.spotlight.label",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1106.spotlight.target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1106.toggle",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1106.type",
-  "string",
-  "NextAired"
- ],
- [
-  "HomeSwitcher.1106.UpNextMode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.1107.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1107.icon",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1107.mode",
-  "string",
-  "Wall"
- ],
- [
-  "HomeSwitcher.1107.Name",
-  "string",
-  "البث المباشر / PVR"
- ],
- [
-  "homeswitcher.1107.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1107.Shortcut.Path",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1107.Shortcut.Target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1107.spotlight.label",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1107.spotlight.target",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1107.Toggle",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1107.type",
-  "string",
-  "LiveTV"
- ],
- [
-  "homeswitcher.1107.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.1108.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1108.icon",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1108.mode",
-  "string",
-  "Standard"
- ],
- [
-  "HomeSwitcher.1108.Name",
-  "string",
-  "الإضافات"
- ],
- [
-  "homeswitcher.1108.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1108.Shortcut.Path",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1108.shortcut.target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1108.spotlight.label",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1108.spotlight.target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1108.toggle",
-  "string",
-  "true"
- ],
- [
-  "homeswitcher.1108.type",
-  "string",
-  "Addons"
- ],
- [
-  "homeswitcher.1108.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.1109.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1109.icon",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1109.mode",
-  "string",
-  "Standard"
- ],
- [
-  "HomeSwitcher.1109.Name",
-  "string",
-  "مخصّص"
- ],
- [
-  "homeswitcher.1109.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1109.Shortcut.Path",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1109.Shortcut.Target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1109.spotlight.label",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1109.spotlight.target",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1109.toggle",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1109.type",
-  "string",
-  "Custom"
- ],
- [
-  "homeswitcher.1109.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "HomeSwitcher.1975.Mode",
-  "string",
-  "Standard"
- ],
- [
-  "HomeSwitcher.1975.Spotlight.Label",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1975.spotlight.target",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1975.Type",
-  "string",
-  "Custom"
- ],
- [
-  "homeswitcher.1975.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "HomeSwitcher.1976.Mode",
-  "string",
-  "Standard"
- ],
- [
-  "HomeSwitcher.1976.Spotlight.Label",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.1976.spotlight.target",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.1976.Type",
-  "string",
-  "Custom"
- ],
- [
-  "homeswitcher.1976.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.disablecyclehubs",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.disabledate",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.disablefirstwidgetfocus",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.disableheader",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.disablesearch",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.enablebacking",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.enableicons",
-  "bool",
-  true
- ],
- [
-  "homeswitcher.home.browseaction",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.home.icon",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.home.mode",
-  "string",
-  "Standard"
- ],
- [
-  "homeswitcher.home.name",
-  "string",
-  "الصفحة الرئيسية"
- ],
- [
-  "homeswitcher.home.playaction",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.Home.Shortcut.Path",
-  "string",
-  "ActivateWindow(1181)"
- ],
- [
-  "homeswitcher.home.shortcut.target",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.home.Spotlight.icon",
-  "string",
-  "image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2ftrakt%2fpopular.png/"
- ],
- [
-  "HomeSwitcher.Home.Spotlight.Label",
-  "string",
-  "عشوائي مشهور مجتمعة"
- ],
- [
-  "HomeSwitcher.home.Spotlight.Limit",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.Home.Spotlight.Path",
-  "string",
-  "plugin://plugin.video.themoviedb.helper/?info=random_popular&tmdb_type=both&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
- ],
- [
-  "HomeSwitcher.home.Spotlight.SortMethod",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.home.Spotlight.SortOrder",
-  "string",
-  ""
- ],
- [
-  "HomeSwitcher.Home.Spotlight.Target",
-  "string",
-  "videos"
- ],
- [
-  "homeswitcher.home.toggle",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.home.type",
-  "string",
-  "Custom"
- ],
- [
-  "homeswitcher.home.upnextmode",
-  "string",
-  "library_nextaired"
- ],
- [
-  "homeswitcher.loopback",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.onleft",
-  "string",
-  "options"
- ],
- [
-  "homeswitcher.onup",
-  "string",
-  "options"
- ],
- [
-  "homeswitcher.power.icon",
-  "string",
-  ""
- ],
- [
-  "homeswitcher.search.combined",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.search.combined.sources",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.search.disablediscover",
-  "bool",
-  false
- ],
- [
-  "homeswitcher.search.mode",
-  "string",
-  "Combined"
- ],
- [
-  "homeswitcher.search.style.album",
-  "string",
-  "Square"
- ],
- [
-  "homeswitcher.search.style.artist",
-  "string",
-  "Square"
- ],
- [
-  "homeswitcher.search.style.default",
-  "string",
-  "Square"
- ],
- [
-  "homeswitcher.search.style.episode",
-  "string",
-  "Landscape"
- ],
- [
-  "homeswitcher.search.style.movie",
-  "string",
-  "Poster"
- ],
- [
-  "homeswitcher.search.style.musicvideo",
-  "string",
-  "Landscape"
- ],
- [
-  "homeswitcher.search.style.season",
-  "string",
-  "Poster"
- ],
- [
-  "homeswitcher.search.style.set",
-  "string",
-  "Poster"
- ],
- [
-  "homeswitcher.search.style.song",
-  "string",
-  "Square"
- ],
- [
-  "homeswitcher.search.style.tvshow",
-  "string",
-  "Poster"
- ],
- [
-  "homeswitcher.vertical",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disablechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disablegame",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disablegroups",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disablemusic",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disablepicture",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disableprogram",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disablerecordings",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disablesearch",
-  "bool",
-  false
- ],
- [
-  "hub.1101.disablevideo",
-  "bool",
-  false
- ],
- [
-  "hub.1101.squarechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disablechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disablegame",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disablegroups",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disablemusic",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disablepicture",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disableprogram",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disablerecordings",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disablesearch",
-  "bool",
-  false
- ],
- [
-  "hub.1102.disablevideo",
-  "bool",
-  false
- ],
- [
-  "hub.1102.squarechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disablechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disablegame",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disablegroups",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disablemusic",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disablepicture",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disableprogram",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disablerecordings",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disablesearch",
-  "bool",
-  false
- ],
- [
-  "hub.1103.disablevideo",
-  "bool",
-  false
- ],
- [
-  "hub.1103.squarechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disablechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disablegame",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disablegroups",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disablemusic",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disablepicture",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disableprogram",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disablerecordings",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disablesearch",
-  "bool",
-  false
- ],
- [
-  "hub.1104.disablevideo",
-  "bool",
-  false
- ],
- [
-  "hub.1104.squarechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disablechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disablegame",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disablegroups",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disablemusic",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disablepicture",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disableprogram",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disablerecordings",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disablesearch",
-  "bool",
-  false
- ],
- [
-  "hub.1106.disablevideo",
-  "bool",
-  false
- ],
- [
-  "hub.1106.squarechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disablechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disablegame",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disablegroups",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disablemusic",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disablepicture",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disableprogram",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disablerecordings",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disablesearch",
-  "bool",
-  false
- ],
- [
-  "hub.1107.disablevideo",
-  "bool",
-  false
- ],
- [
-  "hub.1107.squarechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1108.disablechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1108.disablegame",
-  "bool",
-  true
- ],
- [
-  "hub.1108.disablegroups",
-  "bool",
-  false
- ],
- [
-  "hub.1108.disablemusic",
-  "bool",
-  true
- ],
- [
-  "hub.1108.disablepicture",
-  "bool",
-  true
- ],
- [
-  "hub.1108.disableprogram",
-  "bool",
-  false
- ],
- [
-  "hub.1108.disablerecordings",
-  "bool",
-  false
- ],
- [
-  "hub.1108.disablesearch",
-  "bool",
-  false
- ],
- [
-  "hub.1108.disablevideo",
-  "bool",
-  false
- ],
- [
-  "hub.1108.squarechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disablechannels",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disablegame",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disablegroups",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disablemusic",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disablepicture",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disableprogram",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disablerecordings",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disablesearch",
-  "bool",
-  false
- ],
- [
-  "hub.1109.disablevideo",
-  "bool",
-  false
- ],
- [
-  "hub.1109.squarechannels",
-  "bool",
-  false
- ],
- [
-  "Hub.Home.DisableSubmenu",
-  "bool",
-  true
- ],
- [
-  "ratings.enablecolor",
-  "bool",
-  true
- ],
- [
-  "ratings.enablepreferences",
-  "bool",
-  true
- ],
- [
-  "ratings.episodes.disableendtime",
-  "bool",
-  false
- ],
- [
-  "ratings.movies.disableendtime",
-  "bool",
-  false
- ],
- [
-  "ratings.tvshows.disablestatus",
-  "bool",
-  false
- ],
- [
-  "spotlight.enableslide",
-  "bool",
-  true
- ],
- [
-  "spotlight.usemenubutton",
-  "bool",
-  false
- ],
- [
-  "spotlight.useplaybutton",
-  "bool",
-  false
- ],
- [
-  "widgets.disablenoresultsitem",
-  "bool",
-  true
- ],
- [
-  "widgets.enableshowmore",
-  "bool",
-  true
- ]
+[
+"abk.defaultosd",
+"bool",
+false
+],
+[
+"abk.discmenu",
+"bool",
+true
+],
+[
+"abk.hidepercent",
+"bool",
+false
+],
+[
+"abk.hubcodecs",
+"bool",
+false
+],
+[
+"abk.lp.flag.10",
+"string",
+""
+],
+[
+"abk.lp.flag.1080",
+"string",
+""
+],
+[
+"abk.lp.flag.20",
+"string",
+""
+],
+[
+"abk.lp.flag.4k",
+"string",
+""
+],
+[
+"abk.lp.flag.51",
+"string",
+""
+],
+[
+"abk.lp.flag.61",
+"string",
+""
+],
+[
+"abk.lp.flag.71",
+"string",
+""
+],
+[
+"abk.lp.flag.720",
+"string",
+""
+],
+[
+"abk.lp.flag.8k",
+"string",
+""
+],
+[
+"abk.lp.flag.aac",
+"string",
+""
+],
+[
+"abk.lp.flag.ac3",
+"string",
+""
+],
+[
+"abk.lp.flag.atmos",
+"string",
+""
+],
+[
+"abk.lp.flag.av1",
+"string",
+""
+],
+[
+"abk.lp.flag.dolbyvision",
+"string",
+""
+],
+[
+"abk.lp.flag.dts",
+"string",
+""
+],
+[
+"abk.lp.flag.dtshd_hra",
+"string",
+""
+],
+[
+"abk.lp.flag.dtshd_ma",
+"string",
+""
+],
+[
+"abk.lp.flag.dtsx",
+"string",
+""
+],
+[
+"abk.lp.flag.eac3",
+"string",
+""
+],
+[
+"abk.lp.flag.flac",
+"string",
+""
+],
+[
+"abk.lp.flag.h264",
+"string",
+""
+],
+[
+"abk.lp.flag.hdr10",
+"string",
+""
+],
+[
+"abk.lp.flag.hdr10plus",
+"string",
+""
+],
+[
+"abk.lp.flag.hevc",
+"string",
+""
+],
+[
+"abk.lp.flag.hlg",
+"string",
+""
+],
+[
+"abk.lp.flag.mp3",
+"string",
+""
+],
+[
+"abk.lp.flag.opus",
+"string",
+""
+],
+[
+"abk.lp.flag.pcm",
+"string",
+""
+],
+[
+"abk.lp.flag.sd",
+"string",
+""
+],
+[
+"abk.lp.flag.truehd",
+"string",
+""
+],
+[
+"abk.lp.flag.vp9",
+"string",
+""
+],
+[
+"abk.lp.pauseinfo",
+"string",
+""
+],
+[
+"abk.lucent",
+"bool",
+true
+],
+[
+"abk.lucent.accent",
+"string",
+""
+],
+[
+"abk.lucent.accentkey",
+"string",
+""
+],
+[
+"abk.lucent.glass",
+"string",
+""
+],
+[
+"abk.lucent.lighttext",
+"bool",
+false
+],
+[
+"abk.lucent.ownfocus",
+"bool",
+true
+],
+[
+"abk.lucentplayer",
+"bool",
+true
+],
+[
+"abk.moonriseplayer",
+"bool",
+false
+],
+[
+"abk.mr.colours",
+"string",
+"lucent"
+],
+[
+"abk.mr.mood",
+"string",
+"night"
+],
+[
+"abk.mr.osd.logo",
+"bool",
+true
+],
+[
+"abk.mr.ratings.color",
+"bool",
+true
+],
+[
+"abk.nobusywaves",
+"bool",
+true
+],
+[
+"abk.osdbutton.colour",
+"string",
+""
+],
+[
+"abk.osdpanel",
+"bool",
+true
+],
+[
+"abk.osdpanel.colour",
+"string",
+"991C1C1E"
+],
+[
+"abk.osdpanel.pct",
+"string",
+"60"
+],
+[
+"abk.osdpanel.tint",
+"string",
+"grey"
+],
+[
+"abk.osdspeed.colour",
+"string",
+"991C1C1E"
+],
+[
+"abk.osdspeed.pct",
+"string",
+"60"
+],
+[
+"abk.osdspeedbg",
+"bool",
+true
+],
+[
+"abk.percentall",
+"bool",
+true
+],
+[
+"abk.percentbar",
+"bool",
+false
+],
+[
+"abk.plotright",
+"bool",
+false
+],
+[
+"abk.speedflags",
+"bool",
+false
+],
+[
+"accentcolor",
+"string",
+""
+],
+[
+"artistslideshow.disabled",
+"bool",
+false
+],
+[
+"autoscrolltime",
+"string",
+"10s"
+],
+[
+"background.dialogimage",
+"string",
+""
+],
+[
+"background.disablevideo",
+"bool",
+false
+],
+[
+"background.extrafanart",
+"bool",
+true
+],
+[
+"background.image",
+"string",
+"special://skin/extras/backgrounds/blur/purple_blur.jpg"
+],
+[
+"background.multiimage",
+"string",
+""
+],
+[
+"background.style",
+"string",
+"anime"
+],
+[
+"background.visualisation.disabled",
+"bool",
+false
+],
+[
+"BlurContainer",
+"string",
+""
+],
+[
+"BlurRadius",
+"string",
+""
+],
+[
+"BlurSaturation",
+"string",
+""
+],
+[
+"clearlogo.hubright",
+"bool",
+false
+],
+[
+"contextmenu.disableartwork",
+"bool",
+false
+],
+[
+"contextmenu.disableoptionstray",
+"bool",
+false
+],
+[
+"custom.fullfakeheader",
+"bool",
+false
+],
+[
+"customrating.movies.item01",
+"string",
+"IMDb"
+],
+[
+"customrating.movies.item02",
+"string",
+"RottenTomatoesUser"
+],
+[
+"customrating.movies.item03",
+"string",
+"Trakt"
+],
+[
+"customrating.movies.item04",
+"string",
+"Awards"
+],
+[
+"customrating.movies.item05",
+"string",
+"GoldenGlobe"
+],
+[
+"customrating.movies.item06",
+"string",
+"Emmy"
+],
+[
+"customrating.movies.item07",
+"string",
+""
+],
+[
+"customrating.movies.item08",
+"string",
+""
+],
+[
+"customrating.tvshows.item01",
+"string",
+"IMDb"
+],
+[
+"customrating.tvshows.item02",
+"string",
+"RottenTomatoesUser"
+],
+[
+"customrating.tvshows.item03",
+"string",
+"Trakt"
+],
+[
+"customrating.tvshows.item04",
+"string",
+"Awards"
+],
+[
+"customrating.tvshows.item05",
+"string",
+"GoldenGlobe"
+],
+[
+"customrating.tvshows.item06",
+"string",
+"Emmy"
+],
+[
+"customrating.tvshows.item07",
+"string",
+""
+],
+[
+"customrating.tvshows.item08",
+"string",
+""
+],
+[
+"debuggrid",
+"bool",
+false
+],
+[
+"debuginfo",
+"bool",
+false
+],
+[
+"dh.focusglow",
+"string",
+""
+],
+[
+"dh.pagetone",
+"string",
+""
+],
+[
+"dialoginfo.movies.item01",
+"string",
+"Trailer"
+],
+[
+"dialoginfo.movies.item02",
+"string",
+"Trakt"
+],
+[
+"dialoginfo.movies.item03",
+"string",
+"Wikipedia"
+],
+[
+"dialoginfo.others.item01",
+"string",
+"Trailer"
+],
+[
+"dialoginfo.others.item02",
+"string",
+"Trakt"
+],
+[
+"dialoginfo.others.item03",
+"string",
+"Wikipedia"
+],
+[
+"disable.holidaytheme.additionalicons",
+"bool",
+false
+],
+[
+"disablelandscapeart",
+"bool",
+false
+],
+[
+"enableholidaytheme",
+"bool",
+false
+],
+[
+"extraosd",
+"bool",
+true
+],
+[
+"FallbackSourceFlag",
+"string",
+""
+],
+[
+"filename.dialogselect",
+"bool",
+true
+],
+[
+"filename.ppi",
+"bool",
+false
+],
+[
+"flags.enablemonochrome",
+"bool",
+false
+],
+[
+"focuscolor",
+"string",
+""
+],
+[
+"focuscolor.name",
+"string",
+"FFE64D00"
+],
+[
+"focusstyle",
+"string",
+"Outlined"
+],
+[
+"footer.disablenowplaying",
+"bool",
+false
+],
+[
+"footer.disablestudio",
+"bool",
+false
+],
+[
+"footer.enablecodecs",
+"bool",
+true
+],
+[
+"forcedviews.enabled",
+"bool",
+false
+],
+[
+"furniture.disablecodeclogos",
+"bool",
+false
+],
+[
+"furniture.enable_network",
+"bool",
+false
+],
+[
+"furniture.enable_ram",
+"bool",
+false
+],
+[
+"furniture.enableobject_codecs",
+"bool",
+false
+],
+[
+"furniture.network_ram",
+"bool",
+true
+],
+[
+"generic.style",
+"string",
+"reveal"
+],
+[
+"gradient.enabled",
+"bool",
+false
+],
+[
+"gradient.palette",
+"string",
+""
+],
+[
+"gradientcolor.name",
+"string",
+""
+],
+[
+"header.disabledate",
+"bool",
+false
+],
+[
+"header.disablelogo",
+"bool",
+false
+],
+[
+"header.disableweather",
+"bool",
+false
+],
+[
+"hide.furniture.nowplaying.views",
+"bool",
+false
+],
+[
+"highlightcolor",
+"string",
+""
+],
+[
+"holidaymode.australia",
+"bool",
+false
+],
+[
+"holidaymode.frost",
+"bool",
+false
+],
+[
+"holidaymode.halloween",
+"bool",
+false
+],
+[
+"home.label",
+"string",
+""
+],
+[
+"homeswitcher.1101.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.1101.icon",
+"string",
+"special://skin/extras/icons/film.png"
+],
+[
+"HomeSwitcher.1101.Mode",
+"string",
+"Standard"
+],
+[
+"homeswitcher.1101.name",
+"string",
+"أفلام"
+],
+[
+"homeswitcher.1101.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.1101.Shortcut.Path",
+"string",
+""
+],
+[
+"homeswitcher.1101.shortcut.target",
+"string",
+""
+],
+[
+"HomeSwitcher.1101.Spotlight.icon",
+"string",
+"image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fgenre.png/"
+],
+[
+"HomeSwitcher.1101.Spotlight.Label",
+"string",
+"عشوائي الأفلام الصنف"
+],
+[
+"HomeSwitcher.1101.Spotlight.Limit",
+"string",
+""
+],
+[
+"HomeSwitcher.1101.Spotlight.Path",
+"string",
+"plugin://plugin.video.themoviedb.helper/?info=random_genres&tmdb_type=movie&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
+],
+[
+"HomeSwitcher.1101.Spotlight.SortMethod",
+"string",
+""
+],
+[
+"HomeSwitcher.1101.Spotlight.SortOrder",
+"string",
+""
+],
+[
+"homeswitcher.1101.spotlight.target",
+"string",
+"videos"
+],
+[
+"homeswitcher.1101.toggle",
+"string",
+"true"
+],
+[
+"homeswitcher.1101.type",
+"string",
+"Custom"
+],
+[
+"homeswitcher.1101.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.1102.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.1102.icon",
+"string",
+"special://skin/extras/icons/tv.png"
+],
+[
+"HomeSwitcher.1102.Mode",
+"string",
+"Standard"
+],
+[
+"homeswitcher.1102.name",
+"string",
+"مسلسلات"
+],
+[
+"homeswitcher.1102.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.1102.Shortcut.Path",
+"string",
+""
+],
+[
+"homeswitcher.1102.shortcut.target",
+"string",
+""
+],
+[
+"HomeSwitcher.1102.Spotlight.icon",
+"string",
+"image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2fthemoviedb%2fgenre.png/"
+],
+[
+"HomeSwitcher.1102.Spotlight.Label",
+"string",
+"عشوائي المسلسلات الصنف"
+],
+[
+"HomeSwitcher.1102.Spotlight.Limit",
+"string",
+""
+],
+[
+"HomeSwitcher.1102.Spotlight.Path",
+"string",
+"plugin://plugin.video.themoviedb.helper/?info=random_genres&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
+],
+[
+"HomeSwitcher.1102.Spotlight.SortMethod",
+"string",
+""
+],
+[
+"HomeSwitcher.1102.Spotlight.SortOrder",
+"string",
+""
+],
+[
+"homeswitcher.1102.spotlight.target",
+"string",
+"videos"
+],
+[
+"homeswitcher.1102.toggle",
+"string",
+"true"
+],
+[
+"homeswitcher.1102.type",
+"string",
+"Custom"
+],
+[
+"homeswitcher.1102.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.1103.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.1103.icon",
+"string",
+"special://skin/extras/icons/kdramaw.png"
+],
+[
+"HomeSwitcher.1103.Mode",
+"string",
+"Combined"
+],
+[
+"homeswitcher.1103.name",
+"string",
+"كوري"
+],
+[
+"homeswitcher.1103.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.1103.Shortcut.Path",
+"string",
+""
+],
+[
+"homeswitcher.1103.shortcut.target",
+"string",
+""
+],
+[
+"HomeSwitcher.1103.Spotlight.icon",
+"string",
+"image://https%3a%2f%2fraw.githubusercontent.com%2fThe-Red-Wizard%2fTheRedWizard.github.io%2fmain%2fpackages%2fmedia%2ficons%2flanguages.png/"
+],
+[
+"HomeSwitcher.1103.Spotlight.Label",
+"string",
+"Korean"
+],
+[
+"HomeSwitcher.1103.Spotlight.Limit",
+"string",
+""
+],
+[
+"HomeSwitcher.1103.Spotlight.Path",
+"string",
+"plugin://plugin.video.redlight/?mode=build_movie_list&action=tmdb_movies_languages&key_id=ko&category_name=Korean"
+],
+[
+"HomeSwitcher.1103.Spotlight.SortMethod",
+"string",
+""
+],
+[
+"HomeSwitcher.1103.Spotlight.SortOrder",
+"string",
+""
+],
+[
+"homeswitcher.1103.spotlight.target",
+"string",
+"videos"
+],
+[
+"homeswitcher.1103.toggle",
+"string",
+"true"
+],
+[
+"homeswitcher.1103.type",
+"string",
+"Custom"
+],
+[
+"homeswitcher.1103.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.1104.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.1104.icon",
+"string",
+"special://skin/extras/icons/plex.png"
+],
+[
+"HomeSwitcher.1104.Mode",
+"string",
+"Standard"
+],
+[
+"homeswitcher.1104.name",
+"string",
+"مخصص"
+],
+[
+"homeswitcher.1104.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.1104.Shortcut.icon",
+"string",
+"image://special%3a%2f%2fhome%2faddons%2fplugin.video.dplex%2fresources%2fmedia%2ficon.png/"
+],
+[
+"HomeSwitcher.1104.Shortcut.label",
+"string",
+"DPlex"
+],
+[
+"HomeSwitcher.1104.Shortcut.Path",
+"string",
+"plugin://plugin.video.dplex/?content_type=video"
+],
+[
+"homeswitcher.1104.shortcut.target",
+"string",
+"videos"
+],
+[
+"HomeSwitcher.1104.Spotlight.Label",
+"string",
+""
+],
+[
+"HomeSwitcher.1104.Spotlight.Path",
+"string",
+""
+],
+[
+"homeswitcher.1104.spotlight.target",
+"string",
+""
+],
+[
+"homeswitcher.1104.toggle",
+"string",
+""
+],
+[
+"homeswitcher.1104.type",
+"string",
+"Custom"
+],
+[
+"homeswitcher.1104.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"HomeSwitcher.1105.Mode",
+"string",
+""
+],
+[
+"HomeSwitcher.1105.Shortcut.Path",
+"string",
+""
+],
+[
+"homeswitcher.1105.shortcut.target",
+"string",
+""
+],
+[
+"homeswitcher.1105.toggle",
+"string",
+""
+],
+[
+"homeswitcher.1105.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.1106.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.1106.icon",
+"string",
+""
+],
+[
+"homeswitcher.1106.mode",
+"string",
+"Standard"
+],
+[
+"HomeSwitcher.1106.Name",
+"string",
+"البثّ التالي"
+],
+[
+"homeswitcher.1106.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.1106.Shortcut.Path",
+"string",
+""
+],
+[
+"HomeSwitcher.1106.Shortcut.Target",
+"string",
+""
+],
+[
+"homeswitcher.1106.spotlight.label",
+"string",
+""
+],
+[
+"homeswitcher.1106.spotlight.target",
+"string",
+""
+],
+[
+"homeswitcher.1106.toggle",
+"string",
+""
+],
+[
+"homeswitcher.1106.type",
+"string",
+"NextAired"
+],
+[
+"HomeSwitcher.1106.UpNextMode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.1107.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.1107.icon",
+"string",
+""
+],
+[
+"homeswitcher.1107.mode",
+"string",
+"Wall"
+],
+[
+"HomeSwitcher.1107.Name",
+"string",
+"البث المباشر / PVR"
+],
+[
+"homeswitcher.1107.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.1107.Shortcut.Path",
+"string",
+""
+],
+[
+"HomeSwitcher.1107.Shortcut.Target",
+"string",
+""
+],
+[
+"homeswitcher.1107.spotlight.label",
+"string",
+""
+],
+[
+"homeswitcher.1107.spotlight.target",
+"string",
+""
+],
+[
+"HomeSwitcher.1107.Toggle",
+"string",
+""
+],
+[
+"homeswitcher.1107.type",
+"string",
+"LiveTV"
+],
+[
+"homeswitcher.1107.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.1108.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.1108.icon",
+"string",
+""
+],
+[
+"homeswitcher.1108.mode",
+"string",
+"Standard"
+],
+[
+"HomeSwitcher.1108.Name",
+"string",
+"الإضافات"
+],
+[
+"homeswitcher.1108.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.1108.Shortcut.Path",
+"string",
+""
+],
+[
+"homeswitcher.1108.shortcut.target",
+"string",
+""
+],
+[
+"homeswitcher.1108.spotlight.label",
+"string",
+""
+],
+[
+"homeswitcher.1108.spotlight.target",
+"string",
+""
+],
+[
+"homeswitcher.1108.toggle",
+"string",
+"true"
+],
+[
+"homeswitcher.1108.type",
+"string",
+"Addons"
+],
+[
+"homeswitcher.1108.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.1109.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.1109.icon",
+"string",
+""
+],
+[
+"homeswitcher.1109.mode",
+"string",
+"Standard"
+],
+[
+"HomeSwitcher.1109.Name",
+"string",
+"مخصّص"
+],
+[
+"homeswitcher.1109.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.1109.Shortcut.Path",
+"string",
+""
+],
+[
+"HomeSwitcher.1109.Shortcut.Target",
+"string",
+""
+],
+[
+"homeswitcher.1109.spotlight.label",
+"string",
+""
+],
+[
+"homeswitcher.1109.spotlight.target",
+"string",
+""
+],
+[
+"homeswitcher.1109.toggle",
+"string",
+""
+],
+[
+"homeswitcher.1109.type",
+"string",
+"Custom"
+],
+[
+"homeswitcher.1109.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"HomeSwitcher.1975.Mode",
+"string",
+"Standard"
+],
+[
+"HomeSwitcher.1975.Spotlight.Label",
+"string",
+""
+],
+[
+"homeswitcher.1975.spotlight.target",
+"string",
+""
+],
+[
+"HomeSwitcher.1975.Type",
+"string",
+"Custom"
+],
+[
+"homeswitcher.1975.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"HomeSwitcher.1976.Mode",
+"string",
+"Standard"
+],
+[
+"HomeSwitcher.1976.Spotlight.Label",
+"string",
+""
+],
+[
+"homeswitcher.1976.spotlight.target",
+"string",
+""
+],
+[
+"homeswitcher.1976.type",
+"string",
+"Custom"
+],
+[
+"HomeSwitcher.1976.Type",
+"string",
+""
+],
+[
+"homeswitcher.1976.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.disablecyclehubs",
+"bool",
+false
+],
+[
+"homeswitcher.disabledate",
+"bool",
+false
+],
+[
+"homeswitcher.disablefirstwidgetfocus",
+"bool",
+false
+],
+[
+"homeswitcher.disableheader",
+"bool",
+false
+],
+[
+"homeswitcher.disablesearch",
+"bool",
+false
+],
+[
+"homeswitcher.enablebacking",
+"bool",
+false
+],
+[
+"homeswitcher.enableicons",
+"bool",
+true
+],
+[
+"homeswitcher.home.browseaction",
+"string",
+""
+],
+[
+"homeswitcher.home.icon",
+"string",
+""
+],
+[
+"homeswitcher.home.mode",
+"string",
+"Standard"
+],
+[
+"homeswitcher.home.name",
+"string",
+"الصفحة الرئيسية"
+],
+[
+"homeswitcher.home.playaction",
+"string",
+""
+],
+[
+"HomeSwitcher.Home.Shortcut.Path",
+"string",
+"ActivateWindow(1181)"
+],
+[
+"homeswitcher.home.shortcut.target",
+"string",
+""
+],
+[
+"HomeSwitcher.home.Spotlight.icon",
+"string",
+"image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2f%2fresources%2ficons%2ftrakt%2fpopular.png/"
+],
+[
+"HomeSwitcher.Home.Spotlight.Label",
+"string",
+"عشوائي مشهور مجتمعة"
+],
+[
+"HomeSwitcher.home.Spotlight.Limit",
+"string",
+""
+],
+[
+"HomeSwitcher.Home.Spotlight.Path",
+"string",
+"plugin://plugin.video.themoviedb.helper/?info=random_popular&tmdb_type=both&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
+],
+[
+"HomeSwitcher.home.Spotlight.SortMethod",
+"string",
+""
+],
+[
+"HomeSwitcher.home.Spotlight.SortOrder",
+"string",
+""
+],
+[
+"HomeSwitcher.Home.Spotlight.Target",
+"string",
+"videos"
+],
+[
+"homeswitcher.home.toggle",
+"string",
+""
+],
+[
+"homeswitcher.home.type",
+"string",
+"Custom"
+],
+[
+"homeswitcher.home.upnextmode",
+"string",
+"library_nextaired"
+],
+[
+"homeswitcher.loopback",
+"bool",
+false
+],
+[
+"homeswitcher.onleft",
+"string",
+"options"
+],
+[
+"homeswitcher.onup",
+"string",
+"options"
+],
+[
+"homeswitcher.power.icon",
+"string",
+""
+],
+[
+"homeswitcher.search.combined",
+"bool",
+false
+],
+[
+"homeswitcher.search.combined.sources",
+"bool",
+false
+],
+[
+"homeswitcher.search.disablediscover",
+"bool",
+false
+],
+[
+"homeswitcher.search.mode",
+"string",
+"Combined"
+],
+[
+"homeswitcher.search.style.album",
+"string",
+"Square"
+],
+[
+"homeswitcher.search.style.artist",
+"string",
+"Square"
+],
+[
+"homeswitcher.search.style.default",
+"string",
+"Square"
+],
+[
+"homeswitcher.search.style.episode",
+"string",
+"Landscape"
+],
+[
+"homeswitcher.search.style.movie",
+"string",
+"Poster"
+],
+[
+"homeswitcher.search.style.musicvideo",
+"string",
+"Landscape"
+],
+[
+"homeswitcher.search.style.season",
+"string",
+"Poster"
+],
+[
+"homeswitcher.search.style.set",
+"string",
+"Poster"
+],
+[
+"homeswitcher.search.style.song",
+"string",
+"Square"
+],
+[
+"homeswitcher.search.style.tvshow",
+"string",
+"Poster"
+],
+[
+"homeswitcher.vertical",
+"bool",
+false
+],
+[
+"hub.1101.disablechannels",
+"bool",
+false
+],
+[
+"hub.1101.disablegame",
+"bool",
+false
+],
+[
+"hub.1101.disablegroups",
+"bool",
+false
+],
+[
+"hub.1101.disablemusic",
+"bool",
+false
+],
+[
+"hub.1101.disablepicture",
+"bool",
+false
+],
+[
+"hub.1101.disableprogram",
+"bool",
+false
+],
+[
+"hub.1101.disablerecordings",
+"bool",
+false
+],
+[
+"hub.1101.disablesearch",
+"bool",
+false
+],
+[
+"hub.1101.disablevideo",
+"bool",
+false
+],
+[
+"hub.1101.squarechannels",
+"bool",
+false
+],
+[
+"hub.1102.disablechannels",
+"bool",
+false
+],
+[
+"hub.1102.disablegame",
+"bool",
+false
+],
+[
+"hub.1102.disablegroups",
+"bool",
+false
+],
+[
+"hub.1102.disablemusic",
+"bool",
+false
+],
+[
+"hub.1102.disablepicture",
+"bool",
+false
+],
+[
+"hub.1102.disableprogram",
+"bool",
+false
+],
+[
+"hub.1102.disablerecordings",
+"bool",
+false
+],
+[
+"hub.1102.disablesearch",
+"bool",
+false
+],
+[
+"hub.1102.disablevideo",
+"bool",
+false
+],
+[
+"hub.1102.squarechannels",
+"bool",
+false
+],
+[
+"hub.1103.disablechannels",
+"bool",
+false
+],
+[
+"hub.1103.disablegame",
+"bool",
+false
+],
+[
+"hub.1103.disablegroups",
+"bool",
+false
+],
+[
+"hub.1103.disablemusic",
+"bool",
+false
+],
+[
+"hub.1103.disablepicture",
+"bool",
+false
+],
+[
+"hub.1103.disableprogram",
+"bool",
+false
+],
+[
+"hub.1103.disablerecordings",
+"bool",
+false
+],
+[
+"hub.1103.disablesearch",
+"bool",
+false
+],
+[
+"hub.1103.disablevideo",
+"bool",
+false
+],
+[
+"hub.1103.squarechannels",
+"bool",
+false
+],
+[
+"hub.1104.disablechannels",
+"bool",
+false
+],
+[
+"hub.1104.disablegame",
+"bool",
+false
+],
+[
+"hub.1104.disablegroups",
+"bool",
+false
+],
+[
+"hub.1104.disablemusic",
+"bool",
+false
+],
+[
+"hub.1104.disablepicture",
+"bool",
+false
+],
+[
+"hub.1104.disableprogram",
+"bool",
+false
+],
+[
+"hub.1104.disablerecordings",
+"bool",
+false
+],
+[
+"hub.1104.disablesearch",
+"bool",
+false
+],
+[
+"hub.1104.disablevideo",
+"bool",
+false
+],
+[
+"hub.1104.squarechannels",
+"bool",
+false
+],
+[
+"hub.1106.disablechannels",
+"bool",
+false
+],
+[
+"hub.1106.disablegame",
+"bool",
+false
+],
+[
+"hub.1106.disablegroups",
+"bool",
+false
+],
+[
+"hub.1106.disablemusic",
+"bool",
+false
+],
+[
+"hub.1106.disablepicture",
+"bool",
+false
+],
+[
+"hub.1106.disableprogram",
+"bool",
+false
+],
+[
+"hub.1106.disablerecordings",
+"bool",
+false
+],
+[
+"hub.1106.disablesearch",
+"bool",
+false
+],
+[
+"hub.1106.disablevideo",
+"bool",
+false
+],
+[
+"hub.1106.squarechannels",
+"bool",
+false
+],
+[
+"hub.1107.disablechannels",
+"bool",
+false
+],
+[
+"hub.1107.disablegame",
+"bool",
+false
+],
+[
+"hub.1107.disablegroups",
+"bool",
+false
+],
+[
+"hub.1107.disablemusic",
+"bool",
+false
+],
+[
+"hub.1107.disablepicture",
+"bool",
+false
+],
+[
+"hub.1107.disableprogram",
+"bool",
+false
+],
+[
+"hub.1107.disablerecordings",
+"bool",
+false
+],
+[
+"hub.1107.disablesearch",
+"bool",
+false
+],
+[
+"hub.1107.disablevideo",
+"bool",
+false
+],
+[
+"hub.1107.squarechannels",
+"bool",
+false
+],
+[
+"hub.1108.disablechannels",
+"bool",
+false
+],
+[
+"hub.1108.disablegame",
+"bool",
+true
+],
+[
+"hub.1108.disablegroups",
+"bool",
+false
+],
+[
+"hub.1108.disablemusic",
+"bool",
+true
+],
+[
+"hub.1108.disablepicture",
+"bool",
+true
+],
+[
+"hub.1108.disableprogram",
+"bool",
+false
+],
+[
+"hub.1108.disablerecordings",
+"bool",
+false
+],
+[
+"hub.1108.disablesearch",
+"bool",
+false
+],
+[
+"hub.1108.disablevideo",
+"bool",
+false
+],
+[
+"hub.1108.squarechannels",
+"bool",
+false
+],
+[
+"hub.1109.disablechannels",
+"bool",
+false
+],
+[
+"hub.1109.disablegame",
+"bool",
+false
+],
+[
+"hub.1109.disablegroups",
+"bool",
+false
+],
+[
+"hub.1109.disablemusic",
+"bool",
+false
+],
+[
+"hub.1109.disablepicture",
+"bool",
+false
+],
+[
+"hub.1109.disableprogram",
+"bool",
+false
+],
+[
+"hub.1109.disablerecordings",
+"bool",
+false
+],
+[
+"hub.1109.disablesearch",
+"bool",
+false
+],
+[
+"hub.1109.disablevideo",
+"bool",
+false
+],
+[
+"hub.1109.squarechannels",
+"bool",
+false
+],
+[
+"Hub.Home.DisableSubmenu",
+"bool",
+true
+],
+[
+"indicator.disablecollection",
+"bool",
+false
+],
+[
+"indicator.disableepisodes",
+"bool",
+false
+],
+[
+"indicator.disablelatest",
+"bool",
+false
+],
+[
+"indicator.disablelibrary",
+"bool",
+false
+],
+[
+"indicator.disableprogress",
+"bool",
+false
+],
+[
+"indicator.disablepvrguidecatchup",
+"bool",
+false
+],
+[
+"indicator.disablewatched",
+"bool",
+false
+],
+[
+"indicator.enableunwatchedcount",
+"bool",
+true
+],
+[
+"indicator.episodetypebanner",
+"bool",
+true
+],
+[
+"indicator.movieversionbanner",
+"bool",
+true
+],
+[
+"indicator.traktfavourites",
+"bool",
+true
+],
+[
+"indicator.traktwatchlist",
+"bool",
+true
+],
+[
+"info.enablepillboxstyle",
+"bool",
+true
+],
+[
+"info.enablestylisedbackgrounds",
+"bool",
+true
+],
+[
+"info.enablestylisedtitles",
+"bool",
+true
+],
+[
+"info.enablestylisedtitlesbackgrounds",
+"bool",
+true
+],
+[
+"info.enabletextclearlogos",
+"bool",
+true
+],
+[
+"info.uselocalcast",
+"bool",
+false
+],
+[
+"infobar.tworow",
+"bool",
+true
+],
+[
+"infoline.episode.disableduration",
+"bool",
+false
+],
+[
+"infoline.episode.disablempaa",
+"bool",
+false
+],
+[
+"infoline.episode.disablepremiered",
+"bool",
+false
+],
+[
+"infoline.episode.disablestars",
+"bool",
+false
+],
+[
+"infoline.episode.enabledurationclock",
+"bool",
+false
+],
+[
+"infoline.episode.enabledurationminutes",
+"bool",
+false
+],
+[
+"infoline.episode.enableyear",
+"bool",
+false
+],
+[
+"infoline.movie.disableduration",
+"bool",
+false
+],
+[
+"infoline.movie.disablempaa",
+"bool",
+false
+],
+[
+"infoline.movie.disablepremiered",
+"bool",
+false
+],
+[
+"infoline.movie.disablestars",
+"bool",
+false
+],
+[
+"infoline.movie.enabledurationclock",
+"bool",
+false
+],
+[
+"infoline.movie.enabledurationminutes",
+"bool",
+false
+],
+[
+"infoline.movie.enableyear",
+"bool",
+false
+],
+[
+"infoline.pvr.disableduration",
+"bool",
+true
+],
+[
+"infoline.pvr.disablempaa",
+"bool",
+false
+],
+[
+"infoline.pvr.disablepremiered",
+"bool",
+false
+],
+[
+"infoline.pvr.disablestars",
+"bool",
+false
+],
+[
+"infoline.pvr.enablemediaproviders",
+"bool",
+false
+],
+[
+"infoline.pvr.enableyear",
+"bool",
+false
+],
+[
+"infoline.season.disablempaa",
+"bool",
+false
+],
+[
+"infoline.season.disablepremiered",
+"bool",
+false
+],
+[
+"infoline.season.disablestars",
+"bool",
+false
+],
+[
+"infoline.season.enableyear",
+"bool",
+false
+],
+[
+"infoline.set.disablempaa",
+"bool",
+false
+],
+[
+"infoline.set.disablepremiered",
+"bool",
+false
+],
+[
+"infoline.set.disablestars",
+"bool",
+false
+],
+[
+"infoline.set.enableyear",
+"bool",
+false
+],
+[
+"infoline.tvshow.disableduration",
+"bool",
+false
+],
+[
+"infoline.tvshow.disablempaa",
+"bool",
+false
+],
+[
+"infoline.tvshow.disablepremiered",
+"bool",
+false
+],
+[
+"infoline.tvshow.disablestars",
+"bool",
+false
+],
+[
+"infoline.tvshow.enabledurationclock",
+"bool",
+false
+],
+[
+"infoline.tvshow.enabledurationminutes",
+"bool",
+false
+],
+[
+"infoline.tvshow.enableyear",
+"bool",
+false
+],
+[
+"infoline.video.disableduration",
+"bool",
+false
+],
+[
+"infoline.video.disablempaa",
+"bool",
+false
+],
+[
+"infoline.video.disablepremiered",
+"bool",
+false
+],
+[
+"infoline.video.disablestars",
+"bool",
+false
+],
+[
+"infoline.video.enabledurationclock",
+"bool",
+false
+],
+[
+"infoline.video.enabledurationminutes",
+"bool",
+false
+],
+[
+"infoline.video.enableyear",
+"bool",
+false
+],
+[
+"InfoPanel.FullSwitch",
+"string",
+"Full"
+],
+[
+"infotags.disableaudiochannels",
+"bool",
+false
+],
+[
+"infotags.disableaudiocodec",
+"bool",
+false
+],
+[
+"infotags.disablehdr",
+"bool",
+false
+],
+[
+"infotags.disablestarrating",
+"bool",
+false
+],
+[
+"infotags.disabletags",
+"bool",
+false
+],
+[
+"infotags.durationstyle",
+"string",
+""
+],
+[
+"infotags.enable3d",
+"bool",
+false
+],
+[
+"infotags.enableaudiochannels",
+"bool",
+false
+],
+[
+"infotags.enableaudiocodec",
+"bool",
+false
+],
+[
+"infotags.enablehdr",
+"bool",
+false
+],
+[
+"infotags.enablepills",
+"bool",
+false
+],
+[
+"infotags.enablevideoaspect",
+"bool",
+false
+],
+[
+"infotags.enablevideocodec",
+"bool",
+false
+],
+[
+"infotags.style",
+"string",
+""
+],
+[
+"labels.autoscroll",
+"bool",
+true
+],
+[
+"meganexus.badges",
+"string",
+"text"
+],
+[
+"meganexus.iconpack.colour",
+"bool",
+true
+],
+[
+"meganexus.motion",
+"bool",
+true
+],
+[
+"meganexus.theme",
+"string",
+"dark"
+],
+[
+"mid_season_finale_color.name",
+"string",
+""
+],
+[
+"mid_season_premiere_color.name",
+"string",
+""
+],
+[
+"mouse.pointersize",
+"string",
+"32px"
+],
+[
+"mousepointercolor.name",
+"string",
+""
+],
+[
+"navigation.disablealphabetjump",
+"bool",
+false
+],
+[
+"navigation.disablecategoriesselectdialog",
+"bool",
+true
+],
+[
+"navigation.onback",
+"string",
+"Parent"
+],
+[
+"NodeIcons.Mode",
+"string",
+"color"
+],
+[
+"Options.DisableBottomTray",
+"bool",
+false
+],
+[
+"OptionsTiles.01.Icon",
+"string",
+""
+],
+[
+"optionstiles.01.include",
+"string",
+"NowPlaying"
+],
+[
+"OptionsTiles.01.Label",
+"string",
+""
+],
+[
+"optionstiles.01.path",
+"string",
+""
+],
+[
+"optionstiles.01.target",
+"string",
+""
+],
+[
+"OptionsTiles.02.Icon",
+"string",
+""
+],
+[
+"optionstiles.02.include",
+"string",
+"Settings"
+],
+[
+"OptionsTiles.02.Label",
+"string",
+""
+],
+[
+"optionstiles.02.path",
+"string",
+""
+],
+[
+"optionstiles.02.target",
+"string",
+""
+],
+[
+"OptionsTiles.03.Icon",
+"string",
+""
+],
+[
+"optionstiles.03.include",
+"string",
+"Weather"
+],
+[
+"OptionsTiles.03.Label",
+"string",
+""
+],
+[
+"optionstiles.03.path",
+"string",
+""
+],
+[
+"optionstiles.03.target",
+"string",
+""
+],
+[
+"OptionsTiles.04.Icon",
+"string",
+""
+],
+[
+"optionstiles.04.include",
+"string",
+"SystemInfo"
+],
+[
+"OptionsTiles.04.Label",
+"string",
+""
+],
+[
+"optionstiles.04.path",
+"string",
+""
+],
+[
+"optionstiles.04.target",
+"string",
+""
+],
+[
+"optionstiles.layout",
+"string",
+"3"
+],
+[
+"osd.artworkstyle",
+"string",
+""
+],
+[
+"osd.autoonpause",
+"string",
+"Info"
+],
+[
+"osd.autoonpause.delay",
+"string",
+"3s"
+],
+[
+"osd.disableplotratingsoninfo",
+"bool",
+false
+],
+[
+"osd.discart",
+"bool",
+false
+],
+[
+"osd.discartnorotate",
+"bool",
+false
+],
+[
+"osd.displayinfooncontrols",
+"bool",
+true
+],
+[
+"osd.infooverlay.disablelandscapeoninfo",
+"bool",
+false
+],
+[
+"osd.infooverlay.disableplotratingsoninfo",
+"bool",
+false
+],
+[
+"osd.ondown.disable1140",
+"bool",
+false
+],
+[
+"osd.ondown.disable1141",
+"bool",
+false
+],
+[
+"osd.ondown.disablepvrosdchannels",
+"bool",
+false
+],
+[
+"osd.ondown.disablepvrosdguide",
+"bool",
+false
+],
+[
+"osd.ondown.disablevideobookmarks",
+"bool",
+false
+],
+[
+"osd.usecentercodeclogos",
+"bool",
+false
+],
+[
+"osd.usecentercodecstartuplogos",
+"bool",
+false
+],
+[
+"osd.useeightsecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.useelevensecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usefifteensecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usefivesecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usefoursecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usefourteensecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.useleftcodeclogos",
+"bool",
+true
+],
+[
+"osd.useleftcodecstartuplogos",
+"bool",
+true
+],
+[
+"osd.useninesecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.useonesecondcodeclogos",
+"bool",
+false
+],
+[
+"osd.userightcodeclogos",
+"bool",
+false
+],
+[
+"osd.userightcodecstartuplogos",
+"bool",
+false
+],
+[
+"osd.usesevensecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usesixsecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usetensecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usethirteensecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usethreesecondscodeclogos",
+"bool",
+false
+],
+[
+"osd.usetwelvesecondscodeclogos",
+"bool",
+true
+],
+[
+"osd.usetwosecondscodeclogos",
+"bool",
+false
+],
+[
+"OSD_Timeout",
+"string",
+"4"
+],
+[
+"outlinedfocusedstyle",
+"bool",
+true
+],
+[
+"path.dialogselect",
+"bool",
+true
+],
+[
+"plotline.enablegenre",
+"bool",
+true
+],
+[
+"plotline.movie",
+"string",
+"Genre"
+],
+[
+"plotline.pvr",
+"string",
+""
+],
+[
+"plotline.tvshow",
+"string",
+"Genre"
+],
+[
+"ppi.classicmode",
+"bool",
+false
+],
+[
+"ppi.modernmode",
+"bool",
+false
+],
+[
+"ppi.usecentercodeclogos",
+"bool",
+false
+],
+[
+"ppi.useleftcodeclogos",
+"bool",
+true
+],
+[
+"ppi.userightcodeclogos",
+"bool",
+false
+],
+[
+"pvr.disablegenrecolours",
+"bool",
+false
+],
+[
+"ratings.enablecolor",
+"bool",
+true
+],
+[
+"ratings.enablepreferences",
+"bool",
+true
+],
+[
+"ratings.episodes.disableendtime",
+"bool",
+false
+],
+[
+"ratings.movies.disableendtime",
+"bool",
+false
+],
+[
+"ratings.tvshows.disablestatus",
+"bool",
+false
+],
+[
+"revertselectedtext",
+"bool",
+true
+],
+[
+"screensaver.arctic.mirage.name",
+"string",
+"TMDb Helper - مشهور"
+],
+[
+"screensaver.arctic.mirage.path",
+"string",
+"plugin://plugin.video.themoviedb.helper/?info=popular&tmdb_type=movie"
+],
+[
+"search.disablecombined",
+"bool",
+false
+],
+[
+"search.disablediscover",
+"bool",
+false
+],
+[
+"search.disablediscover-mdblists",
+"bool",
+false
+],
+[
+"search.disablediscover-moviedecades",
+"bool",
+false
+],
+[
+"search.disablediscover-moviekeywords",
+"bool",
+false
+],
+[
+"season_finale_color.name",
+"string",
+""
+],
+[
+"season_premiere_color.name",
+"string",
+""
+],
+[
+"seasonaltheme.christmastheme",
+"string",
+""
+],
+[
+"seasonaltheme.disableflyby",
+"bool",
+false
+],
+[
+"seasonaltheme.disablehalloween",
+"bool",
+false
+],
+[
+"seasonaltheme.disableloop",
+"bool",
+false
+],
+[
+"seasonaltheme.disableoverlay",
+"bool",
+false
+],
+[
+"seasonaltheme.disablesummer",
+"bool",
+false
+],
+[
+"seasonaltheme.enable",
+"bool",
+false
+],
+[
+"seasonaltheme.propsdensity",
+"string",
+""
+],
+[
+"seekbar.timedisplay",
+"string",
+""
+],
+[
+"series_finale_color.name",
+"string",
+""
+],
+[
+"series_premiere_color.name",
+"string",
+""
+],
+[
+"setupwizard.widgetgroup",
+"string",
+""
+],
+[
+"skin.flixart.size",
+"string",
+""
+],
+[
+"skin.flixart.visibility",
+"string",
+""
+],
+[
+"skin.settingslevel",
+"string",
+"3"
+],
+[
+"skin_enablepvrartwork",
+"bool",
+false
+],
+[
+"skininfo.pvr",
+"bool",
+false
+],
+[
+"skininfo.service",
+"bool",
+false
+],
+[
+"skininfo.service.library",
+"bool",
+false
+],
+[
+"skininfo.service.online",
+"bool",
+false
+],
+[
+"spotlight.enableslide",
+"bool",
+true
+],
+[
+"spotlight.usemenubutton",
+"bool",
+false
+],
+[
+"spotlight.useplaybutton",
+"bool",
+false
+],
+[
+"startup.disablewaitforload",
+"bool",
+false
+],
+[
+"startup.enablehubpreloading",
+"bool",
+true
+],
+[
+"startup.imagefolder",
+"string",
+""
+],
+[
+"startup.offset",
+"string",
+""
+],
+[
+"startup.videopath",
+"string",
+""
+],
+[
+"startup.waitforload",
+"bool",
+false
+],
+[
+"subline.movie",
+"string",
+"Genre"
+],
+[
+"subline.season",
+"string",
+""
+],
+[
+"subline.tvshow",
+"string",
+""
+],
+[
+"submenu.enablesidemode",
+"bool",
+false
+],
+[
+"sysstats.icons.mono",
+"bool",
+false
+],
+[
+"textboxes.disableautoscroll",
+"bool",
+false
+],
+[
+"textboxes.disablefakebox",
+"bool",
+true
+],
+[
+"tinyppi.font",
+"string",
+"mohand"
+],
+[
+"TMDbBingieHelper.Blur.Radius",
+"string",
+""
+],
+[
+"TMDbBingieHelper.Blur.Size",
+"string",
+""
+],
+[
+"TMDbBingieHelper.Date.Format",
+"string",
+""
+],
+[
+"tmdbbingiehelper.disableartwork",
+"bool",
+false
+],
+[
+"tmdbbingiehelper.disableextendedproperties",
+"bool",
+false
+],
+[
+"tmdbbingiehelper.disableratings",
+"bool",
+false
+],
+[
+"tmdbbingiehelper.enableblur",
+"bool",
+false
+],
+[
+"tmdbbingiehelper.enablecolors",
+"bool",
+false
+],
+[
+"tmdbbingiehelper.enablecrop",
+"bool",
+false
+],
+[
+"tmdbbingiehelper.enabledesaturate",
+"bool",
+false
+],
+[
+"tmdbbingiehelper.service",
+"bool",
+false
+],
+[
+"tmdbbingiehelper.uselocalwidgetcontainer",
+"bool",
+false
+],
+[
+"TMDbHelper.Blur.Radius",
+"string",
+""
+],
+[
+"TMDbHelper.Blur.Size",
+"string",
+""
+],
+[
+"TMDbHelper.Corner.Radius",
+"string",
+"20"
+],
+[
+"TMDbHelper.Date.Format",
+"string",
+""
+],
+[
+"TMDbHelper.DirectCallAuto",
+"bool",
+true
+],
+[
+"tmdbhelper.disableartwork",
+"bool",
+false
+],
+[
+"TMDbHelper.DisableExtendedProperties",
+"bool",
+true
+],
+[
+"tmdbhelper.disablepersonstats",
+"bool",
+false
+],
+[
+"tmdbhelper.disablepvr",
+"bool",
+false
+],
+[
+"tmdbhelper.disableratings",
+"bool",
+false
+],
+[
+"tmdbhelper.enableblur",
+"bool",
+false
+],
+[
+"tmdbhelper.enablecolors",
+"bool",
+false
+],
+[
+"tmdbhelper.enablecrop",
+"bool",
+false
+],
+[
+"TMDbHelper.EnableCurrentWindowImages",
+"bool",
+true
+],
+[
+"tmdbhelper.enabledata",
+"bool",
+true
+],
+[
+"tmdbhelper.enabledesaturate",
+"bool",
+false
+],
+[
+"tmdbhelper.enabletranslationproperties",
+"bool",
+false
+],
+[
+"tmdbhelper.forcewidgetcontainer",
+"bool",
+false
+],
+[
+"TMDbHelper.MonitorContainer",
+"string",
+""
+],
+[
+"tmdbhelper.service",
+"bool",
+true
+],
+[
+"TMDbHelper.UseLocalWidgetContainer",
+"bool",
+true
+],
+[
+"trailer.useimdb",
+"bool",
+false
+],
+[
+"video_version_color.name",
+"string",
+""
+],
+[
+"videoinfo.widgets.disablecharacters",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablecollection",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablecomments",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablecreator",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablecrew",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disabledirector",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disableepisodes",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablegallery",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disableonlinegallery",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablerecommendations",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disableseasons",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablestarring",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablestudio",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablevideos",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disablewriter",
+"bool",
+false
+],
+[
+"videoinfo.widgets.disableyear",
+"bool",
+false
+],
+[
+"videoinfo.widgets.enablelocalcollection",
+"bool",
+false
+],
+[
+"videoosd.personcredits.castcrew",
+"string",
+"cast"
+],
+[
+"view.fullpanels",
+"bool",
+false
+],
+[
+"view.horizontalwalls",
+"bool",
+false
+],
+[
+"view.usedetailedlistlabels",
+"bool",
+true
+],
+[
+"visualisation.animateslideshow",
+"bool",
+false
+],
+[
+"visualisation.enablecolours",
+"bool",
+false
+],
+[
+"visualisation.enablescrollingtext",
+"bool",
+false
+],
+[
+"visualisation.hideslideshow",
+"bool",
+false
+],
+[
+"watchedprogresscolor.name",
+"string",
+""
+],
+[
+"widgets.disablenoresultsitem",
+"bool",
+true
+],
+[
+"widgets.enableshowmore",
+"bool",
+true
+]
 ]
