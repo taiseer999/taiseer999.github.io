@@ -1346,6 +1346,15 @@ def main():
         _log('Clock fix failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 5.2.40: Network Boost - keep TCP tuning, Wi-Fi power saving off and
+    # the chosen DNS in place (CoreELEC / LibreELEC only). Own thread. Fenced.
+    try:
+        from resources.lib import net_boost
+        net_boost.boot_async()
+    except Exception:
+        _log('Network Boost boot step failed (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # Finish an in-progress Addons33 rebuild first (phase 2): if the add-on
     # DB was just deleted and Kodi has rebuilt a clean one, re-enable every
     # add-on and restart. This reboots when it fires, so it runs before the

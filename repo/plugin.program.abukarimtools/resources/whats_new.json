@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.40",
+   "en": [
+    "New: Network Boost (Setup & Install). A speed test to the debrid routes in Europe, TCP tuning, DNS choice, Wi-Fi power saving off and a larger streaming cache - for fewer pauses while streaming."
+   ],
+   "ar": [
+    "جديد: تسريع الشبكة (الإعداد والتثبيت). اختبار سرعة إلى مسارات الديبريد في أوروبا، وضبط TCP، واختيار خادم DNS، وإيقاف توفير طاقة Wi-Fi، وذاكرة بث مؤقتة أكبر، لتوقّفات أقل أثناء البث."
+   ]
+  },
+  {
    "v": "5.2.39",
    "en": [
     "New Look updated: all menus and hub widgets in their current order, the Arabic Section as widgets (not ArabLite), the full Arctic Fuse 3 setup and AB Tools' tab, look and other choices."

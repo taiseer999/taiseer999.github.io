@@ -28,6 +28,7 @@ CATEGORIES = [
         ('binary_install', 30004),
         ('bootstrap',      30590),
         ('hw_tuning',      30591),
+        ('net_boost',      32802),          # 5.2.40: Network Boost
         ('webserver',      30592),
     ]),
     ('patch',  30015, 'cat_patch', [
@@ -216,6 +217,7 @@ ICON_FILES = {
     'phone_setup':    'resources/icons/phone_setup.png',
     'bootstrap':      'resources/icons/bootstrap.png',
     'hw_tuning':      'resources/icons/hw_tuning.png',
+    'net_boost':      'resources/icons/speedtest.png',      # 5.2.40
     'webserver':      'resources/icons/webserver.png',
     'log_share':      'resources/icons/log_share.png',
     'remote_refresh': 'resources/icons/remote_refresh.png',
@@ -271,6 +273,7 @@ DESC = {
     'xray_setup': 32675,                    # 5.1.2
     'mr_from_af3': 32701,                   # 5.2.2
     'yt_look': 32729,                       # 5.2.4
+    'net_boost': 32840,                     # 5.2.40
 }
 
 # 4.12.165: which players an entry of the Player page acts on - a line put
@@ -406,6 +409,9 @@ def mode_label2(mode):
         if mode == 'xray_setup':                    # 5.1.2
             from resources.lib import xray_setup
             return xray_setup.mode_label()
+        if mode == 'net_boost':                     # 5.2.40
+            from resources.lib import net_boost
+            return net_boost.mode_label()
         if mode == 'yt_look':                       # 5.2.4
             from resources.lib import youtube_tv_look
             return youtube_tv_look.mode_label()

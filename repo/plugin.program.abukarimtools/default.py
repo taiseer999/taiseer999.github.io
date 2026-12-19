@@ -99,6 +99,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'mr_from_af3',
                 # 5.2.4: YouTube TV look (dialogs only)
                 'yt_look',
+                # 5.2.40: Network Boost (dialogs only)
+                'net_boost',
                 # 3.4.39: Lucent Theme per add-on (switch list dialog)
                 'lucent_theme',
                 # 3.4.6: Font Size (original / +5% / -5%)
@@ -744,6 +746,10 @@ def router():
     elif mode == 'hw_tuning':
         from resources.lib import hw_tuning
         hw_tuning.run()
+
+    elif mode == 'net_boost':                              # 5.2.40
+        from resources.lib import net_boost
+        net_boost.run()
 
     elif mode == 'webserver':
         from resources.lib import webserver_secure

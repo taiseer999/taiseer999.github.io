@@ -1,3 +1,18 @@
+v5.2.40  (2026-12-19)
+- New in Setup & Install: Network Boost.
+  * Speed test: download speed to the nearest server (Cloudflare) and to
+    Germany and France, where the debrid services keep their servers, with
+    ping, one connection vs four, the link in use (Ethernet speed / Wi-Fi
+    band and rate) and what the result is enough for (1080p / 4K / remux).
+  * TCP tuning (CoreELEC): BBR when the kernel has it, larger network
+    buffers, no slow start after a pause. sysctl.d file + set at once; Off
+    restores the previous values.
+  * DNS (CoreELEC): Automatic / Cloudflare / Google / Quad9 on the active
+    connections, checked again at every boot.
+  * Wi-Fi power saving off (CoreELEC), set again at every boot.
+  * Streaming cache: Normal or Large (about 400 MB on 4 GB boxes).
+  * No VPN.
+
 v5.2.39  (2026-12-19)
 - New Look updated from the reference box (December 2026):
   * All 19 AF3 menu files copied as they are on that box - the widgets of

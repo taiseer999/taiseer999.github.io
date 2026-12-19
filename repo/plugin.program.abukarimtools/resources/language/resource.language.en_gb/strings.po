@@ -5084,3 +5084,155 @@ msgctxt "#32801"
 msgid "Stop"
 msgstr ""
 
+msgctxt "#32802"
+msgid "Network Boost"
+msgstr ""
+
+msgctxt "#32803"
+msgid "TCP tuning"
+msgstr ""
+
+msgctxt "#32804"
+msgid "Faster downloads on long routes (debrid servers in Europe): BBR congestion control when the kernel has it, larger network buffers, no slow start after a pause. Kept after every restart; Off puts the previous values back."
+msgstr ""
+
+msgctxt "#32805"
+msgid "DNS"
+msgstr ""
+
+msgctxt "#32806"
+msgid "Automatic (router)"
+msgstr ""
+
+msgctxt "#32807"
+msgid "Cloudflare"
+msgstr ""
+
+msgctxt "#32808"
+msgid "Google"
+msgstr ""
+
+msgctxt "#32809"
+msgid "Quad9"
+msgstr ""
+
+msgctxt "#32810"
+msgid "Speed test"
+msgstr ""
+
+msgctxt "#32811"
+msgid "Measuring..."
+msgstr ""
+
+msgctxt "#32813"
+msgid "Nearest server (Cloudflare)"
+msgstr ""
+
+msgctxt "#32814"
+msgid "Germany (debrid route)"
+msgstr ""
+
+msgctxt "#32815"
+msgid "France (debrid route)"
+msgstr ""
+
+msgctxt "#32816"
+msgid "4 connections"
+msgstr ""
+
+msgctxt "#32817"
+msgid "ping"
+msgstr ""
+
+msgctxt "#32818"
+msgid "Streaming:"
+msgstr ""
+
+msgctxt "#32819"
+msgid "enough for 4K remux and Dolby Vision."
+msgstr ""
+
+msgctxt "#32820"
+msgid "enough for 4K web releases; big remuxes may buffer."
+msgstr ""
+
+msgctxt "#32821"
+msgid "enough for 1080p; 4K will buffer."
+msgstr ""
+
+msgctxt "#32822"
+msgid "too slow for smooth HD streaming."
+msgstr ""
+
+msgctxt "#32823"
+msgid "Connection"
+msgstr ""
+
+msgctxt "#32824"
+msgid "Ethernet"
+msgstr ""
+
+msgctxt "#32825"
+msgid "Four connections are much faster than one: turn on TCP tuning."
+msgstr ""
+
+msgctxt "#32826"
+msgid "Europe is much slower than the nearest server: your provider's route to Europe is the limit. TCP tuning helps; try a stream at another time of day too."
+msgstr ""
+
+msgctxt "#32827"
+msgid "You are on Wi-Fi: Ethernet is the biggest single gain. On Wi-Fi, use 5 GHz and turn Wi-Fi power saving off."
+msgstr ""
+
+msgctxt "#32828"
+msgid "Wi-Fi power saving off"
+msgstr ""
+
+msgctxt "#32829"
+msgid "Streaming cache"
+msgstr ""
+
+msgctxt "#32830"
+msgid "Normal"
+msgstr ""
+
+msgctxt "#32831"
+msgid "Large"
+msgstr ""
+
+msgctxt "#32832"
+msgid "Applied"
+msgstr ""
+
+msgctxt "#32833"
+msgid "TCP tuning off - previous values restored"
+msgstr ""
+
+msgctxt "#32834"
+msgid "BBR is available on this box."
+msgstr ""
+
+msgctxt "#32835"
+msgid "This kernel has no BBR - only the buffers and slow start are changed."
+msgstr ""
+
+msgctxt "#32836"
+msgid "Applied in part - see kodi.log"
+msgstr ""
+
+msgctxt "#32837"
+msgid "No active connection could be changed. Set DNS in CoreELEC Settings > Connections."
+msgstr ""
+
+msgctxt "#32838"
+msgid "Use a larger video cache (about 400 MB on 4 GB boxes, read factor 20x)? Fewer pauses on high-bitrate streams. A restart applies it."
+msgstr ""
+
+msgctxt "#32839"
+msgid "Back to the normal cache size set by Optimize for This Device? A restart applies it."
+msgstr ""
+
+msgctxt "#32840"
+msgid "Speed test to the debrid routes, TCP tuning, DNS, Wi-Fi power saving and a larger streaming cache - for fewer pauses while streaming."
+msgstr ""
+

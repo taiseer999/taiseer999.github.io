@@ -5084,3 +5084,155 @@ msgctxt "#32801"
 msgid "Stop"
 msgstr "إيقاف"
 
+msgctxt "#32802"
+msgid "Network Boost"
+msgstr "تسريع الشبكة"
+
+msgctxt "#32803"
+msgid "TCP tuning"
+msgstr "ضبط TCP"
+
+msgctxt "#32804"
+msgid "Faster downloads on long routes (debrid servers in Europe): BBR congestion control when the kernel has it, larger network buffers, no slow start after a pause. Kept after every restart; Off puts the previous values back."
+msgstr "تنزيل أسرع على المسارات البعيدة (خوادم الديبريد في أوروبا): خوارزمية BBR إن توفّرت في النواة، ومخازن شبكة أكبر، ودون بدء بطيء بعد التوقّف. يبقى بعد كل إعادة تشغيل، والإيقاف يعيد القيم السابقة."
+
+msgctxt "#32805"
+msgid "DNS"
+msgstr "خادم DNS"
+
+msgctxt "#32806"
+msgid "Automatic (router)"
+msgstr "تلقائي (من الراوتر)"
+
+msgctxt "#32807"
+msgid "Cloudflare"
+msgstr "Cloudflare"
+
+msgctxt "#32808"
+msgid "Google"
+msgstr "Google"
+
+msgctxt "#32809"
+msgid "Quad9"
+msgstr "Quad9"
+
+msgctxt "#32810"
+msgid "Speed test"
+msgstr "اختبار السرعة"
+
+msgctxt "#32811"
+msgid "Measuring..."
+msgstr "جارٍ القياس..."
+
+msgctxt "#32813"
+msgid "Nearest server (Cloudflare)"
+msgstr "أقرب خادم (Cloudflare)"
+
+msgctxt "#32814"
+msgid "Germany (debrid route)"
+msgstr "ألمانيا (مسار الديبريد)"
+
+msgctxt "#32815"
+msgid "France (debrid route)"
+msgstr "فرنسا (مسار الديبريد)"
+
+msgctxt "#32816"
+msgid "4 connections"
+msgstr "4 اتصالات"
+
+msgctxt "#32817"
+msgid "ping"
+msgstr "زمن الاستجابة"
+
+msgctxt "#32818"
+msgid "Streaming:"
+msgstr "البث:"
+
+msgctxt "#32819"
+msgid "enough for 4K remux and Dolby Vision."
+msgstr "يكفي لنسخ 4K الكاملة وDolby Vision."
+
+msgctxt "#32820"
+msgid "enough for 4K web releases; big remuxes may buffer."
+msgstr "يكفي لإصدارات 4K من الويب، وقد تتوقّف النسخ الكاملة الكبيرة للتحميل."
+
+msgctxt "#32821"
+msgid "enough for 1080p; 4K will buffer."
+msgstr "يكفي لدقة 1080p، أما 4K فستتوقّف للتحميل."
+
+msgctxt "#32822"
+msgid "too slow for smooth HD streaming."
+msgstr "أبطأ من أن يتيح بثاً سلساً بدقة عالية."
+
+msgctxt "#32823"
+msgid "Connection"
+msgstr "الاتصال"
+
+msgctxt "#32824"
+msgid "Ethernet"
+msgstr "سلكي (Ethernet)"
+
+msgctxt "#32825"
+msgid "Four connections are much faster than one: turn on TCP tuning."
+msgstr "أربعة اتصالات أسرع بكثير من اتصال واحد: فعّل ضبط TCP."
+
+msgctxt "#32826"
+msgid "Europe is much slower than the nearest server: your provider's route to Europe is the limit. TCP tuning helps; try a stream at another time of day too."
+msgstr "أوروبا أبطأ بكثير من أقرب خادم: مسار مزوّد الخدمة إلى أوروبا هو العائق. يساعد ضبط TCP، وجرّب البث في وقت آخر من اليوم أيضاً."
+
+msgctxt "#32827"
+msgid "You are on Wi-Fi: Ethernet is the biggest single gain. On Wi-Fi, use 5 GHz and turn Wi-Fi power saving off."
+msgstr "أنت متصل عبر Wi-Fi: الكابل السلكي هو أكبر تحسين منفرد. وعند استخدام Wi-Fi اختر 5 GHz وأوقف توفير طاقة Wi-Fi."
+
+msgctxt "#32828"
+msgid "Wi-Fi power saving off"
+msgstr "إيقاف توفير طاقة Wi-Fi"
+
+msgctxt "#32829"
+msgid "Streaming cache"
+msgstr "ذاكرة البث المؤقتة"
+
+msgctxt "#32830"
+msgid "Normal"
+msgstr "عادية"
+
+msgctxt "#32831"
+msgid "Large"
+msgstr "كبيرة"
+
+msgctxt "#32832"
+msgid "Applied"
+msgstr "تم التطبيق"
+
+msgctxt "#32833"
+msgid "TCP tuning off - previous values restored"
+msgstr "أُوقف ضبط TCP وأُعيدت القيم السابقة"
+
+msgctxt "#32834"
+msgid "BBR is available on this box."
+msgstr "خوارزمية BBR متوفّرة على هذا الجهاز."
+
+msgctxt "#32835"
+msgid "This kernel has no BBR - only the buffers and slow start are changed."
+msgstr "لا تتوفّر BBR في هذه النواة، لذا تُعدَّل المخازن والبدء البطيء فقط."
+
+msgctxt "#32836"
+msgid "Applied in part - see kodi.log"
+msgstr "طُبّق جزئياً، راجع سجل kodi.log"
+
+msgctxt "#32837"
+msgid "No active connection could be changed. Set DNS in CoreELEC Settings > Connections."
+msgstr "تعذّر تعديل أي اتصال نشط. اضبط DNS من إعدادات CoreELEC > الاتصالات."
+
+msgctxt "#32838"
+msgid "Use a larger video cache (about 400 MB on 4 GB boxes, read factor 20x)? Fewer pauses on high-bitrate streams. A restart applies it."
+msgstr "هل تريد ذاكرة فيديو مؤقتة أكبر (نحو 400 ميغابايت على أجهزة 4 غيغابايت، ومعامل قراءة 20x)؟ توقّفات أقل في البث عالي الجودة. يُطبَّق بعد إعادة التشغيل."
+
+msgctxt "#32839"
+msgid "Back to the normal cache size set by Optimize for This Device? A restart applies it."
+msgstr "هل تريد العودة إلى حجم الذاكرة المؤقتة العادي الذي يضبطه خيار تحسين الإعدادات لهذا الجهاز؟ يُطبَّق بعد إعادة التشغيل."
+
+msgctxt "#32840"
+msgid "Speed test to the debrid routes, TCP tuning, DNS, Wi-Fi power saving and a larger streaming cache - for fewer pauses while streaming."
+msgstr "اختبار السرعة إلى مسارات الديبريد، وضبط TCP، وخادم DNS، وتوفير طاقة Wi-Fi، وذاكرة بث مؤقتة أكبر، لتوقّفات أقل أثناء البث."
+
