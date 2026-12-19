@@ -1,3 +1,14 @@
+v5.2.45  (2026-12-19)
+- Arctic Fuse 3 3.8.6 (Piers 55.12.69 / Omega 55.12.50) loads the skin's
+  own textures directly (no background="true"). The Glass Look's white
+  Spotlight button icon lost its anchor; a 3.8.6 twin is added (the old one
+  stays for earlier AF3). Every other patch applies to 3.8.6 as before.
+
+v5.2.44  (2026-12-19)
+- YouTube player bar: the capsules and round buttons are a darker
+  see-through grey (were see-through white, which looked white over bright
+  videos); the focused button stays solid white.
+
 v5.2.43  (2026-12-19)
 - Search All no longer reloads the skin for its fonts while another
   add-on's window (Last Played, a source list, YouTube TV) or a dialog is

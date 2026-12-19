@@ -2329,6 +2329,16 @@ PATCHES = [
         'already_patched_check': '<!-- ABUKARIM: Lucent glass spotlight icon -->',
         'description': 'AF3 Lucent Look - glass Spotlight buttons (white icon)',
     },
+    # 5.2.45: AF3 3.8.6 loads shipped textures directly (no background="true")
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_Hubs.xml'),
+        'not_found_ok': True,
+        'old': '                        <bordersize>$PARAM[bordersize]</bordersize>\n                        <texture colordiffuse="main_bg_90">$PARAM[image]</texture>',
+        'new': '                        <bordersize>$PARAM[bordersize]</bordersize>\n                        <include content="ABK_Lucent_GlassCircleIcon" condition="Skin.HasSetting(abk.lucent)"><param name="image">$PARAM[image]</param></include>  <!-- ABUKARIM: Lucent glass spotlight icon -->\n                        <texture colordiffuse="main_bg_90">$PARAM[image]</texture>',
+        'already_patched_check': '<!-- ABUKARIM: Lucent glass spotlight icon -->',
+        'description': 'AF3 Lucent Look - glass Spotlight buttons (white icon, 3.8.6)',
+    },
     # 4.8.65: the name of the focused button under the AF3 player's buttons
     # (Includes_ABK_Lucent.xml ABK_OSD_ButtonLabel), like the Lucent Player.
     {

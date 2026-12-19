@@ -87,7 +87,7 @@
             <itemlayout width="84" height="96">
                 <control type="image">
                     <left>10</left><top>16</top><width>64</width><height>64</height>
-                    <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                    <texture colordiffuse="8C3C3C3C">abk_tt_circle.png</texture>
                 </control>
                 <control type="label">
                     <left>10</left><top>16</top><width>64</width><height>64</height>
@@ -109,7 +109,7 @@
                 </control>
                 <control type="image">
                     <left>10</left><top>16</top><width>64</width><height>64</height>
-                    <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                    <texture colordiffuse="8C3C3C3C">abk_tt_circle.png</texture>
                 </control>
                 <control type="label">
                     <left>10</left><top>16</top><width>64</width><height>64</height>
@@ -134,7 +134,7 @@
             <itemlayout width="190" height="96">
                 <control type="image">
                     <left>10</left><top>14</top><width>170</width><height>68</height>
-                    <texture border="34" colordiffuse="59FFFFFF">abk_tt_capsule.png</texture>
+                    <texture border="34" colordiffuse="8C3C3C3C">abk_tt_capsule.png</texture>
                 </control>
                 <control type="label">
                     <left>22</left><top>14</top><width>146</width><height>68</height>
@@ -146,7 +146,7 @@
             <focusedlayout width="190" height="96">
                 <control type="image">
                     <left>10</left><top>14</top><width>170</width><height>68</height>
-                    <texture border="34" colordiffuse="59FFFFFF">abk_tt_capsule.png</texture>
+                    <texture border="34" colordiffuse="8C3C3C3C">abk_tt_capsule.png</texture>
                     <visible>!Control.HasFocus(105)</visible>
                 </control>
                 <control type="image">
@@ -182,7 +182,7 @@
             <itemlayout width="112" height="96">
                 <control type="image">
                     <left>20</left><top>12</top><width>72</width><height>72</height>
-                    <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                    <texture colordiffuse="8C3C3C3C">abk_tt_circle.png</texture>
                     <visible>!String.IsEqual(ListItem.Property(kind),big)</visible>
                 </control>
                 <control type="image">
@@ -192,7 +192,7 @@
                 </control>
                 <control type="image">
                     <left>8</left><top>0</top><width>96</width><height>96</height>
-                    <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                    <texture colordiffuse="8C3C3C3C">abk_tt_circle.png</texture>
                     <visible>String.IsEqual(ListItem.Property(kind),big)</visible>
                 </control>
                 <control type="image">
@@ -206,7 +206,7 @@
                     <visible>!String.IsEqual(ListItem.Property(kind),big)</visible>
                     <control type="image">
                         <left>20</left><top>12</top><width>72</width><height>72</height>
-                        <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                        <texture colordiffuse="8C3C3C3C">abk_tt_circle.png</texture>
                         <visible>!Control.HasFocus(102)</visible>
                     </control>
                     <control type="image">
@@ -230,7 +230,7 @@
                     <visible>String.IsEqual(ListItem.Property(kind),big)</visible>
                     <control type="image">
                         <left>8</left><top>0</top><width>96</width><height>96</height>
-                        <texture colordiffuse="59FFFFFF">abk_tt_circle.png</texture>
+                        <texture colordiffuse="8C3C3C3C">abk_tt_circle.png</texture>
                         <visible>!Control.HasFocus(102)</visible>
                     </control>
                     <control type="image">
@@ -256,11 +256,11 @@
         <!-- 103 / 104: round icons in a capsule; the focused one gets a white circle -->
         <control type="image" id="203">
             <left>1182</left><top>932</top><width>456</width><height>68</height>
-            <texture border="34" colordiffuse="59FFFFFF">abk_tt_capsule.png</texture>
+            <texture border="34" colordiffuse="8C3C3C3C">abk_tt_capsule.png</texture>
         </control>
         <control type="image" id="204">
             <left>1656</left><top>932</top><width>168</width><height>68</height>
-            <texture border="34" colordiffuse="59FFFFFF">abk_tt_capsule.png</texture>
+            <texture border="34" colordiffuse="8C3C3C3C">abk_tt_capsule.png</texture>
         </control>
         <control type="list" id="103">
             <left>1194</left><top>918</top><width>432</width><height>96</height>

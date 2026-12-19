@@ -623,7 +623,7 @@ updated YouTube addon URL
 				<screenshot />
 		</assets>
 	</extension>
-</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.43" provider-name="Abukarim">
+</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.45" provider-name="Abukarim">
 
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
@@ -659,7 +659,7 @@ updated YouTube addon URL
     <summary lang="ar_SA">أدوات أبوكريم - حزمة متكاملة لصيانة كودي وإدارة الواجهات</summary>
     <description lang="ar_SA">أدوات أبوكريم هي أداة شاملة لإدارة نظام كودي لديك. تجمع بين مثبّت الواجهات ومبدّل الواجهات، والنسخ الاحتياطي الكامل لبيانات المستخدم واستعادتها، ووصولاً سريعاً إلى معالج أبوكريم وأدوات الصيانة فيه (التنظيف الشامل وحذف الصور المصغّرة القديمة). كما تتضمّن أداة ترقيع مدمجة تُبقي الإضافات الشائعة (Seren وTinyPPI وArctic Fuse 3 وTMDbHelper وRedLight وغيرها) تعمل بشكل صحيح على CoreELEC وكودي، وتعيد تطبيق إصلاحاتها تلقائياً بعد تحديث تلك الإضافات. وتشمل أيضاً أدوات صيانة مفيدة مثل اختبار السرعة واختبار أداء المعالج وإعادة بناء قاعدة بيانات الإضافات.</description>
     <license>LicenseRef-ABTools (personal use only, no redistribution - see LICENSE.txt)</license>
-    <news>v5.2.41-42: The TizenTube player bar for YouTube now has the look and the buttons of YouTube's TV app - avatar, Description, Subscribe, stop, a big play / pause, like, dislike, comments, Ask, save, Super Thanks, CC and settings, with a white seek bar cut at the chapters; mirrored for Arabic. v5.2.25: Retro Logos - TS, MULTI, MKV, AV1, ISO and the language badges drawn in the same retro look; the subtitle language badge now shows for add-on subtitles (Najd, a4k); MULTI only for really different audio languages. v5.2.24: New playback badges style "Retro Logos" in Flags Style - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD ...). v5.2.23: When inputstream.adaptive stops loading (Permanent failure), AB Tools retries the video at once with the fixes that need no Kodi restart, and keeps a debug log of the retry. v5.2.22: YouTube plays the Arabic audio track when a video has one, else English, else the original - switch in YouTube: TV look. v5.2.21: The old Account Manager and Account Viewer add-ons are removed once AB Wizard 4.3.0+ has moved your accounts into itself. v5.2.20: Account Manager is now built into AB Wizard 4.3.0 - Search All (EasyNews) and the Disc Menu (debrid accounts) read it there, with the retired script.module.acctmgr as fallback. v5.2.18: YouTube TV look - a clock, screen dimming after minutes without a key, and DeArrow titles / thumbnails in place of clickbait ones.</news>
+    <news>v5.2.44: YouTube player bar - darker button backgrounds. v5.2.41-42: The TizenTube player bar for YouTube now has the look and the buttons of YouTube's TV app - avatar, Description, Subscribe, stop, a big play / pause, like, dislike, comments, Ask, save, Super Thanks, CC and settings, with a white seek bar cut at the chapters; mirrored for Arabic. v5.2.25: Retro Logos - TS, MULTI, MKV, AV1, ISO and the language badges drawn in the same retro look; the subtitle language badge now shows for add-on subtitles (Najd, a4k); MULTI only for really different audio languages. v5.2.24: New playback badges style "Retro Logos" in Flags Style - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD ...). v5.2.23: When inputstream.adaptive stops loading (Permanent failure), AB Tools retries the video at once with the fixes that need no Kodi restart, and keeps a debug log of the retry. v5.2.22: YouTube plays the Arabic audio track when a video has one, else English, else the original - switch in YouTube: TV look. v5.2.21: The old Account Manager and Account Viewer add-ons are removed once AB Wizard 4.3.0+ has moved your accounts into itself. v5.2.20: Account Manager is now built into AB Wizard 4.3.0 - Search All (EasyNews) and the Disc Menu (debrid accounts) read it there, with the retired script.module.acctmgr as fallback.</news>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
@@ -7164,7 +7164,7 @@ Många befintliga tillägg integreras redan med den här utanför lådan-tjänst
     <disclaimer lang="zh_CN">可放心使用此脚本，更多信息访问 kodi.tv</disclaimer>
     <disclaimer lang="zh_TW">歡迎使用本腳本，相關資訊請參閱kodi.tv</disclaimer>
   </extension>
-</addon><addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="jurialmunkey" version="55.12.49">
+</addon><addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="jurialmunkey" version="55.12.50">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="script.skinvariables" version="2.3.23" />
