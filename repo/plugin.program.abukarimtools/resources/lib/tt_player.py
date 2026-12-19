@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
-"""tt_player.py - ABUKARIM TOOLS 5.2.34 (5.2.37: OK in place of the OSD, keymap guard)
+"""tt_player.py - ABUKARIM TOOLS 5.2.34 (5.2.37: OK in place of the OSD, keymap guard;
+5.2.41: the bar in the look and with the buttons of YouTube's TV app)
 
 "YouTube: TizenTube player" - TizenTube's player (reisxd/TizenTube, TizenTubeCobalt)
 for plugin.video.youtube 8 videos in Kodi.
@@ -10,11 +11,14 @@ TizenTube Cobalt is an Android TV app (a Cobalt browser runtime) and cannot run
 inside Kodi or on CoreELEC, so this is its player rebuilt on Kodi's VideoPlayer,
 with nothing inside YouTube's own files changed:
 
-  bar        a TizenTube-style player bar over a playing YouTube video (abk_ttplayer.xml):
-             title, channel, the red progress bar with SponsorBlock's coloured
-             segments on it, and round buttons - previous, play/pause, next,
-             speed, chapters, subtitles, audio, quality, comments, related,
-             rate, SponsorBlock, stats. Up on the buttons is the seek bar
+  bar        a player bar over a playing YouTube video (abk_ttplayer.xml), as YouTube's
+             TV app draws it (5.2.41): title and channel  •  views  •  age at the
+             top, a white seek bar cut at the chapters with SponsorBlock's
+             coloured segments on it, and YouTube's buttons - channel avatar,
+             Description, Subscribe | previous, play/pause, next | like,
+             dislike, comments, Ask (key moments), save, Super Thanks | CC,
+             settings (quality, speed, audio, subtitles, SponsorBlock, related,
+             stats, player controls, stop). Mirrored for an Arabic Kodi. Up on the buttons is the seek bar
              (Left / Right = 10 s). Opened by the button the page names
              (long-press OK by default); on anything that is not a YouTube
              video that button keeps its normal job. Hides itself after a
@@ -34,6 +38,7 @@ Never raises out of the service.
 import hashlib
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -498,68 +503,250 @@ class Engine(object):
 
 
 # ---- the player bar ----------------------------------------------------------------------------------
+# 5.2.41: the buttons and look of YouTube's TV app (December 2026) - see abk_ttplayer.xml.
 
-LIST, SEEK = 100, 300
-BAR_X, BAR_W, BAR_Y = 96, 1728, 906
+SEEK = 300
+L_CHANNEL, L_TRANSPORT, L_ACTIONS, L_TOOLS = 101, 102, 103, 104
+CAPSULES = {L_ACTIONS: 203, L_TOOLS: 204}
+LISTS = (L_CHANNEL, L_TRANSPORT, L_ACTIONS, L_TOOLS)               # left to right
+BAR_X, BAR_W, BAR_Y, BAR_H = 96, 1728, 878, 6
+CHAPTER_GAP = 4
+RTL_LANGS = ('ar', 'he', 'fa', 'ur')
+YT_DATA = 'special://profile/addon_data/%s/' % YT
+YT_PORT_PROP = 'youtube.port'               # plugin.video.youtube's local service (serves channel avatars)
+MEDIA = os.path.join(ADDON_PATH, 'resources', 'skins', 'Default', 'media')
+STAMP = re.compile(r'^\s*[\[(]?((?:\d{1,2}:)?\d{1,2}:\d{2})[\])]?\s*[-–—:|.]*\s*(.+?)\s*$')
+
+# (key, icon, label id) per list, left to right
+GROUPS = {
+    L_CHANNEL: (('channel', '', 32850), ('description', '', 32849), ('subscribe', '', 32847)),
+    L_TRANSPORT: (('prev', 'yt_prev', 32783), ('play', 'yt_pause', 32784), ('next', 'yt_next', 32785)),
+    L_ACTIONS: (('like', 'yt_like', 32846), ('dislike', 'yt_dislike', 32845), ('comments', 'yt_comments', 32791),
+                ('ask', 'yt_ask', 32844), ('save', 'yt_save', 32843), ('thanks', 'yt_thanks', 32842)),
+    L_TOOLS: (('captions', 'yt_cc', 32788), ('settings', 'yt_settings', 32841)),
+}
+
+
+def is_rtl():
+    try:
+        return xbmc.getLanguage(xbmc.ISO_639_1) in RTL_LANGS
+    except Exception:
+        return False
+
+
+def count_label(n):
+    """12345 -> '12K' / '12 ألف' (YouTube's short counts)."""
+    if n >= 1000000:
+        value, sid, fb = n / 1000000.0, 32853, '%sM'
+    elif n >= 1000:
+        value, sid, fb = n / 1000.0, 32852, '%sK'
+    else:
+        return str(n)
+    text = ('%.1f' % value).rstrip('0').rstrip('.') if value < 10 else str(int(value))
+    return T(sid, fb) % text
+
+
+def video_facts(video_id):
+    """What plugin.video.youtube kept about the playing video when it started it: {'c': channel id,
+    't': age text, 's': subscribers, 'd': description}. {} when not known."""
+    try:
+        with open(xbmcvfs.translatePath(YT_DATA + 'descriptions.json'), encoding='utf-8') as handle:
+            return (json.load(handle).get('videos') or {}).get(video_id) or {}
+    except Exception:
+        return {}
+
+
+def chapters_from(description, total):
+    """YouTube's chapters are the description's timestamps: [(start s, title)], or [] when it has fewer
+    than three or they don't start at 0:00 (YouTube's own rule)."""
+    out = []
+    for line in (description or '').splitlines():
+        match = STAMP.match(line)
+        if not match:
+            continue
+        secs = 0
+        for part in match.group(1).split(':'):
+            secs = secs * 60 + int(part)
+        if (not out or secs > out[-1][0]) and (total <= 0 or secs < total):
+            out.append((secs, match.group(2)))
+    if len(out) < 3 or out[0][0] != 0:
+        return []
+    return out
 
 
 class Bar(xbmcgui.WindowXMLDialog):
-    ITEMS = (('prev', 'prev', 32783), ('play', 'pause', 32784), ('stop', 'stop', 32801), ('next', 'next', 32785),
-             ('speed', 'speed', 32786), ('chapters', 'chapters', 32787), ('captions', 'captions', 32788),
-             ('audio', 'audio', 32789), ('quality', 'quality', 32790), ('comments', 'comments', 32791),
-             ('related', 'related', 32792), ('like', 'like', 32793), ('sponsorblock', 'sponsorblock', 32794),
-             ('info', 'info', 32795), ('osd', 'more', 32797))
 
     def __init__(self, *args, **kwargs):
         self.video = kwargs.get('video', '')
         self.cfg = load()
         self.last_key = time.time()
         self.alive = True
-        self.markers = []
+        self.rtl = is_rtl()
+        self.facts = {}
+        self.chapters = []
+        self.total = 0.0
+        self.markers = []                        # SponsorBlock segments
+        self.segments = []                       # [(x, w, background, played)] per chapter
+        self.knob = None
+        self.like = None
+        self.subscribed = False
+        self.lock = threading.Lock()
 
     # -- layout
     def onInit(self):  # noqa: N802
         _home().setProperty(OPEN_PROP, '1')
         _home().clearProperty(OPENING_PROP)
+        self.setProperty('rtl', '1' if self.rtl else '')
         speed = float(self.cfg['tt_speed'] or 1.0)
         self.setProperty('speed', '' if abs(speed - 1.0) < 0.01 else speed_label(speed))
-        self._fill()
-        self._draw_segments()
         try:
-            self.setFocusId(LIST)
-            self.getControl(LIST).selectItem(1)        # play / pause first, as TizenTube
+            self.total = xbmc.Player().getTotalTime()
+        except RuntimeError:
+            self.total = 0.0
+        self.facts = video_facts(self.video)
+        self.chapters = chapters_from(self.facts.get('d') or xbmc.getInfoLabel('VideoPlayer.Plot'), self.total)
+        self.setProperty('meta', self._meta())
+        if self.rtl:
+            self._mirror()
+        self._fill()
+        self._draw_bar()
+        self._draw_segments()
+        self._tick_bar()
+        try:
+            self.setFocusId(L_TRANSPORT)
+            self.getControl(L_TRANSPORT).selectItem(1)        # play / pause first, as YouTube
         except Exception:
             pass
         threading.Thread(target=self._timer, name='abk-tt-bar', daemon=True).start()
 
-    def _fill(self):
-        ctl = self.getControl(LIST)
-        pos = ctl.getSelectedPosition() if ctl.size() else 1
-        ctl.reset()
+    def _meta(self):
+        """channel  •  12K views  •  5 hours ago, as YouTube writes it under the title."""
+        parts = [xbmc.getInfoLabel('VideoPlayer.Studio') or xbmc.getInfoLabel('VideoPlayer.Artist')]
+        digits = ''.join(ch for ch in xbmc.getInfoLabel('VideoPlayer.Votes') if ch.isdigit())
+        if digits and int(digits):
+            parts.append(T(32851, '%s views') % count_label(int(digits)))
+        parts.append(self.facts.get('t') or '')
+        return '  •  '.join(p for p in parts if p)
+
+    def _mirror(self):
+        """Right-to-left: the row mirrored (YouTube's Arabic player), each list's items reversed in _fill."""
+        for cid in LISTS + tuple(CAPSULES.values()):
+            try:
+                ctl = self.getControl(cid)
+                ctl.setPosition(1920 - ctl.getX() - ctl.getWidth(), ctl.getY())
+            except Exception:
+                pass
+        order = tuple(reversed(LISTS))           # left to right on screen now
+        try:
+            for i, cid in enumerate(order):
+                ctl = self.getControl(cid)
+                ctl.controlLeft(self.getControl(order[i - 1] if i else cid))
+                ctl.controlRight(self.getControl(order[i + 1] if i + 1 < len(order) else cid))
+        except Exception as e:
+            _log('mirror navigation failed: %s' % e, xbmc.LOGWARNING)
+
+    def _items(self, cid):
         items = []
         like = _home().getProperty(LIKE_PROP)
-        for key, icon, sid in self.ITEMS:
-            if key == 'play':
-                icon = 'play' if _is('Player.Paused') else 'pause'
-            label = T(sid)
-            li = xbmcgui.ListItem(label)
+        channel = xbmc.getInfoLabel('VideoPlayer.Studio') or xbmc.getInfoLabel('VideoPlayer.Artist')
+        for key, icon, sid in GROUPS[cid]:
+            li = xbmcgui.ListItem(T(sid))
             li.setProperty('key', key)
-            li.setProperty('icon', 'abk_tt_%s.png' % icon)
-            if key == 'speed':
-                li.setLabel2(speed_label(float(self.cfg['tt_speed'] or 1.0)))
-                if abs(float(self.cfg['tt_speed'] or 1.0) - 1.0) > 0.01:
-                    li.setProperty('active', 'FF3EA6FF')
+            kind = 'icon'
+            if key == 'play':
+                kind, icon = 'big', ('yt_play' if _is('Player.Paused') else 'yt_pause')
+            elif key == 'channel':
+                kind = 'avatar'
+                li.setLabel(channel or T(sid))
+                li.setLabel2((channel or '?')[:1].upper())
+                port, cid_ = _home().getProperty(YT_PORT_PROP), self.facts.get('c', '')
+                if port and cid_.startswith('UC'):
+                    li.setProperty('avatar', 'http://127.0.0.1:%s/avatar/%s' % (port, cid_))
+            elif key in ('description', 'subscribe'):
+                kind = 'text'
+                if key == 'subscribe' and self.subscribed:
+                    li.setLabel(T(32848, 'Subscribed'))
             elif key == 'like' and like == 'LIKE':
-                li.setProperty('active', 'FF3EA6FF')
-            elif key == 'sponsorblock':
-                li.setLabel2(T(32724, 'On') if sb_active(self.cfg) else T(32725, 'Off'))
-                if sb_active(self.cfg):
-                    li.setProperty('active', 'FF00D400')
+                icon = 'yt_like_on'
+            elif key == 'dislike' and like == 'DISLIKE':
+                icon = 'yt_dislike_on'
+            elif key == 'captions' and _is('VideoPlayer.SubtitlesEnabled'):
+                li.setProperty('active', '1')
+            li.setProperty('kind', kind)
+            if icon:
+                li.setProperty('icon', 'abk_tt_%s.png' % icon)
             items.append(li)
-        ctl.addItems(items)
-        ctl.selectItem(max(0, min(pos, len(items) - 1)))
+        # YouTube's Arabic player mirrors the row but keeps previous / play / next as they are
+        return items[::-1] if self.rtl and cid != L_TRANSPORT else items
+
+    def _fill(self, only=None):
+        self.like = _home().getProperty(LIKE_PROP)
+        for cid in ([only] if only else LISTS):
+            try:
+                ctl = self.getControl(cid)
+            except Exception:
+                continue
+            pos = ctl.getSelectedPosition() if ctl.size() else -1
+            ctl.reset()
+            items = self._items(cid)
+            ctl.addItems(items)
+            if pos < 0:                           # first fill: the item nearest the middle of the screen
+                inner = 0 if cid in (L_ACTIONS, L_TOOLS) else len(items) - 1
+                pos = (len(items) - 1 - inner) if self.rtl else inner
+                if cid == L_TRANSPORT:
+                    pos = 1
+            ctl.selectItem(max(0, min(pos, len(items) - 1)))
+
+    # -- the seek bar: one piece per chapter (YouTube's gaps), played part white, the rest dimmed
+    def _draw_bar(self):
+        white = os.path.join(MEDIA, 'white.png')
+        cuts = [s for s, _t in self.chapters[1:]] if self.total > 0 else []
+        edges = [0] + [int(BAR_W * s / self.total) for s in cuts] + [BAR_W]
+        new = []
+        for i in range(len(edges) - 1):
+            x0 = edges[i] + (CHAPTER_GAP // 2 if i else 0)
+            x1 = edges[i + 1] - (CHAPTER_GAP // 2 if i + 1 < len(edges) - 1 else 0)
+            if x1 - x0 < 2:
+                continue
+            bg = xbmcgui.ControlImage(BAR_X + x0, BAR_Y, x1 - x0, BAR_H, white, colorDiffuse='59FFFFFF')
+            fg = xbmcgui.ControlImage(BAR_X + x0, BAR_Y, 1, BAR_H, white, colorDiffuse='FFFFFFFF')
+            self.segments.append((x0, x1 - x0, bg, fg))
+            new += [bg, fg]
+        self.knob = xbmcgui.ControlImage(BAR_X - 13, BAR_Y + BAR_H // 2 - 13, 26, 26,
+                                         os.path.join(MEDIA, 'abk_tt_dot.png'))
+        new.append(self.knob)
+        self.addControls(new)
+        self.knob.setVisible(False)
+
+    def _tick_bar(self):
+        """Move the played part and the knob; name the chapter playing."""
+        player = xbmc.Player()
+        try:
+            pos = player.getTime()
+            self.total = player.getTotalTime() or self.total
+        except RuntimeError:
+            return
+        if self.total <= 0:
+            return
+        px = int(BAR_W * min(1.0, max(0.0, pos / self.total)))
+        with self.lock:
+            for x, w, _bg, fg in self.segments:
+                done = max(0, min(w, px - x))
+                fg.setVisible(done > 0)
+                if done > 0:
+                    fg.setWidth(done)
+            if self.knob is not None:
+                self.knob.setPosition(BAR_X + px - 13, BAR_Y + BAR_H // 2 - 13)
+                self.knob.setVisible(self.getFocusId() == SEEK)
+        name = ''
+        for start, title in self.chapters:
+            if start <= pos:
+                name = title
+        if name != self.getProperty('chapter'):
+            self.setProperty('chapter', name)
 
     def _draw_segments(self):
+        """SponsorBlock's coloured segments, over the seek bar."""
         for m in self.markers:
             try:
                 self.removeControl(m)
@@ -577,10 +764,9 @@ class Bar(xbmcgui.WindowXMLDialog):
             x = BAR_X + int(BAR_W * max(0.0, start) / total)
             w = max(4, int(BAR_W * max(0.0, end - start) / total))
             if cat == 'poi_highlight':
-                w = 8
-            img = xbmcgui.ControlImage(x, BAR_Y, min(w, BAR_X + BAR_W - x), 8,
-                                       os.path.join(ADDON_PATH, 'resources', 'skins', 'Default', 'media',
-                                                    'white.png'), colorDiffuse=CAT_COLOR.get(cat, 'FFFFFFFF'))
+                w = 6
+            img = xbmcgui.ControlImage(x, BAR_Y, min(w, BAR_X + BAR_W - x), BAR_H, os.path.join(MEDIA, 'white.png'),
+                                       colorDiffuse=CAT_COLOR.get(cat, 'FFFFFFFF'))
             self.markers.append(img)
         if self.markers:
             self.addControls(self.markers)
@@ -598,8 +784,14 @@ class Bar(xbmcgui.WindowXMLDialog):
             if time.time() - self.last_key > float(self.cfg['tt_hide'] or 6) and not _is('Player.Paused'):
                 self.shut()
                 break
-            if tick % 4 == 0 and not self.markers:
-                self._draw_segments()             # segments that came in after the bar opened
+            try:
+                self._tick_bar()
+                if _home().getProperty(LIKE_PROP) != self.like:     # a like / dislike went through
+                    self._fill(L_ACTIONS)
+                if tick % 4 == 0 and not self.markers:
+                    self._draw_segments()         # segments that came in after the bar opened
+            except Exception as e:
+                _log('bar tick failed (ignored): %s' % e, xbmc.LOGDEBUG)
 
     # -- input
     def onAction(self, action):  # noqa: N802
@@ -614,29 +806,42 @@ class Bar(xbmcgui.WindowXMLDialog):
                 player.seekTime(max(0.0, player.getTime() + (10 if aid == 2 else -10)))
             except RuntimeError:
                 pass
+            xbmc.sleep(120)
+            self._tick_bar()
             return
+        if aid in (3, 4):                        # up / down: the knob shows only on the seek bar
+            xbmc.sleep(40)
+            if self.knob is not None:
+                self.knob.setVisible(self.getFocusId() == SEEK)
         if aid in (12, 79):                      # pause / play keys on the remote
             xbmc.executebuiltin('PlayerControl(Play)')
             xbmc.sleep(250)
-            self._fill()
+            self._fill(L_TRANSPORT)
 
     def onClick(self, control_id):  # noqa: N802
         self.last_key = time.time()
         if control_id == SEEK:
             xbmc.executebuiltin('PlayerControl(Play)')
+            xbmc.sleep(250)
+            self._fill(L_TRANSPORT)
             return
-        if control_id != LIST:
+        if control_id not in LISTS:
             return
-        key = self.getControl(LIST).getSelectedItem().getProperty('key')
+        item = self.getControl(control_id).getSelectedItem()
+        if item is not None:
+            self.do(item.getProperty('key'))
+
+    def _url(self, route, **params):
+        return YT_BASE + route + '/' + ('?' + urllib.parse.urlencode(params) if params else '')
+
+    def do(self, key):
         player = xbmc.Player()
-        url = lambda route, **p: YT_BASE + route + '/' + ('?' + urllib.parse.urlencode(p) if p else '')  # noqa: E731
+        url = self._url
+        channel = xbmc.getInfoLabel('VideoPlayer.Studio') or xbmc.getInfoLabel('VideoPlayer.Artist')
         if key == 'play':
             xbmc.executebuiltin('PlayerControl(Play)')
             xbmc.sleep(250)
-            self._fill()
-        elif key == 'stop':                      # 5.2.38
-            self.shut()
-            xbmc.executebuiltin('PlayerControl(Stop)')
+            self._fill(L_TRANSPORT)
         elif key == 'prev':
             try:
                 if player.getTime() > 5 or not _is('Playlist.HasPrevious'):
@@ -651,47 +856,135 @@ class Bar(xbmcgui.WindowXMLDialog):
                 xbmc.executebuiltin('PlayerControl(Next)')
             else:
                 xbmc.executebuiltin('RunPlugin(%s)' % url('overlay/related'))
-        elif key == 'speed':
-            current = float(self.cfg['tt_speed'] or 1.0)
-            speed = pick_speed(current)
-            if speed is not None and (abs(speed - 1.0) < 0.01 or sync_to_display_on(ask=True)):
-                set_tempo(speed)
-                self.cfg['tt_speed'] = speed
-                save_keys({'tt_speed': speed})
-                self.setProperty('speed', '' if abs(speed - 1.0) < 0.01 else speed_label(speed))
-                self._fill()
-        elif key == 'chapters':
+        elif key in ('like', 'dislike'):         # YouTube's one-press buttons: again takes it away
+            xbmc.executebuiltin('RunPlugin(%s)' % url('rate', v=self.video, status=key.upper()))
+        elif key == 'comments':
             self.shut()
-            xbmc.executebuiltin('RunPlugin(%s)' % url('chapters', v=self.video))
+            xbmc.executebuiltin('RunPlugin(%s)' % url('overlay/comments'))
+        elif key == 'ask':
+            self._key_moments()
+        elif key == 'save':
+            pick = xbmcgui.Dialog().select(T(32843, 'Save'), [T(32854, 'Watch later'), T(32855, 'Save to playlist')])
+            if pick == 0:
+                xbmc.executebuiltin('RunPlugin(%s)' % url('watch_later', v=self.video))
+            elif pick == 1:
+                xbmc.executebuiltin('RunPlugin(%s)' % url('playlist/save', v=self.video))
+        elif key == 'thanks':                   # sent from the YouTube app: the video on the phone
+            self.shut()
+            try:
+                from resources.lib import qr_view
+                link = 'https://www.youtube.com/watch?v=%s' % self.video
+                qr_view.show(T(32842, 'Super Thanks'), T(32856, 'Scan to open this video on your phone.'), link)
+            except Exception as e:
+                _log('Super Thanks QR failed: %s' % e, xbmc.LOGWARNING)
         elif key == 'captions':
+            self._captions()
+        elif key == 'settings':
+            self._settings()
+        elif key == 'channel':
+            cid = self.facts.get('c', '')
+            if not cid:
+                xbmcgui.Dialog().notification('YouTube', T(32857, 'Channel not known yet'), ICON, 2500, False)
+                return
+            self.shut()
+            xbmc.executebuiltin('ActivateWindow(Videos,"%s",return)' % url('browse', id=cid, title=channel))
+        elif key == 'description':
+            plot = xbmc.getInfoLabel('VideoPlayer.Plot') or self.facts.get('d') or ''
+            if plot:
+                xbmcgui.Dialog().textviewer(xbmc.getInfoLabel('Player.Title'), plot)
+        elif key == 'subscribe':
+            cid = self.facts.get('c', '')
+            if not cid:
+                xbmcgui.Dialog().notification('YouTube', T(32857, 'Channel not known yet'), ICON, 2500, False)
+                return
+            params = {'id': cid, 'name': channel}
+            if self.subscribed:
+                params['remove'] = 1
+            xbmc.executebuiltin('RunPlugin(%s)' % url('subscribe', **params))
+            self.subscribed = not self.subscribed
+            self._fill(L_CHANNEL)
+        self.last_key = time.time()
+
+    def _captions(self):
+        """CC: subtitles on / off, as YouTube's button; no track yet - Kodi's subtitle menu."""
+        player = xbmc.Player()
+        try:
+            streams = player.getAvailableSubtitleStreams()
+        except Exception:
+            streams = []
+        if not streams:
             self.shut()
             xbmc.executebuiltin('ActivateWindow(osdsubtitlesettings)')
-        elif key == 'audio':
+            return
+        player.showSubtitles(not _is('VideoPlayer.SubtitlesEnabled'))
+        xbmc.sleep(200)
+        self._fill(L_TOOLS)
+
+    def _key_moments(self):
+        """Ask: the video's key moments (its chapters) - picked one is played from its start."""
+        if not self.chapters:
             self.shut()
-            xbmc.executebuiltin('ActivateWindow(osdaudiosettings)')
-        elif key == 'quality':
+            xbmc.executebuiltin('RunPlugin(%s)' % self._url('chapters', v=self.video))
+            return
+        try:
+            pos = xbmc.Player().getTime()
+        except RuntimeError:
+            pos = 0
+        rows = ['%s   %s' % (fmt_time(s), t) for s, t in self.chapters]
+        now = max([i for i, (s, _t) in enumerate(self.chapters) if s <= pos] or [0])
+        pick = xbmcgui.Dialog().select(T(32858, 'Key moments'), rows, preselect=now)
+        if pick >= 0:
+            xbmc.Player().seekTime(self.chapters[pick][0])
+            xbmc.sleep(150)
+            self._tick_bar()
+
+    def _settings(self):
+        """YouTube's gear: quality, speed, audio, subtitles - and the rest of TizenTube's buttons."""
+        speed = float(self.cfg['tt_speed'] or 1.0)
+        rows = [('quality', T(32790, 'Quality')),
+                ('speed', '%s: %s' % (T(32786, 'Speed'), speed_label(speed))),
+                ('audio', T(32789, 'Audio')),
+                ('subs', T(32788, 'Subtitles')),
+                ('sponsorblock', '%s: %s' % (T(32794, 'SponsorBlock'),
+                                             T(32724, 'On') if sb_active(self.cfg) else T(32725, 'Off'))),
+                ('related', T(32792, 'Related videos')),
+                ('info', T(32795, 'Stats')),
+                ('osd', T(32797, 'Player controls')),
+                ('stop', T(32801, 'Stop'))]
+        pick = xbmcgui.Dialog().select(T(32841, 'Settings'), [r[1] for r in rows])
+        if pick < 0:
+            return
+        key = rows[pick][0]
+        player = xbmc.Player()
+        if key == 'quality':
             self.shut()
             try:
                 at = int(player.getTime())
             except RuntimeError:
                 at = 0
-            xbmc.executebuiltin('PlayMedia(%s)' % url('play', v=self.video, choose=1, t=at))
-        elif key == 'comments':
+            xbmc.executebuiltin('PlayMedia(%s)' % self._url('play', v=self.video, choose=1, t=at))
+        elif key == 'speed':
+            new = pick_speed(speed)
+            if new is not None and (abs(new - 1.0) < 0.01 or sync_to_display_on(ask=True)):
+                set_tempo(new)
+                self.cfg['tt_speed'] = new
+                save_keys({'tt_speed': new})
+                self.setProperty('speed', '' if abs(new - 1.0) < 0.01 else speed_label(new))
+        elif key == 'audio':
             self.shut()
-            xbmc.executebuiltin('RunPlugin(%s)' % url('overlay/comments'))
-        elif key == 'related':
+            xbmc.executebuiltin('ActivateWindow(osdaudiosettings)')
+        elif key == 'subs':
             self.shut()
-            xbmc.executebuiltin('RunPlugin(%s)' % url('overlay/related'))
-        elif key == 'like':
-            self.shut()
-            xbmc.executebuiltin('RunPlugin(%s)' % url('rate', v=self.video))
+            xbmc.executebuiltin('ActivateWindow(osdsubtitlesettings)')
         elif key == 'sponsorblock':
             on = not self.cfg['tt_sb']
             self.cfg['tt_sb'] = on
             save_keys({'tt_sb': on})
             sync_youtube_sponsorblock(load())
-            self._fill()
             self._draw_segments()
+        elif key == 'related':
+            self.shut()
+            xbmc.executebuiltin('RunPlugin(%s)' % self._url('overlay/related'))
         elif key == 'info':
             self.shut()
             xbmc.executebuiltin('Action(PlayerProcessInfo)')
@@ -699,12 +992,21 @@ class Bar(xbmcgui.WindowXMLDialog):
             _home().setProperty(OSD_PASS_PROP, str(time.time()))
             self.shut()
             xbmc.executebuiltin('ActivateWindow(videoosd)')
+        elif key == 'stop':
+            self.shut()
+            xbmc.executebuiltin('PlayerControl(Stop)')
 
     def shut(self):
         if self.alive:
             self.alive = False
             _home().clearProperty(OPEN_PROP)
             self.close()
+
+
+def fmt_time(secs):
+    secs = int(secs)
+    h, m, s = secs // 3600, secs % 3600 // 60, secs % 60
+    return '%d:%02d:%02d' % (h, m, s) if h else '%d:%02d' % (m, s)
 
 
 def open_bar(fallback=''):

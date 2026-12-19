@@ -5236,3 +5236,75 @@ msgctxt "#32840"
 msgid "Speed test to the debrid routes, TCP tuning, DNS, Wi-Fi power saving and a larger streaming cache - for fewer pauses while streaming."
 msgstr "اختبار السرعة إلى مسارات الديبريد، وضبط TCP، وخادم DNS، وتوفير طاقة Wi-Fi، وذاكرة بث مؤقتة أكبر، لتوقّفات أقل أثناء البث."
 
+msgctxt "#32841"
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgctxt "#32842"
+msgid "Super Thanks"
+msgstr "الشكر المميّز"
+
+msgctxt "#32843"
+msgid "Save"
+msgstr "حفظ"
+
+msgctxt "#32844"
+msgid "Ask"
+msgstr "اسأل"
+
+msgctxt "#32845"
+msgid "Dislike"
+msgstr "عدم الإعجاب"
+
+msgctxt "#32846"
+msgid "Like"
+msgstr "إعجاب"
+
+msgctxt "#32847"
+msgid "Subscribe"
+msgstr "الاشتراك"
+
+msgctxt "#32848"
+msgid "Subscribed"
+msgstr "مشترك"
+
+msgctxt "#32849"
+msgid "Description"
+msgstr "الوصف"
+
+msgctxt "#32850"
+msgid "Channel"
+msgstr "القناة"
+
+msgctxt "#32851"
+msgid "%s views"
+msgstr "%s مشاهدة"
+
+msgctxt "#32852"
+msgid "%sK"
+msgstr "%s ألف"
+
+msgctxt "#32853"
+msgid "%sM"
+msgstr "%s مليون"
+
+msgctxt "#32854"
+msgid "Watch later"
+msgstr "المشاهدة لاحقاً"
+
+msgctxt "#32855"
+msgid "Save to playlist"
+msgstr "الحفظ في قائمة تشغيل"
+
+msgctxt "#32856"
+msgid "Super Thanks is sent from the YouTube app. Scan this code to open the video on your phone."
+msgstr "يُرسَل الشكر المميّز من تطبيق يوتيوب. امسح هذا الرمز لفتح الفيديو على هاتفك."
+
+msgctxt "#32857"
+msgid "Channel not known yet - try again in a moment"
+msgstr "القناة غير معروفة بعد، أعد المحاولة بعد قليل"
+
+msgctxt "#32858"
+msgid "Key moments"
+msgstr "اللحظات الرئيسية"
+

@@ -1,3 +1,24 @@
+v5.2.41  (2026-12-19)
+- TizenTube player bar now looks and works like YouTube's TV app (December
+  2026 player):
+  * Top: the title, then channel  •  views (12K / 12 ألف)  •  age.
+  * A white seek bar cut at the video's chapters (the description's
+    timestamps, as YouTube does), the played part white and the rest dimmed,
+    SponsorBlock's colours on top; time  •  chapter on the left, the length
+    on the right; a knob on the bar when it has the focus.
+  * YouTube's buttons, in YouTube's places: channel avatar (opens the
+    channel), Description, Subscribe | previous, a big white play / pause in
+    the middle, next | like, dislike (one press, again takes it away; the
+    icon fills in), comments, Ask (the key moments - pick one to jump),
+    save (Watch later / Save to playlist), Super Thanks (a QR code to open
+    the video on the phone) | CC (subtitles on / off) and settings.
+  * Settings holds the rest: quality, speed, audio, subtitles, SponsorBlock,
+    related videos, stats, player controls, stop.
+  * Capsules and circles in YouTube's see-through white; the focused button
+    turns solid white with a dark icon.
+  * Arabic Kodi: the row and the top lines are mirrored, as in YouTube's
+    Arabic player; the seek bar still runs left to right, as YouTube's.
+
 v5.2.40  (2026-12-19)
 - New in Setup & Install: Network Boost.
   * Speed test: download speed to the nearest server (Cloudflare) and to

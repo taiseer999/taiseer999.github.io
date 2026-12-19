@@ -5236,3 +5236,75 @@ msgctxt "#32840"
 msgid "Speed test to the debrid routes, TCP tuning, DNS, Wi-Fi power saving and a larger streaming cache - for fewer pauses while streaming."
 msgstr ""
 
+msgctxt "#32841"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#32842"
+msgid "Super Thanks"
+msgstr ""
+
+msgctxt "#32843"
+msgid "Save"
+msgstr ""
+
+msgctxt "#32844"
+msgid "Ask"
+msgstr ""
+
+msgctxt "#32845"
+msgid "Dislike"
+msgstr ""
+
+msgctxt "#32846"
+msgid "Like"
+msgstr ""
+
+msgctxt "#32847"
+msgid "Subscribe"
+msgstr ""
+
+msgctxt "#32848"
+msgid "Subscribed"
+msgstr ""
+
+msgctxt "#32849"
+msgid "Description"
+msgstr ""
+
+msgctxt "#32850"
+msgid "Channel"
+msgstr ""
+
+msgctxt "#32851"
+msgid "%s views"
+msgstr ""
+
+msgctxt "#32852"
+msgid "%sK"
+msgstr ""
+
+msgctxt "#32853"
+msgid "%sM"
+msgstr ""
+
+msgctxt "#32854"
+msgid "Watch later"
+msgstr ""
+
+msgctxt "#32855"
+msgid "Save to playlist"
+msgstr ""
+
+msgctxt "#32856"
+msgid "Super Thanks is sent from the YouTube app. Scan this code to open the video on your phone."
+msgstr ""
+
+msgctxt "#32857"
+msgid "Channel not known yet - try again in a moment"
+msgstr ""
+
+msgctxt "#32858"
+msgid "Key moments"
+msgstr ""
+
