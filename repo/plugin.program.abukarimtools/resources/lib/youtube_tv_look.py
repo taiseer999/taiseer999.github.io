@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 """
-youtube_tv_look.py - ABUKARIM TOOLS (5.2.4, 5.2.18, 5.2.22)
+youtube_tv_look.py - ABUKARIM TOOLS (5.2.4, 5.2.18, 5.2.22, 5.2.45)
 
 "YouTube: TV look" - the settings of abk_tvlook.py, the file AB Tools injects
 into plugin.video.youtube (resources/youtube_tv/abk_tvlook.py): TizenTube's
@@ -11,6 +11,8 @@ previews, and (5.2.18) its clock, screen dimming and DeArrow titles/thumbnails.
 (5.2.22) 'audio_ar': the audio-language hooks AB Tools appends to YouTube's
 mpd.py / sabr.py read it at every playback - on: Arabic audio, else English,
 else the original; off: YouTube's own Audio track setting.
+(5.2.45) 'tt_layout': TizenTube's own layout, side menu, search keyboard, channel
+page and in-window settings (abk_tvtt.py, injected beside abk_tvlook.py).
 Stored as one JSON file in AB Tools' addon_data, which the YouTube
 TV window reads each time it is laid out, so nothing inside YouTube's settings
 changes and a YouTube update loses nothing.
@@ -29,7 +31,7 @@ PATH = xbmcvfs.translatePath('special://profile/addon_data/plugin.program.abukar
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
             'sound': True, 'fullscreen': True, 'autoplay': True,
             'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0,
-            'audio_ar': True}
+            'audio_ar': True, 'tt_layout': True}
 # (colour, label id): '' = YouTube's own; None = type one
 PRESETS = (('', 32709), ('#0F0F0F', 32710), ('#000000', 32711), ('#181818', 32712),
            ('#0B1A2A', 32713), ('#1A0F24', 32714), ('#0E1F17', 32715), (None, 32716))
@@ -131,6 +133,7 @@ def run():
     while True:
         secs = T(32726)
         rows = [
+            ('tt_layout', '%s: %s' % (T(32859), _on(cfg['tt_layout']))),   # 5.2.45: abk_tvtt.py
             ('bg', '%s: %s' % (T(32703), _color_label(cfg['bg']))),
             ('rail', '%s: %s' % (T(32704), _color_label(cfg['rail']))),
             ('columns', '%s: %s' % (T(32705), cfg['columns'] or T(32720))),
@@ -180,7 +183,7 @@ def run():
             value = _choose(T(32739), DIMS, ['%d %s' % (d, T(32741)) if d else T(32740) for d in DIMS], cfg['dim'])
         elif key == 'dim_level':
             value = _choose(T(32742), DIM_LEVELS, ['%d%%' % d for d in DIM_LEVELS], cfg['dim_level'])
-        elif key in ('previews', 'sound', 'fullscreen', 'autoplay', 'clock_secs', 'audio_ar'):
+        elif key in ('previews', 'sound', 'fullscreen', 'autoplay', 'clock_secs', 'audio_ar', 'tt_layout'):
             value = not cfg[key]
         elif key == 'delay':
             value = _choose(T(32707), DELAYS, ['%d %s' % (d, secs) for d in DELAYS], cfg['delay'])

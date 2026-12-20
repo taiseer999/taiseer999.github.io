@@ -2329,16 +2329,6 @@ PATCHES = [
         'already_patched_check': '<!-- ABUKARIM: Lucent glass spotlight icon -->',
         'description': 'AF3 Lucent Look - glass Spotlight buttons (white icon)',
     },
-    # 5.2.45: AF3 3.8.6 loads shipped textures directly (no background="true")
-    {
-        'addon_id': 'skin.arctic.fuse.3',
-        'rel_path': os.path.join('1080i', 'Includes_Hubs.xml'),
-        'not_found_ok': True,
-        'old': '                        <bordersize>$PARAM[bordersize]</bordersize>\n                        <texture colordiffuse="main_bg_90">$PARAM[image]</texture>',
-        'new': '                        <bordersize>$PARAM[bordersize]</bordersize>\n                        <include content="ABK_Lucent_GlassCircleIcon" condition="Skin.HasSetting(abk.lucent)"><param name="image">$PARAM[image]</param></include>  <!-- ABUKARIM: Lucent glass spotlight icon -->\n                        <texture colordiffuse="main_bg_90">$PARAM[image]</texture>',
-        'already_patched_check': '<!-- ABUKARIM: Lucent glass spotlight icon -->',
-        'description': 'AF3 Lucent Look - glass Spotlight buttons (white icon, 3.8.6)',
-    },
     # 4.8.65: the name of the focused button under the AF3 player's buttons
     # (Includes_ABK_Lucent.xml ABK_OSD_ButtonLabel), like the Lucent Player.
     {
@@ -8131,6 +8121,20 @@ PATCHES += [
         'requires_addon': 'plugin.video.youtube',
         'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
         'description': 'YouTube TV - look: colours, tiles, previews (abk_tvlook.py)',
+    },
+    # 5.2.45: TizenTube's layout, side menu, search keyboard, channel page and settings in the
+    # window (abk_tvtt.py), loaded by abk_tvlook; its templates and icons are read from AB Tools'
+    # own resources/youtube_tv at run time, so only this file goes into YouTube.
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'tv', 'abk_tvtt.py'),
+        'old': '', 'new': '',
+        'inject_file': True,
+        'inject_source': os.path.join('resources', 'youtube_tv', 'abk_tvtt.py'),
+        'not_found_ok': True,
+        'requires_addon': 'plugin.video.youtube',
+        'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
+        'description': 'YouTube TV - TizenTube layout, menus, search, channel page (abk_tvtt.py)',
     },
     {
         'addon_id': 'plugin.video.youtube',

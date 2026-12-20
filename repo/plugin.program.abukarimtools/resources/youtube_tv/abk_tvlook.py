@@ -22,6 +22,7 @@ addon_data/plugin.program.abukarimtools/youtube_tv_look.json and read every time
             not; it steps aside while a preview plays
   dimming   after some minutes without a key the window darkens (TizenTube's screen dimming); the first key
             only brings it back
+  layout    (5.2.45) TizenTube's own layout, side menu, search, channel page and settings: abk_tvtt.py
   DeArrow   the community's titles (and, if wanted, its thumbnails) in place of clickbait ones, from DeArrow
             (dearrow.ajay.app), looked up in the background for the tiles on screen
 
@@ -40,7 +41,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '8'
+VERSION = '9'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 
 # v8 (AB Tools 5.2.29): ONE xbmc.Player and ONE xbmc.Monitor for the whole window, kept until the
@@ -66,7 +67,7 @@ def _monitor():
 
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
             'sound': True, 'fullscreen': True, 'autoplay': True,
-            'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0}
+            'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0, 'tt_layout': True}
 CLOCKS = (0, 1, 2, 3)  # off, Kodi's format, 24-hour, 12-hour
 DIMS = (0, 1, 2, 5, 10, 15, 30)  # minutes without a key before the window darkens (0: never)
 DIM_LEVELS = (50, 70, 80, 90)
@@ -130,6 +131,7 @@ def config():
                 cfg['dim'] = data.get('dim') if data.get('dim') in DIMS else 0
                 cfg['dim_level'] = data.get('dim_level') if data.get('dim_level') in DIM_LEVELS else 80
                 cfg['dearrow'] = data.get('dearrow') if data.get('dearrow') in DEARROWS else 0
+                cfg['tt_layout'] = bool(data.get('tt_layout', True))  # 5.2.45: abk_tvtt's TizenTube layout
         except (OSError, ValueError, TypeError) as exc:
             _log('settings unreadable (%s) - defaults' % exc, xbmc.LOGWARNING)
         _state['mtime'], _state['cfg'] = mtime, cfg
@@ -139,7 +141,7 @@ def config():
 def _look(cfg):
     """What the window's layout is made from: a change lays it out again."""
     return (cfg['bg'], cfg['rail'], cfg['columns'], cfg['zoom'], cfg['previews'], cfg['clock'], cfg['clock_secs'],
-            bool(cfg['dim']), cfg['dim_level'])
+            bool(cfg['dim']), cfg['dim_level'], cfg['tt_layout'])
 
 
 # ---- colours, tiles, the preview's place: the template ----------------------------------------------
@@ -167,7 +169,14 @@ def transform(template, cfg):
     zoom = cfg['zoom']
     template = re.sub(r'(<animation effect="zoom" start="100" end=")\d+(" center="@g:zoom_x@)',
                       r'\g<1>%d\g<2>' % zoom, template)
-    if cfg['previews']:
+    if cfg['previews'] and '<!-- abk-tt -->' in template:
+        # 5.2.45: the TizenTube layout (abk_tvtt) has its preview's video window in the focused tile already;
+        # only the window behind steps aside while a preview plays
+        _state['no_hero'] = False
+        template = _FIRST_VIDEO.sub(r'\g<1>\g<2> + String.IsEmpty(Window.Property(%s))\g<3>' % PROPERTY,
+                                    template, count=1)
+    elif cfg['previews']:
+        _state['no_hero'] = False
         fanart = _FANART.search(template)
         first = _FIRST_VIDEO.search(template)
         if fanart and first:
@@ -302,7 +311,7 @@ class Previews(object):
             self._timer.cancel()
             self._timer = None
         cfg = config()
-        if not cfg['previews'] or _state.get('no_hero'):
+        if not cfg['previews'] or _state.get('no_hero') or _state.get('no_window'):
             return
         self._token += 1
         self._timer = threading.Timer(cfg['delay'], self._fire, (self._token,))
@@ -793,6 +802,14 @@ def apply():
             parts.append(name)
         except Exception as exc:
             if name == 'previews':
-                _state['no_hero'] = True
+                _state['no_window'] = True
             _log('%s skipped: %s' % (name, exc), xbmc.LOGWARNING)
     _log('v%s applied: %s' % (VERSION, ', '.join(parts) or 'nothing'))
+    # 5.2.45: TizenTube's layout, menus, search, channel page and settings (abk_tvtt.py, injected beside this file)
+    try:
+        from . import abk_tvtt
+        abk_tvtt.apply()
+    except ImportError:
+        pass
+    except Exception as exc:
+        _log('TizenTube layout not applied: %s' % exc, xbmc.LOGWARNING)

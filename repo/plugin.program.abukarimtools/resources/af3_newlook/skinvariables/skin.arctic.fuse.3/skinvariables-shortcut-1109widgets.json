@@ -1,5 +1,12 @@
 [
     {
+        "label": "Arabic Top Shows1",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=136092&list_name=Arabic%20Top%20Shows1&plugin_category=Arabic%20Top%20Shows1",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftva.png/",
+        "target": "videos",
+        "guid": "guid-e31e34ca"
+    },
+    {
         "label": "Shahid  vip",
         "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=200631&list_name=Shahid%20%20vip&plugin_category=Shahid%20%20vip",
         "icon": "image://%2fstorage%2f.kodi%2faddons%2fscript.module.tmdbhelper.sync.mdblist%2f%2fresources%2ficons%2fmdblist%2fmdblist.png/",
@@ -33,5 +40,12 @@
         "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftva.png/",
         "target": "videos",
         "guid": "guid-716eb0a2"
+    },
+    {
+        "label": "Arabic series",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=150970&list_name=Arabic%20series&plugin_category=Arabic%20series",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftva.png/",
+        "target": "videos",
+        "guid": "guid-e190ac58"
     }
 ]

@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: LicenseRef-ABTools -->
+<!-- Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt -->
+<!-- AB Tools 5.2.45: TizenTube's settings, opened from the side menu of the YouTube TV window (abk_tvtt.py).
+     Laid out with YouTube's window placeholders (@media@, @font:<role>@, @abk@), so it uses the same fonts.
+       10   the sections (Appearance, Previews, Player, SponsorBlock, AB Tools)
+       20   the chosen section's settings: a switch for on / off, the value for the others -->
+<window type="dialog">
+    <defaultcontrol always="true">20</defaultcontrol>
+    <coordinates>
+        <left>0</left>
+        <top>0</top>
+    </coordinates>
+    <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="180"/></animation>
+    <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160"/></animation>
+    <controls>
+        <control type="image">
+            <width>1920</width>
+            <height>1080</height>
+            <texture colordiffuse="F20F0F0F">@media@/white.png</texture>
+        </control>
+        <control type="image">
+            <left>120</left>
+            <top>64</top>
+            <width>64</width>
+            <height>64</height>
+            <texture>@abk@/tt_logo.png</texture>
+        </control>
+        <control type="label">
+            <left>204</left>
+            <top>58</top>
+            <width>1200</width>
+            <height>76</height>
+            <aligny>center</aligny>
+            <font>@font:hero_title@</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <scroll>false</scroll>
+            <label>$INFO[Window.Property(title)]</label>
+        </control>
+        <control type="label">
+            <left>120</left>
+            <top>980</top>
+            <width>1680</width>
+            <height>44</height>
+            <aligny>center</aligny>
+            <font>@font:tile_meta@</font>
+            <textcolor>FF717171</textcolor>
+            <scroll>false</scroll>
+            <label>$INFO[Window.Property(hint)]</label>
+        </control>
+
+        <control type="list" id="10">
+            <left>104</left>
+            <top>180</top>
+            <width>480</width>
+            <height>780</height>
+            <orientation>vertical</orientation>
+            <onright>20</onright>
+            <onleft>noop</onleft>
+            <scrolltime>140</scrolltime>
+            <itemlayout width="480" height="84">
+                <control type="image">
+                    <left>32</left>
+                    <top>22</top>
+                    <width>40</width>
+                    <height>40</height>
+                    <texture colordiffuse="FF909090">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="label">
+                    <left>96</left>
+                    <width>360</width>
+                    <height>84</height>
+                    <aligny>center</aligny>
+                    <font>@font:rail@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </itemlayout>
+            <focusedlayout width="480" height="84">
+                <control type="image">
+                    <left>12</left>
+                    <top>6</top>
+                    <width>456</width>
+                    <height>72</height>
+                    <visible>Control.HasFocus(10)</visible>
+                    <texture border="30" colordiffuse="FFFFFFFF">@media@/rounded.png</texture>
+                </control>
+                <control type="image">
+                    <left>12</left>
+                    <top>6</top>
+                    <width>456</width>
+                    <height>72</height>
+                    <visible>!Control.HasFocus(10)</visible>
+                    <texture border="30" colordiffuse="FF272727">@media@/rounded.png</texture>
+                </control>
+                <control type="image">
+                    <left>32</left>
+                    <top>22</top>
+                    <width>40</width>
+                    <height>40</height>
+                    <visible>Control.HasFocus(10)</visible>
+                    <texture colordiffuse="FF0F0F0F">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="image">
+                    <left>32</left>
+                    <top>22</top>
+                    <width>40</width>
+                    <height>40</height>
+                    <visible>!Control.HasFocus(10)</visible>
+                    <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="label">
+                    <left>96</left>
+                    <width>360</width>
+                    <height>84</height>
+                    <aligny>center</aligny>
+                    <font>@font:rail@</font>
+                    <textcolor>FF0F0F0F</textcolor>
+                    <visible>Control.HasFocus(10)</visible>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+                <control type="label">
+                    <left>96</left>
+                    <width>360</width>
+                    <height>84</height>
+                    <aligny>center</aligny>
+                    <font>@font:rail@</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <visible>!Control.HasFocus(10)</visible>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </focusedlayout>
+        </control>
+
+        <control type="list" id="20">
+            <left>640</left>
+            <top>180</top>
+            <width>1180</width>
+            <height>780</height>
+            <orientation>vertical</orientation>
+            <onleft>10</onleft>
+            <onright>noop</onright>
+            <scrolltime tween="cubic" easing="out">160</scrolltime>
+            <itemlayout width="1180" height="96">
+                <control type="label">
+                    <left>32</left>
+                    <width>820</width>
+                    <height>96</height>
+                    <aligny>center</aligny>
+                    <font>@font:rail@</font>
+                    <textcolor>FFF1F1F1</textcolor>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+                <control type="label">
+                    <left>760</left>
+                    <width>388</width>
+                    <height>96</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <visible>String.IsEmpty(ListItem.Property(switch))</visible>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label2]</label>
+                </control>
+                <control type="image">
+                    <left>1060</left>
+                    <top>28</top>
+                    <width>80</width>
+                    <height>40</height>
+                    <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                    <texture border="20" colordiffuse="FF3EA6FF">@media@/rounded.png</texture>
+                </control>
+                <control type="image">
+                    <left>1060</left>
+                    <top>28</top>
+                    <width>80</width>
+                    <height>40</height>
+                    <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                    <texture border="20" colordiffuse="FF535353">@media@/rounded.png</texture>
+                </control>
+                <control type="image">
+                    <left>1104</left>
+                    <top>32</top>
+                    <width>32</width>
+                    <height>32</height>
+                    <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                    <texture colordiffuse="FFFFFFFF">@media@/circle.png</texture>
+                </control>
+                <control type="image">
+                    <left>1064</left>
+                    <top>32</top>
+                    <width>32</width>
+                    <height>32</height>
+                    <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                    <texture colordiffuse="FFDDDDDD">@media@/circle.png</texture>
+                </control>
+            </itemlayout>
+            <focusedlayout width="1180" height="96">
+                <control type="image">
+                    <left>8</left>
+                    <top>8</top>
+                    <width>1164</width>
+                    <height>80</height>
+                    <visible>Control.HasFocus(20)</visible>
+                    <texture border="30" colordiffuse="FFFFFFFF">@media@/rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>32</left>
+                    <width>820</width>
+                    <height>96</height>
+                    <aligny>center</aligny>
+                    <font>@font:rail@</font>
+                    <textcolor>FF0F0F0F</textcolor>
+                    <visible>Control.HasFocus(20)</visible>
+                    <scroll>true</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+                <control type="label">
+                    <left>32</left>
+                    <width>820</width>
+                    <height>96</height>
+                    <aligny>center</aligny>
+                    <font>@font:rail@</font>
+                    <textcolor>FFF1F1F1</textcolor>
+                    <visible>!Control.HasFocus(20)</visible>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+                <control type="label">
+                    <left>760</left>
+                    <width>388</width>
+                    <height>96</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FF3F3F3F</textcolor>
+                    <visible>String.IsEmpty(ListItem.Property(switch)) + Control.HasFocus(20)</visible>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label2]</label>
+                </control>
+                <control type="label">
+                    <left>760</left>
+                    <width>388</width>
+                    <height>96</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <visible>String.IsEmpty(ListItem.Property(switch)) + !Control.HasFocus(20)</visible>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label2]</label>
+                </control>
+                <control type="image">
+                    <left>1060</left>
+                    <top>28</top>
+                    <width>80</width>
+                    <height>40</height>
+                    <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                    <texture border="20" colordiffuse="FF065FD4">@media@/rounded.png</texture>
+                </control>
+                <control type="image">
+                    <left>1060</left>
+                    <top>28</top>
+                    <width>80</width>
+                    <height>40</height>
+                    <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                    <texture border="20" colordiffuse="FF909090">@media@/rounded.png</texture>
+                </control>
+                <control type="image">
+                    <left>1104</left>
+                    <top>32</top>
+                    <width>32</width>
+                    <height>32</height>
+                    <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
+                    <texture colordiffuse="FFFFFFFF">@media@/circle.png</texture>
+                </control>
+                <control type="image">
+                    <left>1064</left>
+                    <top>32</top>
+                    <width>32</width>
+                    <height>32</height>
+                    <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
+                    <texture colordiffuse="FFFFFFFF">@media@/circle.png</texture>
+                </control>
+            </focusedlayout>
+        </control>
+    </controls>
+</window>

@@ -1656,4 +1656,5 @@ STRINGS = {
     32856: ('Super Thanks is sent from the YouTube app. Scan this code to open the video on your phone.', 'يُرسَل الشكر المميّز من تطبيق يوتيوب. امسح هذا الرمز لفتح الفيديو على هاتفك.'),
     32857: ('Channel not known yet - try again in a moment', 'القناة غير معروفة بعد، أعد المحاولة بعد قليل'),
     32858: ('Key moments', 'اللحظات الرئيسية'),
+    32859: ('TizenTube layout (menus, search, channel page)', 'تخطيط TizenTube (القوائم والبحث وصفحة القناة)'),
 }

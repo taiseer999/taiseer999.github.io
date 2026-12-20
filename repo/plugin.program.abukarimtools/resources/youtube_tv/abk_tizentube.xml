@@ -1,0 +1,999 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- abk-tt -->
+<!-- SPDX-License-Identifier: LicenseRef-ABTools -->
+<!-- Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt -->
+<!-- AB Tools 5.2.45: the YouTube TV window laid out as TizenTube (YouTube's TV app) shows it. Used in place of
+     plugin.video.youtube's resources/tv/youtube-tv.xml by abk_tvtt.py while "TizenTube layout" is on, and only
+     while this file has every control id and property the YouTube version's own template has (abk_tvtt checks;
+     else YouTube's own is used). Same placeholders as YouTube's: @media@, @font:<role>@, @color:<role>:..@,
+     @g:<name>@ (abk_tvtt adds the TizenTube measures), @include:<name>@; @abk@ is AB Tools' media folder.
+
+       100        the side menu: the account on top, then Search, Home, Shorts, Subscriptions, You ... Settings last
+       200-202    three rows from the top of the page (no details panel, as in YouTube's app); the focused tile's
+                  video preview plays inside the tile
+       210 / 211  a channel's tabs and its Subscribe button, under its banner, picture and name
+       300-302    Search: YouTube's keyboard (letters / numbers, Arabic / English), its keys, and the suggestions -->
+<window>
+    <defaultcontrol always="true">200</defaultcontrol>
+    <coordinates>
+        <left>0</left>
+        <top>0</top>
+    </coordinates>
+    <controls>
+        <!-- playback going on behind the window is drawn here, under the background, or it stalls -->
+        <control type="videowindow">
+            <width>1920</width>
+            <height>1080</height>
+            <visible>Player.HasVideo</visible>
+        </control>
+        <control type="image">
+            <width>1920</width>
+            <height>1080</height>
+            <texture colordiffuse="@color:background:FF0F0F0F@">@media@/white.png</texture>
+        </control>
+
+        <!-- a channel: its banner across the top, its picture, name, subscribers, Subscribe and its tabs -->
+        <control type="group">
+            <visible>!String.IsEmpty(Window.Property(abk.channel))</visible>
+            <control type="image">
+                <width>1920</width>
+                <height>420</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>250</fadetime>
+                <texture background="true">$INFO[Window.Property(abk.ch.banner)]</texture>
+                <animation effect="fade" end="45" time="0" condition="true">Conditional</animation>
+            </control>
+            <control type="image">
+                <top>120</top>
+                <width>1920</width>
+                <height>300</height>
+                <texture colordiffuse="@color:background:FF0F0F0F@">@media@/fade_v.png</texture>
+            </control>
+            <control type="image">
+                <left>180</left>
+                <top>64</top>
+                <width>136</width>
+                <height>136</height>
+                <aspectratio>scale</aspectratio>
+                <texture background="true" diffuse="@media@/circle.png">$INFO[Window.Property(abk.ch.avatar)]</texture>
+            </control>
+            <control type="label">
+                <left>350</left>
+                <top>62</top>
+                <width>1300</width>
+                <height>70</height>
+                <aligny>center</aligny>
+                <font>@font:hero_title@</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <shadowcolor>80000000</shadowcolor>
+                <scroll>false</scroll>
+                <label>$INFO[Window.Property(abk.ch.name)]</label>
+            </control>
+            <control type="label">
+                <left>350</left>
+                <top>134</top>
+                <width>1300</width>
+                <height>40</height>
+                <aligny>center</aligny>
+                <font>@font:tile_meta@</font>
+                <textcolor>FFAAAAAA</textcolor>
+                <scroll>false</scroll>
+                <label>$INFO[Window.Property(abk.ch.line)]</label>
+            </control>
+            <control type="button" id="211">
+                <left>350</left>
+                <top>184</top>
+                <width>230</width>
+                <height>60</height>
+                <font>@font:tile_title@</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>$INFO[Window.Property(abk.ch.subtext)]</textcolor>
+                <focusedcolor>FF0F0F0F</focusedcolor>
+                <texturenofocus border="30" colordiffuse="$INFO[Window.Property(abk.ch.subcolor)]">@media@/rounded.png</texturenofocus>
+                <texturefocus border="30" colordiffuse="FFFFFFFF">@media@/rounded.png</texturefocus>
+                <label>$INFO[Window.Property(abk.ch.sublabel)]</label>
+                <onleft>100</onleft>
+                <onright>noop</onright>
+                <onup>noop</onup>
+                <ondown>210</ondown>
+            </control>
+            <control type="list" id="210">
+                <left>160</left>
+                <top>276</top>
+                <width>1760</width>
+                <height>76</height>
+                <orientation>horizontal</orientation>
+                <scrolltime tween="cubic" easing="out">200</scrolltime>
+                <onleft>100</onleft>
+                <onup>211</onup>
+                <ondown>200</ondown>
+                <itemlayout width="236" height="76">
+                    <control type="label">
+                        <left>20</left>
+                        <top>8</top>
+                        <width>196</width>
+                        <height>60</height>
+                        <font>@font:tile_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FFAAAAAA</textcolor>
+                        <visible>!String.IsEqual(ListItem.Property(selected),1)</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>20</left>
+                        <top>8</top>
+                        <width>196</width>
+                        <height>60</height>
+                        <font>@font:tile_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <visible>String.IsEqual(ListItem.Property(selected),1)</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>88</left>
+                        <top>66</top>
+                        <width>60</width>
+                        <height>4</height>
+                        <visible>String.IsEqual(ListItem.Property(selected),1)</visible>
+                        <texture colordiffuse="FFFFFFFF">@media@/white.png</texture>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="236" height="76">
+                    <control type="image">
+                        <left>14</left>
+                        <top>8</top>
+                        <width>208</width>
+                        <height>60</height>
+                        <visible>Control.HasFocus(210)</visible>
+                        <texture border="30" colordiffuse="FFFFFFFF">@media@/rounded.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>20</left>
+                        <top>8</top>
+                        <width>196</width>
+                        <height>60</height>
+                        <font>@font:tile_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FF0F0F0F</textcolor>
+                        <visible>Control.HasFocus(210)</visible>
+                        <scroll>true</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>20</left>
+                        <top>8</top>
+                        <width>196</width>
+                        <height>60</height>
+                        <font>@font:tile_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <visible>!Control.HasFocus(210)</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>88</left>
+                        <top>66</top>
+                        <width>60</width>
+                        <height>4</height>
+                        <visible>!Control.HasFocus(210) + String.IsEqual(ListItem.Property(selected),1)</visible>
+                        <texture colordiffuse="FFFFFFFF">@media@/white.png</texture>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+
+        <!-- a page opened from another (a playlist, search results, a topic): its name at the top -->
+        <control type="label">
+            <left>180</left>
+            <top>34</top>
+            <width>1500</width>
+            <height>56</height>
+            <aligny>center</aligny>
+            <font>@font:hero_title@</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <scroll>false</scroll>
+            <visible>!String.IsEmpty(Window.Property(abk.sub)) + String.IsEmpty(Window.Property(abk.channel)) + String.IsEmpty(Window.Property(abk.search))</visible>
+            <label>$INFO[Window.Property(screen.title)]</label>
+        </control>
+
+        <!-- Three rows from the top: the focused one first. Moving up or down shifts the rows' contents (YouTube's
+             window code); on a channel they sit under its header. -->
+        <control type="group">
+            <visible>String.IsEmpty(Window.Property(abk.search))</visible>
+            <animation effect="slide" end="0,@g:ch_shift@" time="0" condition="!String.IsEmpty(Window.Property(abk.channel))">Conditional</animation>
+            <control type="label">
+                <left>180</left>
+                <top>@g:row0_title@</top>
+                <width>1500</width>
+                <height>48</height>
+                <font>@font:row_title@</font>
+                <textcolor>@color:text:FFFFFFFF@</textcolor>
+                <scroll>false</scroll>
+                <label>$INFO[Window.Property(row0.title)]</label>
+            </control>
+            <control type="fixedlist" id="200">
+                <left>160</left>
+                <top>@g:row0_list@</top>
+                <width>1760</width>
+                <height>@g:slot_h@</height>
+                <orientation>horizontal</orientation>
+                <focusposition>0</focusposition>
+                <scrolltime tween="cubic" easing="out">220</scrolltime>
+                <onleft>100</onleft>
+                <onright>noop</onright>
+                <onup>200</onup>
+                <ondown>200</ondown>
+                <itemlayout width="@g:slot_w@" height="@g:slot_h@">
+                    @include:tile@
+                    @include:tile_text@
+                </itemlayout>
+                <focusedlayout width="@g:slot_w@" height="@g:slot_h@">
+                    <control type="group">
+                        <animation effect="zoom" start="100" end="105" center="@g:zoom_x@,@g:zoom_y@" time="160" tween="cubic"
+                                   easing="out" condition="Control.HasFocus(200)">Conditional</animation>
+                        @include:tile@
+                        <control type="image">
+                            <left>@g:frame_left@</left>
+                            <top>@g:frame_top@</top>
+                            <width>@g:frame_w@</width>
+                            <height>@g:frame_h@</height>
+                            <visible>Control.HasFocus(200) + !String.IsEqual(ListItem.Property(round),1)</visible>
+                            <texture border="20" colordiffuse="FFFFFFFF">@media@/focus.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>@g:rframe_left@</left>
+                            <top>@g:frame_top@</top>
+                            <width>@g:frame_h@</width>
+                            <height>@g:frame_h@</height>
+                            <visible>Control.HasFocus(200) + String.IsEqual(ListItem.Property(round),1)</visible>
+                            <texture colordiffuse="FFFFFFFF">@media@/focus_round.png</texture>
+                        </control>
+                    </control>
+                    <control type="label">
+                        <left>@g:pad@</left>
+                        <top>@g:title_focused@</top>
+                        <width>@g:w@</width>
+                        <height>36</height>
+                        <font>@font:tile_title@</font>
+                        <visible>Control.HasFocus(200) + !String.IsEqual(ListItem.Property(text_tile),1)</visible>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <scroll>true</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>@g:pad@</left>
+                        <top>@g:title_focused@</top>
+                        <width>@g:w@</width>
+                        <height>36</height>
+                        <font>@font:tile_title@</font>
+                        <visible>!Control.HasFocus(200) + !String.IsEqual(ListItem.Property(text_tile),1)</visible>
+                        <textcolor>FFF1F1F1</textcolor>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>@g:pad@</left>
+                        <top>@g:meta_focused@</top>
+                        <width>@g:w@</width>
+                        <height>32</height>
+                        <font>@font:tile_meta@</font>
+                        <visible>Control.HasFocus(200)</visible>
+                        <textcolor>@color:text_dim:FFAAAAAA@</textcolor>
+                        <scroll>true</scroll>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="label">
+                        <left>@g:pad@</left>
+                        <top>@g:meta_focused@</top>
+                        <width>@g:w@</width>
+                        <height>32</height>
+                        <font>@font:tile_meta@</font>
+                        <visible>!Control.HasFocus(200)</visible>
+                        <textcolor>@color:text_dim:FFAAAAAA@</textcolor>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+            <!-- the focused tile's preview plays in the tile itself, as in YouTube's app -->
+            <control type="videowindow">
+                <left>@g:pv_left@</left>
+                <top>@g:pv_top@</top>
+                <width>@g:w@</width>
+                <height>@g:h@</height>
+                <animation effect="zoom" start="100" end="105" center="@g:pv_cx@,@g:pv_cy@" time="160" tween="cubic"
+                           easing="out" condition="true">Conditional</animation>
+                <visible>Player.HasVideo + !String.IsEmpty(Window.Property(abk.preview)) + Control.HasFocus(200)</visible>
+            </control>
+            <control type="group">
+                <animation effect="fade" end="80" time="0" condition="true">Conditional</animation>
+                <control type="label">
+                    <left>180</left>
+                    <top>@g:row1_title@</top>
+                    <width>1500</width>
+                    <height>48</height>
+                    <font>@font:row_title@</font>
+                    <textcolor>@color:text:FFFFFFFF@</textcolor>
+                    <scroll>false</scroll>
+                    <label>$INFO[Window.Property(row1.title)]</label>
+                </control>
+                <control type="fixedlist" id="201">
+                    <left>160</left>
+                    <top>@g:row1_list@</top>
+                    <width>1760</width>
+                    <height>@g:slot_h@</height>
+                    <orientation>horizontal</orientation>
+                    <focusposition>0</focusposition>
+                    <onup>200</onup>
+                    <ondown>200</ondown>
+                    <onleft>200</onleft>
+                    <onright>200</onright>
+                    <itemlayout width="@g:slot_w@" height="@g:slot_h@">
+                        @include:tile@
+                        @include:tile_text@
+                    </itemlayout>
+                    <focusedlayout width="@g:slot_w@" height="@g:slot_h@">
+                        @include:tile@
+                        @include:tile_text@
+                    </focusedlayout>
+                </control>
+                <control type="label">
+                    <left>180</left>
+                    <top>@g:row2_title@</top>
+                    <width>1500</width>
+                    <height>48</height>
+                    <font>@font:row_title@</font>
+                    <textcolor>@color:text:FFFFFFFF@</textcolor>
+                    <scroll>false</scroll>
+                    <label>$INFO[Window.Property(row2.title)]</label>
+                </control>
+                <control type="fixedlist" id="202">
+                    <left>160</left>
+                    <top>@g:row2_list@</top>
+                    <width>1760</width>
+                    <height>@g:slot_h@</height>
+                    <orientation>horizontal</orientation>
+                    <focusposition>0</focusposition>
+                    <onup>200</onup>
+                    <ondown>200</ondown>
+                    <onleft>200</onleft>
+                    <onright>200</onright>
+                    <itemlayout width="@g:slot_w@" height="@g:slot_h@">
+                        @include:tile@
+                        @include:tile_text@
+                    </itemlayout>
+                    <focusedlayout width="@g:slot_w@" height="@g:slot_h@">
+                        @include:tile@
+                        @include:tile_text@
+                    </focusedlayout>
+                </control>
+            </control>
+        </control>
+
+        <!-- Search, as YouTube's app: the words typed, the keyboard and its keys on the left, suggestions on the
+             right (your past searches until you type) -->
+        <control type="group">
+            <visible>!String.IsEmpty(Window.Property(abk.search))</visible>
+            <control type="image">
+                <left>180</left>
+                <top>60</top>
+                <width>640</width>
+                <height>84</height>
+                <texture border="30" colordiffuse="FF272727">@media@/rounded.png</texture>
+            </control>
+            <control type="image">
+                <left>204</left>
+                <top>80</top>
+                <width>44</width>
+                <height>44</height>
+                <texture colordiffuse="FFAAAAAA">@media@/icon_search.png</texture>
+            </control>
+            <control type="label">
+                <left>264</left>
+                <top>60</top>
+                <width>530</width>
+                <height>84</height>
+                <aligny>center</aligny>
+                <font>@font:row_title@</font>
+                <textcolor>FF717171</textcolor>
+                <scroll>false</scroll>
+                <visible>String.IsEmpty(Window.Property(abk.q))</visible>
+                <label>$INFO[Window.Property(abk.q.hint)]</label>
+            </control>
+            <control type="label">
+                <left>264</left>
+                <top>60</top>
+                <width>530</width>
+                <height>84</height>
+                <aligny>center</aligny>
+                <font>@font:row_title@</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <scroll>false</scroll>
+                <visible>!String.IsEmpty(Window.Property(abk.q))</visible>
+                <label>$INFO[Window.Property(abk.q)]</label>
+            </control>
+            <control type="panel" id="300">
+                <left>180</left>
+                <top>172</top>
+                <width>642</width>
+                <height>516</height>
+                <orientation>vertical</orientation>
+                <scrolltime>120</scrolltime>
+                <onleft>100</onleft>
+                <onright>301</onright>
+                <onup>noop</onup>
+                <ondown>302</ondown>
+                <itemlayout width="107" height="86">
+                    <control type="label">
+                        <left>4</left>
+                        <top>4</top>
+                        <width>99</width>
+                        <height>78</height>
+                        <font>@font:row_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FFF1F1F1</textcolor>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="107" height="86">
+                    <control type="image">
+                        <left>4</left>
+                        <top>4</top>
+                        <width>99</width>
+                        <height>78</height>
+                        <visible>Control.HasFocus(300)</visible>
+                        <texture border="20" colordiffuse="FFFFFFFF">@media@/rounded.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>4</left>
+                        <top>4</top>
+                        <width>99</width>
+                        <height>78</height>
+                        <font>@font:row_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FF0F0F0F</textcolor>
+                        <visible>Control.HasFocus(300)</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>4</left>
+                        <top>4</top>
+                        <width>99</width>
+                        <height>78</height>
+                        <font>@font:row_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FFF1F1F1</textcolor>
+                        <visible>!Control.HasFocus(300)</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+            <control type="list" id="302">
+                <left>180</left>
+                <top>704</top>
+                <width>644</width>
+                <height>86</height>
+                <orientation>horizontal</orientation>
+                <onleft>100</onleft>
+                <onright>301</onright>
+                <onup>300</onup>
+                <ondown>noop</ondown>
+                <itemlayout width="128" height="86">
+                    <control type="image">
+                        <left>6</left>
+                        <top>6</top>
+                        <width>116</width>
+                        <height>74</height>
+                        <texture border="20" colordiffuse="FF272727">@media@/rounded.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>44</left>
+                        <top>23</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <visible>!String.IsEmpty(ListItem.Art(icon))</visible>
+                        <texture colordiffuse="FFF1F1F1">$INFO[ListItem.Art(icon)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>6</left>
+                        <top>6</top>
+                        <width>116</width>
+                        <height>74</height>
+                        <font>@font:tile_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FFF1F1F1</textcolor>
+                        <visible>String.IsEmpty(ListItem.Art(icon))</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="128" height="86">
+                    <control type="image">
+                        <left>6</left>
+                        <top>6</top>
+                        <width>116</width>
+                        <height>74</height>
+                        <texture border="20" colordiffuse="FF272727">@media@/rounded.png</texture>
+                        <visible>!Control.HasFocus(302)</visible>
+                    </control>
+                    <control type="image">
+                        <left>6</left>
+                        <top>6</top>
+                        <width>116</width>
+                        <height>74</height>
+                        <texture border="20" colordiffuse="FFFFFFFF">@media@/rounded.png</texture>
+                        <visible>Control.HasFocus(302)</visible>
+                    </control>
+                    <control type="image">
+                        <left>44</left>
+                        <top>23</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <visible>!String.IsEmpty(ListItem.Art(icon)) + !Control.HasFocus(302)</visible>
+                        <texture colordiffuse="FFF1F1F1">$INFO[ListItem.Art(icon)]</texture>
+                    </control>
+                    <control type="image">
+                        <left>44</left>
+                        <top>23</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <visible>!String.IsEmpty(ListItem.Art(icon)) + Control.HasFocus(302)</visible>
+                        <texture colordiffuse="FF0F0F0F">$INFO[ListItem.Art(icon)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>6</left>
+                        <top>6</top>
+                        <width>116</width>
+                        <height>74</height>
+                        <font>@font:tile_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FFF1F1F1</textcolor>
+                        <visible>String.IsEmpty(ListItem.Art(icon)) + !Control.HasFocus(302)</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>6</left>
+                        <top>6</top>
+                        <width>116</width>
+                        <height>74</height>
+                        <font>@font:tile_title@</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>FF0F0F0F</textcolor>
+                        <visible>String.IsEmpty(ListItem.Art(icon)) + Control.HasFocus(302)</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+            <control type="list" id="301">
+                <left>880</left>
+                <top>60</top>
+                <width>960</width>
+                <height>980</height>
+                <orientation>vertical</orientation>
+                <scrolltime tween="cubic" easing="out">160</scrolltime>
+                <onleft>300</onleft>
+                <onright>noop</onright>
+                <itemlayout width="960" height="82">
+                    <control type="image">
+                        <left>28</left>
+                        <top>21</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture colordiffuse="FFAAAAAA">$INFO[ListItem.Art(icon)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>92</left>
+                        <width>840</width>
+                        <height>82</height>
+                        <aligny>center</aligny>
+                        <font>@font:rail@</font>
+                        <textcolor>FFF1F1F1</textcolor>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="960" height="82">
+                    <control type="image">
+                        <left>8</left>
+                        <top>5</top>
+                        <width>944</width>
+                        <height>72</height>
+                        <visible>Control.HasFocus(301)</visible>
+                        <texture border="30" colordiffuse="FFFFFFFF">@media@/rounded.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>28</left>
+                        <top>21</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <visible>!Control.HasFocus(301)</visible>
+                        <texture colordiffuse="FFAAAAAA">$INFO[ListItem.Art(icon)]</texture>
+                    </control>
+                    <control type="image">
+                        <left>28</left>
+                        <top>21</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <visible>Control.HasFocus(301)</visible>
+                        <texture colordiffuse="FF0F0F0F">$INFO[ListItem.Art(icon)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>92</left>
+                        <width>840</width>
+                        <height>82</height>
+                        <aligny>center</aligny>
+                        <font>@font:rail@</font>
+                        <textcolor>FF0F0F0F</textcolor>
+                        <visible>Control.HasFocus(301)</visible>
+                        <scroll>true</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>92</left>
+                        <width>840</width>
+                        <height>82</height>
+                        <aligny>center</aligny>
+                        <font>@font:rail@</font>
+                        <textcolor>FFF1F1F1</textcolor>
+                        <visible>!Control.HasFocus(301)</visible>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+
+        <!-- The side menu: icons; open, it widens with names over a darkened page -->
+        <control type="image">
+            <width>1920</width>
+            <height>1080</height>
+            <visible>Control.HasFocus(100)</visible>
+            <animation effect="fade" time="160">VisibleChange</animation>
+            <texture colordiffuse="B3000000">@media@/white.png</texture>
+        </control>
+        <!-- What an empty page says: above the dimming, and moved clear of the open rail. -->
+        <control type="label">
+            <left>180</left>
+            <top>520</top>
+            <width>1400</width>
+            <height>200</height>
+            <font>@font:hero_plot@</font>
+            <textcolor>@color:text_dim:FFAAAAAA@</textcolor>
+            <wrapmultiline>true</wrapmultiline>
+            <animation effect="slide" end="310,0" time="160" tween="cubic" easing="out"
+                       condition="Control.HasFocus(100)">Conditional</animation>
+            <visible>String.IsEmpty(Window.Property(abk.search))</visible>
+            <scroll>false</scroll>
+            <label>$INFO[Window.Property(message)]</label>
+        </control>
+        <control type="image">
+            <width>130</width>
+            <height>1080</height>
+            <visible>!Control.HasFocus(100)</visible>
+            <texture colordiffuse="@color:surface:FF0F0F0F@">@media@/white.png</texture>
+        </control>
+        <control type="image">
+            <width>440</width>
+            <height>1080</height>
+            <visible>Control.HasFocus(100)</visible>
+            <animation effect="slide" start="-310,0" end="0,0" time="160" tween="cubic" easing="out">Visible</animation>
+            <texture colordiffuse="@color:surface:FF0F0F0F@">@media@/white.png</texture>
+        </control>
+        <control type="list" id="100">
+            <left>0</left>
+            <top>40</top>
+            <width>440</width>
+            <height>1020</height>
+            <orientation>vertical</orientation>
+            <onright>200</onright>
+            <onleft>100</onleft>
+            <scrolltime>160</scrolltime>
+            <itemlayout width="440" height="84">
+                @include:rail_wave@
+                <control type="image">
+                    <left>45</left>
+                    <top>22</top>
+                    <width>40</width>
+                    <height>40</height>
+                    <visible>!String.IsEqual(ListItem.Property(round),1) + !String.IsEqual(ListItem.Property(current),1)</visible>
+                    <texture colordiffuse="FF909090">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="image">
+                    <left>45</left>
+                    <top>22</top>
+                    <width>40</width>
+                    <height>40</height>
+                    <visible>!String.IsEqual(ListItem.Property(round),1) + String.IsEqual(ListItem.Property(current),1)</visible>
+                    <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="image">
+                    <left>41</left>
+                    <top>18</top>
+                    <width>48</width>
+                    <height>48</height>
+                    <aspectratio>scale</aspectratio>
+                    <visible>String.IsEqual(ListItem.Property(round),1)</visible>
+                    <texture background="true" diffuse="@media@/circle.png">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="label">
+                    <left>116</left>
+                    <width>300</width>
+                    <height>84</height>
+                    <font>@font:rail@</font>
+                    <aligny>center</aligny>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <visible>Control.HasFocus(100)</visible>
+                    <scroll>false</scroll>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </itemlayout>
+            <focusedlayout width="440" height="84">
+                <control type="image">
+                    <left>16</left>
+                    <top>6</top>
+                    <width>404</width>
+                    <height>72</height>
+                    <visible>Control.HasFocus(100)</visible>
+                    <texture border="30" colordiffuse="FFFFFFFF">@media@/rounded.png</texture>
+                </control>
+                @include:rail_wave@
+                <control type="image">
+                    <left>45</left>
+                    <top>22</top>
+                    <width>40</width>
+                    <height>40</height>
+                    <visible>!String.IsEqual(ListItem.Property(round),1) + Control.HasFocus(100)</visible>
+                    <texture colordiffuse="FF0F0F0F">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="image">
+                    <left>45</left>
+                    <top>22</top>
+                    <width>40</width>
+                    <height>40</height>
+                    <visible>!String.IsEqual(ListItem.Property(round),1) + !Control.HasFocus(100)</visible>
+                    <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="image">
+                    <left>41</left>
+                    <top>18</top>
+                    <width>48</width>
+                    <height>48</height>
+                    <aspectratio>scale</aspectratio>
+                    <visible>String.IsEqual(ListItem.Property(round),1)</visible>
+                    <texture background="true" diffuse="@media@/circle.png">$INFO[ListItem.Art(icon)]</texture>
+                </control>
+                <control type="label">
+                    <left>116</left>
+                    <width>290</width>
+                    <height>84</height>
+                    <font>@font:rail@</font>
+                    <aligny>center</aligny>
+                    <textcolor>FF0F0F0F</textcolor>
+                    <scroll>true</scroll>
+                    <visible>Control.HasFocus(100)</visible>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </focusedlayout>
+        </control>
+
+        <control type="group">
+            <visible>!String.IsEmpty(Window.Property(busy))</visible>
+            <animation effect="fade" start="0" end="100" time="200" delay="250">Visible</animation>
+            <control type="image">
+                <left>1640</left>
+                <top>26</top>
+                <width>240</width>
+                <height>52</height>
+                <texture border="16" colordiffuse="E6212121">@media@/rounded.png</texture>
+            </control>
+            <control type="label">
+                <left>1640</left>
+                <top>26</top>
+                <width>240</width>
+                <height>52</height>
+                <font>@font:tile_meta@</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>@color:text:FFFFFFFF@</textcolor>
+                <scroll>false</scroll>
+                <label>$INFO[Window.Property(busy)]</label>
+            </control>
+        </control>
+    </controls>
+
+    <!-- Snippets, pasted in by tv/skin.py where @include:<name>@ appears. -->
+    <include name="tile">
+        <control type="image">
+            <left>@g:pad@</left>
+            <top>@g:top@</top>
+            <width>@g:w@</width>
+            <height>@g:h@</height>
+            <visible>!String.IsEqual(ListItem.Property(round),1)</visible>
+            <texture colordiffuse="@color:surface:FF272727@" diffuse="@media@/tile_mask.png">@media@/white.png</texture>
+        </control>
+        <control type="image">
+            <left>@g:pad@</left>
+            <top>@g:top@</top>
+            <width>@g:w@</width>
+            <height>@g:h@</height>
+            <aspectratio>scale</aspectratio>
+            <visible>!String.IsEqual(ListItem.Property(round),1)</visible>
+            <texture background="true" diffuse="@media@/tile_mask.png">$INFO[ListItem.Art(thumb)]</texture>
+        </control>
+        <control type="image">
+            <left>@g:icon_left@</left>
+            <top>@g:icon_top@</top>
+            <width>@g:icon@</width>
+            <height>@g:icon@</height>
+            <visible>String.IsEqual(ListItem.Property(icon_tile),1)</visible>
+            <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(icon)]</texture>
+        </control>
+        <control type="label">
+            <left>@g:text_left@</left>
+            <top>@g:top@</top>
+            <width>@g:text_w@</width>
+            <height>@g:h@</height>
+            <visible>String.IsEqual(ListItem.Property(text_tile),1)</visible>
+            <font>@font:row_title@</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <wrapmultiline>true</wrapmultiline>
+            <textcolor>@color:text:FFFFFFFF@</textcolor>
+            <scroll>false</scroll>
+            <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="group">
+            <visible>String.IsEqual(ListItem.Property(comment_tile),1)</visible>
+            <control type="image">
+                <left>@g:cpic_left@</left>
+                <top>@g:cpic_top@</top>
+                <width>56</width>
+                <height>56</height>
+                <aspectratio>scale</aspectratio>
+                <texture background="true" diffuse="@media@/circle.png">$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <control type="textbox">
+                <left>@g:ctext_left@</left>
+                <top>@g:ctext_top@</top>
+                <width>@g:ctext_w@</width>
+                <height>@g:ctext_h@</height>
+                <font>@font:tile_meta@</font>
+                <textcolor>FFF1F1F1</textcolor>
+                <label>$INFO[ListItem.Property(text)]</label>
+            </control>
+            <control type="image">
+                <left>@g:ctext_left@</left>
+                <top>@g:cfade_top@</top>
+                <width>@g:ctext_w@</width>
+                <height>72</height>
+                <texture colordiffuse="@color:surface:FF272727@">@media@/fade_v.png</texture>
+            </control>
+        </control>
+        <control type="image">
+            <left>@g:round_left@</left>
+            <top>@g:top@</top>
+            <width>@g:h@</width>
+            <height>@g:h@</height>
+            <aspectratio>scale</aspectratio>
+            <visible>String.IsEqual(ListItem.Property(round),1)</visible>
+            <texture background="true" diffuse="@media@/circle.png">$INFO[ListItem.Art(thumb)]</texture>
+        </control>
+        <control type="progress">
+            <left>@g:pad@</left>
+            <top>@g:prog_top@</top>
+            <width>@g:w@</width>
+            <height>6</height>
+            <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
+            <info>ListItem.Property(progress)</info>
+            <texturebg colordiffuse="80717171">@media@/white.png</texturebg>
+            <midtexture colordiffuse="@color:accent:FFFF0033@">@media@/white.png</midtexture>
+        </control>
+        <control type="group">
+            <left>@g:badge_left@</left>
+            <top>@g:badge_top@</top>
+            <visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+            <control type="image">
+                <width>120</width>
+                <height>36</height>
+                <texture border="10" colordiffuse="$INFO[ListItem.Property(badge_color)]">@media@/rounded.png</texture>
+            </control>
+            <control type="label">
+                <width>120</width>
+                <height>36</height>
+                <font>@font:badge@</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>@color:text:FFFFFFFF@</textcolor>
+                <scroll>false</scroll>
+                <label>$INFO[ListItem.Property(badge)]</label>
+            </control>
+        </control>
+    </include>
+    <!-- Under a tile: its title, then the channel, views and age - on every row, as in YouTube's app. -->
+    <include name="tile_text">
+        <control type="label">
+            <left>@g:pad@</left>
+            <top>@g:title@</top>
+            <width>@g:w@</width>
+            <height>36</height>
+            <font>@font:tile_title@</font>
+            <visible>!String.IsEqual(ListItem.Property(text_tile),1)</visible>
+            <textcolor>FFF1F1F1</textcolor>
+            <scroll>false</scroll>
+            <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+            <left>@g:pad@</left>
+            <top>@g:meta@</top>
+            <width>@g:w@</width>
+            <height>32</height>
+            <font>@font:tile_meta@</font>
+            <textcolor>@color:text_dim:FFAAAAAA@</textcolor>
+            <scroll>false</scroll>
+            <label>$INFO[ListItem.Label2]</label>
+        </control>
+    </include>
+    <include name="rail_wave">
+        <!-- Now playing: four bars that rise and fall, in place of a picture -->
+        <control type="group">
+            <left>41</left>
+            <visible>String.IsEqual(ListItem.Property(wave),1)</visible>
+            <control type="image">
+                <left>1</left>
+                <top>22</top>
+                <width>7</width>
+                <height>40</height>
+                <animation effect="zoom" start="100,20" end="100,100" center="auto" time="520" delay="0" tween="sine"
+                           easing="inout" pulse="true" condition="true">Conditional</animation>
+                <texture colordiffuse="@color:accent:FFFF0033@">@media@/white.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>22</top>
+                <width>7</width>
+                <height>40</height>
+                <animation effect="zoom" start="100,20" end="100,100" center="auto" time="700" delay="120" tween="sine"
+                           easing="inout" pulse="true" condition="true">Conditional</animation>
+                <texture colordiffuse="@color:accent:FFFF0033@">@media@/white.png</texture>
+            </control>
+            <control type="image">
+                <left>27</left>
+                <top>22</top>
+                <width>7</width>
+                <height>40</height>
+                <animation effect="zoom" start="100,20" end="100,100" center="auto" time="580" delay="240" tween="sine"
+                           easing="inout" pulse="true" condition="true">Conditional</animation>
+                <texture colordiffuse="@color:accent:FFFF0033@">@media@/white.png</texture>
+            </control>
+            <control type="image">
+                <left>40</left>
+                <top>22</top>
+                <width>7</width>
+                <height>40</height>
+                <animation effect="zoom" start="100,20" end="100,100" center="auto" time="640" delay="60" tween="sine"
+                           easing="inout" pulse="true" condition="true">Conditional</animation>
+                <texture colordiffuse="@color:accent:FFFF0033@">@media@/white.png</texture>
+            </control>
+        </control>
+    </include>
+</window>

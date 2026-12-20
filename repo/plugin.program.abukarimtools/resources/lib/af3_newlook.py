@@ -353,11 +353,6 @@ def _refresh(icon_rels):
         if not skin_rebuild.busy() or monitor.waitForAbort(1):
             break
     safe_reload_skin(reopen=False)
-    try:                                    # 5.2.46: reloaded here - the build owes no second reload
-        if os.path.exists(skin_rebuild.RELOAD_OWED):
-            os.remove(skin_rebuild.RELOAD_OWED)
-    except Exception:
-        pass
     return True
 
 
@@ -425,26 +420,15 @@ def _apply_skin_settings(auto=False):
     if xbmc.getSkinDir() != AF3_ID:
         _log('AF3 is not the active skin - hub settings skipped', xbmc.LOGWARNING)
         return None
-    global _CHANGED
     prev = []
-    changed = 0
     for sid, typ, val in items:
         if typ == 'bool':
-            cur = bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % sid))
-            same = cur == bool(val)
+            prev.append([sid, typ, bool(xbmc.getCondVisibility('Skin.HasSetting(%s)' % sid))])
         else:
-            cur = xbmc.getInfoLabel('Skin.String(%s)' % sid)
-            same = cur == (val or '')
-        prev.append([sid, typ, cur])
-        if not same:                        # 5.2.46: only what differs
-            _set_skin(sid, typ, val)
-            changed += 1
-    _CHANGED = changed
-    _log('hub settings: %d checked, %d changed' % (len(items), changed))
+            prev.append([sid, typ, xbmc.getInfoLabel('Skin.String(%s)' % sid)])
+        _set_skin(sid, typ, val)
+    _log('hub settings: %d set' % len(items))
     return prev
-
-
-_CHANGED = 0
 
 
 def _restore_skin_settings(prev):
@@ -662,14 +646,7 @@ def apply(silent=False, auto=False):
         dlg.notification(title, T(32502) % (len(plan['icons']), len(plan['tmdbh']),
                                              len(plan['menus'])),
                          xbmcgui.NOTIFICATION_INFO, 4000)
-    if auto and not counts['menus'] and not counts['tmdbh'] and not _CHANGED:
-        # 5.2.46: after an AF3 update with menus and hub settings already as
-        # New Look has them, only the icons came back - no menu rebuild and no
-        # extra skin reload (each one made AF3 start another build at load:
-        # a storm of overlapping builds and reloads, kodi.log 2026-12-20).
-        _bust_texture_cache([rel for _s, _d, rel in plan['icons']])
-        _log('auto re-apply: menus and hub settings unchanged - no rebuild')
-    elif not _refresh([rel for _s, _d, rel in plan['icons']]):
+    if not _refresh([rel for _s, _d, rel in plan['icons']]):
         dlg.notification(title, T(32505), xbmcgui.NOTIFICATION_INFO, 4000)
     if colors:                                    # 5.2.39: last - Kodi reloads the skin itself
         try:

@@ -1,23 +1,31 @@
-v5.2.47  (2026-12-20)
-- New Look: AF3 menus updated from the reference box. Korean hub drops
-  "Top Kdramas" (14 lists); Arabic Section drops "Arabic Top Shows1" and
-  "Arabic series" (5 lists) - the lists that no longer load.
-
-v5.2.46  (2026-12-20)
-- After an AF3 update, New Look's automatic re-apply no longer starts a menu
-  rebuild and a skin reload when the menus and hub settings are already as
-  New Look has them (only the icons are put back). Each extra reload made
-  AF3 start another skinvariables build at load - a storm of overlapping
-  builds (90-175 s each) and ~15 reloads in 8 minutes (kodi.log 2026-12-20).
-- New Look only writes hub settings whose value differs.
-- New Look's own reload clears the owed reload, so the build is not
-  followed by a second one.
-
-v5.2.45  (2026-12-19)
-- Arctic Fuse 3 3.8.6 (Piers 55.12.69 / Omega 55.12.50) loads the skin's
-  own textures directly (no background="true"). The Glass Look's white
-  Spotlight button icon lost its anchor; a 3.8.6 twin is added (the old one
-  stays for earlier AF3). Every other patch applies to 3.8.6 as before.
+v5.2.45  (2026-12-20)
+- YouTube TV window: TizenTube layout - the window laid out and run as
+  TizenTube / YouTube's TV app (new abk_tvtt.py, injected beside
+  abk_tvlook.py; its templates and icons stay in AB Tools'
+  resources/youtube_tv). On by default; switch: AB Tools > YouTube TV look >
+  "TizenTube layout", or TizenTube > Appearance in the window.
+  * Home and every page: no details panel - three rows from the top of the
+    page, each tile with its title and channel - views - age under it on
+    every row, a red progress bar; the video preview plays inside the
+    focused tile.
+  * Side menu in YouTube's order: account, Search, Home, Shorts,
+    Subscriptions, You, History ... TizenTube, Settings; grey icons, the page
+    shown in white, the open menu's entry a white pill.
+  * Channel page: banner, picture, name, subscribers, a Subscribe /
+    Subscribed button (YouTube's own route) and the channel's tabs as
+    YouTube's tab strip (switching tabs in place); Up from the first row
+    goes to the tabs.
+  * Search: YouTube's on-screen keyboard (Arabic letters laid right to
+    left, English, numbers), Space / Delete / Clear, past searches until you
+    type, then YouTube's suggestions as you type (past searches when they
+    can't be had); Clear search history at the end.
+  * TizenTube's settings in the window (side menu > TizenTube): Appearance,
+    Previews, Player, SponsorBlock (per category: Off / Ask / Skip), and
+    links to AB Tools' page and YouTube's own settings. The window is laid
+    out again when a look setting changed.
+  * Safe with YouTube updates: used only while AB Tools' template has every
+    control and property the installed YouTube's own template has;
+    otherwise YouTube's own layout opens and the log says what is missing.
 
 v5.2.44  (2026-12-19)
 - YouTube player bar: the capsules and round buttons are a darker
