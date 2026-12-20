@@ -1,3 +1,13 @@
+v5.2.46  (2026-12-20)
+- After an AF3 update, New Look's automatic re-apply no longer starts a menu
+  rebuild and a skin reload when the menus and hub settings are already as
+  New Look has them (only the icons are put back). Each extra reload made
+  AF3 start another skinvariables build at load - a storm of overlapping
+  builds (90-175 s each) and ~15 reloads in 8 minutes (kodi.log 2026-12-20).
+- New Look only writes hub settings whose value differs.
+- New Look's own reload clears the owed reload, so the build is not
+  followed by a second one.
+
 v5.2.45  (2026-12-19)
 - Arctic Fuse 3 3.8.6 (Piers 55.12.69 / Omega 55.12.50) loads the skin's
   own textures directly (no background="true"). The Glass Look's white
