@@ -318,30 +318,25 @@
                             <texture colordiffuse="FFFFFFFF">@media@/focus_round.png</texture>
                         </control>
                     </control>
-                    <control type="label">
+                    <control type="textbox">
                         <left>@g:pad@</left>
                         <top>@g:title_focused@</top>
                         <width>@g:w@</width>
                         <height>70</height>
-                        <aligny>top</aligny>
-                        <wrapmultiline>true</wrapmultiline>
                         <font>@font:tile_title@</font>
-                        <visible>Control.HasFocus(200) + !String.IsEqual(ListItem.Property(text_tile),1)</visible>
                         <textcolor>FFFFFFFF</textcolor>
-                        <scroll>true</scroll>
+                        <visible>!String.IsEqual(ListItem.Property(text_tile),1) + !String.IsEqual(ListItem.Property(rtl),1)</visible>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
-                    <control type="label">
+                    <control type="textbox">
                         <left>@g:pad@</left>
                         <top>@g:title_focused@</top>
                         <width>@g:w@</width>
                         <height>70</height>
-                        <aligny>top</aligny>
-                        <wrapmultiline>true</wrapmultiline>
                         <font>@font:tile_title@</font>
-                        <visible>!Control.HasFocus(200) + !String.IsEqual(ListItem.Property(text_tile),1)</visible>
-                        <textcolor>FFF1F1F1</textcolor>
-                        <scroll>false</scroll>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <align>right</align>
+                        <visible>!String.IsEqual(ListItem.Property(text_tile),1) + String.IsEqual(ListItem.Property(rtl),1)</visible>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                 <control type="label">
@@ -1019,17 +1014,25 @@
     </include>
     <!-- Under a tile: its title, then the channel, views and age - on every row, as in YouTube's app. -->
     <include name="tile_text">
-        <control type="label">
+        <control type="textbox">
             <left>@g:pad@</left>
             <top>@g:title@</top>
             <width>@g:w@</width>
             <height>70</height>
-            <aligny>top</aligny>
-            <wrapmultiline>true</wrapmultiline>
             <font>@font:tile_title@</font>
-            <visible>!String.IsEqual(ListItem.Property(text_tile),1)</visible>
             <textcolor>FFF1F1F1</textcolor>
-            <scroll>false</scroll>
+            <visible>!String.IsEqual(ListItem.Property(text_tile),1) + !String.IsEqual(ListItem.Property(rtl),1)</visible>
+            <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="textbox">
+            <left>@g:pad@</left>
+            <top>@g:title@</top>
+            <width>@g:w@</width>
+            <height>70</height>
+            <font>@font:tile_title@</font>
+            <textcolor>FFF1F1F1</textcolor>
+            <align>right</align>
+            <visible>!String.IsEqual(ListItem.Property(text_tile),1) + String.IsEqual(ListItem.Property(rtl),1)</visible>
             <label>$INFO[ListItem.Label]</label>
         </control>
                 <control type="label">

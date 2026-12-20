@@ -1,3 +1,17 @@
+v5.2.51  (2026-12-20)
+- YouTube TV window, TizenTube layout (field report, 5.2.50 on the AM9):
+  * The title under a tile showed one line cut with "..." over an empty
+    line: a label inside a Kodi list never wraps. The title is a text box
+    now - two lines, right-aligned on an Arabic tile.
+  * The views - age line was empty: YouTube sends its tiles in Arabic
+    ("43 ألف مشاهدة", "قبل 16 ساعة") and its parser knew those words in
+    English, German, French and Spanish only. abk_tvfix (v5) adds Arabic
+    to them at run time - views, age, "يشاهدون الآن" (live) and subscribers,
+    with ألف / مليون / مليار - so the line shows, in YouTube's own layout
+    too.
+  * Counts written as YouTube's Arabic app does: "43 ألف مشاهدة", not
+    "43K مشاهدة".
+
 v5.2.50  (2026-12-20)
 - Built on 5.2.47 (New Look / AF3 changes kept). Brings in the YouTube TV
   window's TizenTube layout, made beside 5.2.44 (there as 5.2.45-5.2.46):

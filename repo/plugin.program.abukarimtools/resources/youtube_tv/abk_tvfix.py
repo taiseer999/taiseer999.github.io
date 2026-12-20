@@ -16,7 +16,10 @@ what a part relies on, that part is skipped and logged, and the window still ope
             direction marks, so Arabic and Latin parts keep their own order
   layout    titles on two lines (Kodi cuts a right-to-left line at its start) and aligned right when
             they read right to left; the plot too
-  counts    "views" / "watching" / "likes" in Arabic when Kodi is in Arabic
+  counts    "views" / "watching" / "likes" in Arabic when Kodi is in Arabic ("43 ألف مشاهدة", not "43K مشاهدة")
+  parser    (5.2.51) YouTube's tiles in Arabic ("43 ألف مشاهدة", "قبل 16 ساعة", "2.4 مليون مشترك") read as views,
+            age and subscribers: YouTube's parser knew those words in English, German, French and Spanish only, so
+            an Arabic tile lost its views and age
 
 A YouTube version that has these fixes itself (tv/skin.py defines OWN_PREFIX) is left alone."""
 import copy
@@ -30,7 +33,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '4'
+VERSION = '5'
 OWN_PREFIX = 'abk_yt_'
 LRM = '‎'
 RLM = '‏'
@@ -85,11 +88,19 @@ def ui_rtl():
     return _state['ui_rtl']
 
 
+_AR_UNITS = {'K': ' ألف', 'M': ' مليون', 'B': ' مليار'}
+
+
 def _localize(part):
     if not ui_rtl():
         return part
     m = _COUNT.match(part.strip())
-    return _AR_COUNTS[m.group(2).lower()] % m.group(1) if m else part
+    if not m:
+        return part
+    number = m.group(1).strip()
+    if number[-1:].upper() in _AR_UNITS:  # 43K -> 43 ألف, as YouTube's Arabic app writes it
+        number = number[:-1].strip() + _AR_UNITS[number[-1:].upper()]
+    return _AR_COUNTS[m.group(2).lower()] % number
 
 
 def join(parts, rtl=None):
@@ -326,6 +337,40 @@ def _patch_layout(skin):
     skin.render = render
 
 
+# ---- Arabic counts in YouTube's parser ------------------------------------------------------------------
+
+_AR_NUM = r'\d[\d.,]*\s*(?:ألف|آلاف|مليون|ملايين|مليار)?\s*'
+_AR_VIEWS = _AR_NUM + r'(?:مشاهدة|مشاهدات|يشاهدون)|مشاهدة واحدة|لا توجد مشاهدات'
+_AR_AGO = r'(?:^|\s)قبل\s+\S'
+_AR_SUBS = _AR_NUM + r'مشترك'
+_AR_WATCHING = r'يشاهدون'
+_AR_COUNT_UNITS = {'ألف': 1e3, 'آلاف': 1e3, 'مليون': 1e6, 'ملايين': 1e6, 'مليار': 1e9}
+
+
+def _patch_parser(parser):
+    """Arabic alternatives added to YouTube's tile patterns (module globals, read at each call), and Arabic units to
+    its counts. A version whose patterns already know Arabic is left alone."""
+    names = ('_VIEWS', '_AGO', '_SUBS', '_WATCHING', '_COUNT', '_UNITS')
+    if not all(hasattr(parser, n) for n in names):
+        raise AttributeError('parser patterns not found')
+    if parser._VIEWS.search('43 ألف مشاهدة'):
+        return
+    flags = re.I
+
+    def widen(pattern, extra):
+        return re.compile('(?:%s)|(?:%s)' % (pattern.pattern, extra), flags)
+
+    parser._VIEWS = widen(parser._VIEWS, _AR_VIEWS)
+    parser._AGO = widen(parser._AGO, _AR_AGO)
+    parser._SUBS = widen(parser._SUBS, _AR_SUBS)
+    parser._WATCHING = widen(parser._WATCHING, _AR_WATCHING)
+    count = parser._COUNT.pattern
+    if count.endswith(')?'):  # (\d[\d.,]*)\s*(units)? - add the Arabic units to the group of units
+        units = '|'.join(_AR_COUNT_UNITS)
+        parser._COUNT = re.compile(count[:count.rindex(')?')] + '|' + units + ')?', flags)
+        parser._UNITS = dict(parser._UNITS, **_AR_COUNT_UNITS)
+
+
 # ---- wiring -----------------------------------------------------------------------------------------
 
 def _patch_items(items, router):
@@ -406,6 +451,12 @@ def apply():
         _log('jsonsave: safe temp files')
     except Exception as exc:
         _log('jsonsave skipped: %s' % exc, xbmc.LOGWARNING)
+    # 5.2.51: Arabic views, age and subscribers on YouTube's tiles
+    try:
+        _patch_parser(importlib.import_module(yt + '.parser'))
+        _log('parser: Arabic counts')
+    except Exception as exc:
+        _log('parser skipped: %s' % exc, xbmc.LOGWARNING)
     try:
         skin = importlib.import_module(tv + '.skin')
     except Exception as exc:
