@@ -16,11 +16,18 @@ version's own template has: a version that needs something new opens with its ow
             grey icons, the page shown in white, the open menu's entry a white pill
   channel   its banner, picture, name and subscribers, a Subscribe button, and its tabs as YouTube's tab strip
   search    YouTube's keyboard (Arabic / English letters, numbers), Space / Delete / Clear, and suggestions as you
-            type (YouTube's own, your past searches until then)
-  settings  TizenTube's settings in the window (side menu > TizenTube): look, previews, player, SponsorBlock"""
+            type (YouTube's own, your past searches until then); its keyboard key (5.2.52) makes Kodi's own keyboard
+            Search's keyboard (remembered: 'tt_kodi_kb') and opens it
+  settings  TizenTube's settings in the window (side menu > TizenTube): look, previews, player, SponsorBlock
+  Arabic    (5.2.52) right to left, as TizenTube in Arabic: the side menu on the right, the header, channel page and
+            search mirrored, and the rows starting on the right - each row is handed to Kodi in reverse with the
+            focused tile in the last slot (YouTube's window code still sees its own order through RTLList), Left
+            and Right swapped on the rows. Off in TizenTube > Appearance ('tt_rtl')."""
 import json
+import math
 import os
 import re
+import xml.etree.ElementTree as ET
 import threading
 import urllib.parse
 import urllib.request
@@ -29,7 +36,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '2'
+VERSION = '3'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 AB = 'special://home/addons/plugin.program.abukarimtools/resources/youtube_tv/'
 TEMPLATE = 'abk_tizentube.xml'
@@ -74,6 +81,10 @@ _TEXT = {
     'tt': ('TizenTube', 'TizenTube'),
     'search_hint': ('Search YouTube', 'ابحث في يوتيوب'),
     'space': ('Space', 'مسافة'),
+    'tt_kodi_kb': ("Kodi's keyboard for Search", 'لوحة مفاتيح Kodi للبحث'),
+    'tt_rtl': ('Right to left in Arabic', 'من اليمين إلى اليسار بالعربية'),
+    'kodi_kb_on': ("Search opens Kodi's keyboard - its key here switches back", 'يفتح البحث لوحة مفاتيح Kodi، ومفتاحها هنا يعيد لوحة TizenTube'),
+    'kodi_kb_off': ("Search uses TizenTube's keyboard", 'يستخدم البحث لوحة مفاتيح TizenTube'),
     'clear_history': ('Clear search history', 'مسح سجلّ البحث'),
     'subscribe': ('Subscribe', 'اشتراك'),
     'subscribed': ('Subscribed', 'مشترك'),
@@ -238,6 +249,197 @@ def tt_measures(g):
     return g
 
 
+# ---- right to left -----------------------------------------------------------------------------------
+
+SCREEN_W = 1920
+RTL_EDGE = 1780       # the rows end here, beside the side menu (1790-1920)
+ROW_IDS = ('200', '201', '202')
+MIRROR_INSIDE = ('100', '301')  # lists whose items are mirrored too (the side menu, the suggestions)
+_ALIGN = {None: 'right', 'left': 'right', 'right': 'left'}
+
+
+def rtl_wanted():
+    return _arabic() and bool(read_config().get('tt_rtl', True))
+
+
+def rtl_measures(g):
+    """The rows from the right: the focused tile in the last slot, ending beside the side menu, the slots before
+    it running off the left edge (a part of the next tile shows, as in YouTube's app)."""
+    g = dict(g)
+    slot_w, pad = int(g['slot_w']), int(g['pad'])
+    slots = max(1, int(math.ceil(float(RTL_EDGE) / slot_w)))
+    g['rtl_list_left'] = RTL_EDGE - slots * slot_w
+    g['rtl_list_w'] = slots * slot_w
+    g['rtl_focus'] = slots - 1
+    g['rtl_title_w'] = RTL_EDGE - pad - 40
+    g['rtl_pv_left'] = RTL_EDGE - slot_w + pad
+    g['rtl_pv_cx'] = RTL_EDGE - slot_w + int(g['zoom_x'])
+    return g
+
+
+def _num(el, tag):
+    node = el.find(tag)
+    if node is None or node.text is None:
+        return None
+    try:
+        return int(node.text.strip())
+    except ValueError:
+        return None
+
+
+def _set(el, tag, value):
+    node = el.find(tag)
+    if node is None:
+        node = ET.SubElement(el, tag)
+    node.text = str(value)
+
+
+def _swap_nav(el):
+    left, right = el.find('onleft'), el.find('onright')
+    if left is not None and right is not None:
+        left.text, right.text = right.text, left.text
+
+
+def _flip_slides(el):
+    for anim in el.findall('animation'):
+        if anim.get('effect') != 'slide':
+            continue
+        for key in ('start', 'end'):
+            value = anim.get(key)
+            if value and ',' in value:
+                x, _sep, y = value.partition(',')
+                if x.strip().lstrip('-').isdigit() and x.strip() != '0':
+                    anim.set(key, '%d,%s' % (-int(x), y))
+
+
+def _mirror_control(el, width):
+    """A control mirrored in a box `width` wide: its left edge, text alignment, Left / Right and slides."""
+    left, w = _num(el, 'left'), _num(el, 'width')
+    if left is not None and w is not None:
+        _set(el, 'left', width - left - w)
+    elif left is None and w is not None and w < width and el.get('type') not in ('group',):
+        _set(el, 'left', width - w)  # placed at 0 by default: now at the right
+    if el.get('type') in ('label', 'button', 'textbox', 'edit'):
+        align = el.find('align')
+        current = align.text.strip() if align is not None and align.text else None
+        if current != 'center':
+            _set(el, 'align', _ALIGN.get(current, 'right'))
+    _swap_nav(el)
+    _flip_slides(el)
+
+
+def _mirror_layout(layout, width):
+    for el in layout.iter('control'):
+        _mirror_control(el, width)
+
+
+def _walk(parent, width):
+    for el in list(parent):
+        if el.tag != 'control':
+            continue
+        kind, cid = el.get('type'), el.get('id')
+        if cid in ROW_IDS:
+            _set(el, 'left', '@g:rtl_list_left@')
+            _set(el, 'width', '@g:rtl_list_w@')
+            _set(el, 'focusposition', '@g:rtl_focus@')
+            _swap_nav(el)
+            continue
+        if kind == 'videowindow' and (el.findtext('left') or '').strip() == '@g:pv_left@':
+            _set(el, 'left', '@g:rtl_pv_left@')
+            for anim in el.findall('animation'):
+                anim.set('center', (anim.get('center') or '').replace('@g:pv_cx@', '@g:rtl_pv_cx@'))
+            continue
+        label = el.findtext('label') or ''
+        if kind == 'label' and re.search(r'Window\.Property\(row\d\.title\)', label):
+            _set(el, 'left', 40)
+            _set(el, 'width', '@g:rtl_title_w@')
+            _set(el, 'align', 'right')
+            continue
+        _mirror_control(el, width)
+        if kind == 'group':
+            _walk(el, width)
+        elif kind in ('list', 'panel', 'fixedlist', 'wraplist') and cid in MIRROR_INSIDE:
+            for tag in ('itemlayout', 'focusedlayout'):
+                for layout in el.findall(tag):
+                    _mirror_layout(layout, int(layout.get('width') or width))
+
+
+def rtl_transform(template):
+    """AB Tools' TizenTube template mirrored for Arabic (comments kept: abk_tvlook looks for the abk-tt mark)."""
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    root = ET.fromstring(template.split('?>', 1)[1] if template.lstrip().startswith('<?xml') else template, parser)
+    controls = root.find('controls')
+    if controls is None:
+        raise ValueError('no controls')
+    _walk(controls, SCREEN_W)
+    # the side menu's "now playing" bars (an include, pasted in later) where its icons now are
+    for include in root.findall('include'):
+        if include.get('name') == 'rail_wave':
+            for group in include.findall('control'):
+                left = _num(group, 'left')
+                if left is not None:
+                    _set(group, 'left', 440 - left - 48)
+    # the mark sits before the root element, which the parser leaves out: abk_tvlook needs it
+    return '<?xml version="1.0" encoding="UTF-8"?>\n%s\n%s' % (MARK, ET.tostring(root, encoding='unicode'))
+
+
+_CLOCK = re.compile(r'(<control type="label"><left>)1380(</left><top>22</top><width>500</width><height>60</height>'
+                    r'<align>)right(</align>)')
+
+
+def rtl_after(xml):
+    """What abk_tvlook adds at the top right (its clock) goes to the top left, clear of the side menu."""
+    return _CLOCK.sub(r'\g<1>40\g<2>left\g<3>', xml)
+
+
+class RTLList(object):
+    """A row list handed to Kodi in reverse, as YouTube's window code's own list: positions, items and selection
+    in YouTube's order. Kodi shows the last item first, so the row reads from the right."""
+
+    def __init__(self, control):
+        self._control = control
+        self._items = []
+
+    def __getattr__(self, name):
+        return getattr(self._control, name)
+
+    def _flip(self, position):
+        return len(self._items) - 1 - position
+
+    def reset(self):
+        self._items = []
+        self._control.reset()
+
+    def addItems(self, items):  # noqa: N802 (Kodi API)
+        keep = self.getSelectedPosition()
+        self._items.extend(items)
+        self._control.reset()
+        self._control.addItems(list(reversed(self._items)))
+        if keep >= 0:
+            self.selectItem(keep)
+
+    def addItem(self, item):  # noqa: N802
+        self.addItems([item])
+
+    def size(self):
+        return len(self._items)
+
+    def getSelectedPosition(self):  # noqa: N802
+        if not self._items:
+            return -1
+        return self._flip(self._control.getSelectedPosition())
+
+    def selectItem(self, position):  # noqa: N802
+        if self._items:
+            self._control.selectItem(self._flip(max(0, min(position, len(self._items) - 1))))
+
+    def getSelectedItem(self):  # noqa: N802
+        return self._control.getSelectedItem()
+
+    def getListItem(self, position):  # noqa: N802
+        return self._items[position]
+
+
 def _patch_skin(skin, window_mod):
     render = skin.render
     rows2 = tuple(getattr(window_mod, 'ROWS', (200, 201)))
@@ -263,19 +465,38 @@ def _patch_skin(skin, window_mod):
                     if cfg.get('clock'):  # abk_tvlook's clock takes that corner
                         ours = re.sub(r'<!--abk-logo-->.*?<!--/abk-logo-->', '', ours, flags=re.S)
                     ours = ours.replace('end="105" center="@g:pv_cx@', 'end="%d" center="@g:pv_cx@' % int(zoom))
+                    _state['rtl'] = False
+                    if rtl_wanted():
+                        try:
+                            ours = rtl_transform(ours)
+                            if len(args) >= 4:
+                                args[3] = rtl_measures(args[3])
+                            else:
+                                kwargs['measures'] = rtl_measures(kwargs['measures'])
+                            _state['rtl'] = True
+                        except Exception as exc:
+                            _log('right to left: %s - left to right' % exc, xbmc.LOGWARNING)
                     template = ours.replace('@abk@', _media('').rstrip('/\\').replace('\\', '/'))
                     _state['active'] = True
             except Exception as exc:
                 _log('template: %s - YouTube\'s own layout is used' % exc, xbmc.LOGWARNING)
         window_mod.ROWS = ROWS3 if _state['active'] else rows2
-        _log('laid out: %s' % ('TizenTube' if _state['active'] else "YouTube's own"))
-        return render(template, *args, **kwargs)
+        _log('laid out: %s' % ((('TizenTube, right to left' if _state.get('rtl') else 'TizenTube')
+                                 if _state['active'] else "YouTube's own")))
+        xml = render(template, *args, **kwargs)
+        if _state['active'] and _state.get('rtl') and isinstance(xml, str):
+            xml = rtl_after(xml)
+        return xml
 
     skin.render = rendered
 
 
 def active():
     return _state['active']
+
+
+def rtl():
+    return _state['active'] and bool(_state.get('rtl'))
 
 
 # ---- the window -------------------------------------------------------------------------------------
@@ -326,6 +547,8 @@ def _patch_window(window_mod, skin, items):
         base['_open_entry'](self, entry)
         if active() and entry.get('id') == 'search' and self.getFocusId() != rail_ids:
             self.setFocusId(KEYS)
+            if kodi_keyboard():
+                _kodi_input(self)
 
     # -- what the page shows
     def _show_rows(self):
@@ -398,6 +621,21 @@ def _patch_window(window_mod, skin, items):
             _split_meta(li, item)
         return li
 
+    # -- right to left: the rows in reverse for Kodi, in YouTube's order for its code
+    def getControl(self, control_id):  # noqa: N802 (Kodi API)
+        control = cls.getControl(self, control_id)
+        if control_id in ROWS3 and rtl():
+            lists = self.__dict__.get('_abk_rtl_lists')
+            if not isinstance(lists, dict):
+                lists = self.__dict__['_abk_rtl_lists'] = {}
+            proxy = lists.get(control_id)
+            if proxy is None:
+                proxy = lists[control_id] = RTLList(control)
+            else:
+                proxy._control = control
+            return proxy
+        return control
+
     # -- keys
     def onAction(self, action):  # noqa: N802 (Kodi API)
         if active():
@@ -406,6 +644,8 @@ def _patch_window(window_mod, skin, items):
             if focus in (KEYS, SUGGEST, KEYROW, TABS, SUBSCRIBE, HEADER_SEARCH) and aid in action_back:
                 self.setFocusId(rail_ids)
                 return
+            if rtl() and focus == ROWS3[0] and aid in (1, 2):
+                action = _Swapped(action)  # Left on a right-to-left row goes on, as Right does left to right
         base['onAction'](self, action)
 
     def onClick(self, control_id):  # noqa: N802
@@ -431,7 +671,7 @@ def _patch_window(window_mod, skin, items):
                 return None
         return base['onClick'](self, control_id)
 
-    members = {'_abk_tt': None, '_tile': _tile, '_load_rail': _load_rail, '_open_entry': _open_entry, '_show_rows': _show_rows, '_move': _move,
+    members = {'_abk_tt': None, '_abk_rtl_lists': None, 'getControl': getControl, '_tile': _tile, '_load_rail': _load_rail, '_open_entry': _open_entry, '_show_rows': _show_rows, '_move': _move,
                '_push': _push, '_back': _back, '_load_page': _load_page, '_init': _init,
                'onAction': onAction, 'onClick': onClick,
                '__module__': cls.__module__, '__doc__': cls.__doc__}
@@ -444,6 +684,19 @@ def _patch_window(window_mod, skin, items):
 
 
 _NS = {}
+
+
+class _Swapped(object):
+    """A Left as a Right and the other way round (right-to-left rows)."""
+
+    def __init__(self, action):
+        self._action = action
+
+    def getId(self):  # noqa: N802
+        return {1: 2, 2: 1}.get(self._action.getId(), self._action.getId())
+
+    def __getattr__(self, name):
+        return getattr(self._action, name)
 
 
 # ---- a tile's lines -----------------------------------------------------------------------------------
@@ -507,6 +760,13 @@ def _show_channel(window, screen, header, desc):
     control = window.getControl(TABS)
     control.reset()
     chosen = 0
+    if rtl():  # the strip from the right: the first tab rightmost
+        tabs = list(reversed(tabs))
+        try:
+            width = min(1760, 236 * len(tabs))
+            control.setPosition(RTL_EDGE - width, control.getY())
+        except Exception:
+            pass
     for index, tab in enumerate(tabs):
         li = xbmcgui.ListItem(tab.get('title') or '')
         target = tab.get('target') or {}
@@ -614,10 +874,14 @@ def _show_search(window):
               ('num', ('أبج' if letters == 'ar' else 'ABC') if s['kb'] == 'num' else '123', ''),
               ('space', _t('space'), _media('kb_space.png')),
               ('del', '', _media('kb_backspace.png')),
-              ('clear', '', os.path.join(_NS.get('ytmedia', ''), 'icon_clear.png'))]
+              ('clear', '', os.path.join(_NS.get('ytmedia', ''), 'icon_clear.png')),
+              ('kodi', '', _media('kb_kodi.png'))]
+    kodi_on = kodi_keyboard()
     for key, label, icon in labels:
         li = xbmcgui.ListItem(label)
         li.setProperty('key', key)
+        if key == 'kodi' and kodi_on:
+            li.setProperty('active', '1')
         if icon:
             li.setArt({'icon': icon})
         row.addItem(li)
@@ -666,7 +930,31 @@ def _special_key(window):
     elif key == 'clear':
         _set_query(window, '')
         return
+    elif key == 'kodi':  # Kodi's own keyboard as Search's keyboard, or back to this one
+        on = not kodi_keyboard()
+        write_config({'tt_kodi_kb': on})
+        xbmcgui.Dialog().notification(_t('tt'), _t('kodi_kb_on' if on else 'kodi_kb_off'),
+                                      _media('kb_kodi.png'), 2500, False)
+        _show_search(window)
+        if on:
+            _kodi_input(window)
+        return
     _show_search(window)
+
+
+def kodi_keyboard():
+    return bool(read_config().get('tt_kodi_kb', False))
+
+
+def _kodi_input(window):
+    """Kodi's own keyboard; what is typed there is searched (empty or cancelled: back to the search page)."""
+    s = window.__dict__['_abk_tt']
+    query = xbmcgui.Dialog().input(_t('search_hint'), s.get('q') or '')
+    query = (query or '').strip()
+    if query:
+        s['q'] = query
+        window.setProperty('abk.q', query)
+        window._search(query)
 
 
 def _suggest(window, query):
@@ -762,6 +1050,8 @@ def _sections():
              [_t('never')] + ['%d %s' % (d, _t('mins')) for d in (1, 2, 5, 10, 15, 30)]),
             ('dim_level', 'choice', [50, 70, 80, 90], ['50%', '70%', '80%', '90%']),
             ('dearrow', 'choice', [0, 1, 2], [off, _t('titles'), _t('titles_thumbs')]),
+            ('tt_kodi_kb', 'bool', None, None),
+            ('tt_rtl', 'bool', None, None),
         ]),
         ('previews', _t('sec_previews'), 'sec_previews.png', [
             ('previews', 'bool', None, None),
@@ -790,10 +1080,10 @@ def _sections():
 SETTING_DEFAULTS = {'tt_layout': True, 'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'clock': 0,
                     'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0, 'previews': True, 'delay': 3,
                     'length': 40, 'sound': True, 'fullscreen': True, 'autoplay': True, 'tt_speed': 1.0,
-                    'tt_hide': 6, 'tt_toasts': True, 'audio_ar': True}
+                    'tt_hide': 6, 'tt_toasts': True, 'audio_ar': True, 'tt_kodi_kb': False, 'tt_rtl': True}
 SB_DEFAULTS = {'sponsor': 1, 'selfpromo': 1, 'interaction': 1, 'intro': 2, 'outro': 2, 'preview': 1, 'hook': 0,
                'filler': 0, 'music_offtopic': 1, 'poi_highlight': 2}  # tt_player.DEFAULT_CATS
-LOOK_KEYS = ('tt_layout', 'bg', 'rail', 'columns', 'zoom', 'clock', 'clock_secs', 'dim', 'dim_level', 'previews')
+LOOK_KEYS = ('tt_rtl', 'tt_layout', 'bg', 'rail', 'columns', 'zoom', 'clock', 'clock_secs', 'dim', 'dim_level', 'previews')
 
 
 def _value(cfg, key):

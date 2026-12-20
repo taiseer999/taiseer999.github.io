@@ -190,5 +190,20 @@ def sec_more():
     save(surf, 'sec_more')
 
 
+def kodi_keyboard():
+    """A keyboard (5.2.52): Kodi's own keyboard for Search."""
+    surf, ctx = surface()
+    rrect(ctx, 2.5, 5.5, 19, 13, 2)
+    ctx.stroke()
+    for y in (9, 12):
+        for x in (6, 9, 12, 15, 18):
+            ctx.rectangle(x - 0.9, y - 0.9, 1.8, 1.8)
+    ctx.fill()
+    ctx.move_to(8, 15.3)
+    ctx.line_to(16, 15.3)
+    ctx.stroke()
+    save(surf, 'kb_kodi')
+
+
 os.makedirs(OUT, exist_ok=True)
-tune(); logo(); space(); backspace(); sec_look(); sec_previews(); sec_player(); sec_sb(); sec_more()
+kodi_keyboard(); tune(); logo(); space(); backspace(); sec_look(); sec_previews(); sec_player(); sec_sb(); sec_more()

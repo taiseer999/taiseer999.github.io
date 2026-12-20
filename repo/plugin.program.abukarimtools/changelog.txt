@@ -1,3 +1,20 @@
+v5.2.52  (2026-12-20)
+- YouTube TV window, TizenTube layout:
+  * Arabic reads right to left, as TizenTube in Arabic: the side menu on the
+    right, the header (search box beside the menu, logo on the left),
+    channel page and search page mirrored, and every row starting on the
+    right - the focused tile beside the menu, the next ones to its left
+    (part of one showing at the edge). Each row is handed to Kodi in reverse
+    with the focus in its last slot; YouTube's window code still sees its
+    own order (abk_tvtt RTLList), so more tiles still load as you go, and
+    Left / Right are swapped on the rows. The TV look's clock moves to the
+    top left. Off: TizenTube > Appearance > "Right to left in Arabic".
+  * Search keyboard: a keyboard key (last in the row under the letters)
+    makes Kodi's own keyboard Search's keyboard and opens it - remembered,
+    marked in blue, and Search (side menu or header box) then opens Kodi's
+    keyboard at once; the key again switches back. Also in TizenTube >
+    Appearance > "Kodi's keyboard for Search".
+
 v5.2.51  (2026-12-20)
 - YouTube TV window, TizenTube layout (field report, 5.2.50 on the AM9):
   * The title under a tile showed one line cut with "..." over an empty

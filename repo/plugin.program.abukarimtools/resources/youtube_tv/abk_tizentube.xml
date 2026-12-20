@@ -576,16 +576,16 @@
                 <onright>301</onright>
                 <onup>300</onup>
                 <ondown>noop</ondown>
-                <itemlayout width="128" height="86">
+                <itemlayout width="107" height="86">
                     <control type="image">
                         <left>6</left>
                         <top>6</top>
-                        <width>116</width>
+                        <width>95</width>
                         <height>74</height>
                         <texture border="20" colordiffuse="FF272727">@media@/rounded.png</texture>
                     </control>
                     <control type="image">
-                        <left>44</left>
+                        <left>34</left>
                         <top>23</top>
                         <width>40</width>
                         <height>40</height>
@@ -595,7 +595,7 @@
                     <control type="label">
                         <left>6</left>
                         <top>6</top>
-                        <width>116</width>
+                        <width>95</width>
                         <height>74</height>
                         <font>@font:tile_title@</font>
                         <align>center</align>
@@ -605,12 +605,20 @@
                         <scroll>false</scroll>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
+                    <control type="image">
+                        <left>36</left>
+                        <top>70</top>
+                        <width>36</width>
+                        <height>4</height>
+                        <visible>String.IsEqual(ListItem.Property(active),1)</visible>
+                        <texture colordiffuse="FF3EA6FF">@media@/white.png</texture>
+                    </control>
                 </itemlayout>
-                <focusedlayout width="128" height="86">
+                <focusedlayout width="107" height="86">
                     <control type="image">
                         <left>6</left>
                         <top>6</top>
-                        <width>116</width>
+                        <width>95</width>
                         <height>74</height>
                         <texture border="20" colordiffuse="FF272727">@media@/rounded.png</texture>
                         <visible>!Control.HasFocus(302)</visible>
@@ -618,13 +626,13 @@
                     <control type="image">
                         <left>6</left>
                         <top>6</top>
-                        <width>116</width>
+                        <width>95</width>
                         <height>74</height>
                         <texture border="20" colordiffuse="FFFFFFFF">@media@/rounded.png</texture>
                         <visible>Control.HasFocus(302)</visible>
                     </control>
                     <control type="image">
-                        <left>44</left>
+                        <left>34</left>
                         <top>23</top>
                         <width>40</width>
                         <height>40</height>
@@ -632,7 +640,7 @@
                         <texture colordiffuse="FFF1F1F1">$INFO[ListItem.Art(icon)]</texture>
                     </control>
                     <control type="image">
-                        <left>44</left>
+                        <left>34</left>
                         <top>23</top>
                         <width>40</width>
                         <height>40</height>
@@ -642,7 +650,7 @@
                     <control type="label">
                         <left>6</left>
                         <top>6</top>
-                        <width>116</width>
+                        <width>95</width>
                         <height>74</height>
                         <font>@font:tile_title@</font>
                         <align>center</align>
@@ -655,7 +663,7 @@
                     <control type="label">
                         <left>6</left>
                         <top>6</top>
-                        <width>116</width>
+                        <width>95</width>
                         <height>74</height>
                         <font>@font:tile_title@</font>
                         <align>center</align>
@@ -664,6 +672,14 @@
                         <visible>String.IsEmpty(ListItem.Art(icon)) + Control.HasFocus(302)</visible>
                         <scroll>false</scroll>
                         <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>36</left>
+                        <top>70</top>
+                        <width>36</width>
+                        <height>4</height>
+                        <visible>String.IsEqual(ListItem.Property(active),1)</visible>
+                        <texture colordiffuse="FF3EA6FF">@media@/white.png</texture>
                     </control>
                 </focusedlayout>
             </control>
