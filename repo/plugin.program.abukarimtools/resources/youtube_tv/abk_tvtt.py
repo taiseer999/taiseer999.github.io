@@ -55,7 +55,7 @@ DROPPED = {'plot', 'plot.scroll', 'tint'}
 
 # TizenTube's measures, from YouTube's (tv/skin.py geometry): rows from the top of the page
 ROW0_TITLE = 170     # under the header (its search box: 52-128)
-TITLE_TO_ROW = 56
+TITLE_TO_ROW = 66   # the row's name clear of the focused tile's grown frame
 ROW_GAP = 20
 CHANNEL_SHIFT = 242  # the rows' drop on a channel (no header there), under its banner, Subscribe and tabs
 TITLE_H = 70         # a tile's title: two lines
@@ -252,7 +252,7 @@ def tt_measures(g):
 # ---- right to left -----------------------------------------------------------------------------------
 
 SCREEN_W = 1920
-RTL_EDGE = 1780       # the rows end here, beside the side menu (1790-1920)
+RTL_EDGE = 1740       # the rows end here: the focused tile, grown and framed, stays clear of the side menu (1790-)
 ROW_IDS = ('200', '201', '202')
 MIRROR_INSIDE = ('100', '301')  # lists whose items are mirrored too (the side menu, the suggestions)
 _ALIGN = {None: 'right', 'left': 'right', 'right': 'left'}

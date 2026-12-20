@@ -2,7 +2,7 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "5.2.52",
+   "v": "5.2.53",
    "en": [
     "YouTube TV window: TizenTube layout - YouTube's app's header with the search box, its side menu and order, rows with the title, channel and views - age under each tile and the preview inside the focused tile, a channel page with banner, Subscribe and tabs, YouTube's search keyboard (Arabic / English) with live suggestions, and TizenTube's settings in the window. Switch: YouTube TV look > TizenTube layout.",
     "Arabic reads right to left, as TizenTube in Arabic: the side menu on the right and every row starting on the right. Search's keyboard has a key that makes Kodi's own keyboard the default."

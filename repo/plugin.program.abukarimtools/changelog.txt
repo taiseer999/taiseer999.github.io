@@ -1,3 +1,9 @@
+v5.2.53  (2026-12-20)
+- YouTube TV window, TizenTube layout, right to left (field report on the
+  AM9): the focused tile, grown and framed, ran under the side menu, which
+  cut off its frame. The rows now end 50 px short of the menu, and start
+  10 px lower so the grown frame also stays clear of the row's name.
+
 v5.2.52  (2026-12-20)
 - YouTube TV window, TizenTube layout:
   * Arabic reads right to left, as TizenTube in Arabic: the side menu on the
