@@ -1,3 +1,8 @@
+v5.2.47  (2026-12-20)
+- New Look: AF3 menus updated from the reference box. Korean hub drops
+  "Top Kdramas" (14 lists); Arabic Section drops "Arabic Top Shows1" and
+  "Arabic series" (5 lists) - the lists that no longer load.
+
 v5.2.46  (2026-12-20)
 - After an AF3 update, New Look's automatic re-apply no longer starts a menu
   rebuild and a skin reload when the menus and hub settings are already as

@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.47",
+   "en": [
+    "New Look: the Korean and Arabic hubs carry the updated widgets, without the lists that no longer load."
+   ],
+   "ar": [
+    "المظهر الجديد: يحمل القسمان الكوري والعربي الودجات المحدّثة، من غير القوائم التي لم تعد تعمل."
+   ]
+  },
+  {
    "v": "5.2.46",
    "en": [
     "After an Arctic Fuse 3 update the box settles much faster: New Look no longer starts extra menu builds and skin reloads when nothing in the menus changed."
