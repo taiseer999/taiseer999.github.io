@@ -58,13 +58,6 @@
         "guid": "guid-3972337d"
     },
     {
-        "label": "Top Kdramas",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Top%20Kdramas&list_slug=top-kdramas&plugin_category=Top%20Kdramas&tmdb_type=both&user_slug=khandra",
-        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",
-        "target": "videos",
-        "guid": "guid-48d4f35f"
-    },
-    {
         "label": "Korean Dramas",
         "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Dramas&list_slug=korean-dramas-972cb8da-2c37-436c-acb4-4de43a79ae73&plugin_category=Korean%20Dramas&tmdb_type=both&user_slug=dandiandi",
         "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fkdramaw.png/",

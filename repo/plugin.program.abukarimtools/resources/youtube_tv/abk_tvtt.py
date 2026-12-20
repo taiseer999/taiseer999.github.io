@@ -29,7 +29,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '1'
+VERSION = '2'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 AB = 'special://home/addons/plugin.program.abukarimtools/resources/youtube_tv/'
 TEMPLATE = 'abk_tizentube.xml'
@@ -38,6 +38,7 @@ SETTINGS_XML = 'abk-tt-settings.xml'
 MARK = '<!-- abk-tt -->'
 ROWS3 = (200, 201, 202)
 TABS, SUBSCRIBE = 210, 211
+HEADER_SEARCH = 220
 KEYS, SUGGEST, KEYROW = 300, 301, 302
 RAIL_ENTRY = 'abk_tt'
 
@@ -46,10 +47,12 @@ RAIL_ENTRY = 'abk_tt'
 DROPPED = {'plot', 'plot.scroll', 'tint'}
 
 # TizenTube's measures, from YouTube's (tv/skin.py geometry): rows from the top of the page
-ROW0_TITLE = 112
+ROW0_TITLE = 170     # under the header (its search box: 52-128)
 TITLE_TO_ROW = 56
-ROW_GAP = 24
-CHANNEL_SHIFT = 300  # the rows' drop on a channel, under its header
+ROW_GAP = 20
+CHANNEL_SHIFT = 242  # the rows' drop on a channel (no header there), under its banner, Subscribe and tabs
+TITLE_H = 70         # a tile's title: two lines
+LINE_H = 32          # its channel, then its views - age
 
 # YouTube's app's side menu, top to bottom (YouTube's guide ids); anything else keeps its place after these
 RAIL_ORDER = ('accounts', 'search', 'FEwhat_to_watch', 'FEtopics', 'shorts', 'FEsubscriptions',
@@ -214,6 +217,12 @@ def is_main_template(template):
 def tt_measures(g):
     """YouTube's measures with TizenTube's rows (three, from the top) and the preview inside the focused tile."""
     g = dict(g)
+    # under the picture: the title on two lines, the channel, then views - age (YouTube's app)
+    g['ch'] = int(g['title']) + TITLE_H - 2
+    g['meta2'] = g['ch'] + LINE_H
+    g['ch_focused'] = int(g['title_focused']) + TITLE_H - 2
+    g['meta2_focused'] = g['ch_focused'] + LINE_H
+    g['slot_h'] = g['meta2_focused'] + LINE_H + 10
     slot_h = int(g['slot_h'])
     g['row0_title'] = ROW0_TITLE
     g['row0_list'] = ROW0_TITLE + TITLE_TO_ROW
@@ -249,7 +258,10 @@ def _patch_skin(skin, window_mod):
                         args[3] = tt_measures(args[3] or skin.geometry())
                     else:
                         kwargs['measures'] = tt_measures(kwargs.get('measures') or skin.geometry())
-                    zoom = read_config().get('zoom', 105)
+                    cfg = read_config()
+                    zoom = cfg.get('zoom', 105)
+                    if cfg.get('clock'):  # abk_tvlook's clock takes that corner
+                        ours = re.sub(r'<!--abk-logo-->.*?<!--/abk-logo-->', '', ours, flags=re.S)
                     ours = ours.replace('end="105" center="@g:pv_cx@', 'end="%d" center="@g:pv_cx@' % int(zoom))
                     template = ours.replace('@abk@', _media('').rstrip('/\\').replace('\\', '/'))
                     _state['active'] = True
@@ -275,7 +287,7 @@ def _patch_window(window_mod, skin, items):
         if not hasattr(cls, name):
             raise AttributeError('TVWindow.%s missing' % name)
     base = {name: getattr(cls, name) for name in ('_load_rail', '_open_entry', '_show_rows', '_move', '_push',
-                                                    '_back', '_load_page', 'onAction', 'onClick', '_init')}
+                                                    '_back', '_load_page', 'onAction', 'onClick', '_init', '_tile')}
     rail_ids = window_mod.RAIL
     action_back = getattr(window_mod, 'ACTION_BACK', (9, 10, 92))
 
@@ -331,6 +343,7 @@ def _patch_window(window_mod, skin, items):
         if s['skip_tabs'] and self.top == 0:
             self.top = 1  # the channel's tabs are in its header
         base['_show_rows'](self)
+        self.setProperty('abk.q.hint', _t('search_hint'))
         self.setProperty('abk.sub', '1' if len(self.stack) > 1 else '')
         self.setProperty('abk.search', '1' if searching else '')
         if searching:
@@ -350,6 +363,9 @@ def _patch_window(window_mod, skin, items):
                     self.setFocusId(TABS)
                 else:
                     self.setFocusId(SUBSCRIBE)
+                return
+            if index < 0 and not self.getProperty('abk.channel'):
+                self.setFocusId(HEADER_SEARCH)  # the header's search box, above the first row
                 return
         base['_move'](self, step)
 
@@ -376,12 +392,18 @@ def _patch_window(window_mod, skin, items):
         st(self)
         return base['_init'](self)
 
+    def _tile(self, row, item):
+        li = base['_tile'](self, row, item)
+        if active():
+            _split_meta(li, item)
+        return li
+
     # -- keys
     def onAction(self, action):  # noqa: N802 (Kodi API)
         if active():
             focus = self.getFocusId()
             aid = action.getId()
-            if focus in (KEYS, SUGGEST, KEYROW, TABS, SUBSCRIBE) and aid in action_back:
+            if focus in (KEYS, SUGGEST, KEYROW, TABS, SUBSCRIBE, HEADER_SEARCH) and aid in action_back:
                 self.setFocusId(rail_ids)
                 return
         base['onAction'](self, action)
@@ -399,12 +421,17 @@ def _patch_window(window_mod, skin, items):
                     return _pick_tab(self)
                 if control_id == SUBSCRIBE:
                     return _subscribe(self)
+                if control_id == HEADER_SEARCH:
+                    entry = next((e for e in self.entries if e.get('id') == 'search'), None)
+                    if entry:
+                        return self._open_entry(entry)
+                    return None
             except RuntimeError as exc:
                 _log('click %d: %s' % (control_id, exc), xbmc.LOGWARNING)
                 return None
         return base['onClick'](self, control_id)
 
-    members = {'_abk_tt': None, '_load_rail': _load_rail, '_open_entry': _open_entry, '_show_rows': _show_rows, '_move': _move,
+    members = {'_abk_tt': None, '_tile': _tile, '_load_rail': _load_rail, '_open_entry': _open_entry, '_show_rows': _show_rows, '_move': _move,
                '_push': _push, '_back': _back, '_load_page': _load_page, '_init': _init,
                'onAction': onAction, 'onClick': onClick,
                '__module__': cls.__module__, '__doc__': cls.__doc__}
@@ -417,6 +444,32 @@ def _patch_window(window_mod, skin, items):
 
 
 _NS = {}
+
+
+# ---- a tile's lines -----------------------------------------------------------------------------------
+
+def _split_meta(li, item):
+    """YouTube's second line (channel - views - age) as YouTube's app writes it under a video: the channel on a line,
+    views - age under it, in the tile's own direction (an Arabic tile reads right to left). Other tiles keep their
+    line as it is."""
+    try:
+        line = li.getLabel2() or ''
+        sep = ' • '
+        if item.get('kind') != 'video' or sep not in line:
+            li.setProperty('abk.ch', line)
+            li.setProperty('abk.meta', '')
+            return
+        parts = [p.strip('\u200e\u200f ') for p in line.split(sep)]
+        rtl = li.getProperty('rtl') == '1'
+        try:
+            from . import abk_tvfix
+            channel, rest = abk_tvfix.join(parts[:1], rtl), abk_tvfix.join(parts[1:], rtl)
+        except Exception:
+            channel, rest = parts[0], sep.join(parts[1:])
+        li.setProperty('abk.ch', channel)
+        li.setProperty('abk.meta', rest)
+    except Exception:
+        pass
 
 
 # ---- the channel header -----------------------------------------------------------------------------

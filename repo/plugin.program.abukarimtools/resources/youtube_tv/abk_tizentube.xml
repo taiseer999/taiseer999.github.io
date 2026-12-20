@@ -8,6 +8,7 @@
      else YouTube's own is used). Same placeholders as YouTube's: @media@, @font:<role>@, @color:<role>:..@,
      @g:<name>@ (abk_tvtt adds the TizenTube measures), @include:<name>@; @abk@ is AB Tools' media folder.
 
+       220        the header's search box: Up from the first row, OK opens Search
        100        the side menu: the account on top, then Search, Home, Shorts, Subscriptions, You ... Settings last
        200-202    three rows from the top of the page (no details panel, as in YouTube's app); the focused tile's
                   video preview plays inside the tile
@@ -191,18 +192,77 @@
             </control>
         </control>
 
-        <!-- a page opened from another (a playlist, search results, a topic): its name at the top -->
-        <control type="label">
-            <left>180</left>
-            <top>34</top>
-            <width>1500</width>
-            <height>56</height>
-            <aligny>center</aligny>
-            <font>@font:hero_title@</font>
-            <textcolor>FFFFFFFF</textcolor>
-            <scroll>false</scroll>
-            <visible>!String.IsEmpty(Window.Property(abk.sub)) + String.IsEmpty(Window.Property(abk.channel)) + String.IsEmpty(Window.Property(abk.search))</visible>
-            <label>$INFO[Window.Property(screen.title)]</label>
+        <!-- The header, as YouTube's app: the search box (Up from the first row; OK opens Search) and the logo.
+             A page opened from another has its name beside the box. -->
+        <control type="group">
+            <visible>String.IsEmpty(Window.Property(abk.channel)) + String.IsEmpty(Window.Property(abk.search))</visible>
+            <control type="button" id="220">
+                <left>180</left>
+                <top>52</top>
+                <width>640</width>
+                <height>76</height>
+                <textoffsetx>84</textoffsetx>
+                <font>@font:tile_title@</font>
+                <aligny>center</aligny>
+                <textcolor>FFAAAAAA</textcolor>
+                <focusedcolor>FF0F0F0F</focusedcolor>
+                <texturenofocus border="30" colordiffuse="FF272727">@media@/rounded.png</texturenofocus>
+                <texturefocus border="30" colordiffuse="FFFFFFFF">@media@/rounded.png</texturefocus>
+                <label>$INFO[Window.Property(abk.q.hint)]</label>
+                <onleft>100</onleft>
+                <onright>noop</onright>
+                <onup>noop</onup>
+                <ondown>200</ondown>
+            </control>
+            <control type="image">
+                <left>206</left>
+                <top>70</top>
+                <width>40</width>
+                <height>40</height>
+                <visible>!Control.HasFocus(220)</visible>
+                <texture colordiffuse="FFAAAAAA">@media@/icon_search.png</texture>
+            </control>
+            <control type="image">
+                <left>206</left>
+                <top>70</top>
+                <width>40</width>
+                <height>40</height>
+                <visible>Control.HasFocus(220)</visible>
+                <texture colordiffuse="FF0F0F0F">@media@/icon_search.png</texture>
+            </control>
+            <control type="label">
+                <left>860</left>
+                <top>52</top>
+                <width>640</width>
+                <height>76</height>
+                <aligny>center</aligny>
+                <font>@font:screen_title@</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <scroll>false</scroll>
+                <visible>!String.IsEmpty(Window.Property(abk.sub))</visible>
+                <label>$INFO[Window.Property(screen.title)]</label>
+            </control>
+            <!--abk-logo-->
+            <control type="image">
+                <left>1608</left>
+                <top>62</top>
+                <width>56</width>
+                <height>56</height>
+                <aspectratio>keep</aspectratio>
+                <texture>@icon@</texture>
+            </control>
+            <control type="label">
+                <left>1672</left>
+                <top>52</top>
+                <width>200</width>
+                <height>76</height>
+                <aligny>center</aligny>
+                <font>@font:row_title@</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <scroll>false</scroll>
+                <label>YouTube</label>
+            </control>
+            <!--/abk-logo-->
         </control>
 
         <!-- Three rows from the top: the focused one first. Moving up or down shifts the rows' contents (YouTube's
@@ -262,7 +322,9 @@
                         <left>@g:pad@</left>
                         <top>@g:title_focused@</top>
                         <width>@g:w@</width>
-                        <height>36</height>
+                        <height>70</height>
+                        <aligny>top</aligny>
+                        <wrapmultiline>true</wrapmultiline>
                         <font>@font:tile_title@</font>
                         <visible>Control.HasFocus(200) + !String.IsEqual(ListItem.Property(text_tile),1)</visible>
                         <textcolor>FFFFFFFF</textcolor>
@@ -273,35 +335,61 @@
                         <left>@g:pad@</left>
                         <top>@g:title_focused@</top>
                         <width>@g:w@</width>
-                        <height>36</height>
+                        <height>70</height>
+                        <aligny>top</aligny>
+                        <wrapmultiline>true</wrapmultiline>
                         <font>@font:tile_title@</font>
                         <visible>!Control.HasFocus(200) + !String.IsEqual(ListItem.Property(text_tile),1)</visible>
                         <textcolor>FFF1F1F1</textcolor>
                         <scroll>false</scroll>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
-                    <control type="label">
-                        <left>@g:pad@</left>
-                        <top>@g:meta_focused@</top>
-                        <width>@g:w@</width>
-                        <height>32</height>
-                        <font>@font:tile_meta@</font>
-                        <visible>Control.HasFocus(200)</visible>
-                        <textcolor>@color:text_dim:FFAAAAAA@</textcolor>
-                        <scroll>true</scroll>
-                        <label>$INFO[ListItem.Label2]</label>
-                    </control>
-                    <control type="label">
-                        <left>@g:pad@</left>
-                        <top>@g:meta_focused@</top>
-                        <width>@g:w@</width>
-                        <height>32</height>
-                        <font>@font:tile_meta@</font>
-                        <visible>!Control.HasFocus(200)</visible>
-                        <textcolor>@color:text_dim:FFAAAAAA@</textcolor>
-                        <scroll>false</scroll>
-                        <label>$INFO[ListItem.Label2]</label>
-                    </control>
+                <control type="label">
+                    <left>@g:pad@</left>
+                    <top>@g:ch_focused@</top>
+                    <width>@g:w@</width>
+                    <height>32</height>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <scroll>false</scroll>
+                    <visible>!String.IsEqual(ListItem.Property(rtl),1)</visible>
+                    <label>$INFO[ListItem.Property(abk.ch)]</label>
+                </control>
+                <control type="label">
+                    <left>@g:pad@</left>
+                    <top>@g:ch_focused@</top>
+                    <width>@g:w@</width>
+                    <height>32</height>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <align>right</align>
+                    <scroll>false</scroll>
+                    <visible>String.IsEqual(ListItem.Property(rtl),1)</visible>
+                    <label>$INFO[ListItem.Property(abk.ch)]</label>
+                </control>
+                <control type="label">
+                    <left>@g:pad@</left>
+                    <top>@g:meta2_focused@</top>
+                    <width>@g:w@</width>
+                    <height>32</height>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <scroll>false</scroll>
+                    <visible>!String.IsEqual(ListItem.Property(rtl),1)</visible>
+                    <label>$INFO[ListItem.Property(abk.meta)]</label>
+                </control>
+                <control type="label">
+                    <left>@g:pad@</left>
+                    <top>@g:meta2_focused@</top>
+                    <width>@g:w@</width>
+                    <height>32</height>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <align>right</align>
+                    <scroll>false</scroll>
+                    <visible>String.IsEqual(ListItem.Property(rtl),1)</visible>
+                    <label>$INFO[ListItem.Property(abk.meta)]</label>
+                </control>
                 </focusedlayout>
             </control>
             <!-- the focused tile's preview plays in the tile itself, as in YouTube's app -->
@@ -935,23 +1023,61 @@
             <left>@g:pad@</left>
             <top>@g:title@</top>
             <width>@g:w@</width>
-            <height>36</height>
+            <height>70</height>
+            <aligny>top</aligny>
+            <wrapmultiline>true</wrapmultiline>
             <font>@font:tile_title@</font>
             <visible>!String.IsEqual(ListItem.Property(text_tile),1)</visible>
             <textcolor>FFF1F1F1</textcolor>
             <scroll>false</scroll>
             <label>$INFO[ListItem.Label]</label>
         </control>
-        <control type="label">
-            <left>@g:pad@</left>
-            <top>@g:meta@</top>
-            <width>@g:w@</width>
-            <height>32</height>
-            <font>@font:tile_meta@</font>
-            <textcolor>@color:text_dim:FFAAAAAA@</textcolor>
-            <scroll>false</scroll>
-            <label>$INFO[ListItem.Label2]</label>
-        </control>
+                <control type="label">
+                    <left>@g:pad@</left>
+                    <top>@g:ch@</top>
+                    <width>@g:w@</width>
+                    <height>32</height>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <scroll>false</scroll>
+                    <visible>!String.IsEqual(ListItem.Property(rtl),1)</visible>
+                    <label>$INFO[ListItem.Property(abk.ch)]</label>
+                </control>
+                <control type="label">
+                    <left>@g:pad@</left>
+                    <top>@g:ch@</top>
+                    <width>@g:w@</width>
+                    <height>32</height>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <align>right</align>
+                    <scroll>false</scroll>
+                    <visible>String.IsEqual(ListItem.Property(rtl),1)</visible>
+                    <label>$INFO[ListItem.Property(abk.ch)]</label>
+                </control>
+                <control type="label">
+                    <left>@g:pad@</left>
+                    <top>@g:meta2@</top>
+                    <width>@g:w@</width>
+                    <height>32</height>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <scroll>false</scroll>
+                    <visible>!String.IsEqual(ListItem.Property(rtl),1)</visible>
+                    <label>$INFO[ListItem.Property(abk.meta)]</label>
+                </control>
+                <control type="label">
+                    <left>@g:pad@</left>
+                    <top>@g:meta2@</top>
+                    <width>@g:w@</width>
+                    <height>32</height>
+                    <font>@font:tile_meta@</font>
+                    <textcolor>FFAAAAAA</textcolor>
+                    <align>right</align>
+                    <scroll>false</scroll>
+                    <visible>String.IsEqual(ListItem.Property(rtl),1)</visible>
+                    <label>$INFO[ListItem.Property(abk.meta)]</label>
+                </control>
     </include>
     <include name="rail_wave">
         <!-- Now playing: four bars that rise and fall, in place of a picture -->
