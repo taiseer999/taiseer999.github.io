@@ -1,3 +1,24 @@
+v5.2.54  (2026-12-21)
+- YouTube TV window:
+  * YouTube in Arabic: with Kodi in Arabic, the YouTube add-on's own words -
+    side menu, context menus, dialogs, messages and its settings - are
+    shown in Modern Standard Arabic (348 of its 373 strings; quality and
+    codec names, HTTP / SOCKS5, WebVTT / TTML and SponsorBlock stay as they
+    are, and the view / watching / like counts stay with AB Tools, which
+    writes them "43 ألف مشاهدة"). Table: resources/youtube_tv/abk_yt_ar.json.
+    abk_tvfix (v6) uses a line only while the installed YouTube still has
+    that English text for that number - a reworded or reused string stays
+    English - and writes the checked lines as YouTube's Arabic strings.po
+    (resource.language.ar_sa) for the screens Kodi draws itself, such as
+    YouTube's settings: those turn Arabic from Kodi's next start.
+  * The word TizenTube is gone from what Arabic shows: the side menu entry
+    and its window are «الإعداد الخاص» ("Custom settings"), the layout
+    switch «التخطيط الخاص» ("Custom layout"), and on AB Tools' pages «المظهر
+    الخاص» and «المشغّل الخاص».
+  * Account picture: الإعداد الخاص > المظهر > «صورة الحساب» - choose a
+    picture (copied into AB Tools' data folder) and the side menu's account
+    entry shows it, round; the same entry takes it away.
+
 v5.2.53  (2026-12-20)
 - YouTube TV window, TizenTube layout, right to left (field report on the
   AM9): the focused tile, grown and framed, ran under the side menu, which

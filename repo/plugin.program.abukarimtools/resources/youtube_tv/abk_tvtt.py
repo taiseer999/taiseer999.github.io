@@ -19,6 +19,10 @@ version's own template has: a version that needs something new opens with its ow
             type (YouTube's own, your past searches until then); its keyboard key (5.2.52) makes Kodi's own keyboard
             Search's keyboard (remembered: 'tt_kodi_kb') and opens it
   settings  TizenTube's settings in the window (side menu > TizenTube): look, previews, player, SponsorBlock
+  names     (5.2.54) shown as "Custom settings" / «الإعداد الخاص» (the side menu entry, the settings window) and
+            "Custom layout" / «التخطيط الخاص» - the word TizenTube is no longer shown
+  account   (5.2.54) the account's own picture (Appearance > Account picture: a picture file, copied into AB Tools'
+            data) on the side menu's account entry, round
   Arabic    (5.2.52) right to left, as TizenTube in Arabic: the side menu on the right, the header, channel page and
             search mirrored, and the rows starting on the right - each row is handed to Kodi in reverse with the
             focused tile in the last slot (YouTube's window code still sees its own order through RTLList), Left
@@ -29,6 +33,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 import threading
+import time
 import urllib.parse
 import urllib.request
 
@@ -36,7 +41,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '3'
+VERSION = '4'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 AB = 'special://home/addons/plugin.program.abukarimtools/resources/youtube_tv/'
 TEMPLATE = 'abk_tizentube.xml'
@@ -78,13 +83,13 @@ SUGGEST_MAX = 12
 
 _state = {'applied': False, 'active': False, 'reason': ''}
 _TEXT = {
-    'tt': ('TizenTube', 'TizenTube'),
+    'tt': ('Custom settings', 'الإعداد الخاص'),
     'search_hint': ('Search YouTube', 'ابحث في يوتيوب'),
     'space': ('Space', 'مسافة'),
     'tt_kodi_kb': ("Kodi's keyboard for Search", 'لوحة مفاتيح Kodi للبحث'),
     'tt_rtl': ('Right to left in Arabic', 'من اليمين إلى اليسار بالعربية'),
-    'kodi_kb_on': ("Search opens Kodi's keyboard - its key here switches back", 'يفتح البحث لوحة مفاتيح Kodi، ومفتاحها هنا يعيد لوحة TizenTube'),
-    'kodi_kb_off': ("Search uses TizenTube's keyboard", 'يستخدم البحث لوحة مفاتيح TizenTube'),
+    'kodi_kb_on': ("Search opens Kodi's keyboard - its key here switches back", 'يفتح البحث لوحة مفاتيح Kodi، ومفتاحها هنا يعيد اللوحة الخاصة'),
+    'kodi_kb_off': ("Search uses its own keyboard", 'يستخدم البحث لوحة المفاتيح الخاصة'),
     'clear_history': ('Clear search history', 'مسح سجلّ البحث'),
     'subscribe': ('Subscribe', 'اشتراك'),
     'subscribed': ('Subscribed', 'مشترك'),
@@ -95,7 +100,12 @@ _TEXT = {
     'sec_more': ('AB Tools', 'AB Tools'),
     'hint': ('OK changes a setting. The window is laid out again when you close this.',
              'يغيّر زرّ موافق الإعداد، وتُعاد تهيئة النافذة عند الإغلاق.'),
-    'tt_layout': ('TizenTube layout', 'تخطيط TizenTube'),
+    'tt_layout': ('Custom layout', 'التخطيط الخاص'),
+    'tt_avatar': ('Account picture', 'صورة الحساب'),
+    'avatar_none': ('None', 'لا توجد'),
+    'avatar_pick': ('Choose a picture…', 'اختيار صورة…'),
+    'avatar_remove': ('Remove the picture', 'إزالة الصورة'),
+    'avatar_bad': ("Couldn't use that picture", 'تعذّر استخدام تلك الصورة'),
     'bg': ('Page colour', 'لون الصفحة'),
     'rail': ('Side menu colour', 'لون القائمة الجانبية'),
     'columns': ('Tiles per row', 'عدد البطاقات في الصف'),
@@ -115,7 +125,7 @@ _TEXT = {
     'tt_hide': ('Player bar hides after', 'يختفي شريط المشغّل بعد'),
     'tt_toasts': ('Skip notices', 'إشعارات التخطّي'),
     'audio_ar': ('Arabic audio first', 'الصوت العربي أولاً'),
-    'more': ('All TizenTube settings in AB Tools', 'كل إعدادات TizenTube في AB Tools'),
+    'more': ('All of these settings in AB Tools', 'كل هذه الإعدادات في AB Tools'),
     'youtube_settings': ("YouTube add-on's settings", 'إعدادات إضافة يوتيوب'),
     'default': ("YouTube's", 'افتراضي يوتيوب'),
     'off': ('Off', 'إيقاف'),
@@ -507,7 +517,7 @@ def _patch_window(window_mod, skin, items):
                  '_run_action', '_open_browse', '_load_page', '_subscription_choice', 'onAction', 'onClick'):
         if not hasattr(cls, name):
             raise AttributeError('TVWindow.%s missing' % name)
-    base = {name: getattr(cls, name) for name in ('_load_rail', '_open_entry', '_show_rows', '_move', '_push',
+    base = {name: getattr(cls, name) for name in ('_load_rail', '_fill_rail', '_open_entry', '_show_rows', '_move', '_push',
                                                     '_back', '_load_page', 'onAction', 'onClick', '_init', '_tile')}
     rail_ids = window_mod.RAIL
     action_back = getattr(window_mod, 'ACTION_BACK', (9, 10, 92))
@@ -539,6 +549,21 @@ def _patch_window(window_mod, skin, items):
             self._fill_rail()
         except Exception as exc:
             _log('side menu: %s' % exc, xbmc.LOGWARNING)
+
+    def _fill_rail(self):
+        base['_fill_rail'](self)
+        if not active():
+            return
+        picture = avatar_path()
+        if not picture:
+            return
+        try:
+            index = self.rail_ids.index('accounts')
+            li = self.getControl(rail_ids).getListItem(index)
+            li.setArt({'icon': picture, 'thumb': picture})
+            li.setProperty('round', '1')
+        except (ValueError, RuntimeError, AttributeError):
+            pass
 
     def _open_entry(self, entry):
         if entry.get('id') == RAIL_ENTRY:
@@ -671,7 +696,8 @@ def _patch_window(window_mod, skin, items):
                 return None
         return base['onClick'](self, control_id)
 
-    members = {'_abk_tt': None, '_abk_rtl_lists': None, 'getControl': getControl, '_tile': _tile, '_load_rail': _load_rail, '_open_entry': _open_entry, '_show_rows': _show_rows, '_move': _move,
+    members = {'_abk_tt': None, '_abk_rtl_lists': None, 'getControl': getControl, '_tile': _tile, '_load_rail': _load_rail,
+               '_fill_rail': _fill_rail, '_open_entry': _open_entry, '_show_rows': _show_rows, '_move': _move,
                '_push': _push, '_back': _back, '_load_page': _load_page, '_init': _init,
                'onAction': onAction, 'onClick': onClick,
                '__module__': cls.__module__, '__doc__': cls.__doc__}
@@ -1050,6 +1076,7 @@ def _sections():
              [_t('never')] + ['%d %s' % (d, _t('mins')) for d in (1, 2, 5, 10, 15, 30)]),
             ('dim_level', 'choice', [50, 70, 80, 90], ['50%', '70%', '80%', '90%']),
             ('dearrow', 'choice', [0, 1, 2], [off, _t('titles'), _t('titles_thumbs')]),
+            ('tt_avatar', 'image', None, None),
             ('tt_kodi_kb', 'bool', None, None),
             ('tt_rtl', 'bool', None, None),
         ]),
@@ -1083,7 +1110,7 @@ SETTING_DEFAULTS = {'tt_layout': True, 'bg': '', 'rail': '', 'columns': 0, 'zoom
                     'tt_hide': 6, 'tt_toasts': True, 'audio_ar': True, 'tt_kodi_kb': False, 'tt_rtl': True}
 SB_DEFAULTS = {'sponsor': 1, 'selfpromo': 1, 'interaction': 1, 'intro': 2, 'outro': 2, 'preview': 1, 'hook': 0,
                'filler': 0, 'music_offtopic': 1, 'poi_highlight': 2}  # tt_player.DEFAULT_CATS
-LOOK_KEYS = ('tt_rtl', 'tt_layout', 'bg', 'rail', 'columns', 'zoom', 'clock', 'clock_secs', 'dim', 'dim_level', 'previews')
+LOOK_KEYS = ('tt_avatar', 'tt_rtl', 'tt_layout', 'bg', 'rail', 'columns', 'zoom', 'clock', 'clock_secs', 'dim', 'dim_level', 'previews')
 
 
 def _value(cfg, key):
@@ -1122,6 +1149,10 @@ class TTSettings(xbmcgui.WindowXMLDialog):
             li = xbmcgui.ListItem(_t(name))
             if kind == 'bool':
                 li.setProperty('switch', 'on' if _value(cfg, key) else 'off')
+            elif kind == 'image':
+                path = avatar_path(cfg)
+                li.setLabel2(os.path.basename(cfg.get('tt_avatar_name') or '') or _t('avatar_none') if path
+                             else _t('avatar_none'))
             elif kind == 'choice':
                 value = _value(cfg, key)
                 if isinstance(value, str) and key in ('bg', 'rail'):
@@ -1158,6 +1189,11 @@ class TTSettings(xbmcgui.WindowXMLDialog):
             self.after = key
             self.close()
             return
+        if kind == 'image':
+            if choose_avatar(cfg):
+                self.changed.add(key)
+            self._fill(position)
+            return
         if kind == 'bool':
             new = not _value(cfg, key)
         else:
@@ -1182,6 +1218,43 @@ class TTSettings(xbmcgui.WindowXMLDialog):
             write_config({key: new})
         self.changed.add(key)
         self._fill(position)
+
+
+AVATAR_DIR = 'special://profile/addon_data/plugin.program.abukarimtools/'
+AVATAR_TYPES = '.jpg|.jpeg|.png|.webp|.gif|.bmp'
+
+
+def avatar_path(cfg=None):
+    """The account picture AB Tools keeps (a copy in its data folder), if it is still there."""
+    cfg = read_config() if cfg is None else cfg
+    path = cfg.get('tt_avatar') or ''
+    return path if path and xbmcvfs.exists(path) else ''
+
+
+def choose_avatar(cfg):
+    """Pick a picture for the account (or take it away). A copy goes into AB Tools' data folder under a new name each
+    time, so Kodi's picture cache shows the new one at once. True when it changed."""
+    old = avatar_path(cfg)
+    if old:
+        pick = xbmcgui.Dialog().select(_t('tt_avatar'), [_t('avatar_pick'), _t('avatar_remove')])
+        if pick < 0:
+            return False
+        if pick == 1:
+            xbmcvfs.delete(old)
+            write_config({'tt_avatar': '', 'tt_avatar_name': ''})
+            return True
+    source = xbmcgui.Dialog().browse(2, _t('tt_avatar'), 'files', AVATAR_TYPES)
+    if not source or source.endswith(('/', '\\')):
+        return False
+    ext = os.path.splitext(source)[1].lower() or '.jpg'
+    target = '%stt_avatar_%d%s' % (AVATAR_DIR, int(time.time()), ext)
+    if not xbmcvfs.copy(source, target):
+        xbmcgui.Dialog().notification(_t('tt'), _t('avatar_bad'), xbmcgui.NOTIFICATION_WARNING, 3000, False)
+        return False
+    if old and old != target:
+        xbmcvfs.delete(old)
+    write_config({'tt_avatar': target, 'tt_avatar_name': os.path.basename(source.rstrip('/\\'))})
+    return True
 
 
 def _render_settings(skin):

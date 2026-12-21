@@ -17,12 +17,17 @@ what a part relies on, that part is skipped and logged, and the window still ope
   layout    titles on two lines (Kodi cuts a right-to-left line at its start) and aligned right when
             they read right to left; the plot too
   counts    "views" / "watching" / "likes" in Arabic when Kodi is in Arabic ("43 ألف مشاهدة", not "43K مشاهدة")
+  strings   (5.2.54) YouTube's own words in Arabic when Kodi is in Arabic - menus, context menus, dialogs, its
+            settings: AB Tools' table (resources/youtube_tv/abk_yt_ar.json), each line used only while the installed
+            YouTube still has that English text for that number; the same lines written as YouTube's Arabic
+            strings.po (resource.language.ar_sa), which Kodi reads for YouTube's settings from the next start
   parser    (5.2.51) YouTube's tiles in Arabic ("43 ألف مشاهدة", "قبل 16 ساعة", "2.4 مليون مشترك") read as views,
             age and subscribers: YouTube's parser knew those words in English, German, French and Spanish only, so
             an Arabic tile lost its views and age
 
 A YouTube version that has these fixes itself (tv/skin.py defines OWN_PREFIX) is left alone."""
 import copy
+import json
 import os
 import re
 import types
@@ -33,7 +38,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '5'
+VERSION = '6'
 OWN_PREFIX = 'abk_yt_'
 LRM = '‎'
 RLM = '‏'
@@ -337,6 +342,76 @@ def _patch_layout(skin):
     skin.render = render
 
 
+# ---- YouTube's words in Arabic ----------------------------------------------------------------------
+
+AR_TABLE = 'special://home/addons/plugin.program.abukarimtools/resources/youtube_tv/abk_yt_ar.json'
+AR_PO = os.path.join('resources', 'language', 'resource.language.ar_sa', 'strings.po')
+EN_PO = os.path.join('resources', 'language', 'resource.language.en_gb', 'strings.po')
+_PO_ENTRY = re.compile(r'msgctxt "#(\d+)"\s*\nmsgid "((?:[^"\\]|\\.)*)"')
+
+
+def _kodi_arabic():
+    try:
+        return (xbmc.getLanguage(xbmc.ISO_639_1) or '').lower()[:2] == 'ar'
+    except Exception:
+        return False
+
+
+def _po_text(value):
+    return value.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
+
+
+def _patch_strings(kodi):
+    """YouTube's strings in Arabic, checked against the English this YouTube has (a number reused for another text
+    keeps its English); the checked lines also written as its Arabic strings.po for the screens Kodi draws itself."""
+    if not _kodi_arabic():
+        return 0
+    with open(xbmcvfs.translatePath(AR_TABLE), encoding='utf-8') as handle:
+        table = json.load(handle)['strings']
+    root = xbmcvfs.translatePath(kodi.ADDON.getAddonInfo('path'))
+    with open(os.path.join(root, EN_PO), encoding='utf-8') as handle:
+        installed = dict(_PO_ENTRY.findall(handle.read()))
+    good = {}
+    for sid, pair in table.items():
+        if installed.get(sid) == pair.get('en') and pair.get('ar'):
+            good[int(sid)] = pair['ar']
+    if not good:
+        return 0
+    original = kodi.string
+
+    def string(string_id):
+        return good.get(string_id) or original(string_id)
+    kodi.string = string  # kodi.formatted and every page call kodi.string: they get the Arabic
+
+    lines = ['# Kodi Media Center language file', '# Addon Name: YouTube', '# Addon id: plugin.video.youtube',
+             '# Written by AB Tools (abk_tvfix) from its Arabic table, for the English of this YouTube version.',
+             'msgid ""', 'msgstr ""', '"Project-Id-Version: plugin.video.youtube\\n"',
+             '"MIME-Version: 1.0\\n"', '"Content-Type: text/plain; charset=UTF-8\\n"',
+             '"Content-Transfer-Encoding: 8bit\\n"', '"Language: ar_SA\\n"',
+             '"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : '
+             'n%100>=11 ? 4 : 5;\\n"', '']
+    for sid in sorted(good):
+        lines += ['msgctxt "#%d"' % sid, 'msgid "%s"' % installed[str(sid)], 'msgstr "%s"' % _po_text(good[sid]), '']
+    text = '\n'.join(lines)
+    target = os.path.join(root, AR_PO)
+    try:
+        with open(target, encoding='utf-8') as handle:
+            same = handle.read() == text
+    except OSError:
+        same = False
+    if not same:
+        try:
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            temp = '%s.%d.tmp' % (target, os.getpid())
+            with open(temp, 'w', encoding='utf-8') as handle:
+                handle.write(text)
+            os.replace(temp, target)
+            _log('strings: Arabic strings.po written (%d lines) - Kodi reads it from its next start' % len(good))
+        except OSError as exc:
+            _log('strings: strings.po not written: %s' % exc, xbmc.LOGWARNING)
+    return len(good)
+
+
 # ---- Arabic counts in YouTube's parser ------------------------------------------------------------------
 
 _AR_NUM = r'\d[\d.,]*\s*(?:ألف|آلاف|مليون|ملايين|مليار)?\s*'
@@ -451,6 +526,13 @@ def apply():
         _log('jsonsave: safe temp files')
     except Exception as exc:
         _log('jsonsave skipped: %s' % exc, xbmc.LOGWARNING)
+    # 5.2.54: YouTube's own words in Arabic
+    try:
+        count = _patch_strings(importlib.import_module(yt + '.kodi'))
+        if count:
+            _log('strings: %d in Arabic' % count)
+    except Exception as exc:
+        _log('strings skipped: %s' % exc, xbmc.LOGWARNING)
     # 5.2.51: Arabic views, age and subscribers on YouTube's tiles
     try:
         _patch_parser(importlib.import_module(yt + '.parser'))

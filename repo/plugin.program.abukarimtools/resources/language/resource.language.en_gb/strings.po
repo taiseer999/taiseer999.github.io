@@ -5309,6 +5309,6 @@ msgid "Key moments"
 msgstr ""
 
 msgctxt "#32859"
-msgid "TizenTube layout (menus, search, channel page)"
+msgid "Custom layout (menus, search, channel page)"
 msgstr ""
 

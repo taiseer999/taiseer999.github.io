@@ -1520,7 +1520,7 @@ STRINGS = {
     32726: ('s', 'ث'),
     32727: ('Restore the defaults', 'استعادة الإعدادات الافتراضية'),
     32728: ('Saved. It applies the next time the YouTube TV interface opens.', 'حُفظ. يُطبَّق في المرة القادمة التي تُفتح فيها واجهة التلفاز في YouTube.'),
-    32729: ("TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, autoplay previews (the focused video plays where its picture is), a clock, screen dimming and DeArrow titles. Kept by AB Tools after every YouTube update.", 'مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته، وساعة، وتعتيم الشاشة، وعناوين DeArrow. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube.'),
+    32729: ("TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, autoplay previews (the focused video plays where its picture is), a clock, screen dimming and DeArrow titles. Kept by AB Tools after every YouTube update.", 'المظهر الخاص لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته، وساعة، وتعتيم الشاشة، وعناوين DeArrow. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube.'),
     # 5.2.8
     32730: ('Full screen after the whole preview', 'ملء الشاشة بعد انتهاء المعاينة'),
     # 5.2.9
@@ -1554,7 +1554,7 @@ STRINGS = {
     32753: ('Stopped stuck add-on:', 'أُوقفت إضافة عالقة:'),
     32754: ('Player reset - play the video again.', 'أُعيد ضبط المشغّل، شغّل الفيديو مرة أخرى.'),
     # 5.2.34: YouTube - TizenTube player (tt_player.py)
-    32755: ('TizenTube player', 'مشغّل TizenTube'),
+    32755: ('TizenTube player', 'المشغّل الخاص'),
     32756: ('Button that opens the player bar', 'الزر الذي يفتح شريط المشغّل'),
     32757: ('Long-press OK', 'ضغطة مطوّلة على موافق'),
     32758: ('Down', 'السهم السفلي'),
@@ -1656,5 +1656,5 @@ STRINGS = {
     32856: ('Super Thanks is sent from the YouTube app. Scan this code to open the video on your phone.', 'يُرسَل الشكر المميّز من تطبيق يوتيوب. امسح هذا الرمز لفتح الفيديو على هاتفك.'),
     32857: ('Channel not known yet - try again in a moment', 'القناة غير معروفة بعد، أعد المحاولة بعد قليل'),
     32858: ('Key moments', 'اللحظات الرئيسية'),
-    32859: ('TizenTube layout (menus, search, channel page)', 'تخطيط TizenTube (القوائم والبحث وصفحة القناة)'),
+    32859: ('Custom layout (menus, search, channel page)', 'التخطيط الخاص (القوائم والبحث وصفحة القناة)'),
 }

@@ -4798,7 +4798,7 @@ msgstr "حُفظ. يُطبَّق في المرة القادمة التي تُف�
 
 msgctxt "#32729"
 msgid "TizenTube's look for the YouTube TV interface: page and side menu colours, tiles per row and how much the focused tile grows, autoplay previews (the focused video plays where its picture is), a clock, screen dimming and DeArrow titles. Kept by AB Tools after every YouTube update."
-msgstr "مظهر TizenTube لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته، وساعة، وتعتيم الشاشة، وعناوين DeArrow. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube."
+msgstr "المظهر الخاص لواجهة التلفاز في YouTube: لون الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف ومقدار تكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته، وساعة، وتعتيم الشاشة، وعناوين DeArrow. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube."
 
 msgctxt "#32730"
 msgid "Full screen after the whole preview"
@@ -4902,7 +4902,7 @@ msgstr "أُعيد ضبط المشغّل، شغّل الفيديو مرة أخر
 
 msgctxt "#32755"
 msgid "TizenTube player"
-msgstr "مشغّل TizenTube"
+msgstr "المشغّل الخاص"
 
 msgctxt "#32756"
 msgid "Button that opens the player bar"
@@ -5309,6 +5309,6 @@ msgid "Key moments"
 msgstr "اللحظات الرئيسية"
 
 msgctxt "#32859"
-msgid "TizenTube layout (menus, search, channel page)"
-msgstr "تخطيط TizenTube (القوائم والبحث وصفحة القناة)"
+msgid "Custom layout (menus, search, channel page)"
+msgstr "التخطيط الخاص (القوائم والبحث وصفحة القناة)"
 

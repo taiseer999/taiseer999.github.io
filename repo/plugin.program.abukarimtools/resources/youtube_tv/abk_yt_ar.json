@@ -1,0 +1,1397 @@
+{
+ "_about": "AB Tools: plugin.video.youtube's strings in Arabic (Modern Standard). 'en' is YouTube's English msgid exactly as in its strings.po: a translation is used only while the installed YouTube still has that English text for that number (abk_tvfix).",
+ "strings": {
+  "30000": {
+   "en": "General",
+   "ar": "عام"
+  },
+  "30001": {
+   "en": "Ask \\\"Who's watching?\\\" when opening the add-on",
+   "ar": "السؤال «من يشاهد؟» عند فتح الإضافة"
+  },
+  "30002": {
+   "en": "Content region (two-letter code, empty = automatic)",
+   "ar": "منطقة المحتوى (رمز من حرفين، فارغ = تلقائي)"
+  },
+  "30010": {
+   "en": "Menu",
+   "ar": "القائمة"
+  },
+  "30011": {
+   "en": "Customise main menu",
+   "ar": "تخصيص القائمة الرئيسية"
+  },
+  "30012": {
+   "en": "Hide Shorts",
+   "ar": "إخفاء Shorts"
+  },
+  "30013": {
+   "en": "Hide watched videos",
+   "ar": "إخفاء الفيديوهات التي شوهدت"
+  },
+  "30014": {
+   "en": "Treat as watched from (% played)",
+   "ar": "اعتبار الفيديو مشاهَداً من (نسبة التشغيل %)"
+  },
+  "30015": {
+   "en": "Sort subscribed channels A-Z",
+   "ar": "ترتيب القنوات المشترك فيها أبجدياً"
+  },
+  "30016": {
+   "en": "Show subscribed channels in the main menu",
+   "ar": "إظهار القنوات المشترك فيها في القائمة الرئيسية"
+  },
+  "30017": {
+   "en": "Reset main menu",
+   "ar": "إعادة ضبط القائمة الرئيسية"
+  },
+  "30018": {
+   "en": "Main menu",
+   "ar": "القائمة الرئيسية"
+  },
+  "30019": {
+   "en": "Show each shelf as a folder (off = list all shelves' videos on one page)",
+   "ar": "إظهار كل رفّ في مجلد (إيقاف = عرض فيديوهات كل الرفوف في صفحة واحدة)"
+  },
+  "30020": {
+   "en": "Playback",
+   "ar": "التشغيل"
+  },
+  "30021": {
+   "en": "Maximum quality",
+   "ar": "أعلى جودة"
+  },
+  "30022": {
+   "en": "Preferred video codec",
+   "ar": "ترميز الفيديو المفضّل"
+  },
+  "30023": {
+   "en": "Allow HDR",
+   "ar": "السماح بـ HDR"
+  },
+  "30024": {
+   "en": "Preferred audio track",
+   "ar": "المسار الصوتي المفضّل"
+  },
+  "30025": {
+   "en": "Automatic",
+   "ar": "تلقائي"
+  },
+  "30026": {
+   "en": "Original",
+   "ar": "الأصلي"
+  },
+  "30027": {
+   "en": "Kodi language",
+   "ar": "لغة Kodi"
+  },
+  "30028": {
+   "en": "Any",
+   "ar": "أيّ"
+  },
+  "30030": {
+   "en": "Subtitles",
+   "ar": "الترجمة"
+  },
+  "30031": {
+   "en": "Include auto-generated subtitles",
+   "ar": "تضمين الترجمة المُنشأة تلقائياً"
+  },
+  "30032": {
+   "en": "Translate subtitles to (language code, empty = Kodi language)",
+   "ar": "ترجمة النصوص إلى (رمز اللغة، فارغ = لغة Kodi)"
+  },
+  "30033": {
+   "en": "More translation languages (comma-separated codes)",
+   "ar": "لغات ترجمة إضافية (رموز مفصولة بفواصل)"
+  },
+  "30040": {
+   "en": "Accounts",
+   "ar": "الحسابات"
+  },
+  "30041": {
+   "en": "Sign in",
+   "ar": "تسجيل الدخول"
+  },
+  "30042": {
+   "en": "Switch account",
+   "ar": "تبديل الحساب"
+  },
+  "30043": {
+   "en": "Sign out",
+   "ar": "تسجيل الخروج"
+  },
+  "30044": {
+   "en": "Add watched videos to YouTube history",
+   "ar": "إضافة الفيديوهات المشاهَدة إلى سجلّ يوتيوب"
+  },
+  "30045": {
+   "en": "When signed in, tell YouTube what you watch so it appears in your history and keeps your progress.",
+   "ar": "عند تسجيل الدخول، يُبلَّغ يوتيوب بما تشاهده ليظهر في سجلّك ويحفظ موضع توقّفك."
+  },
+  "30046": {
+   "en": "Pages to load at once",
+   "ar": "عدد الصفحات المحمّلة دفعة واحدة"
+  },
+  "30047": {
+   "en": "How many of YouTube's pages each list loads before Next page. More pages make longer lists but take longer to open.",
+   "ar": "عدد صفحات يوتيوب التي تحمّلها كل قائمة قبل «الصفحة التالية». المزيد من الصفحات يطيل القوائم لكنه يبطئ فتحها."
+  },
+  "30100": {
+   "en": "Search",
+   "ar": "بحث"
+  },
+  "30101": {
+   "en": "New search",
+   "ar": "بحث جديد"
+  },
+  "30102": {
+   "en": "Next page",
+   "ar": "الصفحة التالية"
+  },
+  "30103": {
+   "en": "Go to channel",
+   "ar": "الانتقال إلى القناة"
+  },
+  "30104": {
+   "en": "Related videos",
+   "ar": "فيديوهات ذات صلة"
+  },
+  "30106": {
+   "en": "Pin to main menu",
+   "ar": "تثبيت في القائمة الرئيسية"
+  },
+  "30107": {
+   "en": "Unpin from main menu",
+   "ar": "إلغاء التثبيت من القائمة الرئيسية"
+  },
+  "30108": {
+   "en": "Accounts",
+   "ar": "الحسابات"
+  },
+  "30109": {
+   "en": "Sign in with a TV code",
+   "ar": "تسجيل الدخول برمز التلفاز"
+  },
+  "30110": {
+   "en": "On a phone or computer, go to [B]%s[/B] and enter this code:",
+   "ar": "على هاتف أو حاسوب، انتقل إلى [B]%s[/B] وأدخل هذا الرمز:"
+  },
+  "30111": {
+   "en": "Waiting for you to approve the sign-in…",
+   "ar": "في انتظار موافقتك على تسجيل الدخول…"
+  },
+  "30112": {
+   "en": "Signed in as %s",
+   "ar": "تم تسجيل الدخول باسم %s"
+  },
+  "30113": {
+   "en": "Sign-in failed: %s",
+   "ar": "تعذّر تسجيل الدخول: %s"
+  },
+  "30114": {
+   "en": "Who's watching?",
+   "ar": "من يشاهد؟"
+  },
+  "30115": {
+   "en": "Guest (signed out)",
+   "ar": "ضيف (دون تسجيل دخول)"
+  },
+  "30116": {
+   "en": "Show or hide menu items",
+   "ar": "إظهار عناصر القائمة أو إخفاؤها"
+  },
+  "30117": {
+   "en": "Reorder menu items",
+   "ar": "إعادة ترتيب عناصر القائمة"
+  },
+  "30118": {
+   "en": "Move \\\"%s\\\" to position",
+   "ar": "نقل «%s» إلى الموضع"
+  },
+  "30119": {
+   "en": "Main menu updated",
+   "ar": "تم تحديث القائمة الرئيسية"
+  },
+  "30120": {
+   "en": "No playable streams were found for this video",
+   "ar": "لم يُعثر على مصادر قابلة للتشغيل لهذا الفيديو"
+  },
+  "30121": {
+   "en": "Choose an item to move",
+   "ar": "اختر عنصراً لنقله"
+  },
+  "30122": {
+   "en": "Done",
+   "ar": "تم"
+  },
+  "30123": {
+   "en": "Signed out",
+   "ar": "تم تسجيل الخروج"
+  },
+  "30124": {
+   "en": "This page is empty",
+   "ar": "هذه الصفحة فارغة"
+  },
+  "30125": {
+   "en": "Sign in to see this page",
+   "ar": "سجّل الدخول لرؤية هذه الصفحة"
+  },
+  "30126": {
+   "en": "Play all",
+   "ar": "تشغيل الكل"
+  },
+  "30127": {
+   "en": "Live",
+   "ar": "مباشر"
+  },
+  "30128": {
+   "en": "Remove from search history",
+   "ar": "إزالة من سجلّ البحث"
+  },
+  "30129": {
+   "en": "Request failed: %s",
+   "ar": "تعذّر الطلب: %s"
+  },
+  "30130": {
+   "en": "Code expired, try again",
+   "ar": "انتهت صلاحية الرمز، حاول مرة أخرى"
+  },
+  "30131": {
+   "en": "Account %s",
+   "ar": "الحساب %s"
+  },
+  "30132": {
+   "en": "Signed-in account no longer valid, sign in again",
+   "ar": "لم يعد الحساب المسجَّل صالحاً، سجّل الدخول مرة أخرى"
+  },
+  "30133": {
+   "en": "Featured",
+   "ar": "مميّز"
+  },
+  "30134": {
+   "en": "Channels",
+   "ar": "القنوات"
+  },
+  "30135": {
+   "en": "YouTube is busy right now, try again in a moment",
+   "ar": "يوتيوب مشغول الآن، حاول بعد لحظات"
+  },
+  "30136": {
+   "en": "YouTube couldn't open this page",
+   "ar": "تعذّر على يوتيوب فتح هذه الصفحة"
+  },
+  "30137": {
+   "en": "YouTube isn't responding, try again later",
+   "ar": "يوتيوب لا يستجيب، حاول لاحقاً"
+  },
+  "30138": {
+   "en": "Can't reach YouTube, check the network connection",
+   "ar": "تعذّر الوصول إلى يوتيوب، تحقّق من اتصال الشبكة"
+  },
+  "30139": {
+   "en": "Chapters",
+   "ar": "الفصول"
+  },
+  "30140": {
+   "en": "This video has no chapters",
+   "ar": "لا توجد فصول في هذا الفيديو"
+  },
+  "30141": {
+   "en": "Watched %d%%",
+   "ar": "شوهد %d%%"
+  },
+  "30142": {
+   "en": "Watched",
+   "ar": "شوهد"
+  },
+  "30143": {
+   "en": "Advanced",
+   "ar": "متقدّم"
+  },
+  "30144": {
+   "en": "Service port",
+   "ar": "منفذ الخدمة"
+  },
+  "30145": {
+   "en": "Local port for the add-on's background service, which serves video manifests and subtitles to the player. Only this device can reach it. Change it if another add-on or program needs this port; 0 picks any free port.",
+   "ar": "المنفذ المحلي لخدمة الإضافة في الخلفية، التي تقدّم ملفات الفيديو والترجمة إلى المشغّل. لا يصل إليه إلا هذا الجهاز. غيّره إن احتاجت إضافة أو برنامج آخر هذا المنفذ؛ والقيمة 0 تختار أيّ منفذ متاح."
+  },
+  "30146": {
+   "en": "Port %d is in use, using %d",
+   "ar": "المنفذ %d مستخدم، يُستخدم %d"
+  },
+  "30150": {
+   "en": "Maintenance",
+   "ar": "الصيانة"
+  },
+  "30151": {
+   "en": "Cached pages",
+   "ar": "الصفحات المخزّنة"
+  },
+  "30152": {
+   "en": "Temporary files",
+   "ar": "الملفات المؤقتة"
+  },
+  "30153": {
+   "en": "Channel art and descriptions",
+   "ar": "صور القنوات والأوصاف"
+  },
+  "30154": {
+   "en": "Search history",
+   "ar": "سجلّ البحث"
+  },
+  "30155": {
+   "en": "YouTube visitor ID",
+   "ar": "معرّف الزائر في يوتيوب"
+  },
+  "30156": {
+   "en": "All of the above",
+   "ar": "كل ما سبق"
+  },
+  "30157": {
+   "en": "%s will be cleared. Continue?",
+   "ar": "سيُمسح %s. هل تريد المتابعة؟"
+  },
+  "30158": {
+   "en": "Cleared: %s",
+   "ar": "تم مسح: %s"
+  },
+  "30159": {
+   "en": "Nothing to clear",
+   "ar": "لا يوجد ما يُمسح"
+  },
+  "30160": {
+   "en": "Clear",
+   "ar": "مسح"
+  },
+  "30161": {
+   "en": "Fetch descriptions for listed videos",
+   "ar": "جلب أوصاف الفيديوهات المعروضة"
+  },
+  "30162": {
+   "en": "Read each listed video's watch page for its full description, subscribers and likes before the listing is shown. Descriptions are kept for 30 days, so only new videos are read again. Turn off for faster listings.",
+   "ar": "قراءة صفحة كل فيديو معروض لجلب وصفه الكامل وعدد المشتركين والإعجابات قبل عرض القائمة. تُحفظ الأوصاف 30 يوماً فلا يُقرأ مجدداً إلا الجديد. أوقفه لتسريع القوائم."
+  },
+  "30167": {
+   "en": "TV interface",
+   "ar": "واجهة التلفاز"
+  },
+  "30168": {
+   "en": "Upcoming",
+   "ar": "قادم"
+  },
+  "30169": {
+   "en": "Playlist",
+   "ar": "قائمة تشغيل"
+  },
+  "30170": {
+   "en": "Loading…",
+   "ar": "جارٍ التحميل…"
+  },
+  "30171": {
+   "en": "Clear search history",
+   "ar": "مسح سجلّ البحث"
+  },
+  "30172": {
+   "en": "Forget all %d past searches",
+   "ar": "نسيان كل عمليات البحث السابقة (%d)"
+  },
+  "30173": {
+   "en": "Forget every past search?",
+   "ar": "هل تريد نسيان كل عمليات البحث السابقة؟"
+  },
+  "30174": {
+   "en": "Recent searches",
+   "ar": "عمليات البحث الأخيرة"
+  },
+  "30175": {
+   "en": "Type what to search YouTube for",
+   "ar": "اكتب ما تريد البحث عنه في يوتيوب"
+  },
+  "30176": {
+   "en": "Search again for \\\"%s\\\"",
+   "ar": "البحث مجدداً عن «%s»"
+  },
+  "30177": {
+   "en": "Show Accounts in the main menu",
+   "ar": "إظهار الحسابات في القائمة الرئيسية"
+  },
+  "30178": {
+   "en": "Image quality",
+   "ar": "جودة الصور"
+  },
+  "30179": {
+   "en": "How large the thumbnails, channel pictures and banners are. YouTube sends them small; larger looks sharper on a big screen but takes longer to load and more room in Kodi's cache.",
+   "ar": "حجم الصور المصغّرة وصور القنوات والأغلفة. يرسلها يوتيوب صغيرة؛ والأكبر أوضح على الشاشات الكبيرة لكنه أبطأ تحميلاً ويشغل مساحة أكبر في ذاكرة Kodi المؤقتة."
+  },
+  "30180": {
+   "en": "High",
+   "ar": "عالية"
+  },
+  "30181": {
+   "en": "Medium",
+   "ar": "متوسطة"
+  },
+  "30182": {
+   "en": "As sent by YouTube",
+   "ar": "كما يرسلها يوتيوب"
+  },
+  "30183": {
+   "en": "YouTube wants to confirm you're not a bot. This mostly happens on a VPN; try playing with Kodi left out of the VPN",
+   "ar": "يريد يوتيوب التأكّد من أنك لست روبوتاً. يحدث هذا غالباً مع شبكات VPN؛ جرّب التشغيل مع إخراج Kodi من الـVPN"
+  },
+  "30184": {
+   "en": "Play (choose quality)",
+   "ar": "تشغيل (اختيار الجودة)"
+  },
+  "30185": {
+   "en": "Choose quality",
+   "ar": "اختيار الجودة"
+  },
+  "30187": {
+   "en": "Skip segments using SponsorBlock",
+   "ar": "تخطّي المقاطع باستخدام SponsorBlock"
+  },
+  "30188": {
+   "en": "Look up crowd-sourced segment times on sponsor.ajay.app when a video plays. Only part of a hash of the video ID is sent.",
+   "ar": "البحث عن أوقات المقاطع التي يحدّدها المجتمع على sponsor.ajay.app عند تشغيل فيديو. لا يُرسل إلا جزء من بصمة معرّف الفيديو."
+  },
+  "30189": {
+   "en": "Segment categories",
+   "ar": "فئات المقاطع"
+  },
+  "30190": {
+   "en": "Sponsor",
+   "ar": "الراعي"
+  },
+  "30191": {
+   "en": "Unpaid/self promotion",
+   "ar": "ترويج غير مدفوع / ذاتي"
+  },
+  "30192": {
+   "en": "Interaction reminder",
+   "ar": "تذكير بالتفاعل"
+  },
+  "30193": {
+   "en": "Intermission/intro animation",
+   "ar": "فاصل / رسوم المقدّمة"
+  },
+  "30194": {
+   "en": "Endcards/credits",
+   "ar": "بطاقات النهاية / الشارة"
+  },
+  "30195": {
+   "en": "Preview/recap",
+   "ar": "معاينة / ملخّص"
+  },
+  "30196": {
+   "en": "Hook/greetings",
+   "ar": "الافتتاحية / التحية"
+  },
+  "30197": {
+   "en": "Tangents/jokes",
+   "ar": "استطرادات / نكات"
+  },
+  "30198": {
+   "en": "Music: non-music section",
+   "ar": "موسيقى: مقطع غير موسيقي"
+  },
+  "30199": {
+   "en": "Segment action",
+   "ar": "إجراء المقطع"
+  },
+  "30200": {
+   "en": "Skip automatically",
+   "ar": "التخطّي تلقائياً"
+  },
+  "30201": {
+   "en": "Show markers only",
+   "ar": "إظهار العلامات فقط"
+  },
+  "30202": {
+   "en": "Skip by seeking instead of using EDL",
+   "ar": "التخطّي بالقفز بدل ملف EDL"
+  },
+  "30203": {
+   "en": "Seek past segments from the add-on rather than passing an EDL file to Kodi. Used anyway when Kodi does not support EDL for add-ons.",
+   "ar": "القفز فوق المقاطع من الإضافة بدل تمرير ملف EDL إلى Kodi. يُستخدم على أي حال حين لا يدعم Kodi ملفات EDL للإضافات."
+  },
+  "30204": {
+   "en": "New uploads",
+   "ar": "أحدث الفيديوهات"
+  },
+  "30205": {
+   "en": "Network",
+   "ar": "الشبكة"
+  },
+  "30206": {
+   "en": "Proxy",
+   "ar": "الوكيل (Proxy)"
+  },
+  "30207": {
+   "en": "Send everything the add-on fetches from the internet (YouTube, sign-in, subtitles, thumbnails, SponsorBlock, and video unless turned off below) through a proxy, for example where YouTube is blocked.",
+   "ar": "تمرير كل ما تجلبه الإضافة من الإنترنت (يوتيوب، تسجيل الدخول، الترجمة، الصور المصغّرة، SponsorBlock، والفيديو ما لم يُوقف أدناه) عبر وكيل، مثلاً حيث يُحجب يوتيوب."
+  },
+  "30208": {
+   "en": "None",
+   "ar": "لا شيء"
+  },
+  "30211": {
+   "en": "Proxy server",
+   "ar": "خادم الوكيل"
+  },
+  "30212": {
+   "en": "The proxy's host name or IP address. With SOCKS5, YouTube's addresses are looked up by the proxy.",
+   "ar": "اسم مضيف الوكيل أو عنوان IP الخاص به. مع SOCKS5 يبحث الوكيل عن عناوين يوتيوب."
+  },
+  "30213": {
+   "en": "Proxy port",
+   "ar": "منفذ الوكيل"
+  },
+  "30214": {
+   "en": "Proxy username",
+   "ar": "اسم مستخدم الوكيل"
+  },
+  "30215": {
+   "en": "Proxy password",
+   "ar": "كلمة مرور الوكيل"
+  },
+  "30216": {
+   "en": "Leave empty when the proxy needs no sign-in.",
+   "ar": "اتركه فارغاً إن لم يتطلّب الوكيل تسجيل دخول."
+  },
+  "30217": {
+   "en": "Send video through the proxy",
+   "ar": "تمرير الفيديو عبر الوكيل"
+  },
+  "30218": {
+   "en": "Video is played by InputStream Adaptive, which can't use an add-on's proxy, so the add-on's background service fetches it through the proxy and passes it on. Turn off if video plays fine without the proxy: passing it on takes some of the device's processor.",
+   "ar": "يشغّل InputStream Adaptive الفيديو ولا يستطيع استخدام وكيل الإضافة، فتجلبه خدمة الإضافة في الخلفية عبر الوكيل وتمرّره. أوقفه إن كان الفيديو يعمل جيداً دون الوكيل، فالتمرير يستهلك بعض قدرة المعالج."
+  },
+  "30219": {
+   "en": "Audio",
+   "ar": "الصوت"
+  },
+  "30220": {
+   "en": "Audio formats",
+   "ar": "صيغ الصوت"
+  },
+  "30221": {
+   "en": "Only the ticked formats are offered to the player. When a video has none of them, its AAC audio plays instead.",
+   "ar": "لا تُعرض على المشغّل إلا الصيغ المحدّدة. وإن لم يتوفّر أيّ منها في الفيديو يُشغَّل صوت AAC الخاص به."
+  },
+  "30226": {
+   "en": "Preferred audio format",
+   "ar": "صيغة الصوت المفضّلة"
+  },
+  "30227": {
+   "en": "Allow surround sound",
+   "ar": "السماح بالصوت المحيطي"
+  },
+  "30228": {
+   "en": "Turn off to offer only stereo audio.",
+   "ar": "أوقفه لعرض الصوت الستيريو فقط."
+  },
+  "30229": {
+   "en": "Subtitles to offer",
+   "ar": "الترجمات المعروضة"
+  },
+  "30230": {
+   "en": "Preferred languages are the translation language (or Kodi's language) and the more translation languages set below.",
+   "ar": "اللغات المفضّلة هي لغة الترجمة (أو لغة Kodi) ولغات الترجمة الإضافية المحدّدة أدناه."
+  },
+  "30231": {
+   "en": "All",
+   "ar": "الكل"
+  },
+  "30232": {
+   "en": "Preferred languages",
+   "ar": "اللغات المفضّلة"
+  },
+  "30233": {
+   "en": "Preferred languages, else English",
+   "ar": "اللغات المفضّلة، وإلا الإنجليزية"
+  },
+  "30234": {
+   "en": "None",
+   "ar": "لا شيء"
+  },
+  "30235": {
+   "en": "Subtitle format",
+   "ar": "صيغة الترجمة"
+  },
+  "30236": {
+   "en": "Try TTML if WebVTT subtitles don't show or look wrong on this device.",
+   "ar": "جرّب TTML إن لم تظهر ترجمة WebVTT أو ظهرت بشكل خاطئ على هذا الجهاز."
+  },
+  "30239": {
+   "en": "Version 7 settings carried over",
+   "ar": "نُقلت إعدادات الإصدار 7"
+  },
+  "30240": {
+   "en": "Play (audio only)",
+   "ar": "تشغيل (الصوت فقط)"
+  },
+  "30241": {
+   "en": "Rate video after watching",
+   "ar": "تقييم الفيديو بعد مشاهدته"
+  },
+  "30242": {
+   "en": "When signed in, ask whether you like a video once it stops playing, unless you've already rated it.",
+   "ar": "عند تسجيل الدخول، السؤال عن إعجابك بالفيديو حين يتوقّف تشغيله، ما لم تكن قيّمته من قبل."
+  },
+  "30243": {
+   "en": "Rate videos in playlists",
+   "ar": "تقييم الفيديوهات في قوائم التشغيل"
+  },
+  "30244": {
+   "en": "Rate this video",
+   "ar": "قيّم هذا الفيديو"
+  },
+  "30245": {
+   "en": "I like this",
+   "ar": "أعجبني"
+  },
+  "30246": {
+   "en": "I dislike this",
+   "ar": "لم يعجبني"
+  },
+  "30247": {
+   "en": "Liked video",
+   "ar": "فيديو أعجبك"
+  },
+  "30248": {
+   "en": "Disliked video",
+   "ar": "فيديو لم يعجبك"
+  },
+  "30249": {
+   "en": "Couldn't save your rating",
+   "ar": "تعذّر حفظ تقييمك"
+  },
+  "30250": {
+   "en": "Remove rating",
+   "ar": "إزالة التقييم"
+  },
+  "30251": {
+   "en": "Removed rating",
+   "ar": "أُزيل التقييم"
+  },
+  "30252": {
+   "en": "Couldn't read this video's rating",
+   "ar": "تعذّرت قراءة تقييم هذا الفيديو"
+  },
+  "30253": {
+   "en": "Rate",
+   "ar": "تقييم"
+  },
+  "30254": {
+   "en": "Remove similar/duplicate streams",
+   "ar": "إزالة المصادر المتشابهة / المكرّرة"
+  },
+  "30255": {
+   "en": "Offer each video quality and audio track once, in the preferred codec. Turn off to also offer the same quality or track in every other codec YouTube has.",
+   "ar": "عرض كل جودة فيديو ومسار صوتي مرة واحدة بالترميز المفضّل. أوقفه لعرض الجودة أو المسار نفسه بكل ترميز آخر لدى يوتيوب أيضاً."
+  },
+  "30256": {
+   "en": "Audio only",
+   "ar": "الصوت فقط"
+  },
+  "30257": {
+   "en": "Play videos without their picture. Live streams still play with video, and Play (with video) in a video's menu plays one with its picture.",
+   "ar": "تشغيل الفيديوهات دون صورة. يبقى البث المباشر بالفيديو، و«تشغيل (بالفيديو)» في قائمة الفيديو يشغّله بصورته."
+  },
+  "30258": {
+   "en": "Play (with video)",
+   "ar": "تشغيل (بالفيديو)"
+  },
+  "30259": {
+   "en": "Save to Watch later",
+   "ar": "حفظ في «المشاهدة لاحقاً»"
+  },
+  "30260": {
+   "en": "Remove from Watch later",
+   "ar": "إزالة من «المشاهدة لاحقاً»"
+  },
+  "30261": {
+   "en": "Saved to Watch later",
+   "ar": "حُفظ في «المشاهدة لاحقاً»"
+  },
+  "30262": {
+   "en": "Removed from Watch later",
+   "ar": "أُزيل من «المشاهدة لاحقاً»"
+  },
+  "30263": {
+   "en": "Couldn't change Watch later",
+   "ar": "تعذّر تعديل «المشاهدة لاحقاً»"
+  },
+  "30264": {
+   "en": "Show channel and video fanart",
+   "ar": "إظهار خلفيات القنوات والفيديوهات"
+  },
+  "30265": {
+   "en": "Use channel banners and video pictures as the background of listed videos, channels and playlists. Turn off to keep the add-on's own fanart; channel banners are then not looked up.",
+   "ar": "استخدام أغلفة القنوات وصور الفيديوهات خلفيةً للفيديوهات والقنوات وقوائم التشغيل المعروضة. أوقفه للإبقاء على خلفية الإضافة نفسها؛ ولا يُبحث عندئذ عن أغلفة القنوات."
+  },
+  "30266": {
+   "en": "Subscribe",
+   "ar": "اشتراك"
+  },
+  "30267": {
+   "en": "Unsubscribe",
+   "ar": "إلغاء الاشتراك"
+  },
+  "30268": {
+   "en": "Subscribed to %s",
+   "ar": "تم الاشتراك في %s"
+  },
+  "30269": {
+   "en": "Unsubscribed from %s",
+   "ar": "أُلغي الاشتراك في %s"
+  },
+  "30270": {
+   "en": "Couldn't change the subscription",
+   "ar": "تعذّر تعديل الاشتراك"
+  },
+  "30271": {
+   "en": "Unsubscribe from %s?",
+   "ar": "هل تريد إلغاء الاشتراك في %s؟"
+  },
+  "30272": {
+   "en": "Refresh",
+   "ar": "تحديث"
+  },
+  "30273": {
+   "en": "Remove videos from Watch later after watching them",
+   "ar": "إزالة الفيديوهات من «المشاهدة لاحقاً» بعد مشاهدتها"
+  },
+  "30274": {
+   "en": "When a video played from Watch later is watched, take it off Watch later. YouTube itself keeps watched videos there until they are removed.",
+   "ar": "حين يُشاهَد فيديو شُغّل من «المشاهدة لاحقاً» يُزال منها. أمّا يوتيوب نفسه فيُبقي الفيديوهات المشاهَدة هناك حتى تُزال."
+  },
+  "30275": {
+   "en": "Include videos watched from anywhere",
+   "ar": "تضمين الفيديوهات المشاهَدة من أي مكان"
+  },
+  "30276": {
+   "en": "Also take a watched video off Watch later when it was played from another page (Subscriptions, search, a channel, the TV interface), once Watch later is found to hold it. Only its first pages are looked through.",
+   "ar": "إزالة الفيديو المشاهَد من «المشاهدة لاحقاً» أيضاً حين شُغّل من صفحة أخرى (الاشتراكات، البحث، قناة، واجهة التلفاز)، متى وُجد فيها. لا يُبحث إلا في صفحاتها الأولى."
+  },
+  "30277": {
+   "en": "Save to playlist",
+   "ar": "حفظ في قائمة تشغيل"
+  },
+  "30278": {
+   "en": "Remove from playlist",
+   "ar": "إزالة من قائمة التشغيل"
+  },
+  "30279": {
+   "en": "This account has no playlists of its own",
+   "ar": "لا توجد لهذا الحساب قوائم تشغيل خاصة به"
+  },
+  "30280": {
+   "en": "Playlists updated",
+   "ar": "تم تحديث قوائم التشغيل"
+  },
+  "30281": {
+   "en": "Removed from the playlist",
+   "ar": "أُزيل من قائمة التشغيل"
+  },
+  "30282": {
+   "en": "Couldn't change the playlist",
+   "ar": "تعذّر تعديل قائمة التشغيل"
+  },
+  "30283": {
+   "en": "Local subscriptions",
+   "ar": "الاشتراكات المحلية"
+  },
+  "30284": {
+   "en": "Import subscriptions",
+   "ar": "استيراد الاشتراكات"
+  },
+  "30285": {
+   "en": "Add the channels in a Google Takeout export of a YouTube account's subscriptions: the .zip, or the subscriptions.csv in it. Channels already here are kept.",
+   "ar": "إضافة القنوات من ملف تصدير Google Takeout لاشتراكات حساب يوتيوب: ملف ‎.zip أو ملف subscriptions.csv داخله. تبقى القنوات الموجودة هنا."
+  },
+  "30286": {
+   "en": "Choose a Takeout .zip or subscriptions.csv",
+   "ar": "اختر ملف Takeout ‎.zip أو subscriptions.csv"
+  },
+  "30287": {
+   "en": "Added %d channels",
+   "ar": "أُضيفت %d قناة"
+  },
+  "30288": {
+   "en": "No new channels in that file",
+   "ar": "لا توجد قنوات جديدة في ذلك الملف"
+  },
+  "30289": {
+   "en": "Couldn't read that file",
+   "ar": "تعذّرت قراءة ذلك الملف"
+  },
+  "30290": {
+   "en": "Add to local subscriptions",
+   "ar": "إضافة إلى الاشتراكات المحلية"
+  },
+  "30291": {
+   "en": "Remove from local subscriptions",
+   "ar": "إزالة من الاشتراكات المحلية"
+  },
+  "30292": {
+   "en": "Added %s to local subscriptions",
+   "ar": "أُضيفت %s إلى الاشتراكات المحلية"
+  },
+  "30293": {
+   "en": "Remove %s from local subscriptions?",
+   "ar": "هل تريد إزالة %s من الاشتراكات المحلية؟"
+  },
+  "30294": {
+   "en": "External player",
+   "ar": "مشغّل خارجي"
+  },
+  "30295": {
+   "en": "Offer Play with external player",
+   "ar": "عرض «التشغيل بمشغّل خارجي»"
+  },
+  "30296": {
+   "en": "When an external player such as MPV is set up in Kodi (in playercorefactory.xml), a video's menu offers to play it there. The player is given the video's YouTube address, which MPV plays with yt-dlp.",
+   "ar": "حين يُضبط مشغّل خارجي مثل MPV في Kodi (في playercorefactory.xml) تعرض قائمة الفيديو تشغيله هناك. يُعطى المشغّل عنوان الفيديو على يوتيوب، ويشغّله MPV عبر yt-dlp."
+  },
+  "30297": {
+   "en": "Kodi's default player is an external player",
+   "ar": "مشغّل Kodi الافتراضي مشغّل خارجي"
+  },
+  "30298": {
+   "en": "Turn on when Kodi plays everything with an external player such as MPV. Videos are then handed to it as their YouTube address, which MPV plays with yt-dlp, rather than as a stream it can't start quickly. Progress, chapters and SponsorBlock are left to that player. A video's menu then offers Play with Kodi's player, for when that player can't play it.",
+   "ar": "فعّله حين يشغّل Kodi كل شيء بمشغّل خارجي مثل MPV. تُسلَّم إليه الفيديوهات عندئذ بعناوينها على يوتيوب، ويشغّلها MPV عبر yt-dlp، بدل مصدر لا يستطيع بدءه بسرعة. ويُترك التقدّم والفصول وSponsorBlock لذلك المشغّل. وتعرض قائمة الفيديو حينها «التشغيل بمشغّل Kodi» لما لا يستطيع ذلك المشغّل تشغيله."
+  },
+  "30299": {
+   "en": "Play with external player",
+   "ar": "التشغيل بمشغّل خارجي"
+  },
+  "30306": {
+   "en": "Mix",
+   "ar": "مزيج"
+  },
+  "30307": {
+   "en": "Play with Kodi's player",
+   "ar": "التشغيل بمشغّل Kodi"
+  },
+  "30308": {
+   "en": "Now playing",
+   "ar": "قيد التشغيل"
+  },
+  "30309": {
+   "en": "Open the TV interface when the add-on starts",
+   "ar": "فتح واجهة التلفاز عند بدء الإضافة"
+  },
+  "30310": {
+   "en": "Skips the main menu and goes straight to the TV interface. Home shortcuts and widgets still list the main menu.",
+   "ar": "يتخطّى القائمة الرئيسية وينتقل مباشرة إلى واجهة التلفاز. تبقى اختصارات الشاشة الرئيسية والأدوات تعرض القائمة الرئيسية."
+  },
+  "30311": {
+   "en": "Comments",
+   "ar": "التعليقات"
+  },
+  "30312": {
+   "en": "Top comments",
+   "ar": "أبرز التعليقات"
+  },
+  "30313": {
+   "en": "Newest first",
+   "ar": "الأحدث أولاً"
+  },
+  "30314": {
+   "en": "This video has no comments to show",
+   "ar": "لا توجد تعليقات لعرضها في هذا الفيديو"
+  },
+  "30315": {
+   "en": "1 reply",
+   "ar": "ردّ واحد"
+  },
+  "30316": {
+   "en": "%d replies",
+   "ar": "%d من الردود"
+  },
+  "30318": {
+   "en": "Show related videos when a video ends",
+   "ar": "إظهار الفيديوهات ذات الصلة عند انتهاء الفيديو"
+  },
+  "30319": {
+   "en": "Once a video plays to the end, and nothing plays after it, open its related videos. Stopping a video doesn't open them.",
+   "ar": "حين ينتهي فيديو ولا يُشغَّل بعده شيء، تُفتح الفيديوهات ذات الصلة به. إيقاف الفيديو لا يفتحها."
+  },
+  "30320": {
+   "en": "Show TV interface in the main menu",
+   "ar": "إظهار واجهة التلفاز في القائمة الرئيسية"
+  },
+  "30321": {
+   "en": "When off, the TV interface still opens from Program add-ons, or when the add-on starts if that is set.",
+   "ar": "عند الإيقاف تبقى واجهة التلفاز تُفتح من إضافات البرامج، أو عند بدء الإضافة إن ضُبط ذلك."
+  },
+  "30322": {
+   "en": "A channel's other rows",
+   "ar": "صفوف القناة الأخرى"
+  },
+  "30323": {
+   "en": "What a channel lists above its videos: its name, Search this channel, and rows such as Shorts, Live and Playlists. Grouped, they go in one folder; hidden, the channel opens on its videos, newest first, and Search this channel is in their menus.",
+   "ar": "ما تعرضه القناة فوق فيديوهاتها: اسمها، و«البحث في هذه القناة»، وصفوف مثل Shorts والبث المباشر وقوائم التشغيل. عند التجميع توضع في مجلد واحد؛ وعند الإخفاء تُفتح القناة على فيديوهاتها، الأحدث أولاً، ويكون «البحث في هذه القناة» في قوائمها."
+  },
+  "30324": {
+   "en": "Show above its videos",
+   "ar": "إظهارها فوق فيديوهاتها"
+  },
+  "30325": {
+   "en": "Group in one folder",
+   "ar": "تجميعها في مجلد واحد"
+  },
+  "30326": {
+   "en": "Hide",
+   "ar": "إخفاء"
+  },
+  "30327": {
+   "en": "More from this channel",
+   "ar": "المزيد من هذه القناة"
+  },
+  "30328": {
+   "en": "Tiles per row in the TV interface",
+   "ar": "عدد البطاقات في الصف بواجهة التلفاز"
+  },
+  "30329": {
+   "en": "How many videos each row of the TV interface shows in full; the next one peeks in at the edge. Fewer means bigger pictures.",
+   "ar": "عدد الفيديوهات التي يعرضها كل صف في واجهة التلفاز كاملة؛ ويظهر جزء من التالي عند الحافة. العدد الأقل يعني صوراً أكبر."
+  },
+  "30330": {
+   "en": "Deleted or private video",
+   "ar": "فيديو محذوف أو خاص"
+  },
+  "30331": {
+   "en": "Your videos",
+   "ar": "فيديوهاتك"
+  },
+  "30332": {
+   "en": "Turn on subtitles automatically",
+   "ar": "تشغيل الترجمة تلقائياً"
+  },
+  "30333": {
+   "en": "Shows a video's subtitles when it starts: in Kodi's language when it has some, the uploaded ones before auto-generated ones, else the first offered.",
+   "ar": "تظهر ترجمة الفيديو حين يبدأ: بلغة Kodi إن وُجدت، والمرفوعة قبل المُنشأة تلقائياً، وإلا أول ترجمة متاحة."
+  },
+  "30334": {
+   "en": "Remove from library",
+   "ar": "إزالة من المكتبة"
+  },
+  "30335": {
+   "en": "Removed from your library",
+   "ar": "أُزيل من مكتبتك"
+  },
+  "30336": {
+   "en": "Your Playlists page",
+   "ar": "صفحة قوائم التشغيل الخاصة بك"
+  },
+  "30337": {
+   "en": "Owned and Saved folders split the account's Playlists page as youtube.com does: playlists made by the account (with Watch later and Liked videos), and playlists saved from other channels.",
+   "ar": "يقسم مجلّدا «الخاصة» و«المحفوظة» صفحة قوائم تشغيل الحساب كما في youtube.com: قوائم أنشأها الحساب (مع «المشاهدة لاحقاً» و«الفيديوهات التي أعجبتني»)، وقوائم محفوظة من قنوات أخرى."
+  },
+  "30338": {
+   "en": "All playlists",
+   "ar": "كل قوائم التشغيل"
+  },
+  "30339": {
+   "en": "Owned and Saved folders above them",
+   "ar": "مجلّدا «الخاصة» و«المحفوظة» فوقها"
+  },
+  "30340": {
+   "en": "Owned and Saved folders only",
+   "ar": "مجلّدا «الخاصة» و«المحفوظة» فقط"
+  },
+  "30341": {
+   "en": "Owned",
+   "ar": "الخاصة"
+  },
+  "30342": {
+   "en": "Saved",
+   "ar": "المحفوظة"
+  },
+  "30343": {
+   "en": "Search this channel",
+   "ar": "البحث في هذه القناة"
+  },
+  "30344": {
+   "en": "Play from the start",
+   "ar": "التشغيل من البداية"
+  },
+  "30345": {
+   "en": "Nothing from YouTube is playing",
+   "ar": "لا يُشغَّل شيء من يوتيوب"
+  },
+  "30346": {
+   "en": "Nothing to show",
+   "ar": "لا يوجد ما يُعرض"
+  },
+  "30347": {
+   "en": "Show more",
+   "ar": "عرض المزيد"
+  },
+  "30348": {
+   "en": "Replies to %s",
+   "ar": "الردود على %s"
+  },
+  "30349": {
+   "en": "Button that opens comments and related videos",
+   "ar": "الزر الذي يفتح التعليقات والفيديوهات ذات الصلة"
+  },
+  "30350": {
+   "en": "In full screen video, this button opens the player overlay: the video in a box with its comments and related videos beside it. It replaces what the button does in full screen video, for any video; other videos get a message that nothing from YouTube is playing.",
+   "ar": "في وضع ملء الشاشة يفتح هذا الزر واجهة المشغّل: الفيديو في إطار وبجانبه تعليقاته والفيديوهات ذات الصلة. ويحلّ محل وظيفة الزر في ملء الشاشة لأي فيديو؛ وتظهر للفيديوهات الأخرى رسالة بأنه لا يُشغَّل شيء من يوتيوب."
+  },
+  "30351": {
+   "en": "None",
+   "ar": "لا شيء"
+  },
+  "30352": {
+   "en": "Info",
+   "ar": "معلومات"
+  },
+  "30353": {
+   "en": "Context menu",
+   "ar": "قائمة السياق"
+  },
+  "30354": {
+   "en": "Red",
+   "ar": "الأحمر"
+  },
+  "30355": {
+   "en": "Green",
+   "ar": "الأخضر"
+  },
+  "30356": {
+   "en": "Yellow",
+   "ar": "الأصفر"
+  },
+  "30357": {
+   "en": "Blue",
+   "ar": "الأزرق"
+  },
+  "30358": {
+   "en": "Hide Search this channel on a channel's page",
+   "ar": "إخفاء «البحث في هذه القناة» في صفحة القناة"
+  },
+  "30359": {
+   "en": "A channel's page then starts with its videos. Search this channel is in the menu of its videos instead.",
+   "ar": "تبدأ صفحة القناة عندئذ بفيديوهاتها، ويكون «البحث في هذه القناة» في قائمة فيديوهاتها بدلاً من ذلك."
+  },
+  "30360": {
+   "en": "Leave out of a video's menu",
+   "ar": "استبعاد من قائمة الفيديو"
+  },
+  "30361": {
+   "en": "The add-on's entries to leave out of a video's context menu. Kodi's own entries, such as Queue item and Play next, stay: they are Kodi's.",
+   "ar": "عناصر الإضافة التي تُستبعد من قائمة سياق الفيديو. تبقى عناصر Kodi نفسه مثل «إضافة إلى قائمة الانتظار» و«التشغيل التالي» لأنها تخصّ Kodi."
+  },
+  "30362": {
+   "en": "Play (audio only or with video)",
+   "ar": "تشغيل (الصوت فقط أو بالفيديو)"
+  },
+  "30363": {
+   "en": "Save to or remove from Watch later",
+   "ar": "الحفظ في «المشاهدة لاحقاً» أو الإزالة منها"
+  },
+  "30364": {
+   "en": "Subscribe or unsubscribe",
+   "ar": "الاشتراك أو إلغاؤه"
+  },
+  "30365": {
+   "en": "Add to or remove from local subscriptions",
+   "ar": "الإضافة إلى الاشتراكات المحلية أو الإزالة منها"
+  },
+  "30366": {
+   "en": "The video's channel couldn't be found",
+   "ar": "تعذّر العثور على قناة الفيديو"
+  },
+  "30367": {
+   "en": "Offer one video stream",
+   "ar": "عرض مصدر فيديو واحد"
+  },
+  "30368": {
+   "en": "Players such as MPV read every stream a video's manifest offers before they start, which can take 15 to 40 seconds. This offers only the one playback starts on: the preferred codec, at the Maximum quality. It applies to every play, so Kodi's own player can't change quality then.",
+   "ar": "تقرأ مشغّلات مثل MPV كل مصدر في ملف الفيديو قبل البدء، وقد يستغرق ذلك من 15 إلى 40 ثانية. يعرض هذا الخيار المصدر الذي يبدأ به التشغيل فقط: الترميز المفضّل بأعلى جودة. وينطبق على كل تشغيل، فلا يستطيع مشغّل Kodi تغيير الجودة حينها."
+  },
+  "30369": {
+   "en": "Offer one audio stream",
+   "ar": "عرض مصدر صوت واحد"
+  },
+  "30370": {
+   "en": "Offers only the audio playback starts on: the preferred track, in the preferred format. It applies to every play, so other tracks can't be chosen then.",
+   "ar": "يعرض الصوت الذي يبدأ به التشغيل فقط: المسار المفضّل بالصيغة المفضّلة. وينطبق على كل تشغيل، فلا يمكن اختيار مسارات أخرى حينها."
+  },
+  "30371": {
+   "en": "Offer one subtitle track",
+   "ar": "عرض مسار ترجمة واحد"
+  },
+  "30372": {
+   "en": "Offers only one subtitle track: the first in Kodi's language, else the first. It applies to every play.",
+   "ar": "يعرض مسار ترجمة واحداً فقط: أول ترجمة بلغة Kodi، وإلا الأولى. وينطبق على كل تشغيل."
+  },
+  "30373": {
+   "en": "Loading…",
+   "ar": "جارٍ التحميل…"
+  },
+  "30374": {
+   "en": "There is no chat for this live stream",
+   "ar": "لا توجد دردشة لهذا البث المباشر"
+  },
+  "30375": {
+   "en": "Live chat",
+   "ar": "الدردشة المباشرة"
+  },
+  "30376": {
+   "en": "Add to favourites",
+   "ar": "إضافة إلى المفضّلة"
+  },
+  "30377": {
+   "en": "Remove from favourites",
+   "ar": "إزالة من المفضّلة"
+  },
+  "30378": {
+   "en": "Favourites",
+   "ar": "المفضّلة"
+  },
+  "30379": {
+   "en": "No favourites yet. Add channels, playlists and videos from their menus.",
+   "ar": "لا توجد مفضّلة بعد. أضف قنوات وقوائم تشغيل وفيديوهات من قوائمها."
+  },
+  "30380": {
+   "en": "%s added to favourites",
+   "ar": "أُضيف %s إلى المفضّلة"
+  },
+  "30381": {
+   "en": "Add to or remove from favourites",
+   "ar": "الإضافة إلى المفضّلة أو الإزالة منها"
+  },
+  "30382": {
+   "en": "Playlists",
+   "ar": "قوائم التشغيل"
+  },
+  "30383": {
+   "en": "Videos",
+   "ar": "الفيديوهات"
+  },
+  "30384": {
+   "en": "The newest uploads of the channels followed here, newest first.",
+   "ar": "أحدث فيديوهات القنوات المتابَعة هنا، الأحدث أولاً."
+  },
+  "30385": {
+   "en": "No uploads found for the channels followed here",
+   "ar": "لم يُعثر على فيديوهات للقنوات المتابَعة هنا"
+  },
+  "30386": {
+   "en": "Read %d of %d channels so far: the rest come in the background",
+   "ar": "قُرئت %d من %d قناة حتى الآن، والباقي يأتي في الخلفية"
+  },
+  "30387": {
+   "en": "Import",
+   "ar": "استيراد"
+  },
+  "30388": {
+   "en": "Import version 7's bookmarks",
+   "ar": "استيراد إشارات الإصدار 7 المرجعية"
+  },
+  "30389": {
+   "en": "Version 7 kept bookmarks per account. Its bookmarked channels go into the local subscriptions, its bookmarked videos and playlists into the favourites. Ones already there aren't added again.",
+   "ar": "كان الإصدار 7 يحفظ الإشارات المرجعية لكل حساب. تذهب قنواته المحفوظة إلى الاشتراكات المحلية، وفيديوهاته وقوائم تشغيله المحفوظة إلى المفضّلة. ولا يُضاف ما هو موجود من قبل."
+  },
+  "30390": {
+   "en": "No bookmarks from version 7 found",
+   "ar": "لم يُعثر على إشارات مرجعية من الإصدار 7"
+  },
+  "30391": {
+   "en": "Added %d channels to the local subscriptions and %d favourites",
+   "ar": "أُضيفت %d قناة إلى الاشتراكات المحلية و%d إلى المفضّلة"
+  },
+  "30392": {
+   "en": "Version 7's bookmarks couldn't be read",
+   "ar": "تعذّرت قراءة إشارات الإصدار 7 المرجعية"
+  },
+  "30393": {
+   "en": "Members-only videos can't be played in this add-on yet, even for members",
+   "ar": "لا يمكن تشغيل الفيديوهات الخاصة بالأعضاء في هذه الإضافة بعد، حتى للأعضاء"
+  },
+  "30394": {
+   "en": "Experimental",
+   "ar": "تجريبي"
+  },
+  "30395": {
+   "en": "Play with InputStream SABR",
+   "ar": "التشغيل عبر InputStream SABR"
+  },
+  "30396": {
+   "en": "Play videos through the InputStream SABR add-on, which plays YouTube's own streaming (SABR) and picks the quality as it plays, within the quality, codec and audio settings above. Live streams, Audio only and Choose quality still play with InputStream Adaptive. Needs InputStream SABR installed.",
+   "ar": "تشغيل الفيديوهات عبر إضافة InputStream SABR، التي تشغّل بثّ يوتيوب الخاص (SABR) وتختار الجودة أثناء التشغيل ضمن إعدادات الجودة والترميز والصوت أعلاه. يبقى البث المباشر و«الصوت فقط» و«اختيار الجودة» عبر InputStream Adaptive. يتطلّب تثبيت InputStream SABR."
+  },
+  "30397": {
+   "en": "Live streams",
+   "ar": "البث المباشر"
+  },
+  "30398": {
+   "en": "YouTube's HLS",
+   "ar": "HLS من يوتيوب"
+  },
+  "30399": {
+   "en": "DASH, with the last hours to rewind",
+   "ar": "DASH مع إمكانية الرجوع إلى الساعات الأخيرة"
+  },
+  "30400": {
+   "en": "How live streams play. YouTube's HLS keeps only the last half minute, so a live stream can't be rewound and Play from start barely goes back. DASH keeps up to the last four hours: rewind, and Play from start from there. HLS plays if DASH can't be set up (or through a proxy).",
+   "ar": "طريقة تشغيل البث المباشر. لا يحتفظ HLS من يوتيوب إلا بآخر نصف دقيقة، فلا يمكن الرجوع في البث، ولا يكاد «التشغيل من البداية» يرجع. أمّا DASH فيحتفظ بآخر أربع ساعات: يمكن الرجوع، والتشغيل من البداية منها. ويُستخدم HLS إن تعذّر إعداد DASH (أو عبر وكيل)."
+  },
+  "30401": {
+   "en": "Debugging",
+   "ar": "تصحيح الأخطاء"
+  },
+  "30402": {
+   "en": "Debug logging",
+   "ar": "سجلّ تصحيح الأخطاء"
+  },
+  "30403": {
+   "en": "With Kodi's debug logging",
+   "ar": "مع سجلّ تصحيح الأخطاء في Kodi"
+  },
+  "30404": {
+   "en": "Always",
+   "ar": "دائماً"
+  },
+  "30405": {
+   "en": "Off",
+   "ar": "إيقاف"
+  },
+  "30406": {
+   "en": "Which of the add-on's own lines go into Kodi's log. With Kodi's debug logging: only while that's on (Settings > System > Logging). Always: also without it, for a log to report a problem with. Off: none, even with Kodi's debug logging on. Errors are always logged.",
+   "ar": "أيّ أسطر الإضافة تُكتب في سجلّ Kodi. مع سجلّ تصحيح الأخطاء في Kodi: فقط حين يكون مفعّلاً (الإعدادات > النظام > السجلّ). دائماً: حتى دونه، لسجلّ يُرفق بالإبلاغ عن مشكلة. إيقاف: لا شيء حتى مع تفعيل سجلّ Kodi. وتُسجَّل الأخطاء دائماً."
+  },
+  "30407": {
+   "en": "Auto-play suggested videos",
+   "ar": "التشغيل التلقائي للفيديوهات المقترحة"
+  },
+  "30408": {
+   "en": "When a video ends, play the one YouTube suggests next (when signed in, the account's own pick), and so on. While a video plays from Kodi's playlist, the next one is queued there. Show related videos after playback applies when this is off.",
+   "ar": "عند انتهاء الفيديو يُشغَّل الفيديو الذي يقترحه يوتيوب بعده (اختيار الحساب نفسه عند تسجيل الدخول)، وهكذا. وحين يُشغَّل الفيديو من قائمة تشغيل Kodi يُضاف التالي إليها. ويسري «إظهار الفيديوهات ذات الصلة بعد التشغيل» حين يكون هذا متوقّفاً."
+  },
+  "30409": {
+   "en": "Resume videos sent from remote apps",
+   "ar": "استئناف الفيديوهات المرسلة من تطبيقات التحكّم"
+  },
+  "30410": {
+   "en": "Start a video sent from a remote app such as Kore or Yatse where it was stopped the last time it was sent. Kodi keeps that resume point, but only offers it for videos picked in its lists. A video watched from the add-on's lists keeps a resume point of its own.",
+   "ar": "بدء الفيديو المرسل من تطبيق تحكّم مثل Kore أو Yatse من حيث توقّف آخر مرة أُرسل فيها. يحفظ Kodi موضع الاستئناف لكنه لا يعرضه إلا للفيديوهات المختارة من قوائمه. والفيديو المشاهَد من قوائم الإضافة له موضع استئناف خاص به."
+  },
+  "30411": {
+   "en": "Show All subscriptions",
+   "ar": "إظهار «كل الاشتراكات»"
+  },
+  "30412": {
+   "en": "Add All subscriptions to the main menu: the newest uploads of the account's subscriptions and the local subscriptions together, newest first. Each channel's uploads are read in the background, so a long list of channels takes a while to fill in.",
+   "ar": "إضافة «كل الاشتراكات» إلى القائمة الرئيسية: أحدث فيديوهات اشتراكات الحساب والاشتراكات المحلية معاً، الأحدث أولاً. تُقرأ فيديوهات كل قناة في الخلفية، فتستغرق القائمة الطويلة من القنوات وقتاً حتى تمتلئ."
+  },
+  "30413": {
+   "en": "All subscriptions",
+   "ar": "كل الاشتراكات"
+  },
+  "30414": {
+   "en": "Shuffle",
+   "ar": "ترتيب عشوائي"
+  },
+  "30415": {
+   "en": "Play random",
+   "ar": "تشغيل عشوائي"
+  },
+  "30416": {
+   "en": "Show Shuffle in playlists' menus",
+   "ar": "إظهار «ترتيب عشوائي» في قوائم قوائم التشغيل"
+  },
+  "30417": {
+   "en": "Add Shuffle beside Play all in a playlist's context menu: it plays all of the playlist's videos in random order.",
+   "ar": "إضافة «ترتيب عشوائي» بجانب «تشغيل الكل» في قائمة سياق قائمة التشغيل: يشغّل كل فيديوهاتها بترتيب عشوائي."
+  },
+  "30418": {
+   "en": "Show Play random in playlists' menus",
+   "ar": "إظهار «تشغيل عشوائي» في قوائم قوائم التشغيل"
+  },
+  "30419": {
+   "en": "Add Play random beside Play all in a playlist's context menu: it plays one of the playlist's videos, picked at random.",
+   "ar": "إضافة «تشغيل عشوائي» بجانب «تشغيل الكل» في قائمة سياق قائمة التشغيل: يشغّل فيديو واحداً منها يُختار عشوائياً."
+  },
+  "30420": {
+   "en": "Local feeds…",
+   "ar": "الخلاصات المحلية…"
+  },
+  "30421": {
+   "en": "New feed…",
+   "ar": "خلاصة جديدة…"
+  },
+  "30422": {
+   "en": "Local feeds for %s",
+   "ar": "الخلاصات المحلية لـ %s"
+  },
+  "30423": {
+   "en": "Feed name",
+   "ar": "اسم الخلاصة"
+  },
+  "30424": {
+   "en": "Make a feed of your own, such as Music: name it, then add channels to it with Local feeds… in their menus. It lists their newest uploads together.",
+   "ar": "أنشئ خلاصة خاصة بك مثل «موسيقى»: سمّها، ثم أضف إليها القنوات عبر «الخلاصات المحلية…» في قوائمها. تعرض أحدث فيديوهاتها معاً."
+  },
+  "30425": {
+   "en": "Delete the feed %s? Its channels stay subscribed wherever they are.",
+   "ar": "هل تريد حذف الخلاصة %s؟ تبقى قنواتها مشتركاً فيها حيث هي."
+  },
+  "30426": {
+   "en": "Local feeds updated",
+   "ar": "تم تحديث الخلاصات المحلية"
+  },
+  "30427": {
+   "en": "No channels in this feed yet. Add some with Local feeds… in their menus.",
+   "ar": "لا توجد قنوات في هذه الخلاصة بعد. أضف بعضها عبر «الخلاصات المحلية…» في قوائمها."
+  },
+  "30428": {
+   "en": "Rename feed",
+   "ar": "إعادة تسمية الخلاصة"
+  },
+  "30429": {
+   "en": "Delete feed",
+   "ar": "حذف الخلاصة"
+  },
+  "30430": {
+   "en": "Local feeds",
+   "ar": "الخلاصات المحلية"
+  },
+  "30431": {
+   "en": "Stream selection",
+   "ar": "اختيار المصدر"
+  },
+  "30432": {
+   "en": "How Inputstream Adaptive picks a video's quality. Choose in the player lists every resolution of each codec in the player's video settings, where Adaptive lists only each codec's best. Inputstream Adaptive's own uses its Stream selection setting. Live streams always play at a fixed resolution.",
+   "ar": "كيف يختار Inputstream Adaptive جودة الفيديو. «الاختيار في المشغّل» يعرض كل دقة لكل ترميز في إعدادات الفيديو بالمشغّل، بينما يعرض «Adaptive» أفضل دقة لكل ترميز فقط. و«خاص بـ Inputstream Adaptive» يستخدم إعداد اختيار المصدر الخاص به. ويُشغَّل البث المباشر دائماً بدقة ثابتة."
+  },
+  "30433": {
+   "en": "Inputstream Adaptive's own",
+   "ar": "خاص بـ Inputstream Adaptive"
+  },
+  "30434": {
+   "en": "Adaptive",
+   "ar": "تكيّفي (Adaptive)"
+  },
+  "30435": {
+   "en": "Choose in the player",
+   "ar": "الاختيار في المشغّل"
+  },
+  "30436": {
+   "en": "Fixed resolution",
+   "ar": "دقة ثابتة"
+  },
+  "30437": {
+   "en": "Ask each time",
+   "ar": "السؤال في كل مرة"
+  }
+ }
+}
