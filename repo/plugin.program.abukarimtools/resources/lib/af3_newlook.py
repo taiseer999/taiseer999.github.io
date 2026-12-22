@@ -83,6 +83,7 @@ ADDON_DATA = xbmcvfs.translatePath('special://profile/addon_data/')
 PROFILE    = os.path.join(ADDON_DATA, 'plugin.program.abukarimtools')
 BACKUP_DIR = os.path.join(PROFILE, 'af3_newlook_backup')
 STATE_FILE = os.path.join(PROFILE, 'af3_newlook.json')
+MENUS_ONCE = '55.60'      # 5.2.64
 KEEP_BACKUPS = 3
 _MANIFEST = 'abk_newlook_manifest.json'
 
@@ -612,6 +613,16 @@ def _patch_pass():
 # entry points
 # ---------------------------------------------------------------------------
 
+def once_pending():
+    """5.2.64: a box that uses New Look has not had its menus put in for AF3
+    55.60.0 (New Look built into the skin) yet."""
+    try:
+        st = _load_state()
+        return bool(st.get('applied')) and st.get('menus_once') != MENUS_ONCE and bool(_af3_dir())
+    except Exception:
+        return False
+
+
 def apply(silent=False, auto=False):
     """Copy everything, then rebuild + reload. Returns True on success.
     auto (5.0.4): the re-apply after an AF3 update - no new backup, and the
@@ -636,7 +647,10 @@ def apply(silent=False, auto=False):
         if not silent:
             dlg.ok(title, T(32506))
         return False
-    if not auto:
+    # 5.2.64: New Look became AF3's own (55.60.0): its menus are put in once more on
+    # every box that uses New Look, then never again - later order changes are kept
+    once = auto and _load_state().get('menus_once') != MENUS_ONCE
+    if not auto or once:
         try:
             _backup(plan)
         except Exception as e:
@@ -650,8 +664,18 @@ def apply(silent=False, auto=False):
         # back its order over the one the user had arranged since.
         global _CHANGED
         _CHANGED = 0
-        counts = {k: (_copy(v) if k == 'icons' else 0) for k, v in plan.items()}
+        counts = {k: (_copy(v) if (k == 'icons' or (once and k in ('menus', 'tmdbh'))) else 0)
+                  for k, v in plan.items()}
         prev = None
+        if once:
+            _arabic_widgets()
+            try:
+                from resources.lib import af3_icon_link
+                af3_icon_link.link_nodes()
+            except Exception as e:
+                _log('icon link failed: %s' % e, xbmc.LOGWARNING)
+            _save_state(True, menus_once=MENUS_ONCE)
+            _log('New Look menus put in once for AF3 %s (built in from now on)' % _af3_version())
     else:
         counts = {k: _copy(v) for k, v in plan.items()}
         _arabic_widgets()                         # 5.2.39

@@ -1,3 +1,11 @@
+v5.2.64  (2026-12-22)
+- New Look built into AF3 55.60.0: on a box that uses New Look its menus,
+  widgets and TMDbHelper nodes are put in once more (one menu build), then the
+  menus read their icons from resource.images.abk.landscape. After that an AF3
+  update keeps whatever order is arranged.
+- Icon link: a menu file that is not valid UTF-8 is skipped instead of stopping
+  the link for every file (kodi.log 2026-12-22 15:55:06).
+
 v5.2.63  (2026-12-22)
 - New Look is now permanent: Arctic Fuse 3 55.12.80 / 55.12.60 ship the New Look
   menus as the skin's own defaults, and the menus read their icons straight from

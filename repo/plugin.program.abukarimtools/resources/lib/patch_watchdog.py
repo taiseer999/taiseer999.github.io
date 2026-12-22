@@ -394,6 +394,15 @@ def _watch(monitor, targets):
     last_verify = time.time()
     # 5.0.4: AF3 may have updated while Kodi was closed
     newlook_pending = _newlook_after_af3_update()
+    # 5.2.64: New Look is AF3's own from 55.60.0 - its menus go in once
+    try:
+        from resources.lib import af3_newlook
+        if not newlook_pending and af3_newlook.once_pending() \
+                and xbmc.getSkinDir() == 'skin.arctic.fuse.3':
+            _log('New Look built into AF3 - putting its menus in once')
+            af3_newlook.apply(silent=True, auto=True)
+    except Exception as e:
+        _log('New Look once failed (ignored): %s' % e, xbmc.LOGWARNING)
     _release_af3_build('boot sweep')
 
     from resources.lib import svc_state

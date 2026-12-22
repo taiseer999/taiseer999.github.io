@@ -81,8 +81,12 @@ def link_nodes(seed_names=()):
             src = dest if os.path.isfile(dest) else os.path.join(skin_sc, name)
             if not os.path.isfile(src):
                 continue
-            with open(src, 'r', encoding='utf-8') as f:
-                text = f.read()
+            try:
+                with open(src, 'rb') as f:
+                    text = f.read().decode('utf-8')
+            except Exception as e:                  # 5.2.64: one bad file no longer stops the rest
+                _log('%s skipped: %s' % (name, e), xbmc.LOGWARNING)
+                continue
             new = link_text(text, have)
             if new == text:
                 continue
