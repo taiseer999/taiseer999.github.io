@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 # Lucent theme helper - injected by AB Tools (plugin.program.abukarimtools).
-# LUCENT_HELPER_VERSION = 15
+# LUCENT_HELPER_VERSION = 16
 #
 # Normalises each add-on's own source-list and meta properties into one shared
 # 'lucent.*' property set, so a single Lucent window layout works for Fen Light,
@@ -51,12 +51,13 @@ _BADGES = {
 	'8CH': '7.1', '7.1': '7.1', 'AUDIO_8CH': '7.1', '7CH': '6.1', '6.1': '6.1', 'AUDIO_7CH': '6.1',
 	'6CH': '5.1', '5.1': '5.1', 'AUDIO_6CH': '5.1', '2CH': '2.0', '2.0': '2.0', 'AUDIO_2CH': '2.0',
 	'1CH': '1.0', '1.0': '1.0', 'MONO': '1.0', 'AUDIO_1CH': '1.0',
+	'AUD-AR': 'AUD-AR', 'SUB-AR': 'SUB-AR',     # AB Tools 5.2.55: Arabic audio / subtitles
 }
 # Display order: release type, picture, codec, audio, channels, extras.
 _ORDER = ('CAM', 'SCR', 'HC', 'ISO', 'REMUX', 'BLURAY', 'WEB', 'HDTV', 'PDTV', 'HD-RIP', 'DVDRIP', 'IMAX',
 		'DV2', 'DV', 'HDR10+', 'HDR10', 'HDR', 'HLG', 'HYBRID', 'SDR', 'HEVC', 'AV1', 'AVC', 'VP9', 'XVID', 'DIVX', 'MPEG', 'WMV', 'MP4',
 		'ATMOS', 'TRUEHD', 'DTS-X', 'DTS-HDMA', 'DTS-HDHR', 'DTS-HD', 'DTS', 'DD+', 'DD', 'PCM', 'FLAC', 'AAC', 'OPUS', 'MP3', 'WMA',
-		'7.1', '6.1', '5.1', '2.0', '1.0', '3D')
+		'7.1', '6.1', '5.1', '2.0', '1.0', '3D', 'AUD-AR', 'SUB-AR')
 _RANK = {b: n for n, b in enumerate(_ORDER)}
 # Within a family only the best badge is kept (DTS-X beats DTS-HD beats DTS ...).
 _FAMILY = {'DTS-X': 'dts', 'DTS-HDMA': 'dts', 'DTS-HDHR': 'dts', 'DTS-HD': 'dts', 'DTS': 'dts',
@@ -87,6 +88,41 @@ _IMAX_RE = re.compile(r'(?<![A-Za-z0-9])IMAX(?![A-Za-z0-9])', re.I)
 _ISO_RE = re.compile(r'(?<![A-Za-z0-9])(?:(?i:bd|uhd|dvd)(?i:iso)|ISO)(?![A-Za-z0-9])|(?i:\.iso)\s*$')
 
 
+# AB Tools 5.2.55: Arabic audio / Arabic subtitles, only when the release name or
+# the add-on's info string says so. "Arabic" next to a subtitle word is the
+# subtitles; on its own it is the audio, and in a name it counts only after the
+# year / episode / resolution, so a title ("Arabic Nights") is no language.
+LANG_BADGES = ('AUD-AR', 'SUB-AR')
+_AR = r'(?:ARABIC|ARA|AR)'
+_NOT = r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])'
+_SEP = r'[ ._+:()\[\]-]{0,3}'
+_AR_DUB_RE = re.compile(_NOT % (_AR + _SEP + r'(?:DUB(?:BED|S)?|AUDIO)') + '|'
+		+ _NOT % (r'(?:DUB(?:BED)?(?:[ ._]IN)?[ ._]|AUDIO ?: ?)' + _AR + r'(?![ ._-]{0,3}SUB[A-Z]*(?![A-Z:]))') + r'|مدبلج|دبلجة', re.I)
+_AR_SUB_RE = re.compile(_NOT % (_AR + _SEP + r'(?:HARD|SOFT|H|E|M)?-?SUB(?:S|BED|TITLES?|TITLED)?(?! ?:)') + '|'
+		+ _NOT % (r'(?:HARD|SOFT)?-?SUB(?:S|BED|TITLES?)?' + _SEP + r'(?:IN[ ._])?' + _AR) + r'|مترجم|ترجمة', re.I)
+_AR_BARE_RE = re.compile(_NOT % r'(?:(?i:ARABIC)|ARA)')
+_AR_TAIL_RE = re.compile(r'(?<![A-Za-z0-9])(?:(?:19|20)\d\d|S\d{1,2}(?:[ ._-]?E\d+)?|\d{3,4}p|4K)(?![A-Za-z0-9])', re.I)
+_AR_GROUP_RE = re.compile(r'-(?:ARABIC|ARA)(?:\.\w{2,4})?\s*$', re.I)
+
+
+def arabic_badges(info, name=''):
+	info, name = _clean(info), _clean(name)
+	found = set()
+	for token in _SPLIT_RE.split(info.upper()):
+		token = token.strip()
+		if token in LANG_BADGES: found.add(token)
+		elif token in ('ARA', 'ARABIC'): found.add('AUD-AR')
+	m = _AR_TAIL_RE.search(name)
+	for text, bare in ((info, False), (name, True)):
+		if _AR_DUB_RE.search(text): found.add('AUD-AR')
+		rest = _AR_DUB_RE.sub(' ', text)
+		if _AR_SUB_RE.search(rest): found.add('SUB-AR')
+		if bare and m:
+			rest = _AR_SUB_RE.sub(' ', _AR_DUB_RE.sub(' ', _AR_GROUP_RE.sub('', name[m.start():])))
+			if _AR_BARE_RE.search(rest): found.add('AUD-AR')
+	return [b for b in LANG_BADGES if b in found]
+
+
 def badges(info, quality='', name=''):
 	"""Ordered list of Lucent badge names for an info string (+ release name)."""
 	found = []
@@ -111,7 +147,10 @@ def badges(info, quality='', name=''):
 			if fam in seen_family: continue
 			seen_family.add(fam)
 		result.append(b)
-	return result[:_MAX_BADGES]
+	# 5.2.55: the Arabic badges always keep their place in the row
+	lang = arabic_badges(info, name)
+	result = [b for b in result if b not in LANG_BADGES]
+	return result[:_MAX_BADGES - len(lang)] + lang
 
 
 # AB Tools 4.8.50: the stream order of AB Tools Search All, for the add-on's own
@@ -276,7 +315,12 @@ def _badge_dir():
 			style = ''
 		if style and style not in ('auto', 'lucent', 'off') and re.match(r'^[a-z]+$', style) and \
 				xbmc.getCondVisibility('System.AddonIsEnabled(resource.images.af3.frbadges)'):
-			folder = _FR_RES % style
+			if style in ('tinted', 'vincent'):       # 5.2.55: vincent is built on the box from tinted
+				root = os.path.join(xbmcvfs.translatePath('special://home/addons/'),
+									'resource.images.af3.frbadges', 'resources')
+				have = [s for s in (style, 'tinted') if os.path.isfile(os.path.join(root, s, 'lucent_player', '4K.png'))]
+				style = have[0] if have else ''
+			folder = _FR_RES % style if style else ''
 		_STYLE_CACHE[0], _STYLE_CACHE[1] = folder, now
 		return folder
 	except Exception:

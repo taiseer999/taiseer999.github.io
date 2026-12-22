@@ -2,6 +2,17 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.55",
+   "en": [
+    "Two new playback badge styles in Flags Style: Tinted, where the colour tells the quality (gold is the best, then blue, green, orange, red), and Badges-Nuvio by Vincent Grimond, downloaded from his page when you choose it.",
+    "Search All and the source windows show a badge for Arabic audio and one for Arabic subtitles when the source mentions them."
+   ],
+   "ar": [
+    "نمطان جديدان لشارات التشغيل في «نمط شارات التشغيل»: «ملوّن بحسب الجودة» حيث يدلّ اللون على الجودة (الذهبي هو الأعلى ثم الأزرق فالأخضر فالبرتقالي فالأحمر)، وBadges-Nuvio من Vincent Grimond الذي يُنزَّل من صفحته عند اختياره.",
+    "تعرض «كل المصادر» ونوافذ المصادر شارة للصوت العربي وأخرى للترجمة العربية حين يذكرهما المصدر."
+   ]
+  },
+  {
    "v": "5.2.54",
    "en": [
     "YouTube in Arabic: with Kodi in Arabic, the YouTube add-on's menus, context menus, dialogs and settings are shown in Arabic. The TV window's side menu entry is now \"Custom settings\", and from it you can put your own picture on the account entry."

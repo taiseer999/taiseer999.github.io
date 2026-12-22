@@ -634,6 +634,10 @@ def _en_rows(data, words, year, season, episode, no_erotica=False):
             if isinstance(langs, str):
                 langs = [langs]
             info = [ext.lstrip('.').upper()] + [str(x).upper() for x in langs[:3] if x]
+            if _has_arabic(langs):              # 5.2.55: also when it is the 4th track or later
+                info.append('AUD-AR')
+            if _has_arabic(f.get('slangs')):
+                info.append('SUB-AR')
             display = re.sub(r'[._]+', ' ', name).strip()
             out.append({'name': name + ext, 'display_name': display, 'quality': _en_quality(f.get('width'), name),
                         'size': gb, 'size_label': ('%.2f GB' % gb) if gb else '',
@@ -801,6 +805,14 @@ def _aio_gb(st):
         return 0.0
 
 
+def _has_arabic(langs):
+    """True when a language list (names or codes) holds Arabic."""
+    if isinstance(langs, str):
+        langs = re.split(r'[,|/;]', langs)
+    return any(str(x).strip().lower() in ('ar', 'ara', 'arabic') or str(x).strip().lower().startswith('ar-')
+               for x in (langs if isinstance(langs, (list, tuple)) else ()))
+
+
 def _aio_item(st):
     """An AIOStreams stream as a Fen Light style result row."""
     sd = st.get('streamData') or {}
@@ -827,6 +839,10 @@ def _aio_item(st):
                  + list(pf.get('audioChannels') or []) + str(pf.get('quality') or '').split()):
         if part and str(part) not in info:
             info.append(str(part))
+    # 5.2.55: Arabic audio / subtitles as AIOStreams parsed them
+    for key, tag in (('languages', 'AUD-AR'), ('subtitles', 'SUB-AR')):
+        if _has_arabic(pf.get(key)):
+            info.append(tag)
     item = {'name': name, 'display_name': name, 'quality': res, 'size': gb,
             'size_label': ('%.2f GB' % gb) if gb else '', 'scrape_provider': 'external',
             'debrid': _AIO_SVC.get(sid, sid.title()) if sid else ('P2P' if st.get('infoHash') else
@@ -2196,8 +2212,9 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
                                    item.get('name') or item.get('display_name') or '') if th else []
             except Exception:
                 found = []
-            if not found and th:
-                found = self._name_badges(row, th)
+            lang = getattr(th, 'LANG_BADGES', ())
+            if th and not [b for b in found if b not in lang]:   # 5.2.55: Arabic alone is not a badge row
+                found = self._name_badges(row, th) or found
             self._badge_cache[id(item)] = found
         return found
 
@@ -2224,6 +2241,7 @@ class SearchWindow(xbmcgui.WindowXMLDialog):
         if 'ATMOS' in (sp.get('abs.sp_audio_sub') or '').upper() and 'ATMOS' not in names:
             names.append('ATMOS')
         try:
+            names += [b for b in th.arabic_badges(item.get('extraInfo', '')) if b not in names]
             return th.badges(' | '.join(names), row['q'], item.get('name') or item.get('display_name') or '') \
                 if names else []
         except Exception:

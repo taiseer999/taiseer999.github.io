@@ -174,3 +174,7 @@ Kodi, CoreELEC, LibreELEC, Arctic Fuse, TMDb, Trakt, Real-Debrid, TorBox and
 the other service and add-on names are used only to say what AB Tools works
 with; they belong to their owners. The names "AB Tools", "ABUKARIM" and the
 AB Tools artwork belong to Taiseer (Abukarim).
+
+Badges-Nuvio flags style: pictures by Vincent Grimond
+(https://github.com/VincentGrimond/Badges-Nuvio). Not included in AB Tools or
+its repositories; downloaded from that page when the user picks the style.

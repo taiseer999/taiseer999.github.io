@@ -17,6 +17,9 @@ picture of every option (resources/flagstyle_samples/<style>.png):
     glass       FR-Badges Glass          \
     blackwhite  FR-Badges Black & White   |  resource.images.af3.frbadges
     whiteblack  FR-Badges White & Black   |  (MIT, farizmohd70/FR-Badges,
+    tinted      drawn for AB Tools: one colour per quality tier (5.2.55)
+    vincent     Badges-Nuvio by Vincent Grimond, downloaded from his own
+                repository when picked (flagstyle_remote.py, 5.2.55)
     minimal     FR-Badges Minimal         |   mapped onto the classic layout:
     light       FR-Badges Light          /    audio/ channels/ source/ ...)
 
@@ -71,7 +74,8 @@ CLASSIC = 'colorful'
 # (style, label id, description id shown under the label in the picker)
 # 4.12.54: Glass Vibrant, Pastel, Glow Bar, Pixel (resource.images.af3.frbadges 1.0.18)
 # 5.2.24: Retro Logos - the classic Kodi media-flags logos (resource.images.af3.frbadges 1.0.20)
-STYLES = (('auto', 32242, 32243), ('colorful', 32231, 32244), ('retro', 32751, 32752), ('lucent', 32241, 32245),
+STYLES = (('auto', 32242, 32243), ('colorful', 32231, 32244), ('tinted', 32860, 32861), ('vincent', 32862, 32863),
+          ('retro', 32751, 32752), ('lucent', 32241, 32245),
           ('glass', 32232, 32246), ('glassvibrant', 32385, 32386), ('solid', 32251, 32252),
           ('frost', 32253, 32254), ('whiteblack', 32234, 32248), ('blackwhite', 32233, 32247),
           ('minimal', 32235, 32249), ('pastel', 32387, 32388), ('light', 32236, 32250),
@@ -121,6 +125,16 @@ def set_style(style):
             json.dump({'style': style}, f)
     except Exception as e:
         _log('state not saved: %s' % e, xbmc.LOGWARNING)
+
+
+def _shown(style):
+    """The style folder to use: Badges-Nuvio is built on the box, so it falls
+    back to Tinted (its base) while it is not there."""
+    if style == 'vincent':
+        from resources.lib import flagstyle_remote
+        if not flagstyle_remote.ready():
+            return flagstyle_remote.BASE
+    return style
 
 
 def mode_label(style=None):
@@ -220,7 +234,7 @@ def apply_to_text(content, style):
 
 def lp_style(style=None):
     """Value of Skin.String(abk.flagstyle) for the Lucent Player pills."""
-    style = style or get_style()
+    style = _shown(style or get_style())
     return '' if style in (DEFAULT, 'lucent') else style     # 'off' is kept: the skin gates on it
 
 
@@ -283,6 +297,9 @@ def reconcile(skin_dir=None):
         return True, '[flag style] Includes_Colors.xml not found - skipping.', False
     _migrate()
     style = get_style()
+    if style == 'vincent':           # an update of the badge add-on removes the built folder
+        from resources.lib import flagstyle_remote
+        flagstyle_remote.restore()
     gate_wrote = False
     try:
         gpath = os.path.join(skin_dir, '1080i', 'Includes_Expressions.xml')
@@ -302,7 +319,7 @@ def reconcile(skin_dir=None):
     try:
         with open(path, 'r', encoding='utf-8') as f:
             content = f.read()
-        new, status = apply_to_text(content, style)
+        new, status = apply_to_text(content, _shown(style))
         if status == 'novar':
             return True, '[flag style] Flags_Badge_Directory not in this AF3 - skipping.', gate_wrote
         wrote = new != content
@@ -346,6 +363,27 @@ def _choose(current):
     return grid_ui.pick(T(32230), items, keys.index(current) if current in keys else 0)
 
 
+def _fetch_remote():
+    """Badges-Nuvio: download the set from its author's repository once."""
+    from resources.lib import flagstyle_remote
+    if flagstyle_remote.restore():
+        return True
+    bar = xbmcgui.DialogProgress()
+    bar.create(TITLE, T(32864))
+
+    def step(done, total):
+        bar.update(int(done * 95 / total), T(32864))
+        return not bar.iscanceled()
+
+    try:
+        res = flagstyle_remote.install(step)
+    finally:
+        bar.close()
+    if res == 'error':
+        xbmcgui.Dialog().ok(TITLE, T(32865))
+    return res == 'ok'
+
+
 def run():
     if not xbmc.getCondVisibility('System.HasAddon(%s)' % SKIN_ID):
         xbmcgui.Dialog().ok(TITLE, T(30440))          # AF3 is not installed
@@ -369,6 +407,8 @@ def run():
             cf.ensure()
     except Exception as e:
         _log('classic flags switch-on failed: %s' % e, xbmc.LOGWARNING)
+    if style == 'vincent' and not _fetch_remote():
+        return
     set_style(style)
     before = xbmc.getInfoLabel('Skin.String(abk.flagstyle)')
     ok, msg, wrote = reconcile()
@@ -392,7 +432,11 @@ def run():
 def start_boot_ensure(monitor, delay=110):
     """Once per boot: the add-on is a must (4.8.69) - put it back in the
     background when it is missing or disabled, whatever the style."""
-    if res_ready():
+    remote = False
+    if get_style() == 'vincent':          # 5.2.55: built on the box, see flagstyle_remote
+        from resources.lib import flagstyle_remote
+        remote = not flagstyle_remote.ready()
+    if res_ready() and not remote:
         return
     if not xbmc.getCondVisibility('System.HasAddon(%s)' % SKIN_ID):
         return
@@ -410,10 +454,15 @@ def start_boot_ensure(monitor, delay=110):
                 break
             if monitor.waitForAbort(30):
                 return
-        if res_ready():
-            return
-        _log('boot: %s missing for style %s - installing' % (RES_ID, get_style()))
-        if ensure() and patcher and xbmc.getSkinDir() == SKIN_ID:
+        done = False
+        if not res_ready():
+            _log('boot: %s missing for style %s - installing' % (RES_ID, get_style()))
+            done = ensure()
+        if remote and res_ready() and get_style() == 'vincent':
+            from resources.lib import flagstyle_remote
+            if flagstyle_remote.install() == 'ok':
+                done = reconcile()[2] or sync_skin_string() or done
+        if done and patcher and xbmc.getSkinDir() == SKIN_ID:
             patcher._mark_skin_reload()
             patcher.reload_skin_if_pending()
 

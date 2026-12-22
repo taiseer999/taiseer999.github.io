@@ -3089,7 +3089,7 @@ msgid "This Arctic Fuse 3 version does not support flag styles yet. Update the s
 msgstr ""
 
 msgctxt "#32240"
-msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
+msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Tinted (coloured by quality), Badges-Nuvio, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
 msgstr ""
 
 msgctxt "#32241"
@@ -5310,5 +5310,29 @@ msgstr ""
 
 msgctxt "#32859"
 msgid "Custom layout (menus, search, channel page)"
+msgstr ""
+
+msgctxt "#32860"
+msgid "Tinted"
+msgstr ""
+
+msgctxt "#32861"
+msgid "The colour tells the quality: gold is the best, then blue, green, orange and red"
+msgstr ""
+
+msgctxt "#32862"
+msgid "Badges-Nuvio (Vincent Grimond)"
+msgstr ""
+
+msgctxt "#32863"
+msgid "Large colour logos, downloaded once (about 5 MB) from their author's GitHub page"
+msgstr ""
+
+msgctxt "#32864"
+msgid "Downloading the badges from github.com/VincentGrimond..."
+msgstr ""
+
+msgctxt "#32865"
+msgid "The badges could not be downloaded. Your current style was kept. Check the connection and try again."
 msgstr ""
 

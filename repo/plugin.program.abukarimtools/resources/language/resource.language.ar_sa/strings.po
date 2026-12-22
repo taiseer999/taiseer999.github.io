@@ -3089,8 +3089,8 @@ msgid "This Arctic Fuse 3 version does not support flag styles yet. Update the s
 msgstr "لا يدعم هذا الإصدار من Arctic Fuse 3 أنماط الشارات بعد. حدِّث الواجهة ثم اختر النمط مرة أخرى."
 
 msgctxt "#32240"
-msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
-msgstr "مظهر شارات الترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3 وأسفل الشاشة: تلقائي أو الملوّنة الكلاسيكية أو الشعارات العتيقة أو المظهر الزجاجي أو أحد أنماط FR-Badges (زجاجي، مصمت، زجاج مُثلَّج، أبيض وأسود، أسود وأبيض، بسيط، فاتح، أيقونات داكنة، أيقونات فاتحة، مقسوم، أيقونات نيون، نص أبيض، نص أسود) أو إيقاف. أيّ اختيار غير «تلقائي» يتقدّم على المظهر الزجاجي."
+msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Tinted (coloured by quality), Badges-Nuvio, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
+msgstr "مظهر شارات الترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3 وأسفل الشاشة: تلقائي أو الملوّنة الكلاسيكية أو الملوّنة بحسب الجودة أو Badges-Nuvio أو الشعارات العتيقة أو المظهر الزجاجي أو أحد أنماط FR-Badges (زجاجي، مصمت، زجاج مُثلَّج، أبيض وأسود، أسود وأبيض، بسيط، فاتح، أيقونات داكنة، أيقونات فاتحة، مقسوم، أيقونات نيون، نص أبيض، نص أسود) أو إيقاف. أيّ اختيار غير «تلقائي» يتقدّم على المظهر الزجاجي."
 
 msgctxt "#32241"
 msgid "Glass Look"
@@ -5311,4 +5311,28 @@ msgstr "اللحظات الرئيسية"
 msgctxt "#32859"
 msgid "Custom layout (menus, search, channel page)"
 msgstr "التخطيط الخاص (القوائم والبحث وصفحة القناة)"
+
+msgctxt "#32860"
+msgid "Tinted"
+msgstr "ملوّن بحسب الجودة"
+
+msgctxt "#32861"
+msgid "The colour tells the quality: gold is the best, then blue, green, orange and red"
+msgstr "اللون يدلّ على الجودة: الذهبي هو الأعلى ثم الأزرق فالأخضر فالبرتقالي فالأحمر"
+
+msgctxt "#32862"
+msgid "Badges-Nuvio (Vincent Grimond)"
+msgstr "Badges-Nuvio (Vincent Grimond)"
+
+msgctxt "#32863"
+msgid "Large colour logos, downloaded once (about 5 MB) from their author's GitHub page"
+msgstr "شعارات كبيرة ملوّنة تُنزَّل مرة واحدة (نحو 5 ميغابايت) من صفحة صاحبها على GitHub"
+
+msgctxt "#32864"
+msgid "Downloading the badges from github.com/VincentGrimond..."
+msgstr "جارٍ تنزيل الشارات من github.com/VincentGrimond..."
+
+msgctxt "#32865"
+msgid "The badges could not be downloaded. Your current style was kept. Check the connection and try again."
+msgstr "تعذّر تنزيل الشارات، وبقي نمطك الحالي كما هو. تحقّق من الاتصال ثم أعد المحاولة."
 
