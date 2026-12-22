@@ -2,6 +2,24 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.61",
+   "en": [
+    "After an Arctic Fuse 3 update the shortcuts and menus keep the order they had before the update; New Look only puts the section icons back."
+   ],
+   "ar": [
+    "بعد تحديث Arctic Fuse 3 تبقى الاختصارات والقوائم بالترتيب الذي كانت عليه قبل التحديث؛ ولا يعيد المظهر الجديد إلا أيقونات الأقسام."
+   ]
+  },
+  {
+   "v": "5.2.60",
+   "en": [
+    "AB Tools no longer starts a menu build while Arctic Fuse 3 is building its menus."
+   ],
+   "ar": [
+    "لم تعد أدوات AB تبدأ بناء القوائم أثناء بناء Arctic Fuse 3 لقوائمه."
+   ]
+  },
+  {
    "v": "5.2.59",
    "en": [
     "Fixes a freeze when a YouTube video ends and the YouTube TV window comes back."

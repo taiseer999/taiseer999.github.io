@@ -643,9 +643,19 @@ def apply(silent=False, auto=False):
             _log('backup failed: %s' % e, xbmc.LOGERROR)
             if not silent and not dlg.yesno(title, T(32507)):
                 return False
-    counts = {k: _copy(v) for k, v in plan.items()}
-    _arabic_widgets()                             # 5.2.39
-    prev = _apply_skin_settings(auto=auto)        # 4.12.170 (5.2.39: all of it unless auto)
+    if auto:
+        # 5.2.61: after an AF3 update only what the update wiped comes back - the icons in the
+        # skin folder. The menus (script.skinvariables' nodes), TMDbHelper nodes and the hub /
+        # home settings live in addon_data and survive the update; copying New Look's again put
+        # back its order over the one the user had arranged since.
+        global _CHANGED
+        _CHANGED = 0
+        counts = {k: (_copy(v) if k == 'icons' else 0) for k, v in plan.items()}
+        prev = None
+    else:
+        counts = {k: _copy(v) for k, v in plan.items()}
+        _arabic_widgets()                         # 5.2.39
+        prev = _apply_skin_settings(auto=auto)    # 4.12.170 (5.2.39: all of it unless auto)
     colors = ''
     if not auto and prev is not None:             # 5.2.39: AB Tools' own choices
         colors = _apply_prefs()

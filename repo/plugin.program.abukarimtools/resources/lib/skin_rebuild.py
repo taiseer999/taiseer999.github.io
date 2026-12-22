@@ -124,6 +124,10 @@ def last_generated_write():
     return newest
 
 
+SV_STALE_MARK = 600
+_MARK_SEEN = [0.0]
+
+
 def busy():
     """Return a reason string while skinvariables is (probably) still building,
     else ''. Never raises."""
@@ -135,6 +139,15 @@ def busy():
         if xbmc.getCondVisibility('Window.IsActive(progressdialog) | '
                                   'Window.IsActive(extendedprogressdialog)'):
             return 'progress window open'
+        # 5.2.60: AF3 55.12.77+ marks its own menu build (one at a time); a mark left by a
+        # build that failed is dropped after SV_STALE_MARK seconds without a generated write
+        if xbmc.getInfoLabel('Window(Home).Property(ABK.ShortcutsBuilding)'):
+            seen = _MARK_SEEN[0] = _MARK_SEEN[0] or now
+            if now - max(seen, last or 0) < SV_STALE_MARK:
+                return 'skin menu build running'
+            xbmc.executebuiltin('ClearProperty(ABK.ShortcutsBuilding,Home)')
+            _log('stale skin build mark cleared')
+        _MARK_SEEN[0] = 0.0
         if os.path.exists(BUILD_MARKER):
             started = os.path.getmtime(BUILD_MARKER)
             if last >= started:

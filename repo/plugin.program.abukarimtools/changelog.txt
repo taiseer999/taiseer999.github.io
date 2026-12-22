@@ -1,3 +1,14 @@
+v5.2.61  (2026-12-22)
+- New Look after an Arctic Fuse 3 update: only the section icons (wiped by the
+  update) are put back. The menus and shortcuts, their order, TMDbHelper nodes
+  and the hub / home settings are no longer copied again, so the order arranged
+  since New Look stays as it was before the update.
+
+v5.2.60  (2026-12-22)
+- Skin rebuilds wait while Arctic Fuse 3 (55.12.77+) is building its menus
+  itself (Window(Home).Property(ABK.ShortcutsBuilding)), so two builds no longer
+  run side by side; a mark left by a failed build is dropped after 10 minutes.
+
 v5.2.59  (2026-12-22)
 - Add-on tabs: when a video started from YouTube's tab ends, the tab no longer
   jumps back while YouTube puts its TV window back. The add-on must stay closed
