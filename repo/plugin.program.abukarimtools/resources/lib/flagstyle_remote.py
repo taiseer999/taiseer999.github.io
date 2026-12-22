@@ -12,7 +12,7 @@ publishes for Nuvio loads them.
   addon_data/plugin.program.abukarimtools/badges_vincent/   the downloads
   resource.images.af3.frbadges/resources/vincent/           the built style
 
-The built style is a copy of tinted/ with every badge the set has drawn over
+The built style is a copy of metal/ with every badge the set has drawn over
 it, scaled down to the sizes the skin uses (the originals are up to 4380 px
 wide). It lives in the badge add-on's folder so every resource:// path that
 takes a style name works unchanged; an update of that add-on removes it, and
@@ -25,7 +25,8 @@ import xbmc
 import xbmcvfs
 
 STYLE = 'vincent'
-BASE = 'tinted'
+BASE = 'metal'          # 5.2.56: frameless metallic lettering, made to sit beside these logos (was tinted)
+MARK = 'base-metal-1'    # written into the built style; another name here = build it again
 # pinned: what is shown never changes behind the user's back
 COMMIT = 'e5f26072696d10e736aaa5a443bc4e7f9392d32c'
 URL = 'https://raw.githubusercontent.com/VincentGrimond/Badges-Nuvio/%s/Images/%s'
@@ -81,7 +82,7 @@ def style_dir():
 
 
 def ready():
-    return os.path.isfile(os.path.join(style_dir(), 'lucent_player', '4K.png'))
+    return os.path.isfile(os.path.join(style_dir(), MARK))
 
 
 def _cached(name):
@@ -142,6 +143,8 @@ def build():
                 big = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
                 for rel in osd.split():
                     big.save(os.path.join(tmp, *rel.split('/')) + '.png')
+        with open(os.path.join(tmp, MARK), 'w'):
+            pass
         shutil.rmtree(style_dir(), ignore_errors=True)
         os.replace(tmp, style_dir())
     finally:

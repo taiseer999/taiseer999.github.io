@@ -129,7 +129,7 @@ def set_style(style):
 
 def _shown(style):
     """The style folder to use: Badges-Nuvio is built on the box, so it falls
-    back to Tinted (its base) while it is not there."""
+    back to metal (its base) while it is not there."""
     if style == 'vincent':
         from resources.lib import flagstyle_remote
         if not flagstyle_remote.ready():

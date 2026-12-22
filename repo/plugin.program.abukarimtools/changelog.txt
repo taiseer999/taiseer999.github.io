@@ -1,3 +1,11 @@
+v5.2.56  (2026-12-22)
+- Badges-Nuvio style: the badges the set has no picture for (MKV, 1.78:1,
+  ENG / ARA, AR audio / subtitles, FLAC, AV1, CAM ...) showed as Tinted's
+  framed pills beside chrome logos. They are now frameless metallic lettering
+  with blue icons (resource.images.af3.frbadges 1.0.23, metal/), drawn on the
+  shape of the player's slots so the row keeps even gaps. A box that already
+  has the style rebuilds it from its downloads, nothing is fetched again.
+
 v5.2.55  (2026-12-22)
 - AF3: OSD Flags Style, two new styles:
   * Tinted: drawn for AB Tools (tools/frbadges/make_122.py), one colour per
