@@ -655,6 +655,11 @@ def apply(silent=False, auto=False):
     else:
         counts = {k: _copy(v) for k, v in plan.items()}
         _arabic_widgets()                         # 5.2.39
+        try:                                      # 5.2.63: icons read from the resource add-on
+            from resources.lib import af3_icon_link
+            af3_icon_link.link_nodes()
+        except Exception as e:
+            _log('icon link failed: %s' % e, xbmc.LOGWARNING)
         prev = _apply_skin_settings(auto=auto)    # 4.12.170 (5.2.39: all of it unless auto)
     colors = ''
     if not auto and prev is not None:             # 5.2.39: AB Tools' own choices

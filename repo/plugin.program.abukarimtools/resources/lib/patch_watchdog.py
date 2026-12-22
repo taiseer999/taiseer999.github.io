@@ -279,10 +279,23 @@ def _newlook_after_af3_update():
 def _release_af3_build(reason):
     """5.2.62: the patches for the installed AF3 are in - let its single menu
     build run (af3_build_hold). Never raises."""
+    linked = 0
+    if reason:
+        # 5.2.63: New Look for good - the menus read their icons from the
+        # resource add-on, so an AF3 update has none to take away
+        try:
+            from resources.lib import af3_icon_link
+            linked = af3_icon_link.link_nodes()
+        except Exception as e:
+            _log('icon link failed (ignored): %s' % e, xbmc.LOGWARNING)
     try:
         from resources.lib import af3_build_hold
+        started = False
         if reason or af3_build_hold.held():
-            af3_build_hold.release(reason)
+            started = af3_build_hold.release(reason)
+        if linked and not started:
+            from resources.lib import skin_rebuild
+            skin_rebuild.force('skin.arctic.fuse.3')
     except Exception as e:
         _log('AF3 build release failed (ignored): %s' % e, xbmc.LOGWARNING)
 

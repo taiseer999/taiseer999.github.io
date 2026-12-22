@@ -1,3 +1,10 @@
+v5.2.63  (2026-12-22)
+- New Look is now permanent: Arctic Fuse 3 55.12.80 / 55.12.60 ship the New Look
+  menus as the skin's own defaults, and the menus read their icons straight from
+  resource.images.abk.landscape instead of copies in the skin folder, so an AF3
+  update has nothing left to wipe. Done once by itself (one menu build); the
+  order and everything else in the menus stay as they are.
+
 v5.2.62  (2026-12-22)
 - Arctic Fuse 3 update: one menu build instead of two. AF3 55.12.79 / 55.12.59
   waits with its own build until AB Tools has patched the new release, then AB
