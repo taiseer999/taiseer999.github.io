@@ -41,6 +41,12 @@ class Home(xbmcgui.WindowXML):
         self.L = self.app.L
         self.addon = xbmcaddon.Addon(store.ADDON_ID)
         self.items = []
+        # 1.2.10: getSelectedItem() is unsafe while another thread resets the
+        # list (Kodi hands back a freed ListItem -> SIGSEGV), so the keys of
+        # every row are kept here, only the position is asked from Kodi, and
+        # rebuilding / reading the rows never overlap.
+        self.lock = threading.RLock()
+        self.keys = {}
         self.closing = False
         self.reload_at = 0
         self.last_sig = None
@@ -135,6 +141,10 @@ class Home(xbmcgui.WindowXML):
         return None
 
     def _fill(self):
+        with self.lock:
+            return self._fill_rows()
+
+    def _fill_rows(self):
         app, L = self.app, self.L
         try:
             store.purge_tmdbh_identifiers(quiet=True)
@@ -148,6 +158,7 @@ class Home(xbmcgui.WindowXML):
                 continue
             slot += 1
             lst = self.getControl(200 + slot)
+            self.keys[200 + slot] = [e.get('key', '') for e in rows]
             lst.reset()
             if rows:
                 lst.addItems([self._card(e) for e in rows])
@@ -155,6 +166,7 @@ class Home(xbmcgui.WindowXML):
                 lst.addItem(self._placeholder(ALWAYS[which]))
             self.setProperty('row%d.label' % slot, L(sid))
         for n in range(slot + 1, len(LISTS) + 1):
+            self.keys[200 + n] = []
             self.getControl(200 + n).reset()
             self.setProperty('row%d.label' % n, '')
         self.setProperty('empty', '' if self.items else L(30096))
@@ -181,6 +193,12 @@ class Home(xbmcgui.WindowXML):
         self.addon.openSettings()
         self.addon = xbmcaddon.Addon(store.ADDON_ID)
 
+    def stop(self):
+        """Window closed: end the watcher before the window is released."""
+        self.closing = True
+        if self.watcher and self.watcher.is_alive():
+            self.watcher.join(3)
+
     # ---------------------------------------------------------------- kodi
     def onInit(self):
         self.setProperty('version', self.addon.getAddonInfo('version'))
@@ -194,15 +212,15 @@ class Home(xbmcgui.WindowXML):
     def _focus_start(self, rows):
         self.setFocusId(201 if rows else BTN_CLEAR)
 
-    def _focused_item(self):
-        fid = self.getFocusId()
-        if fid in LISTS:
+    def _selected_key(self, cid):
+        """Key of the selected card of a row ('' = none / placeholder)."""
+        with self.lock:
             try:
-                li = self.getControl(fid).getSelectedItem()
-                return fid, li
+                pos = self.getControl(cid).getSelectedPosition()
             except Exception:
-                pass
-        return fid, None
+                return ''
+            keys = self.keys.get(cid) or []
+            return keys[pos] if 0 <= pos < len(keys) else ''
 
     def _watch(self):
         """Hero follows focus; rows reload after playback (the service has
@@ -220,23 +238,26 @@ class Home(xbmcgui.WindowXML):
                 if self.reload_at and time.time() >= self.reload_at and not playing:
                     self.reload_at = 0
                     self._fill()
-                fid, li = self._focused_item()
-                if fid not in LISTS and fid not in (BTN_CLEAR, BTN_SETTINGS):
-                    # nothing of ours holds focus (Kodi refused the first
-                    # setFocusId while the window was still opening)
-                    self._focus_start(self.getControl(201).size())
-                    fid, li = self._focused_item()
-                if li is not None:
-                    key = li.getProperty('key')
-                    sig = (fid, key)
-                    if sig != self.last_sig:
-                        # wait until the focus rests a moment: no backdrop
-                        # reloads while scrolling (that was the stutter)
-                        if sig != pending:
-                            pending, since = sig, time.time()
-                        elif time.time() - since >= 0.25:
-                            self.last_sig = sig
-                            self._hero(self._entry(key))
+                with self.lock:
+                    if self.closing:
+                        break
+                    fid = self.getFocusId()
+                    if fid not in LISTS and fid not in (BTN_CLEAR, BTN_SETTINGS):
+                        # nothing of ours holds focus (Kodi refused the first
+                        # setFocusId while the window was still opening)
+                        self._focus_start(self.getControl(201).size())
+                        fid = self.getFocusId()
+                    if fid in LISTS:
+                        key = self._selected_key(fid)
+                        sig = (fid, key)
+                        if sig != self.last_sig:
+                            # wait until the focus rests a moment: no backdrop
+                            # reloads while scrolling (that was the stutter)
+                            if sig != pending:
+                                pending, since = sig, time.time()
+                            elif time.time() - since >= 0.25:
+                                self.last_sig = sig
+                                self._hero(self._entry(key))
             except Exception as ex:
                 store.debug('home watcher: %r' % ex)
             if mon.waitForAbort(0.1):
@@ -248,16 +269,13 @@ class Home(xbmcgui.WindowXML):
         if cid == BTN_SETTINGS:
             return self._settings()
         if cid in LISTS:
-            li = self.getControl(cid).getSelectedItem()
-            if li and li.getProperty('key'):
-                xbmc.executebuiltin('RunPlugin(%s)' % self.app.url(action='play', key=li.getProperty('key')))
+            key = self._selected_key(cid)
+            if key:
+                xbmc.executebuiltin('RunPlugin(%s)' % self.app.url(action='play', key=key))
 
     def _context(self, cid):
-        li = self.getControl(cid).getSelectedItem()
-        if not li:
-            return
-        key = li.getProperty('key')
-        e = self._entry(key)
+        key = self._selected_key(cid)
+        e = self._entry(key) if key else None
         if not e:
             return
         app, L = self.app, self.L
@@ -305,8 +323,10 @@ def open_home(app):
     try:
         path = xbmcaddon.Addon(store.ADDON_ID).getAddonInfo('path')
         w = Home('abk_home.xml', path, 'Default', '1080i', app=app)
-        w.doModal()
-        w.closing = True
+        try:
+            w.doModal()
+        finally:
+            w.stop()
         del w
     finally:
         win.clearProperty(OPEN_PROP)
