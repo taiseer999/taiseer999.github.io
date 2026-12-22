@@ -1,38 +1,34 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
-"""isa_rescue.py - ABUKARIM TOOLS 5.2.23
+"""isa_rescue.py - ABUKARIM TOOLS 5.2.23, cause found and put right in 5.2.58
 
-inputstream.adaptive "Permanent failure", put right without restarting Kodi.
+inputstream.adaptive "Permanent failure" (YouTube does not play until Kodi is
+restarted), Kodi 22 on CoreELEC.
 
-kodi.log 2026-12-06, 12-12, 12-16 and 12-17 (Kodi 22 RC2, AM9): a YouTube video
-stops, Kodi unloads inputstream.adaptive ("Dll Destroyed"), and the next load
-fails at once - "inputstream.adaptive returned bad status "Permanent failure"
-during instance creation" - and so does every load after it until Kodi
-restarts. Kodi 22's own code (AddonDll.cpp) returns that status, never the
-add-on; at info level the only failure that leaves no other line is the
-library path of the add-on coming up empty. What Kodi does there is only in a
-debug log, which was never on when it happened.
+The cause, read in Kodi's source (CoreELEC/xbmc 814c174) with the debug log of
+2026-12-22 09:06 - "Dll Initializing" and the failure in the same millisecond,
+no "SECTION:LoadDLL", no "Could not locate":
+  * once anything lists the folder "/" - or an EMPTY path, which Kodi's
+    CPosixDirectory opens as "/" - CDirectoryCache keeps it under the key "";
+  * from then on CFile::Exists("") is true (file key "" == folder key "");
+  * CAddonDll::GetDllPath() asks exactly that for a built-in binary add-on
+    (its library is in /usr/lib, its addon.xml in /usr/share, and
+    special://xbmcaltbinaddons is empty on Linux), takes the "" as the library
+    and gives up without a word. A restart empties the cache.
 
-So, the moment the failure is seen (a playback error with that line in the
-log), this:
-  1. turns Kodi's debug log on for the rescue only, so the next try writes
-     why the load fails (kept in addon_data/.../isa_rescue.log);
-  2. tries the video again as it is, then after each step that needs no
-     restart, until one plays:
-       rescan  - UpdateLocalAddons: Kodi reads every add-on's information
-                 again, the library path included;
-       toggle  - inputstream.adaptive disabled and enabled again;
-  3. turns the debug log back off and says what worked.
-A YouTube video is played again; any other add-on's link is not (that would
-search its sources again), but the steps still run and the next play tells.
-One rescue at a time, and none for 10 minutes once every step failed.
+The cure: CDirectory::Create() on a folder directly under "/" that is already
+there (/storage) succeeds, changes nothing on disk and drops the entry "".
+  * guard: done every GUARD_EVERY seconds, so the entry does not live long;
+  * rescue: done the moment the failure is seen in the log, and a YouTube
+    video is played again. Should it still fail, the add-ons are read again
+    once with Kodi's debug log on (addon_data/.../isa_rescue.log).
+Turning the add-on off and on (5.2.23-5.2.57) is gone: it cannot help, and
+while it was off Kodi played the video through ffmpeg, which looked repaired.
 
-5.2.57: it had never run. It waited for onPlayBackError, which Kodi does not
-send to Python: CApplicationPlayerCallback::OnPlayBackError() shows the
-"playback failed" box and sends "stopped" only (kodi.log 2026-12-22 08:56:
-two failures, not a word from here). It now looks at the log on every stop.
-A trailer that fails is left alone - it goes on with IMDb.
+Kodi sends no onPlayBackError to Python, only "stopped": the log is read on
+every stop. A trailer that fails is left alone - it goes on with IMDb. One
+rescue at a time, and none for 10 minutes once every step failed.
 
 Also: inputstream.adaptive in special://home/addons that Kodi ignores (the
 system copy in /usr/share/kodi/addons is higher - "will be ignored" on every
@@ -59,6 +55,7 @@ DATA = xbmcvfs.translatePath('special://profile/addon_data/plugin.program.abukar
 NOTES = os.path.join(DATA, 'isa_rescue.log')
 NOTES_MAX = 400 * 1024
 BUSY = 'abk.isa_rescue.busy'          # home window: one rescue at a time, across service copies
+GUARD_EVERY = 2.0                     # seconds between two clearings of the bad cache entry
 TRY_WAIT = 25.0                       # seconds a retry gets to start playing
 TRAILER_LAST = 'abk.trailer.last'      # home window: when a trailer was last asked for (engine / trailer_play)
 TRAILER_FRESH = 30.0
@@ -185,21 +182,44 @@ def _debug(on):
 
 # ---- the steps -----------------------------------------------------------------------------------------
 
+def _top_folder():
+    """The folder directly under "/" that Kodi's home is in (/storage); '' where this is not needed."""
+    if not xbmc.getCondVisibility('System.Platform.Linux') or xbmc.getCondVisibility('System.Platform.Android'):
+        return ''
+    parts = xbmcvfs.translatePath('special://home/').split('/')
+    top = '/' + parts[1] if len(parts) > 2 and not parts[0] and parts[1] else ''
+    return top if top and os.path.isdir(top) else ''
+
+
+def clear_root_entry():
+    """Drop the directory cache's entry "" (see the top). The folder exists, so nothing is created."""
+    top = _top_folder()
+    if top:
+        xbmcvfs.mkdir(top)
+    return bool(top)
+
+
+def _guard():
+    monitor = xbmc.Monitor()
+    try:
+        while clear_root_entry():
+            if monitor.waitForAbort(GUARD_EVERY):
+                return
+    except Exception as e:
+        _log('guard stopped: %s' % e, xbmc.LOGWARNING)
+
+
+def _step_cache(monitor):
+    clear_root_entry()
+    return True
+
+
 def _step_rescan(monitor):
     xbmc.executebuiltin('UpdateLocalAddons', True)
-    return not monitor.waitForAbort(3)
-
-
-def _step_toggle(monitor):
-    off = _rpc('Addons.SetAddonEnabled', {'addonid': ISA, 'enabled': False})
-    if off.get('result') != 'OK':
-        _log('%s cannot be disabled (%s) - toggle skipped' % (ISA, off.get('error') or off))
-        return None
-    monitor.waitForAbort(1.5)
-    on = _ensure_enabled()
-    if not on:
-        _log('%s could not be enabled again!' % ISA, xbmc.LOGERROR)
-    return on and not monitor.waitForAbort(1.5)
+    if monitor.waitForAbort(3):
+        return False
+    clear_root_entry()
+    return True
 
 
 def _enabled():
@@ -217,7 +237,7 @@ def _ensure_enabled():
     return _enabled()
 
 
-STEPS = (('as is', None), ('rescan', _step_rescan), ('toggle', _step_toggle))
+STEPS = (('cache', _step_cache), ('rescan', _step_rescan))
 
 
 def _try_play(url, monitor):
@@ -242,7 +262,16 @@ def _try_play(url, monitor):
 def _rescue(url):
     monitor = xbmc.Monitor()
     home = _home()
-    replay = url.startswith(YT) and 'preview=' not in url
+    if not url.startswith(YT) or 'preview=' in url:      # nothing to play again: repair and say so
+        clear_root_entry()
+        home.clearProperty(BUSY)
+        _log('cache entry cleared; %s is not replayed' % (url or 'the link'))
+        if 'preview=' not in url:
+            xbmcgui.Dialog().notification(TITLE, _T(32750, 'Done - play the video again.'),
+                                          xbmcgui.NOTIFICATION_INFO, 5000)
+        else:
+            xbmc.executebuiltin('Dialog.Close(okdialog)')
+        return
     start = _size()
     was_debug = _debug(True)
     worked = None
@@ -251,15 +280,8 @@ def _rescue(url):
         xbmcgui.Dialog().notification(TITLE, _T(32747, 'Restoring video playback...'),
                                       xbmcgui.NOTIFICATION_INFO, 4000)
         for name, step in STEPS:
-            if step is not None:
-                done = step(monitor)
-                if done is False:
-                    return
-                if done is None:
-                    continue
-            if not replay:
-                _log('step "%s" done; %s is not replayed (not a YouTube video)' % (name, url or 'the link'))
-                continue
+            if not step(monitor):
+                return
             _log('trying %s again after step "%s"' % (url, name))
             result = _try_play(url, monitor)
             if result is None:
@@ -273,9 +295,6 @@ def _rescue(url):
             _log('playback back without a restart - step "%s" did it' % worked)
             xbmcgui.Dialog().notification(TITLE, _T(32748, 'Video playback restored.'),
                                           xbmcgui.NOTIFICATION_INFO, 4000)
-        elif not replay:
-            xbmcgui.Dialog().notification(TITLE, _T(32750, 'Done - play the video again.'),
-                                          xbmcgui.NOTIFICATION_INFO, 5000)
         else:
             _state['gave_up'] = time.monotonic()
             _log('every step failed - inputstream.adaptive needs a Kodi restart this time',
@@ -374,4 +393,5 @@ def start(monitor=None):
     _move_ignored_copy()
     if not _players:
         _players.append(_Watch())
+        threading.Thread(target=_guard, name='abk-isa-guard', daemon=True).start()
     _log('watching for inputstream.adaptive "Permanent failure"')

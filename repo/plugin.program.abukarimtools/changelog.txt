@@ -1,3 +1,18 @@
+v5.2.58  (2026-12-22)
+- FIX: YouTube's "playback failed" until Kodi is restarted
+  (inputstream.adaptive "Permanent failure"). Cause, from the rescue's debug
+  log of 2026-12-22 09:06 and Kodi's source: once anything lists "/" or an
+  empty path, Kodi's directory cache holds the key "", CFile::Exists("") is
+  true, and CAddonDll::GetDllPath() takes "" for the library of every
+  built-in binary add-on. isa_rescue.py now drops that entry every 2 s
+  (Kodi is asked to create /storage, which is already there) and, when the
+  failure is seen all the same, at once before playing the video again.
+  Linux / CoreELEC only.
+- The rescue no longer turns inputstream.adaptive off and on: it could not
+  help, and while it was off Kodi played the video through ffmpeg, so 5.2.57
+  said "restored" and the next play failed again. A failed preview is put
+  right without a message.
+
 v5.2.57  (2026-12-22)
 - FIX: the inputstream.adaptive rescue of 5.2.23 never ran. It waited for
   Player.onPlayBackError, which Kodi never sends to Python (its
