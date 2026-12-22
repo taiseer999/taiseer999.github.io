@@ -159,9 +159,18 @@ class _PlayWatch(xbmc.Player):
     def __init__(self):
         super().__init__()
         self.failed_at = 0.0
+        from resources.lib import isa_rescue
+        self._rescue = isa_rescue
+        self._mark = isa_rescue.log_mark()
 
     def onPlayBackError(self):
         self.failed_at = time.monotonic()
+
+    def onPlayBackStopped(self):
+        # 5.2.57: Kodi never sends onPlayBackError to Python - a video it cannot
+        # open is only "stopped"; kodi.log tells it from a stop by the viewer
+        if not self.failed_at and self._rescue.open_failed(self._mark):
+            self.failed_at = time.monotonic()
 
 
 def _opened(token, before, watch=None):
@@ -202,6 +211,7 @@ def _play_youtube(url, title, token, fallback, as_link=False):
     the IMDb one ({'url','mime'} or None), which plays instead. ``as_link``:
     AF3's own trailer link, played with PlayMedia as AF3 does."""
     before = _playing_video()
+    HOME.setProperty('abk.trailer.last', str(time.time()))     # isa_rescue leaves trailers alone
     watch = _PlayWatch()
     if as_link:
         xbmc.executebuiltin('PlayMedia("%s",False,1)' % url.replace('"', '\\"'))

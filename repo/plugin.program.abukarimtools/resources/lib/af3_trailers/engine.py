@@ -568,6 +568,7 @@ class Engine(object):
         try:
             # a parked trailer is simply replaced: Kodi switches the open
             # player's file (no stop/close on its interface thread)
+            self.home.setProperty('abk.trailer.last', str(time.time()))   # isa_rescue leaves trailers alone
             self.player.play(url, li, windowed=True)
         except Exception as exc:
             _log('play failed: %s' % type(exc).__name__, xbmc.LOGWARNING)

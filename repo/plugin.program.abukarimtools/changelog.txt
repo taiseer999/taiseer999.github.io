@@ -1,3 +1,16 @@
+v5.2.57  (2026-12-22)
+- FIX: the inputstream.adaptive rescue of 5.2.23 never ran. It waited for
+  Player.onPlayBackError, which Kodi never sends to Python (its
+  OnPlayBackError() shows "playback failed" and sends "stopped" only).
+  kodi.log 2026-12-22 08:56:07 and 08:56:32 (AM9, Kodi 22 RC2): two YouTube
+  "Permanent failure"s, no line from the rescue. It now reads the log on
+  every stop. Failed trailers are left to their IMDb fallback, and nothing
+  is replayed while another video plays.
+- Trailer button: the same dead callback - a YouTube trailer that cannot be
+  opened is now noticed at once (from the stop + the log), not after 6 s.
+- Search All / source windows: the Arabic badge check skips streams with no
+  Arabic word in one look.
+
 v5.2.56  (2026-12-22)
 - Badges-Nuvio style: the badges the set has no picture for (MKV, 1.78:1,
   ENG / ARA, AR audio / subtitles, FLAC, AV1, CAM ...) showed as Tinted's

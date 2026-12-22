@@ -2,14 +2,16 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
-   "v": "5.2.56",
+   "v": "5.2.57",
    "en": [
     "Two new playback badge styles in Flags Style: Tinted, where the colour tells the quality (gold is the best, then blue, green, orange, red), and Badges-Nuvio by Vincent Grimond, downloaded from his page when you choose it. Badges its set does not have are drawn metallic to match.",
-    "Search All and the source windows show a badge for Arabic audio and one for Arabic subtitles when the source mentions them."
+    "Search All and the source windows show a badge for Arabic audio and one for Arabic subtitles when the source mentions them.",
+    "When a YouTube video fails to play, AB Tools now tries by itself to bring playback back without restarting Kodi."
    ],
    "ar": [
     "نمطان جديدان لشارات التشغيل في «نمط شارات التشغيل»: «ملوّن بحسب الجودة» حيث يدلّ اللون على الجودة (الذهبي هو الأعلى ثم الأزرق فالأخضر فالبرتقالي فالأحمر)، وBadges-Nuvio من Vincent Grimond الذي يُنزَّل من صفحته عند اختياره. والشارات غير الموجودة في مجموعته مرسومة بمظهر معدني يناسبها.",
-    "تعرض «كل المصادر» ونوافذ المصادر شارة للصوت العربي وأخرى للترجمة العربية حين يذكرهما المصدر."
+    "تعرض «كل المصادر» ونوافذ المصادر شارة للصوت العربي وأخرى للترجمة العربية حين يذكرهما المصدر.",
+    "حين يتعذّر تشغيل فيديو من يوتيوب، يحاول AB Tools الآن تلقائياً استعادة التشغيل دون إعادة تشغيل Kodi."
    ]
   },
   {

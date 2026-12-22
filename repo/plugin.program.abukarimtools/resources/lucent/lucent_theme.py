@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 # Lucent theme helper - injected by AB Tools (plugin.program.abukarimtools).
-# LUCENT_HELPER_VERSION = 17
+# LUCENT_HELPER_VERSION = 18
 #
 # Normalises each add-on's own source-list and meta properties into one shared
 # 'lucent.*' property set, so a single Lucent window layout works for Fen Light,
@@ -105,8 +105,14 @@ _AR_TAIL_RE = re.compile(r'(?<![A-Za-z0-9])(?:(?:19|20)\d\d|S\d{1,2}(?:[ ._-]?E\
 _AR_GROUP_RE = re.compile(r'-(?:ARABIC|ARA)(?:\.\w{2,4})?\s*$', re.I)
 
 
+# one quick look first: nearly every stream has no word of Arabic at all
+_AR_QUICK_RE = re.compile(r'arabic|(?<![a-z0-9])ara?(?![a-z0-9])|(?<![a-z0-9])ara?(?:hard|soft|[hem])?-?(?:sub|dub|audio)'
+		r'|(?:subs?|bed|titles?)ara?(?![a-z0-9])|[\u0600-\u06ff]', re.I)
+
+
 def arabic_badges(info, name=''):
 	info, name = _clean(info), _clean(name)
+	if not (_AR_QUICK_RE.search(info) or _AR_QUICK_RE.search(name)): return []
 	found = set()
 	for token in _SPLIT_RE.split(info.upper()):
 		token = token.strip()

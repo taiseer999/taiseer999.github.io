@@ -28,6 +28,12 @@ A YouTube video is played again; any other add-on's link is not (that would
 search its sources again), but the steps still run and the next play tells.
 One rescue at a time, and none for 10 minutes once every step failed.
 
+5.2.57: it had never run. It waited for onPlayBackError, which Kodi does not
+send to Python: CApplicationPlayerCallback::OnPlayBackError() shows the
+"playback failed" box and sends "stopped" only (kodi.log 2026-12-22 08:56:
+two failures, not a word from here). It now looks at the log on every stop.
+A trailer that fails is left alone - it goes on with IMDb.
+
 Also: inputstream.adaptive in special://home/addons that Kodi ignores (the
 system copy in /usr/share/kodi/addons is higher - "will be ignored" on every
 add-on scan; put there by the Binary Installer) is moved to addon_data, out of
@@ -54,6 +60,8 @@ NOTES = os.path.join(DATA, 'isa_rescue.log')
 NOTES_MAX = 400 * 1024
 BUSY = 'abk.isa_rescue.busy'          # home window: one rescue at a time, across service copies
 TRY_WAIT = 25.0                       # seconds a retry gets to start playing
+TRAILER_LAST = 'abk.trailer.last'      # home window: when a trailer was last asked for (engine / trailer_play)
+TRAILER_FRESH = 30.0
 GIVE_UP = 600.0                       # after every step failed: no new rescue for 10 min
 TITLE = 'ABUKARIM TOOLS'
 
@@ -119,6 +127,31 @@ def _new_failure():
         return False, ''
     found = OPEN_ERROR.search(chunk, at)
     return True, found.group(1).decode('utf-8', 'replace') if found else ''
+
+
+def log_mark():
+    """Where kodi.log ends now, for open_failed()."""
+    return _size()
+
+
+def open_failed(mark):
+    """True when kodi.log, from byte `mark` on, says a video could not be opened."""
+    return b'CVideoPlayer::OpenInputStream - error opening [' in _read_from(mark)[0]
+
+
+def _busy():
+    """A rescue is running (a flag older than 2 min was left by a killed service copy)."""
+    try:
+        return time.time() - float(_home().getProperty(BUSY) or 0) < 120
+    except ValueError:
+        return False
+
+
+def _is_trailer():
+    try:
+        return time.time() - float(_home().getProperty(TRAILER_LAST) or 0) < TRAILER_FRESH
+    except ValueError:
+        return False
 
 
 def _keep_notes(start, title):
@@ -234,6 +267,8 @@ def _rescue(url):
             if result:
                 worked = name
                 break
+            xbmc.sleep(300)
+            xbmc.executebuiltin('Dialog.Close(okdialog)')      # the retry's own "playback failed"
         if worked:
             _log('playback back without a restart - step "%s" did it' % worked)
             xbmcgui.Dialog().notification(TITLE, _T(32748, 'Video playback restored.'),
@@ -258,18 +293,26 @@ def _rescue(url):
         home.clearProperty(BUSY)
 
 
-def _on_error():
+def _on_stop(trailer=False):
     xbmc.sleep(400)                       # let Kodi write the lines
     failed, url = _new_failure()
     if not failed:
         return
+    if trailer:
+        _log('a trailer failed (%s) - left to its IMDb fallback' % (url or '?'))
+        return
+    try:
+        if xbmc.Player().isPlayingVideo():
+            _log('failure on %s, but another video plays already - left alone' % (url or 'a video'))
+            return
+    except Exception:
+        pass
     if _state['gave_up'] and time.monotonic() - _state['gave_up'] < GIVE_UP:
         _log('failure again - every step failed %d s ago, not trying now'
              % (time.monotonic() - _state['gave_up']))
         return
     home = _home()
-    busy = home.getProperty(BUSY)
-    if busy and time.time() - float(busy or 0) < 120:
+    if _busy():
         return
     home.setProperty(BUSY, str(time.time()))
     _log('inputstream.adaptive "Permanent failure" on %s - rescuing' % (url or 'a video'))
@@ -282,9 +325,14 @@ def _on_error():
 
 class _Watch(xbmc.Player):
 
-    def onPlayBackError(self):
-        if not _home().getProperty(BUSY):
-            threading.Thread(target=_on_error, name='abk-isa-rescue', daemon=True).start()
+    # a video that cannot be opened only sends "stopped" (see the top); the log tells the two apart
+    def onPlayBackStopped(self):
+        if not _busy():
+            threading.Thread(target=_on_stop, args=(_is_trailer(),), name='abk-isa-rescue',
+                             daemon=True).start()
+
+    onPlayBackEnded = onPlayBackStopped
+    onPlayBackError = onPlayBackStopped
 
 
 # ---- the copy Kodi ignores -----------------------------------------------------------------------------
