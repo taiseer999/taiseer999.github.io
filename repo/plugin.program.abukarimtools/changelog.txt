@@ -1,3 +1,11 @@
+v5.2.62  (2026-12-22)
+- Arctic Fuse 3 update: one menu build instead of two. AF3 55.12.79 / 55.12.59
+  waits with its own build until AB Tools has patched the new release, then AB
+  Tools starts the single build (before: the skin built from unpatched files,
+  AB Tools patched 9 s later and a second full build followed).
+- AB Tools and AF3 updating together: the new AF3 is patched at once (the boot
+  sweep that was skipped no longer hides the AF3 update until the 30-min check).
+
 v5.2.61  (2026-12-22)
 - New Look after an Arctic Fuse 3 update: only the section icons (wiped by the
   update) are put back. The menus and shortcuts, their order, TMDbHelper nodes

@@ -276,6 +276,17 @@ def _newlook_after_af3_update():
         return False
 
 
+def _release_af3_build(reason):
+    """5.2.62: the patches for the installed AF3 are in - let its single menu
+    build run (af3_build_hold). Never raises."""
+    try:
+        from resources.lib import af3_build_hold
+        if reason or af3_build_hold.held():
+            af3_build_hold.release(reason)
+    except Exception as e:
+        _log('AF3 build release failed (ignored): %s' % e, xbmc.LOGWARNING)
+
+
 def patch_after_install(reason='post-install'):
     """Silent default-set sweep right after the Skin Portal / Add-on Portal
     installs something, so a freshly installed skin/add-on is patched at once
@@ -345,7 +356,8 @@ def _watch(monitor, targets):
     # 4.12.37: a full run that finished moments ago (menu opened during the
     # boot delay) already did this pass - do not repeat it.
     _age = patcher.last_run_age()
-    if _age is not None and _age < 120:
+    skipped = _age is not None and _age < 120
+    if skipped:
         _log('Boot sweep: a patch run finished %ds ago - skipped.' % _age)
         changed = failed = 0
     else:
@@ -353,11 +365,23 @@ def _watch(monitor, targets):
         if not changed and not failed:
             _log('Boot sweep: all patches already in place (nothing to do).')
     _notify_after_update(changed, failed)
-    state = _signatures(targets)
+    if skipped:
+        # 5.2.62: keep the last saved signatures. AB Tools and AF3 updated
+        # together (kodi.log 2026-12-22 15:09): the run 27 s earlier patched
+        # the old AF3, the new one landed after it, and a fresh baseline here
+        # hid that update until the 30-min verify. An add-on that moved since
+        # the saved state is now caught by the first poll below.
+        cur = _signatures(targets)
+        for a in targets:
+            if a not in state:
+                state[a] = cur.get(a)
+    else:
+        state = _signatures(targets)
     _save_state(state)
     last_verify = time.time()
     # 5.0.4: AF3 may have updated while Kodi was closed
     newlook_pending = _newlook_after_af3_update()
+    _release_af3_build('boot sweep')
 
     from resources.lib import svc_state
     while not monitor.abortRequested():
@@ -425,7 +449,12 @@ def _watch(monitor, targets):
             state.update(_signatures(targets))
             _save_state(state)
             last_verify = time.time()
+            if 'skin.arctic.fuse.3' in changed_ids:          # 5.2.62
+                _release_af3_build('update')
             continue
+
+        # 5.2.62: AF3 became the active skin with a build still held
+        _release_af3_build('')
 
         if time.time() - last_verify >= FULL_VERIFY_SECONDS:
             _run_pass(reason='periodic verify')
