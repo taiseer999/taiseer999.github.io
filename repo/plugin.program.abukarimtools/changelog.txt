@@ -1,3 +1,12 @@
+v5.2.59  (2026-12-22)
+- Add-on tabs: when a video started from YouTube's tab ends, the tab no longer
+  jumps back while YouTube puts its TV window back. The add-on must stay closed
+  for 2.5 s, with no video playing or just ended, before the tab goes back. The
+  jump raced the window's doModal and Kodi hung with every GUI thread waiting
+  on the GUI lock (kodi.log 2026-12-22 14:31:46).
+- YouTube TV look: one screen-dimming thread at a time (five were left behind
+  by windows Kodi closed), and it stops after ten minutes away from its window.
+
 v5.2.58  (2026-12-22)
 - FIX: YouTube's "playback failed" until Kodi is restarted
   (inputstream.adaptive "Permanent failure"). Cause, from the rescue's debug

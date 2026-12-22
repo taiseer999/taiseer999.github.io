@@ -137,6 +137,7 @@ WINDOW_HOME = 10000
 WINDOW_VIDEOS = 10025
 PY_FIRST, PY_LAST = 13000, 13099          # Kodi's python window ids
 POLL = 0.15
+CLOSE_GRACE = 2.5      # 5.2.59: seconds an opened add-on must stay closed before the tab goes back
 SETTLE = 0.35                              # "quick": on the tab this long, then open
 SETTLE_WAIT = 4.0                          # "wait": 4.12.85, both tabs (2 s until 4.12.144)
 DELAYS = ('quick', 'wait')
@@ -793,6 +794,21 @@ def _modal():
                                   'Window.IsActive(busydialognocancel)')
 
 
+_last_play = [0.0]
+
+
+def _player_busy():
+    """5.2.59: a video is playing, or ended in the last few seconds (its add-on is putting its own window
+    back then)."""
+    try:
+        if xbmc.Player().isPlaying():
+            _last_play[0] = time.time()
+            return True
+    except Exception:
+        pass
+    return time.time() - _last_play[0] < 4.0
+
+
 def _is_open(app, cur):
     if PY_FIRST <= cur <= PY_LAST:
         return True
@@ -830,6 +846,7 @@ def _back_target(prev):
 def _run(monitor):
     cfg, cfg_at = load_config(), 0.0
     state, since, app, target = 'idle', 0.0, None, 0
+    gone_since = 0.0
     prev = WINDOW_HOME
     last = _cur()
     while not monitor.abortRequested():
@@ -867,7 +884,16 @@ def _run(monitor):
             elif now - since > _app(app)['open_wait']:
                 state = 'done'
         elif state == 'open':
-            if cur == target and not _is_open(app, cur):
+            gone = cur == target and not _is_open(app, cur)
+            if not gone or _player_busy():
+                gone_since = 0.0
+            elif not gone_since:
+                gone_since = now
+            # 5.2.59: only when it stays closed for CLOSE_GRACE. When a video started from the
+            # add-on ends, the tab shows for a moment while the add-on puts its own window back
+            # (YouTube's TV window); a ReplaceWindow then raced that window's doModal and Kodi
+            # hung for good (kodi.log 2026-12-22 14:31:46, every GUI thread on the GUI lock).
+            if gone and gone_since and now - gone_since >= CLOSE_GRACE:
                 back = _back_target(prev)
                 _log('%s closed - back to %s' % (_app(app)['addon'], back))
                 xbmc.executebuiltin('ReplaceWindow(%s)' % back)
@@ -887,6 +913,8 @@ def _run(monitor):
         # (kodi.log 2026-11-30 08:33:56: 1975 -> 1976 never opened Dex Hub)
         if state == 'idle' and arrived:
             state, since, app, target = 'settle', now, here, cur
+        if state != 'open':
+            gone_since = 0.0
 
         if cur != target and _is_tabwin(cur) and not _tab_of(cur, cfg) and \
                 not APP_OF.get(str(cur - WINDOW_HOME)):

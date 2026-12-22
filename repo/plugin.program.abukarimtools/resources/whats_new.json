@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.59",
+   "en": [
+    "Fixes a freeze when a YouTube video ends and the YouTube TV window comes back."
+   ],
+   "ar": [
+    "إصلاح تجمّد الجهاز عند انتهاء فيديو يوتيوب وعودة واجهة يوتيوب للتلفاز."
+   ]
+  },
+  {
    "v": "5.2.58",
    "en": [
     "Two new playback badge styles in Flags Style: Tinted, where the colour tells the quality (gold is the best, then blue, green, orange, red), and Badges-Nuvio by Vincent Grimond, downloaded from his page when you choose it. Badges its set does not have are drawn metallic to match.",

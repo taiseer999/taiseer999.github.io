@@ -41,7 +41,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '9'
+VERSION = '10'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 
 # v8 (AB Tools 5.2.29): ONE xbmc.Player and ONE xbmc.Monitor for the whole window, kept until the
@@ -572,11 +572,17 @@ class _Dimmer(object):
     preview plays or a dialog is up; the first key brings it back and does nothing else."""
     CHECK = 5  # seconds between looks
 
+    _current = None   # 5.2.59: one dimmer at a time - a window Kodi closed without close() left its
+                      # thread behind (five abk-yt-dim threads in the 2026-12-22 hang)
+
     @classmethod
     def start(cls, window):
         if window.__dict__.get('_abk_dimmer') or not config()['dim']:
             return
+        if cls._current is not None:
+            cls._current.set()
         stop = threading.Event()
+        cls._current = stop
         window.__dict__['_abk_dimmer'] = stop
         threading.Thread(target=cls._run, args=(window, stop), name='abk-yt-dim', daemon=True).start()
 
@@ -617,7 +623,11 @@ class _Dimmer(object):
                 if time.time() - window.__dict__.get('_abk_key_at', time.time()) < minutes * 60:
                     continue
                 if xbmcgui.getCurrentWindowId() != window.__dict__.get('_abk_window_id'):
+                    away = window.__dict__.setdefault('_abk_away_since', time.time())
+                    if time.time() - away > 600:
+                        return  # 5.2.59: the window has been gone for ten minutes - stop looking
                     continue  # playing full screen or elsewhere: nothing to dim
+                window.__dict__.pop('_abk_away_since', None)
                 if xbmcgui.getCurrentWindowDialogId() != NO_DIALOG or _previews(window).active():
                     continue
                 window.setProperty(DIM_PROPERTY, '1')
