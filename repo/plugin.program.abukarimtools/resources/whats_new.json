@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.2.65",
+      "en": [
+        "New Look is no longer applied automatically; it is applied only when you choose it."
+      ],
+      "ar": [
+        "لم يعد «المظهر الجديد» يُطبَّق تلقائيًا؛ لا يُطبَّق إلا حين تختاره بنفسك."
+      ]
+    },
+    {
       "v": "5.2.64",
       "en": [
         "New Look's menus and widgets are put in once on Arctic Fuse 3 55.60.0; after that a skin update keeps your order."

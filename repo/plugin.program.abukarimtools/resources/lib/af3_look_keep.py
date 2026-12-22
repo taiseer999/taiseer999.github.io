@@ -168,7 +168,7 @@ def _todo():
     try:
         from resources.lib import af3_newlook
         if af3_newlook.is_applied():
-            return ['newlook'] if _newlook_lost() else []
+            return []      # 5.2.65: New Look is never applied automatically - only by hand
     except Exception as e:
         _log('New Look state not read: %s' % e, xbmc.LOGWARNING)
     try:

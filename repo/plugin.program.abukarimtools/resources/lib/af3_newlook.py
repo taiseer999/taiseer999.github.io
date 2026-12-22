@@ -649,7 +649,7 @@ def apply(silent=False, auto=False):
         return False
     # 5.2.64: New Look became AF3's own (55.60.0): its menus are put in once more on
     # every box that uses New Look, then never again - later order changes are kept
-    once = auto and _load_state().get('menus_once') != MENUS_ONCE
+    once = False                                  # 5.2.65: never automatically
     if not auto or once:
         try:
             _backup(plan)
