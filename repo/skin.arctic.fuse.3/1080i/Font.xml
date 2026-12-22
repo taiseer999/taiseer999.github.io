@@ -153,6 +153,130 @@
             <size>29</size>
         </font>
     </fontset>
+    <fontset id="مبروم" unicode="true">  <!-- ABUKARIM: Mabroum (Arabic) + Inter (Latin, as in Nuvio) -->
+        <include content="Font_Default">
+            <param name="font_black">Mabroum-ExtraBold.ttf</param>
+        <param name="font_bold">Mabroum-Bold.ttf</param>
+        <param name="font_regular">Mabroum-Regular.ttf</param>
+        <param name="font_light">Mabroum-Light.ttf</param>
+        <param name="style_light" />
+        <param name="size_hint">17</param>
+        <param name="size_tiny">21</param>
+        <param name="size_mini">25</param>
+        <param name="size_main">30</param>
+        <param name="size_midi">36</param>
+        <param name="size_head">37</param>
+        <param name="size_huge">43</param>
+        <param name="size_main_x2">56</param>
+        <param name="size_huge_x2">83</param>
+        <param name="size_midi_x2">64</param>
+        <param name="size_info_title">48</param>
+
+
+        <param name="plot_linespacing_head">1.169</param>
+        <param name="plot_linespacing_midi">1.455</param>
+        <param name="plot_linespacing_main">1.1</param>
+        <param name="plot_linespacing_mini">1.31</param>
+        <param name="plot_linespacing_tiny">1.23</param>
+        </include>
+        <font>
+            <name>font23_narrow</name>
+            <filename>special://xbmc/media/Fonts/arial.ttf</filename>
+            <size>21</size>
+        </font>
+        <font>
+            <name>font32</name>
+            <filename>special://xbmc/media/Fonts/arial.ttf</filename>
+            <size>32</size>
+        </font>
+        <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
+            <name>font_genre_hacen</name>
+            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <size>29</size>
+        </font>
+    </fontset>
+    <fontset id="عمون" unicode="true">  <!-- ABUKARIM: EYEN Ammon (Arabic, one weight) + Inter Bold (Latin, as in Nuvio) -->
+        <include content="Font_Default">
+            <param name="font_black">EYENAmmon-Bold.ttf</param>
+        <param name="font_bold">EYENAmmon-Bold.ttf</param>
+        <param name="font_regular">EYENAmmon-Bold.ttf</param>
+        <param name="style_light" />
+        <param name="size_hint">17</param>
+        <param name="size_tiny">21</param>
+        <param name="size_mini">25</param>
+        <param name="size_main">30</param>
+        <param name="size_midi">36</param>
+        <param name="size_head">37</param>
+        <param name="size_huge">43</param>
+        <param name="size_main_x2">56</param>
+        <param name="size_huge_x2">83</param>
+        <param name="size_midi_x2">64</param>
+        <param name="size_info_title">48</param>
+
+
+        <param name="plot_linespacing_head">1.169</param>
+        <param name="plot_linespacing_midi">1.455</param>
+        <param name="plot_linespacing_main">1.1</param>
+        <param name="plot_linespacing_mini">1.31</param>
+        <param name="plot_linespacing_tiny">1.23</param>
+        </include>
+        <font>
+            <name>font23_narrow</name>
+            <filename>special://xbmc/media/Fonts/arial.ttf</filename>
+            <size>21</size>
+        </font>
+        <font>
+            <name>font32</name>
+            <filename>special://xbmc/media/Fonts/arial.ttf</filename>
+            <size>32</size>
+        </font>
+        <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
+            <name>font_genre_hacen</name>
+            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <size>29</size>
+        </font>
+    </fontset>
+    <fontset id="ميرو" unicode="true">  <!-- ABUKARIM: Miro (Arabic and Latin, one weight), completed from Inter -->
+        <include content="Font_Default">
+            <param name="font_black">Miro-Bold.ttf</param>
+        <param name="font_bold">Miro-Bold.ttf</param>
+        <param name="font_regular">Miro-Bold.ttf</param>
+        <param name="style_light" />
+        <param name="size_hint">17</param>
+        <param name="size_tiny">21</param>
+        <param name="size_mini">25</param>
+        <param name="size_main">30</param>
+        <param name="size_midi">36</param>
+        <param name="size_head">37</param>
+        <param name="size_huge">43</param>
+        <param name="size_main_x2">56</param>
+        <param name="size_huge_x2">83</param>
+        <param name="size_midi_x2">64</param>
+        <param name="size_info_title">48</param>
+
+
+        <param name="plot_linespacing_head">1.169</param>
+        <param name="plot_linespacing_midi">1.455</param>
+        <param name="plot_linespacing_main">1.1</param>
+        <param name="plot_linespacing_mini">1.31</param>
+        <param name="plot_linespacing_tiny">1.23</param>
+        </include>
+        <font>
+            <name>font23_narrow</name>
+            <filename>special://xbmc/media/Fonts/arial.ttf</filename>
+            <size>21</size>
+        </font>
+        <font>
+            <name>font32</name>
+            <filename>special://xbmc/media/Fonts/arial.ttf</filename>
+            <size>32</size>
+        </font>
+        <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
+            <name>font_genre_hacen</name>
+            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <size>29</size>
+        </font>
+    </fontset>
     <fontset id="APPLE" unicode="true">
         <include content="Font_Default">
             <param name="font_black">iphone.ttf</param>

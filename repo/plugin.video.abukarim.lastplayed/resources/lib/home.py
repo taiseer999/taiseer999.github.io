@@ -275,25 +275,35 @@ class Home(xbmcgui.WindowXML):
 
     def _context(self, cid):
         key = self._selected_key(cid)
-        e = self._entry(key) if key else None
+        # fresh copy: a download may have finished since the rows were built
+        e = (store.get(key) or self._entry(key)) if key else None
         if not e:
             return
         app, L = self.app, self.L
         opts, acts = [], []
+        if e.get('local') and not app._is_library(e):
+            opts.append(L(30112))
+            acts.append('local')
         if app._saved_link(e) and not app._is_library(e):
             opts.append(L(30088))
             acts.append('saved')
         if e.get('path') and not app._is_library(e):
             opts.append(L(30089))
             acts.append('sources')
+        dl = app._download_option(e)
+        if dl:
+            opts.append(dl[0])
+            acts.append(dl[1])
         opts += [L(30050), L(30051), L(30052)]
         acts += ['remove', 'clear', 'settings']
         c = xbmcgui.Dialog().contextmenu(opts)
         if c < 0:
             return
         act = acts[c]
-        if act in ('saved', 'sources'):
+        if act in ('saved', 'local', 'sources'):
             xbmc.executebuiltin('RunPlugin(%s)' % app.url(action='play', key=key, mode=act))
+        elif act in ('download', 'dl_cancel'):
+            xbmc.executebuiltin('RunPlugin(%s)' % app.url(action=act, key=key))
         elif act == 'remove':
             store.remove(key)
             self._fill()

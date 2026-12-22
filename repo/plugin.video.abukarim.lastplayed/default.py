@@ -24,6 +24,7 @@ import xbmcplugin
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'resources', 'lib'))
 import store  # noqa: E402
+import download  # noqa: E402
 
 ADDON = xbmcaddon.Addon()
 L = ADDON.getLocalizedString
@@ -192,6 +193,59 @@ def play_saved(e, offset=0.0, fallback=True):
     _play_item(e, link, offset)
 
 
+def _local_file(e):
+    """Downloaded copy, if it is still there."""
+    p = e.get('local') or ''
+    if not p:
+        return ''
+    import xbmcvfs
+    if xbmcvfs.exists(p):
+        return p
+    # moved to another drive (USB -> SSD)? same file name in the download
+    # folder chosen in the settings now
+    folder = ADDON.getSetting('dl_path')
+    if folder:
+        q = folder.rstrip('/\\') + '/' + p.replace('\\', '/').split('/')[-1]
+        if xbmcvfs.exists(q):
+            store.set_local(store.uid(e), q)
+            store.log('downloaded file found in the new folder: %s' % q)
+            return q
+    root = os.path.dirname(p.rstrip('/')) + '/'
+    if xbmcvfs.exists(root):            # drive is there, file was deleted
+        store.set_local(store.uid(e), '')
+    return ''
+
+
+def play_local(e, offset=0.0):
+    path = _local_file(e)
+    if not path:
+        xbmcgui.Dialog().notification(ADDON.getAddonInfo('name'), L(30126),
+                                      ADDON.getAddonInfo('icon'), 4000)
+        return
+    store.log('replay downloaded file: "%s"' % e.get('title'))
+    _mark_replay(e, 'local')
+    _play_item(e, path, offset)
+
+
+def _download_option(e):
+    """(label, action) for the menus, or None when there is nothing to fetch."""
+    if _is_library(e):
+        return None
+    pct = download.progress(e)
+    if pct:
+        return '%s (%s%%)' % (L(30111), pct), 'dl_cancel'
+    if download.link(e):
+        return L(30110), 'download'
+    return None
+
+
+def _download_action(e, action):
+    if action == 'dl_cancel':
+        download.cancel(e)
+    else:
+        download.start(e, _label(e))
+
+
 def play_sources(e):
     path = e.get('path') or ''
     if not path:
@@ -228,8 +282,11 @@ def play(key, force=''):
         return _play_item(e, e['path'], off)
 
     saved = _saved_link(e)
-    mode = {'saved': 1, 'sources': 2}.get(force, _setting_int('play_mode', 0))
-    if not saved:
+    local = _local_file(e) if force in ('', 'local') else ''
+    if force == 'local' and not local:
+        return play_local(e)            # says that the file is gone
+    mode = {'saved': 1, 'local': 1, 'sources': 2}.get(force, _setting_int('play_mode', 0))
+    if not saved and not local:
         mode = 2
 
     if mode == 2:
@@ -242,23 +299,38 @@ def play(key, force=''):
             if c < 0:
                 return
             off = pos if c == 0 else 0.0
-        return play_saved(e, off)
+        return play_local(e, off) if local else play_saved(e, off)
 
     # ask every time
     opts, acts = [], []
-    if resumable:
-        opts.append(L(30082) % _hms(pos))
-        acts.append(('saved', pos))
-    opts.append(L(30083))
-    acts.append(('saved', 0.0))
+    if local:
+        if resumable:
+            opts.append(L(30127) % _hms(pos))
+            acts.append(('local', pos))
+        opts.append(L(30112))
+        acts.append(('local', 0.0))
+    if saved:
+        if resumable:
+            opts.append(L(30082) % _hms(pos))
+            acts.append(('saved', pos))
+        opts.append(L(30083))
+        acts.append(('saved', 0.0))
     opts.append(L(30084) % name if name else L(30087))
     acts.append(('sources', 0.0))
+    dl = _download_option(e)
+    if dl:
+        opts.append(dl[0])
+        acts.append((dl[1], 0.0))
     c = xbmcgui.Dialog().select(_label(e), opts)
     if c < 0:
         return
     act, off = acts[c]
     if act == 'saved':
         play_saved(e, off)
+    elif act == 'local':
+        play_local(e, off)
+    elif act in ('download', 'dl_cancel'):
+        _download_action(e, act)
     else:
         play_sources(e)
 
@@ -331,10 +403,15 @@ def _listitem(e, for_play=False):
     li.setProperty('IsPlayable', 'false')
     key = e.get('key', '')
     cm = []
+    if e.get('local') and not _is_library(e):
+        cm.append((L(30112), 'RunPlugin(%s)' % url(action='play', key=key, mode='local')))
     if _saved_link(e) and not _is_library(e):
         cm.append((L(30088), 'RunPlugin(%s)' % url(action='play', key=key, mode='saved')))
     if e.get('path') and not _is_library(e):
         cm.append((L(30089), 'RunPlugin(%s)' % url(action='play', key=key, mode='sources')))
+    dl = _download_option(e)
+    if dl:
+        cm.append((dl[0], 'RunPlugin(%s)' % url(action=dl[1], key=key)))
     cm += [(L(30050), 'RunPlugin(%s)' % url(action='remove', key=key)),
            (L(30051), 'RunPlugin(%s)' % url(action='clear')),
            (L(30052), 'Addon.OpenSettings(%s)' % store.ADDON_ID)]
@@ -399,6 +476,11 @@ def main():
     action = ARGS.get('action')
     if action == 'play':
         play(ARGS.get('key', ''), ARGS.get('mode', ''))
+        return
+    if action in ('download', 'dl_cancel'):
+        e = store.get(ARGS.get('key', ''))
+        if e:
+            _download_action(e, action)
         return
     if action == 'support':
         import support

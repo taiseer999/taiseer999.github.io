@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="resource.font.abukarim" name="ABUKARIM Fonts" version="1.0.0" provider-name="Taiseer (Abukarim)">
+<addon id="resource.font.abukarim" name="ABUKARIM Fonts" version="1.0.1" provider-name="Taiseer (Abukarim)">
     <requires>
         <import addon="kodi.resource" version="1.0.0"/>
     </requires>
@@ -9,13 +9,14 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">ABUKARIM Arabic and Latin fonts</summary>
         <summary lang="ar_SA">خطوط أبو كريم العربية واللاتينية</summary>
-        <description lang="en_GB">The Arabic and Latin fonts of the Piers build's Arctic Fuse 3: Monadi Poppins (default), Monadi, Amazon Ember, Hacen Promoter, Jazeerah, Tonos, MOHAND, iPhone Arabic, Noto, Roboto Noto Condensed and the icon fonts. Kept in their own add-on so skin updates stay small.</description>
-        <description lang="ar_SA">الخطوط العربية واللاتينية لسكن Arctic Fuse 3 في نسخة Piers: منادي بوبنز (الافتراضي)، ومنادي، وأمازون إمبر، وحسن بروموتر، والجزيرة، وتونس، ومهند، وخط آيفون العربي، ونوتو، وروبوتو نوتو المكثف، وخطوط الأيقونات. وُضعت في إضافة مستقلة ليصغر حجم تحديثات السكن.</description>
+        <description lang="en_GB">The Arabic and Latin fonts of the Piers build's Arctic Fuse 3: Monadi Poppins (default), Monadi, Mabroum, EYEN Ammon, Miro, Amazon Ember, Hacen Promoter, Jazeerah, Tonos, MOHAND, iPhone Arabic, Noto, Roboto Noto Condensed and the icon fonts. Kept in their own add-on so skin updates stay small.</description>
+        <description lang="ar_SA">الخطوط العربية واللاتينية لسكن Arctic Fuse 3 في نسخة Piers: منادي بوبنز (الافتراضي)، ومنادي، ومبروم، وعمّون، وميرو، وأمازون إمبر، وحسن بروموتر، والجزيرة، وتونس، ومهند، وخط آيفون العربي، ونوتو، وروبوتو نوتو المكثف، وخطوط الأيقونات. وُضعت في إضافة مستقلة ليصغر حجم تحديثات السكن.</description>
         <platform>all</platform>
-        <license>OFL-1.1 (Poppins, Noto) and the licences of the individual fonts</license>
+        <license>OFL-1.1 (Poppins, Inter, Noto) and the licences of the individual fonts</license>
         <forum></forum>
         <source></source>
-        <news>v1.0.0 - first release: the fonts moved out of skin.arctic.fuse.3 (55.12.47) the same way Arctic Fuse 3 moved Inter Unicode to resource.font.inter.unicode.</news>
+        <news>v1.0.1 - new fonts: Mabroum (Light, Regular, Bold, ExtraBold) and EYEN Ammon with Inter for the Latin letters and digits (the Nuvio font), and Miro completed from Inter (accented letters, bullet, quotes). Missing Arabic zero and symbols filled, invisible direction marks added.
+v1.0.0 - first release: the fonts moved out of skin.arctic.fuse.3 (55.12.47) the same way Arctic Fuse 3 moved Inter Unicode to resource.font.inter.unicode.</news>
         <assets>
             <icon>icon.png</icon>
         </assets>

@@ -94,5 +94,20 @@
                 </setting>
             </group>
         </category>
+        <category id="downloads" label="30128">
+            <group id="1">
+                <setting id="dl_path" type="path" label="30113" help="30129">
+                    <level>0</level>
+                    <default/>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                        <writable>true</writable>
+                    </constraints>
+                    <control type="button" format="path">
+                        <heading>30113</heading>
+                    </control>
+                </setting>
+            </group>
+        </category>
     </section>
 </settings>

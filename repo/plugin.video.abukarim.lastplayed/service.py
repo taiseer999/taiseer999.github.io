@@ -377,13 +377,16 @@ class Recorder(object):
         rp = self._take_replay()
         if rp:
             old = store.get(rp.get('key', ''))
-            if old and (rp.get('mode') == 'saved' or store.same(old, e)):
+            own = rp.get('mode') in ('saved', 'local')
+            if old and (own or store.same(old, e)):
                 self.launcher = ('', 0.0)
                 e['path'] = old.get('path') or playing
                 e['playable'] = old.get('playable', True)
                 e['source_id'] = old.get('source_id') or ''
                 e['source'] = old.get('source') or ''
-                if rp.get('mode') == 'saved':
+                if rp.get('mode') == 'local':      # keep the online link too
+                    e['stream'] = old.get('stream') or ''
+                if own:
                     e['dbid'] = old.get('dbid') or 0
                     for k in ('type', 'title', 'year', 'show', 'season', 'episode', 'ids', 'plot'):
                         if old.get(k) not in (None, '', {}, -1):

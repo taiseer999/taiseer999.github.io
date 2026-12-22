@@ -6,6 +6,7 @@ Writes are atomic (temp file + os.replace) and serialised with a lock file, so
 the plugin and the service never corrupt it between them.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -251,8 +252,29 @@ def get(key):
     return None
 
 
+def uid(e):
+    """Stable id of a title: 'key' changes each time the title is played."""
+    raw = '|'.join(str(e.get(k) or '') for k in
+                   ('type', 'show', 'season', 'episode', 'title', 'year'))
+    return hashlib.md5(raw.encode('utf-8')).hexdigest()[:16]
+
+
+def set_local(uid_, path):
+    """Remember (or forget, path='') the downloaded file of a title."""
+    with _Lock():
+        items = load()
+        hit = False
+        for it in items:
+            if uid(it) == uid_:
+                it['local'] = path
+                hit = True
+        if hit:
+            save(items)
+    return hit
+
+
 # Set by the plugin right before it starts a replay, read once by the service:
-# {"key": entry key, "mode": "saved"|"sources"|"library", "t": epoch}
+# {"key": entry key, "mode": "saved"|"local"|"sources"|"library", "t": epoch}
 REPLAY_PROP = 'abk.lastplayed.replay'
 
 

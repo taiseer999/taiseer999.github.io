@@ -223,3 +223,83 @@ msgstr "متبقٍ %s"
 msgctxt "#30104"
 msgid "Watched"
 msgstr "شوهد بالكامل"
+
+msgctxt "#30110"
+msgid "Download video"
+msgstr "تنزيل الفيديو"
+
+msgctxt "#30111"
+msgid "Cancel download"
+msgstr "إلغاء التنزيل"
+
+msgctxt "#30112"
+msgid "Play downloaded file"
+msgstr "تشغيل الملف المُنزَّل"
+
+msgctxt "#30113"
+msgid "Download folder"
+msgstr "مجلد التنزيل"
+
+msgctxt "#30114"
+msgid "Downloading"
+msgstr "جارٍ التنزيل"
+
+msgctxt "#30115"
+msgid "Download complete"
+msgstr "اكتمل التنزيل"
+
+msgctxt "#30116"
+msgid "Download cancelled"
+msgstr "أُلغي التنزيل"
+
+msgctxt "#30117"
+msgid "Download failed"
+msgstr "فشل التنزيل"
+
+msgctxt "#30118"
+msgid "The saved link has expired or does not answer. Play the item from sources once, then download it."
+msgstr "انتهت صلاحية الرابط المحفوظ أو أنه لا يستجيب. شغّل العنصر من المصادر مرة واحدة ثم نزّله."
+
+msgctxt "#30119"
+msgid "This is a segmented stream (HLS/DASH), not a single file, so it cannot be downloaded. Choose another source."
+msgstr "هذا بث مجزّأ (HLS/DASH) وليس ملفاً واحداً، لذلك لا يمكن تنزيله. اختر مصدراً آخر."
+
+msgctxt "#30120"
+msgid "Not enough free space in the download folder."
+msgstr "لا توجد مساحة كافية في مجلد التنزيل."
+
+msgctxt "#30121"
+msgid "The connection was lost. Start the download again."
+msgstr "انقطع الاتصال. ابدأ التنزيل مرة أخرى."
+
+msgctxt "#30122"
+msgid "Could not write to the download folder."
+msgstr "تعذّرت الكتابة في مجلد التنزيل."
+
+msgctxt "#30123"
+msgid "There is no link to download for this item. Play it from sources once first."
+msgstr "لا يوجد رابط لتنزيل هذا العنصر. شغّله من المصادر مرة واحدة أولاً."
+
+msgctxt "#30124"
+msgid "Already downloading"
+msgstr "التنزيل جارٍ بالفعل"
+
+msgctxt "#30125"
+msgid "This video is already downloaded. Download it again?"
+msgstr "هذا الفيديو مُنزَّل من قبل. هل تريد تنزيله مرة أخرى؟"
+
+msgctxt "#30126"
+msgid "The downloaded file was not found"
+msgstr "لم يُعثر على الملف المُنزَّل"
+
+msgctxt "#30127"
+msgid "Resume downloaded file (%s)"
+msgstr "متابعة الملف المُنزَّل (%s)"
+
+msgctxt "#30128"
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgctxt "#30129"
+msgid "Where videos are saved: internal storage, a USB drive or a network share. Asked on the first download if left empty."
+msgstr "مكان حفظ الفيديوهات: الذاكرة الداخلية أو قرص USB أو مجلد على الشبكة. يُطلب تحديده عند أول تنزيل إذا تُرك فارغاً."
