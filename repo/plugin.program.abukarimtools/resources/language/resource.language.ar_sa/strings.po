@@ -3089,8 +3089,8 @@ msgid "This Arctic Fuse 3 version does not support flag styles yet. Update the s
 msgstr "لا يدعم هذا الإصدار من Arctic Fuse 3 أنماط الشارات بعد. حدِّث الواجهة ثم اختر النمط مرة أخرى."
 
 msgctxt "#32240"
-msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Tinted (coloured by quality), Badges-Nuvio, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
-msgstr "مظهر شارات الترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3 وأسفل الشاشة: تلقائي أو الملوّنة الكلاسيكية أو الملوّنة بحسب الجودة أو Badges-Nuvio أو الشعارات العتيقة أو المظهر الزجاجي أو أحد أنماط FR-Badges (زجاجي، مصمت، زجاج مُثلَّج، أبيض وأسود، أسود وأبيض، بسيط، فاتح، أيقونات داكنة، أيقونات فاتحة، مقسوم، أيقونات نيون، نص أبيض، نص أسود) أو إيقاف. أيّ اختيار غير «تلقائي» يتقدّم على المظهر الزجاجي."
+msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Tinted (coloured by quality), Badges-Nuvio, Aeon MQ 9, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
+msgstr "مظهر شارات الترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3 وأسفل الشاشة: تلقائي أو الملوّنة الكلاسيكية أو الملوّنة بحسب الجودة أو Badges-Nuvio أو Aeon MQ 9 أو الشعارات العتيقة أو المظهر الزجاجي أو أحد أنماط FR-Badges (زجاجي، مصمت، زجاج مُثلَّج، أبيض وأسود، أسود وأبيض، بسيط، فاتح، أيقونات داكنة، أيقونات فاتحة، مقسوم، أيقونات نيون، نص أبيض، نص أسود) أو إيقاف. أيّ اختيار غير «تلقائي» يتقدّم على المظهر الزجاجي."
 
 msgctxt "#32241"
 msgid "Glass Look"
@@ -5335,4 +5335,12 @@ msgstr "جارٍ تنزيل الشارات من github.com/VincentGrimond..."
 msgctxt "#32865"
 msgid "The badges could not be downloaded. Your current style was kept. Check the connection and try again."
 msgstr "تعذّر تنزيل الشارات، وبقي نمطك الحالي كما هو. تحقّق من الاتصال ثم أعد المحاولة."
+
+msgctxt "#32866"
+msgid "Aeon MQ 9"
+msgstr "Aeon MQ 9"
+
+msgctxt "#32867"
+msgid "The media flags of the Aeon MQ 9 skin by MarcosQui: brand logos, red HD / 4K, country flags"
+msgstr "شارات واجهة Aeon MQ 9 من MarcosQui: شعارات الشركات وHD و4K بالأحمر وأعلام الدول"
 

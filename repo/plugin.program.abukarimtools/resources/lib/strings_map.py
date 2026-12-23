@@ -1114,7 +1114,7 @@ STRINGS = {
     32237: ('OSD flags style: %s', 'نمط شارات التشغيل: %s'),
     32238: ('The flags style add-on could not be installed. Check the connection and try again.', 'تعذّر تثبيت إضافة نمط الشارات. تحقّق من الاتصال ثم أعد المحاولة.'),
     32239: ('This Arctic Fuse 3 version does not support flag styles yet. Update the skin, then choose the style again.', 'لا يدعم هذا الإصدار من Arctic Fuse 3 أنماط الشارات بعد. حدِّث الواجهة ثم اختر النمط مرة أخرى.'),
-    32240: ('The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Tinted (coloured by quality), Badges-Nuvio, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look.', 'مظهر شارات الترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3 وأسفل الشاشة: تلقائي أو الملوّنة الكلاسيكية أو الملوّنة بحسب الجودة أو Badges-Nuvio أو الشعارات العتيقة أو المظهر الزجاجي أو أحد أنماط FR-Badges (زجاجي، مصمت، زجاج مُثلَّج، أبيض وأسود، أسود وأبيض، بسيط، فاتح، أيقونات داكنة، أيقونات فاتحة، مقسوم، أيقونات نيون، نص أبيض، نص أسود) أو إيقاف. أيّ اختيار غير «تلقائي» يتقدّم على المظهر الزجاجي.'),
+    32240: ('The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Tinted (coloured by quality), Badges-Nuvio, Aeon MQ 9, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look.', 'مظهر شارات الترميز وHDR والصوت والمصدر في مشغّل Arctic Fuse 3 وأسفل الشاشة: تلقائي أو الملوّنة الكلاسيكية أو الملوّنة بحسب الجودة أو Badges-Nuvio أو Aeon MQ 9 أو الشعارات العتيقة أو المظهر الزجاجي أو أحد أنماط FR-Badges (زجاجي، مصمت، زجاج مُثلَّج، أبيض وأسود، أسود وأبيض، بسيط، فاتح، أيقونات داكنة، أيقونات فاتحة، مقسوم، أيقونات نيون، نص أبيض، نص أسود) أو إيقاف. أيّ اختيار غير «تلقائي» يتقدّم على المظهر الزجاجي.'),
     32241: ('Glass Look', 'المظهر الزجاجي'),
     32242: ('Automatic', 'تلقائي'),
     32243: ('Glass badges while the Glass Look is on, classic colourful otherwise', 'شارات زجاجية عند تفعيل المظهر الزجاجي، والملوّنة الكلاسيكية في غير ذلك'),
@@ -1662,5 +1662,7 @@ STRINGS = {
     32863: ('Large colour logos, downloaded once (about 5 MB) from their author\'s GitHub page', 'شعارات كبيرة ملوّنة تُنزَّل مرة واحدة (نحو 5 ميغابايت) من صفحة صاحبها على GitHub'),
     32864: ('Downloading the badges from github.com/VincentGrimond...', 'جارٍ تنزيل الشارات من github.com/VincentGrimond...'),
     32865: ('The badges could not be downloaded. Your current style was kept. Check the connection and try again.', 'تعذّر تنزيل الشارات، وبقي نمطك الحالي كما هو. تحقّق من الاتصال ثم أعد المحاولة.'),
+    32866: ('Aeon MQ 9', 'Aeon MQ 9'),
+    32867: ('The media flags of the Aeon MQ 9 skin by MarcosQui: brand logos, red HD / 4K, country flags', 'شارات واجهة Aeon MQ 9 من MarcosQui: شعارات الشركات وHD و4K بالأحمر وأعلام الدول'),
     32859: ('Custom layout (menus, search, channel page)', 'التخطيط الخاص (القوائم والبحث وصفحة القناة)'),
 }

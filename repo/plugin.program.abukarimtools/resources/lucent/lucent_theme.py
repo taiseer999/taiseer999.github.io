@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 # Lucent theme helper - injected by AB Tools (plugin.program.abukarimtools).
-# LUCENT_HELPER_VERSION = 18
+# LUCENT_HELPER_VERSION = 19
 #
 # Normalises each add-on's own source-list and meta properties into one shared
 # 'lucent.*' property set, so a single Lucent window layout works for Fen Light,
@@ -321,10 +321,10 @@ def _badge_dir():
 			style = ''
 		if style and style not in ('auto', 'lucent', 'off') and re.match(r'^[a-z]+$', style) and \
 				xbmc.getCondVisibility('System.AddonIsEnabled(resource.images.af3.frbadges)'):
-			if style in ('tinted', 'vincent'):       # 5.2.55: vincent is built on the box from metal
+			if style in ('tinted', 'vincent', 'aeonmq'):       # 5.2.55: vincent is built on the box from metal
 				root = os.path.join(xbmcvfs.translatePath('special://home/addons/'),
 									'resource.images.af3.frbadges', 'resources')
-				have = [s for s in (style, 'metal' if style == 'vincent' else 'tinted') if os.path.isfile(os.path.join(root, s, 'lucent_player', '4K.png'))]
+				have = [s for s in (style, {'vincent': 'metal', 'aeonmq': 'retro'}.get(style, 'tinted')) if os.path.isfile(os.path.join(root, s, 'lucent_player', '4K.png'))]
 				style = have[0] if have else ''
 			folder = _FR_RES % style if style else ''
 		_STYLE_CACHE[0], _STYLE_CACHE[1] = folder, now

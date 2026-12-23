@@ -1,3 +1,10 @@
+v5.2.74  (2026-12-23)
+- AF3: OSD Flags Style: new style "Aeon MQ 9" - the media flags of the skin
+  Aeon MQ 9 by MarcosQui (CC BY-SA 4.0) in the player, the footer, Search All
+  and the source windows. Languages show the country flag and the code. What
+  Aeon has no flag for (REMUX, MKV, HYBRID, CAM, Dolby Vision 2, 7.1.2 ...) is
+  drawn in its manner. Needs resource.images.af3.frbadges 1.0.26.
+
 v5.2.73  (2026-12-23)
 - Fewer menu builds (kodi.log 2026-12-23 13:12-13:17, AF3 55.60.2 with AB
   Tools 5.2.72): about 6 minutes of "skin variables" went on three full

@@ -13,6 +13,8 @@ picture of every option (resources/flagstyle_samples/<style>.png):
     colorful    the classic colour badges (resource.images.af3.classicflags)
     retro       Retro Logos: the old glossy brand logos of the classic Kodi
                 media-flags pack (Dolby, dts, DivX, Blu-ray ...) - 5.2.24
+    aeonmq      Aeon MQ 9: the media flags of MarcosQui's skin (CC BY-SA 4.0,
+                resource.images.af3.frbadges 1.0.26) - 5.2.74
     lucent      white glass pills like the Lucent info pills  \
     glass       FR-Badges Glass          \
     blackwhite  FR-Badges Black & White   |  resource.images.af3.frbadges
@@ -75,7 +77,7 @@ CLASSIC = 'colorful'
 # 4.12.54: Glass Vibrant, Pastel, Glow Bar, Pixel (resource.images.af3.frbadges 1.0.18)
 # 5.2.24: Retro Logos - the classic Kodi media-flags logos (resource.images.af3.frbadges 1.0.20)
 STYLES = (('auto', 32242, 32243), ('colorful', 32231, 32244), ('tinted', 32860, 32861), ('vincent', 32862, 32863),
-          ('retro', 32751, 32752), ('lucent', 32241, 32245),
+          ('aeonmq', 32866, 32867), ('retro', 32751, 32752), ('lucent', 32241, 32245),
           ('glass', 32232, 32246), ('glassvibrant', 32385, 32386), ('solid', 32251, 32252),
           ('frost', 32253, 32254), ('whiteblack', 32234, 32248), ('blackwhite', 32233, 32247),
           ('minimal', 32235, 32249), ('pastel', 32387, 32388), ('light', 32236, 32250),
@@ -134,6 +136,8 @@ def _shown(style):
         from resources.lib import flagstyle_remote
         if not flagstyle_remote.ready():
             return flagstyle_remote.BASE
+    if style == 'aeonmq' and _is_local(RES_ID) and not os.path.isdir(os.path.join(_ADDONS, RES_ID, 'resources', style)):
+        return 'retro'                    # badge add-on older than 1.0.26: the nearest look
     return style
 
 

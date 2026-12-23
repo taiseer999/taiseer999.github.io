@@ -1,0 +1,16 @@
+1.0.2
+- A playlist that names many guides (Free-TV: 101) no longer has all of them downloaded; choose them under the source.
+- The guide is updated by the service, at low priority, not in the first two minutes after a start, and not while something plays.
+- A guide without any of your channels is not a failure any more (it also kept the Arctic Fuse 3 question from coming).
+- Channels that are YouTube or Twitch pages open in those add-ons. Circled marks are taken off channel names.
+- Choose the groups to show in one list. No studio-logo lookups for channel names. A server that does not answer is asked once.
+
+1.0.1
+- Matches: scores are asked for one day at a time. ESPN answers HTTP 400 to a range of days, so every league failed.
+- Adding a login: an address without an Xtream panel is reported as such and not saved; https and the bare host are tried.
+- A saved source's address and user name can be edited.
+
+1.0.0
+- First release.
+- Ported from Nuvio + IPTV Mobile 1.1.0 (GPL-3.0, commit cbf790da): playlist reader, Xtream, catch-up links,
+  scores and match-to-channel search. Rewritten in Python for Kodi; Arabic names and guides added.

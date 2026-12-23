@@ -178,3 +178,9 @@ AB Tools artwork belong to Taiseer (Abukarim).
 Badges-Nuvio flags style: pictures by Vincent Grimond
 (https://github.com/VincentGrimond/Badges-Nuvio). Not included in AB Tools or
 its repositories; downloaded from that page when the user picks the style.
+
+Aeon MQ 9 flags style: media flags of the skin Aeon MQ 9 by MarcosQui
+(skin.aeonmq9, CC BY-SA 4.0 / GPL-2.0), adapted. The badges are in
+resource.images.af3.frbadges; AB Tools carries only the preview card
+resources/flagstyle_previews/aeonmq.png, which is under CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/).

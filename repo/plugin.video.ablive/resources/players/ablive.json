@@ -1,0 +1,12 @@
+{
+    "name": "AB Live",
+    "plugin": "plugin.video.ablive",
+    "priority": 150,
+    "is_resolvable": "true",
+    "assert": {
+        "play_movie": ["title"],
+        "play_episode": ["showname", "season", "episode"]
+    },
+    "play_movie": "plugin://plugin.video.ablive/?action=player&kind=movie&tmdb={tmdb}&title={title_url}&year={year}",
+    "play_episode": "plugin://plugin.video.ablive/?action=player&kind=episode&tmdb={tmdb}&title={showname_url}&season={season}&episode={episode}"
+}

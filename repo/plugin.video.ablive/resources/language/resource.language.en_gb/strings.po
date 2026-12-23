@@ -1,0 +1,532 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_gb\n"
+
+msgctxt "#30100"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#30101"
+msgid "TV guide"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Recently watched"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Channel groups"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Search"
+msgstr ""
+
+msgctxt "#30105"
+msgid "On now"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Matches"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Leagues"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Choose leagues"
+msgstr ""
+
+msgctxt "#30109"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Series"
+msgstr ""
+
+msgctxt "#30111"
+msgid "Add a playlist or login"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#30113"
+msgid "Sources and setup"
+msgstr ""
+
+msgctxt "#30114"
+msgid "Refresh now"
+msgstr ""
+
+msgctxt "#30115"
+msgid "Switched off"
+msgstr ""
+
+msgctxt "#30116"
+msgid "Failed: %s"
+msgstr ""
+
+msgctxt "#30117"
+msgid "until"
+msgstr ""
+
+msgctxt "#30118"
+msgid "titles"
+msgstr ""
+
+msgctxt "#30119"
+msgid "Next page"
+msgstr ""
+
+msgctxt "#30120"
+msgid "Today"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Tomorrow"
+msgstr ""
+
+msgctxt "#30122"
+msgid "Yesterday"
+msgstr ""
+
+msgctxt "#30123"
+msgid "Next"
+msgstr ""
+
+msgctxt "#30124"
+msgid "No group"
+msgstr ""
+
+msgctxt "#30125"
+msgid "channels"
+msgstr ""
+
+msgctxt "#30126"
+msgid "Season"
+msgstr ""
+
+msgctxt "#30127"
+msgid "Live"
+msgstr ""
+
+msgctxt "#30128"
+msgid "Finished"
+msgstr ""
+
+msgctxt "#30129"
+msgid "Postponed"
+msgstr ""
+
+msgctxt "#30130"
+msgid "Add to favourites"
+msgstr ""
+
+msgctxt "#30131"
+msgid "Remove from favourites"
+msgstr ""
+
+msgctxt "#30132"
+msgid "Channel schedule"
+msgstr ""
+
+msgctxt "#30133"
+msgid "Watch from the beginning"
+msgstr ""
+
+msgctxt "#30134"
+msgid "Other copies of this channel"
+msgstr ""
+
+msgctxt "#30135"
+msgid "Assign guide"
+msgstr ""
+
+msgctxt "#30136"
+msgid "Hide this group"
+msgstr ""
+
+msgctxt "#30137"
+msgid "Follow %s"
+msgstr ""
+
+msgctxt "#30138"
+msgid "Unfollow %s"
+msgstr ""
+
+msgctxt "#30139"
+msgid "Remind me"
+msgstr ""
+
+msgctxt "#30140"
+msgid "Recently added"
+msgstr ""
+
+msgctxt "#30141"
+msgid "Top rated"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Newest"
+msgstr ""
+
+msgctxt "#30143"
+msgid "A to Z"
+msgstr ""
+
+msgctxt "#30144"
+msgid "New movies"
+msgstr ""
+
+msgctxt "#30145"
+msgid "Top rated movies"
+msgstr ""
+
+msgctxt "#30146"
+msgid "New series"
+msgstr ""
+
+msgctxt "#30147"
+msgid "Movies on TV now"
+msgstr ""
+
+msgctxt "#30148"
+msgid "YouTube"
+msgstr ""
+
+msgctxt "#30150"
+msgid "Not available any more. Refresh the list."
+msgstr ""
+
+msgctxt "#30151"
+msgid "The provider has no recording of this show"
+msgstr ""
+
+msgctxt "#30152"
+msgid "Your provider does not have this title"
+msgstr ""
+
+msgctxt "#30153"
+msgid "No guide for this channel"
+msgstr ""
+
+msgctxt "#30154"
+msgid "Episodes could not be loaded"
+msgstr ""
+
+msgctxt "#30155"
+msgid "No matches in the coming hours"
+msgstr ""
+
+msgctxt "#30156"
+msgid "Something went wrong, see kodi.log"
+msgstr ""
+
+msgctxt "#30157"
+msgid "This channel cannot be played: it is not live now, or its add-on (YouTube / Twitch) is missing"
+msgstr ""
+
+msgctxt "#30158"
+msgid "TV guide updated: %d channels"
+msgstr ""
+
+msgctxt "#30160"
+msgid "Arctic Fuse 3 tab"
+msgstr ""
+
+msgctxt "#30161"
+msgid "Add to TMDb Helper players"
+msgstr ""
+
+msgctxt "#30162"
+msgid "Choose the groups to show"
+msgstr ""
+
+msgctxt "#30163"
+msgid "Choose TV guides"
+msgstr ""
+
+msgctxt "#30170"
+msgid "Xtream login"
+msgstr ""
+
+msgctxt "#30171"
+msgid "M3U link"
+msgstr ""
+
+msgctxt "#30172"
+msgid "M3U file"
+msgstr ""
+
+msgctxt "#30173"
+msgid "From %s"
+msgstr ""
+
+msgctxt "#30174"
+msgid "Server address"
+msgstr ""
+
+msgctxt "#30175"
+msgid "Username"
+msgstr ""
+
+msgctxt "#30176"
+msgid "Password"
+msgstr ""
+
+msgctxt "#30177"
+msgid "Playlist link"
+msgstr ""
+
+msgctxt "#30178"
+msgid "Name"
+msgstr ""
+
+msgctxt "#30179"
+msgid "The server refused this login: %s"
+msgstr ""
+
+msgctxt "#30180"
+msgid "The server did not answer. Save the login anyway?"
+msgstr ""
+
+msgctxt "#30181"
+msgid "Guide link (XMLTV), optional"
+msgstr ""
+
+msgctxt "#30182"
+msgid "Add a Live TV tab to Arctic Fuse 3 now?"
+msgstr ""
+
+msgctxt "#30183"
+msgid "Switch on"
+msgstr ""
+
+msgctxt "#30184"
+msgid "User agent"
+msgstr ""
+
+msgctxt "#30185"
+msgid "Backup servers, separated by commas"
+msgstr ""
+
+msgctxt "#30186"
+msgid "Movies and series: %s"
+msgstr ""
+
+msgctxt "#30187"
+msgid "Channels: %s"
+msgstr ""
+
+msgctxt "#30188"
+msgid "on"
+msgstr ""
+
+msgctxt "#30189"
+msgid "off"
+msgstr ""
+
+msgctxt "#30190"
+msgid "Delete"
+msgstr ""
+
+msgctxt "#30191"
+msgid "Delete %s from AB Live?"
+msgstr ""
+
+msgctxt "#30192"
+msgid "Updating lists and guide"
+msgstr ""
+
+msgctxt "#30193"
+msgid "Could not update: %s"
+msgstr ""
+
+msgctxt "#30194"
+msgid "%d channels, %d titles"
+msgstr ""
+
+msgctxt "#30195"
+msgid "Added to favourites"
+msgstr ""
+
+msgctxt "#30196"
+msgid "Removed from favourites"
+msgstr ""
+
+msgctxt "#30198"
+msgid "Search the guide's channels"
+msgstr ""
+
+msgctxt "#30199"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#30200"
+msgid "Choose another channel"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Search your channels and keep the choice"
+msgstr ""
+
+msgctxt "#30202"
+msgid "Use this channel for every %s match?"
+msgstr ""
+
+msgctxt "#30203"
+msgid "Reminder set: %s"
+msgstr ""
+
+msgctxt "#30204"
+msgid "Reminder removed: %s"
+msgstr ""
+
+msgctxt "#30205"
+msgid "Added to TMDb Helper"
+msgstr ""
+
+msgctxt "#30206"
+msgid "There is no Xtream server at %s. Check the address and add the port if your provider gave you one, e.g. http://server.com:8080"
+msgstr ""
+
+msgctxt "#30207"
+msgid "The server did not answer. Nothing was changed."
+msgstr ""
+
+msgctxt "#30210"
+msgid "Switch to Arctic Fuse 3 first."
+msgstr ""
+
+msgctxt "#30211"
+msgid "Change the tab's rows"
+msgstr ""
+
+msgctxt "#30212"
+msgid "Add the Live TV tab"
+msgstr ""
+
+msgctxt "#30213"
+msgid "Remove the tab and restore what was there"
+msgstr ""
+
+msgctxt "#30214"
+msgid "Arctic Fuse 3's menu could not be read."
+msgstr ""
+
+msgctxt "#30215"
+msgid "Every tab is in use. Replace which one?"
+msgstr ""
+
+msgctxt "#30216"
+msgid "Rows in the tab"
+msgstr ""
+
+msgctxt "#30217"
+msgid "Live TV"
+msgstr ""
+
+msgctxt "#30218"
+msgid "Tab added. The skin is rebuilding its menus."
+msgstr ""
+
+msgctxt "#30219"
+msgid "Remove the tab and restore what was there before?"
+msgstr ""
+
+msgctxt "#30220"
+msgid "Tab removed. The skin is rebuilding its menus."
+msgstr ""
+
+msgctxt "#30221"
+msgid "Trying %s"
+msgstr ""
+
+msgctxt "#30222"
+msgid "Starting now. Watch?"
+msgstr ""
+
+msgctxt "#30300"
+msgid "Watching"
+msgstr ""
+
+msgctxt "#30301"
+msgid "Live stream format"
+msgstr ""
+
+msgctxt "#30302"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#30303"
+msgid "MPEG-TS"
+msgstr ""
+
+msgctxt "#30304"
+msgid "HLS"
+msgstr ""
+
+msgctxt "#30305"
+msgid "Pause and rewind live TV (needs inputstream.ffmpegdirect)"
+msgstr ""
+
+msgctxt "#30306"
+msgid "Try another copy when a channel does not play"
+msgstr ""
+
+msgctxt "#30307"
+msgid "Catch-up format"
+msgstr ""
+
+msgctxt "#30308"
+msgid "Extra minutes after a past show"
+msgstr ""
+
+msgctxt "#30309"
+msgid "Show channel numbers"
+msgstr ""
+
+msgctxt "#30310"
+msgid "Hide adult groups"
+msgstr ""
+
+msgctxt "#30320"
+msgid "Lists and guide"
+msgstr ""
+
+msgctxt "#30321"
+msgid "Update lists every (hours)"
+msgstr ""
+
+msgctxt "#30322"
+msgid "Update the guide every (hours)"
+msgstr ""
+
+msgctxt "#30323"
+msgid "Guide days ahead"
+msgstr ""
+
+msgctxt "#30324"
+msgid "Guide days kept"
+msgstr ""
+
+msgctxt "#30325"
+msgid "Guide time shift (half hours)"
+msgstr ""
+
+msgctxt "#30330"
+msgid "Sports"
+msgstr ""
+
+msgctxt "#30331"
+msgid "Hide scores"
+msgstr ""
+
+msgctxt "#30332"
+msgid "Play the channel I picked without asking"
+msgstr ""

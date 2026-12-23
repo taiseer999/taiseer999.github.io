@@ -1,0 +1,532 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar_sa\n"
+
+msgctxt "#30100"
+msgid "Favourites"
+msgstr "المفضلة"
+
+msgctxt "#30101"
+msgid "TV guide"
+msgstr "دليل البرامج"
+
+msgctxt "#30102"
+msgid "Recently watched"
+msgstr "شوهدت مؤخرًا"
+
+msgctxt "#30103"
+msgid "Channel groups"
+msgstr "مجموعات القنوات"
+
+msgctxt "#30104"
+msgid "Search"
+msgstr "بحث"
+
+msgctxt "#30105"
+msgid "On now"
+msgstr "يُعرض الآن"
+
+msgctxt "#30106"
+msgid "Matches"
+msgstr "المباريات"
+
+msgctxt "#30107"
+msgid "Leagues"
+msgstr "البطولات"
+
+msgctxt "#30108"
+msgid "Choose leagues"
+msgstr "اختيار البطولات"
+
+msgctxt "#30109"
+msgid "Movies"
+msgstr "الأفلام"
+
+msgctxt "#30110"
+msgid "Series"
+msgstr "المسلسلات"
+
+msgctxt "#30111"
+msgid "Add a playlist or login"
+msgstr "إضافة قائمة أو حساب"
+
+msgctxt "#30112"
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgctxt "#30113"
+msgid "Sources and setup"
+msgstr "المصادر والإعداد"
+
+msgctxt "#30114"
+msgid "Refresh now"
+msgstr "تحديث الآن"
+
+msgctxt "#30115"
+msgid "Switched off"
+msgstr "متوقف"
+
+msgctxt "#30116"
+msgid "Failed: %s"
+msgstr "تعذّر التحديث: %s"
+
+msgctxt "#30117"
+msgid "until"
+msgstr "حتى"
+
+msgctxt "#30118"
+msgid "titles"
+msgstr "عنوان"
+
+msgctxt "#30119"
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+msgctxt "#30120"
+msgid "Today"
+msgstr "اليوم"
+
+msgctxt "#30121"
+msgid "Tomorrow"
+msgstr "غدًا"
+
+msgctxt "#30122"
+msgid "Yesterday"
+msgstr "أمس"
+
+msgctxt "#30123"
+msgid "Next"
+msgstr "التالي"
+
+msgctxt "#30124"
+msgid "No group"
+msgstr "بلا مجموعة"
+
+msgctxt "#30125"
+msgid "channels"
+msgstr "قناة"
+
+msgctxt "#30126"
+msgid "Season"
+msgstr "الموسم"
+
+msgctxt "#30127"
+msgid "Live"
+msgstr "مباشر"
+
+msgctxt "#30128"
+msgid "Finished"
+msgstr "انتهت"
+
+msgctxt "#30129"
+msgid "Postponed"
+msgstr "مؤجلة"
+
+msgctxt "#30130"
+msgid "Add to favourites"
+msgstr "إضافة إلى المفضلة"
+
+msgctxt "#30131"
+msgid "Remove from favourites"
+msgstr "إزالة من المفضلة"
+
+msgctxt "#30132"
+msgid "Channel schedule"
+msgstr "جدول القناة"
+
+msgctxt "#30133"
+msgid "Watch from the beginning"
+msgstr "المشاهدة من البداية"
+
+msgctxt "#30134"
+msgid "Other copies of this channel"
+msgstr "نسخ أخرى من القناة"
+
+msgctxt "#30135"
+msgid "Assign guide"
+msgstr "ربط دليل البرامج"
+
+msgctxt "#30136"
+msgid "Hide this group"
+msgstr "إخفاء هذه المجموعة"
+
+msgctxt "#30137"
+msgid "Follow %s"
+msgstr "متابعة %s"
+
+msgctxt "#30138"
+msgid "Unfollow %s"
+msgstr "إلغاء متابعة %s"
+
+msgctxt "#30139"
+msgid "Remind me"
+msgstr "تذكيري"
+
+msgctxt "#30140"
+msgid "Recently added"
+msgstr "المضاف حديثًا"
+
+msgctxt "#30141"
+msgid "Top rated"
+msgstr "الأعلى تقييمًا"
+
+msgctxt "#30142"
+msgid "Newest"
+msgstr "الأحدث إنتاجًا"
+
+msgctxt "#30143"
+msgid "A to Z"
+msgstr "أبجديًا"
+
+msgctxt "#30144"
+msgid "New movies"
+msgstr "أحدث الأفلام"
+
+msgctxt "#30145"
+msgid "Top rated movies"
+msgstr "أفضل الأفلام تقييمًا"
+
+msgctxt "#30146"
+msgid "New series"
+msgstr "أحدث المسلسلات"
+
+msgctxt "#30147"
+msgid "Movies on TV now"
+msgstr "أفلام تُعرض الآن"
+
+msgctxt "#30148"
+msgid "YouTube"
+msgstr "يوتيوب"
+
+msgctxt "#30150"
+msgid "Not available any more. Refresh the list."
+msgstr "لم يعد متاحًا. حدّث القائمة."
+
+msgctxt "#30151"
+msgid "The provider has no recording of this show"
+msgstr "لا يوجد تسجيل لهذا البرنامج لدى المزوّد"
+
+msgctxt "#30152"
+msgid "Your provider does not have this title"
+msgstr "هذا العنوان غير متوفر لدى مزوّدك"
+
+msgctxt "#30153"
+msgid "No guide for this channel"
+msgstr "لا يوجد دليل لهذه القناة"
+
+msgctxt "#30154"
+msgid "Episodes could not be loaded"
+msgstr "تعذّر تحميل الحلقات"
+
+msgctxt "#30155"
+msgid "No matches in the coming hours"
+msgstr "لا توجد مباريات في الساعات القادمة"
+
+msgctxt "#30156"
+msgid "Something went wrong, see kodi.log"
+msgstr "حدث خطأ، راجع kodi.log"
+
+msgctxt "#30157"
+msgid "This channel cannot be played: it is not live now, or its add-on (YouTube / Twitch) is missing"
+msgstr "تعذّر تشغيل القناة: ليست على الهواء الآن، أو أن إضافتها (YouTube أو Twitch) غير مثبّتة"
+
+msgctxt "#30158"
+msgid "TV guide updated: %d channels"
+msgstr "حُدِّث دليل البرامج: %d قناة"
+
+msgctxt "#30160"
+msgid "Arctic Fuse 3 tab"
+msgstr "قسم Arctic Fuse 3"
+
+msgctxt "#30161"
+msgid "Add to TMDb Helper players"
+msgstr "إضافة إلى مشغّلات TMDb Helper"
+
+msgctxt "#30162"
+msgid "Choose the groups to show"
+msgstr "اختيار المجموعات الظاهرة"
+
+msgctxt "#30163"
+msgid "Choose TV guides"
+msgstr "اختيار أدلة البرامج"
+
+msgctxt "#30170"
+msgid "Xtream login"
+msgstr "حساب Xtream"
+
+msgctxt "#30171"
+msgid "M3U link"
+msgstr "رابط M3U"
+
+msgctxt "#30172"
+msgid "M3U file"
+msgstr "ملف M3U"
+
+msgctxt "#30173"
+msgid "From %s"
+msgstr "من %s"
+
+msgctxt "#30174"
+msgid "Server address"
+msgstr "عنوان الخادم"
+
+msgctxt "#30175"
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgctxt "#30176"
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgctxt "#30177"
+msgid "Playlist link"
+msgstr "رابط القائمة"
+
+msgctxt "#30178"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "#30179"
+msgid "The server refused this login: %s"
+msgstr "رفض الخادم هذا الحساب: %s"
+
+msgctxt "#30180"
+msgid "The server did not answer. Save the login anyway?"
+msgstr "لم يستجب الخادم. هل تريد حفظ الحساب على أي حال؟"
+
+msgctxt "#30181"
+msgid "Guide link (XMLTV), optional"
+msgstr "رابط دليل البرامج (XMLTV)، اختياري"
+
+msgctxt "#30182"
+msgid "Add a Live TV tab to Arctic Fuse 3 now?"
+msgstr "هل تريد إضافة قسم «البث المباشر» إلى Arctic Fuse 3 الآن؟"
+
+msgctxt "#30183"
+msgid "Switch on"
+msgstr "تشغيل"
+
+msgctxt "#30184"
+msgid "User agent"
+msgstr "معرّف المتصفح (User-Agent)"
+
+msgctxt "#30185"
+msgid "Backup servers, separated by commas"
+msgstr "خوادم بديلة، مفصولة بفواصل"
+
+msgctxt "#30186"
+msgid "Movies and series: %s"
+msgstr "الأفلام والمسلسلات: %s"
+
+msgctxt "#30187"
+msgid "Channels: %s"
+msgstr "القنوات: %s"
+
+msgctxt "#30188"
+msgid "on"
+msgstr "مفعّلة"
+
+msgctxt "#30189"
+msgid "off"
+msgstr "متوقفة"
+
+msgctxt "#30190"
+msgid "Delete"
+msgstr "حذف"
+
+msgctxt "#30191"
+msgid "Delete %s from AB Live?"
+msgstr "هل تريد حذف %s من AB Live؟"
+
+msgctxt "#30192"
+msgid "Updating lists and guide"
+msgstr "يجري تحديث القوائم والدليل"
+
+msgctxt "#30193"
+msgid "Could not update: %s"
+msgstr "تعذّر تحديث: %s"
+
+msgctxt "#30194"
+msgid "%d channels, %d titles"
+msgstr "%d قناة، %d عنوان"
+
+msgctxt "#30195"
+msgid "Added to favourites"
+msgstr "أُضيفت إلى المفضلة"
+
+msgctxt "#30196"
+msgid "Removed from favourites"
+msgstr "أُزيلت من المفضلة"
+
+msgctxt "#30198"
+msgid "Search the guide's channels"
+msgstr "البحث في قنوات الدليل"
+
+msgctxt "#30199"
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgctxt "#30200"
+msgid "Choose another channel"
+msgstr "اختيار قناة أخرى"
+
+msgctxt "#30201"
+msgid "Search your channels and keep the choice"
+msgstr "ابحث في قنواتك وسيُحفظ اختيارك"
+
+msgctxt "#30202"
+msgid "Use this channel for every %s match?"
+msgstr "هل تريد استخدام هذه القناة لكل مباريات %s؟"
+
+msgctxt "#30203"
+msgid "Reminder set: %s"
+msgstr "ضُبط التذكير: %s"
+
+msgctxt "#30204"
+msgid "Reminder removed: %s"
+msgstr "أُزيل التذكير: %s"
+
+msgctxt "#30205"
+msgid "Added to TMDb Helper"
+msgstr "أُضيف إلى TMDb Helper"
+
+msgctxt "#30206"
+msgid "There is no Xtream server at %s. Check the address and add the port if your provider gave you one, e.g. http://server.com:8080"
+msgstr "لا يوجد خادم Xtream على العنوان %s. تحقّق من العنوان، وأضف رقم المنفذ إن أعطاك إياه المزوّد، مثل http://server.com:8080"
+
+msgctxt "#30207"
+msgid "The server did not answer. Nothing was changed."
+msgstr "لم يستجب الخادم. لم يتغيّر شيء."
+
+msgctxt "#30210"
+msgid "Switch to Arctic Fuse 3 first."
+msgstr "انتقل إلى Arctic Fuse 3 أولًا."
+
+msgctxt "#30211"
+msgid "Change the tab's rows"
+msgstr "تعديل صفوف القسم"
+
+msgctxt "#30212"
+msgid "Add the Live TV tab"
+msgstr "إضافة قسم «البث المباشر»"
+
+msgctxt "#30213"
+msgid "Remove the tab and restore what was there"
+msgstr "إزالة القسم واستعادة ما كان مكانه"
+
+msgctxt "#30214"
+msgid "Arctic Fuse 3's menu could not be read."
+msgstr "تعذّرت قراءة قائمة Arctic Fuse 3."
+
+msgctxt "#30215"
+msgid "Every tab is in use. Replace which one?"
+msgstr "كل الأقسام مستخدمة. أيّها تريد استبداله؟"
+
+msgctxt "#30216"
+msgid "Rows in the tab"
+msgstr "صفوف القسم"
+
+msgctxt "#30217"
+msgid "Live TV"
+msgstr "البث المباشر"
+
+msgctxt "#30218"
+msgid "Tab added. The skin is rebuilding its menus."
+msgstr "أُضيف القسم. يجري الآن بناء قوائم الواجهة."
+
+msgctxt "#30219"
+msgid "Remove the tab and restore what was there before?"
+msgstr "هل تريد إزالة القسم واستعادة ما كان مكانه؟"
+
+msgctxt "#30220"
+msgid "Tab removed. The skin is rebuilding its menus."
+msgstr "أُزيل القسم. يجري الآن بناء قوائم الواجهة."
+
+msgctxt "#30221"
+msgid "Trying %s"
+msgstr "تجربة %s"
+
+msgctxt "#30222"
+msgid "Starting now. Watch?"
+msgstr "يبدأ الآن. هل تريد المشاهدة؟"
+
+msgctxt "#30300"
+msgid "Watching"
+msgstr "المشاهدة"
+
+msgctxt "#30301"
+msgid "Live stream format"
+msgstr "صيغة البث المباشر"
+
+msgctxt "#30302"
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgctxt "#30303"
+msgid "MPEG-TS"
+msgstr "MPEG-TS"
+
+msgctxt "#30304"
+msgid "HLS"
+msgstr "HLS"
+
+msgctxt "#30305"
+msgid "Pause and rewind live TV (needs inputstream.ffmpegdirect)"
+msgstr "إيقاف البث المباشر وإرجاعه (يتطلب inputstream.ffmpegdirect)"
+
+msgctxt "#30306"
+msgid "Try another copy when a channel does not play"
+msgstr "تجربة نسخة أخرى عند تعذّر تشغيل القناة"
+
+msgctxt "#30307"
+msgid "Catch-up format"
+msgstr "صيغة إعادة العرض"
+
+msgctxt "#30308"
+msgid "Extra minutes after a past show"
+msgstr "دقائق إضافية بعد البرنامج المعاد"
+
+msgctxt "#30309"
+msgid "Show channel numbers"
+msgstr "إظهار أرقام القنوات"
+
+msgctxt "#30310"
+msgid "Hide adult groups"
+msgstr "إخفاء مجموعات البالغين"
+
+msgctxt "#30320"
+msgid "Lists and guide"
+msgstr "القوائم والدليل"
+
+msgctxt "#30321"
+msgid "Update lists every (hours)"
+msgstr "تحديث القوائم كل (ساعة)"
+
+msgctxt "#30322"
+msgid "Update the guide every (hours)"
+msgstr "تحديث الدليل كل (ساعة)"
+
+msgctxt "#30323"
+msgid "Guide days ahead"
+msgstr "أيام الدليل القادمة"
+
+msgctxt "#30324"
+msgid "Guide days kept"
+msgstr "أيام الدليل المحفوظة"
+
+msgctxt "#30325"
+msgid "Guide time shift (half hours)"
+msgstr "إزاحة وقت الدليل (بأنصاف الساعات)"
+
+msgctxt "#30330"
+msgid "Sports"
+msgstr "الرياضة"
+
+msgctxt "#30331"
+msgid "Hide scores"
+msgstr "إخفاء النتائج"
+
+msgctxt "#30332"
+msgid "Play the channel I picked without asking"
+msgstr "تشغيل القناة التي اخترتُها دون سؤال"

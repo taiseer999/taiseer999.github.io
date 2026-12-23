@@ -623,7 +623,7 @@ updated YouTube addon URL
 				<screenshot />
 		</assets>
 	</extension>
-</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.73" provider-name="Abukarim">
+</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.74" provider-name="Abukarim">
 
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
@@ -643,7 +643,7 @@ updated YouTube addon URL
     <import addon="script.module.parsers" version="1.0.0" />
     <import addon="script.module.python.twitch" version="3.0.2" />
     
-    <import addon="resource.images.af3.frbadges" version="1.0.23" />
+    <import addon="resource.images.af3.frbadges" version="1.0.26" />
     
     <import addon="resource.images.af3.classicflags" version="1.0.0" />
   </requires>
@@ -660,7 +660,7 @@ updated YouTube addon URL
     <summary lang="ar_SA">أدوات أبوكريم - حزمة متكاملة لصيانة كودي وإدارة الواجهات</summary>
     <description lang="ar_SA">أدوات أبوكريم هي أداة شاملة لإدارة نظام كودي لديك. تجمع بين مثبّت الواجهات ومبدّل الواجهات، والنسخ الاحتياطي الكامل لبيانات المستخدم واستعادتها، ووصولاً سريعاً إلى معالج أبوكريم وأدوات الصيانة فيه (التنظيف الشامل وحذف الصور المصغّرة القديمة). كما تتضمّن أداة ترقيع مدمجة تُبقي الإضافات الشائعة (Seren وTinyPPI وArctic Fuse 3 وTMDbHelper وRedLight وغيرها) تعمل بشكل صحيح على CoreELEC وكودي، وتعيد تطبيق إصلاحاتها تلقائياً بعد تحديث تلك الإضافات. وتشمل أيضاً أدوات صيانة مفيدة مثل اختبار السرعة واختبار أداء المعالج وإعادة بناء قاعدة بيانات الإضافات.</description>
     <license>LicenseRef-ABTools (personal use only, no redistribution - see LICENSE.txt)</license>
-    <news>v5.2.71: Widgets Layout - Light = New Look; Back keeps the layout. v5.2.70: YouTube TV window freed from memory when it closes (it leaked each time). v5.2.68-69: faster setup - add-ons no repository offers are skipped at once (was up to 90 s each); add-ons and the skin a prebuilt build carries are adopted (dependencies, enabled, repository origin), not downloaded again. v5.2.66-67: YouTube subtitles - the video's own track when YouTube refuses a translation (HTTP 429); CC switches reliably and shows the result; Stop moved into the bar's gear menu. v5.2.58: YouTube "playback failed" until a Kodi restart (inputstream.adaptive Permanent failure): the cause found and put right. v5.2.56: Badges-Nuvio style - the badges its set does not have (MKV, aspect ratio, languages, Arabic ...) are now metallic and frameless like its logos. v5.2.55: Two new Flags Styles - Tinted (the colour tells the quality) and Badges-Nuvio by Vincent Grimond (downloaded from his page). Arabic audio / Arabic subtitles badges in Search All and the Glass source windows. v5.2.54: YouTube's menus, dialogs and settings in Arabic; the TV window's entry is now Custom settings, with an account picture option.</news>
+    <news>v5.2.74: new player flags style Aeon MQ 9. v5.2.71: Widgets Layout - Light = New Look; Back keeps the layout. v5.2.70: YouTube TV window freed from memory when it closes (it leaked each time). v5.2.68-69: faster setup - add-ons no repository offers are skipped at once (was up to 90 s each); add-ons and the skin a prebuilt build carries are adopted (dependencies, enabled, repository origin), not downloaded again. v5.2.66-67: YouTube subtitles - the video's own track when YouTube refuses a translation (HTTP 429); CC switches reliably and shows the result; Stop moved into the bar's gear menu. v5.2.58: YouTube "playback failed" until a Kodi restart (inputstream.adaptive Permanent failure): the cause found and put right. v5.2.56: Badges-Nuvio style - the badges its set does not have (MKV, aspect ratio, languages, Arabic ...) are now metallic and frameless like its logos. v5.2.55: Two new Flags Styles - Tinted (the colour tells the quality) and Badges-Nuvio by Vincent Grimond (downloaded from his page). Arabic audio / Arabic subtitles badges in Search All and the Glass source windows. v5.2.54: YouTube's menus, dialogs and settings in Arabic; the TV window's entry is now Custom settings, with an account picture option.</news>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
@@ -693,6 +693,34 @@ updated YouTube addon URL
             <screenshot>resources/screenshot-01.jpg</screenshot>
             <screenshot>resources/screenshot-02.jpg</screenshot>
             <screenshot>resources/screenshot-03.jpg</screenshot>
+        </assets>
+    </extension>
+</addon><addon id="plugin.video.ablive" name="AB Live" version="1.0.2" provider-name="Taiseer">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1" />
+        <import addon="script.module.pil" version="5.1.0" optional="true" />
+        <import addon="inputstream.adaptive" version="21.0.0" optional="true" />
+        <import addon="inputstream.ffmpegdirect" version="21.0.0" optional="true" />
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py" />
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_gb">Live TV, matches and your provider's films, with a tab in Arctic Fuse 3</summary>
+        <summary lang="ar_sa">البث المباشر والمباريات وأفلام مزوّدك، مع قسم في Arctic Fuse 3</summary>
+        <description lang="en_gb">M3U playlists and Xtream logins with an XMLTV guide, catch-up, copies of a channel as backups, films and series, and a matches page that finds which of your channels show each game. Every list works as a widget. Comes with no channels or playlists of its own: use only sources you are allowed to use.[CR]Based on Nuvio + IPTV Mobile 1.1.0 by homelessbrian and contributors (GPL-3.0).</description>
+        <description lang="ar_sa">قوائم M3U وحسابات Xtream مع دليل XMLTV وإعادة العرض ونسخ احتياطية للقنوات، وأفلام ومسلسلات، وصفحة مباريات تعرف أيّ قنواتك تنقل كل مباراة. كل قائمة تصلح ودجت. لا تحتوي الإضافة على أي قنوات أو قوائم: استخدم المصادر المصرّح لك بها فقط.[CR]مبنية على Nuvio + IPTV Mobile 1.1.0 من homelessbrian والمساهمين (GPL-3.0).</description>
+        <news>1.0.2: القوائم العامة التي تعلن عشرات ملفات الدليل لم تعد تُحمَّل كلها، والدليل يُحدَّث في الخلفية بأولوية منخفضة ويتوقف أثناء المشاهدة؛ تشغيل قنوات يوتيوب؛ اختيار المجموعات الظاهرة وأدلة البرامج.
+1.0.1: إصلاح المباريات (كانت كل البطولات تفشل بالخطأ HTTP 400)؛ رسالة واضحة عندما لا يكون العنوان خادم Xtream، مع إمكان تعديل العنوان واسم المستخدم.
+1.0.0: الإصدار الأول</news>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <source>https://github.com/homelessbrian/NuvioPlusIPTV-Mobile</source>
+        <reuselanguageinvoker>true</reuselanguageinvoker>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
         </assets>
     </extension>
 </addon><addon id="plugin.video.abukarim.lastplayed" name="AB Last Played" version="1.3.1" provider-name="ABUKARIM">
@@ -2620,19 +2648,19 @@ v1.0.0 - first release: the fonts moved out of skin.arctic.fuse.3 (55.12.47) the
             <icon>icon.png</icon>
         </assets>
     </extension>
-</addon><addon id="resource.images.af3.frbadges" name="AB AF3 Extra Flags" version="1.0.25" provider-name="ABUKARIM">
+</addon><addon id="resource.images.af3.frbadges" name="AB AF3 Extra Flags" version="1.0.26" provider-name="ABUKARIM">
     <requires>
         <import addon="kodi.resource" version="1.0.0" />
     </requires>
     <extension point="kodi.resource.images" compile="false" type="flags" />
     <extension point="xbmc.addon.metadata">
-        <news>1.0.25: Renamed to AB AF3 Extra Flags (the add-on ID is unchanged). 1.0.23: Frameless metallic badges (metal/) for what the Badges-Nuvio style has no picture for: MKV, aspect ratio, languages, FLAC, CAM, Arabic ... 1.0.22: New style Tinted - drawn for this add-on, the colour tells the quality (gold, blue, green, orange, red). Arabic audio / Arabic subtitles stream badges in every style. 1.0.21: Retro Logos - TS, MULTI, MKV, AV1, ISO, IMAX, REMUX and every language badge drawn in the pack's own chrome look instead of borrowed pills. 1.0.20: New style Retro Logos (retro/) - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD, HD 1080p / 4K Ultra, 7.1 rings, aspect-ratio screens). 1.0.19: Lucent - the grey glass and plain white badges are coloured by kind (resolution, source, video / audio codec, channels, container, bit depth, aspect ratio, HDR, language), still see-through.</news>
-        <summary lang="en_GB">Lucent, Tinted, Retro Logos and 17 FR-Badges styles of media-flag badges for Arctic Fuse 3 (Piers)</summary>
-        <summary lang="ar_SA">شارات الوسائط بنمط لوسنت والملوّنة بحسب الجودة والشعارات العتيقة و17 نمطاً من FR-Badges لواجهة Arctic Fuse 3 (Piers)</summary>
-        <description lang="en_GB">Twenty looks for the codec, HDR, audio, channel, source, aspect-ratio and language badges in the Arctic Fuse 3 Piers player OSD and footer, laid out like resource.images.af3.classicflags/colorful. Chosen in AB Tools (Toggles &gt; AF3: OSD Flags Style). Badge artwork: FR-Badges by farizmohd70 (MIT licence, github.com/farizmohd70/FR-Badges); aspect-ratio badges drawn to match. Each style also carries a lucent_player/ copy named like the AF3 Lucent Player pills; lucent/lucent_player holds the Lucent pills themselves (from the Lucent skin by djdirty60, GPL-2.0-or-later). retro/ holds the logos of the classic Kodi media-flags pack.</description>
-        <description lang="ar_SA">عشرون نمطاً لشارات الترميز وHDR والصوت والقنوات والمصدر ونسبة العرض واللغة في شاشة التشغيل وأسفل الشاشة في نسخة Piers من Arctic Fuse 3، بنفس ترتيب مجلدات الشارات الكلاسيكية. يُختار النمط من AB Tools (التبديلات &gt; AF3: نمط شارات التشغيل). رسوم الشارات: FR-Badges من farizmohd70 (رخصة MIT).</description>
+        <news>1.0.26: New style Aeon MQ 9 (aeonmq/) - the media flags of the skin Aeon MQ 9 by MarcosQui, country flags beside the languages; what it has no flag for is drawn in its manner. 1.0.25: Renamed to AB AF3 Extra Flags (the add-on ID is unchanged). 1.0.23: Frameless metallic badges (metal/) for what the Badges-Nuvio style has no picture for: MKV, aspect ratio, languages, FLAC, CAM, Arabic ... 1.0.22: New style Tinted - drawn for this add-on, the colour tells the quality (gold, blue, green, orange, red). Arabic audio / Arabic subtitles stream badges in every style. 1.0.21: Retro Logos - TS, MULTI, MKV, AV1, ISO, IMAX, REMUX and every language badge drawn in the pack's own chrome look instead of borrowed pills. 1.0.20: New style Retro Logos (retro/) - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD, HD 1080p / 4K Ultra, 7.1 rings, aspect-ratio screens). 1.0.19: Lucent - the grey glass and plain white badges are coloured by kind (resolution, source, video / audio codec, channels, container, bit depth, aspect ratio, HDR, language), still see-through.</news>
+        <summary lang="en_GB">Lucent, Tinted, Aeon MQ 9, Retro Logos and 17 FR-Badges styles of media-flag badges for Arctic Fuse 3 (Piers)</summary>
+        <summary lang="ar_SA">شارات الوسائط بنمط لوسنت والملوّنة بحسب الجودة وAeon MQ 9 والشعارات العتيقة و17 نمطاً من FR-Badges لواجهة Arctic Fuse 3 (Piers)</summary>
+        <description lang="en_GB">Twenty-one looks for the codec, HDR, audio, channel, source, aspect-ratio and language badges in the Arctic Fuse 3 Piers player OSD and footer, laid out like resource.images.af3.classicflags/colorful. Chosen in AB Tools (Toggles &gt; AF3: OSD Flags Style). Badge artwork: FR-Badges by farizmohd70 (MIT licence, github.com/farizmohd70/FR-Badges); aspect-ratio badges drawn to match. Each style also carries a lucent_player/ copy named like the AF3 Lucent Player pills; lucent/lucent_player holds the Lucent pills themselves (from the Lucent skin by djdirty60, GPL-2.0-or-later). retro/ holds the logos of the classic Kodi media-flags pack. aeonmq/ is adapted from the skin Aeon MQ 9 by MarcosQui (CC BY-SA 4.0, see LICENSE.Aeon-MQ-9.txt).</description>
+        <description lang="ar_SA">واحد وعشرون نمطاً لشارات الترميز وHDR والصوت والقنوات والمصدر ونسبة العرض واللغة في شاشة التشغيل وأسفل الشاشة في نسخة Piers من Arctic Fuse 3، بنفس ترتيب مجلدات الشارات الكلاسيكية. يُختار النمط من AB Tools (التبديلات &gt; AF3: نمط شارات التشغيل). رسوم الشارات: FR-Badges من farizmohd70 (رخصة MIT)، وشارات Aeon MQ 9 من MarcosQui (رخصة CC BY-SA 4.0).</description>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>MIT; aeonmq/: CC BY-SA 4.0</license>
         <source>https://github.com/farizmohd70/FR-Badges</source>
         <assets>
             <icon>icon.png</icon>

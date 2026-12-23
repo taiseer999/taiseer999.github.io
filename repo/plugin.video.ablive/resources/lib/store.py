@@ -1,0 +1,160 @@
+# -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""What the add-on keeps: library.db (can always be downloaded again) and user.json (yours)."""
+import contextlib
+import json
+import sqlite3
+import time
+import uuid
+
+from resources.lib import common as c
+
+SCHEMA = '''
+CREATE TABLE IF NOT EXISTS channels(key TEXT PRIMARY KEY, src TEXT, idx INT, name TEXT, base TEXT, tvg_id TEXT,
+  tvg_name TEXT, logo TEXT, grp TEXT, chno INT, url TEXT, headers TEXT, props TEXT, cu_type TEXT, cu_src TEXT,
+  cu_days INT, cu_corr REAL, shift INT, eid TEXT);
+CREATE INDEX IF NOT EXISTS ch_grp ON channels(src, grp);
+CREATE INDEX IF NOT EXISTS ch_base ON channels(base);
+CREATE INDEX IF NOT EXISTS ch_eid ON channels(eid);
+CREATE TABLE IF NOT EXISTS guide_ch(eid TEXT PRIMARY KEY, guide TEXT, id TEXT, base TEXT, icon TEXT);
+CREATE TABLE IF NOT EXISTS epg(eid TEXT, start INT, stop INT, title TEXT, sub TEXT, descr TEXT, cat TEXT, icon TEXT,
+  PRIMARY KEY(eid, start)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS epg_time ON epg(start, stop);
+CREATE TABLE IF NOT EXISTS vod(src TEXT, kind TEXT, id TEXT, name TEXT, norm TEXT, icon TEXT, cat TEXT, ext TEXT,
+  tmdb TEXT, year INT, rating REAL, added INT, plot TEXT, url TEXT, PRIMARY KEY(src, kind, id));
+CREATE INDEX IF NOT EXISTS vod_cat ON vod(kind, src, cat);
+CREATE INDEX IF NOT EXISTS vod_added ON vod(kind, added);
+CREATE INDEX IF NOT EXISTS vod_tmdb ON vod(kind, tmdb);
+CREATE TABLE IF NOT EXISTS vod_cats(src TEXT, kind TEXT, id TEXT, name TEXT, ord INT, PRIMARY KEY(src, kind, id));
+'''
+
+
+@contextlib.contextmanager
+def db():
+    con = sqlite3.connect(c.profile('library.db'), timeout=30)
+    try:
+        con.row_factory = sqlite3.Row
+        con.create_function('norm', 1, c.norm, deterministic=True)
+        con.execute('PRAGMA journal_mode=WAL')
+        con.execute('PRAGMA synchronous=NORMAL')
+        con.executescript(SCHEMA)
+        yield con
+        con.commit()
+    finally:
+        con.close()
+
+
+def rows(sql, args=()):
+    with db() as con:
+        return [dict(r) for r in con.execute(sql, args)]
+
+
+def channel(key):
+    found = rows('SELECT * FROM channels WHERE key=?', (key,))
+    return found[0] if found else None
+
+
+def marks(items):
+    return ','.join('?' * len(items))
+
+
+# ---- sources ----------------------------------------------------------------
+
+def sources():
+    return c.read_json('sources.json', [])
+
+
+def source(sid):
+    return next((s for s in sources() if s['id'] == sid), None)
+
+
+def save_source(src):
+    src.setdefault('id', uuid.uuid4().hex[:8])
+    everything = sources()
+    for i, s in enumerate(everything):
+        if s['id'] == src['id']:
+            everything[i] = src
+            break
+    else:
+        everything.append(src)
+    c.write_json('sources.json', everything)
+    return src
+
+
+def drop_source(sid):
+    c.write_json('sources.json', [s for s in sources() if s['id'] != sid])
+    with db() as con:
+        for table in ('channels', 'vod', 'vod_cats'):
+            con.execute('DELETE FROM %s WHERE src=?' % table, (sid,))
+
+
+# ---- your own things --------------------------------------------------------
+
+EMPTY = {'favs': [], 'recent': [], 'hidden': [], 'reminders': [], 'teams': [], 'leagues': None, 'picks': {}, 'epg': {}}
+
+
+def user():
+    return {**json.loads(json.dumps(EMPTY)), **c.read_json('user.json', {})}
+
+
+def save_user(data):
+    c.write_json('user.json', data)
+
+
+def toggle(name, value):
+    data = user()
+    if value in data[name]:
+        data[name].remove(value)
+        on = False
+    else:
+        data[name].append(value)
+        on = True
+    save_user(data)
+    return on
+
+
+def watched(key):
+    data = user()
+    data['recent'] = ([key] + [k for k in data['recent'] if k != key])[:30]
+    save_user(data)
+
+
+# ---- the guide --------------------------------------------------------------
+
+def shift_seconds():
+    return c.number('epg_shift', 0) * 1800
+
+
+def now_next(channels, at=None):
+    """{channel key: [programme on now, next one]} for a list of channels, in one search."""
+    at = int(at or time.time())
+    base = shift_seconds()
+    by_eid = {}
+    for ch in channels:
+        if ch.get('eid'):
+            by_eid.setdefault((ch['eid'], base + (ch.get('shift') or 0) * 60), []).append(ch['key'])
+    out = {}
+    with db() as con:
+        for (eid, shift), keys in by_eid.items():
+            found = [moved(dict(r), shift) for r in con.execute(
+                'SELECT * FROM epg WHERE eid=? AND stop>? AND start<? ORDER BY start LIMIT 3',
+                (eid, at - shift, at - shift + 43200))]
+            on = found[0] if found and found[0]['start'] <= at else None
+            after = found[1:2] if on else found[:1]
+            for key in keys:
+                out[key] = [on, after[0] if after else None]
+    return out
+
+
+def moved(p, shift):
+    p['start'] += shift
+    p['stop'] += shift
+    return p
+
+
+def schedule(ch, start, stop):
+    if not ch.get('eid'):
+        return []
+    shift = shift_seconds() + (ch.get('shift') or 0) * 60
+    return [moved(p, shift) for p in rows('SELECT * FROM epg WHERE eid=? AND stop>? AND start<? ORDER BY start',
+                                          (ch['eid'], start - shift, stop - shift))]

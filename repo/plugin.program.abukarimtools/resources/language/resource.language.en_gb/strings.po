@@ -3089,7 +3089,7 @@ msgid "This Arctic Fuse 3 version does not support flag styles yet. Update the s
 msgstr ""
 
 msgctxt "#32240"
-msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Tinted (coloured by quality), Badges-Nuvio, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
+msgid "The look of the codec, HDR, audio and source badges in the Arctic Fuse 3 player and footer: Automatic, classic colourful, Tinted (coloured by quality), Badges-Nuvio, Aeon MQ 9, Retro Logos, Glass Look or one of the FR-Badges styles (Glass, Solid, Frost, White & Black, Black & White, Minimal, Light, Icon Dark, Icon Light, Split, Neon Icon, Text White, Text Black), or Off. Any choice except Automatic wins over the Glass Look."
 msgstr ""
 
 msgctxt "#32241"
@@ -5334,5 +5334,13 @@ msgstr ""
 
 msgctxt "#32865"
 msgid "The badges could not be downloaded. Your current style was kept. Check the connection and try again."
+msgstr ""
+
+msgctxt "#32866"
+msgid "Aeon MQ 9"
+msgstr ""
+
+msgctxt "#32867"
+msgid "The media flags of the Aeon MQ 9 skin by MarcosQui: brand logos, red HD / 4K, country flags"
 msgstr ""
 
