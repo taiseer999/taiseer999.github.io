@@ -92,6 +92,15 @@ def _install_via_jsonrpc(addon_id, auto=False):
     we detect that yes/no dialog and press Yes (control 11) for the
     user so the install is fully unattended.
     """
+    # 5.2.67: nothing to wait for when no repository offers it for this platform
+    # (kodi.log 2026-12-23, macOS: vfs.libarchive - 60 s and 30 clicks for nothing)
+    try:
+        from resources.lib.addon_portal import repo_offers
+        if repo_offers(addon_id) is False:
+            _log('%s: no repository offers it for this system - skipped at once' % addon_id)
+            return False
+    except Exception:
+        pass
     # Kodi 19+ may support Addons.InstallAddon directly (not all builds do)
     r = _jsonrpc('Addons.InstallAddon', {'addonid': addon_id})
     if 'error' not in r:

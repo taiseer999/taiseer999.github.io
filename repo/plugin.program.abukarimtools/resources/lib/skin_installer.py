@@ -1020,15 +1020,23 @@ class SkinPortal(xbmcgui.WindowXMLDialog):
             _error(T(30120))
             return
 
-        msg = (T(30121) % title if already else T(30122) % title)
-        if not xbmcgui.Dialog().yesno(TITLE, msg):
-            return
+        # 5.2.69: in the setup, a skin the prebuilt build already carries is used as it
+        # is - no question, no second download; companions, profile, enable and origin
+        # below still run. The Skin Installer from the menu still reinstalls on request.
+        prebuilt = (already and self.first_run and
+                    os.path.isfile(os.path.join(ADDONS_PATH, addonid, 'addon.xml')))
+        if prebuilt:
+            _log('skin already on disk (prebuilt build) - not downloaded again: %s' % addonid)
+        else:
+            msg = (T(30121) % title if already else T(30122) % title)
+            if not xbmcgui.Dialog().yesno(TITLE, msg):
+                return
 
-        zip_path = _download_zip(zipurl, addonid, sha256=entry.get('sha256'))
-        if not zip_path:
-            return
-        if not _extract_zip(zip_path):
-            return
+            zip_path = _download_zip(zipurl, addonid, sha256=entry.get('sha256'))
+            if not zip_path:
+                return
+            if not _extract_zip(zip_path):
+                return
         _log('installed via portal: %s (first_run=%s)' % (addonid, self.first_run))
 
         # Silently pull any companion add-on(s) mapped to this skin from the

@@ -8114,6 +8114,48 @@ PATCHES += [
     },
 ]
 
+# 5.2.67: YouTube refuses (HTTP 429) its machine-translated subtitles at times (kodi.log 2026-12-23: every
+# Arabic translation refused), and its service then gives an empty track - CC showed nothing. Patched into
+# YouTube's subtitle service (resources/lib/youtube/service.py, its own process): when a translated track is
+# refused, the video's own track (the same address without tlang=) is given instead of nothing.
+_YT_SUB_OLD = (
+    "            time.sleep(1.5)\n"
+    "        except (OSError, ValueError) as exc:\n"
+    "            kodi.log('subtitle %s/%d: %s' % (video_id, index, exc))\n"
+    "            break\n"
+    "    return empty\n")
+_YT_SUB_NEW = (
+    "            time.sleep(1.5)\n"
+    "        except (OSError, ValueError) as exc:\n"
+    "            kodi.log('subtitle %s/%d: %s' % (video_id, index, exc))\n"
+    "            break\n"
+    "    # ABK subtitle fallback (by ABUKARIM TOOLS): a machine translation YouTube refuses - the video's own track\n"
+    "    # (the same address without tlang=) instead of nothing\n"
+    "    if '&tlang=' in urls[index]:\n"
+    "        original = '&'.join(p for p in urls[index].split('&') if not p.startswith('tlang='))\n"
+    "        try:\n"
+    "            _, body = http.request(original, headers={'User-Agent': info.get('ua', '')}, timeout=15)\n"
+    "            if body.lstrip().startswith(starts):\n"
+    "                kodi.log('subtitle %s/%d: translation refused - the original track instead (AB Tools)'\n"
+    "                         % (video_id, index))\n"
+    "                return body\n"
+    "        except (http.HTTPError, OSError, ValueError) as exc:\n"
+    "            kodi.log('subtitle %s/%d: the original track too: %s' % (video_id, index,\n"
+    "                                                                    getattr(exc, 'status', exc)))\n"
+    "    return empty\n")
+PATCHES += [
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', 'service.py'),
+        'old': _YT_SUB_OLD,
+        'new': _YT_SUB_NEW,
+        'already_patched_check': '# ABK subtitle fallback (by ABUKARIM TOOLS)',
+        'not_found_ok': True,
+        'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
+        'description': 'YouTube - subtitles: the original track when YouTube refuses a translation (service.py)',
+    },
+]
+
 # 5.2.4: the YouTube TV look (TizenTube's colours, tile size and video previews),
 # the abk_tvfix way: one injected file (resources/youtube_tv/abk_tvlook.py),
 # loaded by abk_tvfix's hook and applied at run time, every part optional;

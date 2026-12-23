@@ -679,11 +679,44 @@ class _YesWatchdog(object):
         return False
 
 
+def repo_offers(addon_id):
+    """5.2.67: does any repository Kodi has a listing for offer this id (for this
+    platform - Kodi drops other platforms' builds when it reads a listing)? True / False,
+    or None when it cannot tell (no database, no listings yet). kodi.log 2026-12-23 (macOS,
+    setup 448 s): InstallAddon of ids no repository offers - script.dexhub.usenet,
+    script.module.pyxbmct, vfs.libarchive - waited out 90 + 90 + 60 s for nothing."""
+    conn = None
+    try:
+        from resources.lib import origin_fix
+        db = origin_fix._find_addons_db()
+        if not db:
+            return None
+        conn = origin_fix._connect(db)
+        if not conn.execute("SELECT 1 FROM repo WHERE lastcheck IS NOT NULL AND "
+                            "lastcheck != '' LIMIT 1").fetchone():
+            return None                             # no listings yet - cannot tell
+        return conn.execute("SELECT 1 FROM addons WHERE addonID = ? COLLATE NOCASE LIMIT 1",
+                            (addon_id,)).fetchone() is not None
+    except Exception as e:
+        _log('repo_offers(%s): %s' % (addon_id, e), xbmc.LOGDEBUG)
+        return None
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+
 def _kodi_install(addon_id, timeout_ms=90000):
     """Hand one id to Kodi's own installer (resolves nested deps). Blocks
     until it is present or times out."""
     if _has_addon(addon_id):
         return True
+    if repo_offers(addon_id) is False:
+        # 5.2.67: no repository offers it - InstallAddon would do nothing for 90 s
+        _log('%s: no repository offers it - skipped at once' % addon_id, xbmc.LOGWARNING)
+        return False
     with _YesWatchdog():
         xbmc.executebuiltin('InstallAddon(%s)' % addon_id)
         waited = 0
@@ -735,6 +768,43 @@ def _wait_repo_listings(repo_ids, timeout_ms=40000):
 # ---------------------------------------------------------------------------
 # the install run
 # ---------------------------------------------------------------------------
+
+def adopt_present(entries):
+    """5.2.69: add-ons a prebuilt build (or a backup) already put on disk - nothing is
+    downloaded again. Each one only gets what the download path would have given it:
+    its missing dependencies (Kodi's installer, skipped at once when no repository offers
+    them), enabled with its dependencies, and installed.origin = its catalogue repository
+    so it keeps updating from there. entries = [(addon_id, name, repo_id)].
+    Returns [(name, ok, note)] like _install_selection."""
+    results = []
+    if not entries:
+        return results
+    xbmc.executebuiltin('UpdateLocalAddons')       # a build's folders may be unregistered
+    for aid, _n, _r in entries:
+        _wait_registered(aid, timeout_ms=8000)
+    with _YesWatchdog():
+        for aid, name, rid in entries:
+            deps = [d for d in _required_imports(aid) if not _has_addon(d)]
+            for dep in deps:
+                if not _is_local(dep) and not _kodi_install(dep):
+                    _log('%s: dependency %s not installed' % (aid, dep), xbmc.LOGWARNING)
+            for dep in _required_imports(aid):
+                if _is_local(dep):
+                    _enable(dep, timeout_ms=4000)
+            enabled = _enable(aid)
+            origin = _installed_origin(aid)
+            if rid and _is_local(rid) and origin != rid:
+                _force_origin(aid, rid)
+            missing = [d for d in _required_imports(aid) if not _has_addon(d)]
+            _log('%s: already on disk - adopted (enabled=%s, origin=%s, %d dependencies '
+                 'added)' % (aid, enabled, rid if _is_local(rid or '') else origin,
+                             len(deps) - len(missing)))
+            if missing:
+                results.append((name, enabled, T(30412) % ', '.join(missing)))
+            else:
+                results.append((name, enabled, '' if enabled else T(30413)))
+    return results
+
 
 def _install_selection(entries):
     """entries = [(addon_id, name, repo_id)]. Returns [(name, ok, note)]."""

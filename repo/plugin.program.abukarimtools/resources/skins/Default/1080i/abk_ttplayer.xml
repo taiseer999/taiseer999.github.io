@@ -3,7 +3,7 @@
      (December 2026): title and channel line at the top, a white seek bar cut at the chapters, and one row
      of buttons -
         101  channel avatar      105  Description, Subscribe
-        102  stop, previous, play / pause (big white circle), next
+        102  previous, play / pause (big white circle), next (5.2.67: Stop in the gear's menu)
         103  like, dislike, comments, Ask, save, Super Thanks   (one capsule, 203)
         104  subtitles (CC), settings                           (one capsule, 204)
      Laid out left to right here; with an Arabic (right-to-left) Kodi, tt_player.py mirrors the row and the
@@ -172,10 +172,10 @@
             </focusedlayout>
         </control>
 
-        <!-- 102: stop, previous, play / pause (big, in the middle of the screen), next. tt_player.py places it:
-             stop on the channel side (left here, right in Arabic). -->
+        <!-- 102: previous, play / pause (big, in the middle of the screen), next. Stop is in the gear's menu
+             (5.2.67): next to Next, Right + OK stopped videos by mistake. -->
         <control type="list" id="102">
-            <left>680</left><top>918</top><width>448</width><height>96</height>
+            <left>792</left><top>918</top><width>336</width><height>96</height>
             <orientation>horizontal</orientation>
             <onup>300</onup><onleft>105</onleft><onright>103</onright><ondown>noop</ondown>
             <scrolltime>0</scrolltime>

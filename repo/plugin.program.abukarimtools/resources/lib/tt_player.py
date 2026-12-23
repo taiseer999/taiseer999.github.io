@@ -509,9 +509,9 @@ SEEK = 300
 L_CHANNEL, L_TEXT, L_TRANSPORT, L_ACTIONS, L_TOOLS = 101, 105, 102, 103, 104
 CAPSULES = {L_ACTIONS: 203, L_TOOLS: 204}
 LISTS = (L_CHANNEL, L_TEXT, L_TRANSPORT, L_ACTIONS, L_TOOLS)       # left to right
-# the centre list (abk_ttplayer.xml 102, items 112 wide): play / pause on the middle of the screen, stop on
-# the channel side - [stop, prev, play, next] from x 680, or in Arabic [prev, play, next, stop] from x 792
-TRANSPORT_X = {False: 680, True: 792}
+# the centre list (abk_ttplayer.xml 102, items 112 wide): [prev, play, next] from x 792, play / pause on the
+# middle of the screen (5.2.67: Stop moved to the gear's menu - Right, Right, OK from play stopped the video)
+TRANSPORT_X = {False: 792, True: 792}
 BAR_X, BAR_W, BAR_Y, BAR_H = 96, 1728, 878, 6
 CHAPTER_GAP = 4
 RTL_LANGS = ('ar', 'he', 'fa', 'ur')
@@ -524,8 +524,7 @@ STAMP = re.compile(r'^\s*[\[(]?((?:\d{1,2}:)?\d{1,2}:\d{2})[\])]?\s*[-–—:|.]
 GROUPS = {
     L_CHANNEL: (('channel', '', 32850),),
     L_TEXT: (('description', '', 32849), ('subscribe', '', 32847)),
-    L_TRANSPORT: (('stop', 'yt_stop', 32801), ('prev', 'yt_prev', 32783), ('play', 'yt_pause', 32784),
-                  ('next', 'yt_next', 32785)),
+    L_TRANSPORT: (('prev', 'yt_prev', 32783), ('play', 'yt_pause', 32784), ('next', 'yt_next', 32785)),
     L_ACTIONS: (('like', 'yt_like', 32846), ('dislike', 'yt_dislike', 32845), ('comments', 'yt_comments', 32791),
                 ('ask', 'yt_ask', 32844), ('save', 'yt_save', 32843), ('thanks', 'yt_thanks', 32842)),
     L_TOOLS: (('captions', 'yt_cc', 32788), ('settings', 'yt_settings', 32841)),
@@ -577,6 +576,26 @@ def chapters_from(description, total):
     if len(out) < 3 or out[0][0] != 0:
         return []
     return out
+
+
+def _subtitle_state():
+    """Kodi's subtitle state for the playing video: subtitleenabled, currentsubtitle, subtitles."""
+    return _rpc('Player.GetProperties', {'playerid': 1,
+                                         'properties': ['subtitleenabled', 'currentsubtitle', 'subtitles']}) or {}
+
+
+def _pick_subtitle(tracks):
+    """The track CC turns on when none is chosen: Arabic, else Kodi's language, else the first."""
+    try:
+        gui = (xbmc.getLanguage(xbmc.ISO_639_2) or '').lower()
+    except Exception:
+        gui = ''
+    for wanted in ('ara', 'ar', gui):
+        for t in tracks:
+            lang = str(t.get('language') or '').lower()
+            if wanted and (lang == wanted or lang.startswith(wanted + '-')):
+                return t.get('index', 0)
+    return tracks[0].get('index', 0)
 
 
 class Bar(xbmcgui.WindowXMLDialog):
@@ -642,7 +661,7 @@ class Bar(xbmcgui.WindowXMLDialog):
         return '  •  '.join(parts)
 
     def _play_index(self):
-        return 1 if self.rtl else 2
+        return 1
 
     def _mirror(self):
         """Right-to-left: the row mirrored (YouTube's Arabic player), each list's items reversed in _fill."""
@@ -693,9 +712,8 @@ class Bar(xbmcgui.WindowXMLDialog):
                 li.setProperty('icon', 'abk_tt_%s.png' % icon)
             items.append(li)
         if cid == L_TRANSPORT:
-            # YouTube's Arabic player mirrors the row but keeps previous / play / next as they are; stop goes
-            # to the channel side
-            return items[1:] + items[:1] if self.rtl else items
+            # YouTube's Arabic player mirrors the row but keeps previous / play / next as they are
+            return items
         return items[::-1] if self.rtl else items
 
     def _fill(self, only=None):
@@ -854,6 +872,7 @@ class Bar(xbmcgui.WindowXMLDialog):
         return YT_BASE + route + '/' + ('?' + urllib.parse.urlencode(params) if params else '')
 
     def do(self, key):
+        _log('bar: %s' % key)
         player = xbmc.Player()
         url = self._url
         channel = xbmc.getInfoLabel('VideoPlayer.Studio') or xbmc.getInfoLabel('VideoPlayer.Artist')
@@ -928,18 +947,47 @@ class Bar(xbmcgui.WindowXMLDialog):
         self.last_key = time.time()
 
     def _captions(self):
-        """CC: subtitles on / off, as YouTube's button; no track yet - Kodi's subtitle menu."""
-        player = xbmc.Player()
-        try:
-            streams = player.getAvailableSubtitleStreams()
-        except Exception:
-            streams = []
-        if not streams:
+        """CC: subtitles on / off, as YouTube's button (5.2.66: through Kodi's JSON-RPC, with a track chosen when
+        none is - Arabic, else Kodi's language, else the first - checked afterwards, shown and logged); no track at
+        all - Kodi's subtitle menu."""
+        state = _subtitle_state()
+        tracks = state.get('subtitles') or []
+        current = state.get('currentsubtitle') or {}
+        enabled = bool(state.get('subtitleenabled'))
+        index = None
+        _log('CC: %d track(s), on=%s, current=%s' % (len(tracks), enabled,
+                                                     current.get('language') or current.get('name') or '-'))
+        if not tracks:
             self.shut()
             xbmc.executebuiltin('ActivateWindow(osdsubtitlesettings)')
             return
-        player.showSubtitles(not _is('VideoPlayer.SubtitlesEnabled'))
-        xbmc.sleep(200)
+        if enabled:
+            _rpc('Player.SetSubtitle', {'playerid': 1, 'subtitle': 'off'})
+        else:
+            index = current.get('index')
+            if not isinstance(index, int) or not any(t.get('index') == index for t in tracks):
+                index = _pick_subtitle(tracks)
+            _rpc('Player.SetSubtitle', {'playerid': 1, 'subtitle': index, 'enable': True})
+        xbmc.sleep(300)
+        after = _subtitle_state()
+        if bool(after.get('subtitleenabled')) == enabled:  # JSON-RPC didn't take: Kodi's player call
+            _log('CC: JSON-RPC left subtitles %s - using the player call' % ('on' if enabled else 'off'),
+                 xbmc.LOGWARNING)
+            player = xbmc.Player()
+            try:
+                if not enabled and isinstance(index, int):
+                    player.setSubtitleStream(index)
+                player.showSubtitles(not enabled)
+            except Exception as e:
+                _log('CC: player call failed: %s' % e, xbmc.LOGWARNING)
+            xbmc.sleep(300)
+            after = _subtitle_state()
+        on = bool(after.get('subtitleenabled'))
+        now = after.get('currentsubtitle') or {}
+        name = now.get('name') or now.get('language') or ''
+        _log('CC: subtitles now %s%s' % ('on' if on else 'off', (' (%s)' % name) if on and name else ''))
+        xbmcgui.Dialog().notification(T(32788, 'Subtitles'),
+                                      (name or T(32724, 'On')) if on else T(32725, 'Off'), ICON, 1800, False)
         self._fill(L_TOOLS)
 
     def _key_moments(self):
@@ -971,7 +1019,8 @@ class Bar(xbmcgui.WindowXMLDialog):
                                              T(32724, 'On') if sb_active(self.cfg) else T(32725, 'Off'))),
                 ('related', T(32792, 'Related videos')),
                 ('info', T(32795, 'Stats')),
-                ('osd', T(32797, 'Player controls'))]
+                ('osd', T(32797, 'Player controls')),
+                ('stop', T(32801, 'Stop'))]
         pick = xbmcgui.Dialog().select(T(32841, 'Settings'), [r[1] for r in rows])
         if pick < 0:
             return
@@ -1013,6 +1062,9 @@ class Bar(xbmcgui.WindowXMLDialog):
             _home().setProperty(OSD_PASS_PROP, str(time.time()))
             self.shut()
             xbmc.executebuiltin('ActivateWindow(videoosd)')
+        elif key == 'stop':
+            self.shut()
+            xbmc.executebuiltin('PlayerControl(Stop)')
 
     def shut(self):
         if self.alive:

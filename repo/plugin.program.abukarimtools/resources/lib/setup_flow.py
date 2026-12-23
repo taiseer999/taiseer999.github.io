@@ -654,13 +654,22 @@ def _s_addons(ctx, monitor, st):
     # (kodi.log 2026-11-01: 3 of 7 ticked add-ons came back with the restore).
     have = [e for e in entries if addon_portal._is_local(e[0])]
     entries = [e for e in entries if not addon_portal._is_local(e[0])]
+    adopted = []
     if have:
-        _log('add-ons already installed (restore): %s' % ', '.join(e[0] for e in have))
+        _log('add-ons already installed (build / restore): %s' % ', '.join(e[0] for e in have))
+        # 5.2.69: a prebuilt build puts them on disk without dependencies, enabled state
+        # or repository origin - give them those, without downloading them again
+        adopted = addon_portal.adopt_present(have)
     if not entries:
         st['steps']['addons']['detail'] = '%d already installed' % len(have)
+        bad = [n for n, good, _note in adopted if not good]
+        if bad:
+            st['steps']['addons']['error'] = ', '.join(bad)
+            return FAILED
         return OK if have else SKIPPED
     by_name = {e[1]: e[0] for e in entries}
-    results = addon_portal._install_selection(entries)
+    by_name.update({e[1]: e[0] for e in have})
+    results = adopted + addon_portal._install_selection(entries)
     bad = [by_name.get(n, n) for n, good, _note in results if not good]
     notes = ['%s: %s' % (n, note) for n, good, note in results if not good and note]
     try:

@@ -1,3 +1,48 @@
+v5.2.69  (2026-12-23)
+- Setup with a prebuilt build: add-ons the build already put on disk are not
+  downloaded again. Each one now gets what the download path gave it - its
+  missing dependencies (skipped at once when no repository offers them),
+  enabled with its dependencies, and its repository origin from the
+  catalogue so it keeps updating from there ("already on disk - adopted").
+- The setup's Skin Installer uses a skin the build already carries as it is
+  (no question, no second download); companions, the Piers profile, enable
+  and origin still run. The Skin Installer from the menu still reinstalls.
+
+v5.2.68  (2026-12-23)
+- Setup faster (kodi.log 2026-12-23, macOS, 448 s): about 4 of its 7.5
+  automatic minutes went on three add-ons no installed repository offers -
+  script.dexhub.usenet (Dex Hub) and script.module.pyxbmct (DPlex) waited
+  out 90 s each, vfs.libarchive (Binary Installer) 60 s. Before handing an
+  id to Kodi's installer, AB Tools now checks Kodi's repository listings
+  (Addons database); an id no repository offers for this system is skipped
+  at once and logged ("no repository offers it"). When the listings cannot
+  be read yet, the old wait stays.
+
+v5.2.67  (2026-12-23)
+- YouTube subtitles (kodi.log 2026-12-23 07:10-07:11, debug): CC was
+  switching subtitles on, but every subtitle YouTube was asked for came back
+  HTTP 429 - YouTube refuses its machine-translated tracks (the Arabic
+  offered for videos with no Arabic of their own) - so the track was empty.
+  New patch on YouTube's subtitle service (service.py, marker "ABK subtitle
+  fallback"): when a translated track is refused, the video's own track (the
+  same address without tlang=) is given instead of nothing, and the log
+  says so ("translation refused - the original track instead").
+- TizenTube player bar: Stop moved from the bar into the gear's menu. In the
+  Arabic bar Right, Right, OK from play landed on it - three videos in that
+  log stopped that way. The middle is previous / play-pause / next again,
+  play-pause in the middle of the screen; the remote's Stop key still works.
+
+v5.2.66  (2026-12-23)
+- YouTube - TizenTube player bar, CC (field report): CC reads and switches
+  subtitles through Kodi's JSON-RPC (on / off, the current track, all
+  tracks) instead of an info label. Turning them on with no usable track
+  chosen picks Arabic, else Kodi's language, else the first track; the
+  result is checked, and if Kodi didn't take it the player call is used
+  instead. A short notice shows the outcome (the track's name, or Off).
+- The bar logs each button pressed ("bar: captions") and what CC found and
+  did ("CC: 2 track(s), on=False ... subtitles now on (Arabic)"), so a log
+  shows what happened.
+
 v5.2.65  (2026-12-22)
 - New Look is no longer applied automatically: not after an Arctic Fuse 3
   update, not once at boot (5.2.64). Only the New Look entry applies it.
