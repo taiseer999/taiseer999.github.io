@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.71",
+   "en": [
+    "Widgets Layout: \"Light\" now puts in the New Look (menus, widgets and settings). Back keeps your layout as it is."
+   ],
+   "ar": [
+    "ترتيب الودجات: صار خيار «خفيف» يطبّق المظهر الجديد (القوائم والودجات والإعدادات)، والرجوع يُبقي ترتيبك كما هو."
+   ]
+  },
+  {
    "v": "5.2.70",
    "en": [
     "YouTube: the TV interface no longer stays in memory after you leave it - memory use no longer grows each time you open and close YouTube."

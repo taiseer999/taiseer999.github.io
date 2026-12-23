@@ -65,6 +65,9 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
 
 LIGHT, MODERATE, FULL = 'light', 'moderate', 'full'
 MODES = (LIGHT, MODERATE, FULL)
+# 5.2.71: Light = AB Tools' New Look (af3_newlook) - put in only when it is chosen here, by hand.
+# Back / skip in the setup = KEEP: the layout stays exactly as it is (what Light used to be).
+KEEP = 'keep'
 
 ADDON_DATA = xbmcvfs.translatePath('special://profile/addon_data/')
 SV_DIR     = os.path.join(ADDON_DATA, 'script.skinvariables')
@@ -329,9 +332,19 @@ def _save_state(mode, ok):
 def apply(mode):
     """Apply a choice. Returns True when the box ends up as requested."""
     global _SESSION_LOCK
+    if mode == LIGHT:
+        # 5.2.71: Light = New Look, chosen by hand on this screen
+        try:
+            from resources.lib import af3_newlook
+            ok = bool(af3_newlook.apply(silent=True))
+        except Exception as e:
+            _log('Light (New Look) failed: %s' % e, xbmc.LOGERROR)
+            ok = False
+        _log('Light - New Look %s' % ('applied' if ok else 'NOT applied'))
+        _save_state(LIGHT, ok)
+        return ok
     if mode not in (MODERATE, FULL):
-        _log('Light - script.skinvariables left as it is')
-        _save_state(LIGHT, True)
+        _log('Keep - script.skinvariables left as it is')
         return True
     label = AR(30633 if mode == MODERATE else 30635)
     title = '%s - %s' % (AR(30630), label)
@@ -477,13 +490,13 @@ def choose(wait_clear=None, settle=None, from_menu=False):
             from resources.lib import skip_guard
             from resources.lib.i18n import T
             if skip_guard.confirm(T(30630)):
-                return LIGHT
+                return KEEP
             continue
         attempt += 1
         _log('window closed instantly (attempt %d) - showing it again' % attempt)
         if settle and not settle(2):
             break
-    return None if from_menu else LIGHT
+    return None if from_menu else KEEP
 
 
 def run_step(wait_clear=None, settle=None):
@@ -499,9 +512,4 @@ def run_menu():
     _log('menu choice: %s' % mode)
     if mode is None:
         return False
-    if mode == LIGHT:
-        xbmcgui.Dialog().notification(AR(30630), AR(30648),
-                                      xbmcgui.NOTIFICATION_INFO, 3000)
-        _save_state(LIGHT, True)
-        return True
     return apply(mode)

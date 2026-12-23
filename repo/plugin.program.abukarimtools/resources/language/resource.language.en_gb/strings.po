@@ -1009,7 +1009,7 @@ msgid "Light"
 msgstr ""
 
 msgctxt "#30632"
-msgid "Keep your current layout[CR]exactly as it is"
+msgid "New Look[CR]AB Tools menus and widgets"
 msgstr ""
 
 msgctxt "#30633"
@@ -1049,7 +1049,7 @@ msgid "Choose how the Arctic Fuse 3 home menus and widgets are arranged"
 msgstr ""
 
 msgctxt "#30642"
-msgid "Arrows to move  •  OK to choose  •  Back = Light (no change)"
+msgid "Arrows to move  •  OK to choose  •  Back = no change"
 msgstr ""
 
 msgctxt "#30643"
@@ -1061,7 +1061,7 @@ msgid "Current"
 msgstr ""
 
 msgctxt "#30645"
-msgid "Nothing is downloaded or changed - the default layout"
+msgid "Nothing is downloaded - your current layout is backed up first"
 msgstr ""
 
 msgctxt "#30646"

@@ -1,3 +1,10 @@
+v5.2.71  (2026-12-23)
+- Widgets Layout: "Light" is now AB Tools' New Look - the menus, widgets
+  and settings of New Look are put in (your layout backed up first, nothing
+  downloaded), on the setup's screen and from Setup & Install alike. New
+  Look still never comes back by itself - only when Light is chosen. Back
+  (skipping the step) keeps the layout exactly as it is, as Light used to.
+
 v5.2.70  (2026-12-23)
 - YouTube TV memory (kodi.log 2026-12-23, AM9 Pro): every time the TV window
   closed, Kodi warned it "left several classes in memory" - the window, its

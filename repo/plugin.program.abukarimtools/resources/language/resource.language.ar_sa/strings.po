@@ -1009,8 +1009,8 @@ msgid "Light"
 msgstr "خفيف"
 
 msgctxt "#30632"
-msgid "Keep your current layout[CR]exactly as it is"
-msgstr "يبقى ترتيبك الحالي[CR]كما هو دون أي تغيير"
+msgid "New Look[CR]AB Tools menus and widgets"
+msgstr "المظهر الجديد[CR]قوائم أدوات أبوكريم وودجاتها"
 
 msgctxt "#30633"
 msgid "Moderate"
@@ -1049,8 +1049,8 @@ msgid "Choose how the Arctic Fuse 3 home menus and widgets are arranged"
 msgstr "اختر طريقة ترتيب قوائم الصفحة الرئيسية وودجاتها في Arctic Fuse 3"
 
 msgctxt "#30642"
-msgid "Arrows to move  •  OK to choose  •  Back = Light (no change)"
-msgstr "الأسهم للتنقل  •  OK للاختيار  •  رجوع = خفيف (دون تغيير)"
+msgid "Arrows to move  •  OK to choose  •  Back = no change"
+msgstr "الأسهم للتنقل  •  OK للاختيار  •  رجوع = دون تغيير"
 
 msgctxt "#30643"
 msgid "Arrows to move  •  OK to choose  •  Back to cancel"
@@ -1061,8 +1061,8 @@ msgid "Current"
 msgstr "الحالي"
 
 msgctxt "#30645"
-msgid "Nothing is downloaded or changed - the default layout"
-msgstr "لن يتم تنزيل أو تغيير أي شيء - الترتيب الافتراضي"
+msgid "Nothing is downloaded - your current layout is backed up first"
+msgstr "لا يتم تنزيل أي شيء - ويُحفظ ترتيبك الحالي في نسخة احتياطية أولاً"
 
 msgctxt "#30646"
 msgid "Your current layout is backed up first"

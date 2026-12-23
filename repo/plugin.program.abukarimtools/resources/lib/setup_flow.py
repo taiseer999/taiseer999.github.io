@@ -476,7 +476,7 @@ def _mode_label(kind, mode):
     try:
         if kind == 'layout':
             from resources.lib import af3_shortcuts as m
-            ids = {m.LIGHT: 30631, m.MODERATE: 30633, m.FULL: 30635}
+            ids = {m.LIGHT: 30631, m.MODERATE: 30633, m.FULL: 30635, m.KEEP: 30648}
         else:
             from resources.lib import trakt_hubs as m
             ids = {m.ORIGINAL: 30661, m.CUSTOM: 30663, m.ANIME: 30709}
@@ -692,8 +692,8 @@ def _s_layout(ctx, monitor, st):
     if not mode:
         return SKIPPED
     from resources.lib import af3_shortcuts
-    if mode == af3_shortcuts.LIGHT:
-        st['steps']['layout']['changed'] = False      # Light = nothing written
+    if mode == af3_shortcuts.KEEP:
+        st['steps']['layout']['changed'] = False      # Back / skip = nothing written
     return OK if af3_shortcuts.apply(mode) else FAILED
 
 
@@ -799,7 +799,7 @@ def _may_reload(key, st):
     that could not reload anything cost ~40 s of a 194 s run)."""
     a = st['answers']
     if key == 'layout':
-        return a.get('layout') in ('moderate', 'full')
+        return a.get('layout') in ('light', 'moderate', 'full')   # 5.2.71: Light = New Look
     if key == 'language':
         if not a.get('arabic', True):
             return False
