@@ -1,8 +1,0 @@
-[B]Version 1.0.2[/B]
- - Fixed: episodes failed at once with "Playback failed" (log: OpenDemuxStream - Error creating demuxer). The video servers name their HLS segments *.png, which Kodi's FFmpeg refuses; the add-on now plays them through a small local proxy that gives them .ts names and drops any fake PNG header in front of the video
-
-[B]Version 1.0.1[/B]
- + First release: the shows on kisskh.co (search, latest updates, most popular, top rated, by country, movies)
- + Episodes play directly, with the site's subtitles (English by default; other languages in Settings)
- + Continue watching and My list (long-press a show), kept on this Kodi only
- + When the site's video server does not answer for an episode, the add-on says so after a few seconds

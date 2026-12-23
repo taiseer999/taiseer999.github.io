@@ -1,3 +1,14 @@
+v5.2.70  (2026-12-23)
+- YouTube TV memory (kodi.log 2026-12-23, AM9 Pro): every time the TV window
+  closed, Kodi warned it "left several classes in memory" - the window, its
+  player watcher and up to 55 list items with their pictures - and kept
+  them until a restart; ReloadSkin cannot free them. Cause: the window keeps
+  its PlayerWatcher, which keeps the window's own method - a cycle through
+  Kodi's objects Python cannot collect. abk_tvfix v7 (injected beside
+  YouTube's TV code) cuts that link once the window has closed and collects
+  what is left, so a closed window is freed. Memory already held by earlier
+  windows still needs one restart.
+
 v5.2.69  (2026-12-23)
 - Setup with a prebuilt build: add-ons the build already put on disk are not
   downloaded again. Each one now gets what the download path gave it - its

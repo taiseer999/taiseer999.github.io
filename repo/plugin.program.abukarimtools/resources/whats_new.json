@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.70",
+   "en": [
+    "YouTube: the TV interface no longer stays in memory after you leave it - memory use no longer grows each time you open and close YouTube."
+   ],
+   "ar": [
+    "يوتيوب: لم تعد واجهة التلفاز تبقى في الذاكرة بعد الخروج منها، فلا يزداد استهلاك الذاكرة كلّما فتحت يوتيوب وأغلقته."
+   ]
+  },
+  {
    "v": "5.2.69",
    "from": "5.2.68",
    "en": [

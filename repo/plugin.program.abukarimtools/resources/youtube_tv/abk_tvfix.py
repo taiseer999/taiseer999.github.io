@@ -38,7 +38,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '6'
+VERSION = '7'
 OWN_PREFIX = 'abk_yt_'
 LRM = '‎'
 RLM = '‏'
@@ -476,8 +476,40 @@ def _patch_titles(window):
             value = clean(value)
         return base(self, key, value)
 
-    window.TVWindow = type('TVWindow', (cls,), {'setProperty': setProperty, '__module__': cls.__module__,
-                                                '__doc__': cls.__doc__})
+    modal = cls.doModal
+
+    def doModal(self):  # noqa: N802 (Kodi API)
+        # 5.2.70: every TV window stayed in Kodi's memory after it closed, with its tiles' list items and
+        # their pictures (kodi.log 2026-12-23, AM9: "left several classes in memory" - WindowXML, Player,
+        # up to 55 ListItems - each time; ReloadSkin cannot free them, only a restart). The window keeps
+        # its PlayerWatcher, which keeps self._show_now_playing, i.e. the window: a cycle through Kodi's
+        # own objects that Python cannot collect. Once the window is shut the watcher is no longer needed.
+        try:
+            return modal(self)
+        finally:
+            _release(self)
+
+    window.TVWindow = type('TVWindow', (cls,), {'setProperty': setProperty, 'doModal': doModal,
+                                                '__module__': cls.__module__, '__doc__': cls.__doc__})
+
+
+def _release(win):
+    """Break the window's references to itself once it is closed, so `del window` frees it."""
+    try:
+        watcher = win.__dict__.get('watcher')
+        if watcher is not None:
+            for name in ('changed',):
+                if name in watcher.__dict__:
+                    watcher.__dict__[name] = _noop
+        lists = win.__dict__.get('_abk_rtl_lists')
+        if isinstance(lists, dict):
+            lists.clear()
+    except Exception as exc:
+        _log('release: %s' % exc, xbmc.LOGDEBUG)
+
+
+def _noop(*_args, **_kwargs):
+    return None
 
 
 def _patch_save_json(kodi):
@@ -576,6 +608,13 @@ def wrap(open_window):
             pass
         except Exception as exc:
             _log('TV look not applied: %s' % exc, xbmc.LOGWARNING)
-        return open_window(*args, **kwargs)
+        try:
+            return open_window(*args, **kwargs)
+        finally:
+            # 5.2.70: what the closed windows still left in cycles, while this interpreter is alive
+            import gc
+            freed = gc.collect()
+            if freed:
+                _log('memory: %d objects freed after the TV window' % freed, xbmc.LOGDEBUG)
     opened.__doc__ = open_window.__doc__
     return opened
