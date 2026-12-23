@@ -39,7 +39,7 @@ ICONS = {
     'af3_lookkeep': ('arrows-rotate', 'circle-check'), 'af3_lucent': ('window-maximize', 'star'),
     'af3_lucentplayer': ('circle-play', None), 'af3_osdpanel': ('desktop', None), 'af3_percent': ('percent', None),
     'af3_plotright': ('align-right', None), 'af3_plotsize': ('paragraph', None), 'af3_shortcuts': ('bars', None),
-    'af3_trailers': ('clapperboard', None), 'af3_waves': ('water', None), 'af3sc_full': ('table-cells', None),
+    'af3_stats': ('chart-column', None), 'af3_trailers': ('clapperboard', None), 'af3_waves': ('water', None), 'af3sc_full': ('table-cells', None),
     'af3sc_light': ('table-list', None), 'af3sc_moderate': ('table-cells-large', None),
     'arabic_hub': ('language', None), 'backup': ('box-archive', None), 'binary_install': ('cube', None),
     'bootstrap': ('rocket', None), 'build_cleanup': ('box', 'circle-minus'), 'cat_patch': ('shield-halved', None),

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+    <!-- ABK_AEON_PPI -->
+    <onload condition="Skin.HasSetting(abk.stats.aeon) + Player.HasVideo + [!Skin.HasSetting(abk.lucentplayer) | Pvr.IsPlayingTV]">RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/aeon_stats.py)</onload>
+    <onload condition="Skin.HasSetting(abk.stats.aeon) + Player.HasVideo + [!Skin.HasSetting(abk.lucentplayer) | Pvr.IsPlayingTV]">Dialog.Close(playerprocessinfo,true)</onload>
     <!-- ABK_LP_PPI -->
     <onload condition="Skin.HasSetting(abk.lucentplayer) + Player.HasVideo + !Pvr.IsPlayingTV">RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/lucent_playerinfo.py,open)</onload>
     <onload condition="Skin.HasSetting(abk.lucentplayer) + Player.HasVideo + !Pvr.IsPlayingTV">Dialog.Close(playerprocessinfo,true)</onload>

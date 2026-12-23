@@ -585,6 +585,7 @@
 		<value>abk_mr/moonrise/icons/26/pause.png</value>
 	</variable>
 <variable name="ABK_MR_MROSD_StatsAction">
+		<value condition="Skin.HasSetting(abk.stats.aeon)">RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/aeon_stats.py)</value>  <!-- ABUKARIM: Aeon MQ 9 statistics -->
 		<value condition="System.AddonIsEnabled(script.tinyppi)">RunAddon(script.tinyppi)</value>
 		<value>Action(PlayerProcessInfo)</value>
 	</variable>

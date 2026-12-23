@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.75",
+   "en": [
+    "Player > Statistics Window: the full-screen Aeon MQ 9 panel, with the speaker room, can open from the player's Statistics button instead of the player's own window."
+   ],
+   "ar": [
+    "المشغّل > نافذة الإحصاءات: يمكن لزر الإحصاءات في المشغّل أن يفتح لوحة Aeon MQ 9 بملء الشاشة، وفيها غرفة السماعات، بدل نافذة المشغّل نفسه."
+   ]
+  },
+  {
    "v": "5.2.74",
    "en": [
     "New player flags style: Aeon MQ 9 (Toggles > AF3: OSD Flags Style) - the logos of the Aeon MQ 9 skin, with a country flag beside each language."

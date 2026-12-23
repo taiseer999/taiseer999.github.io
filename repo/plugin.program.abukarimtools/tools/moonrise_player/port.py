@@ -295,6 +295,10 @@ defs = convert(DEF_TXT)
 # (Moonrise 2.01.0 does this itself: $VAR[MROSD_StatsAction] = RunAddon(script.tinyppi)
 # when TinyPPI is enabled, else Action(PlayerProcessInfo))
 defs = defs.replace('value="Action(PlayerProcessInfo)"', 'value="RunScript(script.tinyppi)"')
+# 5.2.75: "Statistics Window: Aeon MQ 9" (af3_statsstyle.py) wins over both
+defs = defs.replace('<variable name="ABK_MR_MROSD_StatsAction">\n', '<variable name="ABK_MR_MROSD_StatsAction">\n'
+                    '\t\t<value condition="Skin.HasSetting(abk.stats.aeon)">RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/aeon_stats.py)</value>'
+                    '  <!-- ABUKARIM: Aeon MQ 9 statistics -->\n')
 defs = re.sub(r'(<include name="ABK_MR_MROSD_AwardsOnload">)[\s\S]*?(</include>)',
               lambda m: m.group(1) + '\n        ' + AWARDS_ONLOAD + '\n    ' + m.group(2), defs)
 # 4.12.141: with a next-up title on the info row the ratings only had 540 px

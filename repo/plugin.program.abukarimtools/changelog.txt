@@ -1,3 +1,15 @@
+v5.2.75  (2026-12-23)
+- Player page: new "Statistics Window" - what the player's Statistics button
+  opens: the player's own window (as before) or "Aeon MQ 9", the player
+  process info of the skin Aeon MQ 9 Mod by MarcosQui (CC BY-SA 4.0): video,
+  processing, system, audio, Dolby Vision, metadata, the speaker room. Works
+  in all three players and for Kodi's own process info action; switched live.
+  * Aeon's dialog reads labels only modified Kodi builds have. Here a script
+    fills it from those, from Kodi 22 / CoreELEC 22's own labels and from
+    CoreELEC 22's raw side data (Dolby Vision L1 / L5 / L6 through
+    script.module.sidedata, which TinyPPI installs). Rows without a value are
+    left out instead of showing N/A. Labels in Arabic or English.
+
 v5.2.74  (2026-12-23)
 - AF3: OSD Flags Style: new style "Aeon MQ 9" - the media flags of the skin
   Aeon MQ 9 by MarcosQui (CC BY-SA 4.0) in the player, the footer, Search All

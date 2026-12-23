@@ -979,5 +979,8 @@ def open_window():
 if __name__ == '__main__':
     import sys
     if sys.argv[1:2] == ['open']:
-        xbmc.executebuiltin('Dialog.Close(videoosd,true)')
-        open_window()
+        if flag('Skin.HasSetting(abk.stats.aeon)'):      # 5.2.75: "Statistics Window: Aeon MQ 9"
+            xbmc.executebuiltin('RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/aeon_stats.py)')
+        else:
+            xbmc.executebuiltin('Dialog.Close(videoosd,true)')
+            open_window()

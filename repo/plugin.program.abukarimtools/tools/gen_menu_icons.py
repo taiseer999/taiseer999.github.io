@@ -257,7 +257,19 @@ def yt_look(c):                         # 5.2.4: YouTube TV look - a hero playin
             _stroke(c, WHITE, 16)
 
 
+def stats(c):                           # 5.2.75: Statistics Window - bars on a screen
+    _screen(c)
+    for x, top in ((170, 250), (256, 190), (342, 225)):
+        c.move_to(x, 310)
+        c.line_to(x, top)
+        _stroke(c, WHITE if x == 256 else BLUE, 36)
+    c.move_to(200, 410)
+    c.line_to(312, 410)
+    _stroke(c)
+
+
 ICONS = {
+    'af3_stats': (stats, '', 0, 0),
     'af3_defaultosd': (defaultosd, None, 0, 0),
     'af3_osdpanel':   (osdpanel, None, 0, 0),
     'mr_colours':     (colours, None, 0, 0),

@@ -184,3 +184,9 @@ Aeon MQ 9 flags style: media flags of the skin Aeon MQ 9 by MarcosQui
 resource.images.af3.frbadges; AB Tools carries only the preview card
 resources/flagstyle_previews/aeonmq.png, which is under CC BY-SA 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+Aeon MQ 9 statistics panel: resources/aeon_stats/ (window layout and pictures)
+is adapted from the skins Aeon MQ 9 and Aeon MQ 9 Mod by MarcosQui and is
+under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), not under
+the AB Tools licence. Changes: rebuilt for 1920x1080, the values come from
+AB Tools' own script, title and badges added, section signs redrawn.

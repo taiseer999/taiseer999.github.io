@@ -7639,6 +7639,67 @@ def _ensure_ppi_fonts():
                 all_present = False
     return all_present, wrote
 
+# ── AF3: Aeon MQ 9 statistics panel (5.2.75) ──
+# The player process info of the skin Aeon MQ 9 Mod as a second choice for the
+# players' Statistics button (Player page > Statistics Window; skin bool
+# abk.stats.aeon, read live). The window and its pictures are our own files
+# (tools/aeon_stats/build.py); resources/lib/aeon_stats.py fills it. The Glass
+# Player goes through lucent_playerinfo.py, the Light Player through its
+# StatsAction variable; here: AF3's own OSD button and Kodi's info action.
+_AEON_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'aeon_stats')
+_AEON_MEDIA = []
+for _r, _d, _fs in os.walk(os.path.join(_AEON_DIR, 'media')):
+    for _f in _fs:
+        if _f.endswith(('.png', '.jpg')) and not _f.startswith('.'):
+            _AEON_MEDIA.append(os.path.relpath(os.path.join(_r, _f), os.path.join(_AEON_DIR, 'media')).replace(os.sep, '/'))
+_AEON_MEDIA.sort()
+_AEON_RUN = 'RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/aeon_stats.py)'
+_AEON_PPI = '<!-- ABK_AEON_PPI -->\n    <onload condition="Skin.HasSetting(abk.stats.aeon) + Player.HasVideo + [!Skin.HasSetting(abk.lucentplayer) | Pvr.IsPlayingTV]">RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/aeon_stats.py)</onload>\n    <onload condition="Skin.HasSetting(abk.stats.aeon) + Player.HasVideo + [!Skin.HasSetting(abk.lucentplayer) | Pvr.IsPlayingTV]">Dialog.Close(playerprocessinfo,true)</onload>'
+PATCHES += [
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join(*_dst),
+        'inject_file': True,
+        'binary': True,
+        'replace': True,
+        'not_found_ok': True,
+        'inject_source': os.path.join('resources', 'aeon_stats', *_src),
+        'description': 'AF3 Aeon MQ 9 statistics - %s' % _src[-1],
+    } for _dst, _src in [(('1080i', 'ABK_AeonStats.xml'), ('ABK_AeonStats.xml',))]
+    + [(('media', 'abk_aeon') + tuple(_m.split('/')), ('media',) + tuple(_m.split('/'))) for _m in _AEON_MEDIA]
+]
+PATCHES += [
+    {
+        # AF3's own OSD button. With the Glass Player on, this one stays
+        # TinyPPI: the Glass Player has its own Statistics button beside it.
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_u3k.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK_AEON_STATS -->',
+        'fallback_pattern': r'([ \t]*)<onclick>(RunScript\(script\.tinyppi[^<]*)</onclick>',
+        'fallback_repl': (r'\1<!-- ABK_AEON_STATS -->\n'
+                          r'\1<onclick condition="Skin.HasSetting(abk.stats.aeon) + !Skin.HasSetting(abk.lucentplayer)">'
+                          + _AEON_RUN + r'</onclick>\n'
+                          r'\1<onclick condition="!Skin.HasSetting(abk.stats.aeon) | Skin.HasSetting(abk.lucentplayer)">\2</onclick>'),
+        'description': 'AF3 Aeon MQ 9 statistics - OSD button',
+    },
+    {
+        # Kodi's "player process info" action. The same block is in
+        # resources/ppi_af3/skin_legacy/DialogPlayerProcessInfo.xml.
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'DialogPlayerProcessInfo.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK_AEON_PPI -->',
+        'fallback_pattern': r'(<window[^>]*>)',
+        'fallback_repl': r'\1\n    ' + _AEON_PPI,
+        'description': 'AF3 Aeon MQ 9 statistics - player process info',
+    },
+]
+
 
 # ── AF3: Moonrise Player (4.12.136) ──
 # jamal2362's Moonrise player (github.com/CE-Repo/skin.moonrise,

@@ -1664,5 +1664,11 @@ STRINGS = {
     32865: ('The badges could not be downloaded. Your current style was kept. Check the connection and try again.', 'تعذّر تنزيل الشارات، وبقي نمطك الحالي كما هو. تحقّق من الاتصال ثم أعد المحاولة.'),
     32866: ('Aeon MQ 9', 'Aeon MQ 9'),
     32867: ('The media flags of the Aeon MQ 9 skin by MarcosQui: brand logos, red HD / 4K, country flags', 'شارات واجهة Aeon MQ 9 من MarcosQui: شعارات الشركات وHD و4K بالأحمر وأعلام الدول'),
+    # 5.2.75: Player page > Statistics Window
+    32868: ('Statistics Window', 'نافذة الإحصاءات'),
+    32869: ('What the Statistics button of the player opens: the player\'s own window, or the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use).', 'ما يفتحه زر الإحصاءات في المشغّل: نافذة المشغّل نفسه، أو لوحة واجهة Aeon MQ 9 بملء الشاشة (الفيديو والمعالجة والنظام والصوت وبيانات Dolby Vision وHDR والسماعات المستخدمة).'),
+    32870: ('The player\'s own', 'نافذة المشغّل'),
+    32871: ('TinyPPI, or the statistics card of the Glass Player', 'TinyPPI، أو بطاقة الإحصاءات في المشغّل الزجاجي'),
+    32872: ('Full-screen panel with the speaker room, from the skin by MarcosQui', 'لوحة بملء الشاشة مع غرفة السماعات، من واجهة MarcosQui'),
     32859: ('Custom layout (menus, search, channel page)', 'التخطيط الخاص (القوائم والبحث وصفحة القناة)'),
 }

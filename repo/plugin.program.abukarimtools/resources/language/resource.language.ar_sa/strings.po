@@ -5344,3 +5344,23 @@ msgctxt "#32867"
 msgid "The media flags of the Aeon MQ 9 skin by MarcosQui: brand logos, red HD / 4K, country flags"
 msgstr "شارات واجهة Aeon MQ 9 من MarcosQui: شعارات الشركات وHD و4K بالأحمر وأعلام الدول"
 
+msgctxt "#32868"
+msgid "Statistics Window"
+msgstr "نافذة الإحصاءات"
+
+msgctxt "#32869"
+msgid "What the Statistics button of the player opens: the player's own window, or the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use)."
+msgstr "ما يفتحه زر الإحصاءات في المشغّل: نافذة المشغّل نفسه، أو لوحة واجهة Aeon MQ 9 بملء الشاشة (الفيديو والمعالجة والنظام والصوت وبيانات Dolby Vision وHDR والسماعات المستخدمة)."
+
+msgctxt "#32870"
+msgid "The player's own"
+msgstr "نافذة المشغّل"
+
+msgctxt "#32871"
+msgid "TinyPPI, or the statistics card of the Glass Player"
+msgstr "TinyPPI، أو بطاقة الإحصاءات في المشغّل الزجاجي"
+
+msgctxt "#32872"
+msgid "Full-screen panel with the speaker room, from the skin by MarcosQui"
+msgstr "لوحة بملء الشاشة مع غرفة السماعات، من واجهة MarcosQui"
+
