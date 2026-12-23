@@ -47,7 +47,7 @@ CATEGORIES = [
         ('speedtest',      30019),
         ('cpu_benchmark',  30620),
         ('log_share',      30593),
-        ('menu_reconcile', 30595),
+        # 5.2.73: Repair Menus & Widgets dropped - it runs by itself at every start
     ]),
     # 4.12.112: Customizations grouped by the screen a change shows on
     # (player / home / look / content pages / sources); nothing loose. A
@@ -97,12 +97,13 @@ GROUPS = {
                                    ('af3_plotsize', 32478), ('af3_percent', 32481),
                                    ('af3_hubcodecs', 32654),                     # 4.12.166
                                    ('af3_trailers', 32483)]),
-    # 4.12.121: New Look (landscape icons + nodes + menus), first in Look
-    'grp_look':    (32467, 32468, [('af3_newlook', 32494), ('af3_lucent', 32484), ('font_scale', 32594),
+    # 5.2.73: New Look is the "Light" choice of Widgets Layout (5.2.71) and no longer an
+    # entry of its own; "After an Arctic Fuse 3 update" is gone too - only the black-and-white
+    # node icons were left for it to keep, and they now always come back by themselves
+    'grp_look':    (32467, 32468, [('af3_lucent', 32484), ('font_scale', 32594),
                                    ('icons_toggle', 30020), ('af3_waves', 32486),
                                    ('ab_glass', 32216),
                                    ('skin_icons', 32732),               # 5.2.16
-                                   ('af3_lookkeep', 32664),             # 5.0.5
                                    ('yt_look', 32702)]),                # 5.2.4: YouTube TV look
     'grp_sources': (32471, 32472, [('search_autonext', 32489),          # 4.12.115
                                    ('search_folders', 32293), ('search_usenet', 32314),

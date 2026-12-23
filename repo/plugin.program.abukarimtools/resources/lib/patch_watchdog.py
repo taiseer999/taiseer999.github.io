@@ -388,13 +388,19 @@ def _watch(monitor, targets):
         for a in targets:
             if a not in state:
                 state[a] = cur.get(a)
+        af3_moved = state.get('skin.arctic.fuse.3') != cur.get('skin.arctic.fuse.3')
     else:
         state = _signatures(targets)
+        af3_moved = False
     _save_state(state)
     last_verify = time.time()
     # 5.0.4: AF3 may have updated while Kodi was closed
     newlook_pending = _newlook_after_af3_update()
-    _release_af3_build('boot sweep')
+    if not af3_moved:
+        _release_af3_build('boot sweep')
+    # 5.2.73: else the first poll patches the new AF3 and lets its build run then
+    # (kodi.log 2026-12-23 13:12: released here, the build started, then the
+    # 430 patches for 55.60.2 landed in it and a second full build followed)
 
     from resources.lib import svc_state
     while not monitor.abortRequested():

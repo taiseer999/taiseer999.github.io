@@ -1,3 +1,21 @@
+v5.2.73  (2026-12-23)
+- Fewer menu builds (kodi.log 2026-12-23 13:12-13:17, AF3 55.60.2 with AB
+  Tools 5.2.72): about 6 minutes of "skin variables" went on three full
+  builds where one was needed.
+  * When AB Tools and AF3 update together, the build waits for the patches
+    of the new AF3 (it was let go before them and the 430 patches landed in
+    it, so a second build followed).
+  * A held rebuild no longer starts right after the skin reload it handed
+    over (that reload's Home started the skin's own build too: two builds
+    of 130 s side by side). It waits 30 s, and is dropped when the skin's
+    own build started after it was asked for.
+- Icon link skips macOS "._" copies of the menu files (15 warnings each run).
+- Menu: entries that did the same as another one are gone.
+  * New Look - it is the "Light" choice of Widgets Layout.
+  * Repair Menus & Widgets - it runs by itself at every start.
+  * After an Arctic Fuse 3 update - the black-and-white node icons, all it
+    still kept, now always come back by themselves.
+
 v5.2.72  (2026-12-23)
 - Arctic Fuse 3 3.8.8 (fork 55.60.2): the Glass Player patch that shows AF3's
   expanded info on the OSD matches the new Window.IsActive(videoosd) check.

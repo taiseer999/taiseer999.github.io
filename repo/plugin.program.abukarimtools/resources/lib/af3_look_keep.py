@@ -85,6 +85,7 @@ def _save(**kw):
 # ---------------------------------------------------------------------------
 
 def get_mode():
+    return 'auto'                           # 5.2.73: no setting any more - always put back
     m = _load().get('mode')
     if m in dict(MODES):
         return m

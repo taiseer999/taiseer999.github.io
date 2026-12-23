@@ -2,6 +2,17 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.2.73",
+      "en": [
+        "After an Arctic Fuse 3 update the menus are built once instead of up to three times.",
+        "The menu is shorter: New Look (now the \"Light\" choice of Widgets Layout), Repair Menus & Widgets (runs at every start) and After an Arctic Fuse 3 update (now automatic) are gone."
+      ],
+      "ar": [
+        "بعد تحديث Arctic Fuse 3 تُبنى القوائم مرة واحدة بدل ثلاث مرات أحيانًا.",
+        "صارت القائمة أقصر: أُزيل «المظهر الجديد» (صار خيار «خفيف» في تخطيط الودجتس)، و«إصلاح القوائم والودجتس» (يعمل تلقائيًا عند كل تشغيل)، و«بعد تحديث Arctic Fuse 3» (صار تلقائيًا)."
+      ]
+    },
+    {
       "v": "5.2.72",
       "en": [
         "Works with Arctic Fuse 3 3.8.8: the Glass Player still shows the expanded info on the player screen."

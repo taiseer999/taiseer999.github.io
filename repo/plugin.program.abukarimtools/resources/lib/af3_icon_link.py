@@ -74,7 +74,7 @@ def link_nodes(seed_names=()):
         skin_sc = os.path.join(_ADDONS, AF3_ID, 'shortcuts')
         names = set(seed_names)
         if os.path.isdir(NODES):
-            names.update(f for f in os.listdir(NODES) if f.endswith('.json'))
+            names.update(f for f in os.listdir(NODES) if f.endswith('.json') and not f.startswith('.'))   # 5.2.73: no macOS ._ files
         n = 0
         for name in sorted(names):
             dest = os.path.join(NODES, name)
@@ -114,6 +114,6 @@ def seed_names():
     try:
         from resources.lib.af3_newlook import _addon_path
         d = os.path.join(_addon_path(), 'resources', 'af3_newlook', 'skinvariables', AF3_ID)
-        return [f for f in os.listdir(d) if f.endswith('.json')]
+        return [f for f in os.listdir(d) if f.endswith('.json') and not f.startswith('.')]
     except Exception:
         return []

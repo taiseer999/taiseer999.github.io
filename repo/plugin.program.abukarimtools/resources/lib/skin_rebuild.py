@@ -241,6 +241,7 @@ def reload_owed():
                 os.remove(RELOAD_OWED)           # nothing was written: nothing to show
             return False
         os.remove(RELOAD_OWED)
+        _HANDED[0] = time.time()                 # 5.2.73
         from resources.lib import patcher
         patcher._mark_skin_reload()              # newer than the build's files
         _log('build finished - skin reload handed to the guarded reload')
@@ -277,11 +278,34 @@ def pending():
     return os.path.exists(PENDING)
 
 
+# 5.2.73: kodi.log 2026-12-23 13:14:49 - the held rebuild started 2 s after the
+# reload it had just handed over; that reload's Home started the skin's own
+# build too, so two full builds (129 + 130 s) ran side by side. A held rebuild
+# now waits RELOAD_SETTLE after such a reload, and is dropped when the skin's
+# own build started after it was asked for - that build reads the same files.
+RELOAD_SETTLE = 30
+_HANDED = [0.0]
+
+
 def run_pending():
     """Watchdog poll: start a held rebuild once skinvariables is quiet.
     True if one was started. Never raises."""
     try:
-        if not os.path.exists(PENDING) or busy():
+        if not os.path.exists(PENDING):
+            return False
+        try:
+            from resources.lib import patcher
+            if os.path.exists(patcher._SKIN_RELOAD_MARKER):
+                return False                     # a reload is still to come
+        except Exception:
+            pass
+        if time.time() - _HANDED[0] < RELOAD_SETTLE:
+            return False
+        reason = busy()
+        if reason:
+            if _MARK_SEEN[0] and _MARK_SEEN[0] > os.path.getmtime(PENDING):
+                os.remove(PENDING)
+                _log('held rebuild dropped - the skin\'s own build started after it was asked for')
             return False
         with open(PENDING, 'r', encoding='utf-8') as f:
             skin_id = f.read().strip()
