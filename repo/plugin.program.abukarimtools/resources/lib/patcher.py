@@ -5998,6 +5998,10 @@ PATCHES += [
         'new': ('[Window.IsVisible(videoosd) + [Skin.HasSetting(OSD.DisplayInfoOnControls) | '
                 '[Skin.HasSetting(abk.lucentplayer) + !Pvr.IsPlayingTV]]]</visible>  <!-- ABK_LP_1153 -->'),
         'already_patched_check': '<!-- ABK_LP_1153 -->',
+        # 5.2.72: AF3 3.8.8 checks Window.IsActive(videoosd) here
+        'fallback_pattern': r'\[Window\.(IsVisible|IsActive)\(videoosd\) \+ Skin\.HasSetting\(OSD\.DisplayInfoOnControls\)\]</visible>',
+        'fallback_repl': (lambda m: '[Window.%s(videoosd) + [Skin.HasSetting(OSD.DisplayInfoOnControls) | '
+                          '[Skin.HasSetting(abk.lucentplayer) + !Pvr.IsPlayingTV]]]</visible>  <!-- ABK_LP_1153 -->' % m.group(1)),
         'description': 'AF3 Lucent Player - OSD shows the AF3 expanded info',
     },
 ]

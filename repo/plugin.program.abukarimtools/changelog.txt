@@ -1,3 +1,7 @@
+v5.2.72  (2026-12-23)
+- Arctic Fuse 3 3.8.8 (fork 55.60.2): the Glass Player patch that shows AF3's
+  expanded info on the OSD matches the new Window.IsActive(videoosd) check.
+
 v5.2.71  (2026-12-23)
 - Widgets Layout: "Light" is now AB Tools' New Look - the menus, widgets
   and settings of New Look are put in (your layout backed up first, nothing

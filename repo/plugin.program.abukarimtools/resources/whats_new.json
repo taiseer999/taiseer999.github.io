@@ -1,1723 +1,1732 @@
 {
- "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
- "entries": [
-  {
-   "v": "5.2.71",
-   "en": [
-    "Widgets Layout: \"Light\" now puts in the New Look (menus, widgets and settings). Back keeps your layout as it is."
-   ],
-   "ar": [
-    "ترتيب الودجات: صار خيار «خفيف» يطبّق المظهر الجديد (القوائم والودجات والإعدادات)، والرجوع يُبقي ترتيبك كما هو."
-   ]
-  },
-  {
-   "v": "5.2.70",
-   "en": [
-    "YouTube: the TV interface no longer stays in memory after you leave it - memory use no longer grows each time you open and close YouTube."
-   ],
-   "ar": [
-    "يوتيوب: لم تعد واجهة التلفاز تبقى في الذاكرة بعد الخروج منها، فلا يزداد استهلاك الذاكرة كلّما فتحت يوتيوب وأغلقته."
-   ]
-  },
-  {
-   "v": "5.2.69",
-   "from": "5.2.68",
-   "en": [
-    "Faster setup: add-ons that no installed repository offers for this system are skipped at once instead of waiting up to 90 seconds each.",
-    "Prebuilt builds: add-ons and the skin the build already contains are not downloaded again - the setup only adds their missing dependencies, enables them and links them to their repository for updates."
-   ],
-   "ar": [
-    "إعداد أسرع: الإضافات التي لا يوفّرها أيّ مستودع مثبّت لهذا النظام تُتخطّى فوراً بدل انتظار يصل إلى 90 ثانية لكلّ منها.",
-    "البيلد المسبق: الإضافات والواجهة الموجودة في البيلد لا تُنزَّل مرّة أخرى، بل يضيف الإعداد ما ينقصها من توابع ويفعّلها ويربطها بمستودعها للتحديث."
-   ]
-  },
-  {
-   "v": "5.2.67",
-   "en": [
-    "YouTube subtitles: when YouTube refuses its machine-translated Arabic subtitles (HTTP 429), the video's own subtitles are shown instead of nothing; CC switches subtitles reliably and shows the result.",
-    "YouTube player bar: Stop is now in the gear's menu, so Right, Right, OK no longer stops the video by mistake."
-   ],
-   "ar": [
-    "ترجمة يوتيوب: حين يرفض يوتيوب ترجمته العربية الآلية (HTTP 429) تظهر الترجمة الأصلية للفيديو بدل لا شيء، وصار زرّ الترجمة (CC) يشغّل الترجمة ويوقفها بثبات ويعرض النتيجة.",
-    "شريط مشغّل يوتيوب: صار الإيقاف في قائمة الإعدادات (الترس)، فلم يعد الضغط يميناً مرّتين ثم موافق يوقف الفيديو خطأً."
-   ],
-   "from": "5.2.66"
-  },
-  {
-   "v": "5.2.65",
-   "en": [
-    "New Look is no longer applied automatically; it is applied only when you choose it."
-   ],
-   "ar": [
-    "لم يعد «المظهر الجديد» يُطبَّق تلقائيًا؛ لا يُطبَّق إلا حين تختاره بنفسك."
-   ]
-  },
-  {
-   "v": "5.2.64",
-   "en": [
-    "New Look's menus and widgets are put in once on Arctic Fuse 3 55.60.0; after that a skin update keeps your order."
-   ],
-   "ar": [
-    "تُطبَّق قوائم «المظهر الجديد» وودجاته مرة واحدة على Arctic Fuse 3 55.60.0، وبعدها يحافظ تحديث المظهر على ترتيبك."
-   ]
-  },
-  {
-   "v": "5.2.63",
-   "en": [
-    "New Look is permanent: it is built into Arctic Fuse 3, and its icons are read from the icon add-on, so a skin update no longer removes anything."
-   ],
-   "ar": [
-    "صار «المظهر الجديد» دائمًا: أصبح جزءًا من Arctic Fuse 3، وتُقرأ أيقوناته من إضافة الأيقونات مباشرة، فلم يعد تحديث المظهر يحذف منه شيئًا."
-   ]
-  },
-  {
-   "v": "5.2.62",
-   "en": [
-    "An Arctic Fuse 3 update now builds the menus once instead of twice, so \"Skin variables\" finishes in about half the time.",
-    "When AB Tools and Arctic Fuse 3 update together, the new skin is patched at once."
-   ],
-   "ar": [
-    "صار تحديث Arctic Fuse 3 يبني القوائم مرة واحدة بدل مرتين، فينتهي «متغيرات المظهر» في نحو نصف الوقت.",
-    "عند تحديث AB Tools وArctic Fuse 3 معًا تُطبَّق التعديلات على المظهر الجديد فورًا."
-   ]
-  },
-  {
-   "v": "5.2.61",
-   "en": [
-    "After an Arctic Fuse 3 update the shortcuts and menus keep the order they had before the update; New Look only puts the section icons back."
-   ],
-   "ar": [
-    "بعد تحديث Arctic Fuse 3 تبقى الاختصارات والقوائم بالترتيب الذي كانت عليه قبل التحديث؛ ولا يعيد المظهر الجديد إلا أيقونات الأقسام."
-   ]
-  },
-  {
-   "v": "5.2.60",
-   "en": [
-    "AB Tools no longer starts a menu build while Arctic Fuse 3 is building its menus."
-   ],
-   "ar": [
-    "لم تعد أدوات AB تبدأ بناء القوائم أثناء بناء Arctic Fuse 3 لقوائمه."
-   ]
-  },
-  {
-   "v": "5.2.59",
-   "en": [
-    "Fixes a freeze when a YouTube video ends and the YouTube TV window comes back."
-   ],
-   "ar": [
-    "إصلاح تجمّد الجهاز عند انتهاء فيديو يوتيوب وعودة واجهة يوتيوب للتلفاز."
-   ]
-  },
-  {
-   "v": "5.2.58",
-   "en": [
-    "Two new playback badge styles in Flags Style: Tinted, where the colour tells the quality (gold is the best, then blue, green, orange, red), and Badges-Nuvio by Vincent Grimond, downloaded from his page when you choose it. Badges its set does not have are drawn metallic to match.",
-    "Search All and the source windows show a badge for Arabic audio and one for Arabic subtitles when the source mentions them.",
-    "YouTube videos that stopped playing until Kodi was restarted: the cause was found in Kodi and AB Tools now prevents it."
-   ],
-   "ar": [
-    "نمطان جديدان لشارات التشغيل في «نمط شارات التشغيل»: «ملوّن بحسب الجودة» حيث يدلّ اللون على الجودة (الذهبي هو الأعلى ثم الأزرق فالأخضر فالبرتقالي فالأحمر)، وBadges-Nuvio من Vincent Grimond الذي يُنزَّل من صفحته عند اختياره. والشارات غير الموجودة في مجموعته مرسومة بمظهر معدني يناسبها.",
-    "تعرض «كل المصادر» ونوافذ المصادر شارة للصوت العربي وأخرى للترجمة العربية حين يذكرهما المصدر.",
-    "فيديوهات يوتيوب التي كانت تتوقف عن العمل حتى إعادة تشغيل Kodi: عُرف السبب داخل Kodi، وصار AB Tools يمنعه."
-   ]
-  },
-  {
-   "v": "5.2.54",
-   "en": [
-    "YouTube in Arabic: with Kodi in Arabic, the YouTube add-on's menus, context menus, dialogs and settings are shown in Arabic. The TV window's side menu entry is now \"Custom settings\", and from it you can put your own picture on the account entry."
-   ],
-   "ar": [
-    "يوتيوب بالعربية: حين تكون واجهة Kodi بالعربية تظهر قوائم إضافة يوتيوب وقوائم السياق والرسائل وإعداداتها بالعربية. وصار عنصر القائمة الجانبية في نافذة التلفاز «الإعداد الخاص»، ومنه يمكنك وضع صورتك على عنصر الحساب."
-   ]
-  },
-  {
-   "v": "5.2.53",
-   "en": [
-    "YouTube TV window: TizenTube layout - YouTube's app's header with the search box, its side menu and order, rows with the title, channel and views - age under each tile and the preview inside the focused tile, a channel page with banner, Subscribe and tabs, YouTube's search keyboard (Arabic / English) with live suggestions, and TizenTube's settings in the window. Switch: YouTube TV look > TizenTube layout.",
-    "Arabic reads right to left, as TizenTube in Arabic: the side menu on the right and every row starting on the right. Search's keyboard has a key that makes Kodi's own keyboard the default."
-   ],
-   "ar": [
-    "نافذة يوتيوب التلفزيونية بتخطيط TizenTube: ترويسة تطبيق يوتيوب مع مربّع البحث، والقائمة الجانبية بترتيبه، وصفوف يظهر تحت كل بطاقة فيها العنوان ثم القناة ثم المشاهدات والتاريخ مع المعاينة داخل البطاقة المحدَّدة، وصفحة قناة بالغلاف وزرّ الاشتراك والتبويبات، ولوحة مفاتيح البحث (عربية وإنجليزية) مع اقتراحات فورية، وإعدادات TizenTube داخل النافذة. المفتاح: مظهر واجهة التلفاز > تخطيط TizenTube.",
-    "العربية من اليمين إلى اليسار كما في TizenTube بالعربية: القائمة الجانبية على اليمين وكل صف يبدأ من اليمين. وفي لوحة مفاتيح البحث مفتاح يجعل لوحة مفاتيح Kodi هي الافتراضية."
-   ]
-  },
-  {
-   "v": "5.2.47",
-   "en": [
-    "New Look: the Korean and Arabic hubs carry the updated widgets, without the lists that no longer load."
-   ],
-   "ar": [
-    "المظهر الجديد: يحمل القسمان الكوري والعربي الودجات المحدّثة، من غير القوائم التي لم تعد تعمل."
-   ]
-  },
-  {
-   "v": "5.2.46",
-   "en": [
-    "After an Arctic Fuse 3 update the box settles much faster: New Look no longer starts extra menu builds and skin reloads when nothing in the menus changed."
-   ],
-   "ar": [
-    "بعد تحديث Arctic Fuse 3 يستقرّ الجهاز أسرع بكثير: لم يعد المظهر الجديد يبدأ بناءً إضافيًا للقوائم وإعادة تحميل للواجهة حين لا يتغيّر شيء فيها."
-   ]
-  },
-  {
-   "v": "5.2.45",
-   "en": [
-    "Ready for Arctic Fuse 3 3.8.6: the Glass Look Spotlight buttons keep their white icons."
-   ],
-   "ar": [
-    "جاهز لإصدار Arctic Fuse 3 ‏3.8.6: تحتفظ أزرار Spotlight في المظهر الزجاجي بأيقوناتها البيضاء."
-   ]
-  },
-  {
-   "v": "5.2.44",
-   "en": [
-    "YouTube's TizenTube player bar now has the look and the buttons of YouTube's TV app: avatar, Description and Subscribe; stop, previous, a big play / pause and next; like, dislike, comments, Ask (key moments), save and Super Thanks; CC and settings - with a white seek bar cut at the chapters. Darker see-through buttons; mirrored for Arabic."
-   ],
-   "ar": [
-    "أصبح شريط مشغّل TizenTube في يوتيوب بمظهر تطبيق يوتيوب للتلفاز وأزراره: صورة القناة والوصف والاشتراك، ثم الإيقاف والسابق وزر تشغيل وإيقاف مؤقّت كبير والتالي، والإعجاب وعدم الإعجاب والتعليقات واسأل (اللحظات الرئيسية) والحفظ والشكر المميّز، ثم الترجمة والإعدادات، مع شريط تقدّم أبيض مقسَّم على الفصول. بأزرار رمادية شفّافة داكنة، ومعكوس الاتجاه للعربية."
-   ],
-   "from": "5.2.41"
-  },
-  {
-   "v": "5.2.40",
-   "en": [
-    "New: Network Boost (Setup & Install). A speed test to the debrid routes in Europe, TCP tuning, DNS choice, Wi-Fi power saving off and a larger streaming cache - for fewer pauses while streaming."
-   ],
-   "ar": [
-    "جديد: تسريع الشبكة (الإعداد والتثبيت). اختبار سرعة إلى مسارات الديبريد في أوروبا، وضبط TCP، واختيار خادم DNS، وإيقاف توفير طاقة Wi-Fi، وذاكرة بث مؤقتة أكبر، لتوقّفات أقل أثناء البث."
-   ]
-  },
-  {
-   "v": "5.2.39",
-   "en": [
-    "New Look updated: all menus and hub widgets in their current order, the Arabic Section as widgets (not ArabLite), the full Arctic Fuse 3 setup and AB Tools' tab, look and other choices."
-   ],
-   "ar": [
-    "تحديث المظهر الجديد: جميع القوائم وودجات الأقسام بترتيبها الحالي، والقسم العربي بالودجات لا بعرب لايت، مع إعدادات Arctic Fuse 3 كاملة وترتيب التبويبات وشكل المظهر وبقية إعدادات AB Tools."
-   ]
-  },
-  {
-   "v": "5.2.38",
-   "en": [
-    "TizenTube player bar: a Stop button."
-   ],
-   "ar": [
-    "شريط مشغّل TizenTube: زر إيقاف."
-   ]
-  },
-  {
-   "v": "5.2.37",
-   "en": [
-    "TizenTube player: just press OK during a YouTube video and the TizenTube bar opens in place of the skin's player menu. Its Player controls button still opens the skin's menu.",
-    "While a YouTube video plays, OK, Up and Down open the TizenTube bar; other videos keep their keys. Switch: YouTube TV look > TizenTube player."
-   ],
-   "ar": [
-    "مشغّل TizenTube: يكفي الضغط على موافق أثناء فيديو يوتيوب ليفتح شريط TizenTube بدل قائمة المشغّل في السكن. وزرّ «أزرار المشغّل» فيه يفتح قائمة السكن عند الحاجة.",
-    "أثناء تشغيل فيديو يوتيوب تفتح أزرار موافق والأعلى والأسفل شريط TizenTube، وتبقى أزرار الفيديوهات الأخرى كما هي. الخيار في: مظهر واجهة التلفاز > مشغّل TizenTube."
-   ]
-  },
-  {
-   "v": "5.2.36",
-   "en": [
-    "Fen Light, POV and Umbrella read their accounts from AB Wizard's Account Manager: no more \"Unknown add-on\" errors at start-up, and their services no longer wait about two minutes."
-   ],
-   "ar": [
-    "صارت Fen Light وPOV وUmbrella تقرأ حساباتها من مدير الحسابات في AB Wizard، فلم تعد أخطاء «إضافة غير معروفة» تظهر عند البدء، ولم تعد خدماتها تنتظر نحو دقيقتين."
-   ]
-  },
-  {
-   "v": "5.2.35",
-   "en": [
-    "Playback Rescue no longer stops add-ons that are only busy for a moment, such as TMDb Helper."
-   ],
-   "ar": [
-    "لم يعد إنعاش التشغيل يوقف الإضافات المنشغلة لحظةً فقط، مثل TMDb Helper."
-   ]
-  },
-  {
-   "v": "5.2.34",
-   "en": [
-    "YouTube: TizenTube player - long-press OK on a YouTube video for TizenTube's player bar: speed, chapters, subtitles, audio, quality, comments, related videos, rating and the red seek bar with SponsorBlock's segments.",
-    "SponsorBlock the TizenTube way: each category skipped by itself, offered with a Skip button, or left alone, plus Jump to highlight. Settings: YouTube TV look > TizenTube player."
-   ],
-   "ar": [
-    "مشغّل TizenTube ليوتيوب: اضغط مطوّلًا على موافق أثناء تشغيل فيديو من يوتيوب ليظهر شريط مشغّل TizenTube، وفيه السرعة والفصول والترجمة والصوت والجودة والتعليقات والفيديوهات ذات الصلة والتقييم، وشريط التقدّم الأحمر مع مقاطع SponsorBlock.",
-    "SponsorBlock بأسلوب TizenTube: كل فئة إمّا تُتخطّى تلقائيًا، وإمّا يظهر لها زر تخطٍّ، وإمّا تُترك، مع الانتقال إلى أبرز لحظة. الإعدادات في: مظهر واجهة التلفاز ليوتيوب > مشغّل TizenTube."
-   ]
-  },
-  {
-   "v": "5.2.33",
-   "en": [
-    "Playback Rescue: when playback keeps failing, long-press Stop on the remote instead of restarting Kodi. An add-on left stuck after its video ended is also stopped by itself."
-   ],
-   "ar": [
-    "إنعاش التشغيل: إذا تكرّر فشل التشغيل فاضغط مطوّلًا على زر الإيقاف في جهاز التحكّم بدل إعادة تشغيل Kodi. كما تُوقَف تلقائيًا أيّ إضافة تبقى عالقة بعد انتهاء الفيديو."
-   ]
-  },
-  {
-   "v": "5.2.32",
-   "en": [
-    "Lucent Player: the format badges no longer overlap the player info, audio, subtitle and video cards of the new Arctic Fuse 3."
-   ],
-   "ar": [
-    "المشغّل الزجاجي: لم تعد شارات التنسيق تتداخل مع بطاقات معلومات المشغّل والصوت والترجمة والفيديو في Arctic Fuse 3 الجديد."
-   ]
-  },
-  {
-   "v": "5.2.31",
-   "en": [
-    "Glass Look shows the star rating in Arctic Fuse 3's own colours: gold stars with colour ratings, instead of the white star pill."
-   ],
-   "ar": [
-    "صار المظهر الزجاجي يعرض نجوم التقييم بألوان Arctic Fuse 3 الأصلية: نجوم ذهبية عند تفعيل التقييمات الملوّنة، بدل كبسولة النجوم البيضاء."
-   ]
-  },
-  {
-   "v": "5.2.30",
-   "en": [
-    "Ready for Arctic Fuse 3 3.8.4: the Lucent Look focus colour and the shortcut editor icons work again."
-   ],
-   "ar": [
-    "جاهز لإصدار Arctic Fuse 3 ‏3.8.4: عاد لون التركيز في مظهر Lucent وأيقونات محرّر الاختصارات إلى العمل."
-   ]
-  },
-  {
-   "v": "5.2.29",
-   "en": [
-    "Fixed two Kodi crashes: the skin no longer reloads under an open add-on window (Last Played, YouTube TV) after a menu rebuild, and YouTube TV previews no longer crash Kodi when they end."
-   ],
-   "ar": [
-    "إصلاح انهيارين في كودي: لم تعد الواجهة تُعاد تحميلها فوق نافذة إضافة مفتوحة (آخر ما شوهد، يوتيوب TV) بعد إعادة بناء القوائم، ولم تعد معاينات يوتيوب TV تُسقط كودي عند انتهائها."
-   ]
-  },
-  {
-   "v": "5.2.28",
-   "en": [
-    "Ready for the new Arctic Fuse 3 (3.8.1): the Lucent Look glass player buttons, its own progress bar and the OSD panel background work again."
-   ],
-   "ar": [
-    "جاهز لإصدار Arctic Fuse 3 الجديد (3.8.1): عادت أزرار المشغّل الزجاجية في مظهر Lucent وشريط تقدّمه وخلفية لوحات المشغّل إلى العمل."
-   ]
-  },
-  {
-   "v": "5.2.25",
-   "en": [
-    "New playback badges style: Retro Logos - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD ...), with the language, container and other badges drawn in the same look. Choose it in Flags Style.",
-    "The subtitle language badge now shows for subtitles from add-ons such as Najd, and MULTI shows only when the audio tracks really are in different languages."
-   ],
-   "ar": [
-    "نمط جديد لشارات التشغيل: الشعارات العتيقة، وهي شعارات العلامات اللامعة من شارات Kodi الكلاسيكية (Dolby وdts وDivX وBlu-ray وHD DVD ...)، وقد رُسمت شارات اللغة والحاوية وغيرها بالمظهر نفسه. اختره من «نمط شارات التشغيل».",
-    "تظهر الآن شارة لغة الترجمة للترجمات القادمة من الإضافات مثل نجد، ولا تظهر شارة MULTI إلا إذا كانت المسارات الصوتية بلغات مختلفة فعلًا."
-   ],
-   "from": "5.2.24"
-  },
-  {
-   "v": "5.2.23",
-   "en": [
-    "When YouTube stops playing with 'Permanent failure', AB Tools tries the video again at once with fixes that need no Kodi restart."
-   ],
-   "ar": [
-    "عندما يتوقف تشغيل YouTube بخطأ Permanent failure، تعيد أدوات AB تشغيل الفيديو فورًا بعد إصلاحات لا تحتاج إلى إعادة تشغيل Kodi."
-   ]
-  },
-  {
-   "v": "5.2.22",
-   "en": [
-    "YouTube: videos play their Arabic audio track when they have one, otherwise English, otherwise the original language. Switch it off in YouTube: TV look > Arabic audio (else English)."
-   ],
-   "ar": [
-    "YouTube: تُشغَّل المقاطع بمسارها الصوتي العربي إن وُجد، وإلا فبالإنجليزي، وإلا فبلغتها الأصلية. ويمكن إيقاف ذلك من YouTube: مظهر واجهة التلفاز > الصوت العربي (وإلا فالإنجليزي)."
-   ]
-  },
-  {
-   "v": "5.2.21",
-   "en": [
-    "The old Account Manager and Account Viewer add-ons are removed by themselves once AB Wizard has moved your accounts into it - nothing to do."
-   ],
-   "ar": [
-    "تُزال إضافتا مدير الحسابات وعارض الحسابات القديمتان تلقائيًا بعد أن ينقل معالج أبو كريم حساباتك إليه، دون أي إجراء منك."
-   ]
-  },
-  {
-   "v": "5.2.20",
-   "from": "5.2.19",
-   "en": [
-    "YouTube: descriptions are saved reliably again when several videos load at once.",
-    "Accounts now come from the Account Manager built into AB Wizard 4.3.0 - Search All's EasyNews login and the Disc Menu's debrid accounts keep working without the old Account Manager add-on."
-   ],
-   "ar": [
-    "YouTube: يُحفظ وصف المقاطع بثبات من جديد عند تحميل عدة مقاطع في وقت واحد.",
-    "صارت الحسابات تُقرأ من مدير الحسابات المدمج في معالج أبو كريم 4.3.0، فيبقى حساب EasyNews في البحث الشامل وحسابات الديبريد في قائمة القرص عاملين دون إضافة مدير الحسابات القديمة."
-   ]
-  },
-  {
-   "v": "5.2.18",
-   "en": [
-    "YouTube TV look: a clock at the top right - Kodi's format, 24-hour or 12-hour, with or without seconds.",
-    "YouTube TV look: the screen dims after the minutes you choose without a key; the first key brings it back.",
-    "YouTube TV look: DeArrow - clear titles written by viewers in place of clickbait ones, and their thumbnails if you want them."
-   ],
-   "ar": [
-    "مظهر واجهة التلفاز في YouTube: ساعة في أعلى اليمين، بتنسيق Kodi أو بنظام 24 ساعة أو 12 ساعة، مع الثواني أو بدونها.",
-    "مظهر واجهة التلفاز في YouTube: تُعتَّم الشاشة بعد عدد الدقائق الذي تختاره دون ضغط أي زر، وأول ضغطة تعيدها.",
-    "مظهر واجهة التلفاز في YouTube: ‏DeArrow، أي عناوين واضحة يكتبها المشاهدون بدل العناوين المضلِّلة، مع صورها المصغّرة إن أردت."
-   ]
-  },
-  {
-   "v": "5.2.17",
-   "en": [
-    "Glass Theme: each add-on's stream window now looks the same as Search All - streams on the left, the title, plot and stream details on the right, the same fonts and sizes, Filter in the header.",
-    "Glass Theme: Red Light, POV, BetterPOV and Umbrella now search with Fen Light's screen.",
-    "Najd Smart Subtitles no longer shows its subtitle-timing question after a movie or episode.",
-    "Glass Look: the star rating and the Play / More Information buttons keep Arctic Fuse 3's original look.",
-    "New in Look: Skin-Style Icons - AB Tools' icons in Arctic Fuse 3's own style, switchable back to the originals.",
-    "Arctic Fuse 3 hubs: a row with a Stacked row under it now moves up so the stacked row shows in full, and it disappears when you move down to the stacked row."
-   ],
-   "ar": [
-    "السمة الزجاجية: نافذة المصادر في كل إضافة صارت مطابقة لنافذة «كل المصادر»: المصادر يسارًا، والعنوان والقصة وتفاصيل المصدر يمينًا، بالخطوط والمقاسات نفسها، والفلتر في الأعلى.",
-    "السمة الزجاجية: صارت Red Light وPOV وBetterPOV وUmbrella تعرض شاشة البحث عن المصادر بشكل Fen Light.",
-    "لم تعد ترجمة نجد تعرض سؤال توقيت الترجمة بعد انتهاء الفيلم أو الحلقة.",
-    "المظهر الزجاجي: صار تقييم النجوم وزرا «تشغيل» و«مزيد من المعلومات» بشكل Arctic Fuse 3 الأصلي.",
-    "جديد في قسم المظهر: أيقونات بنمط السكن، وهي أيقونات أدوات AB بأسلوب أيقونات Arctic Fuse 3، ويمكن الرجوع منها إلى الأيقونات الأصلية.",
-    "واجهات Arctic Fuse 3: الصف الذي تحته صف متراكب (Stacked) يرتفع الآن مع الصف المتراكب ليظهر كاملًا، ويختفي عند الانتقال إلى الصف المتراكب."
-   ],
-   "from": "5.2.12"
-  },
-  {
-   "v": "5.2.11",
-   "en": [
-    "New Look: redone to the current Piers setup - Dex Hub just before Add-ons, Board widgets on Home, posters in the Movies and Korean hubs, IMDb first in the ratings, and the hubs' own settings (what each hub shows, spotlight, widget and ratings options) set with them. Apply the New Look again (Look > New Look) to get it.",
-    "YouTube and Dex Hub tabs: the place you give them in the hubs menu now stays after a restart (they used to go back to the end)."
-   ],
-   "ar": [
-    "المظهر الجديد: أُعيد بناؤه وفق إعداد Piers الحالي: Dex Hub قبل الإضافات مباشرةً، وودجات الصفحة الرئيسية بنمط Board، وملصقات عمودية في قسمَي الأفلام والكوري، وIMDb أولًا في التقييمات. وتُضبط معها إعدادات الأقسام نفسها (ما يعرضه كل قسم، والواجهة البارزة، وخيارات الودجات والتقييمات). طبّق المظهر الجديد مرة أخرى (المظهر > المظهر الجديد) للحصول عليه.",
-    "تبويبا يوتيوب وDex Hub: يبقى الموضع الذي تضعهما فيه في قائمة الأقسام بعد إعادة التشغيل (كانا يعودان إلى آخر القائمة)."
-   ],
-   "from": "5.2.10"
-  },
-  {
-   "v": "5.2.9",
-   "en": [
-    "YouTube TV look: when a video ends, the next suggested video plays after a short countdown (press any key to cancel), as on YouTube. You can turn it off in YouTube: TV look."
-   ],
-   "ar": [
-    "مظهر واجهة التلفاز في YouTube: عند انتهاء الفيديو يُشغَّل الفيديو المقترح التالي بعد عدّ تنازلي قصير (اضغط أي زر للإلغاء)، كما في YouTube. يمكنك إيقافه من «YouTube: مظهر واجهة التلفاز»."
-   ]
-  },
-  {
-   "v": "5.2.8",
-   "en": [
-    "YouTube TV look: a preview you leave playing to the end of its length now goes on full screen from there. You can turn this off in YouTube: TV look."
-   ],
-   "ar": [
-    "مظهر واجهة التلفاز في YouTube: المعاينة التي تتركها حتى نهاية مدّتها تكمل الآن بملء الشاشة من حيث وصلت. يمكنك إيقاف ذلك من «YouTube: مظهر واجهة التلفاز»."
-   ]
-  },
-  {
-   "v": "5.2.7",
-   "en": [
-    "New in Look: YouTube: TV look - TizenTube's look for YouTube's TV interface: page and side menu colours, tiles per row and focused-tile growth, and autoplay previews where the focused video plays in place of its picture. AB Tools keeps it after every YouTube update."
-   ],
-   "ar": [
-    "جديد في «المظهر»: YouTube: مظهر واجهة التلفاز - مظهر TizenTube لواجهة التلفاز في YouTube: ألوان الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف وتكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube."
-   ]
-  },
-  {
-   "v": "5.2.3",
-   "en": [
-    "New in Skins: Moonrise: Widgets from AF3. While Moonrise is your skin, it builds Moonrise's Home rows from your Arctic Fuse 3 widgets (home first, then every hub, up to 18 rows) and adds each hub to Moonrise's main menu."
-   ],
-   "ar": [
-    "جديد في «الواجهات»: Moonrise: الودجات من AF3. حين تكون Moonrise هي الواجهة، يبني صفوف صفحتها الرئيسية من ودجات Arctic Fuse 3 لديك (الرئيسية أولًا، ثم كل قسم، حتى 18 صفًّا)، ويضيف كل قسم إلى قائمتها الرئيسية."
-   ],
-   "from": "5.2.2"
-  },
-  {
-   "v": "5.2.1",
-   "en": [
-    "Search All: darker pills under the title, and a colour per resolution in the summary (4K green, 1080p blue, 720p orange, SD grey)."
-   ],
-   "ar": [
-    "البحث الشامل: خلفية أغمق للكبسولات أسفل العنوان، ولون مختلف لكل دقة في الملخص (4K أخضر، و1080p أزرق، و720p برتقالي، وSD رمادي)."
-   ]
-  },
-  {
-   "v": "5.2.0",
-   "en": [
-    "On Arctic Fuse 3, AB Tools in Settings > Customisation is simpler and in pictures: Start shows every section as a card, and every setting is a card of its own with its icon and On / Off or its value - one click, no more group windows.",
-    "Home screen is now two sections: Home screen and Home tabs.",
-    "The ABUKARIM TOOLS entry in Settings opens right over Settings, and Back takes you back there."
-   ],
-   "ar": [
-    "على Arctic Fuse 3 صارت أدوات AB في الإعدادات ضمن «التخصيص» أبسط وبالصور: تعرض «البداية» كل قسم في بطاقة، وصار لكل إعداد بطاقته الخاصة بأيقونته وحالته (مفعّل أو متوقف) أو قيمته، بنقرة واحدة ومن غير نوافذ مجموعات.",
-    "صارت الصفحة الرئيسية قسمين: «الصفحة الرئيسية» و«تبويبات الصفحة الرئيسية».",
-    "يفتح بند ABUKARIM TOOLS في الإعدادات الصفحةَ فوق الإعدادات مباشرةً، ويعيدك زر الرجوع إليها."
-   ]
-  },
-  {
-   "v": "5.1.3",
-   "en": [
-    "AB Tools now has its own entry in Kodi Settings > Customisation, beside CoreELEC.",
-    "Kodi X-Ray's person page in TMDb Helper opens again (the actor was not found by name in Arabic)."
-   ],
-   "ar": [
-    "صار لـ AB Tools بندٌ خاص في إعدادات Kodi ضمن «التخصيص»، بجانب CoreELEC.",
-    "صارت صفحة الممثل التي يفتحها Kodi X-Ray في TMDb Helper تعمل من جديد، فقد كان البحث عن الممثل باسمه يفشل مع اللغة العربية."
-   ]
-  },
-  {
-   "v": "5.1.2",
-   "en": [
-    "New in Player: Kodi X-Ray. Press one button while a video plays to see who is on screen. AB Tools installs and sets up everything for you: the repository, the add-on, the face engine and its button, then offers a restart.",
-    "Subtitle look, in every player, has Background again: none, shadow, box or square box, with the box colour and opacity.",
-    "The Disc Menu button in the player now shows the Blu-ray icon."
-   ],
-   "ar": [
-    "جديد في المشغّل: Kodi X-Ray. اضغط زرًّا واحدًا أثناء تشغيل الفيديو لترى مَن في المشهد. يثبّت AB Tools كل شيء ويُعِدّه لك: المستودع، والإضافة، ومحرك الوجوه وزرّه، ثم يعرض إعادة التشغيل.",
-    "عاد خيار الخلفية إلى مظهر الترجمة في كل المشغّلات: بلا خلفية، أو ظل، أو صندوق، أو صندوق مربع، مع لون الصندوق وعتامته.",
-    "صار زر قائمة القرص في المشغّل يعرض أيقونة Blu-ray."
-   ]
-  },
-  {
-   "v": "5.1.1",
-   "en": [
-    "After an Arctic Fuse 3 update that kept New Look intact, AB Tools now tells you so with a short notice. You still get the question when the update removed something."
-   ],
-   "ar": [
-    "بعد تحديث Arctic Fuse 3 الذي يُبقي «المظهر الجديد» سليمًا، صار AB Tools يُعلمك بذلك بإشعار قصير، ويبقى السؤال قائمًا إذا أزال التحديث شيئًا."
-   ]
-  },
-  {
-   "v": "5.1.0",
-   "en": [
-    "On Arctic Fuse 3, AB Tools now looks and works like the skin's own settings: sections on the left, cards on the right, and each group opens as a dialog. You can switch views from View."
-   ],
-   "ar": [
-    "على Arctic Fuse 3 صارت أدوات AB تبدو وتعمل كإعدادات المظهر نفسها: الأقسام على اليسار، والبطاقات على اليمين، وكل مجموعة تُفتح في نافذة حوار. ويمكنك تغيير طريقة العرض من «العرض»."
-   ]
-  },
-  {
-   "v": "5.0.9",
-   "en": [
-    "YouTube: when you close the YouTube tab, its videos are removed from Kodi's video playlist. Played again from there they failed, and they kept the play controls showing in the menu."
-   ],
-   "ar": [
-    "يوتيوب: عند إغلاق تبويب يوتيوب تُزال مقاطعه من قائمة تشغيل الفيديو في Kodi. فقد كانت تفشل إذا شُغّلت منها مرة أخرى، وكانت تُبقي أزرار التشغيل ظاهرة في القائمة."
-   ]
-  },
-  {
-   "v": "5.0.8",
-   "en": [
-    "Moonrise Player: cast and crew are now fetched in the background a few seconds after playback starts, so the OSD's cast and crew rows appear at once. Updated from Moonrise 2.50.0."
-   ],
-   "ar": [
-    "مشغّل Moonrise: صار الممثلون وفريق العمل يُجلبون في الخلفية بعد ثوانٍ من بدء التشغيل، فتظهر صفوفهم في OSD فورًا. حُدِّث من Moonrise 2.50.0."
-   ]
-  },
-  {
-   "v": "5.0.7",
-   "en": [
-    "Fixed: after an Arctic Fuse 3 update or reinstall the skin could keep reloading on slower boxes. AB Tools now runs one menu rebuild at a time and puts your look back only once the skin has finished."
-   ],
-   "ar": [
-    "إصلاح: بعد تحديث Arctic Fuse 3 أو إعادة تثبيته قد تظل السمة تُعيد التحميل باستمرار على الأجهزة الأبطأ. صارت أدوات AB تُجري إعادة بناء واحدة للقوائم في كل مرة، ولا تعيد مظهرك إلا بعد أن تنتهي السمة."
-   ]
-  },
-  {
-   "v": "5.0.6",
-   "en": [
-    "After an Arctic Fuse 3 update: now also works when the same AF3 version is installed again, and only acts when something really was removed."
-   ],
-   "ar": [
-    "بعد تحديث Arctic Fuse 3: يعمل الآن أيضًا عند إعادة تثبيت الإصدار نفسه من AF3، ولا يتدخّل إلا إذا أُزيل شيء فعلًا."
-   ]
-  },
-  {
-   "v": "5.0.5",
-   "en": [
-    "Look: a new tile, \"After an Arctic Fuse 3 update\", decides what happens when an AF3 update removes part of your look: Ask me (default), Apply automatically, or Do nothing. It covers the New Look and the black and white section icons. Font & Size, the Glass look and the loading waves already come back by themselves. It replaces the New Look switch from 5.0.4."
-   ],
-   "ar": [
-    "المظهر العام: خانة جديدة «بعد تحديث Arctic Fuse 3» تحدّد ما يحدث حين يُزيل تحديث AF3 جزءًا من مظهرك: اسألني (الافتراضي)، أو طبّق تلقائيًا، أو لا شيء. تشمل المظهر الجديد وأيقونات الأقسام بالأبيض والأسود. أما الخط والحجم والمظهر الزجاجي والأمواج أثناء التحميل فتعود من تلقاء نفسها. وهي تحلّ محلّ مفتاح المظهر الجديد في الإصدار 5.0.4."
-   ]
-  },
-  {
-   "v": "5.0.4",
-   "en": [
-    "New Look: a new switch, on by default, applies the New Look again by itself after every Arctic Fuse 3 update, so its icons and menus are never lost. Find it in Look > New Look."
-   ],
-   "ar": [
-    "المظهر الجديد: مفتاح جديد، مفعّل افتراضيًا، يعيد تطبيق المظهر الجديد تلقائيًا بعد كل تحديث لـ Arctic Fuse 3، فلا تضيع أيقوناته وقوائمه. تجده في المظهر > المظهر الجديد."
-   ]
-  },
-  {
-   "v": "5.0.3",
-   "en": [
-    "Light Player: pressing an actor's photo in the cast or crew row opens that person's details again, over the paused film."
-   ],
-   "ar": [
-    "المشغّل الخفيف: الضغط على صورة ممثل في صف طاقم التمثيل أو صف طاقم العمل يفتح تفاصيل ذلك الشخص من جديد، فوق الفيلم المتوقف مؤقتًا."
-   ]
-  },
-  {
-   "v": "5.0.2",
-   "en": [
-    "Light Player (Moonrise) updated to Moonrise 2.11: a bedtime mark on the seek bar shows where midnight falls when a video plays late, the info pills are lighter so the player opens faster, and fades and slides are smoother. Your Subtitle Look button, clear-logo title and colours are unchanged."
-   ],
-   "ar": [
-    "حُدِّث المشغّل الخفيف (Moonrise) إلى الإصدار 2.11: تظهر على شريط التقديم علامة وقت النوم تبيّن موضع منتصف الليل عند المشاهدة في وقت متأخر، وصارت شارات المعلومات أخف فيُفتح المشغّل أسرع، وصار التلاشي والانزلاق أنعم. ويبقى زر شكل الترجمة والعنوان بالشعار والألوان كما هي."
-   ]
-  },
-  {
-   "v": "5.0.1",
-   "en": [
-    "Arctic Fuse 3 Statistics work again: pressing a day shows what you watched that day, and the Watched page lists your recent months."
-   ],
-   "ar": [
-    "عادت إحصائيات Arctic Fuse 3 إلى العمل: الضغط على يوم يعرض ما شاهدته فيه، وتعرض صفحة «شوهدت» الأشهر الأخيرة."
-   ]
-  },
-  {
-   "v": "4.12.174",
-   "en": [
-    "AB Tools opens as pictures: the sections are picture tabs at the top and every option is a picture card with a short name and On / Off or its current value - no long text on the cards. The detailed page and the classic list stay under \"View\"."
-   ],
-   "ar": [
-    "تُفتح AB Tools الآن بالصور: الأقسام صور في الأعلى، وكل خيار بطاقة بصورة واسم قصير وحالته (مفعّل / متوقف) أو قيمته الحالية، دون نصوص طويلة على البطاقات. وتبقى الصفحة المفصّلة والقائمة الكلاسيكية متاحتين من «طريقة العرض»."
-   ]
-  },
-  {
-   "v": "4.12.173",
-   "en": [
-    "Search All: the panels now take the Glass Look's own dialog colour (black with Glass AMOLED, and its glass opacity) - 4.12.172 left them blue - and the tabs at the top are narrower again."
-   ],
-   "ar": [
-    "البحث في كل المصادر: صارت الألواح تأخذ لون نوافذ المظهر الزجاجي نفسه (الأسود مع AMOLED، ودرجة شفافية الزجاج)، بعد أن بقيت زرقاء في 4.12.172، وصارت التبويبات في الأعلى أضيق أيضًا."
-   ]
-  },
-  {
-   "v": "4.12.172",
-   "en": [
-    "Search All: narrower tabs at the top (an add-on tab is its icon and count), so more of them fit on one line.",
-    "Search All: the background and the glass panels follow the Arctic Fuse 3 Glass Look - its colour (Glass or AMOLED black) and its glass opacity.",
-    "Glass Theme: BetterPOV now gets the same Glass source windows as POV, and ArabLite (2.5.2 or later) picks its streams in a Glass window like the other add-ons. Both can be switched off in Glass Theme like the rest."
-   ],
-   "ar": [
-    "البحث في كل المصادر: تبويبات أضيق في الأعلى (تبويب الإضافة أيقونتها وعدد روابطها)، فيتسع السطر لعدد أكبر منها.",
-    "البحث في كل المصادر: الخلفية والألواح الزجاجية تتبع المظهر الزجاجي في Arctic Fuse 3، أي لونه (الزجاجي أو الأسود AMOLED) ودرجة شفافية الزجاج.",
-    "نمط الزجاج: صار لـ BetterPOV نوافذ المصادر الزجاجية نفسها التي في POV، وصار ArabLite (الإصدار 2.5.2 فما بعد) يعرض اختيار الرابط في نافذة زجاجية كبقية الإضافات. ويمكن إيقاف كلٍّ منهما في «نمط الزجاج» كالباقي."
-   ]
-  },
-  {
-   "v": "4.12.171",
-   "en": [
-    "Licence notices: every AB Tools file now carries its copyright line, and THIRD-PARTY-NOTICES.txt names the parts that come from others (the script.skinvariables fix files under GPL-3.0, and the two font files that belong to Amazon and Black Foundry). Nothing changes in how AB Tools works."
-   ],
-   "ar": [
-    "إشعارات الترخيص: صار كل ملف من ملفات AB Tools يحمل سطر حقوق النشر، ويذكر ملف THIRD-PARTY-NOTICES.txt الأجزاء المأخوذة من غيرها (ملفات إصلاح script.skinvariables بترخيص GPL-3.0، وملفّي الخطوط اللذين يعودان إلى أمازون وBlack Foundry). لا يتغير شيء في عمل AB Tools."
-   ]
-  },
-  {
-   "v": "4.12.170",
-   "en": [
-    "New Look: updated to the current Piers setup - the hubs in the new order (Arabic Section and Dex Hub beside the first hubs, Add-ons last), the Arabic Section without its old widget rows, and the hubs' own settings (type, layout, names, icons, spotlight) set with the menus. \"Restore the previous look\" also puts those settings back."
-   ],
-   "ar": [
-    "المظهر الجديد: حُدّث إلى إعداد Piers الحالي، أي الأقسام بالترتيب الجديد (القسم العربي وDex Hub بعد الأقسام الأولى، والإضافات في الآخر)، والقسم العربي دون صفوف الودجات القديمة، وإعدادات الأقسام نفسها (النوع والتخطيط والأسماء والأيقونات والواجهة البارزة) تُطبَّق مع القوائم. ويعيد خيار «استعادة المظهر السابق» هذه الإعدادات أيضًا."
-   ]
-  },
-  {
-   "v": "4.12.169",
-   "en": [
-    "Hub Positions: now works when the YouTube or Dex Hub tab is on (it did nothing there), and you pick the last hub of the left side by its name. Arctic Fuse 3 rebuilds its menu and reloads by itself within a minute."
-   ],
-   "ar": [
-    "مواضع الأقسام: يعمل الآن عند تفعيل تبويب يوتيوب أو Dex Hub (لم يكن يغيّر شيئًا معهما)، وتختار آخر قسم في الجهة اليسرى باسمه. يعيد Arctic Fuse 3 بناء قائمته ويُعاد تحميله تلقائيًا خلال دقيقة."
-   ]
-  },
-  {
-   "v": "4.12.168",
-   "en": [
-    "Hub Positions (Customizations > Home screen): choose how many hubs of the Arctic Fuse 3 top menu sit on the left beside Home and how many on the right beside Power - from all on the left to all on the right. They are counted in hub order, so to pick which hubs move, change their order in the Arctic Fuse 3 hub editor. The choice stays after Arctic Fuse 3 updates."
-   ],
-   "ar": [
-    "مواضع الأقسام (التخصيصات > الشاشة الرئيسية): اختر عدد أقسام القائمة العلوية في Arctic Fuse 3 التي تكون على اليسار بجانب الرئيسية، وعدد ما يكون على اليمين بجانب زر التشغيل، من «كلها على اليسار» إلى «كلها على اليمين». يُحسب العدد بترتيب الأقسام، فلاختيار الأقسام التي تنتقل غيّر ترتيبها في محرّر الأقسام في Arctic Fuse 3. ويبقى الاختيار بعد تحديثات Arctic Fuse 3."
-   ]
-  },
-  {
-   "v": "4.12.167",
-   "en": [
-    "Names: the Lucent look and player are now called Glass (Glass Look, Glass Player), and the Moonrise player is now the Light Player.",
-    "Arctic Fuse 3 info line: the age rating is always the US one with its minimum age, e.g. R (17+) or PG-13 (13+), whatever Kodi's language or region.",
-    "Patch toggles: \"POV: MDBList Watched & Watchlist\" (watched and watchlist badges in POV and on Home widgets, MDbList scrobble fix) and \"AF3: Watched / Watchlist Indicators\" (green watched, blue watchlist, red unwatched).",
-    "Arctic Fuse 3 top menu: the Nuvio top bar from the test builds is gone; boxes that had it get the skin's own top menu back, with Search and Power where Arctic Fuse 3 puts them."
-   ],
-   "ar": [
-    "الأسماء: صار اسم مظهر لوسنت ومشغّله «الزجاجي» (المظهر الزجاجي والمشغّل الزجاجي)، وصار مشغّل مونرايز «المشغّل الخفيف».",
-    "سطر المعلومات في Arctic Fuse 3: التصنيف العمري هو الأمريكي دائمًا مع العمر الأدنى، مثل R (17+) أو PG-13 (13+)، مهما كانت لغة Kodi أو منطقته.",
-    "مفاتيح الترقيعات: «POV: المشاهَد وقائمة المشاهدة من MDBList» (شارات المشاهَد وقائمة المشاهدة في POV وفي ودجات الرئيسية، مع إصلاح تسجيل المشاهدة في MDbList) و«AF3: مؤشرات المشاهَد وقائمة المشاهدة» (الأخضر للمشاهَد، والأزرق لقائمة المشاهدة، والأحمر لغير المشاهَد).",
-    "القائمة العلوية في Arctic Fuse 3: أُزيل شريط نوفيو العلوي الذي ظهر في النسخ التجريبية، وتعود الأجهزة التي كان عليها إلى القائمة العلوية الأصلية للسكن، مع البحث وزر التشغيل في موضعيهما المعتادين."
-   ]
-  },
-  {
-   "v": "4.12.166",
-   "en": [
-    "Home and the hubs no longer show the row of codec badges at the foot of the page; the player keeps them. Customizations > Home: \"Codec badges on Home\" brings them back.",
-    "Player page: Flags Style and Panel Background are listed for the Arctic Fuse 3 and Glass players only."
-   ],
-   "ar": [
-    "لم تعد الصفحة الرئيسية والأقسام تعرض صف شارات الترميز أسفل الصفحة، وتبقى في المشغّل. ويعيدها خيار «شارات الترميز في الصفحات الرئيسية» في التخصيصات › الصفحة الرئيسية.",
-    "صفحة المشغّل: يظهر «نمط شارات التشغيل» و«خلفية لوحات المشغّل» لمشغّلَي Arctic Fuse 3 والزجاجي فقط."
-   ]
-  },
-  {
-   "v": "4.12.165",
-   "en": [
-    "Player page: pick the player style first; under it you see only that player's own options, then the options every player shares, each saying which players it works in."
-   ],
-   "ar": [
-    "صفحة المشغّل: اختر نمط المشغّل أولًا، فتظهر تحته خيارات هذا المشغّل وحده، ثم الخيارات المشتركة بين كل المشغّلات، ولكل خيار سطر يبيّن المشغّلات التي يعمل فيها."
-   ]
-  },
-  {
-   "v": "4.12.164",
-   "en": [
-    "Search All: a film started from another list keeps its real title (no more YouTube video names)."
-   ],
-   "ar": [
-    "البحث في كل المصادر: يحتفظ الفيلم بعنوانه الصحيح حين يُشغَّل من قائمة أخرى، فلا تظهر بعد الآن عناوين فيديوهات يوتيوب."
-   ]
-  },
-  {
-   "v": "4.12.163",
-   "en": [
-    "Search All: ArabLite joins the list (ArabLite 2.5.1 or newer)."
-   ],
-   "ar": [
-    "البحث في كل المصادر: انضمّت ArabLite إلى القائمة (يتطلب ArabLite 2.5.1 أو أحدث)."
-   ]
-  },
-  {
-   "v": "4.12.162",
-   "en": [
-    "Player Style: a picture of each player to choose from; Light Player settings open from its card."
-   ],
-   "ar": [
-    "نمط المشغّل: صورة لكل مشغّل للاختيار منها، وتُفتح إعدادات المشغّل الخفيف من بطاقته."
-   ]
-  },
-  {
-   "v": "4.12.161",
-   "en": [
-    "Light Player: the Subtitle Look button replaces Sleep, and a new directing and crew row from Moonrise 2.01.0."
-   ],
-   "ar": [
-    "المشغّل الخفيف: زر مظهر الترجمة بدل زر الإيقاف، وصف جديد للإخراج وطاقم العمل من مونرايز 2.01.0."
-   ]
-  },
-  {
-   "v": "4.12.160",
-   "en": [
-    "Light Player: updated to the latest Moonrise skin - plain cast names and readable focused buttons."
-   ],
-   "ar": [
-    "المشغّل الخفيف: حُدّث إلى أحدث مونرايز؛ أسماء الممثلين بلا تنسيق زائد، ونص الأزرار المحدّدة أوضح."
-   ]
-  },
-  {
-   "v": "4.12.159",
-   "en": [
-    "Light Player: two new looks under Light Player colours - AMOLED (true black) and Glass."
-   ],
-   "ar": [
-    "المشغّل الخفيف: مظهران جديدان ضمن ألوان المشغّل الخفيف: AMOLED (أسود خالص) وزجاجي."
-   ]
-  },
-  {
-   "v": "4.12.158",
-   "en": [
-    "Player Style: \"Title as clear logo\" shows the film's logo in place of its title in the Light Player."
-   ],
-   "ar": [
-    "نمط المشغّل: خيار «العنوان بشعار الفيلم» يعرض شعار الفيلم بدل عنوانه في المشغّل الخفيف."
-   ]
-  },
-  {
-   "v": "4.12.157",
-   "en": [
-    "Light Player: the resolution badge reads Full HD / HD, as in the latest Moonrise."
-   ],
-   "ar": [
-    "المشغّل الخفيف: شارة الدقة تعرض Full HD وHD كما في أحدث إصدار من مونرايز."
-   ]
-  },
-  {
-   "v": "4.12.152",
-   "en": [
-    "Arabic Section tab: it can now open ArabLite. Standing on the tab opens the ArabLite interface after the same wait as the YouTube tab, and Back returns you to the previous tab. The section's lists are kept and come back when you choose them again (Customizations > Home screen > Arabic Section Tab)."
-   ],
-   "ar": [
-    "تبويب القسم العربي: أصبح بإمكانه فتح ArabLite. الوقوف على التبويب يفتح واجهة ArabLite بعد مدة الانتظار نفسها لتبويب يوتيوب، وزر الرجوع يعيدك إلى التبويب السابق. تُحفظ قوائم القسم وتعود عند اختيارها مجددًا (التخصيصات > الشاشة الرئيسية > تبويب القسم العربي)."
-   ]
-  },
-  {
-   "v": "4.12.151",
-   "en": [
-    "Font & Size (Look): choose any font of the skin and make it the default font, and make every font bigger or smaller in 5% steps (from -20% to +20%). Both are applied together with one Kodi restart."
-   ],
-   "ar": [
-    "الخط والحجم (المظهر): اختر أيّ خط من خطوط الواجهة واجعله الخط الافتراضي، وكبّر جميع الخطوط أو صغّرها بخطوات من 5% (من -20% إلى +20%). يُطبَّق الاثنان معًا بإعادة تشغيل واحدة لـ Kodi."
-   ]
-  },
-  {
-   "v": "4.12.150",
-   "en": [
-    "Installation Wizard: it no longer stops at 'Some questions first' with nothing on the screen. It now waits for the new skin to finish building its menus before asking."
-   ],
-   "ar": [
-    "معالج التثبيت: لم يعد يتوقف عند «بعض الأسئلة أولًا» دون أن يظهر شيء على الشاشة، بل ينتظر الآن حتى ينتهي السكن الجديد من بناء قوائمه قبل أن يطرح الأسئلة."
-   ]
-  },
-  {
-   "v": "4.12.149",
-   "en": [
-    "Trailers: when a YouTube trailer fails to play, the IMDb trailer now plays instead.",
-    "IMDb trailers: when IMDb refuses the request, a second IMDb server is tried.",
-    "Seek Preview no longer runs on trailers, which loaded YouTube for nothing."
-   ],
-   "ar": [
-    "المقاطع الدعائية: عندما يتعذّر تشغيل المقطع الدعائي من يوتيوب، يُشغَّل الآن المقطع الدعائي من IMDb بدلًا منه.",
-    "مقاطع IMDb الدعائية: عندما يرفض IMDb الطلب، يُجرَّب خادم آخر من خوادم IMDb.",
-    "لم تعد معاينة التقديم تعمل على المقاطع الدعائية، إذ كانت تُثقل يوتيوب دون فائدة."
-   ]
-  },
-  {
-   "v": "4.12.148",
-   "en": [
-    "Restoring a backup no longer leaves Kodi set to a skin that is not installed - the box used to start in Estuary."
-   ],
-   "ar": [
-    "لم تعد استعادة النسخة الاحتياطية تترك Kodi مضبوطًا على سكن غير مثبّت، إذ كان الجهاز يبدأ بسكن Estuary."
-   ]
-  },
-  {
-   "v": "4.12.147",
-   "en": [
-    "YouTube: the TV interface now uses your skin's own font - the one you chose in the skin settings."
-   ],
-   "ar": [
-    "يوتيوب: أصبحت واجهة التلفاز تستخدم خط السكن نفسه، أي الخط الذي اخترته في إعدادات السكن."
-   ]
-  },
-  {
-   "v": "4.12.146",
-   "en": [
-    "Kodi 21: add-on settings saved by Kodi 22, which froze the home screen and made add-ons act as if never set up, are now repaired by themselves when Kodi starts, then Kodi restarts once. Maintenance > Fix Add-on Settings Version is still there for a manual run."
-   ],
-   "ar": [
-    "Kodi 21: تُصلَح الآن تلقائيًا عند تشغيل Kodi إعداداتُ الإضافات المحفوظة من Kodi 22، التي كانت تسبّب تجمّد الشاشة الرئيسية وعمل الإضافات كأنها لم تُضبط، ثم يُعاد تشغيل Kodi مرة واحدة. ويبقى خيار «إصلاح إصدار إعدادات الإضافات» في قسم الصيانة للتشغيل اليدوي."
-   ],
-   "from": "4.12.145"
-  },
-  {
-   "v": "4.12.144",
-   "en": [
-    "YouTube and Dex Hub tabs: with \"Opening: after 4 seconds\" the tab now waits 4 seconds before it opens (was 2)."
-   ],
-   "ar": [
-    "تبويبا يوتيوب وDex Hub: مع خيار «الفتح: بعد 4 ثوانٍ» ينتظر التبويب الآن 4 ثوانٍ قبل أن يُفتح (كانت ثانيتين)."
-   ]
-  },
-  {
-   "v": "4.12.143",
-   "en": [
-    "BetterPOV is no longer installed by itself at start-up. Install it when you want from the Add-on Portal.",
-    "Add-on Portal: مرقاب, ArabLite and Najd Prayer added."
-   ],
-   "ar": [
-    "لم يعد BetterPOV يُثبَّت تلقائيًا عند تشغيل Kodi، ويمكنك تثبيته متى شئت من بوابة الإضافات.",
-    "بوابة الإضافات: أُضيفت مرقاب وArabLite ومواقيت نجد للصلاة."
-   ]
-  },
-  {
-   "v": "4.12.142",
-   "en": [
-    "Light Player: updated to the latest Moonrise skin - lighter, full Dolby names, release date beside the title."
-   ],
-   "ar": [
-    "المشغّل الخفيف: حُدّث إلى أحدث إصدار من واجهة Moonrise؛ أخفّ، وأسماء Dolby كاملة، وتاريخ الإصدار بجانب العنوان."
-   ]
-  },
-  {
-   "v": "4.12.141",
-   "en": [
-    "Light Player: full width again, every rating keeps its number, shorter Sleep button label."
-   ],
-   "ar": [
-    "المشغّل الخفيف: عاد بعرضه الكامل، ويظهر رقم كل تقييم، واختُصر نص زر الإيقاف."
-   ]
-  },
-  {
-   "v": "4.12.140",
-   "en": [
-    "Player Style: Arctic Fuse 3, Glass and Light are listed directly on the page, with the Light Player colours and coloured ratings under them."
-   ],
-   "ar": [
-    "نمط المشغّل: تظهر الخيارات Arctic Fuse 3 والزجاجي والخفيف مباشرة في الصفحة، وتحتها ألوان المشغّل الخفيف والتقييمات الملوّنة."
-   ]
-  },
-  {
-   "v": "4.12.139",
-   "en": [
-    "Light Player: the current track is marked again in the audio and subtitle lists."
-   ],
-   "ar": [
-    "المشغّل الخفيف: عاد تمييز المسار الحالي في قائمتي الصوت والترجمة."
-   ]
-  },
-  {
-   "v": "4.12.138",
-   "en": [
-    "Light Player: the player screen is centred again; its colours can follow the film poster or day / night, and the ratings can be in colour (Customizations > Player > Player Style)."
-   ],
-   "ar": [
-    "المشغّل الخفيف: عادت شاشة المشغّل إلى المنتصف، ويمكن أن تتبع ألوانها ملصق الفيلم أو النهار والليل، ويمكن عرض التقييمات بالألوان (التخصيصات > المشغّل > نمط المشغّل)."
-   ]
-  },
-  {
-   "v": "4.12.137",
-   "en": [
-    "Light Player: the Arctic Fuse 3 info no longer shows over it, Stats opens TinyPPI, the codec logos row is hidden and the player screen is narrower."
-   ],
-   "ar": [
-    "المشغّل الخفيف: لم تعد معلومات Arctic Fuse 3 تظهر فوقه، وزر الإحصاءات يفتح TinyPPI، وأُخفي صف شعارات الترميز، وصارت شاشة المشغّل أضيق."
-   ]
-  },
-  {
-   "v": "4.12.136",
-   "en": [
-    "Customizations > Player: Player Style - choose the Arctic Fuse 3 player, the Glass Player or the new Light Player (OSD and pause screen from the Moonrise skin)."
-   ],
-   "ar": [
-    "التخصيصات > المشغّل: نمط المشغّل - اختر مشغّل Arctic Fuse 3 أو المشغّل الزجاجي أو المشغّل الخفيف الجديد (واجهة التحكم وشاشة الإيقاف المؤقت من واجهة Moonrise)."
-   ]
-  },
-  {
-   "v": "4.12.135",
-   "en": [
-    "Customizations > Home screen: Arabic Section Tab - show or hide the Arctic Fuse 3 hub with the Arabic lists (Shahid VIP, Arabic movies and series), now named \"Arabic Section\"."
-   ],
-   "ar": [
-    "التخصيصات > الصفحة الرئيسية: تبويب القسم العربي - إظهار قسم القوائم العربية في Arctic Fuse 3 (شاهد VIP والأفلام والمسلسلات العربية) أو إخفاؤه، وصار اسمه «القسم العربي»."
-   ]
-  },
-  {
-   "v": "4.12.134",
-   "en": [
-    "Seek Preview is shown as off on Android and no longer starts there - Android does not let Kodi run ffmpeg."
-   ],
-   "ar": [
-    "تظهر معاينة التقديم متوقفة على أندرويد ولم تعد تعمل فيه، لأن أندرويد لا يسمح لـ Kodi بتشغيل ffmpeg."
-   ]
-  },
-  {
-   "v": "4.12.133",
-   "en": [
-    "Arctic Fuse 3 New Look updated: new home menus and widgets, and a Shahid section."
-   ],
-   "ar": [
-    "تحديث المظهر الجديد لـ Arctic Fuse 3: قوائم وودجات رئيسية جديدة، وقسم لشاهد."
-   ],
-   "from": "4.12.131"
-  },
-  {
-   "v": "4.12.130",
-   "from": "4.12.122",
-   "en": [
-    "When BetterPOV is missing, AB Tools asks whether to install it once the screen is quiet: from its own repository, with your POV settings imported and the TMDb Helper players updated, then Kodi restarts once.",
-    "BetterPOV no longer opens by itself when Kodi starts, and its loading screen is gone.",
-    "Search All: BetterPOV joins the list.",
-    "Glass Player: the format flags no longer cover the chapters or cast panel.",
-    "Najd Smart Subtitles now installs on Android boxes (Shield, Fire TV)."
-   ],
-   "ar": [
-    "عندما يكون BetterPOV غير مثبّت، يسألك AB Tools بعد أن تهدأ الشاشة إن كنت تريد تثبيته: من مستودعه الخاص، مع استيراد إعدادات POV وتحديث مشغّلات TMDb Helper، ثم يُعاد تشغيل Kodi مرة واحدة.",
-    "لم يعد BetterPOV يفتح تلقائيًا عند تشغيل Kodi، وأُزيلت شاشة التحميل الخاصة به.",
-    "البحث الشامل: أُضيف BetterPOV إلى القائمة.",
-    "المشغّل الزجاجي: لم تعد شارات الصيغة تغطي لوحة الفصول أو طاقم العمل.",
-    "أصبحت ترجمة نجد الذكية تُثبَّت على أجهزة أندرويد (Shield وFire TV)."
-   ]
-  },
-  {
-   "v": "4.12.121",
-   "en": [
-    "Arctic Fuse 3 New Look (Customizations > Look): landscape section icons, new TMDb Helper nodes and home menus in one step. Your previous look is kept and can be restored."
-   ],
-   "ar": [
-    "المظهر الجديد لـ Arctic Fuse 3 (التخصيصات > المظهر العام): أيقونات أقسام أفقية وعُقد TMDb Helper وقوائم رئيسية جديدة بخطوة واحدة. يُحفظ مظهرك السابق ويمكن استعادته."
-   ]
-  },
-  {
-   "v": "4.12.120",
-   "en": [
-    "No more Kodi crash when the skin reloads while the AB Tools page is open (turning an add-on tab on or off, for example).",
-    "No more Kodi crash when closing the SkinVariables search window (Arctic Fuse 3 search)."
-   ],
-   "ar": [
-    "لم يعد Kodi يتوقف عند إعادة تحميل الواجهة وصفحة AB Tools مفتوحة (مثل تشغيل تبويب إضافة أو إيقافه).",
-    "لم يعد Kodi يتوقف عند إغلاق نافذة بحث SkinVariables (بحث Arctic Fuse 3)."
-   ]
-  },
-  {
-   "v": "4.12.119",
-   "en": [
-    "TMDbHelper: Next episodes are sorted by the show you watched most recently.",
-    "Glass badges are now in colour, by kind, and still see-through.",
-    "Arctic Fuse 3: landscape widgets of folders and custom nodes show their own image instead of the TMDbHelper picture."
-   ],
-   "ar": [
-    "TMDbHelper: ترتيب الحلقات التالية حسب المسلسل الذي شاهدته مؤخراً.",
-    "أصبحت الشارات الزجاجية ملوّنة حسب نوعها مع بقاء شفافيتها.",
-    "Arctic Fuse 3: تعرض الودجات الأفقية للمجلدات والعُقد المخصصة صورتها الخاصة بدل صورة TMDbHelper الاحتياطية."
-   ],
-   "from": "4.12.117"
-  },
-  {
-   "v": "4.12.116",
-   "en": [
-    "Search All: when the stream you pick does not play, the next one is tried by itself - in the filtered list, otherwise in All (up to 5). Switch: Customizations > Sources and subtitles.",
-    "Search All: the stream list is on the left and the title and plot on the right; Filter is now a button at the top of the list."
-   ],
-   "ar": [
-    "البحث الشامل: إذا لم تعمل الوصلة المختارة تُجرَّب الوصلة التالية تلقائياً - في القائمة المفلترة، وإلا في قائمة الكل (حتى 5 وصلات). المفتاح في: التخصيصات > المصادر والترجمة.",
-    "البحث الشامل: قائمة الوصلات على اليسار والعنوان والقصة على اليمين، وأصبحت التصفية زراً أعلى القائمة."
-   ],
-   "from": "4.12.115"
-  },
-  {
-   "v": "4.12.114",
-   "from": "4.12.111",
-   "en": [
-    "Customizations is tidier: four groups by screen - Look, Home screen, Player, Sources and subtitles.",
-    "Home screen holds everything for the AF3 home and its pages: Widgets Layout, My Lists, Streaming Services, the tabs, Plot Text Size, Watched percentage and Auto Trailers.",
-    "Skin Switcher and Glass widgets from AF3 moved to the new Skins section (was Skin Profiles).",
-    "YouTube TV interface: clean, consistent Arabic fonts, titles and plots aligned right; the fixes stay after YouTube updates."
-   ],
-   "ar": [
-    "أصبح قسم التخصيصات أوضح: أربع مجموعات حسب الشاشة - المظهر العام، والصفحة الرئيسية، والمشغّل، والمصادر والترجمة.",
-    "تضم مجموعة الصفحة الرئيسية كل ما يخص الصفحة الرئيسية لـ AF3 وصفحاتها: ترتيب الودجات، وقوائمي، وخدمات البث، والتبويبات، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.",
-    "انتقل مبدّل الواجهات وودجات الواجهة الزجاجية من AF3 إلى قسم الواجهات الجديد (كان ملفات الواجهات).",
-    "واجهة يوتيوب التلفزيونية: خطوط عربية واضحة ومتناسقة، والعناوين والقصة بمحاذاة اليمين، وتبقى الإصلاحات بعد تحديث يوتيوب."
-   ]
-  },
-  {
-   "v": "4.12.110",
-   "en": [
-    "No more crash when another add-on reloads the skin while the AB Tools page is open."
-   ],
-   "ar": [
-    "لم يعد Kodi ينهار عندما تعيد إضافة أخرى تحميل الواجهة وصفحة أدوات أبوكريم مفتوحة."
-   ]
-  },
-  {
-   "v": "4.12.109",
-   "en": [
-    "Glass Player is on by default.",
-    "The panel background now also sits behind the player's audio, subtitle and video settings.",
-    "New: choose how see-through the round player buttons are (Toggles > AF3: OSD Panel Background).",
-    "An extra started from a disc menu opens in the normal player, so pause, stop and the OSD work."
-   ],
-   "ar": [
-    "المشغّل الزجاجي مفعّل افتراضيًا.",
-    "خلفية اللوحات تظهر الآن أيضًا خلف إعدادات الصوت والترجمة والفيديو في المشغّل.",
-    "جديد: اختر درجة شفافية أزرار المشغّل الدائرية (التبديلات > AF3: خلفية لوحات المشغّل).",
-    "المادة الإضافية التي تُشغَّل من قائمة القرص تُفتح في المشغّل العادي، فيعمل الإيقاف المؤقت والإيقاف وشريط التحكم."
-   ]
-  },
-  {
-   "v": "4.12.108",
-   "en": [
-    "A Blu-ray ISO picked from Usenet in Search All now opens as a disc instead of freezing Kodi."
-   ],
-   "ar": [
-    "صورة قرص Blu-ray (ISO) المختارة من Usenet في «البحث الشامل» تُفتح الآن كقرص بدل أن تُجمّد Kodi."
-   ]
-  },
-  {
-   "v": "4.12.107",
-   "en": [
-    "The Disc Menu button shows again in the player after you start the film from a disc menu."
-   ],
-   "ar": [
-    "يظهر زر «قائمة القرص» من جديد في المشغّل بعد تشغيل الفيلم من قائمة القرص."
-   ]
-  },
-  {
-   "v": "4.12.106",
-   "en": [
-    "What's New comes up on screen by itself right after AB Tools updates - when nothing is playing and no window is open - showing what is new since your last version. It shows once; the menu entry still shows the last 10 versions."
-   ],
-   "ar": [
-    "تظهر شاشة \"ما الجديد\" تلقائيًا بعد تحديث أدوات أبوكريم مباشرةً - حين لا يُعرض شيء ولا توجد نافذة مفتوحة - وتعرض ما استجدّ منذ إصدارك السابق. تظهر مرة واحدة، ويبقى عنصر القائمة يعرض آخر 10 إصدارات."
-   ]
-  },
-  {
-   "v": "4.12.105",
-   "en": [
-    "AF3: OSD Panel Background (Mods > AF3 changes): a see-through background, sized to the list, behind the audio, subtitle and video lists of the player and the subtitle look panel, and one behind the playback speed bar - each with its own opacity (10-90 %), one colour for both.",
-    "The flags row under the player (WEB, 4K, Dolby Vision ...) steps aside while the speed bar is open, so the bar no longer draws over it; an option keeps it."
-   ],
-   "ar": [
-    "AF3: خلفية لوحات المشغّل (التعديلات > تغييرات AF3): خلفية شفافة بحجم القائمة خلف قوائم الصوت والترجمة والفيديو في المشغّل ولوحة مظهر الترجمة، وأخرى خلف شريط سرعة التشغيل - لكلٍّ منهما درجة عتامة خاصة (10-90 %) ولون واحد لهما.",
-    "يختفي صف الشارات أسفل المشغّل (WEB و4K وDolby Vision ...) ما دام شريط السرعة مفتوحًا، فلا يتداخل الشريط معه؛ ويمكن إبقاؤه من الخيارات."
-   ]
-  },
-  {
-   "v": "4.12.104",
-   "from": "4.12.81",
-   "en": [
-    "Arctic Fuse 3 takes tabs of its own: AF3: YouTube Tab and AF3: Dex Hub Tab (Mods > Tabs) open the add-on's full interface, Back returns to the previous tab; choose quick opening or after 2 seconds.",
-    "Dex Hub: DexWorld Tab (Mods > Tabs) adds the DexWorld tab inside the Dex Hub interface; Dex Hub focus zoom works on Arctic Fuse 3.",
-    "Patch results scroll and name each add-on.",
-    "Search All: refreshes faster while results arrive; while searching the left column counts the streams per resolution; the focused stream's details have no empty tiles; the disc image filter covers full Blu-ray folders.",
-    "Disc menus from debrid: the Disc Menu button shows on disc streams, Java menus open faster, the disc server runs on its own so Kodi no longer stands still after a stop, a menu that never starts returns to the movie, and a film started from the menu keeps playing in the normal player, with its OSD.",
-    "No restart window after updates or installs - changes apply at your next restart, repository links are set by themselves, and patches run sooner."
-   ],
-   "ar": [
-    "يقبل Arctic Fuse 3 تبويبات خاصة به: تبويب يوتيوب وتبويب Dex Hub (التعديلات > التبويبات) يفتحان الواجهة الكاملة للإضافة، ويعيدك زر الرجوع إلى التبويب السابق؛ مع خيار الفتح السريع أو بعد ثانيتين.",
-    "Dex Hub: يضيف تبويب DexWorld (التعديلات > التبويبات) تبويب DexWorld داخل واجهة Dex Hub؛ ويعمل تكبير التركيز في Dex Hub على Arctic Fuse 3.",
-    "صارت نتائج التصحيحات قابلة للتمرير وتذكر اسم كل إضافة.",
-    "البحث في كل المصادر: يُحدَّث أسرع أثناء وصول النتائج؛ وفي أثناء البحث يعرض العمود الأيسر عدد المصادر لكل دقة؛ ولم تعد في تفاصيل المصدر المحدد خانات فارغة؛ ويشمل مرشح صور الأقراص مجلدات Blu-ray الكاملة.",
-    "قوائم الأقراص من خدمات الديبريد: يظهر زر قائمة القرص على بثّ الأقراص، وتفتح قوائم Java أسرع، ويعمل خادم الأقراص مستقلًا فلا يتوقف Kodi بعد الإيقاف، وتعود القائمة التي لا تبدأ إلى الفيلم، ويستمر الفيلم الذي يبدأ من القائمة في المشغّل العادي مع لوحة التحكم.",
-    "لا نافذة تطلب إعادة التشغيل بعد التحديثات أو التثبيت؛ تُطبَّق التغييرات عند إعادة تشغيلك التالية، وتُربط المستودعات تلقائيًا، وتُنفَّذ التعديلات أسرع."
-   ]
-  },
-  {
-   "v": "4.12.80",
-   "en": [
-    "Subtitle look: the selected row is highlighted like the other player menus, rows are a little tighter, and the colour circles sit lower."
-   ],
-   "ar": [
-    "مظهر الترجمة: يُميَّز السطر المحدد كبقية قوائم المشغّل، وتقاربت الأسطر قليلًا، ونزلت دوائر الألوان قليلًا."
-   ]
-  },
-  {
-   "v": "4.12.79",
-   "en": [
-    "Ready for Arctic Fuse 3 55.12.32: the player info plot scrolls again."
-   ],
-   "ar": [
-    "جاهز لـArctic Fuse 3 ‏55.12.32: عادت قصة معلومات المشغّل تتمرر عموديًا."
-   ]
-  },
-  {
-   "v": "4.12.78",
-   "en": [
-    "The glass look stays on after every Arctic Fuse 3 update: Glass Look, Glass Player, glass and colours come back by themselves.",
-    "Subtitle Look opens after one second on its button, and the info line and player show up to six ratings.",
-    "Usenet: choose Premiumize, Newshosting and other providers from a list, pick which one is used first; Search All shows the news server (with its logo) and the indexer of each Usenet link."
-   ],
-   "ar": [
-    "يبقى المظهر الزجاجي مفعّلًا بعد كل تحديث لـArctic Fuse 3: يعود المظهر الزجاجي والمشغّل الزجاجي والزجاج والألوان تلقائيًا.",
-    "يُفتح مظهر الترجمة بعد ثانية واحدة على زرّه، ويعرض سطر المعلومات والمشغّل حتى ستة تقييمات.",
-    "يوزنت: اختر Premiumize أو Newshosting أو غيرهما من قائمة، وحدّد الخادم الذي يُستخدم أولًا؛ ويعرض البحث الشامل خادم الأخبار (بشعاره) والمفهرس لكل رابط يوزنت."
-   ],
-   "from": "4.12.70"
-  },
-  {
-   "v": "4.12.66",
-   "en": [
-    "Ready for Arctic Fuse 3 55.12.29: your info line style is kept after the update."
-   ],
-   "ar": [
-    "جاهز لـArctic Fuse 3 ‏55.12.29: يبقى نمط سطر المعلومات كما كان بعد التحديث."
-   ]
-  },
-  {
-   "v": "4.12.65",
-   "en": [
-    "Subtitle look opens after you rest two seconds on its button."
-   ],
-   "ar": [
-    "يُفتح مظهر الترجمة بعد الوقوف على زرّه ثانيتين."
-   ]
-  },
-  {
-   "v": "4.12.64",
-   "en": [
-    "Subtitle look: the screen dims behind it, and its text is larger with a shadow."
-   ],
-   "ar": [
-    "مظهر الترجمة: تُعتَّم الشاشة خلفه، وصار نصه أكبر مع ظل."
-   ]
-  },
-  {
-   "v": "4.12.63",
-   "from": "4.12.61",
-   "en": [
-    "The YouTube add-on now installs together with AB Tools, from repository.taiseer.",
-    "Arctic Fuse 3 trailers now come from the YouTube add-on (NewPipe removed), or from IMDb: Toggles > AF3 Auto Trailers > Source.",
-    "When YouTube refuses a trailer, the IMDb trailer of the same title plays instead - automatic trailers and the Trailer button alike."
-   ],
-   "ar": [
-    "صارت إضافة YouTube تُثبَّت مع أدوات AB من مستودع repository.taiseer.",
-    "صارت تريلرات Arctic Fuse 3 تأتي من إضافة YouTube (أُزيلت NewPipe) أو من IMDb: التبديلات > التريلرات التلقائية (AF3) > المصدر.",
-    "عندما يرفض YouTube تشغيل تريلر، يُشغَّل تريلر العنوان نفسه من IMDb بدلًا منه، في التريلرات التلقائية وزر التريلر على حدٍّ سواء."
-   ]
-  },
-  {
-   "v": "4.12.58",
-   "en": [
-    "Subtitle look opens at once when its button is focused."
-   ],
-   "ar": [
-    "يُفتح مظهر الترجمة فورًا عند الوقوف على زرّه."
-   ]
-  },
-  {
-   "v": "4.12.57",
-   "en": [
-    "Subtitle look is shorter: show, delay, auto sync, height, font, size, colour and position."
-   ],
-   "ar": [
-    "صار مظهر الترجمة أقصر: الإظهار والتأخير والمزامنة التلقائية والارتفاع والخط والحجم واللون والموضع."
-   ]
-  },
-  {
-   "v": "4.12.56",
-   "en": [
-    "Fixed: right after an Arctic Fuse 3 update the player menu could open without its icons and buttons until playback ended."
-   ],
-   "ar": [
-    "إصلاح: بعد تحديث Arctic Fuse 3 مباشرة قد تُفتح قائمة المشغّل بلا أيقونات وأزرار حتى ينتهي التشغيل."
-   ]
-  },
-  {
-   "v": "4.12.55",
-   "en": [
-    "Subtitle look in the Arctic Fuse 3 player: opens by itself when you rest on its button, and has no background, like the other player menus."
-   ],
-   "ar": [
-    "مظهر الترجمة في مشغّل Arctic Fuse 3: يفتح تلقائيًا عند الوقوف على زرّه، وبلا خلفية مثل بقية قوائم المشغّل."
-   ]
-  },
-  {
-   "v": "4.12.53",
-   "en": [
-    "Arctic Fuse 3 start-up logo moved down to the skin's original position."
-   ],
-   "ar": [
-    "نُقل شعار بدء التشغيل في Arctic Fuse 3 إلى الأسفل، إلى موضعه الأصلي في الواجهة."
-   ]
-  },
-  {
-   "v": "4.12.52",
-   "en": [
-    "Fixed: after an Arctic Fuse 3 update the skin could keep reloading by itself (widget menu rebuilt again and again)."
-   ],
-   "ar": [
-    "إصلاح: بعد تحديث Arctic Fuse 3 قد تظل الواجهة تعيد تحميل نفسها مرارًا (إعادة بناء قائمة الودجات مرة بعد مرة)."
-   ]
-  },
-  {
-   "v": "4.12.51",
-   "en": [
-    "AF3 Glass Look: the star rating pill change of 4.12.50 is removed - the info pills look as AF3 draws them."
-   ],
-   "ar": [
-    "المظهر الزجاجي في AF3: أُزيل تعديل كبسولة النجوم من 4.12.50، فتظهر كبسولات المعلومات كما يرسمها AF3."
-   ]
-  },
-  {
-   "v": "4.12.49",
-   "from": "4.12.48",
-   "en": [
-    "Dex Hub opens in the skin you use (AF3 or any other): it no longer switches Kodi to the Dex Hub skin or installs it.",
-    "Search All also opens from an IMDb id alone, so AIOStreams 1.4.3 widgets can use AB Search All as their stream picker."
-   ],
-   "ar": [
-    "يفتح Dex Hub داخل السكن الذي تستخدمه (AF3 أو غيره)، ولم يعد يبدّل كودي إلى سكن Dex Hub أو يثبّته.",
-    "تفتح «كل المصادر» الآن برقم IMDb وحده، فتستطيع ودجات AIOStreams 1.4.3 استخدامها لاختيار الروابط."
-   ]
-  },
-  {
-   "v": "4.12.47",
-   "en": [
-    "AF3 50.12.14: the Default OSD keeps its pill-style tags after the skin made pills optional."
-   ],
-   "ar": [
-    "AF3 50.12.14: تحتفظ الواجهة الافتراضية للتشغيل بالوسوم على شكل كبسولات بعد أن جعلها السكن اختيارية."
-   ]
-  },
-  {
-   "v": "4.12.42",
-   "en": [
-    "Glass Player: notifications (like Najd's subtitle status) no longer cover the time row.",
-    "Search All with AIOStreams 1.4.2: the player shows the film's own plot, names and art, not the release details (which showed as boxes)."
-   ],
-   "ar": [
-    "المشغّل الزجاجي: لم تعد الإشعارات (مثل حالة ترجمة نجد) تغطي سطر الوقت.",
-    "كل المصادر مع AIOStreams 1.4.2: يعرض المشغّل قصة الفيلم وأسماءه وصوره، لا تفاصيل الإصدار التي كانت تظهر مربعات."
-   ]
-  },
-  {
-   "v": "4.12.41",
-   "en": [
-    "Glass Player: the progress bar shows chapter marks, and dots for EDL cuts and scene markers (as in AF3's own player)."
-   ],
-   "ar": [
-    "المشغّل الزجاجي: يعرض شريط التقدّم علامات الفصول، ونقاطاً لمقاطع EDL وعلامات المشاهد (كما في مشغّل AF3 الأصلي)."
-   ]
-  },
-  {
-   "v": "4.12.40",
-   "en": [
-    "Najd Smart Subtitles is your choice: in Mods > Najd Smart Subtitles you can remove it (your previous subtitle service comes back) or tell AB Tools not to install it. AB Tools then leaves it out until you choose \"Install / update Najd\" there. Najd's settings and keys are kept."
-   ],
-   "ar": [
-    "ترجمة نجد الذكية باختيارك: من التخصيصات ← ترجمة نجد الذكية يمكنك إزالتها (فتعود خدمة الترجمة السابقة) أو طلب عدم تثبيتها، ولن يثبّتها AB Tools بعد ذلك حتى تختار «تثبيت نجد أو تحديثها» من هناك. تبقى إعدادات نجد ومفاتيحها محفوظة."
-   ]
-  },
-  {
-   "v": "4.12.39",
-   "from": "4.12.37",
-   "en": [
-    "Faster boot: AB Tools runs one patch check at a time, and opening AB Tools no longer starts a second full check while the box is starting.",
-    "Glass Player: the AF3 \"Press down\" hint (playlist / bookmarks / cast) is shown under the buttons.",
-    "Search All: streams that come from AIOStreams itself show the AIOStreams logo.",
-    "[B]What's new in Najd Smart Subtitles 2.9.7.11[/B]",
-    "[B]1) A fallback subtitle when the built-in one fails[/B]\n      - If the built-in subtitle is a picture subtitle (PGS), missing, or the video is not MKV, Najd no longer stops with an error.\n      - It asks: \"Download a matching subtitle and translate it to Arabic with AI?\" - Ignore or Yes.\n      - On Yes it searches SubDL, OpenSubtitles and SubSource for a subtitle that matches the release (Blu-ray, WEB...).\n      - Language order: English, Korean, Japanese, Russian, Spanish, French, Portuguese, German, Turkish, Italian, Chinese.\n      - It is timed to the video itself, even when the video's own subtitle is a picture one.\n      - Then it is translated and plays right away.\n      - On Ignore the message closes quietly and nothing happens.",
-    "[B]2) Fewer downloads, sites at their limit are skipped[/B]\n      - At most 4 downloads per request; it stops at the first matching subtitle.\n      - When a site or add-on is out of downloads, the other sources are used.\n      - The OpenSubtitles window no longer repeats after the first time.\n      - Fixed: OpenSubtitles results without a release name were all left out.",
-    "[B]3) Translation in parts[/B]\n      - The 10 minutes from where you are are translated, then the film starts.\n      - The rest is translated in the background ahead of where you watch.\n      - What is translated is kept; back in the film it carries on where it stopped, with no new download or translation.",
-    "[B]4) Finished subtitles are saved and play by themselves[/B]\n      - After correcting, timing or translating, the result is saved.\n      - Playing the title again uses it right away - no download, no AI work again.\n      - It is also in the subtitle list as \"Saved subtitle for this title\".\n      - If you pick another subtitle or re-time it, the saved one stays out of your way.",
-    "[B]5) Saved file names[/B]\n      - A film by its full title and year.\n      - An episode by the show name with season and episode, e.g. Prisoner 951 S01E02.\n      - Built-in subtitles were saved under one name and overwrote each other - no more.",
-    "[B]6) Key checks[/B]\n      - The OpenSubtitles check is real now: it signs in and shows today's downloads left.\n      - A user name and password without an API key gets a note that signing in needs the key.",
-    "[B]7) Problem report[/B]\n      - Send it by WhatsApp, Telegram or e-mail, or copy it or save it as a file.",
-    "[B]8) Other[/B]\n      - The \"What's new\" window no longer opens at start or after an update; it is in the add-on's settings."
-   ],
-   "ar": [
-    "إقلاع أسرع: يشغّل AB Tools فحص الباتشات مرة واحدة في كل وقت، ولم يعد فتح AB Tools أثناء الإقلاع يبدأ فحصاً كاملاً ثانياً.",
-    "المشغّل الزجاجي: تظهر عبارة AF3 «اضغط للأسفل» (قائمة التشغيل أو العلامات أو طاقم العمل) تحت الأزرار.",
-    "كل المصادر: تظهر شعار AIOStreams على المصادر القادمة من AIOStreams نفسها.",
-    "[B]ما الجديد في إضافة ترجمة نجد 2.9.7.11[/B]",
-    "[B]١) ترجمة بديلة عند فشل الترجمة المدمجة[/B]\n      - إذا كانت الترجمة المدمجة صورية (PGS)، أو غير موجودة، أو الفيديو ليس MKV، لا تتوقف الإضافة برسالة خطأ.\n      - يظهر سؤال: «هل تريد تنزيل ترجمة مطابقة وترجمتها إلى العربية بالذكاء الاصطناعي؟» والخياران: تجاهل أو نعم.\n      - عند «نعم» تبحث في SubDL وOpenSubtitles وSubSource عن ترجمة تطابق نسخة الفيلم (Blu-ray أو WEB…).\n      - ترتيب اللغات: الإنجليزية، الكورية، اليابانية، الروسية، الإسبانية، الفرنسية، البرتغالية، الألمانية، التركية، الإيطالية، الصينية.\n      - يُضبط توقيتها على توقيت الفيديو نفسه، حتى لو كانت ترجمته صورية.\n      - ثم تُترجم وتُشغَّل مباشرة.\n      - عند «تجاهل» تُغلق الرسالة بهدوء ولا يحدث شيء.",
-    "[B]٢) توفير التنزيلات وتجاوز المواقع التي نفد حدّها[/B]\n      - سقف 4 تنزيلات للطلب كله، وتتوقف عند أول ترجمة مطابقة.\n      - إذا نفد حدّ موقع أو إضافة تنتقل الإضافة إلى بقية المصادر.\n      - لا تتكرر نافذة OpenSubtitles بعد المرة الأولى.\n      - إصلاح خطأ كان يستبعد كل نتائج OpenSubtitles التي ليس لها اسم نسخة.",
-    "[B]٣) ترجمة على أجزاء[/B]\n      - تُترجم 10 دقائق من الموضع الذي أنت عنده، ثم يبدأ الفيلم.\n      - الباقي يُترجم في الخلفية أمام موضع مشاهدتك.\n      - ما تُرجم يُحفظ، وإذا رجعت للفيلم يكمل من حيث توقف دون تنزيل أو ترجمة من جديد.",
-    "[B]٤) حفظ الترجمة المنتهية وتشغيلها تلقائياً[/B]\n      - بعد انتهاء التصحيح أو الضبط أو الترجمة تُحفظ النتيجة.\n      - عند إعادة تشغيل العمل تُشغَّل تلقائياً دون تنزيل أو إعادة عمل الذكاء الاصطناعي.\n      - تظهر أيضاً في قائمة الترجمة كسطر «الترجمة المحفوظة لهذا العمل».\n      - إذا اخترت ترجمة أخرى أو أعدت ضبط التوقيت تُترك المحفوظة ولا تتعارض معك.",
-    "[B]٥) أسماء الملفات المحفوظة[/B]\n      - الفيلم باسمه الكامل مع السنة.\n      - المسلسل باسمه مع الموسم والحلقة، مثل: Prisoner 951 S01E02.\n      - كانت الترجمات المدمجة تُحفظ باسم واحد وتكتب فوق بعضها، وهذا انتهى.",
-    "[B]٦) فحص المفاتيح[/B]\n      - فحص OpenSubtitles صار حقيقياً: يسجّل الدخول فعلاً ويعرض المتبقي من التنزيلات اليوم.\n      - إذا أدخلت اسم المستخدم وكلمة المرور بلا مفتاح API يُنبّهك بأن تسجيل الدخول لا يعمل بدون المفتاح.",
-    "[B]٧) تقرير المشكلة[/B]\n      - يمكن إرساله بالواتساب أو تيليجرام أو البريد الإلكتروني، أو نسخه أو تنزيله كملف.",
-    "[B]٨) أخرى[/B]\n      - لم تعد نافذة «ما الجديد» تظهر عند التشغيل أو التحديث، وتجدها في إعدادات الإضافة."
-   ]
-  },
-  {
-   "v": "4.12.36",
-   "en": [
-    "AF3: Watched percentage has a new mode - a thin progress bar on every poster (like Netflix) with the number on the focused item. Shows and seasons show watched episodes (e.g. 3/10) instead of a percentage (needs AF3 50.12.11)."
-   ],
-   "ar": [
-    "AF3: نسبة المشاهدة: وضع جديد - شريط تقدّم رفيع على كل ملصق (كما في Netflix) مع الرقم للعنصر المحدد. وتعرض المسلسلات والمواسم عدد الحلقات المشاهَدة (مثل 3/10) بدل النسبة (يتطلّب AF3 50.12.11)."
-   ]
-  },
-  {
-   "v": "4.12.35",
-   "en": [
-    "AF3: the watched percentage now sits in a capsule joined to the progress circle, and \"AF3: Watched percentage\" offers three choices: focused item only (default), all items, or hidden (needs AF3 50.12.9)."
-   ],
-   "ar": [
-    "AF3: صارت نسبة المشاهدة في كبسولة ملاصقة لدائرة التقدّم، ويقدّم «AF3: نسبة المشاهدة» ثلاثة خيارات: للعنصر المحدد فقط (الافتراضي)، أو لكل العناصر، أو مخفية (يتطلّب AF3 50.12.9)."
-   ]
-  },
-  {
-   "v": "4.12.34",
-   "en": [
-    "TMDbHelper in Arabic: when the translation is installed or restored, a note says to restart Kodi so it shows."
-   ],
-   "ar": [
-    "TMDbHelper بالعربية: عند تثبيت الترجمة أو استعادتها تظهر ملاحظة بضرورة إعادة تشغيل Kodi لتظهر الترجمة."
-   ]
-  },
-  {
-   "v": "4.12.33",
-   "en": [
-    "AF3: \"Plot on the Right\" is removed - the plot stays in its normal place (update AF3 to 50.12.8)."
-   ],
-   "ar": [
-    "AF3: أُزيلت ميزة «القصة على اليمين»، فتبقى القصة في مكانها المعتاد (حدِّث AF3 إلى 50.12.8)."
-   ]
-  },
-  {
-   "v": "4.12.32",
-   "en": [
-    "TMDbHelper in Arabic: a full Arabic translation (every string of TMDbHelper 6.22) is installed into TMDbHelper and restored after its updates."
-   ],
-   "ar": [
-    "TMDbHelper بالعربية: تُثبَّت ترجمة عربية كاملة (كل نصوص TMDbHelper 6.22) داخل TMDbHelper، وتُعاد بعد تحديثاته."
-   ]
-  },
-  {
-   "v": "4.12.31",
-   "en": [
-    "AF3: new switch \"AF3: Watched percentage\" - the watched percentage as a number (e.g. 45%) above the progress circle on posters and thumbnails (needs AF3 50.12.7)."
-   ],
-   "ar": [
-    "AF3: مفتاح جديد «AF3: نسبة المشاهدة» يعرض نسبة المشاهدة رقمًا (مثل 45%) فوق دائرة التقدّم على الملصقات والصور المصغّرة (يتطلّب AF3 50.12.7)."
-   ]
-  },
-  {
-   "v": "4.12.30",
-   "from": "4.12.22",
-   "en": [
-    "Search All shows every add-on with its icon: on the left one add-on per line with its icon, name and stream count (a turning busy ring while it searches); icons on the filter tabs and on each stream card. Usenet and My folders have icons too, also as the service of their streams.",
-    "When the search ends, Search All goes to the All tab with the best stream (the top one) selected.",
-    "The filter tabs work one at a time (an add-on, a quality or a service), every stream shows its badges in every tab, and an add-on with no streams no longer gets a tab.",
-    "The stream details on the left (resolution, video, HDR / Dolby Vision, audio, channels, release, service) show badges and the service logo instead of text - in Search All and in the Fen Light, Red Light, POV and Umbrella source windows.",
-    "Arctic Fuse 3 no longer freezes because of stacked widgets - also with a skin user profile and after the home menus are rebuilt."
-   ],
-   "ar": [
-    "يعرض Search All كل إضافة بأيقونتها: على اليسار كل إضافة في سطر بأيقونتها واسمها وعدد روابطها (وحلقة انتظار دوّارة أثناء بحثها)، والأيقونات على أزرار التصفية وعلى بطاقة كل رابط. ولـ Usenet ومجلداتي أيقونتان أيضًا، وتظهران كذلك خدمةً لروابطهما.",
-    "عند انتهاء البحث ينتقل Search All إلى «الكل» ويحدّد أفضل رابط، وهو الأول في القائمة.",
-    "تعمل أزرار التصفية واحدًا في كل مرة (إضافة أو دقة أو خدمة)، وتظهر شارات كل رابط في كل تبويب، ولم تعد الإضافة التي لا روابط لها تحصل على زر.",
-    "تفاصيل الرابط على اليسار (الدقة، والفيديو، وHDR وDolby Vision، والصوت، والقنوات، والإصدار، والخدمة) تظهر شاراتٍ وشعارَ الخدمة بدل النص، في Search All وفي نوافذ المصادر في Fen Light وRed Light وPOV وUmbrella.",
-    "لم تعد واجهة Arctic Fuse 3 تتجمّد بسبب الصفوف المتتابعة، حتى مع ملف مستخدم للواجهة وبعد إعادة بناء القوائم الرئيسية."
-   ]
-  },
-  {
-   "v": "4.12.21",
-   "en": [
-    "Najd never takes subtitle timing from another cut of the film (Director's Cut vs Theatrical), keeps the video's own subtitle timing after a slow read, and opens easynews links reliably.",
-    "a4kSubtitles no longer logs an error when a stream is too slow to hash."
-   ],
-   "ar": [
-    "لا تأخذ نجد توقيت الترجمة من نسخة أخرى للفيلم (نسخة المخرج مقابل النسخة السينمائية)، وتحتفظ بتوقيت ترجمة الفيديو نفسه بعد قراءة بطيئة، وتفتح روابط easynews بثبات.",
-    "لم تعد a4kSubtitles تسجّل خطأً عندما يكون البث أبطأ من أن يُحسب بصمته."
-   ]
-  },
-  {
-   "v": "4.12.20",
-   "en": [
-    "Glass Player: the button row sits a little lower and the focused button's name is a little larger."
-   ],
-   "ar": [
-    "المشغّل الزجاجي: صفّ الأزرار أخفض قليلًا، واسم الزر المحدد أكبر قليلًا."
-   ]
-  },
-  {
-   "v": "4.12.19",
-   "en": [
-    "AF3 Glass Look: the info pills (the \"i\" box, 4K, HDR...) are see-through glass again with the newer skin - the white \"i\" no longer disappears on a white box."
-   ],
-   "ar": [
-    "المظهر الزجاجي في AF3: عادت أقراص المعلومات (مربع «i» و4K وHDR...) زجاجية شفافة مع الواجهة الأحدث، فلم تعد علامة «i» البيضاء تختفي فوق مربع أبيض."
-   ]
-  },
-  {
-   "v": "4.12.18",
-   "from": "4.12.18",
-   "en": [
-    "Arctic Fuse 3 no longer freezes when you scroll fast through the stacked widgets in the hubs."
-   ],
-   "ar": [
-    "لم تعد واجهة Arctic Fuse 3 تتجمّد عند التمرير السريع بين الصفوف المتتابعة في الأقسام."
-   ]
-  },
-  {
-   "v": "4.12.17",
-   "from": "4.12.16",
-   "en": [
-    "Najd shows its subtitle status with the skin's standard notification instead of its own box on the video; in Arctic Fuse 3 its text is smaller."
-   ],
-   "ar": [
-    "تعرض نجد حالة الترجمة بإشعار الواجهة المعتاد بدلاً من مربعها الخاص فوق الفيديو، وبخط أصغر في Arctic Fuse 3."
-   ]
-  },
-  {
-   "v": "4.12.15",
-   "from": "4.12.14",
-   "en": [
-    "Najd updated with its author's latest fixes: no subtitle of a look-alike series, cleaner names before searching, SubSource when SubDL's daily limit runs out, and «re-time» on the subtitle inside the video part by part.",
-    "The player's sync button makes the same choice as Najd's «re-time»."
-   ],
-   "ar": [
-    "حُدّثت نجد بآخر إصلاحات صاحبها: لا ترجمة لمسلسل يشبه اسمه، وتنظيف الأسماء قبل البحث، والانتقال إلى SubSource عند نفاد حد SubDL، و«أعد الضبط» على الترجمة المدمجة جزءاً جزءاً.",
-    "زر المزامنة في المشغّل يختار الطريقة نفسها التي يختارها «أعد الضبط» في نجد."
-   ]
-  },
-  {
-   "v": "4.12.14",
-   "en": [
-    "AF3 3.5.7 (skin 50.11.98): the Glass Look bold play time and dimmed duration in the player apply again after the skin's colour clean-up."
-   ],
-   "ar": [
-    "AF3 3.5.7 (الواجهة 50.11.98): يعود في المظهر الزجاجي خط وقت التشغيل العريض وتعتيم المدة في المشغّل بعد تنظيف ألوان الواجهة."
-   ]
-  },
-  {
-   "v": "4.12.13",
-   "en": [
-    "Boxes without a clock battery (such as the AM9 Pro) now have the right time from the first seconds after a boot, so add-ons connect at once instead of failing for a minute or two."
-   ],
-   "ar": [
-    "أصبحت الأجهزة التي لا تحوي بطارية ساعة (مثل AM9 Pro) تعرف الوقت الصحيح منذ الثواني الأولى بعد التشغيل، فتتصل الإضافات فورًا بدل أن تتعثر دقيقة أو دقيقتين."
-   ]
-  },
-  {
-   "v": "4.12.12",
-   "en": [
-    "The \"AF3: OSD Flags Style\" picker is redesigned: larger previews, each style's description on its own card, and a check mark on the style in use.",
-    "All FR-Badges styles are rebuilt from the latest set, with new language flags and Glass-Player-size player pills."
-   ],
-   "ar": [
-    "أُعيد تصميم نافذة اختيار \"AF3: نمط شارات OSD\": معاينات أكبر، ووصف كل نمط على بطاقته، وعلامة على النمط المستخدم.",
-    "أُعيد بناء كل أنماط شارات FR-Badges من أحدث مجموعة، مع أعلام لغات جديدة وشارات مشغّل بحجم المشغّل الزجاجي."
-   ]
-  },
-  {
-   "v": "4.12.11",
-   "en": [
-    "Najd is updated to its author's latest release: it can time a subtitle on the film's own speech (Whisper), syncs more carefully, and reads the subtitle inside more links.",
-    "Najd uses the AI key saved in Dex Hub only if you allow it: it asks you once, since it spends that key's tokens.",
-    "All of Najd's text and its picture guide are now in Modern Standard Arabic.",
-    "The player's sync button now times the subtitle on screen with Najd, whatever its source."
-   ],
-   "ar": [
-    "حُدِّثت نجد إلى أحدث إصدار من صاحبها: تستطيع ضبط الترجمة على كلام الفيلم نفسه (Whisper)، وتزامن بحذر أكبر، وتقرأ الترجمة المدمجة في روابط أكثر.",
-    "لا تستعمل نجد مفتاح الذكاء الاصطناعي المحفوظ في Dex Hub إلا بإذنك: تسألك مرة واحدة، لأنه يُستهلك من رصيد ذلك المفتاح.",
-    "أصبحت كل نصوص نجد وصور الشرح فيها بالعربية الفصحى.",
-    "أصبح زر المزامنة في المشغّل يضبط الترجمة المعروضة بنجد، أيًّا كان مصدرها."
-   ],
-   "from": "4.12.9"
-  },
-  {
-   "v": "4.12.8",
-   "en": [
-    "Usenet results in Search All now show the same stream badges as the other results (Blu-ray, Dolby Vision, HDR, HEVC, Atmos, TrueHD, 7.1 ...)."
-   ],
-   "ar": [
-    "أصبحت نتائج Usenet في «كل المصادر» تعرض شارات البث نفسها التي تعرضها النتائج الأخرى (Blu-ray وDolby Vision وHDR وHEVC وAtmos وTrueHD و7.1 وغيرها)."
-   ]
-  },
-  {
-   "v": "4.12.7",
-   "en": [
-    "Najd now times any subtitle that plays in Kodi, whatever add-on or file it comes from: on the subtitle inside the video, or on the sound when there is none. Najd > Settings > Time subtitles from other sources.",
-    "While Najd does this, the AutoSync of DexSubtitles and Dex Hub rests, so a subtitle is not timed twice."
-   ],
-   "ar": [
-    "أصبحت نجد تضبط توقيت أي ترجمة تعمل في كودي، أيًّا كانت الإضافة أو الملف الذي جاءت منه: على الترجمة المدمجة في الفيديو، أو على الصوت إن لم توجد. نجد > الإعدادات > اضبط الترجمات من المصادر الأخرى.",
-    "وما دامت نجد تقوم بذلك يتوقف الضبط التلقائي في DexSubtitles وDex Hub، حتى لا تُضبط الترجمة مرتين."
-   ]
-  },
-  {
-   "v": "4.12.6",
-   "en": [
-    "Najd Smart Subtitles is now your Arabic subtitle service: Arabic subtitles from three sites, fixed, timed to the audio and proofread by AI, or the video's own subtitle translated when none exists. Mods > Najd Smart Subtitles.",
-    "On Dex Hub videos Najd lets Dex Hub's own subtitle go first, and it uses the AI key you already gave Dex Hub.",
-    "When the video already carries an Arabic subtitle, Najd turns it on for you.",
-    "Najd tells you when it needs a subtitle-site key (SubDL, SubSource or OpenSubtitles) to search by itself.",
-    "Dolby Vision FEL / MEL films show a 12-BIT badge, matching the playback info."
-   ],
-   "ar": [
-    "أصبحت ترجمة نجد الذكية خدمة الترجمة العربية لديك: ترجمات عربية من ثلاثة مواقع، مصحّحة ومضبوطة على الصوت ومدقّقة بالذكاء الاصطناعي، أو تُترجَم الترجمة المدمجة في الفيديو إن لم توجد ترجمة. التخصيصات > ترجمة نجد الذكية.",
-    "في فيديوهات Dex Hub تترك نجد الأولوية لترجمة Dex Hub نفسها، وتستخدم مفتاح الذكاء الاصطناعي الذي أدخلته في Dex Hub.",
-    "إذا كان الفيديو يحتوي على ترجمة عربية، تفعّلها نجد تلقائيًّا.",
-    "تنبّهك نجد إذا احتاجت مفتاح موقع ترجمة (SubDL أو SubSource أو OpenSubtitles) لتبحث وحدها.",
-    "تظهر شارة 12-BIT لأفلام Dolby Vision من نوع FEL أو MEL، مطابقةً لمعلومات التشغيل."
-   ],
-   "from": "4.12.1"
-  },
-  {
-   "v": "4.12.0",
-   "en": [
-    "New licence: AB Tools stays free for your own use; sharing it elsewhere, in whole or in part, now needs permission (LICENSE.txt).",
-    "Seek Preview, the CPU Benchmark and the Glass Player Statistics window were rewritten; they work as before."
-   ],
-   "ar": [
-    "ترخيص جديد: يبقى AB Tools مجانيًّا لاستخدامك الشخصي، أما نشره في مكان آخر كليًّا أو جزئيًّا فيحتاج الآن إلى إذن (LICENSE.txt).",
-    "أُعيدت كتابة معاينة التقديم واختبار أداء المعالج ونافذة الإحصاءات في المشغّل الزجاجي، وهي تعمل كما كانت."
-   ]
-  },
-  {
-   "v": "4.11.9",
-   "en": [
-    "The AB Tools service starts with Kodi again, so patches are checked at boot instead of the first time you open Search All or the menu."
-   ],
-   "ar": [
-    "أصبحت خدمة AB Tools تبدأ مع تشغيل Kodi من جديد، فتُفحص الترقيعات عند الإقلاع بدلًا من أول مرة تفتح فيها البحث الشامل أو القائمة."
-   ]
-  },
-  {
-   "v": "4.11.8",
-   "en": [
-    "Search (AF3 search page): a long press or the context-menu key on a result opens a menu again: Information, Play/Open, and TMDbHelper's Play with, Browse lists, Sync options, Refresh details and Add to library.",
-    "Kodi 22 no longer crashes when you back out of TMDbHelper's player list (for example after choosing a movie on the search page).",
-    "AF3: Default OSD also turns the two-line information bar off while it is on, so the upstream one-row info line shows."
-   ],
-   "ar": [
-    "البحث (صفحة البحث في AF3): الضغط المطوّل أو زر القائمة السياقية على أي نتيجة يفتح قائمة من جديد: المعلومات، والتشغيل أو الفتح، وخيارات TMDbHelper: التشغيل باستخدام، وتصفّح القوائم، وخيارات المزامنة، وتحديث التفاصيل، والإضافة إلى المكتبة.",
-    "لم يعد Kodi 22 ينهار عند الرجوع من قائمة مشغّلات TMDbHelper (مثلًا بعد اختيار فيلم من صفحة البحث).",
-    "AF3: يعطّل خيار «الواجهة الافتراضية للمشغّل» أيضًا شريط المعلومات ذا السطرين ما دام مفعّلًا، ليظهر سطر المعلومات الأصلي في صف واحد."
-   ]
-  },
-  {
-   "v": "4.11.6",
-   "from": "4.11.0",
-   "en": [
-    "Search All: Usenet (Mods) streams releases straight from your own news server - no debrid and no download. Add a news server (or your EasyNews account) and a Newznab indexer, and a Usenet source joins Search All.",
-    "AIOStreams Usenet results (NZB streams) now show in Search All and play through the same engine. Seeking works; season packs play the right episode; compressed or password-protected releases are refused with a message.",
-    "Premiumize results show in Search All again when a release is also cached on another debrid service: one row per service, and the PM filter chip is back.",
-    "The debrid service logos in Search All (RD, AD, PM, TB, EN ...) are in colour.",
-    "Search All stays fast with thousands of streams, and the source grid shows the add-ons only (no scraper chips).",
-    "Usenet needs both a news server and a Newznab indexer in Mods > Search All: Usenet; it now also works when Kodi skipped the AB Tools service at boot.",
-    "Fixed: Kodi could hang when a Usenet stream started.",
-    "Usenet streams no longer stop after a few seconds: the Usenet server now runs as its own process."
-   ],
-   "ar": [
-    "يبثّ خيار «البحث الشامل: يوزنت» (التخصيصات) الإصدارات مباشرةً من خادم الأخبار الخاص بك دون خدمة Debrid ودون تنزيل. أضف خادم أخبار (أو حسابك في EasyNews) ومفهرس Newznab، فينضمّ مصدر يوزنت إلى البحث الشامل.",
-    "تظهر الآن نتائج يوزنت من AIOStreams (بثّ NZB) في البحث الشامل وتُشغَّل بالمحرّك نفسه. يعمل التقديم والترجيع، وتُشغَّل الحلقة الصحيحة من حزم المواسم، وتُرفض الإصدارات المضغوطة أو المحمية بكلمة مرور مع رسالة توضّح السبب.",
-    "تظهر نتائج Premiumize في البحث الشامل مجددًا عندما يكون الإصدار مخزّنًا أيضًا في خدمة Debrid أخرى: صفّ لكل خدمة، وعاد زرّ التصفية PM.",
-    "صارت شعارات خدمات Debrid في البحث الشامل (RD وAD وPM وTB وEN وغيرها) ملوّنة.",
-    "يبقى البحث الشامل سريعًا مع آلاف المصادر، وتعرض شبكة المصادر الإضافات فقط دون أزرار أدوات الكشط.",
-    "يتطلّب يوزنت خادم أخبار ومفهرس Newznab معًا في التخصيصات > البحث الشامل: يوزنت، وصار يعمل أيضًا إذا لم يشغّل Kodi خدمة AB Tools عند الإقلاع.",
-    "أُصلح تعليق Kodi الذي قد يحدث عند بدء بثّ من يوزنت.",
-    "لم يعد بثّ يوزنت يتوقف بعد ثوانٍ: صار خادم يوزنت يعمل في عملية مستقلة."
-   ]
-  },
-  {
-   "v": "4.10.9",
-   "from": "4.10.8",
-   "en": [
-    "AF3: Default OSD (Mods > AF3 changes) brings back upstream Arctic Fuse 3's info line: the item details as outlined tags and the star rating on a solid pill, with the Plain text / Pill choice in Skin settings > Information. Needs AF3 50.11.87 or newer.",
-    "POV plays full Blu-ray disc releases (BDMV with .m2ts files) from debrid: the movie's main feature plays, and the Disc Menu button can reopen it as a disc."
-   ],
-   "ar": [
-    "يعيد خيار «AF3: الواجهة الافتراضية للمشغّل» (التخصيصات > تغييرات AF3) سطر المعلومات كما في Arctic Fuse 3 الأصلي: تفاصيل العنصر وسومًا محدّدة الإطار، والتقييم بالنجوم على قرص مصمت، مع خيار «نص عادي / أقراص» في إعدادات الواجهة > المعلومات. يتطلّب AF3 بالإصدار 50.11.87 أو أحدث.",
-    "يشغّل POV إصدارات أقراص Blu-ray الكاملة (BDMV بملفات .m2ts) من خدمات الديبريد: يُشغَّل الفيلم الرئيسي، ويمكن إعادة فتحه كقرص من زر قائمة القرص."
-   ]
-  },
-  {
-   "v": "4.10.7",
-   "from": "4.8.94",
-   "en": [
-    "Search All searches your own folders too: on this device or on the network (SMB, NFS). Add, rename, re-point or remove them in Mods > Search All: my folders.",
-    "Search All shows every source while it searches, like Fen Light+: a chip per add-on, then a chip per scraper or site (Torrentio, Comet, Easynews...) with the streams it found, and the running time beside them.",
-    "Red Light and POV in the glass windows show every provider while they search, like Fen Light+: a chip per scraper with the streams it found, and the time left of the search timeout.",
-    "Toggles is now Mods, with related mods grouped (AF3 changes, Glass, Tabs, Fonts and waves); pickers with pictures are grids and Done sits at the top of switch lists.",
-    "AF3 OSD Flags Style: new styles from FR-Badges, and the Glass Player badge row adds bit depth, DTS core, container and MULTI AUDIO.",
-    "The glass look follows the skin's focus colour by default, in menus and in the player.",
-    "Disc Menu with AllDebrid: clear messages when the account is full or a disc is not cached, and an offer to clear stalled transfers.",
-    "The Glass Player Statistics screen also opens in Arctic Zephyr Rounded, which now has the Glass Player too (Skin settings > Video), and its badges follow AF3: OSD Flags Style there as well."
-   ],
-   "ar": [
-    "أصبح البحث الشامل يبحث في مجلداتك أيضًا، على هذا الجهاز أو على الشبكة (SMB أو NFS). أضفها أو أعد تسميتها أو غيّر مسارها أو أزلها من «التخصيصات» ثم «البحث الشامل: مجلداتي».",
-    "يعرض البحث الشامل كل المصادر أثناء البحث كما في Fen Light+: شريحة لكل إضافة، ثم شريحة لكل مزوّد أو موقع (Torrentio وComet وEasynews...) مع عدد المصادر التي وجدها، والوقت المنقضي بجانبها.",
-    "تعرض Red Light وPOV بالمظهر الزجاجي كل المزوّدين أثناء البحث كما في Fen Light+: شريحة لكل مزوّد مع عدد المصادر التي وجدها، والوقت المنقضي من مهلة البحث.",
-    "أصبح قسم التبديلات باسم «التخصيصات»، وجُمعت التعديلات المتشابهة في مجموعات (تغييرات AF3، الزجاجي، التبويبات، الخطوط والأمواج)، وصارت قوائم الصور شبكات، وزر «تم» في أعلى قوائم التبديل.",
-    "نمط شارات AF3: أنماط جديدة من FR-Badges، وأضيف إلى صف شارات المشغّل الزجاجي عمق الألوان ونواة DTS والحاوية وتعدد الصوت.",
-    "أصبح المظهر الزجاجي يتبع لون تركيز الواجهة افتراضيًا، في القوائم وفي المشغّل.",
-    "قائمة القرص مع AllDebrid: رسائل واضحة عند امتلاء الحساب أو عدم توفر القرص مخزَّنًا، مع عرض لحذف عمليات التنزيل المتوقفة.",
-    "تُفتح شاشة إحصاءات المشغّل الزجاجي في سمة Arctic Zephyr Rounded أيضًا، إذ أصبح المشغّل الزجاجي جزءًا منها (إعدادات السمة ثم الفيديو)، وتتبع شاراته فيها كذلك إعداد «AF3: نمط شارات التشغيل»."
-   ]
-  },
-  {
-   "v": "4.8.94",
-   "from": "4.8.68",
-   "en": [
-    "Whole Blu-ray discs (.iso) from Debrid, TorBox or Usenet play as discs, with their menus, chapters, languages and subtitles, without downloading the disc first (Toggles > AF3: Disc Menu for ISO Streams).",
-    "A disc link that would not play opens again as a disc by itself. Java (BD-J) disc menus open on CoreELEC and LibreELEC; elsewhere those discs start on the main movie.",
-    "A whole Blu-ray disc in a torrent from AllDebrid, TorBox or Premiumize: while its main movie plays, the Disc Menu button in the player opens the disc with its menus.",
-    "An ISO badge marks disc images in Search All and in the stream windows.",
-    "New IMAX and Dolby Vision 2 badges in every badge style, in Search All, the stream windows and the AF3 Glass Player.",
-    "Badges in the player and in Search All are now evenly spaced: every pill badge has the same width.",
-    "The AF3 Glass Player shows the source badge (ISO, REMUX, Blu-ray, WEB...) again - for Search All picks even when the link has no release name.",
-    "New Toggles entry AF3: OSD Flags Style - pick the look of the codec, HDR, audio and source badges (FR-Badges sets, Glass, Black & White, or Off). One choice changes the badges in the AF3 player, the Glass Player, Search All and the stream windows.",
-    "NewPipe for AF3 Auto Trailers installs by itself from repository.twilight0.",
-    "Fixed: Kodi could close right after picking an option in Toggles.",
-    "AB Tools is now free software under the GNU GPL 3.0 (LICENSE.txt), with the licence of every part by others in THIRD-PARTY-NOTICES.txt.",
-    "The badge row in the AF3 Glass Player is smaller and takes 20% less width.",
-    "Stream windows open straight on the full list: the \"Choose what to show\" screen no longer appears by itself (RIGHT still filters)."
-   ],
-   "ar": [
-    "تُشغَّل أقراص Blu-ray الكاملة (ملفات ISO) من Debrid أو TorBox أو Usenet كأقراص حقيقية بقوائمها وفصولها ولغاتها وترجماتها، دون تنزيل القرص أولًا (المفاتيح > AF3: قائمة القرص لملفات ISO المبثوثة).",
-    "رابط القرص الذي يتعذّر تشغيله يُعاد فتحه كقرص تلقائيًا. تُفتح قوائم الأقراص المكتوبة بلغة Java (BD-J) على CoreELEC وLibreELEC، وفي غيرهما تبدأ هذه الأقراص بالفيلم الرئيسي.",
-    "قرص Blu-ray كامل في تورنت من AllDebrid أو TorBox أو Premiumize: أثناء عرض فيلمه الرئيسي يفتح زر «قائمة القرص» في المشغّل القرصَ بقوائمه.",
-    "شارة ISO تميّز صور الأقراص في «بحث الكل» وفي نوافذ المصادر.",
-    "شارتا IMAX وDolby Vision 2 جديدتان في كل أنماط الشارات، في «بحث الكل» ونوافذ المصادر والمشغّل الزجاجي في AF3.",
-    "صارت المسافات بين الشارات متساوية في المشغّل وفي «بحث الكل»، فكل شارة بطاقية بالعرض نفسه.",
-    "يعرض المشغّل الزجاجي في AF3 شارة المصدر (ISO وREMUX وBlu-ray وWEB...) مجددًا، حتى لمصادر «بحث الكل» التي لا يحمل رابطها اسم الإصدار.",
-    "مفتاح جديد: AF3: نمط شارات الشاشة، لاختيار شكل شارات الترميز وHDR والصوت والمصدر (مجموعات FR-Badges، أو الزجاجي، أو الأبيض والأسود، أو إيقافها). اختيار واحد يغيّر الشارات في مشغّل AF3 والمشغّل الزجاجي وبحث الكل ونوافذ المصادر.",
-    "يُثبَّت NewPipe لإعلانات AF3 التلقائية من مستودع repository.twilight0 تلقائيًا.",
-    "إصلاح: كان Kodi قد يُغلَق مباشرةً بعد اختيار أحد الخيارات في المفاتيح.",
-    "أصبحت AB Tools برنامجًا حرًّا برخصة GNU GPL 3.0 ‏(LICENSE.txt)، مع ترخيص كل جزء من أعمال الآخرين في THIRD-PARTY-NOTICES.txt.",
-    "صار صف الشارات في المشغّل الزجاجي في AF3 أصغر حجمًا، ويشغل عرضًا أقل بنسبة 20%.",
-    "تُفتح نوافذ المصادر على القائمة كاملة مباشرة: لم تعد شاشة «اختر ما تريد عرضه» تظهر من تلقاء نفسها، ويبقى زر اليمين للتصفية."
-   ]
-  },
-  {
-   "v": "4.8.67",
-   "from": "4.8.56",
-   "en": [
-    "NewPipe: search, Trending, Live and Trailers show results again when pagination is off.",
-    "AF3 player: the name of the focused button shows under the buttons (Play, Pause, Next chapter, Audio, Subtitles...), as in the Glass Player.",
-    "Glass Look: white menu icons (Fen Light, Red Light, AB Tools nodes, AB Last Played) turn dark on the focused tile; add-on tiles keep their colours.",
-    "Glass Look: no background behind the Home system stats.",
-    "New switch in Toggles: AB Tools Glass Look (test) - white glass icons with no background and a see-through window, for AB Tools and AB Wizard.",
-    "Black and white service logos (RD, AD, PM, TB, OC, EN, ED) in Search All and in the Fen Light, Red Light, POV and Umbrella stream windows.",
-    "Fen Light, Red Light, POV and Umbrella: the Selected Stream details use the smaller text of Search All.",
-    "What's New: after an update, the first time AB Tools is opened it shows what changed in the last 10 versions."
-   ],
-   "ar": [
-    "NewPipe: يعود البحث والرائج والبث المباشر والإعلانات إلى عرض النتائج عند إيقاف تقسيم الصفحات.",
-    "مشغّل AF3: يظهر اسم الزر المحدد تحت الأزرار (تشغيل، إيقاف مؤقت، الفصل التالي، الصوت، الترجمة...) كما في المشغّل الزجاجي.",
-    "المظهر الزجاجي: أيقونات القوائم البيضاء (Fen Light وRed Light وعُقد أدوات AB وAB Last Played) تصبح داكنة على البطاقة المحددة، وتحتفظ بطاقات الإضافات بألوانها.",
-    "المظهر الزجاجي: لا خلفية خلف إحصاءات النظام في الرئيسية.",
-    "مفتاح جديد في المفاتيح: المظهر الزجاجي لأدوات AB (تجريبي) - أيقونات زجاجية بيضاء بلا خلفية ونافذة شفافة، لأدوات AB ومعالج AB.",
-    "شعارات خدمات بالأبيض والأسود (RD وAD وPM وTB وOC وEN وED) في البحث الشامل وفي نوافذ المصادر لـ Fen Light وRed Light وPOV وUmbrella.",
-    "Fen Light وRed Light وPOV وUmbrella: تفاصيل المصدر المحدد بالنص الأصغر نفسه في البحث الشامل.",
-    "ما الجديد: بعد كل تحديث، تعرض أدوات AB عند فتحها أول مرة ما تغيّر في آخر عشرة إصدارات."
-   ]
-  },
-  {
-   "v": "4.8.55",
-   "from": "4.8.55",
-   "en": [
-    "Glass Look: TinyPPI's panels (codec box, speaker layout, Player Process Info) are glass."
-   ],
-   "ar": [
-    "المظهر الزجاجي: لوحات TinyPPI (صندوق الترميز ومخطط السماعات ومعلومات المشغّل) أصبحت زجاجية."
-   ]
-  },
-  {
-   "v": "4.8.54",
-   "from": "4.8.54",
-   "en": [
-    "Glass Look: the info pills (4K, Dolby Vision, 5.1...) and the Spotlight Play / More Information buttons are see-through glass with white text and icons."
-   ],
-   "ar": [
-    "المظهر الزجاجي: شارات المعلومات (4K وDolby Vision و5.1...) وزرّا التشغيل والمزيد من المعلومات في Spotlight أصبحت زجاجية شفافة بنص وأيقونات بيضاء."
-   ]
-  },
-  {
-   "v": "4.8.53",
-   "from": "4.8.52",
-   "en": [
-    "Glass Look: dialogs and the Options panel are see-through glass. Toggles > AF3: Glass Look > Glass transparency: 30%, 50%, 70% (default) or 90% solid."
-   ],
-   "ar": [
-    "المظهر الزجاجي: النوافذ الحوارية ولوحة الخيارات زجاجية شفافة. المفاتيح > AF3: المظهر الزجاجي > شفافية الزجاج: 30٪ أو 50٪ أو 70٪ (الافتراضي) أو 90٪ معتم."
-   ]
-  },
-  {
-   "v": "4.8.51",
-   "from": "4.8.51",
-   "en": [
-    "Fen Light, Red Light, POV and Umbrella: the stream window shows the Selected Stream details under the plot - resolution, size, bitrate, video, HDR, audio, channels, release, service and languages.",
-    "Glass Look: the menu is Off / Glass / Glass AMOLED with the focus-colour switch; the extra colour schemes are gone."
-   ],
-   "ar": [
-    "Fen Light وRed Light وPOV وUmbrella: نافذة المصادر تعرض تفاصيل المصدر المحدد تحت القصة - الدقة والحجم ومعدل البت والفيديو وHDR والصوت والقنوات والإصدار والخدمة واللغات.",
-    "المظهر الزجاجي: القائمة إيقاف / زجاجي / زجاجي AMOLED مع مفتاح لون التحديد، وأُزيلت أنظمة الألوان الإضافية."
-   ]
-  }
- ]
+  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
+  "entries": [
+    {
+      "v": "5.2.72",
+      "en": [
+        "Works with Arctic Fuse 3 3.8.8: the Glass Player still shows the expanded info on the player screen."
+      ],
+      "ar": [
+        "يعمل مع Arctic Fuse 3 3.8.8: يبقى المشغّل الزجاجي يعرض المعلومات الموسّعة على شاشة المشغّل."
+      ]
+    },
+    {
+      "v": "5.2.71",
+      "en": [
+        "Widgets Layout: \"Light\" now puts in the New Look (menus, widgets and settings). Back keeps your layout as it is."
+      ],
+      "ar": [
+        "ترتيب الودجات: صار خيار «خفيف» يطبّق المظهر الجديد (القوائم والودجات والإعدادات)، والرجوع يُبقي ترتيبك كما هو."
+      ]
+    },
+    {
+      "v": "5.2.70",
+      "en": [
+        "YouTube: the TV interface no longer stays in memory after you leave it - memory use no longer grows each time you open and close YouTube."
+      ],
+      "ar": [
+        "يوتيوب: لم تعد واجهة التلفاز تبقى في الذاكرة بعد الخروج منها، فلا يزداد استهلاك الذاكرة كلّما فتحت يوتيوب وأغلقته."
+      ]
+    },
+    {
+      "v": "5.2.69",
+      "from": "5.2.68",
+      "en": [
+        "Faster setup: add-ons that no installed repository offers for this system are skipped at once instead of waiting up to 90 seconds each.",
+        "Prebuilt builds: add-ons and the skin the build already contains are not downloaded again - the setup only adds their missing dependencies, enables them and links them to their repository for updates."
+      ],
+      "ar": [
+        "إعداد أسرع: الإضافات التي لا يوفّرها أيّ مستودع مثبّت لهذا النظام تُتخطّى فوراً بدل انتظار يصل إلى 90 ثانية لكلّ منها.",
+        "البيلد المسبق: الإضافات والواجهة الموجودة في البيلد لا تُنزَّل مرّة أخرى، بل يضيف الإعداد ما ينقصها من توابع ويفعّلها ويربطها بمستودعها للتحديث."
+      ]
+    },
+    {
+      "v": "5.2.67",
+      "en": [
+        "YouTube subtitles: when YouTube refuses its machine-translated Arabic subtitles (HTTP 429), the video's own subtitles are shown instead of nothing; CC switches subtitles reliably and shows the result.",
+        "YouTube player bar: Stop is now in the gear's menu, so Right, Right, OK no longer stops the video by mistake."
+      ],
+      "ar": [
+        "ترجمة يوتيوب: حين يرفض يوتيوب ترجمته العربية الآلية (HTTP 429) تظهر الترجمة الأصلية للفيديو بدل لا شيء، وصار زرّ الترجمة (CC) يشغّل الترجمة ويوقفها بثبات ويعرض النتيجة.",
+        "شريط مشغّل يوتيوب: صار الإيقاف في قائمة الإعدادات (الترس)، فلم يعد الضغط يميناً مرّتين ثم موافق يوقف الفيديو خطأً."
+      ],
+      "from": "5.2.66"
+    },
+    {
+      "v": "5.2.65",
+      "en": [
+        "New Look is no longer applied automatically; it is applied only when you choose it."
+      ],
+      "ar": [
+        "لم يعد «المظهر الجديد» يُطبَّق تلقائيًا؛ لا يُطبَّق إلا حين تختاره بنفسك."
+      ]
+    },
+    {
+      "v": "5.2.64",
+      "en": [
+        "New Look's menus and widgets are put in once on Arctic Fuse 3 55.60.0; after that a skin update keeps your order."
+      ],
+      "ar": [
+        "تُطبَّق قوائم «المظهر الجديد» وودجاته مرة واحدة على Arctic Fuse 3 55.60.0، وبعدها يحافظ تحديث المظهر على ترتيبك."
+      ]
+    },
+    {
+      "v": "5.2.63",
+      "en": [
+        "New Look is permanent: it is built into Arctic Fuse 3, and its icons are read from the icon add-on, so a skin update no longer removes anything."
+      ],
+      "ar": [
+        "صار «المظهر الجديد» دائمًا: أصبح جزءًا من Arctic Fuse 3، وتُقرأ أيقوناته من إضافة الأيقونات مباشرة، فلم يعد تحديث المظهر يحذف منه شيئًا."
+      ]
+    },
+    {
+      "v": "5.2.62",
+      "en": [
+        "An Arctic Fuse 3 update now builds the menus once instead of twice, so \"Skin variables\" finishes in about half the time.",
+        "When AB Tools and Arctic Fuse 3 update together, the new skin is patched at once."
+      ],
+      "ar": [
+        "صار تحديث Arctic Fuse 3 يبني القوائم مرة واحدة بدل مرتين، فينتهي «متغيرات المظهر» في نحو نصف الوقت.",
+        "عند تحديث AB Tools وArctic Fuse 3 معًا تُطبَّق التعديلات على المظهر الجديد فورًا."
+      ]
+    },
+    {
+      "v": "5.2.61",
+      "en": [
+        "After an Arctic Fuse 3 update the shortcuts and menus keep the order they had before the update; New Look only puts the section icons back."
+      ],
+      "ar": [
+        "بعد تحديث Arctic Fuse 3 تبقى الاختصارات والقوائم بالترتيب الذي كانت عليه قبل التحديث؛ ولا يعيد المظهر الجديد إلا أيقونات الأقسام."
+      ]
+    },
+    {
+      "v": "5.2.60",
+      "en": [
+        "AB Tools no longer starts a menu build while Arctic Fuse 3 is building its menus."
+      ],
+      "ar": [
+        "لم تعد أدوات AB تبدأ بناء القوائم أثناء بناء Arctic Fuse 3 لقوائمه."
+      ]
+    },
+    {
+      "v": "5.2.59",
+      "en": [
+        "Fixes a freeze when a YouTube video ends and the YouTube TV window comes back."
+      ],
+      "ar": [
+        "إصلاح تجمّد الجهاز عند انتهاء فيديو يوتيوب وعودة واجهة يوتيوب للتلفاز."
+      ]
+    },
+    {
+      "v": "5.2.58",
+      "en": [
+        "Two new playback badge styles in Flags Style: Tinted, where the colour tells the quality (gold is the best, then blue, green, orange, red), and Badges-Nuvio by Vincent Grimond, downloaded from his page when you choose it. Badges its set does not have are drawn metallic to match.",
+        "Search All and the source windows show a badge for Arabic audio and one for Arabic subtitles when the source mentions them.",
+        "YouTube videos that stopped playing until Kodi was restarted: the cause was found in Kodi and AB Tools now prevents it."
+      ],
+      "ar": [
+        "نمطان جديدان لشارات التشغيل في «نمط شارات التشغيل»: «ملوّن بحسب الجودة» حيث يدلّ اللون على الجودة (الذهبي هو الأعلى ثم الأزرق فالأخضر فالبرتقالي فالأحمر)، وBadges-Nuvio من Vincent Grimond الذي يُنزَّل من صفحته عند اختياره. والشارات غير الموجودة في مجموعته مرسومة بمظهر معدني يناسبها.",
+        "تعرض «كل المصادر» ونوافذ المصادر شارة للصوت العربي وأخرى للترجمة العربية حين يذكرهما المصدر.",
+        "فيديوهات يوتيوب التي كانت تتوقف عن العمل حتى إعادة تشغيل Kodi: عُرف السبب داخل Kodi، وصار AB Tools يمنعه."
+      ]
+    },
+    {
+      "v": "5.2.54",
+      "en": [
+        "YouTube in Arabic: with Kodi in Arabic, the YouTube add-on's menus, context menus, dialogs and settings are shown in Arabic. The TV window's side menu entry is now \"Custom settings\", and from it you can put your own picture on the account entry."
+      ],
+      "ar": [
+        "يوتيوب بالعربية: حين تكون واجهة Kodi بالعربية تظهر قوائم إضافة يوتيوب وقوائم السياق والرسائل وإعداداتها بالعربية. وصار عنصر القائمة الجانبية في نافذة التلفاز «الإعداد الخاص»، ومنه يمكنك وضع صورتك على عنصر الحساب."
+      ]
+    },
+    {
+      "v": "5.2.53",
+      "en": [
+        "YouTube TV window: TizenTube layout - YouTube's app's header with the search box, its side menu and order, rows with the title, channel and views - age under each tile and the preview inside the focused tile, a channel page with banner, Subscribe and tabs, YouTube's search keyboard (Arabic / English) with live suggestions, and TizenTube's settings in the window. Switch: YouTube TV look > TizenTube layout.",
+        "Arabic reads right to left, as TizenTube in Arabic: the side menu on the right and every row starting on the right. Search's keyboard has a key that makes Kodi's own keyboard the default."
+      ],
+      "ar": [
+        "نافذة يوتيوب التلفزيونية بتخطيط TizenTube: ترويسة تطبيق يوتيوب مع مربّع البحث، والقائمة الجانبية بترتيبه، وصفوف يظهر تحت كل بطاقة فيها العنوان ثم القناة ثم المشاهدات والتاريخ مع المعاينة داخل البطاقة المحدَّدة، وصفحة قناة بالغلاف وزرّ الاشتراك والتبويبات، ولوحة مفاتيح البحث (عربية وإنجليزية) مع اقتراحات فورية، وإعدادات TizenTube داخل النافذة. المفتاح: مظهر واجهة التلفاز > تخطيط TizenTube.",
+        "العربية من اليمين إلى اليسار كما في TizenTube بالعربية: القائمة الجانبية على اليمين وكل صف يبدأ من اليمين. وفي لوحة مفاتيح البحث مفتاح يجعل لوحة مفاتيح Kodi هي الافتراضية."
+      ]
+    },
+    {
+      "v": "5.2.47",
+      "en": [
+        "New Look: the Korean and Arabic hubs carry the updated widgets, without the lists that no longer load."
+      ],
+      "ar": [
+        "المظهر الجديد: يحمل القسمان الكوري والعربي الودجات المحدّثة، من غير القوائم التي لم تعد تعمل."
+      ]
+    },
+    {
+      "v": "5.2.46",
+      "en": [
+        "After an Arctic Fuse 3 update the box settles much faster: New Look no longer starts extra menu builds and skin reloads when nothing in the menus changed."
+      ],
+      "ar": [
+        "بعد تحديث Arctic Fuse 3 يستقرّ الجهاز أسرع بكثير: لم يعد المظهر الجديد يبدأ بناءً إضافيًا للقوائم وإعادة تحميل للواجهة حين لا يتغيّر شيء فيها."
+      ]
+    },
+    {
+      "v": "5.2.45",
+      "en": [
+        "Ready for Arctic Fuse 3 3.8.6: the Glass Look Spotlight buttons keep their white icons."
+      ],
+      "ar": [
+        "جاهز لإصدار Arctic Fuse 3 ‏3.8.6: تحتفظ أزرار Spotlight في المظهر الزجاجي بأيقوناتها البيضاء."
+      ]
+    },
+    {
+      "v": "5.2.44",
+      "en": [
+        "YouTube's TizenTube player bar now has the look and the buttons of YouTube's TV app: avatar, Description and Subscribe; stop, previous, a big play / pause and next; like, dislike, comments, Ask (key moments), save and Super Thanks; CC and settings - with a white seek bar cut at the chapters. Darker see-through buttons; mirrored for Arabic."
+      ],
+      "ar": [
+        "أصبح شريط مشغّل TizenTube في يوتيوب بمظهر تطبيق يوتيوب للتلفاز وأزراره: صورة القناة والوصف والاشتراك، ثم الإيقاف والسابق وزر تشغيل وإيقاف مؤقّت كبير والتالي، والإعجاب وعدم الإعجاب والتعليقات واسأل (اللحظات الرئيسية) والحفظ والشكر المميّز، ثم الترجمة والإعدادات، مع شريط تقدّم أبيض مقسَّم على الفصول. بأزرار رمادية شفّافة داكنة، ومعكوس الاتجاه للعربية."
+      ],
+      "from": "5.2.41"
+    },
+    {
+      "v": "5.2.40",
+      "en": [
+        "New: Network Boost (Setup & Install). A speed test to the debrid routes in Europe, TCP tuning, DNS choice, Wi-Fi power saving off and a larger streaming cache - for fewer pauses while streaming."
+      ],
+      "ar": [
+        "جديد: تسريع الشبكة (الإعداد والتثبيت). اختبار سرعة إلى مسارات الديبريد في أوروبا، وضبط TCP، واختيار خادم DNS، وإيقاف توفير طاقة Wi-Fi، وذاكرة بث مؤقتة أكبر، لتوقّفات أقل أثناء البث."
+      ]
+    },
+    {
+      "v": "5.2.39",
+      "en": [
+        "New Look updated: all menus and hub widgets in their current order, the Arabic Section as widgets (not ArabLite), the full Arctic Fuse 3 setup and AB Tools' tab, look and other choices."
+      ],
+      "ar": [
+        "تحديث المظهر الجديد: جميع القوائم وودجات الأقسام بترتيبها الحالي، والقسم العربي بالودجات لا بعرب لايت، مع إعدادات Arctic Fuse 3 كاملة وترتيب التبويبات وشكل المظهر وبقية إعدادات AB Tools."
+      ]
+    },
+    {
+      "v": "5.2.38",
+      "en": [
+        "TizenTube player bar: a Stop button."
+      ],
+      "ar": [
+        "شريط مشغّل TizenTube: زر إيقاف."
+      ]
+    },
+    {
+      "v": "5.2.37",
+      "en": [
+        "TizenTube player: just press OK during a YouTube video and the TizenTube bar opens in place of the skin's player menu. Its Player controls button still opens the skin's menu.",
+        "While a YouTube video plays, OK, Up and Down open the TizenTube bar; other videos keep their keys. Switch: YouTube TV look > TizenTube player."
+      ],
+      "ar": [
+        "مشغّل TizenTube: يكفي الضغط على موافق أثناء فيديو يوتيوب ليفتح شريط TizenTube بدل قائمة المشغّل في السكن. وزرّ «أزرار المشغّل» فيه يفتح قائمة السكن عند الحاجة.",
+        "أثناء تشغيل فيديو يوتيوب تفتح أزرار موافق والأعلى والأسفل شريط TizenTube، وتبقى أزرار الفيديوهات الأخرى كما هي. الخيار في: مظهر واجهة التلفاز > مشغّل TizenTube."
+      ]
+    },
+    {
+      "v": "5.2.36",
+      "en": [
+        "Fen Light, POV and Umbrella read their accounts from AB Wizard's Account Manager: no more \"Unknown add-on\" errors at start-up, and their services no longer wait about two minutes."
+      ],
+      "ar": [
+        "صارت Fen Light وPOV وUmbrella تقرأ حساباتها من مدير الحسابات في AB Wizard، فلم تعد أخطاء «إضافة غير معروفة» تظهر عند البدء، ولم تعد خدماتها تنتظر نحو دقيقتين."
+      ]
+    },
+    {
+      "v": "5.2.35",
+      "en": [
+        "Playback Rescue no longer stops add-ons that are only busy for a moment, such as TMDb Helper."
+      ],
+      "ar": [
+        "لم يعد إنعاش التشغيل يوقف الإضافات المنشغلة لحظةً فقط، مثل TMDb Helper."
+      ]
+    },
+    {
+      "v": "5.2.34",
+      "en": [
+        "YouTube: TizenTube player - long-press OK on a YouTube video for TizenTube's player bar: speed, chapters, subtitles, audio, quality, comments, related videos, rating and the red seek bar with SponsorBlock's segments.",
+        "SponsorBlock the TizenTube way: each category skipped by itself, offered with a Skip button, or left alone, plus Jump to highlight. Settings: YouTube TV look > TizenTube player."
+      ],
+      "ar": [
+        "مشغّل TizenTube ليوتيوب: اضغط مطوّلًا على موافق أثناء تشغيل فيديو من يوتيوب ليظهر شريط مشغّل TizenTube، وفيه السرعة والفصول والترجمة والصوت والجودة والتعليقات والفيديوهات ذات الصلة والتقييم، وشريط التقدّم الأحمر مع مقاطع SponsorBlock.",
+        "SponsorBlock بأسلوب TizenTube: كل فئة إمّا تُتخطّى تلقائيًا، وإمّا يظهر لها زر تخطٍّ، وإمّا تُترك، مع الانتقال إلى أبرز لحظة. الإعدادات في: مظهر واجهة التلفاز ليوتيوب > مشغّل TizenTube."
+      ]
+    },
+    {
+      "v": "5.2.33",
+      "en": [
+        "Playback Rescue: when playback keeps failing, long-press Stop on the remote instead of restarting Kodi. An add-on left stuck after its video ended is also stopped by itself."
+      ],
+      "ar": [
+        "إنعاش التشغيل: إذا تكرّر فشل التشغيل فاضغط مطوّلًا على زر الإيقاف في جهاز التحكّم بدل إعادة تشغيل Kodi. كما تُوقَف تلقائيًا أيّ إضافة تبقى عالقة بعد انتهاء الفيديو."
+      ]
+    },
+    {
+      "v": "5.2.32",
+      "en": [
+        "Lucent Player: the format badges no longer overlap the player info, audio, subtitle and video cards of the new Arctic Fuse 3."
+      ],
+      "ar": [
+        "المشغّل الزجاجي: لم تعد شارات التنسيق تتداخل مع بطاقات معلومات المشغّل والصوت والترجمة والفيديو في Arctic Fuse 3 الجديد."
+      ]
+    },
+    {
+      "v": "5.2.31",
+      "en": [
+        "Glass Look shows the star rating in Arctic Fuse 3's own colours: gold stars with colour ratings, instead of the white star pill."
+      ],
+      "ar": [
+        "صار المظهر الزجاجي يعرض نجوم التقييم بألوان Arctic Fuse 3 الأصلية: نجوم ذهبية عند تفعيل التقييمات الملوّنة، بدل كبسولة النجوم البيضاء."
+      ]
+    },
+    {
+      "v": "5.2.30",
+      "en": [
+        "Ready for Arctic Fuse 3 3.8.4: the Lucent Look focus colour and the shortcut editor icons work again."
+      ],
+      "ar": [
+        "جاهز لإصدار Arctic Fuse 3 ‏3.8.4: عاد لون التركيز في مظهر Lucent وأيقونات محرّر الاختصارات إلى العمل."
+      ]
+    },
+    {
+      "v": "5.2.29",
+      "en": [
+        "Fixed two Kodi crashes: the skin no longer reloads under an open add-on window (Last Played, YouTube TV) after a menu rebuild, and YouTube TV previews no longer crash Kodi when they end."
+      ],
+      "ar": [
+        "إصلاح انهيارين في كودي: لم تعد الواجهة تُعاد تحميلها فوق نافذة إضافة مفتوحة (آخر ما شوهد، يوتيوب TV) بعد إعادة بناء القوائم، ولم تعد معاينات يوتيوب TV تُسقط كودي عند انتهائها."
+      ]
+    },
+    {
+      "v": "5.2.28",
+      "en": [
+        "Ready for the new Arctic Fuse 3 (3.8.1): the Lucent Look glass player buttons, its own progress bar and the OSD panel background work again."
+      ],
+      "ar": [
+        "جاهز لإصدار Arctic Fuse 3 الجديد (3.8.1): عادت أزرار المشغّل الزجاجية في مظهر Lucent وشريط تقدّمه وخلفية لوحات المشغّل إلى العمل."
+      ]
+    },
+    {
+      "v": "5.2.25",
+      "en": [
+        "New playback badges style: Retro Logos - the glossy brand logos of the classic Kodi media flags (Dolby, dts, DivX, Blu-ray, HD DVD ...), with the language, container and other badges drawn in the same look. Choose it in Flags Style.",
+        "The subtitle language badge now shows for subtitles from add-ons such as Najd, and MULTI shows only when the audio tracks really are in different languages."
+      ],
+      "ar": [
+        "نمط جديد لشارات التشغيل: الشعارات العتيقة، وهي شعارات العلامات اللامعة من شارات Kodi الكلاسيكية (Dolby وdts وDivX وBlu-ray وHD DVD ...)، وقد رُسمت شارات اللغة والحاوية وغيرها بالمظهر نفسه. اختره من «نمط شارات التشغيل».",
+        "تظهر الآن شارة لغة الترجمة للترجمات القادمة من الإضافات مثل نجد، ولا تظهر شارة MULTI إلا إذا كانت المسارات الصوتية بلغات مختلفة فعلًا."
+      ],
+      "from": "5.2.24"
+    },
+    {
+      "v": "5.2.23",
+      "en": [
+        "When YouTube stops playing with 'Permanent failure', AB Tools tries the video again at once with fixes that need no Kodi restart."
+      ],
+      "ar": [
+        "عندما يتوقف تشغيل YouTube بخطأ Permanent failure، تعيد أدوات AB تشغيل الفيديو فورًا بعد إصلاحات لا تحتاج إلى إعادة تشغيل Kodi."
+      ]
+    },
+    {
+      "v": "5.2.22",
+      "en": [
+        "YouTube: videos play their Arabic audio track when they have one, otherwise English, otherwise the original language. Switch it off in YouTube: TV look > Arabic audio (else English)."
+      ],
+      "ar": [
+        "YouTube: تُشغَّل المقاطع بمسارها الصوتي العربي إن وُجد، وإلا فبالإنجليزي، وإلا فبلغتها الأصلية. ويمكن إيقاف ذلك من YouTube: مظهر واجهة التلفاز > الصوت العربي (وإلا فالإنجليزي)."
+      ]
+    },
+    {
+      "v": "5.2.21",
+      "en": [
+        "The old Account Manager and Account Viewer add-ons are removed by themselves once AB Wizard has moved your accounts into it - nothing to do."
+      ],
+      "ar": [
+        "تُزال إضافتا مدير الحسابات وعارض الحسابات القديمتان تلقائيًا بعد أن ينقل معالج أبو كريم حساباتك إليه، دون أي إجراء منك."
+      ]
+    },
+    {
+      "v": "5.2.20",
+      "from": "5.2.19",
+      "en": [
+        "YouTube: descriptions are saved reliably again when several videos load at once.",
+        "Accounts now come from the Account Manager built into AB Wizard 4.3.0 - Search All's EasyNews login and the Disc Menu's debrid accounts keep working without the old Account Manager add-on."
+      ],
+      "ar": [
+        "YouTube: يُحفظ وصف المقاطع بثبات من جديد عند تحميل عدة مقاطع في وقت واحد.",
+        "صارت الحسابات تُقرأ من مدير الحسابات المدمج في معالج أبو كريم 4.3.0، فيبقى حساب EasyNews في البحث الشامل وحسابات الديبريد في قائمة القرص عاملين دون إضافة مدير الحسابات القديمة."
+      ]
+    },
+    {
+      "v": "5.2.18",
+      "en": [
+        "YouTube TV look: a clock at the top right - Kodi's format, 24-hour or 12-hour, with or without seconds.",
+        "YouTube TV look: the screen dims after the minutes you choose without a key; the first key brings it back.",
+        "YouTube TV look: DeArrow - clear titles written by viewers in place of clickbait ones, and their thumbnails if you want them."
+      ],
+      "ar": [
+        "مظهر واجهة التلفاز في YouTube: ساعة في أعلى اليمين، بتنسيق Kodi أو بنظام 24 ساعة أو 12 ساعة، مع الثواني أو بدونها.",
+        "مظهر واجهة التلفاز في YouTube: تُعتَّم الشاشة بعد عدد الدقائق الذي تختاره دون ضغط أي زر، وأول ضغطة تعيدها.",
+        "مظهر واجهة التلفاز في YouTube: ‏DeArrow، أي عناوين واضحة يكتبها المشاهدون بدل العناوين المضلِّلة، مع صورها المصغّرة إن أردت."
+      ]
+    },
+    {
+      "v": "5.2.17",
+      "en": [
+        "Glass Theme: each add-on's stream window now looks the same as Search All - streams on the left, the title, plot and stream details on the right, the same fonts and sizes, Filter in the header.",
+        "Glass Theme: Red Light, POV, BetterPOV and Umbrella now search with Fen Light's screen.",
+        "Najd Smart Subtitles no longer shows its subtitle-timing question after a movie or episode.",
+        "Glass Look: the star rating and the Play / More Information buttons keep Arctic Fuse 3's original look.",
+        "New in Look: Skin-Style Icons - AB Tools' icons in Arctic Fuse 3's own style, switchable back to the originals.",
+        "Arctic Fuse 3 hubs: a row with a Stacked row under it now moves up so the stacked row shows in full, and it disappears when you move down to the stacked row."
+      ],
+      "ar": [
+        "السمة الزجاجية: نافذة المصادر في كل إضافة صارت مطابقة لنافذة «كل المصادر»: المصادر يسارًا، والعنوان والقصة وتفاصيل المصدر يمينًا، بالخطوط والمقاسات نفسها، والفلتر في الأعلى.",
+        "السمة الزجاجية: صارت Red Light وPOV وBetterPOV وUmbrella تعرض شاشة البحث عن المصادر بشكل Fen Light.",
+        "لم تعد ترجمة نجد تعرض سؤال توقيت الترجمة بعد انتهاء الفيلم أو الحلقة.",
+        "المظهر الزجاجي: صار تقييم النجوم وزرا «تشغيل» و«مزيد من المعلومات» بشكل Arctic Fuse 3 الأصلي.",
+        "جديد في قسم المظهر: أيقونات بنمط السكن، وهي أيقونات أدوات AB بأسلوب أيقونات Arctic Fuse 3، ويمكن الرجوع منها إلى الأيقونات الأصلية.",
+        "واجهات Arctic Fuse 3: الصف الذي تحته صف متراكب (Stacked) يرتفع الآن مع الصف المتراكب ليظهر كاملًا، ويختفي عند الانتقال إلى الصف المتراكب."
+      ],
+      "from": "5.2.12"
+    },
+    {
+      "v": "5.2.11",
+      "en": [
+        "New Look: redone to the current Piers setup - Dex Hub just before Add-ons, Board widgets on Home, posters in the Movies and Korean hubs, IMDb first in the ratings, and the hubs' own settings (what each hub shows, spotlight, widget and ratings options) set with them. Apply the New Look again (Look > New Look) to get it.",
+        "YouTube and Dex Hub tabs: the place you give them in the hubs menu now stays after a restart (they used to go back to the end)."
+      ],
+      "ar": [
+        "المظهر الجديد: أُعيد بناؤه وفق إعداد Piers الحالي: Dex Hub قبل الإضافات مباشرةً، وودجات الصفحة الرئيسية بنمط Board، وملصقات عمودية في قسمَي الأفلام والكوري، وIMDb أولًا في التقييمات. وتُضبط معها إعدادات الأقسام نفسها (ما يعرضه كل قسم، والواجهة البارزة، وخيارات الودجات والتقييمات). طبّق المظهر الجديد مرة أخرى (المظهر > المظهر الجديد) للحصول عليه.",
+        "تبويبا يوتيوب وDex Hub: يبقى الموضع الذي تضعهما فيه في قائمة الأقسام بعد إعادة التشغيل (كانا يعودان إلى آخر القائمة)."
+      ],
+      "from": "5.2.10"
+    },
+    {
+      "v": "5.2.9",
+      "en": [
+        "YouTube TV look: when a video ends, the next suggested video plays after a short countdown (press any key to cancel), as on YouTube. You can turn it off in YouTube: TV look."
+      ],
+      "ar": [
+        "مظهر واجهة التلفاز في YouTube: عند انتهاء الفيديو يُشغَّل الفيديو المقترح التالي بعد عدّ تنازلي قصير (اضغط أي زر للإلغاء)، كما في YouTube. يمكنك إيقافه من «YouTube: مظهر واجهة التلفاز»."
+      ]
+    },
+    {
+      "v": "5.2.8",
+      "en": [
+        "YouTube TV look: a preview you leave playing to the end of its length now goes on full screen from there. You can turn this off in YouTube: TV look."
+      ],
+      "ar": [
+        "مظهر واجهة التلفاز في YouTube: المعاينة التي تتركها حتى نهاية مدّتها تكمل الآن بملء الشاشة من حيث وصلت. يمكنك إيقاف ذلك من «YouTube: مظهر واجهة التلفاز»."
+      ]
+    },
+    {
+      "v": "5.2.7",
+      "en": [
+        "New in Look: YouTube: TV look - TizenTube's look for YouTube's TV interface: page and side menu colours, tiles per row and focused-tile growth, and autoplay previews where the focused video plays in place of its picture. AB Tools keeps it after every YouTube update."
+      ],
+      "ar": [
+        "جديد في «المظهر»: YouTube: مظهر واجهة التلفاز - مظهر TizenTube لواجهة التلفاز في YouTube: ألوان الصفحة والقائمة الجانبية، وعدد المصغّرات في الصف وتكبير المصغّرة المحدّدة، والتشغيل التلقائي للمعاينة حيث يُشغَّل الفيديو المحدّد مكان صورته. يحافظ عليه AB Tools بعد كل تحديث لـ YouTube."
+      ]
+    },
+    {
+      "v": "5.2.3",
+      "en": [
+        "New in Skins: Moonrise: Widgets from AF3. While Moonrise is your skin, it builds Moonrise's Home rows from your Arctic Fuse 3 widgets (home first, then every hub, up to 18 rows) and adds each hub to Moonrise's main menu."
+      ],
+      "ar": [
+        "جديد في «الواجهات»: Moonrise: الودجات من AF3. حين تكون Moonrise هي الواجهة، يبني صفوف صفحتها الرئيسية من ودجات Arctic Fuse 3 لديك (الرئيسية أولًا، ثم كل قسم، حتى 18 صفًّا)، ويضيف كل قسم إلى قائمتها الرئيسية."
+      ],
+      "from": "5.2.2"
+    },
+    {
+      "v": "5.2.1",
+      "en": [
+        "Search All: darker pills under the title, and a colour per resolution in the summary (4K green, 1080p blue, 720p orange, SD grey)."
+      ],
+      "ar": [
+        "البحث الشامل: خلفية أغمق للكبسولات أسفل العنوان، ولون مختلف لكل دقة في الملخص (4K أخضر، و1080p أزرق، و720p برتقالي، وSD رمادي)."
+      ]
+    },
+    {
+      "v": "5.2.0",
+      "en": [
+        "On Arctic Fuse 3, AB Tools in Settings > Customisation is simpler and in pictures: Start shows every section as a card, and every setting is a card of its own with its icon and On / Off or its value - one click, no more group windows.",
+        "Home screen is now two sections: Home screen and Home tabs.",
+        "The ABUKARIM TOOLS entry in Settings opens right over Settings, and Back takes you back there."
+      ],
+      "ar": [
+        "على Arctic Fuse 3 صارت أدوات AB في الإعدادات ضمن «التخصيص» أبسط وبالصور: تعرض «البداية» كل قسم في بطاقة، وصار لكل إعداد بطاقته الخاصة بأيقونته وحالته (مفعّل أو متوقف) أو قيمته، بنقرة واحدة ومن غير نوافذ مجموعات.",
+        "صارت الصفحة الرئيسية قسمين: «الصفحة الرئيسية» و«تبويبات الصفحة الرئيسية».",
+        "يفتح بند ABUKARIM TOOLS في الإعدادات الصفحةَ فوق الإعدادات مباشرةً، ويعيدك زر الرجوع إليها."
+      ]
+    },
+    {
+      "v": "5.1.3",
+      "en": [
+        "AB Tools now has its own entry in Kodi Settings > Customisation, beside CoreELEC.",
+        "Kodi X-Ray's person page in TMDb Helper opens again (the actor was not found by name in Arabic)."
+      ],
+      "ar": [
+        "صار لـ AB Tools بندٌ خاص في إعدادات Kodi ضمن «التخصيص»، بجانب CoreELEC.",
+        "صارت صفحة الممثل التي يفتحها Kodi X-Ray في TMDb Helper تعمل من جديد، فقد كان البحث عن الممثل باسمه يفشل مع اللغة العربية."
+      ]
+    },
+    {
+      "v": "5.1.2",
+      "en": [
+        "New in Player: Kodi X-Ray. Press one button while a video plays to see who is on screen. AB Tools installs and sets up everything for you: the repository, the add-on, the face engine and its button, then offers a restart.",
+        "Subtitle look, in every player, has Background again: none, shadow, box or square box, with the box colour and opacity.",
+        "The Disc Menu button in the player now shows the Blu-ray icon."
+      ],
+      "ar": [
+        "جديد في المشغّل: Kodi X-Ray. اضغط زرًّا واحدًا أثناء تشغيل الفيديو لترى مَن في المشهد. يثبّت AB Tools كل شيء ويُعِدّه لك: المستودع، والإضافة، ومحرك الوجوه وزرّه، ثم يعرض إعادة التشغيل.",
+        "عاد خيار الخلفية إلى مظهر الترجمة في كل المشغّلات: بلا خلفية، أو ظل، أو صندوق، أو صندوق مربع، مع لون الصندوق وعتامته.",
+        "صار زر قائمة القرص في المشغّل يعرض أيقونة Blu-ray."
+      ]
+    },
+    {
+      "v": "5.1.1",
+      "en": [
+        "After an Arctic Fuse 3 update that kept New Look intact, AB Tools now tells you so with a short notice. You still get the question when the update removed something."
+      ],
+      "ar": [
+        "بعد تحديث Arctic Fuse 3 الذي يُبقي «المظهر الجديد» سليمًا، صار AB Tools يُعلمك بذلك بإشعار قصير، ويبقى السؤال قائمًا إذا أزال التحديث شيئًا."
+      ]
+    },
+    {
+      "v": "5.1.0",
+      "en": [
+        "On Arctic Fuse 3, AB Tools now looks and works like the skin's own settings: sections on the left, cards on the right, and each group opens as a dialog. You can switch views from View."
+      ],
+      "ar": [
+        "على Arctic Fuse 3 صارت أدوات AB تبدو وتعمل كإعدادات المظهر نفسها: الأقسام على اليسار، والبطاقات على اليمين، وكل مجموعة تُفتح في نافذة حوار. ويمكنك تغيير طريقة العرض من «العرض»."
+      ]
+    },
+    {
+      "v": "5.0.9",
+      "en": [
+        "YouTube: when you close the YouTube tab, its videos are removed from Kodi's video playlist. Played again from there they failed, and they kept the play controls showing in the menu."
+      ],
+      "ar": [
+        "يوتيوب: عند إغلاق تبويب يوتيوب تُزال مقاطعه من قائمة تشغيل الفيديو في Kodi. فقد كانت تفشل إذا شُغّلت منها مرة أخرى، وكانت تُبقي أزرار التشغيل ظاهرة في القائمة."
+      ]
+    },
+    {
+      "v": "5.0.8",
+      "en": [
+        "Moonrise Player: cast and crew are now fetched in the background a few seconds after playback starts, so the OSD's cast and crew rows appear at once. Updated from Moonrise 2.50.0."
+      ],
+      "ar": [
+        "مشغّل Moonrise: صار الممثلون وفريق العمل يُجلبون في الخلفية بعد ثوانٍ من بدء التشغيل، فتظهر صفوفهم في OSD فورًا. حُدِّث من Moonrise 2.50.0."
+      ]
+    },
+    {
+      "v": "5.0.7",
+      "en": [
+        "Fixed: after an Arctic Fuse 3 update or reinstall the skin could keep reloading on slower boxes. AB Tools now runs one menu rebuild at a time and puts your look back only once the skin has finished."
+      ],
+      "ar": [
+        "إصلاح: بعد تحديث Arctic Fuse 3 أو إعادة تثبيته قد تظل السمة تُعيد التحميل باستمرار على الأجهزة الأبطأ. صارت أدوات AB تُجري إعادة بناء واحدة للقوائم في كل مرة، ولا تعيد مظهرك إلا بعد أن تنتهي السمة."
+      ]
+    },
+    {
+      "v": "5.0.6",
+      "en": [
+        "After an Arctic Fuse 3 update: now also works when the same AF3 version is installed again, and only acts when something really was removed."
+      ],
+      "ar": [
+        "بعد تحديث Arctic Fuse 3: يعمل الآن أيضًا عند إعادة تثبيت الإصدار نفسه من AF3، ولا يتدخّل إلا إذا أُزيل شيء فعلًا."
+      ]
+    },
+    {
+      "v": "5.0.5",
+      "en": [
+        "Look: a new tile, \"After an Arctic Fuse 3 update\", decides what happens when an AF3 update removes part of your look: Ask me (default), Apply automatically, or Do nothing. It covers the New Look and the black and white section icons. Font & Size, the Glass look and the loading waves already come back by themselves. It replaces the New Look switch from 5.0.4."
+      ],
+      "ar": [
+        "المظهر العام: خانة جديدة «بعد تحديث Arctic Fuse 3» تحدّد ما يحدث حين يُزيل تحديث AF3 جزءًا من مظهرك: اسألني (الافتراضي)، أو طبّق تلقائيًا، أو لا شيء. تشمل المظهر الجديد وأيقونات الأقسام بالأبيض والأسود. أما الخط والحجم والمظهر الزجاجي والأمواج أثناء التحميل فتعود من تلقاء نفسها. وهي تحلّ محلّ مفتاح المظهر الجديد في الإصدار 5.0.4."
+      ]
+    },
+    {
+      "v": "5.0.4",
+      "en": [
+        "New Look: a new switch, on by default, applies the New Look again by itself after every Arctic Fuse 3 update, so its icons and menus are never lost. Find it in Look > New Look."
+      ],
+      "ar": [
+        "المظهر الجديد: مفتاح جديد، مفعّل افتراضيًا، يعيد تطبيق المظهر الجديد تلقائيًا بعد كل تحديث لـ Arctic Fuse 3، فلا تضيع أيقوناته وقوائمه. تجده في المظهر > المظهر الجديد."
+      ]
+    },
+    {
+      "v": "5.0.3",
+      "en": [
+        "Light Player: pressing an actor's photo in the cast or crew row opens that person's details again, over the paused film."
+      ],
+      "ar": [
+        "المشغّل الخفيف: الضغط على صورة ممثل في صف طاقم التمثيل أو صف طاقم العمل يفتح تفاصيل ذلك الشخص من جديد، فوق الفيلم المتوقف مؤقتًا."
+      ]
+    },
+    {
+      "v": "5.0.2",
+      "en": [
+        "Light Player (Moonrise) updated to Moonrise 2.11: a bedtime mark on the seek bar shows where midnight falls when a video plays late, the info pills are lighter so the player opens faster, and fades and slides are smoother. Your Subtitle Look button, clear-logo title and colours are unchanged."
+      ],
+      "ar": [
+        "حُدِّث المشغّل الخفيف (Moonrise) إلى الإصدار 2.11: تظهر على شريط التقديم علامة وقت النوم تبيّن موضع منتصف الليل عند المشاهدة في وقت متأخر، وصارت شارات المعلومات أخف فيُفتح المشغّل أسرع، وصار التلاشي والانزلاق أنعم. ويبقى زر شكل الترجمة والعنوان بالشعار والألوان كما هي."
+      ]
+    },
+    {
+      "v": "5.0.1",
+      "en": [
+        "Arctic Fuse 3 Statistics work again: pressing a day shows what you watched that day, and the Watched page lists your recent months."
+      ],
+      "ar": [
+        "عادت إحصائيات Arctic Fuse 3 إلى العمل: الضغط على يوم يعرض ما شاهدته فيه، وتعرض صفحة «شوهدت» الأشهر الأخيرة."
+      ]
+    },
+    {
+      "v": "4.12.174",
+      "en": [
+        "AB Tools opens as pictures: the sections are picture tabs at the top and every option is a picture card with a short name and On / Off or its current value - no long text on the cards. The detailed page and the classic list stay under \"View\"."
+      ],
+      "ar": [
+        "تُفتح AB Tools الآن بالصور: الأقسام صور في الأعلى، وكل خيار بطاقة بصورة واسم قصير وحالته (مفعّل / متوقف) أو قيمته الحالية، دون نصوص طويلة على البطاقات. وتبقى الصفحة المفصّلة والقائمة الكلاسيكية متاحتين من «طريقة العرض»."
+      ]
+    },
+    {
+      "v": "4.12.173",
+      "en": [
+        "Search All: the panels now take the Glass Look's own dialog colour (black with Glass AMOLED, and its glass opacity) - 4.12.172 left them blue - and the tabs at the top are narrower again."
+      ],
+      "ar": [
+        "البحث في كل المصادر: صارت الألواح تأخذ لون نوافذ المظهر الزجاجي نفسه (الأسود مع AMOLED، ودرجة شفافية الزجاج)، بعد أن بقيت زرقاء في 4.12.172، وصارت التبويبات في الأعلى أضيق أيضًا."
+      ]
+    },
+    {
+      "v": "4.12.172",
+      "en": [
+        "Search All: narrower tabs at the top (an add-on tab is its icon and count), so more of them fit on one line.",
+        "Search All: the background and the glass panels follow the Arctic Fuse 3 Glass Look - its colour (Glass or AMOLED black) and its glass opacity.",
+        "Glass Theme: BetterPOV now gets the same Glass source windows as POV, and ArabLite (2.5.2 or later) picks its streams in a Glass window like the other add-ons. Both can be switched off in Glass Theme like the rest."
+      ],
+      "ar": [
+        "البحث في كل المصادر: تبويبات أضيق في الأعلى (تبويب الإضافة أيقونتها وعدد روابطها)، فيتسع السطر لعدد أكبر منها.",
+        "البحث في كل المصادر: الخلفية والألواح الزجاجية تتبع المظهر الزجاجي في Arctic Fuse 3، أي لونه (الزجاجي أو الأسود AMOLED) ودرجة شفافية الزجاج.",
+        "نمط الزجاج: صار لـ BetterPOV نوافذ المصادر الزجاجية نفسها التي في POV، وصار ArabLite (الإصدار 2.5.2 فما بعد) يعرض اختيار الرابط في نافذة زجاجية كبقية الإضافات. ويمكن إيقاف كلٍّ منهما في «نمط الزجاج» كالباقي."
+      ]
+    },
+    {
+      "v": "4.12.171",
+      "en": [
+        "Licence notices: every AB Tools file now carries its copyright line, and THIRD-PARTY-NOTICES.txt names the parts that come from others (the script.skinvariables fix files under GPL-3.0, and the two font files that belong to Amazon and Black Foundry). Nothing changes in how AB Tools works."
+      ],
+      "ar": [
+        "إشعارات الترخيص: صار كل ملف من ملفات AB Tools يحمل سطر حقوق النشر، ويذكر ملف THIRD-PARTY-NOTICES.txt الأجزاء المأخوذة من غيرها (ملفات إصلاح script.skinvariables بترخيص GPL-3.0، وملفّي الخطوط اللذين يعودان إلى أمازون وBlack Foundry). لا يتغير شيء في عمل AB Tools."
+      ]
+    },
+    {
+      "v": "4.12.170",
+      "en": [
+        "New Look: updated to the current Piers setup - the hubs in the new order (Arabic Section and Dex Hub beside the first hubs, Add-ons last), the Arabic Section without its old widget rows, and the hubs' own settings (type, layout, names, icons, spotlight) set with the menus. \"Restore the previous look\" also puts those settings back."
+      ],
+      "ar": [
+        "المظهر الجديد: حُدّث إلى إعداد Piers الحالي، أي الأقسام بالترتيب الجديد (القسم العربي وDex Hub بعد الأقسام الأولى، والإضافات في الآخر)، والقسم العربي دون صفوف الودجات القديمة، وإعدادات الأقسام نفسها (النوع والتخطيط والأسماء والأيقونات والواجهة البارزة) تُطبَّق مع القوائم. ويعيد خيار «استعادة المظهر السابق» هذه الإعدادات أيضًا."
+      ]
+    },
+    {
+      "v": "4.12.169",
+      "en": [
+        "Hub Positions: now works when the YouTube or Dex Hub tab is on (it did nothing there), and you pick the last hub of the left side by its name. Arctic Fuse 3 rebuilds its menu and reloads by itself within a minute."
+      ],
+      "ar": [
+        "مواضع الأقسام: يعمل الآن عند تفعيل تبويب يوتيوب أو Dex Hub (لم يكن يغيّر شيئًا معهما)، وتختار آخر قسم في الجهة اليسرى باسمه. يعيد Arctic Fuse 3 بناء قائمته ويُعاد تحميله تلقائيًا خلال دقيقة."
+      ]
+    },
+    {
+      "v": "4.12.168",
+      "en": [
+        "Hub Positions (Customizations > Home screen): choose how many hubs of the Arctic Fuse 3 top menu sit on the left beside Home and how many on the right beside Power - from all on the left to all on the right. They are counted in hub order, so to pick which hubs move, change their order in the Arctic Fuse 3 hub editor. The choice stays after Arctic Fuse 3 updates."
+      ],
+      "ar": [
+        "مواضع الأقسام (التخصيصات > الشاشة الرئيسية): اختر عدد أقسام القائمة العلوية في Arctic Fuse 3 التي تكون على اليسار بجانب الرئيسية، وعدد ما يكون على اليمين بجانب زر التشغيل، من «كلها على اليسار» إلى «كلها على اليمين». يُحسب العدد بترتيب الأقسام، فلاختيار الأقسام التي تنتقل غيّر ترتيبها في محرّر الأقسام في Arctic Fuse 3. ويبقى الاختيار بعد تحديثات Arctic Fuse 3."
+      ]
+    },
+    {
+      "v": "4.12.167",
+      "en": [
+        "Names: the Lucent look and player are now called Glass (Glass Look, Glass Player), and the Moonrise player is now the Light Player.",
+        "Arctic Fuse 3 info line: the age rating is always the US one with its minimum age, e.g. R (17+) or PG-13 (13+), whatever Kodi's language or region.",
+        "Patch toggles: \"POV: MDBList Watched & Watchlist\" (watched and watchlist badges in POV and on Home widgets, MDbList scrobble fix) and \"AF3: Watched / Watchlist Indicators\" (green watched, blue watchlist, red unwatched).",
+        "Arctic Fuse 3 top menu: the Nuvio top bar from the test builds is gone; boxes that had it get the skin's own top menu back, with Search and Power where Arctic Fuse 3 puts them."
+      ],
+      "ar": [
+        "الأسماء: صار اسم مظهر لوسنت ومشغّله «الزجاجي» (المظهر الزجاجي والمشغّل الزجاجي)، وصار مشغّل مونرايز «المشغّل الخفيف».",
+        "سطر المعلومات في Arctic Fuse 3: التصنيف العمري هو الأمريكي دائمًا مع العمر الأدنى، مثل R (17+) أو PG-13 (13+)، مهما كانت لغة Kodi أو منطقته.",
+        "مفاتيح الترقيعات: «POV: المشاهَد وقائمة المشاهدة من MDBList» (شارات المشاهَد وقائمة المشاهدة في POV وفي ودجات الرئيسية، مع إصلاح تسجيل المشاهدة في MDbList) و«AF3: مؤشرات المشاهَد وقائمة المشاهدة» (الأخضر للمشاهَد، والأزرق لقائمة المشاهدة، والأحمر لغير المشاهَد).",
+        "القائمة العلوية في Arctic Fuse 3: أُزيل شريط نوفيو العلوي الذي ظهر في النسخ التجريبية، وتعود الأجهزة التي كان عليها إلى القائمة العلوية الأصلية للسكن، مع البحث وزر التشغيل في موضعيهما المعتادين."
+      ]
+    },
+    {
+      "v": "4.12.166",
+      "en": [
+        "Home and the hubs no longer show the row of codec badges at the foot of the page; the player keeps them. Customizations > Home: \"Codec badges on Home\" brings them back.",
+        "Player page: Flags Style and Panel Background are listed for the Arctic Fuse 3 and Glass players only."
+      ],
+      "ar": [
+        "لم تعد الصفحة الرئيسية والأقسام تعرض صف شارات الترميز أسفل الصفحة، وتبقى في المشغّل. ويعيدها خيار «شارات الترميز في الصفحات الرئيسية» في التخصيصات › الصفحة الرئيسية.",
+        "صفحة المشغّل: يظهر «نمط شارات التشغيل» و«خلفية لوحات المشغّل» لمشغّلَي Arctic Fuse 3 والزجاجي فقط."
+      ]
+    },
+    {
+      "v": "4.12.165",
+      "en": [
+        "Player page: pick the player style first; under it you see only that player's own options, then the options every player shares, each saying which players it works in."
+      ],
+      "ar": [
+        "صفحة المشغّل: اختر نمط المشغّل أولًا، فتظهر تحته خيارات هذا المشغّل وحده، ثم الخيارات المشتركة بين كل المشغّلات، ولكل خيار سطر يبيّن المشغّلات التي يعمل فيها."
+      ]
+    },
+    {
+      "v": "4.12.164",
+      "en": [
+        "Search All: a film started from another list keeps its real title (no more YouTube video names)."
+      ],
+      "ar": [
+        "البحث في كل المصادر: يحتفظ الفيلم بعنوانه الصحيح حين يُشغَّل من قائمة أخرى، فلا تظهر بعد الآن عناوين فيديوهات يوتيوب."
+      ]
+    },
+    {
+      "v": "4.12.163",
+      "en": [
+        "Search All: ArabLite joins the list (ArabLite 2.5.1 or newer)."
+      ],
+      "ar": [
+        "البحث في كل المصادر: انضمّت ArabLite إلى القائمة (يتطلب ArabLite 2.5.1 أو أحدث)."
+      ]
+    },
+    {
+      "v": "4.12.162",
+      "en": [
+        "Player Style: a picture of each player to choose from; Light Player settings open from its card."
+      ],
+      "ar": [
+        "نمط المشغّل: صورة لكل مشغّل للاختيار منها، وتُفتح إعدادات المشغّل الخفيف من بطاقته."
+      ]
+    },
+    {
+      "v": "4.12.161",
+      "en": [
+        "Light Player: the Subtitle Look button replaces Sleep, and a new directing and crew row from Moonrise 2.01.0."
+      ],
+      "ar": [
+        "المشغّل الخفيف: زر مظهر الترجمة بدل زر الإيقاف، وصف جديد للإخراج وطاقم العمل من مونرايز 2.01.0."
+      ]
+    },
+    {
+      "v": "4.12.160",
+      "en": [
+        "Light Player: updated to the latest Moonrise skin - plain cast names and readable focused buttons."
+      ],
+      "ar": [
+        "المشغّل الخفيف: حُدّث إلى أحدث مونرايز؛ أسماء الممثلين بلا تنسيق زائد، ونص الأزرار المحدّدة أوضح."
+      ]
+    },
+    {
+      "v": "4.12.159",
+      "en": [
+        "Light Player: two new looks under Light Player colours - AMOLED (true black) and Glass."
+      ],
+      "ar": [
+        "المشغّل الخفيف: مظهران جديدان ضمن ألوان المشغّل الخفيف: AMOLED (أسود خالص) وزجاجي."
+      ]
+    },
+    {
+      "v": "4.12.158",
+      "en": [
+        "Player Style: \"Title as clear logo\" shows the film's logo in place of its title in the Light Player."
+      ],
+      "ar": [
+        "نمط المشغّل: خيار «العنوان بشعار الفيلم» يعرض شعار الفيلم بدل عنوانه في المشغّل الخفيف."
+      ]
+    },
+    {
+      "v": "4.12.157",
+      "en": [
+        "Light Player: the resolution badge reads Full HD / HD, as in the latest Moonrise."
+      ],
+      "ar": [
+        "المشغّل الخفيف: شارة الدقة تعرض Full HD وHD كما في أحدث إصدار من مونرايز."
+      ]
+    },
+    {
+      "v": "4.12.152",
+      "en": [
+        "Arabic Section tab: it can now open ArabLite. Standing on the tab opens the ArabLite interface after the same wait as the YouTube tab, and Back returns you to the previous tab. The section's lists are kept and come back when you choose them again (Customizations > Home screen > Arabic Section Tab)."
+      ],
+      "ar": [
+        "تبويب القسم العربي: أصبح بإمكانه فتح ArabLite. الوقوف على التبويب يفتح واجهة ArabLite بعد مدة الانتظار نفسها لتبويب يوتيوب، وزر الرجوع يعيدك إلى التبويب السابق. تُحفظ قوائم القسم وتعود عند اختيارها مجددًا (التخصيصات > الشاشة الرئيسية > تبويب القسم العربي)."
+      ]
+    },
+    {
+      "v": "4.12.151",
+      "en": [
+        "Font & Size (Look): choose any font of the skin and make it the default font, and make every font bigger or smaller in 5% steps (from -20% to +20%). Both are applied together with one Kodi restart."
+      ],
+      "ar": [
+        "الخط والحجم (المظهر): اختر أيّ خط من خطوط الواجهة واجعله الخط الافتراضي، وكبّر جميع الخطوط أو صغّرها بخطوات من 5% (من -20% إلى +20%). يُطبَّق الاثنان معًا بإعادة تشغيل واحدة لـ Kodi."
+      ]
+    },
+    {
+      "v": "4.12.150",
+      "en": [
+        "Installation Wizard: it no longer stops at 'Some questions first' with nothing on the screen. It now waits for the new skin to finish building its menus before asking."
+      ],
+      "ar": [
+        "معالج التثبيت: لم يعد يتوقف عند «بعض الأسئلة أولًا» دون أن يظهر شيء على الشاشة، بل ينتظر الآن حتى ينتهي السكن الجديد من بناء قوائمه قبل أن يطرح الأسئلة."
+      ]
+    },
+    {
+      "v": "4.12.149",
+      "en": [
+        "Trailers: when a YouTube trailer fails to play, the IMDb trailer now plays instead.",
+        "IMDb trailers: when IMDb refuses the request, a second IMDb server is tried.",
+        "Seek Preview no longer runs on trailers, which loaded YouTube for nothing."
+      ],
+      "ar": [
+        "المقاطع الدعائية: عندما يتعذّر تشغيل المقطع الدعائي من يوتيوب، يُشغَّل الآن المقطع الدعائي من IMDb بدلًا منه.",
+        "مقاطع IMDb الدعائية: عندما يرفض IMDb الطلب، يُجرَّب خادم آخر من خوادم IMDb.",
+        "لم تعد معاينة التقديم تعمل على المقاطع الدعائية، إذ كانت تُثقل يوتيوب دون فائدة."
+      ]
+    },
+    {
+      "v": "4.12.148",
+      "en": [
+        "Restoring a backup no longer leaves Kodi set to a skin that is not installed - the box used to start in Estuary."
+      ],
+      "ar": [
+        "لم تعد استعادة النسخة الاحتياطية تترك Kodi مضبوطًا على سكن غير مثبّت، إذ كان الجهاز يبدأ بسكن Estuary."
+      ]
+    },
+    {
+      "v": "4.12.147",
+      "en": [
+        "YouTube: the TV interface now uses your skin's own font - the one you chose in the skin settings."
+      ],
+      "ar": [
+        "يوتيوب: أصبحت واجهة التلفاز تستخدم خط السكن نفسه، أي الخط الذي اخترته في إعدادات السكن."
+      ]
+    },
+    {
+      "v": "4.12.146",
+      "en": [
+        "Kodi 21: add-on settings saved by Kodi 22, which froze the home screen and made add-ons act as if never set up, are now repaired by themselves when Kodi starts, then Kodi restarts once. Maintenance > Fix Add-on Settings Version is still there for a manual run."
+      ],
+      "ar": [
+        "Kodi 21: تُصلَح الآن تلقائيًا عند تشغيل Kodi إعداداتُ الإضافات المحفوظة من Kodi 22، التي كانت تسبّب تجمّد الشاشة الرئيسية وعمل الإضافات كأنها لم تُضبط، ثم يُعاد تشغيل Kodi مرة واحدة. ويبقى خيار «إصلاح إصدار إعدادات الإضافات» في قسم الصيانة للتشغيل اليدوي."
+      ],
+      "from": "4.12.145"
+    },
+    {
+      "v": "4.12.144",
+      "en": [
+        "YouTube and Dex Hub tabs: with \"Opening: after 4 seconds\" the tab now waits 4 seconds before it opens (was 2)."
+      ],
+      "ar": [
+        "تبويبا يوتيوب وDex Hub: مع خيار «الفتح: بعد 4 ثوانٍ» ينتظر التبويب الآن 4 ثوانٍ قبل أن يُفتح (كانت ثانيتين)."
+      ]
+    },
+    {
+      "v": "4.12.143",
+      "en": [
+        "BetterPOV is no longer installed by itself at start-up. Install it when you want from the Add-on Portal.",
+        "Add-on Portal: مرقاب, ArabLite and Najd Prayer added."
+      ],
+      "ar": [
+        "لم يعد BetterPOV يُثبَّت تلقائيًا عند تشغيل Kodi، ويمكنك تثبيته متى شئت من بوابة الإضافات.",
+        "بوابة الإضافات: أُضيفت مرقاب وArabLite ومواقيت نجد للصلاة."
+      ]
+    },
+    {
+      "v": "4.12.142",
+      "en": [
+        "Light Player: updated to the latest Moonrise skin - lighter, full Dolby names, release date beside the title."
+      ],
+      "ar": [
+        "المشغّل الخفيف: حُدّث إلى أحدث إصدار من واجهة Moonrise؛ أخفّ، وأسماء Dolby كاملة، وتاريخ الإصدار بجانب العنوان."
+      ]
+    },
+    {
+      "v": "4.12.141",
+      "en": [
+        "Light Player: full width again, every rating keeps its number, shorter Sleep button label."
+      ],
+      "ar": [
+        "المشغّل الخفيف: عاد بعرضه الكامل، ويظهر رقم كل تقييم، واختُصر نص زر الإيقاف."
+      ]
+    },
+    {
+      "v": "4.12.140",
+      "en": [
+        "Player Style: Arctic Fuse 3, Glass and Light are listed directly on the page, with the Light Player colours and coloured ratings under them."
+      ],
+      "ar": [
+        "نمط المشغّل: تظهر الخيارات Arctic Fuse 3 والزجاجي والخفيف مباشرة في الصفحة، وتحتها ألوان المشغّل الخفيف والتقييمات الملوّنة."
+      ]
+    },
+    {
+      "v": "4.12.139",
+      "en": [
+        "Light Player: the current track is marked again in the audio and subtitle lists."
+      ],
+      "ar": [
+        "المشغّل الخفيف: عاد تمييز المسار الحالي في قائمتي الصوت والترجمة."
+      ]
+    },
+    {
+      "v": "4.12.138",
+      "en": [
+        "Light Player: the player screen is centred again; its colours can follow the film poster or day / night, and the ratings can be in colour (Customizations > Player > Player Style)."
+      ],
+      "ar": [
+        "المشغّل الخفيف: عادت شاشة المشغّل إلى المنتصف، ويمكن أن تتبع ألوانها ملصق الفيلم أو النهار والليل، ويمكن عرض التقييمات بالألوان (التخصيصات > المشغّل > نمط المشغّل)."
+      ]
+    },
+    {
+      "v": "4.12.137",
+      "en": [
+        "Light Player: the Arctic Fuse 3 info no longer shows over it, Stats opens TinyPPI, the codec logos row is hidden and the player screen is narrower."
+      ],
+      "ar": [
+        "المشغّل الخفيف: لم تعد معلومات Arctic Fuse 3 تظهر فوقه، وزر الإحصاءات يفتح TinyPPI، وأُخفي صف شعارات الترميز، وصارت شاشة المشغّل أضيق."
+      ]
+    },
+    {
+      "v": "4.12.136",
+      "en": [
+        "Customizations > Player: Player Style - choose the Arctic Fuse 3 player, the Glass Player or the new Light Player (OSD and pause screen from the Moonrise skin)."
+      ],
+      "ar": [
+        "التخصيصات > المشغّل: نمط المشغّل - اختر مشغّل Arctic Fuse 3 أو المشغّل الزجاجي أو المشغّل الخفيف الجديد (واجهة التحكم وشاشة الإيقاف المؤقت من واجهة Moonrise)."
+      ]
+    },
+    {
+      "v": "4.12.135",
+      "en": [
+        "Customizations > Home screen: Arabic Section Tab - show or hide the Arctic Fuse 3 hub with the Arabic lists (Shahid VIP, Arabic movies and series), now named \"Arabic Section\"."
+      ],
+      "ar": [
+        "التخصيصات > الصفحة الرئيسية: تبويب القسم العربي - إظهار قسم القوائم العربية في Arctic Fuse 3 (شاهد VIP والأفلام والمسلسلات العربية) أو إخفاؤه، وصار اسمه «القسم العربي»."
+      ]
+    },
+    {
+      "v": "4.12.134",
+      "en": [
+        "Seek Preview is shown as off on Android and no longer starts there - Android does not let Kodi run ffmpeg."
+      ],
+      "ar": [
+        "تظهر معاينة التقديم متوقفة على أندرويد ولم تعد تعمل فيه، لأن أندرويد لا يسمح لـ Kodi بتشغيل ffmpeg."
+      ]
+    },
+    {
+      "v": "4.12.133",
+      "en": [
+        "Arctic Fuse 3 New Look updated: new home menus and widgets, and a Shahid section."
+      ],
+      "ar": [
+        "تحديث المظهر الجديد لـ Arctic Fuse 3: قوائم وودجات رئيسية جديدة، وقسم لشاهد."
+      ],
+      "from": "4.12.131"
+    },
+    {
+      "v": "4.12.130",
+      "from": "4.12.122",
+      "en": [
+        "When BetterPOV is missing, AB Tools asks whether to install it once the screen is quiet: from its own repository, with your POV settings imported and the TMDb Helper players updated, then Kodi restarts once.",
+        "BetterPOV no longer opens by itself when Kodi starts, and its loading screen is gone.",
+        "Search All: BetterPOV joins the list.",
+        "Glass Player: the format flags no longer cover the chapters or cast panel.",
+        "Najd Smart Subtitles now installs on Android boxes (Shield, Fire TV)."
+      ],
+      "ar": [
+        "عندما يكون BetterPOV غير مثبّت، يسألك AB Tools بعد أن تهدأ الشاشة إن كنت تريد تثبيته: من مستودعه الخاص، مع استيراد إعدادات POV وتحديث مشغّلات TMDb Helper، ثم يُعاد تشغيل Kodi مرة واحدة.",
+        "لم يعد BetterPOV يفتح تلقائيًا عند تشغيل Kodi، وأُزيلت شاشة التحميل الخاصة به.",
+        "البحث الشامل: أُضيف BetterPOV إلى القائمة.",
+        "المشغّل الزجاجي: لم تعد شارات الصيغة تغطي لوحة الفصول أو طاقم العمل.",
+        "أصبحت ترجمة نجد الذكية تُثبَّت على أجهزة أندرويد (Shield وFire TV)."
+      ]
+    },
+    {
+      "v": "4.12.121",
+      "en": [
+        "Arctic Fuse 3 New Look (Customizations > Look): landscape section icons, new TMDb Helper nodes and home menus in one step. Your previous look is kept and can be restored."
+      ],
+      "ar": [
+        "المظهر الجديد لـ Arctic Fuse 3 (التخصيصات > المظهر العام): أيقونات أقسام أفقية وعُقد TMDb Helper وقوائم رئيسية جديدة بخطوة واحدة. يُحفظ مظهرك السابق ويمكن استعادته."
+      ]
+    },
+    {
+      "v": "4.12.120",
+      "en": [
+        "No more Kodi crash when the skin reloads while the AB Tools page is open (turning an add-on tab on or off, for example).",
+        "No more Kodi crash when closing the SkinVariables search window (Arctic Fuse 3 search)."
+      ],
+      "ar": [
+        "لم يعد Kodi يتوقف عند إعادة تحميل الواجهة وصفحة AB Tools مفتوحة (مثل تشغيل تبويب إضافة أو إيقافه).",
+        "لم يعد Kodi يتوقف عند إغلاق نافذة بحث SkinVariables (بحث Arctic Fuse 3)."
+      ]
+    },
+    {
+      "v": "4.12.119",
+      "en": [
+        "TMDbHelper: Next episodes are sorted by the show you watched most recently.",
+        "Glass badges are now in colour, by kind, and still see-through.",
+        "Arctic Fuse 3: landscape widgets of folders and custom nodes show their own image instead of the TMDbHelper picture."
+      ],
+      "ar": [
+        "TMDbHelper: ترتيب الحلقات التالية حسب المسلسل الذي شاهدته مؤخراً.",
+        "أصبحت الشارات الزجاجية ملوّنة حسب نوعها مع بقاء شفافيتها.",
+        "Arctic Fuse 3: تعرض الودجات الأفقية للمجلدات والعُقد المخصصة صورتها الخاصة بدل صورة TMDbHelper الاحتياطية."
+      ],
+      "from": "4.12.117"
+    },
+    {
+      "v": "4.12.116",
+      "en": [
+        "Search All: when the stream you pick does not play, the next one is tried by itself - in the filtered list, otherwise in All (up to 5). Switch: Customizations > Sources and subtitles.",
+        "Search All: the stream list is on the left and the title and plot on the right; Filter is now a button at the top of the list."
+      ],
+      "ar": [
+        "البحث الشامل: إذا لم تعمل الوصلة المختارة تُجرَّب الوصلة التالية تلقائياً - في القائمة المفلترة، وإلا في قائمة الكل (حتى 5 وصلات). المفتاح في: التخصيصات > المصادر والترجمة.",
+        "البحث الشامل: قائمة الوصلات على اليسار والعنوان والقصة على اليمين، وأصبحت التصفية زراً أعلى القائمة."
+      ],
+      "from": "4.12.115"
+    },
+    {
+      "v": "4.12.114",
+      "from": "4.12.111",
+      "en": [
+        "Customizations is tidier: four groups by screen - Look, Home screen, Player, Sources and subtitles.",
+        "Home screen holds everything for the AF3 home and its pages: Widgets Layout, My Lists, Streaming Services, the tabs, Plot Text Size, Watched percentage and Auto Trailers.",
+        "Skin Switcher and Glass widgets from AF3 moved to the new Skins section (was Skin Profiles).",
+        "YouTube TV interface: clean, consistent Arabic fonts, titles and plots aligned right; the fixes stay after YouTube updates."
+      ],
+      "ar": [
+        "أصبح قسم التخصيصات أوضح: أربع مجموعات حسب الشاشة - المظهر العام، والصفحة الرئيسية، والمشغّل، والمصادر والترجمة.",
+        "تضم مجموعة الصفحة الرئيسية كل ما يخص الصفحة الرئيسية لـ AF3 وصفحاتها: ترتيب الودجات، وقوائمي، وخدمات البث، والتبويبات، وحجم خط القصة، ونسبة المشاهدة، والتريلرات التلقائية.",
+        "انتقل مبدّل الواجهات وودجات الواجهة الزجاجية من AF3 إلى قسم الواجهات الجديد (كان ملفات الواجهات).",
+        "واجهة يوتيوب التلفزيونية: خطوط عربية واضحة ومتناسقة، والعناوين والقصة بمحاذاة اليمين، وتبقى الإصلاحات بعد تحديث يوتيوب."
+      ]
+    },
+    {
+      "v": "4.12.110",
+      "en": [
+        "No more crash when another add-on reloads the skin while the AB Tools page is open."
+      ],
+      "ar": [
+        "لم يعد Kodi ينهار عندما تعيد إضافة أخرى تحميل الواجهة وصفحة أدوات أبوكريم مفتوحة."
+      ]
+    },
+    {
+      "v": "4.12.109",
+      "en": [
+        "Glass Player is on by default.",
+        "The panel background now also sits behind the player's audio, subtitle and video settings.",
+        "New: choose how see-through the round player buttons are (Toggles > AF3: OSD Panel Background).",
+        "An extra started from a disc menu opens in the normal player, so pause, stop and the OSD work."
+      ],
+      "ar": [
+        "المشغّل الزجاجي مفعّل افتراضيًا.",
+        "خلفية اللوحات تظهر الآن أيضًا خلف إعدادات الصوت والترجمة والفيديو في المشغّل.",
+        "جديد: اختر درجة شفافية أزرار المشغّل الدائرية (التبديلات > AF3: خلفية لوحات المشغّل).",
+        "المادة الإضافية التي تُشغَّل من قائمة القرص تُفتح في المشغّل العادي، فيعمل الإيقاف المؤقت والإيقاف وشريط التحكم."
+      ]
+    },
+    {
+      "v": "4.12.108",
+      "en": [
+        "A Blu-ray ISO picked from Usenet in Search All now opens as a disc instead of freezing Kodi."
+      ],
+      "ar": [
+        "صورة قرص Blu-ray (ISO) المختارة من Usenet في «البحث الشامل» تُفتح الآن كقرص بدل أن تُجمّد Kodi."
+      ]
+    },
+    {
+      "v": "4.12.107",
+      "en": [
+        "The Disc Menu button shows again in the player after you start the film from a disc menu."
+      ],
+      "ar": [
+        "يظهر زر «قائمة القرص» من جديد في المشغّل بعد تشغيل الفيلم من قائمة القرص."
+      ]
+    },
+    {
+      "v": "4.12.106",
+      "en": [
+        "What's New comes up on screen by itself right after AB Tools updates - when nothing is playing and no window is open - showing what is new since your last version. It shows once; the menu entry still shows the last 10 versions."
+      ],
+      "ar": [
+        "تظهر شاشة \"ما الجديد\" تلقائيًا بعد تحديث أدوات أبوكريم مباشرةً - حين لا يُعرض شيء ولا توجد نافذة مفتوحة - وتعرض ما استجدّ منذ إصدارك السابق. تظهر مرة واحدة، ويبقى عنصر القائمة يعرض آخر 10 إصدارات."
+      ]
+    },
+    {
+      "v": "4.12.105",
+      "en": [
+        "AF3: OSD Panel Background (Mods > AF3 changes): a see-through background, sized to the list, behind the audio, subtitle and video lists of the player and the subtitle look panel, and one behind the playback speed bar - each with its own opacity (10-90 %), one colour for both.",
+        "The flags row under the player (WEB, 4K, Dolby Vision ...) steps aside while the speed bar is open, so the bar no longer draws over it; an option keeps it."
+      ],
+      "ar": [
+        "AF3: خلفية لوحات المشغّل (التعديلات > تغييرات AF3): خلفية شفافة بحجم القائمة خلف قوائم الصوت والترجمة والفيديو في المشغّل ولوحة مظهر الترجمة، وأخرى خلف شريط سرعة التشغيل - لكلٍّ منهما درجة عتامة خاصة (10-90 %) ولون واحد لهما.",
+        "يختفي صف الشارات أسفل المشغّل (WEB و4K وDolby Vision ...) ما دام شريط السرعة مفتوحًا، فلا يتداخل الشريط معه؛ ويمكن إبقاؤه من الخيارات."
+      ]
+    },
+    {
+      "v": "4.12.104",
+      "from": "4.12.81",
+      "en": [
+        "Arctic Fuse 3 takes tabs of its own: AF3: YouTube Tab and AF3: Dex Hub Tab (Mods > Tabs) open the add-on's full interface, Back returns to the previous tab; choose quick opening or after 2 seconds.",
+        "Dex Hub: DexWorld Tab (Mods > Tabs) adds the DexWorld tab inside the Dex Hub interface; Dex Hub focus zoom works on Arctic Fuse 3.",
+        "Patch results scroll and name each add-on.",
+        "Search All: refreshes faster while results arrive; while searching the left column counts the streams per resolution; the focused stream's details have no empty tiles; the disc image filter covers full Blu-ray folders.",
+        "Disc menus from debrid: the Disc Menu button shows on disc streams, Java menus open faster, the disc server runs on its own so Kodi no longer stands still after a stop, a menu that never starts returns to the movie, and a film started from the menu keeps playing in the normal player, with its OSD.",
+        "No restart window after updates or installs - changes apply at your next restart, repository links are set by themselves, and patches run sooner."
+      ],
+      "ar": [
+        "يقبل Arctic Fuse 3 تبويبات خاصة به: تبويب يوتيوب وتبويب Dex Hub (التعديلات > التبويبات) يفتحان الواجهة الكاملة للإضافة، ويعيدك زر الرجوع إلى التبويب السابق؛ مع خيار الفتح السريع أو بعد ثانيتين.",
+        "Dex Hub: يضيف تبويب DexWorld (التعديلات > التبويبات) تبويب DexWorld داخل واجهة Dex Hub؛ ويعمل تكبير التركيز في Dex Hub على Arctic Fuse 3.",
+        "صارت نتائج التصحيحات قابلة للتمرير وتذكر اسم كل إضافة.",
+        "البحث في كل المصادر: يُحدَّث أسرع أثناء وصول النتائج؛ وفي أثناء البحث يعرض العمود الأيسر عدد المصادر لكل دقة؛ ولم تعد في تفاصيل المصدر المحدد خانات فارغة؛ ويشمل مرشح صور الأقراص مجلدات Blu-ray الكاملة.",
+        "قوائم الأقراص من خدمات الديبريد: يظهر زر قائمة القرص على بثّ الأقراص، وتفتح قوائم Java أسرع، ويعمل خادم الأقراص مستقلًا فلا يتوقف Kodi بعد الإيقاف، وتعود القائمة التي لا تبدأ إلى الفيلم، ويستمر الفيلم الذي يبدأ من القائمة في المشغّل العادي مع لوحة التحكم.",
+        "لا نافذة تطلب إعادة التشغيل بعد التحديثات أو التثبيت؛ تُطبَّق التغييرات عند إعادة تشغيلك التالية، وتُربط المستودعات تلقائيًا، وتُنفَّذ التعديلات أسرع."
+      ]
+    },
+    {
+      "v": "4.12.80",
+      "en": [
+        "Subtitle look: the selected row is highlighted like the other player menus, rows are a little tighter, and the colour circles sit lower."
+      ],
+      "ar": [
+        "مظهر الترجمة: يُميَّز السطر المحدد كبقية قوائم المشغّل، وتقاربت الأسطر قليلًا، ونزلت دوائر الألوان قليلًا."
+      ]
+    },
+    {
+      "v": "4.12.79",
+      "en": [
+        "Ready for Arctic Fuse 3 55.12.32: the player info plot scrolls again."
+      ],
+      "ar": [
+        "جاهز لـArctic Fuse 3 ‏55.12.32: عادت قصة معلومات المشغّل تتمرر عموديًا."
+      ]
+    },
+    {
+      "v": "4.12.78",
+      "en": [
+        "The glass look stays on after every Arctic Fuse 3 update: Glass Look, Glass Player, glass and colours come back by themselves.",
+        "Subtitle Look opens after one second on its button, and the info line and player show up to six ratings.",
+        "Usenet: choose Premiumize, Newshosting and other providers from a list, pick which one is used first; Search All shows the news server (with its logo) and the indexer of each Usenet link."
+      ],
+      "ar": [
+        "يبقى المظهر الزجاجي مفعّلًا بعد كل تحديث لـArctic Fuse 3: يعود المظهر الزجاجي والمشغّل الزجاجي والزجاج والألوان تلقائيًا.",
+        "يُفتح مظهر الترجمة بعد ثانية واحدة على زرّه، ويعرض سطر المعلومات والمشغّل حتى ستة تقييمات.",
+        "يوزنت: اختر Premiumize أو Newshosting أو غيرهما من قائمة، وحدّد الخادم الذي يُستخدم أولًا؛ ويعرض البحث الشامل خادم الأخبار (بشعاره) والمفهرس لكل رابط يوزنت."
+      ],
+      "from": "4.12.70"
+    },
+    {
+      "v": "4.12.66",
+      "en": [
+        "Ready for Arctic Fuse 3 55.12.29: your info line style is kept after the update."
+      ],
+      "ar": [
+        "جاهز لـArctic Fuse 3 ‏55.12.29: يبقى نمط سطر المعلومات كما كان بعد التحديث."
+      ]
+    },
+    {
+      "v": "4.12.65",
+      "en": [
+        "Subtitle look opens after you rest two seconds on its button."
+      ],
+      "ar": [
+        "يُفتح مظهر الترجمة بعد الوقوف على زرّه ثانيتين."
+      ]
+    },
+    {
+      "v": "4.12.64",
+      "en": [
+        "Subtitle look: the screen dims behind it, and its text is larger with a shadow."
+      ],
+      "ar": [
+        "مظهر الترجمة: تُعتَّم الشاشة خلفه، وصار نصه أكبر مع ظل."
+      ]
+    },
+    {
+      "v": "4.12.63",
+      "from": "4.12.61",
+      "en": [
+        "The YouTube add-on now installs together with AB Tools, from repository.taiseer.",
+        "Arctic Fuse 3 trailers now come from the YouTube add-on (NewPipe removed), or from IMDb: Toggles > AF3 Auto Trailers > Source.",
+        "When YouTube refuses a trailer, the IMDb trailer of the same title plays instead - automatic trailers and the Trailer button alike."
+      ],
+      "ar": [
+        "صارت إضافة YouTube تُثبَّت مع أدوات AB من مستودع repository.taiseer.",
+        "صارت تريلرات Arctic Fuse 3 تأتي من إضافة YouTube (أُزيلت NewPipe) أو من IMDb: التبديلات > التريلرات التلقائية (AF3) > المصدر.",
+        "عندما يرفض YouTube تشغيل تريلر، يُشغَّل تريلر العنوان نفسه من IMDb بدلًا منه، في التريلرات التلقائية وزر التريلر على حدٍّ سواء."
+      ]
+    },
+    {
+      "v": "4.12.58",
+      "en": [
+        "Subtitle look opens at once when its button is focused."
+      ],
+      "ar": [
+        "يُفتح مظهر الترجمة فورًا عند الوقوف على زرّه."
+      ]
+    },
+    {
+      "v": "4.12.57",
+      "en": [
+        "Subtitle look is shorter: show, delay, auto sync, height, font, size, colour and position."
+      ],
+      "ar": [
+        "صار مظهر الترجمة أقصر: الإظهار والتأخير والمزامنة التلقائية والارتفاع والخط والحجم واللون والموضع."
+      ]
+    },
+    {
+      "v": "4.12.56",
+      "en": [
+        "Fixed: right after an Arctic Fuse 3 update the player menu could open without its icons and buttons until playback ended."
+      ],
+      "ar": [
+        "إصلاح: بعد تحديث Arctic Fuse 3 مباشرة قد تُفتح قائمة المشغّل بلا أيقونات وأزرار حتى ينتهي التشغيل."
+      ]
+    },
+    {
+      "v": "4.12.55",
+      "en": [
+        "Subtitle look in the Arctic Fuse 3 player: opens by itself when you rest on its button, and has no background, like the other player menus."
+      ],
+      "ar": [
+        "مظهر الترجمة في مشغّل Arctic Fuse 3: يفتح تلقائيًا عند الوقوف على زرّه، وبلا خلفية مثل بقية قوائم المشغّل."
+      ]
+    },
+    {
+      "v": "4.12.53",
+      "en": [
+        "Arctic Fuse 3 start-up logo moved down to the skin's original position."
+      ],
+      "ar": [
+        "نُقل شعار بدء التشغيل في Arctic Fuse 3 إلى الأسفل، إلى موضعه الأصلي في الواجهة."
+      ]
+    },
+    {
+      "v": "4.12.52",
+      "en": [
+        "Fixed: after an Arctic Fuse 3 update the skin could keep reloading by itself (widget menu rebuilt again and again)."
+      ],
+      "ar": [
+        "إصلاح: بعد تحديث Arctic Fuse 3 قد تظل الواجهة تعيد تحميل نفسها مرارًا (إعادة بناء قائمة الودجات مرة بعد مرة)."
+      ]
+    },
+    {
+      "v": "4.12.51",
+      "en": [
+        "AF3 Glass Look: the star rating pill change of 4.12.50 is removed - the info pills look as AF3 draws them."
+      ],
+      "ar": [
+        "المظهر الزجاجي في AF3: أُزيل تعديل كبسولة النجوم من 4.12.50، فتظهر كبسولات المعلومات كما يرسمها AF3."
+      ]
+    },
+    {
+      "v": "4.12.49",
+      "from": "4.12.48",
+      "en": [
+        "Dex Hub opens in the skin you use (AF3 or any other): it no longer switches Kodi to the Dex Hub skin or installs it.",
+        "Search All also opens from an IMDb id alone, so AIOStreams 1.4.3 widgets can use AB Search All as their stream picker."
+      ],
+      "ar": [
+        "يفتح Dex Hub داخل السكن الذي تستخدمه (AF3 أو غيره)، ولم يعد يبدّل كودي إلى سكن Dex Hub أو يثبّته.",
+        "تفتح «كل المصادر» الآن برقم IMDb وحده، فتستطيع ودجات AIOStreams 1.4.3 استخدامها لاختيار الروابط."
+      ]
+    },
+    {
+      "v": "4.12.47",
+      "en": [
+        "AF3 50.12.14: the Default OSD keeps its pill-style tags after the skin made pills optional."
+      ],
+      "ar": [
+        "AF3 50.12.14: تحتفظ الواجهة الافتراضية للتشغيل بالوسوم على شكل كبسولات بعد أن جعلها السكن اختيارية."
+      ]
+    },
+    {
+      "v": "4.12.42",
+      "en": [
+        "Glass Player: notifications (like Najd's subtitle status) no longer cover the time row.",
+        "Search All with AIOStreams 1.4.2: the player shows the film's own plot, names and art, not the release details (which showed as boxes)."
+      ],
+      "ar": [
+        "المشغّل الزجاجي: لم تعد الإشعارات (مثل حالة ترجمة نجد) تغطي سطر الوقت.",
+        "كل المصادر مع AIOStreams 1.4.2: يعرض المشغّل قصة الفيلم وأسماءه وصوره، لا تفاصيل الإصدار التي كانت تظهر مربعات."
+      ]
+    },
+    {
+      "v": "4.12.41",
+      "en": [
+        "Glass Player: the progress bar shows chapter marks, and dots for EDL cuts and scene markers (as in AF3's own player)."
+      ],
+      "ar": [
+        "المشغّل الزجاجي: يعرض شريط التقدّم علامات الفصول، ونقاطاً لمقاطع EDL وعلامات المشاهد (كما في مشغّل AF3 الأصلي)."
+      ]
+    },
+    {
+      "v": "4.12.40",
+      "en": [
+        "Najd Smart Subtitles is your choice: in Mods > Najd Smart Subtitles you can remove it (your previous subtitle service comes back) or tell AB Tools not to install it. AB Tools then leaves it out until you choose \"Install / update Najd\" there. Najd's settings and keys are kept."
+      ],
+      "ar": [
+        "ترجمة نجد الذكية باختيارك: من التخصيصات ← ترجمة نجد الذكية يمكنك إزالتها (فتعود خدمة الترجمة السابقة) أو طلب عدم تثبيتها، ولن يثبّتها AB Tools بعد ذلك حتى تختار «تثبيت نجد أو تحديثها» من هناك. تبقى إعدادات نجد ومفاتيحها محفوظة."
+      ]
+    },
+    {
+      "v": "4.12.39",
+      "from": "4.12.37",
+      "en": [
+        "Faster boot: AB Tools runs one patch check at a time, and opening AB Tools no longer starts a second full check while the box is starting.",
+        "Glass Player: the AF3 \"Press down\" hint (playlist / bookmarks / cast) is shown under the buttons.",
+        "Search All: streams that come from AIOStreams itself show the AIOStreams logo.",
+        "[B]What's new in Najd Smart Subtitles 2.9.7.11[/B]",
+        "[B]1) A fallback subtitle when the built-in one fails[/B]\n      - If the built-in subtitle is a picture subtitle (PGS), missing, or the video is not MKV, Najd no longer stops with an error.\n      - It asks: \"Download a matching subtitle and translate it to Arabic with AI?\" - Ignore or Yes.\n      - On Yes it searches SubDL, OpenSubtitles and SubSource for a subtitle that matches the release (Blu-ray, WEB...).\n      - Language order: English, Korean, Japanese, Russian, Spanish, French, Portuguese, German, Turkish, Italian, Chinese.\n      - It is timed to the video itself, even when the video's own subtitle is a picture one.\n      - Then it is translated and plays right away.\n      - On Ignore the message closes quietly and nothing happens.",
+        "[B]2) Fewer downloads, sites at their limit are skipped[/B]\n      - At most 4 downloads per request; it stops at the first matching subtitle.\n      - When a site or add-on is out of downloads, the other sources are used.\n      - The OpenSubtitles window no longer repeats after the first time.\n      - Fixed: OpenSubtitles results without a release name were all left out.",
+        "[B]3) Translation in parts[/B]\n      - The 10 minutes from where you are are translated, then the film starts.\n      - The rest is translated in the background ahead of where you watch.\n      - What is translated is kept; back in the film it carries on where it stopped, with no new download or translation.",
+        "[B]4) Finished subtitles are saved and play by themselves[/B]\n      - After correcting, timing or translating, the result is saved.\n      - Playing the title again uses it right away - no download, no AI work again.\n      - It is also in the subtitle list as \"Saved subtitle for this title\".\n      - If you pick another subtitle or re-time it, the saved one stays out of your way.",
+        "[B]5) Saved file names[/B]\n      - A film by its full title and year.\n      - An episode by the show name with season and episode, e.g. Prisoner 951 S01E02.\n      - Built-in subtitles were saved under one name and overwrote each other - no more.",
+        "[B]6) Key checks[/B]\n      - The OpenSubtitles check is real now: it signs in and shows today's downloads left.\n      - A user name and password without an API key gets a note that signing in needs the key.",
+        "[B]7) Problem report[/B]\n      - Send it by WhatsApp, Telegram or e-mail, or copy it or save it as a file.",
+        "[B]8) Other[/B]\n      - The \"What's new\" window no longer opens at start or after an update; it is in the add-on's settings."
+      ],
+      "ar": [
+        "إقلاع أسرع: يشغّل AB Tools فحص الباتشات مرة واحدة في كل وقت، ولم يعد فتح AB Tools أثناء الإقلاع يبدأ فحصاً كاملاً ثانياً.",
+        "المشغّل الزجاجي: تظهر عبارة AF3 «اضغط للأسفل» (قائمة التشغيل أو العلامات أو طاقم العمل) تحت الأزرار.",
+        "كل المصادر: تظهر شعار AIOStreams على المصادر القادمة من AIOStreams نفسها.",
+        "[B]ما الجديد في إضافة ترجمة نجد 2.9.7.11[/B]",
+        "[B]١) ترجمة بديلة عند فشل الترجمة المدمجة[/B]\n      - إذا كانت الترجمة المدمجة صورية (PGS)، أو غير موجودة، أو الفيديو ليس MKV، لا تتوقف الإضافة برسالة خطأ.\n      - يظهر سؤال: «هل تريد تنزيل ترجمة مطابقة وترجمتها إلى العربية بالذكاء الاصطناعي؟» والخياران: تجاهل أو نعم.\n      - عند «نعم» تبحث في SubDL وOpenSubtitles وSubSource عن ترجمة تطابق نسخة الفيلم (Blu-ray أو WEB…).\n      - ترتيب اللغات: الإنجليزية، الكورية، اليابانية، الروسية، الإسبانية، الفرنسية، البرتغالية، الألمانية، التركية، الإيطالية، الصينية.\n      - يُضبط توقيتها على توقيت الفيديو نفسه، حتى لو كانت ترجمته صورية.\n      - ثم تُترجم وتُشغَّل مباشرة.\n      - عند «تجاهل» تُغلق الرسالة بهدوء ولا يحدث شيء.",
+        "[B]٢) توفير التنزيلات وتجاوز المواقع التي نفد حدّها[/B]\n      - سقف 4 تنزيلات للطلب كله، وتتوقف عند أول ترجمة مطابقة.\n      - إذا نفد حدّ موقع أو إضافة تنتقل الإضافة إلى بقية المصادر.\n      - لا تتكرر نافذة OpenSubtitles بعد المرة الأولى.\n      - إصلاح خطأ كان يستبعد كل نتائج OpenSubtitles التي ليس لها اسم نسخة.",
+        "[B]٣) ترجمة على أجزاء[/B]\n      - تُترجم 10 دقائق من الموضع الذي أنت عنده، ثم يبدأ الفيلم.\n      - الباقي يُترجم في الخلفية أمام موضع مشاهدتك.\n      - ما تُرجم يُحفظ، وإذا رجعت للفيلم يكمل من حيث توقف دون تنزيل أو ترجمة من جديد.",
+        "[B]٤) حفظ الترجمة المنتهية وتشغيلها تلقائياً[/B]\n      - بعد انتهاء التصحيح أو الضبط أو الترجمة تُحفظ النتيجة.\n      - عند إعادة تشغيل العمل تُشغَّل تلقائياً دون تنزيل أو إعادة عمل الذكاء الاصطناعي.\n      - تظهر أيضاً في قائمة الترجمة كسطر «الترجمة المحفوظة لهذا العمل».\n      - إذا اخترت ترجمة أخرى أو أعدت ضبط التوقيت تُترك المحفوظة ولا تتعارض معك.",
+        "[B]٥) أسماء الملفات المحفوظة[/B]\n      - الفيلم باسمه الكامل مع السنة.\n      - المسلسل باسمه مع الموسم والحلقة، مثل: Prisoner 951 S01E02.\n      - كانت الترجمات المدمجة تُحفظ باسم واحد وتكتب فوق بعضها، وهذا انتهى.",
+        "[B]٦) فحص المفاتيح[/B]\n      - فحص OpenSubtitles صار حقيقياً: يسجّل الدخول فعلاً ويعرض المتبقي من التنزيلات اليوم.\n      - إذا أدخلت اسم المستخدم وكلمة المرور بلا مفتاح API يُنبّهك بأن تسجيل الدخول لا يعمل بدون المفتاح.",
+        "[B]٧) تقرير المشكلة[/B]\n      - يمكن إرساله بالواتساب أو تيليجرام أو البريد الإلكتروني، أو نسخه أو تنزيله كملف.",
+        "[B]٨) أخرى[/B]\n      - لم تعد نافذة «ما الجديد» تظهر عند التشغيل أو التحديث، وتجدها في إعدادات الإضافة."
+      ]
+    },
+    {
+      "v": "4.12.36",
+      "en": [
+        "AF3: Watched percentage has a new mode - a thin progress bar on every poster (like Netflix) with the number on the focused item. Shows and seasons show watched episodes (e.g. 3/10) instead of a percentage (needs AF3 50.12.11)."
+      ],
+      "ar": [
+        "AF3: نسبة المشاهدة: وضع جديد - شريط تقدّم رفيع على كل ملصق (كما في Netflix) مع الرقم للعنصر المحدد. وتعرض المسلسلات والمواسم عدد الحلقات المشاهَدة (مثل 3/10) بدل النسبة (يتطلّب AF3 50.12.11)."
+      ]
+    },
+    {
+      "v": "4.12.35",
+      "en": [
+        "AF3: the watched percentage now sits in a capsule joined to the progress circle, and \"AF3: Watched percentage\" offers three choices: focused item only (default), all items, or hidden (needs AF3 50.12.9)."
+      ],
+      "ar": [
+        "AF3: صارت نسبة المشاهدة في كبسولة ملاصقة لدائرة التقدّم، ويقدّم «AF3: نسبة المشاهدة» ثلاثة خيارات: للعنصر المحدد فقط (الافتراضي)، أو لكل العناصر، أو مخفية (يتطلّب AF3 50.12.9)."
+      ]
+    },
+    {
+      "v": "4.12.34",
+      "en": [
+        "TMDbHelper in Arabic: when the translation is installed or restored, a note says to restart Kodi so it shows."
+      ],
+      "ar": [
+        "TMDbHelper بالعربية: عند تثبيت الترجمة أو استعادتها تظهر ملاحظة بضرورة إعادة تشغيل Kodi لتظهر الترجمة."
+      ]
+    },
+    {
+      "v": "4.12.33",
+      "en": [
+        "AF3: \"Plot on the Right\" is removed - the plot stays in its normal place (update AF3 to 50.12.8)."
+      ],
+      "ar": [
+        "AF3: أُزيلت ميزة «القصة على اليمين»، فتبقى القصة في مكانها المعتاد (حدِّث AF3 إلى 50.12.8)."
+      ]
+    },
+    {
+      "v": "4.12.32",
+      "en": [
+        "TMDbHelper in Arabic: a full Arabic translation (every string of TMDbHelper 6.22) is installed into TMDbHelper and restored after its updates."
+      ],
+      "ar": [
+        "TMDbHelper بالعربية: تُثبَّت ترجمة عربية كاملة (كل نصوص TMDbHelper 6.22) داخل TMDbHelper، وتُعاد بعد تحديثاته."
+      ]
+    },
+    {
+      "v": "4.12.31",
+      "en": [
+        "AF3: new switch \"AF3: Watched percentage\" - the watched percentage as a number (e.g. 45%) above the progress circle on posters and thumbnails (needs AF3 50.12.7)."
+      ],
+      "ar": [
+        "AF3: مفتاح جديد «AF3: نسبة المشاهدة» يعرض نسبة المشاهدة رقمًا (مثل 45%) فوق دائرة التقدّم على الملصقات والصور المصغّرة (يتطلّب AF3 50.12.7)."
+      ]
+    },
+    {
+      "v": "4.12.30",
+      "from": "4.12.22",
+      "en": [
+        "Search All shows every add-on with its icon: on the left one add-on per line with its icon, name and stream count (a turning busy ring while it searches); icons on the filter tabs and on each stream card. Usenet and My folders have icons too, also as the service of their streams.",
+        "When the search ends, Search All goes to the All tab with the best stream (the top one) selected.",
+        "The filter tabs work one at a time (an add-on, a quality or a service), every stream shows its badges in every tab, and an add-on with no streams no longer gets a tab.",
+        "The stream details on the left (resolution, video, HDR / Dolby Vision, audio, channels, release, service) show badges and the service logo instead of text - in Search All and in the Fen Light, Red Light, POV and Umbrella source windows.",
+        "Arctic Fuse 3 no longer freezes because of stacked widgets - also with a skin user profile and after the home menus are rebuilt."
+      ],
+      "ar": [
+        "يعرض Search All كل إضافة بأيقونتها: على اليسار كل إضافة في سطر بأيقونتها واسمها وعدد روابطها (وحلقة انتظار دوّارة أثناء بحثها)، والأيقونات على أزرار التصفية وعلى بطاقة كل رابط. ولـ Usenet ومجلداتي أيقونتان أيضًا، وتظهران كذلك خدمةً لروابطهما.",
+        "عند انتهاء البحث ينتقل Search All إلى «الكل» ويحدّد أفضل رابط، وهو الأول في القائمة.",
+        "تعمل أزرار التصفية واحدًا في كل مرة (إضافة أو دقة أو خدمة)، وتظهر شارات كل رابط في كل تبويب، ولم تعد الإضافة التي لا روابط لها تحصل على زر.",
+        "تفاصيل الرابط على اليسار (الدقة، والفيديو، وHDR وDolby Vision، والصوت، والقنوات، والإصدار، والخدمة) تظهر شاراتٍ وشعارَ الخدمة بدل النص، في Search All وفي نوافذ المصادر في Fen Light وRed Light وPOV وUmbrella.",
+        "لم تعد واجهة Arctic Fuse 3 تتجمّد بسبب الصفوف المتتابعة، حتى مع ملف مستخدم للواجهة وبعد إعادة بناء القوائم الرئيسية."
+      ]
+    },
+    {
+      "v": "4.12.21",
+      "en": [
+        "Najd never takes subtitle timing from another cut of the film (Director's Cut vs Theatrical), keeps the video's own subtitle timing after a slow read, and opens easynews links reliably.",
+        "a4kSubtitles no longer logs an error when a stream is too slow to hash."
+      ],
+      "ar": [
+        "لا تأخذ نجد توقيت الترجمة من نسخة أخرى للفيلم (نسخة المخرج مقابل النسخة السينمائية)، وتحتفظ بتوقيت ترجمة الفيديو نفسه بعد قراءة بطيئة، وتفتح روابط easynews بثبات.",
+        "لم تعد a4kSubtitles تسجّل خطأً عندما يكون البث أبطأ من أن يُحسب بصمته."
+      ]
+    },
+    {
+      "v": "4.12.20",
+      "en": [
+        "Glass Player: the button row sits a little lower and the focused button's name is a little larger."
+      ],
+      "ar": [
+        "المشغّل الزجاجي: صفّ الأزرار أخفض قليلًا، واسم الزر المحدد أكبر قليلًا."
+      ]
+    },
+    {
+      "v": "4.12.19",
+      "en": [
+        "AF3 Glass Look: the info pills (the \"i\" box, 4K, HDR...) are see-through glass again with the newer skin - the white \"i\" no longer disappears on a white box."
+      ],
+      "ar": [
+        "المظهر الزجاجي في AF3: عادت أقراص المعلومات (مربع «i» و4K وHDR...) زجاجية شفافة مع الواجهة الأحدث، فلم تعد علامة «i» البيضاء تختفي فوق مربع أبيض."
+      ]
+    },
+    {
+      "v": "4.12.18",
+      "from": "4.12.18",
+      "en": [
+        "Arctic Fuse 3 no longer freezes when you scroll fast through the stacked widgets in the hubs."
+      ],
+      "ar": [
+        "لم تعد واجهة Arctic Fuse 3 تتجمّد عند التمرير السريع بين الصفوف المتتابعة في الأقسام."
+      ]
+    },
+    {
+      "v": "4.12.17",
+      "from": "4.12.16",
+      "en": [
+        "Najd shows its subtitle status with the skin's standard notification instead of its own box on the video; in Arctic Fuse 3 its text is smaller."
+      ],
+      "ar": [
+        "تعرض نجد حالة الترجمة بإشعار الواجهة المعتاد بدلاً من مربعها الخاص فوق الفيديو، وبخط أصغر في Arctic Fuse 3."
+      ]
+    },
+    {
+      "v": "4.12.15",
+      "from": "4.12.14",
+      "en": [
+        "Najd updated with its author's latest fixes: no subtitle of a look-alike series, cleaner names before searching, SubSource when SubDL's daily limit runs out, and «re-time» on the subtitle inside the video part by part.",
+        "The player's sync button makes the same choice as Najd's «re-time»."
+      ],
+      "ar": [
+        "حُدّثت نجد بآخر إصلاحات صاحبها: لا ترجمة لمسلسل يشبه اسمه، وتنظيف الأسماء قبل البحث، والانتقال إلى SubSource عند نفاد حد SubDL، و«أعد الضبط» على الترجمة المدمجة جزءاً جزءاً.",
+        "زر المزامنة في المشغّل يختار الطريقة نفسها التي يختارها «أعد الضبط» في نجد."
+      ]
+    },
+    {
+      "v": "4.12.14",
+      "en": [
+        "AF3 3.5.7 (skin 50.11.98): the Glass Look bold play time and dimmed duration in the player apply again after the skin's colour clean-up."
+      ],
+      "ar": [
+        "AF3 3.5.7 (الواجهة 50.11.98): يعود في المظهر الزجاجي خط وقت التشغيل العريض وتعتيم المدة في المشغّل بعد تنظيف ألوان الواجهة."
+      ]
+    },
+    {
+      "v": "4.12.13",
+      "en": [
+        "Boxes without a clock battery (such as the AM9 Pro) now have the right time from the first seconds after a boot, so add-ons connect at once instead of failing for a minute or two."
+      ],
+      "ar": [
+        "أصبحت الأجهزة التي لا تحوي بطارية ساعة (مثل AM9 Pro) تعرف الوقت الصحيح منذ الثواني الأولى بعد التشغيل، فتتصل الإضافات فورًا بدل أن تتعثر دقيقة أو دقيقتين."
+      ]
+    },
+    {
+      "v": "4.12.12",
+      "en": [
+        "The \"AF3: OSD Flags Style\" picker is redesigned: larger previews, each style's description on its own card, and a check mark on the style in use.",
+        "All FR-Badges styles are rebuilt from the latest set, with new language flags and Glass-Player-size player pills."
+      ],
+      "ar": [
+        "أُعيد تصميم نافذة اختيار \"AF3: نمط شارات OSD\": معاينات أكبر، ووصف كل نمط على بطاقته، وعلامة على النمط المستخدم.",
+        "أُعيد بناء كل أنماط شارات FR-Badges من أحدث مجموعة، مع أعلام لغات جديدة وشارات مشغّل بحجم المشغّل الزجاجي."
+      ]
+    },
+    {
+      "v": "4.12.11",
+      "en": [
+        "Najd is updated to its author's latest release: it can time a subtitle on the film's own speech (Whisper), syncs more carefully, and reads the subtitle inside more links.",
+        "Najd uses the AI key saved in Dex Hub only if you allow it: it asks you once, since it spends that key's tokens.",
+        "All of Najd's text and its picture guide are now in Modern Standard Arabic.",
+        "The player's sync button now times the subtitle on screen with Najd, whatever its source."
+      ],
+      "ar": [
+        "حُدِّثت نجد إلى أحدث إصدار من صاحبها: تستطيع ضبط الترجمة على كلام الفيلم نفسه (Whisper)، وتزامن بحذر أكبر، وتقرأ الترجمة المدمجة في روابط أكثر.",
+        "لا تستعمل نجد مفتاح الذكاء الاصطناعي المحفوظ في Dex Hub إلا بإذنك: تسألك مرة واحدة، لأنه يُستهلك من رصيد ذلك المفتاح.",
+        "أصبحت كل نصوص نجد وصور الشرح فيها بالعربية الفصحى.",
+        "أصبح زر المزامنة في المشغّل يضبط الترجمة المعروضة بنجد، أيًّا كان مصدرها."
+      ],
+      "from": "4.12.9"
+    },
+    {
+      "v": "4.12.8",
+      "en": [
+        "Usenet results in Search All now show the same stream badges as the other results (Blu-ray, Dolby Vision, HDR, HEVC, Atmos, TrueHD, 7.1 ...)."
+      ],
+      "ar": [
+        "أصبحت نتائج Usenet في «كل المصادر» تعرض شارات البث نفسها التي تعرضها النتائج الأخرى (Blu-ray وDolby Vision وHDR وHEVC وAtmos وTrueHD و7.1 وغيرها)."
+      ]
+    },
+    {
+      "v": "4.12.7",
+      "en": [
+        "Najd now times any subtitle that plays in Kodi, whatever add-on or file it comes from: on the subtitle inside the video, or on the sound when there is none. Najd > Settings > Time subtitles from other sources.",
+        "While Najd does this, the AutoSync of DexSubtitles and Dex Hub rests, so a subtitle is not timed twice."
+      ],
+      "ar": [
+        "أصبحت نجد تضبط توقيت أي ترجمة تعمل في كودي، أيًّا كانت الإضافة أو الملف الذي جاءت منه: على الترجمة المدمجة في الفيديو، أو على الصوت إن لم توجد. نجد > الإعدادات > اضبط الترجمات من المصادر الأخرى.",
+        "وما دامت نجد تقوم بذلك يتوقف الضبط التلقائي في DexSubtitles وDex Hub، حتى لا تُضبط الترجمة مرتين."
+      ]
+    },
+    {
+      "v": "4.12.6",
+      "en": [
+        "Najd Smart Subtitles is now your Arabic subtitle service: Arabic subtitles from three sites, fixed, timed to the audio and proofread by AI, or the video's own subtitle translated when none exists. Mods > Najd Smart Subtitles.",
+        "On Dex Hub videos Najd lets Dex Hub's own subtitle go first, and it uses the AI key you already gave Dex Hub.",
+        "When the video already carries an Arabic subtitle, Najd turns it on for you.",
+        "Najd tells you when it needs a subtitle-site key (SubDL, SubSource or OpenSubtitles) to search by itself.",
+        "Dolby Vision FEL / MEL films show a 12-BIT badge, matching the playback info."
+      ],
+      "ar": [
+        "أصبحت ترجمة نجد الذكية خدمة الترجمة العربية لديك: ترجمات عربية من ثلاثة مواقع، مصحّحة ومضبوطة على الصوت ومدقّقة بالذكاء الاصطناعي، أو تُترجَم الترجمة المدمجة في الفيديو إن لم توجد ترجمة. التخصيصات > ترجمة نجد الذكية.",
+        "في فيديوهات Dex Hub تترك نجد الأولوية لترجمة Dex Hub نفسها، وتستخدم مفتاح الذكاء الاصطناعي الذي أدخلته في Dex Hub.",
+        "إذا كان الفيديو يحتوي على ترجمة عربية، تفعّلها نجد تلقائيًّا.",
+        "تنبّهك نجد إذا احتاجت مفتاح موقع ترجمة (SubDL أو SubSource أو OpenSubtitles) لتبحث وحدها.",
+        "تظهر شارة 12-BIT لأفلام Dolby Vision من نوع FEL أو MEL، مطابقةً لمعلومات التشغيل."
+      ],
+      "from": "4.12.1"
+    },
+    {
+      "v": "4.12.0",
+      "en": [
+        "New licence: AB Tools stays free for your own use; sharing it elsewhere, in whole or in part, now needs permission (LICENSE.txt).",
+        "Seek Preview, the CPU Benchmark and the Glass Player Statistics window were rewritten; they work as before."
+      ],
+      "ar": [
+        "ترخيص جديد: يبقى AB Tools مجانيًّا لاستخدامك الشخصي، أما نشره في مكان آخر كليًّا أو جزئيًّا فيحتاج الآن إلى إذن (LICENSE.txt).",
+        "أُعيدت كتابة معاينة التقديم واختبار أداء المعالج ونافذة الإحصاءات في المشغّل الزجاجي، وهي تعمل كما كانت."
+      ]
+    },
+    {
+      "v": "4.11.9",
+      "en": [
+        "The AB Tools service starts with Kodi again, so patches are checked at boot instead of the first time you open Search All or the menu."
+      ],
+      "ar": [
+        "أصبحت خدمة AB Tools تبدأ مع تشغيل Kodi من جديد، فتُفحص الترقيعات عند الإقلاع بدلًا من أول مرة تفتح فيها البحث الشامل أو القائمة."
+      ]
+    },
+    {
+      "v": "4.11.8",
+      "en": [
+        "Search (AF3 search page): a long press or the context-menu key on a result opens a menu again: Information, Play/Open, and TMDbHelper's Play with, Browse lists, Sync options, Refresh details and Add to library.",
+        "Kodi 22 no longer crashes when you back out of TMDbHelper's player list (for example after choosing a movie on the search page).",
+        "AF3: Default OSD also turns the two-line information bar off while it is on, so the upstream one-row info line shows."
+      ],
+      "ar": [
+        "البحث (صفحة البحث في AF3): الضغط المطوّل أو زر القائمة السياقية على أي نتيجة يفتح قائمة من جديد: المعلومات، والتشغيل أو الفتح، وخيارات TMDbHelper: التشغيل باستخدام، وتصفّح القوائم، وخيارات المزامنة، وتحديث التفاصيل، والإضافة إلى المكتبة.",
+        "لم يعد Kodi 22 ينهار عند الرجوع من قائمة مشغّلات TMDbHelper (مثلًا بعد اختيار فيلم من صفحة البحث).",
+        "AF3: يعطّل خيار «الواجهة الافتراضية للمشغّل» أيضًا شريط المعلومات ذا السطرين ما دام مفعّلًا، ليظهر سطر المعلومات الأصلي في صف واحد."
+      ]
+    },
+    {
+      "v": "4.11.6",
+      "from": "4.11.0",
+      "en": [
+        "Search All: Usenet (Mods) streams releases straight from your own news server - no debrid and no download. Add a news server (or your EasyNews account) and a Newznab indexer, and a Usenet source joins Search All.",
+        "AIOStreams Usenet results (NZB streams) now show in Search All and play through the same engine. Seeking works; season packs play the right episode; compressed or password-protected releases are refused with a message.",
+        "Premiumize results show in Search All again when a release is also cached on another debrid service: one row per service, and the PM filter chip is back.",
+        "The debrid service logos in Search All (RD, AD, PM, TB, EN ...) are in colour.",
+        "Search All stays fast with thousands of streams, and the source grid shows the add-ons only (no scraper chips).",
+        "Usenet needs both a news server and a Newznab indexer in Mods > Search All: Usenet; it now also works when Kodi skipped the AB Tools service at boot.",
+        "Fixed: Kodi could hang when a Usenet stream started.",
+        "Usenet streams no longer stop after a few seconds: the Usenet server now runs as its own process."
+      ],
+      "ar": [
+        "يبثّ خيار «البحث الشامل: يوزنت» (التخصيصات) الإصدارات مباشرةً من خادم الأخبار الخاص بك دون خدمة Debrid ودون تنزيل. أضف خادم أخبار (أو حسابك في EasyNews) ومفهرس Newznab، فينضمّ مصدر يوزنت إلى البحث الشامل.",
+        "تظهر الآن نتائج يوزنت من AIOStreams (بثّ NZB) في البحث الشامل وتُشغَّل بالمحرّك نفسه. يعمل التقديم والترجيع، وتُشغَّل الحلقة الصحيحة من حزم المواسم، وتُرفض الإصدارات المضغوطة أو المحمية بكلمة مرور مع رسالة توضّح السبب.",
+        "تظهر نتائج Premiumize في البحث الشامل مجددًا عندما يكون الإصدار مخزّنًا أيضًا في خدمة Debrid أخرى: صفّ لكل خدمة، وعاد زرّ التصفية PM.",
+        "صارت شعارات خدمات Debrid في البحث الشامل (RD وAD وPM وTB وEN وغيرها) ملوّنة.",
+        "يبقى البحث الشامل سريعًا مع آلاف المصادر، وتعرض شبكة المصادر الإضافات فقط دون أزرار أدوات الكشط.",
+        "يتطلّب يوزنت خادم أخبار ومفهرس Newznab معًا في التخصيصات > البحث الشامل: يوزنت، وصار يعمل أيضًا إذا لم يشغّل Kodi خدمة AB Tools عند الإقلاع.",
+        "أُصلح تعليق Kodi الذي قد يحدث عند بدء بثّ من يوزنت.",
+        "لم يعد بثّ يوزنت يتوقف بعد ثوانٍ: صار خادم يوزنت يعمل في عملية مستقلة."
+      ]
+    },
+    {
+      "v": "4.10.9",
+      "from": "4.10.8",
+      "en": [
+        "AF3: Default OSD (Mods > AF3 changes) brings back upstream Arctic Fuse 3's info line: the item details as outlined tags and the star rating on a solid pill, with the Plain text / Pill choice in Skin settings > Information. Needs AF3 50.11.87 or newer.",
+        "POV plays full Blu-ray disc releases (BDMV with .m2ts files) from debrid: the movie's main feature plays, and the Disc Menu button can reopen it as a disc."
+      ],
+      "ar": [
+        "يعيد خيار «AF3: الواجهة الافتراضية للمشغّل» (التخصيصات > تغييرات AF3) سطر المعلومات كما في Arctic Fuse 3 الأصلي: تفاصيل العنصر وسومًا محدّدة الإطار، والتقييم بالنجوم على قرص مصمت، مع خيار «نص عادي / أقراص» في إعدادات الواجهة > المعلومات. يتطلّب AF3 بالإصدار 50.11.87 أو أحدث.",
+        "يشغّل POV إصدارات أقراص Blu-ray الكاملة (BDMV بملفات .m2ts) من خدمات الديبريد: يُشغَّل الفيلم الرئيسي، ويمكن إعادة فتحه كقرص من زر قائمة القرص."
+      ]
+    },
+    {
+      "v": "4.10.7",
+      "from": "4.8.94",
+      "en": [
+        "Search All searches your own folders too: on this device or on the network (SMB, NFS). Add, rename, re-point or remove them in Mods > Search All: my folders.",
+        "Search All shows every source while it searches, like Fen Light+: a chip per add-on, then a chip per scraper or site (Torrentio, Comet, Easynews...) with the streams it found, and the running time beside them.",
+        "Red Light and POV in the glass windows show every provider while they search, like Fen Light+: a chip per scraper with the streams it found, and the time left of the search timeout.",
+        "Toggles is now Mods, with related mods grouped (AF3 changes, Glass, Tabs, Fonts and waves); pickers with pictures are grids and Done sits at the top of switch lists.",
+        "AF3 OSD Flags Style: new styles from FR-Badges, and the Glass Player badge row adds bit depth, DTS core, container and MULTI AUDIO.",
+        "The glass look follows the skin's focus colour by default, in menus and in the player.",
+        "Disc Menu with AllDebrid: clear messages when the account is full or a disc is not cached, and an offer to clear stalled transfers.",
+        "The Glass Player Statistics screen also opens in Arctic Zephyr Rounded, which now has the Glass Player too (Skin settings > Video), and its badges follow AF3: OSD Flags Style there as well."
+      ],
+      "ar": [
+        "أصبح البحث الشامل يبحث في مجلداتك أيضًا، على هذا الجهاز أو على الشبكة (SMB أو NFS). أضفها أو أعد تسميتها أو غيّر مسارها أو أزلها من «التخصيصات» ثم «البحث الشامل: مجلداتي».",
+        "يعرض البحث الشامل كل المصادر أثناء البحث كما في Fen Light+: شريحة لكل إضافة، ثم شريحة لكل مزوّد أو موقع (Torrentio وComet وEasynews...) مع عدد المصادر التي وجدها، والوقت المنقضي بجانبها.",
+        "تعرض Red Light وPOV بالمظهر الزجاجي كل المزوّدين أثناء البحث كما في Fen Light+: شريحة لكل مزوّد مع عدد المصادر التي وجدها، والوقت المنقضي من مهلة البحث.",
+        "أصبح قسم التبديلات باسم «التخصيصات»، وجُمعت التعديلات المتشابهة في مجموعات (تغييرات AF3، الزجاجي، التبويبات، الخطوط والأمواج)، وصارت قوائم الصور شبكات، وزر «تم» في أعلى قوائم التبديل.",
+        "نمط شارات AF3: أنماط جديدة من FR-Badges، وأضيف إلى صف شارات المشغّل الزجاجي عمق الألوان ونواة DTS والحاوية وتعدد الصوت.",
+        "أصبح المظهر الزجاجي يتبع لون تركيز الواجهة افتراضيًا، في القوائم وفي المشغّل.",
+        "قائمة القرص مع AllDebrid: رسائل واضحة عند امتلاء الحساب أو عدم توفر القرص مخزَّنًا، مع عرض لحذف عمليات التنزيل المتوقفة.",
+        "تُفتح شاشة إحصاءات المشغّل الزجاجي في سمة Arctic Zephyr Rounded أيضًا، إذ أصبح المشغّل الزجاجي جزءًا منها (إعدادات السمة ثم الفيديو)، وتتبع شاراته فيها كذلك إعداد «AF3: نمط شارات التشغيل»."
+      ]
+    },
+    {
+      "v": "4.8.94",
+      "from": "4.8.68",
+      "en": [
+        "Whole Blu-ray discs (.iso) from Debrid, TorBox or Usenet play as discs, with their menus, chapters, languages and subtitles, without downloading the disc first (Toggles > AF3: Disc Menu for ISO Streams).",
+        "A disc link that would not play opens again as a disc by itself. Java (BD-J) disc menus open on CoreELEC and LibreELEC; elsewhere those discs start on the main movie.",
+        "A whole Blu-ray disc in a torrent from AllDebrid, TorBox or Premiumize: while its main movie plays, the Disc Menu button in the player opens the disc with its menus.",
+        "An ISO badge marks disc images in Search All and in the stream windows.",
+        "New IMAX and Dolby Vision 2 badges in every badge style, in Search All, the stream windows and the AF3 Glass Player.",
+        "Badges in the player and in Search All are now evenly spaced: every pill badge has the same width.",
+        "The AF3 Glass Player shows the source badge (ISO, REMUX, Blu-ray, WEB...) again - for Search All picks even when the link has no release name.",
+        "New Toggles entry AF3: OSD Flags Style - pick the look of the codec, HDR, audio and source badges (FR-Badges sets, Glass, Black & White, or Off). One choice changes the badges in the AF3 player, the Glass Player, Search All and the stream windows.",
+        "NewPipe for AF3 Auto Trailers installs by itself from repository.twilight0.",
+        "Fixed: Kodi could close right after picking an option in Toggles.",
+        "AB Tools is now free software under the GNU GPL 3.0 (LICENSE.txt), with the licence of every part by others in THIRD-PARTY-NOTICES.txt.",
+        "The badge row in the AF3 Glass Player is smaller and takes 20% less width.",
+        "Stream windows open straight on the full list: the \"Choose what to show\" screen no longer appears by itself (RIGHT still filters)."
+      ],
+      "ar": [
+        "تُشغَّل أقراص Blu-ray الكاملة (ملفات ISO) من Debrid أو TorBox أو Usenet كأقراص حقيقية بقوائمها وفصولها ولغاتها وترجماتها، دون تنزيل القرص أولًا (المفاتيح > AF3: قائمة القرص لملفات ISO المبثوثة).",
+        "رابط القرص الذي يتعذّر تشغيله يُعاد فتحه كقرص تلقائيًا. تُفتح قوائم الأقراص المكتوبة بلغة Java (BD-J) على CoreELEC وLibreELEC، وفي غيرهما تبدأ هذه الأقراص بالفيلم الرئيسي.",
+        "قرص Blu-ray كامل في تورنت من AllDebrid أو TorBox أو Premiumize: أثناء عرض فيلمه الرئيسي يفتح زر «قائمة القرص» في المشغّل القرصَ بقوائمه.",
+        "شارة ISO تميّز صور الأقراص في «بحث الكل» وفي نوافذ المصادر.",
+        "شارتا IMAX وDolby Vision 2 جديدتان في كل أنماط الشارات، في «بحث الكل» ونوافذ المصادر والمشغّل الزجاجي في AF3.",
+        "صارت المسافات بين الشارات متساوية في المشغّل وفي «بحث الكل»، فكل شارة بطاقية بالعرض نفسه.",
+        "يعرض المشغّل الزجاجي في AF3 شارة المصدر (ISO وREMUX وBlu-ray وWEB...) مجددًا، حتى لمصادر «بحث الكل» التي لا يحمل رابطها اسم الإصدار.",
+        "مفتاح جديد: AF3: نمط شارات الشاشة، لاختيار شكل شارات الترميز وHDR والصوت والمصدر (مجموعات FR-Badges، أو الزجاجي، أو الأبيض والأسود، أو إيقافها). اختيار واحد يغيّر الشارات في مشغّل AF3 والمشغّل الزجاجي وبحث الكل ونوافذ المصادر.",
+        "يُثبَّت NewPipe لإعلانات AF3 التلقائية من مستودع repository.twilight0 تلقائيًا.",
+        "إصلاح: كان Kodi قد يُغلَق مباشرةً بعد اختيار أحد الخيارات في المفاتيح.",
+        "أصبحت AB Tools برنامجًا حرًّا برخصة GNU GPL 3.0 ‏(LICENSE.txt)، مع ترخيص كل جزء من أعمال الآخرين في THIRD-PARTY-NOTICES.txt.",
+        "صار صف الشارات في المشغّل الزجاجي في AF3 أصغر حجمًا، ويشغل عرضًا أقل بنسبة 20%.",
+        "تُفتح نوافذ المصادر على القائمة كاملة مباشرة: لم تعد شاشة «اختر ما تريد عرضه» تظهر من تلقاء نفسها، ويبقى زر اليمين للتصفية."
+      ]
+    },
+    {
+      "v": "4.8.67",
+      "from": "4.8.56",
+      "en": [
+        "NewPipe: search, Trending, Live and Trailers show results again when pagination is off.",
+        "AF3 player: the name of the focused button shows under the buttons (Play, Pause, Next chapter, Audio, Subtitles...), as in the Glass Player.",
+        "Glass Look: white menu icons (Fen Light, Red Light, AB Tools nodes, AB Last Played) turn dark on the focused tile; add-on tiles keep their colours.",
+        "Glass Look: no background behind the Home system stats.",
+        "New switch in Toggles: AB Tools Glass Look (test) - white glass icons with no background and a see-through window, for AB Tools and AB Wizard.",
+        "Black and white service logos (RD, AD, PM, TB, OC, EN, ED) in Search All and in the Fen Light, Red Light, POV and Umbrella stream windows.",
+        "Fen Light, Red Light, POV and Umbrella: the Selected Stream details use the smaller text of Search All.",
+        "What's New: after an update, the first time AB Tools is opened it shows what changed in the last 10 versions."
+      ],
+      "ar": [
+        "NewPipe: يعود البحث والرائج والبث المباشر والإعلانات إلى عرض النتائج عند إيقاف تقسيم الصفحات.",
+        "مشغّل AF3: يظهر اسم الزر المحدد تحت الأزرار (تشغيل، إيقاف مؤقت، الفصل التالي، الصوت، الترجمة...) كما في المشغّل الزجاجي.",
+        "المظهر الزجاجي: أيقونات القوائم البيضاء (Fen Light وRed Light وعُقد أدوات AB وAB Last Played) تصبح داكنة على البطاقة المحددة، وتحتفظ بطاقات الإضافات بألوانها.",
+        "المظهر الزجاجي: لا خلفية خلف إحصاءات النظام في الرئيسية.",
+        "مفتاح جديد في المفاتيح: المظهر الزجاجي لأدوات AB (تجريبي) - أيقونات زجاجية بيضاء بلا خلفية ونافذة شفافة، لأدوات AB ومعالج AB.",
+        "شعارات خدمات بالأبيض والأسود (RD وAD وPM وTB وOC وEN وED) في البحث الشامل وفي نوافذ المصادر لـ Fen Light وRed Light وPOV وUmbrella.",
+        "Fen Light وRed Light وPOV وUmbrella: تفاصيل المصدر المحدد بالنص الأصغر نفسه في البحث الشامل.",
+        "ما الجديد: بعد كل تحديث، تعرض أدوات AB عند فتحها أول مرة ما تغيّر في آخر عشرة إصدارات."
+      ]
+    },
+    {
+      "v": "4.8.55",
+      "from": "4.8.55",
+      "en": [
+        "Glass Look: TinyPPI's panels (codec box, speaker layout, Player Process Info) are glass."
+      ],
+      "ar": [
+        "المظهر الزجاجي: لوحات TinyPPI (صندوق الترميز ومخطط السماعات ومعلومات المشغّل) أصبحت زجاجية."
+      ]
+    },
+    {
+      "v": "4.8.54",
+      "from": "4.8.54",
+      "en": [
+        "Glass Look: the info pills (4K, Dolby Vision, 5.1...) and the Spotlight Play / More Information buttons are see-through glass with white text and icons."
+      ],
+      "ar": [
+        "المظهر الزجاجي: شارات المعلومات (4K وDolby Vision و5.1...) وزرّا التشغيل والمزيد من المعلومات في Spotlight أصبحت زجاجية شفافة بنص وأيقونات بيضاء."
+      ]
+    },
+    {
+      "v": "4.8.53",
+      "from": "4.8.52",
+      "en": [
+        "Glass Look: dialogs and the Options panel are see-through glass. Toggles > AF3: Glass Look > Glass transparency: 30%, 50%, 70% (default) or 90% solid."
+      ],
+      "ar": [
+        "المظهر الزجاجي: النوافذ الحوارية ولوحة الخيارات زجاجية شفافة. المفاتيح > AF3: المظهر الزجاجي > شفافية الزجاج: 30٪ أو 50٪ أو 70٪ (الافتراضي) أو 90٪ معتم."
+      ]
+    },
+    {
+      "v": "4.8.51",
+      "from": "4.8.51",
+      "en": [
+        "Fen Light, Red Light, POV and Umbrella: the stream window shows the Selected Stream details under the plot - resolution, size, bitrate, video, HDR, audio, channels, release, service and languages.",
+        "Glass Look: the menu is Off / Glass / Glass AMOLED with the focus-colour switch; the extra colour schemes are gone."
+      ],
+      "ar": [
+        "Fen Light وRed Light وPOV وUmbrella: نافذة المصادر تعرض تفاصيل المصدر المحدد تحت القصة - الدقة والحجم ومعدل البت والفيديو وHDR والصوت والقنوات والإصدار والخدمة واللغات.",
+        "المظهر الزجاجي: القائمة إيقاف / زجاجي / زجاجي AMOLED مع مفتاح لون التحديد، وأُزيلت أنظمة الألوان الإضافية."
+      ]
+    }
+  ]
 }
