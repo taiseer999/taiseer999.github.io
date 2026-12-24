@@ -300,8 +300,8 @@ msgid "Guide link (XMLTV), optional"
 msgstr "رابط دليل البرامج (XMLTV)، اختياري"
 
 msgctxt "#30182"
-msgid "Add a Live TV tab to Arctic Fuse 3 now?"
-msgstr "هل تريد إضافة قسم «البث المباشر» إلى Arctic Fuse 3 الآن؟"
+msgid "Add a Live TV tab to Arctic Fuse 3? The tab opens AB Live."
+msgstr "هل تريد إضافة قسم «البث المباشر» إلى Arctic Fuse 3؟ يفتح القسم AB Live مباشرة."
 
 msgctxt "#30183"
 msgid "Switch on"
@@ -432,8 +432,8 @@ msgid "Live TV"
 msgstr "البث المباشر"
 
 msgctxt "#30218"
-msgid "Tab added. The skin is rebuilding its menus."
-msgstr "أُضيف القسم. يجري الآن بناء قوائم الواجهة."
+msgid "The tab opens AB Live. The skin is rebuilding its menus."
+msgstr "القسم يفتح AB Live الآن. يجري بناء قوائم الواجهة."
 
 msgctxt "#30219"
 msgid "Remove the tab and restore what was there before?"

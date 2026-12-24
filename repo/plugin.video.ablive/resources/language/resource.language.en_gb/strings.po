@@ -300,7 +300,7 @@ msgid "Guide link (XMLTV), optional"
 msgstr ""
 
 msgctxt "#30182"
-msgid "Add a Live TV tab to Arctic Fuse 3 now?"
+msgid "Add a Live TV tab to Arctic Fuse 3? The tab opens AB Live."
 msgstr ""
 
 msgctxt "#30183"
@@ -432,7 +432,7 @@ msgid "Live TV"
 msgstr ""
 
 msgctxt "#30218"
-msgid "Tab added. The skin is rebuilding its menus."
+msgid "The tab opens AB Live. The skin is rebuilding its menus."
 msgstr ""
 
 msgctxt "#30219"

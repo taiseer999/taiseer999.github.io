@@ -93,8 +93,13 @@ class App(xbmcgui.WindowXML):
 
     def onInit(self):
         self.window_thread = threading.current_thread()
+        self.window_id = xbmcgui.getCurrentWindowId()
         if not self.first:                      # back from full screen or from another window
             self.kept = {}
+            want = c.home().getProperty('ABLive.Tab')
+            if want:
+                c.home().clearProperty('ABLive.Tab')
+                return self.show_tab(want, True)
             return self.come_back()
         self.first = False
         self.setProperty('tab', self.tab)
@@ -161,6 +166,12 @@ class App(xbmcgui.WindowXML):
         """Four times a second: the clock, a typed number, changed lists, a picture that ended."""
         playing = self.playing
         self.stuck(now)
+        if c.home().getProperty('ABLive.Tab') and not xbmc.getCondVisibility('System.HasModalDialog'):
+            here = xbmcgui.getCurrentWindowId()
+            if here != self.window_id and here != 12005:
+                self.show()
+            else:
+                xbmc.executebuiltin('Action(noop)')
         if self.tab == 'sports' and self.scores_at and now - self.scores_at > 60 and not xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
             self.scores_at = now
             self.back_work.ask('scores', self.get_scores)
@@ -1224,13 +1235,13 @@ def run(tab='guide'):
 
 
 def skin_tab():
-    """On the way out, once: offer the tab in Arctic Fuse 3, or bring an older one up to date."""
-    if xbmc.getSkinDir() != 'skin.arctic.fuse.3' or store.user().get('af3_asked') or not store.rows('SELECT 1 FROM channels LIMIT 1'):
+    """On the way out, once: offer the tab in Arctic Fuse 3."""
+    if xbmc.getSkinDir() != 'skin.arctic.fuse.3' or store.user().get('af3_asked') or c.read_json('af3.json', {}).get('window') \
+            or not store.rows('SELECT 1 FROM channels LIMIT 1'):
         return
     data = store.user()
     data['af3_asked'] = 1
     store.save_user(data)
     from resources.lib import af3_hub
-    old = c.read_json('af3.json', {}).get('window')
-    if xbmcgui.Dialog().yesno('AB Live', c.T(30464 if old else 30182)):
-        af3_hub.freshen() if old else af3_hub.install()
+    if xbmcgui.Dialog().yesno('AB Live', c.T(30182)):
+        af3_hub.install()

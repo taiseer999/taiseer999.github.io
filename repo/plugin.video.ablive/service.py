@@ -10,7 +10,7 @@ import time
 import xbmc
 import xbmcgui
 
-from resources.lib import common as c, play, refresh, sports, store
+from resources.lib import af3_hub, common as c, play, refresh, sports, store
 
 
 class Player(xbmc.Player):
@@ -147,6 +147,7 @@ class Service(xbmc.Monitor):
     def run(self):
         c.home().clearProperty('ABLive.Refreshing')
         c.home().clearProperty('ABLive.Playing')
+        af3_hub.Tab(self).start()
         ticks = -20                             # let the skin and the box start first
         while not self.waitForAbort(1):
             if self.player.failed:
@@ -156,6 +157,8 @@ class Service(xbmc.Monitor):
             ticks += 1
             if ticks < 0:
                 continue
+            if ticks == 0:
+                af3_hub.convert()
             if ticks == 0 and refresh.seed():   # the public Arabic playlist it starts with
                 c.home().setProperty('ABLive.GuideDue', str(int(time.time())))
             if ticks % 30 == 0:
