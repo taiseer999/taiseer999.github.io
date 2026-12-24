@@ -76,11 +76,11 @@ def web_page(link):
     return '' if host in ('www.dailymotion.com', 'dailymotion.com') else None
 
 
-def resolve(handle, li):
+def resolve(handle, li, windowed=False):
     if handle >= 0:
         xbmcplugin.setResolvedUrl(handle, True, li)
     else:
-        xbmc.Player().play(li.getPath(), li)
+        xbmc.Player().play(li.getPath(), li, windowed)
 
 
 def cancel(handle):
@@ -96,12 +96,12 @@ def alternates(ch):
     return sorted(found, key=lambda x: (-c.quality(x['name']), x['src'] != ch['src'], x['idx']))
 
 
-def _hand_over(links, name, art):
+def _hand_over(links, name, art, windowed=False):
     """What the service tries next, in order, when the link that starts now does not play."""
-    c.home().setProperty('ABLive.Playing', json.dumps({'at': time.time(), 'name': name, 'art': art, 'next': links}))
+    c.home().setProperty('ABLive.Playing', json.dumps({'at': time.time(), 'name': name, 'art': art, 'next': links, 'windowed': windowed}))
 
 
-def live(handle, key):
+def live(handle, key, windowed=False):
     ch = store.channel(key)
     if not ch:
         c.notify(c.T(30150), xbmcgui.NOTIFICATION_WARNING)
@@ -112,20 +112,24 @@ def live(handle, key):
         return cancel(handle)
     store.watched(key)
     spare = [x for x in alternates(ch) if web_page_free(x['url'])][:4] if c.flag('failover', True) else []
-    _hand_over([{'url': x['url'], 'headers': json.loads(x['headers']), 'props': json.loads(x['props']), 'name': x['name'],
-                 'live': True} for x in spare], ch['name'], ch['logo'])
+    _hand_over([{'url': x['url'], 'headers': json.loads(x['headers']), 'props': json.loads(x['props']), 'name': c.show_name(x['name']),
+                 'live': True} for x in spare], c.show_name(ch['name']), ch['logo'], windowed)
     on = store.now_next([ch]).get(key, [None])[0]
     if page:
         c.home().clearProperty('ABLive.Playing')
-        resolve(handle, xbmcgui.ListItem(ch['name'], path=page))
-        return c.touch('Live')
+        resolve(handle, xbmcgui.ListItem(ch['name'], path=page), windowed)
+        c.touch('Live')
+        return True
     li = item(ch['url'], ch['name'], ch['logo'], json.loads(ch['headers']), json.loads(ch['props']), live=True)
     tag = li.getVideoInfoTag()
-    tag.setTitle('%s • %s' % (ch['name'], on['title']) if on else ch['name'])
+    tag.setTitle('%s • %s' % (c.show_name(ch['name']), on['title']) if on else c.show_name(ch['name']))
     if on:
         tag.setPlot(on['descr'] or on['sub'])
-    resolve(handle, li)
+    resolve(handle, li, windowed)
     c.touch('Live')
+    if handle >= 0 and c.flag('overlay', True) and not c.home().getProperty('ABLive.App'):
+        xbmc.executebuiltin('RunScript(%s,player=%s)' % (c.ID, key))        # the play bar and quick channels, from any widget
+    return True
 
 
 def past(handle, key, start, stop):
@@ -233,8 +237,8 @@ def from_player(handle, kind, tmdb='', title='', year=0, season=0, episode_no=0)
     calls[pick][0](*calls[pick][1])
 
 
-def episodes(src, sid):
-    info = xtream.Client(src).series(sid)
+def episodes(src, sid, info=None):
+    info = info or xtream.Client(src).series(sid)
     seasons = info.get('episodes') or {}
     lists = seasons.values() if isinstance(seasons, dict) else seasons
     out = []

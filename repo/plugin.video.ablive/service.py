@@ -19,15 +19,27 @@ class Player(xbmc.Player):
     def __init__(self):
         super().__init__()
         self.failed = False
+        self.started = self.was_on = False
+        self.stopped = 0
 
     def onPlayBackError(self):
-        self.failed = True
+        self.failed, self.stopped = True, 0
 
     def onAVStarted(self):
-        self.failed = False
+        self.stopped, self.failed, self.started = 0, False, True
 
     def onPlayBackStopped(self):
-        c.home().clearProperty('ABLive.Playing')
+        self.stopped = time.time()
+        self.was_on, self.started = self.started, False
+
+    def settle(self):
+        """Kodi reports a link that would not open as "stopped", with its own box over the screen. That box is
+        what tells it from somebody pressing Stop."""
+        if not self.was_on and xbmc.getCondVisibility('Window.IsActive(okdialog)'):
+            self.failed, self.stopped = True, 0
+        elif time.time() - self.stopped > 3:
+            self.stopped = 0
+            c.home().clearProperty('ABLive.Playing')
 
     def next_link(self):
         self.failed = False
@@ -35,8 +47,11 @@ class Player(xbmc.Player):
         if not raw:
             return
         state = json.loads(raw)
+        xbmc.sleep(400)
+        xbmc.executebuiltin('Dialog.Close(okdialog,true)')       # Kodi's own box: what happens next is said below
         if time.time() - state['at'] > 45 or not state['next']:
             c.home().clearProperty('ABLive.Playing')
+            c.notify(c.T(30465) % state['name'], xbmcgui.NOTIFICATION_WARNING)
             return
         n = state['next'].pop(0)
         state['at'] = time.time()
@@ -45,7 +60,7 @@ class Player(xbmc.Player):
         c.notify(c.T(30221) % n['name'], ms=3000)
         li = play.item(n['url'], state['name'], state['art'], n['headers'], n['props'], n['live'])
         li.getVideoInfoTag().setTitle(state['name'])
-        self.play(li.getPath(), li)
+        self.play(li.getPath(), li, bool(state.get('windowed')) and not xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'))
 
 
 class Service(xbmc.Monitor):
@@ -132,12 +147,17 @@ class Service(xbmc.Monitor):
     def run(self):
         c.home().clearProperty('ABLive.Refreshing')
         c.home().clearProperty('ABLive.Playing')
-        if self.waitForAbort(20):               # let the skin and the box start first
-            return
-        ticks = 0
+        ticks = -20                             # let the skin and the box start first
         while not self.waitForAbort(1):
             if self.player.failed:
                 self.player.next_link()
+            elif self.player.stopped:
+                self.player.settle()
+            ticks += 1
+            if ticks < 0:
+                continue
+            if ticks == 0 and refresh.seed():   # the public Arabic playlist it starts with
+                c.home().setProperty('ABLive.GuideDue', str(int(time.time())))
             if ticks % 30 == 0:
                 try:
                     self.remind()
@@ -148,7 +168,6 @@ class Service(xbmc.Monitor):
             asked = ticks % 5 == 0 and c.home().getProperty('ABLive.GuideDue')
             if (asked or (ticks >= 100 and ticks % 300 == 100)) and not self.player.isPlaying():
                 self.background(self.refresh_due)
-            ticks += 1
         if self.worker and self.worker.is_alive():
             self.worker.join(4)
 

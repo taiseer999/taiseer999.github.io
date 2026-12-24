@@ -530,3 +530,299 @@ msgstr ""
 msgctxt "#30332"
 msgid "Play the channel I picked without asking"
 msgstr ""
+
+msgctxt "#30340"
+msgid "Look"
+msgstr ""
+
+msgctxt "#30341"
+msgid "Small picture in the guide"
+msgstr ""
+
+msgctxt "#30342"
+msgid "Play bar and channel list over the picture"
+msgstr ""
+
+msgctxt "#30343"
+msgid "Background colour"
+msgstr ""
+
+msgctxt "#30344"
+msgid "Arctic blue"
+msgstr ""
+
+msgctxt "#30345"
+msgid "Violet"
+msgstr ""
+
+msgctxt "#30346"
+msgid "Emerald"
+msgstr ""
+
+msgctxt "#30347"
+msgid "Rose"
+msgstr ""
+
+msgctxt "#30348"
+msgid "Copper"
+msgstr ""
+
+msgctxt "#30349"
+msgid "Graphite"
+msgstr ""
+
+msgctxt "#30350"
+msgid "Plain dark"
+msgstr ""
+
+msgctxt "#30351"
+msgid "Channels with a guide first, when few have one"
+msgstr ""
+
+msgctxt "#30400"
+msgid "Guide"
+msgstr ""
+
+msgctxt "#30401"
+msgid "Channels"
+msgstr ""
+
+msgctxt "#30402"
+msgid "Sports"
+msgstr ""
+
+msgctxt "#30403"
+msgid "On Demand"
+msgstr ""
+
+msgctxt "#30404"
+msgid "Press OK on a channel to watch it here"
+msgstr ""
+
+msgctxt "#30405"
+msgid "No programme information"
+msgstr ""
+
+msgctxt "#30406"
+msgid "Hold OK for channel options"
+msgstr ""
+
+msgctxt "#30407"
+msgid "All channels"
+msgstr ""
+
+msgctxt "#30408"
+msgid "No favourites yet. Hold OK on a channel to add it."
+msgstr ""
+
+msgctxt "#30409"
+msgid "Arabic channels"
+msgstr ""
+
+msgctxt "#30410"
+msgid "%d min left"
+msgstr ""
+
+msgctxt "#30411"
+msgid "No channel %d"
+msgstr ""
+
+msgctxt "#30412"
+msgid "Sleep timer"
+msgstr ""
+
+msgctxt "#30413"
+msgid "Stream details"
+msgstr ""
+
+msgctxt "#30414"
+msgid "Previous channel"
+msgstr ""
+
+msgctxt "#30415"
+msgid "Kodi's player menu"
+msgstr ""
+
+msgctxt "#30416"
+msgid "Stop"
+msgstr ""
+
+msgctxt "#30417"
+msgid "Off"
+msgstr ""
+
+msgctxt "#30418"
+msgid "%d minutes"
+msgstr ""
+
+msgctxt "#30419"
+msgid "No other copies of this channel"
+msgstr ""
+
+msgctxt "#30420"
+msgid "Pause"
+msgstr ""
+
+msgctxt "#30421"
+msgid "Copies"
+msgstr ""
+
+msgctxt "#30422"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#30423"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#30424"
+msgid "More"
+msgstr ""
+
+msgctxt "#30425"
+msgid "Loading…"
+msgstr ""
+
+msgctxt "#30426"
+msgid "NEW"
+msgstr ""
+
+msgctxt "#30427"
+msgid "CATCH-UP"
+msgstr ""
+
+msgctxt "#30428"
+msgid "No channels here"
+msgstr ""
+
+msgctxt "#30430"
+msgid "Match events"
+msgstr ""
+
+msgctxt "#30431"
+msgid "Half time"
+msgstr ""
+
+msgctxt "#30432"
+msgid "Second half"
+msgstr ""
+
+msgctxt "#30433"
+msgid "Your pick"
+msgstr ""
+
+msgctxt "#30434"
+msgid "In the guide"
+msgstr ""
+
+msgctxt "#30435"
+msgid "Likely"
+msgstr ""
+
+msgctxt "#30436"
+msgid "Nothing to show yet"
+msgstr ""
+
+msgctxt "#30437"
+msgid "Statistics"
+msgstr ""
+
+msgctxt "#30438"
+msgid "Line-ups"
+msgstr ""
+
+msgctxt "#30439"
+msgid "Table"
+msgstr ""
+
+msgctxt "#30440"
+msgid "Play"
+msgstr ""
+
+msgctxt "#30441"
+msgid "Head to head"
+msgstr ""
+
+msgctxt "#30442"
+msgid "Chance of winning"
+msgstr ""
+
+msgctxt "#30443"
+msgid "Formation"
+msgstr ""
+
+msgctxt "#30444"
+msgid "in %d h %d min"
+msgstr ""
+
+msgctxt "#30445"
+msgid "No episodes found"
+msgstr ""
+
+msgctxt "#30446"
+msgid "Episode"
+msgstr ""
+
+msgctxt "#30447"
+msgid "Watch"
+msgstr ""
+
+msgctxt "#30450"
+msgid "My Sports"
+msgstr ""
+
+msgctxt "#30451"
+msgid "Live now"
+msgstr ""
+
+msgctxt "#30452"
+msgid "Football"
+msgstr ""
+
+msgctxt "#30453"
+msgid "Basketball"
+msgstr ""
+
+msgctxt "#30454"
+msgid "Others"
+msgstr ""
+
+msgctxt "#30455"
+msgid "Your teams"
+msgstr ""
+
+msgctxt "#30456"
+msgid "Results"
+msgstr ""
+
+msgctxt "#30457"
+msgid "Your sources have no films or series here. They come with an Xtream login."
+msgstr ""
+
+msgctxt "#30458"
+msgid "Show all"
+msgstr ""
+
+msgctxt "#30459"
+msgid "Nothing found"
+msgstr ""
+
+msgctxt "#30460"
+msgid "The new colour shows the next time you open AB Live"
+msgstr ""
+
+msgctxt "#30461"
+msgid "Open AB Live"
+msgstr ""
+
+msgctxt "#30462"
+msgid "No information"
+msgstr ""
+
+msgctxt "#30464"
+msgid "Update the AB Live tab in the skin so that its menu opens the app?"
+msgstr ""
+
+msgctxt "#30465"
+msgid "%s is not broadcasting right now"
+msgstr ""

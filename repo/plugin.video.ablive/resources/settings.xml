@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings version="1">
 <section id="plugin.video.ablive">
-<category id="c0" label="30300" help=""><group id="1">
+<category id="c0" label="30340" help=""><group id="1">
+<setting id="ui_back" type="string" label="30343" help=""><level>0</level><default>arctic</default><constraints><options><option label="30344">arctic</option><option label="30345">violet</option><option label="30346">emerald</option><option label="30347">rose</option><option label="30348">copper</option><option label="30349">graphite</option><option label="30350">flat</option></options></constraints><control type="list" format="string"><heading>30343</heading></control></setting>
+<setting id="preview" type="boolean" label="30341" help=""><level>0</level><default>true</default><control type="toggle"/></setting>
+<setting id="overlay" type="boolean" label="30342" help=""><level>0</level><default>true</default><control type="toggle"/></setting>
+<setting id="guide_first" type="boolean" label="30351" help=""><level>0</level><default>true</default><control type="toggle"/></setting>
+</group></category>
+<category id="c1" label="30300" help=""><group id="1">
 <setting id="live_format" type="string" label="30301" help=""><level>0</level><default>auto</default><constraints><options><option label="30302">auto</option><option label="30303">ts</option><option label="30304">hls</option></options></constraints><control type="list" format="string"><heading>30301</heading></control></setting>
 <setting id="failover" type="boolean" label="30306" help=""><level>0</level><default>true</default><control type="toggle"/></setting>
 <setting id="timeshift" type="boolean" label="30305" help=""><level>0</level><default>false</default><control type="toggle"/></setting>
@@ -10,14 +16,14 @@
 <setting id="numbers" type="boolean" label="30309" help=""><level>0</level><default>false</default><control type="toggle"/></setting>
 <setting id="hide_adult" type="boolean" label="30310" help=""><level>0</level><default>true</default><control type="toggle"/></setting>
 </group></category>
-<category id="c1" label="30320" help=""><group id="1">
+<category id="c2" label="30320" help=""><group id="1">
 <setting id="refresh_hours" type="integer" label="30321" help=""><level>0</level><default>24</default><constraints><minimum>6</minimum><step>6</step><maximum>168</maximum></constraints><control type="slider" format="integer"><popup>false</popup></control></setting>
 <setting id="epg_hours" type="integer" label="30322" help=""><level>0</level><default>12</default><constraints><minimum>3</minimum><step>3</step><maximum>72</maximum></constraints><control type="slider" format="integer"><popup>false</popup></control></setting>
 <setting id="epg_days" type="integer" label="30323" help=""><level>0</level><default>3</default><constraints><minimum>1</minimum><step>1</step><maximum>7</maximum></constraints><control type="slider" format="integer"><popup>false</popup></control></setting>
 <setting id="epg_past" type="integer" label="30324" help=""><level>0</level><default>3</default><constraints><minimum>1</minimum><step>1</step><maximum>14</maximum></constraints><control type="slider" format="integer"><popup>false</popup></control></setting>
 <setting id="epg_shift" type="integer" label="30325" help=""><level>0</level><default>0</default><constraints><minimum>-24</minimum><step>1</step><maximum>24</maximum></constraints><control type="slider" format="integer"><popup>false</popup></control></setting>
 </group></category>
-<category id="c2" label="30330" help=""><group id="1">
+<category id="c3" label="30330" help=""><group id="1">
 <setting id="hide_scores" type="boolean" label="30331" help=""><level>0</level><default>false</default><control type="toggle"/></setting>
 <setting id="autoplay_game" type="boolean" label="30332" help=""><level>0</level><default>false</default><control type="toggle"/></setting>
 </group></category>

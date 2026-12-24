@@ -54,13 +54,11 @@ def rows():
 def submenu():
     """The tab's side menu: every part of the add-on one press away."""
     kinds = {r['kind'] for r in store.rows('SELECT DISTINCT kind FROM vod')}
-    out = [(30104, 'search', _path(action='search'), 'videos'), (30100, 'heart', _path(action='favs'), 'videos'),
-           (30103, 'layer-group', _path(action='groups'), 'videos'), (30105, 'tvguide', _path(action='now'), 'videos'),
-           (30106, 'football', _path(action='games'), 'videos'), (30107, 'calendar', _path(action='leagues'), 'videos')]
-    if 'movie' in kinds:
-        out.append((30109, 'film', _path(action='vod_cats', kind='movie'), 'videos'))
-    if 'series' in kinds:
-        out.append((30110, 'tv', _path(action='vod_cats', kind='series'), 'videos'))
+    out = [(sid, icon, 'RunScript(%s,tab=%s)' % (c.ID, tab), '') for sid, icon, tab in
+           ((30400, 'tvguide', 'guide'), (30401, 'livetv', 'channels'), (30402, 'football', 'sports'))]
+    if kinds:
+        out.append((30403, 'film', 'RunScript(%s,tab=vod)' % c.ID, ''))
+    out += [(30104, 'search', _path(action='search'), 'videos'), (30100, 'heart', _path(action='favs'), 'videos'), (30107, 'calendar', _path(action='leagues'), 'videos')]
     if _yt():
         out.append((30148, 'youtube', 'RunScript(plugin.video.youtube)', ''))
     out.append((30113, 'settings', _path(action='setup'), 'videos'))
@@ -217,6 +215,16 @@ def install():
     _rebuild()
     c.log('AF3 tab on hub %s with %d rows' % (window, len(picks)))
     c.notify(c.T(30218), ms=6000)
+
+
+def freshen():
+    """The tab of an earlier version: its side menu now opens the app. Rows stay as they are."""
+    window = c.read_json(STATE, {}).get('window')
+    if window and _ready():
+        _write(_file(window, 'submenu'), [{'label': c.T(sid), 'icon': ICON % icon, 'path': path, 'target': target, 'guid': _guid()}
+                                          for sid, icon, path, target in submenu()])
+        _rebuild()
+        c.notify(c.T(30218), ms=6000)
 
 
 def remove():

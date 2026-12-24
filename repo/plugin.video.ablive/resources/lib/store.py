@@ -90,7 +90,7 @@ def drop_source(sid):
 
 # ---- your own things --------------------------------------------------------
 
-EMPTY = {'favs': [], 'recent': [], 'hidden': [], 'reminders': [], 'teams': [], 'leagues': None, 'picks': {}, 'epg': {}}
+EMPTY = {'favs': [], 'recent': [], 'hidden': [], 'reminders': [], 'teams': [], 'leagues': None, 'picks': {}, 'epg': {}, 'titles': []}
 
 
 def user():

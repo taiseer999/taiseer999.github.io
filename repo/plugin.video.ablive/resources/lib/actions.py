@@ -19,7 +19,8 @@ D = xbmcgui.Dialog
 
 
 def _reload():
-    xbmc.executebuiltin('Container.Refresh')
+    if c.home().getProperty('ABLive.App') != 'app':
+        xbmc.executebuiltin('Container.Refresh')
 
 
 # ---- sources ----------------------------------------------------------------
@@ -85,10 +86,7 @@ def add_source():
     elif 'epg' not in src:
         src['epg'] = D().input(c.T(30181))
     store.save_source(src)
-    if run_refresh(src['id']) and xbmc.getSkinDir() == 'skin.arctic.fuse.3' and not c.read_json('af3.json', {}).get('window'):
-        from resources.lib import af3_hub
-        if D().yesno('AB Live', c.T(30182)):
-            af3_hub.install()
+    run_refresh(src['id'])
     _reload()
 
 

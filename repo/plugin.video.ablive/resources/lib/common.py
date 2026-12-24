@@ -194,7 +194,7 @@ def norm(text):
     return ' %s ' % _NOT.sub(' ', s.lower().replace('&', ' and ')).strip()
 
 
-_QUALITY = re.compile(r'\b(4k|uhd|fhd|hd|sd|hevc|h265|h264|x265|1080p?|720p?|50fps|60fps|raw|vip|backup|low|hq|multi)\b')
+_QUALITY = re.compile(r'\b(4k|uhd|fhd|hd|sd|hevc|h265|h264|x265|1080p?|720p?|(?:2160|576|540|480|432|360|240)p|50fps|60fps|raw|vip|backup|low|hq|multi)\b')
 
 
 _MARKS = re.compile('[\u24b6-\u24e9]')
@@ -203,6 +203,38 @@ _MARKS = re.compile('[\u24b6-\u24e9]')
 def no_marks(name):
     """A name without the circled letters public playlists add (SD, geo-blocked, YouTube)."""
     return ' '.join(_MARKS.sub(' ', name or '').split())
+
+
+_NOTES = re.compile(r'\s*(\[(geo-?blocked|not 24/7|offline)\]|\(\d{3,4}[pi]\))', re.I)
+
+
+def show_name(name):
+    """A channel's name as the screens show it: quality and notes have places of their own there."""
+    return _NOTES.sub('', no_marks(name)).strip() or name
+
+
+_LOOSE_WORDS = {'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6'}
+_LOOSE_ALIAS = {'aliraqia': 'aliraqiya', 'news': 'beinsportsnews', 'beinsportsfta': 'beinsports', 'beinsports66': 'beinsports6', 'abudhabitv': 'abudhabi', 'ktv1': 'kuwait1', 'ktv2': 'kuwait2',
+                'saudi1': 'saudi', 'alsaudiya': 'saudi', 'ertu1': 'alawla', 'jordantv': 'jordan', 'lbcinternational': 'lbc', 'abudhabisports1': 'adsports1',
+                'abudhabisports2': 'adsports2', 'skynewsarabialive': 'skynewsarabia', 'qatartelevision': 'qatar', 'bahrain': 'bahrain', 'omantv': 'oman', 'rotanakhaleejiah': 'rotanakhalijia',
+                'alhayattv': 'alhayah', 'alikhbaria': 'saudialekhbariya', 'almamlakatv': 'almamlaka'}
+
+
+def loose(ident):
+    """One spelling for 'MBC1.ae@SD', 'MBC.1.HD.ae' and 'en:.MBC.1.ae': guides and playlists write ids their own way."""
+    s = re.sub(r'@.*$', '', (ident or '').strip())
+    s = re.sub(r'\.(?:[a-z]{2}|bein)$', '', s, flags=re.I)
+    s = re.sub(r'^(?:en|ar):\.?|^(?:logos-_|new_)', '', s, flags=re.I)
+    s = re.sub(r'(_|\.)(ar|en)$', '', re.sub(r'bein\.com', '', s, flags=re.I), flags=re.I)
+    s = re.sub(r'digital|mono(-d)?-\d+|mono|_h?hdr?$', ' ', s, flags=re.I)
+    s = re.sub(r'(?<=[a-z])(?=[A-Z0-9])|(?<=[A-Za-z])(?=\d)', ' ', s)
+    out = ''
+    for word in norm(s).split():
+        if word in ('hd', 'fhd', 'tv', 'channel', 'live'):
+            continue
+        word = _LOOSE_WORDS.get(word, word.lstrip('0') if word.isdigit() else word)
+        out += word
+    return _LOOSE_ALIAS.get(out, out)
 
 
 def base_name(name):

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.ablive" name="AB Live" version="1.0.2" provider-name="Taiseer">
+<addon id="plugin.video.ablive" name="AB Live" version="2.0.0" provider-name="Taiseer">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="script.module.pil" version="5.1.0" optional="true"/>
@@ -9,18 +9,22 @@
     <extension point="xbmc.python.pluginsource" library="default.py">
         <provides>video</provides>
     </extension>
+    <extension point="xbmc.python.script" library="start.py">
+        <provides>executable</provides>
+    </extension>
     <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_gb">Live TV, matches and your provider's films, with a tab in Arctic Fuse 3</summary>
         <summary lang="ar_sa">البث المباشر والمباريات وأفلام مزوّدك، مع قسم في Arctic Fuse 3</summary>
-        <description lang="en_gb">M3U playlists and Xtream logins with an XMLTV guide, catch-up, copies of a channel as backups, films and series, and a matches page that finds which of your channels show each game. Every list works as a widget. Comes with no channels or playlists of its own: use only sources you are allowed to use.[CR]Based on Nuvio + IPTV Mobile 1.1.0 by homelessbrian and contributors (GPL-3.0).</description>
-        <description lang="ar_sa">قوائم M3U وحسابات Xtream مع دليل XMLTV وإعادة العرض ونسخ احتياطية للقنوات، وأفلام ومسلسلات، وصفحة مباريات تعرف أيّ قنواتك تنقل كل مباراة. كل قائمة تصلح ودجت. لا تحتوي الإضافة على أي قنوات أو قوائم: استخدم المصادر المصرّح لك بها فقط.[CR]مبنية على Nuvio + IPTV Mobile 1.1.0 من homelessbrian والمساهمين (GPL-3.0).</description>
-        <news>1.0.2: القوائم العامة التي تعلن عشرات ملفات الدليل لم تعد تُحمَّل كلها، والدليل يُحدَّث في الخلفية بأولوية منخفضة ويتوقف أثناء المشاهدة؛ تشغيل قنوات يوتيوب؛ اختيار المجموعات الظاهرة وأدلة البرامج.
+        <description lang="en_gb">M3U playlists and Xtream logins with an XMLTV guide, catch-up, copies of a channel as backups, films and series, and a matches page that finds which of your channels show each game. Every list works as a widget. Opens as a full-screen app: a TV guide, channels, a sports hub with game pages, and on demand. Starts with iptv-org's public Arabic playlist, which you can remove; the add-on hosts no channels, and availability is up to the broadcasters.[CR]Based on Nuvio + IPTV 1.2.0 for Android TV and Mobile 1.1.0 by homelessbrian and contributors (GPL-3.0).</description>
+        <description lang="ar_sa">قوائم M3U وحسابات Xtream مع دليل XMLTV وإعادة العرض ونسخ احتياطية للقنوات، وأفلام ومسلسلات، وصفحة مباريات تعرف أيّ قنواتك تنقل كل مباراة. كل قائمة تصلح ودجت. تفتح كتطبيق بملء الشاشة: دليل زمني، وقنوات، ومركز رياضة بصفحات للمباريات، وعند الطلب. تبدأ بقائمة iptv-org العربية العامة، ويمكنك حذفها؛ الإضافة لا تستضيف أي قنوات، وتوفّرها يعود إلى الجهات الناقلة.[CR]مبنية على Nuvio + IPTV 1.2.0 لأندرويد TV وMobile 1.1.0 من homelessbrian والمساهمين (GPL-3.0).</description>
+        <news>2.0.0: واجهة تطبيق جديدة بملء الشاشة على تصميم Nuvio + IPTV 1.2.0: دليل زمني ومعاينة حية، ومركز رياضة وصفحات مباريات، وصفوف عند الطلب، وشريط تشغيل وقنوات سريعة وقائمة قنوات فوق الفيديو؛ القنوات العربية من iptv-org مضمّنة افتراضيًا مع دليل برامجها؛ إصلاح الانتقال التلقائي إلى نسخة أخرى عند تعطل القناة.
+1.0.2: القوائم العامة التي تعلن عشرات ملفات الدليل لم تعد تُحمَّل كلها، والدليل يُحدَّث في الخلفية بأولوية منخفضة ويتوقف أثناء المشاهدة؛ تشغيل قنوات يوتيوب؛ اختيار المجموعات الظاهرة وأدلة البرامج.
 1.0.1: إصلاح المباريات (كانت كل البطولات تفشل بالخطأ HTTP 400)؛ رسالة واضحة عندما لا يكون العنوان خادم Xtream، مع إمكان تعديل العنوان واسم المستخدم.
 1.0.0: الإصدار الأول</news>
         <platform>all</platform>
         <license>GPL-3.0-or-later</license>
-        <source>https://github.com/homelessbrian/NuvioPlusIPTV-Mobile</source>
+        <source>https://github.com/homelessbrian/NuvioPlusIPTV</source>
         <reuselanguageinvoker>true</reuselanguageinvoker>
         <assets>
             <icon>resources/icon.png</icon>

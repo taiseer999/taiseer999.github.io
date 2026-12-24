@@ -17,6 +17,11 @@ def main():
     action = p.get('action', 'root')
     listings = ('root', 'setup', 'favs', 'recent', 'groups', 'group', 'copies', 'schedule', 'search', 'vod', 'vod_cats',
                 'series', 'games', 'leagues', 'now')
+    if action == 'root' and p.get('lists') != '1' and p.get('widget') != '1':       # opened by hand: the app itself
+        import xbmc
+        xbmcplugin.endOfDirectory(handle, False)
+        xbmc.executebuiltin('RunScript(%s)' % c.ID)
+        return
     if action in listings:
         from resources.lib import views
         ls = views.Listing(handle, p)

@@ -180,8 +180,29 @@ def suggested(guides):
     return [g for g in guides if guide_name(g) in want][:8]
 
 
+DEFAULT = {'id': 'arabic', 'type': 'm3u', 'url': 'https://iptv-org.github.io/iptv/languages/ara.m3u', 'on': True}
+# iptv-org's lists name no guide of their own; these are the ones that carry the Arabic channels
+_FOR_IPTV_ORG = ['https://epgshare01.online/epgshare01/epg_ripper_%s.xml.gz' % x for x in ('AE1', 'BEIN1', 'SA2')]
+
+
+def seed():
+    """The public Arabic playlist the add-on starts with. Added once: remove it and it stays removed."""
+    data = store.user()
+    if data.get('seeded'):
+        return False
+    data['seeded'] = 1
+    store.save_user(data)
+    have = store.sources()
+    if any(s.get('url') == DEFAULT['url'] for s in have):
+        return False
+    c.write_json('sources.json', [dict(DEFAULT, name=c.T(30409))] + have)
+    return True
+
+
 def used_guides(src):
-    guides = src.get('guides') or []
+    guides = list(src.get('guides') or [])
+    if 'iptv-org' in src.get('url', '') and '/ara.m3u' in src['url']:
+        guides = _FOR_IPTV_ORG + guides
     if src.get('use') is not None:
         return [g for g in guides if g in src['use']]
     return guides if len(guides) <= MANY else suggested(guides)
@@ -232,7 +253,7 @@ def refresh_guide(gid, link, ua='', abort=lambda: False, step=lambda pct, text: 
     langs = ('ar', 'en') if c.arabic() else ('en', 'ar')
     try:
         c.download(link, target, {'User-Agent': ua} if ua else None, 120, abort)
-        wanted, names = _wanted()
+        wanted, names, alike = _wanted()
         chans, shows, cut, count = [], [], False, 0
         try:
             with c.opener(target) as f:
@@ -244,7 +265,7 @@ def refresh_guide(gid, link, ua='', abort=lambda: False, step=lambda pct, text: 
                     if el.tag == 'channel':
                         cid = (el.get('id') or '').strip()
                         bases = {c.base_name(d.text or '') for d in el.findall('display-name')} - {''}
-                        if cid.lower() in wanted or bases & names:
+                        if cid.lower() in wanted or bases & names or c.loose(cid) in alike:
                             icon = el.find('icon')
                             chans += [(gid + ':' + cid.lower(), gid, cid.lower(), b, icon.get('src', '') if icon is not None else '')
                                       for b in ([x for x in bases if x in names] or list(bases) or [''])[:1]]
@@ -301,7 +322,7 @@ def _wanted():
     ids = {x['tvg_id'].lower() for x in chans if x['tvg_id']}
     ids |= {v.split(':', 1)[1] for v in store.user()['epg'].values() if ':' in v}
     names = {x['base'] for x in chans} | {c.base_name(x['tvg_name']) for x in chans if x['tvg_name']}
-    return ids, names - {''}
+    return ids, names - {''}, {k for k in map(c.loose, (x['tvg_id'] for x in chans if x['tvg_id'])) if len(k) > 2}
 
 
 def link_guide():
@@ -309,13 +330,17 @@ def link_guide():
     picks = store.user()['epg']
     order = {gid: i for i, (gid, _l, _u) in enumerate(guide_links())}
     with store.db() as con:
-        ids, names = {}, {}
+        ids, names, alike = {}, {}, {}
+        langs = ('ar:', '_ar.bein') if c.arabic() else ('en:', '_en.bein')
         for r in sorted(con.execute('SELECT * FROM guide_ch').fetchall(), key=lambda r: order.get(r['guide'], 99)):
             ids.setdefault(r['id'], r['eid'])
             if r['base']:
                 names.setdefault(r['base'], r['eid'])
+            key = c.loose(r['id'])
+            if len(key) > 2 and (key not in alike or (any(x in r['id'] for x in langs) and r['guide'] == alike[key][0])):
+                alike[key] = (r['guide'], r['eid'])
         con.executemany('UPDATE channels SET eid=? WHERE key=?', [
-            (picks.get(r['key']) or ids.get(r['tvg_id'].lower()) or names.get(r['base'])
+            (picks.get(r['key']) or ids.get(r['tvg_id'].lower()) or alike.get(c.loose(r['tvg_id']), ('', None))[1] or names.get(r['base'])
              or (names.get(c.base_name(r['tvg_name'])) if r['tvg_name'] else None), r['key'])
             for r in con.execute('SELECT key, tvg_id, tvg_name, base FROM channels').fetchall()])
 

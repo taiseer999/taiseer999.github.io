@@ -530,3 +530,299 @@ msgstr "إخفاء النتائج"
 msgctxt "#30332"
 msgid "Play the channel I picked without asking"
 msgstr "تشغيل القناة التي اخترتُها دون سؤال"
+
+msgctxt "#30340"
+msgid "Look"
+msgstr "المظهر"
+
+msgctxt "#30341"
+msgid "Small picture in the guide"
+msgstr "صورة مصغّرة داخل الدليل"
+
+msgctxt "#30342"
+msgid "Play bar and channel list over the picture"
+msgstr "شريط التشغيل وقائمة القنوات فوق الصورة"
+
+msgctxt "#30343"
+msgid "Background colour"
+msgstr "لون الخلفية"
+
+msgctxt "#30344"
+msgid "Arctic blue"
+msgstr "أزرق قطبي"
+
+msgctxt "#30345"
+msgid "Violet"
+msgstr "بنفسجي"
+
+msgctxt "#30346"
+msgid "Emerald"
+msgstr "زمردي"
+
+msgctxt "#30347"
+msgid "Rose"
+msgstr "وردي"
+
+msgctxt "#30348"
+msgid "Copper"
+msgstr "نحاسي"
+
+msgctxt "#30349"
+msgid "Graphite"
+msgstr "غرافيت"
+
+msgctxt "#30350"
+msgid "Plain dark"
+msgstr "داكن سادة"
+
+msgctxt "#30351"
+msgid "Channels with a guide first, when few have one"
+msgstr "تقديم القنوات التي لها دليل عندما تكون قليلة"
+
+msgctxt "#30400"
+msgid "Guide"
+msgstr "الدليل"
+
+msgctxt "#30401"
+msgid "Channels"
+msgstr "القنوات"
+
+msgctxt "#30402"
+msgid "Sports"
+msgstr "الرياضة"
+
+msgctxt "#30403"
+msgid "On Demand"
+msgstr "عند الطلب"
+
+msgctxt "#30404"
+msgid "Press OK on a channel to watch it here"
+msgstr "اضغط موافق على قناة لمشاهدتها هنا"
+
+msgctxt "#30405"
+msgid "No programme information"
+msgstr "لا تتوفر معلومات البرنامج"
+
+msgctxt "#30406"
+msgid "Hold OK for channel options"
+msgstr "اضغط مطوّلًا على موافق لخيارات القناة"
+
+msgctxt "#30407"
+msgid "All channels"
+msgstr "كل القنوات"
+
+msgctxt "#30408"
+msgid "No favourites yet. Hold OK on a channel to add it."
+msgstr "لا مفضلات بعد. اضغط مطوّلًا على قناة لإضافتها."
+
+msgctxt "#30409"
+msgid "Arabic channels"
+msgstr "القنوات العربية"
+
+msgctxt "#30410"
+msgid "%d min left"
+msgstr "بقي %d دقيقة"
+
+msgctxt "#30411"
+msgid "No channel %d"
+msgstr "لا توجد قناة رقم %d"
+
+msgctxt "#30412"
+msgid "Sleep timer"
+msgstr "مؤقت النوم"
+
+msgctxt "#30413"
+msgid "Stream details"
+msgstr "تفاصيل البث"
+
+msgctxt "#30414"
+msgid "Previous channel"
+msgstr "القناة السابقة"
+
+msgctxt "#30415"
+msgid "Kodi's player menu"
+msgstr "قائمة مشغّل كودي"
+
+msgctxt "#30416"
+msgid "Stop"
+msgstr "إيقاف"
+
+msgctxt "#30417"
+msgid "Off"
+msgstr "بدون"
+
+msgctxt "#30418"
+msgid "%d minutes"
+msgstr "%d دقيقة"
+
+msgctxt "#30419"
+msgid "No other copies of this channel"
+msgstr "لا توجد نسخ أخرى من هذه القناة"
+
+msgctxt "#30420"
+msgid "Pause"
+msgstr "وقفة"
+
+msgctxt "#30421"
+msgid "Copies"
+msgstr "النسخ"
+
+msgctxt "#30422"
+msgid "Audio"
+msgstr "الصوت"
+
+msgctxt "#30423"
+msgid "Subtitles"
+msgstr "الترجمة"
+
+msgctxt "#30424"
+msgid "More"
+msgstr "المزيد"
+
+msgctxt "#30425"
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+msgctxt "#30426"
+msgid "NEW"
+msgstr "جديد"
+
+msgctxt "#30427"
+msgid "CATCH-UP"
+msgstr "إعادة"
+
+msgctxt "#30428"
+msgid "No channels here"
+msgstr "لا توجد قنوات هنا"
+
+msgctxt "#30430"
+msgid "Match events"
+msgstr "أحداث المباراة"
+
+msgctxt "#30431"
+msgid "Half time"
+msgstr "نهاية الشوط الأول"
+
+msgctxt "#30432"
+msgid "Second half"
+msgstr "بداية الشوط الثاني"
+
+msgctxt "#30433"
+msgid "Your pick"
+msgstr "اختيارك"
+
+msgctxt "#30434"
+msgid "In the guide"
+msgstr "مؤكدة بالدليل"
+
+msgctxt "#30435"
+msgid "Likely"
+msgstr "محتملة"
+
+msgctxt "#30436"
+msgid "Nothing to show yet"
+msgstr "لا أحداث حتى الآن"
+
+msgctxt "#30437"
+msgid "Statistics"
+msgstr "الإحصاءات"
+
+msgctxt "#30438"
+msgid "Line-ups"
+msgstr "التشكيلة"
+
+msgctxt "#30439"
+msgid "Table"
+msgstr "الترتيب"
+
+msgctxt "#30440"
+msgid "Play"
+msgstr "تشغيل"
+
+msgctxt "#30441"
+msgid "Head to head"
+msgstr "المواجهات"
+
+msgctxt "#30442"
+msgid "Chance of winning"
+msgstr "فرصة الفوز"
+
+msgctxt "#30443"
+msgid "Formation"
+msgstr "الخطة"
+
+msgctxt "#30444"
+msgid "in %d h %d min"
+msgstr "بعد %d س %d د"
+
+msgctxt "#30445"
+msgid "No episodes found"
+msgstr "لم يُعثر على حلقات"
+
+msgctxt "#30446"
+msgid "Episode"
+msgstr "الحلقة"
+
+msgctxt "#30447"
+msgid "Watch"
+msgstr "مشاهدة"
+
+msgctxt "#30450"
+msgid "My Sports"
+msgstr "رياضتي"
+
+msgctxt "#30451"
+msgid "Live now"
+msgstr "مباشر الآن"
+
+msgctxt "#30452"
+msgid "Football"
+msgstr "كرة القدم"
+
+msgctxt "#30453"
+msgid "Basketball"
+msgstr "كرة السلة"
+
+msgctxt "#30454"
+msgid "Others"
+msgstr "رياضات أخرى"
+
+msgctxt "#30455"
+msgid "Your teams"
+msgstr "فرقك"
+
+msgctxt "#30456"
+msgid "Results"
+msgstr "النتائج"
+
+msgctxt "#30457"
+msgid "Your sources have no films or series here. They come with an Xtream login."
+msgstr "لا تحتوي مصادرك على أفلام أو مسلسلات هنا. تأتي مع حساب Xtream."
+
+msgctxt "#30458"
+msgid "Show all"
+msgstr "عرض الكل"
+
+msgctxt "#30459"
+msgid "Nothing found"
+msgstr "لا نتائج"
+
+msgctxt "#30460"
+msgid "The new colour shows the next time you open AB Live"
+msgstr "يظهر اللون الجديد عند فتح AB Live مرة أخرى"
+
+msgctxt "#30461"
+msgid "Open AB Live"
+msgstr "فتح AB Live"
+
+msgctxt "#30462"
+msgid "No information"
+msgstr "لا معلومات"
+
+msgctxt "#30464"
+msgid "Update the AB Live tab in the skin so that its menu opens the app?"
+msgstr "هل تريد تحديث قسم AB Live في الواجهة لتفتح قائمته التطبيق مباشرة؟"
+
+msgctxt "#30465"
+msgid "%s is not broadcasting right now"
+msgstr "%s لا تبث الآن"
