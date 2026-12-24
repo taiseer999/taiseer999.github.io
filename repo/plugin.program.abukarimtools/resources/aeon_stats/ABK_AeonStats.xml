@@ -8,6 +8,7 @@
 <animation effect="slide" start="0,1080" end="0,0" time="400" easing="out" tween="sine">WindowOpen</animation>
 <animation effect="slide" start="0,0" end="0,1080" time="400" easing="in" tween="sine">WindowClose</animation>
 <control type="image"><left>0</left><top>0</top><width>1920</width><height>1020</height><texture colordiffuse="D91B1B18">abk_aeon/white.png</texture></control>
+<control type="image"><left>0</left><top>0</top><width>1920</width><height>1020</height><texture colordiffuse="D91B1B18">abk_aeon/white.png</texture><visible>Player.Paused</visible></control>
 <control type="image"><left>0</left><top>1020</top><width>1920</width><height>60</height><texture colordiffuse="F2141412">abk_aeon/white.png</texture></control>
 <control type="image"><left>0</left><top>1019</top><width>1920</width><height>2</height><texture colordiffuse="FF13BFBF">abk_aeon/white.png</texture></control>
 <control type="image"><left>30</left><top>34</top><width>170</width><height>190</height><texture colordiffuse="66000000">abk_aeon/white.png</texture></control>

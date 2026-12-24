@@ -428,9 +428,12 @@ class HdrLive(object):
             self.reset()
             out = self.drawn()
             out.update({'live': '', 'live.max': '', 'live.avg': ''})
-        if xbmc.getCondVisibility('Player.Paused'):            # a still picture adds nothing
+        paused = bool(xbmc.getCondVisibility('Player.Paused'))
+        if paused and self.seen:                               # a still picture adds nothing more
             return out
         got = self.read()
+        if paused and got:                                     # opened while paused: this frame, at once
+            self.ticks = self.READS
         if got:
             self.readings.append(got)
             if not self.seen:

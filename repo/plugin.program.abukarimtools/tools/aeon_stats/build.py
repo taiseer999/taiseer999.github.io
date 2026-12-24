@@ -51,6 +51,7 @@ def section(key, icon, left, top, rows, lw, vw, bars=False):
 
 
 image(0, 0, 1920, 1020, 'abk_aeon/white.png', 'D91B1B18')
+image(0, 0, 1920, 1020, 'abk_aeon/white.png', 'D91B1B18', vis='Player.Paused')   # the skin's pause screen (plot, logo) lies behind
 image(0, 1020, 1920, 60, 'abk_aeon/white.png', 'F2141412'); image(0, 1019, 1920, 2, 'abk_aeon/white.png', TEAL)
 # the two logos in their frame, as in Aeon
 image(30, 34, 170, 190, 'abk_aeon/white.png', '66000000'); image(30, 34, 170, 190, 'abk_aeon/frame.png', TEAL, extra='<bordersize>0</bordersize>')

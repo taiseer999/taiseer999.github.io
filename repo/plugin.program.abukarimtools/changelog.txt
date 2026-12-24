@@ -1,3 +1,10 @@
+v5.2.78  (2026-12-24)
+- Statistics Window, Aeon MQ 9: opened while the film was paused, the HDR Live
+  graph stayed hidden until playback went on. It now shows at once with the
+  brightness of the paused frame, and fills when the film goes on.
+- The panel is darker while paused: the skin's pause screen (logo, plot)
+  showed through the values.
+
 v5.2.77  (2026-12-24)
 - Statistics Window, Aeon MQ 9: the scale of the HDR Live graph showed menu
   words (Home, Weather, Pictures ...) instead of its numbers: Kodi reads a
