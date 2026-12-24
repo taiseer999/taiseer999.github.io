@@ -4,6 +4,7 @@
 
 Keys only change what should be on screen; one thread draws it. However fast the remote repeats, the screen
 goes straight to where the highlight ended up instead of working through every step."""
+import sys
 import threading
 import time
 import traceback
@@ -13,7 +14,7 @@ import xbmcgui
 
 from resources.lib import actions, common as c, layout, library, overlay, play, refresh, screens, sports, store
 from resources.lib.layout import (CELLS, CH_H, CH_ROWS, GRID_W, GRID_X, PX_MIN, ROW_H, ROW_Y, ROWS, SPORT_ROWS, VOD_ROWS)
-from resources.lib.screens import BACK, DOWN, INFO, LEFT, MENU, RIGHT, STOP, UP, li, pick
+from resources.lib.screens import BACK, DOWN, INFO, LEFT, MENU, RIGHT, SELECT, STOP, UP, li, pick
 
 PAGE_UP, PAGE_DOWN, CH_UP, CH_DOWN, FORWARD, REWIND, PLAYPAUSE, PLAY, PAUSE = 5, 6, 184, 185, 77, 78, 229, 79, 12
 SPAN = int(GRID_W / PX_MIN * 60)
@@ -27,6 +28,7 @@ class Drawer(threading.Thread):
     def __init__(self):
         super().__init__(daemon=True)
         self.jobs, self.cond, self.gone = {}, threading.Condition(), False
+        self.busy = None                        # (name, since) while a job runs
 
     def ask(self, name, job, wait=0.0):
         with self.cond:
@@ -50,6 +52,7 @@ class Drawer(threading.Thread):
                     continue
                 name = min(due, key=lambda n: self.jobs[n][0])
                 job = self.jobs.pop(name)[1]
+            self.busy = (name, time.time())
             try:
                 job()
             except RuntimeError:                # the window closed in the middle of it
@@ -58,13 +61,18 @@ class Drawer(threading.Thread):
                 c.warn(traceback.format_exc())
             except Exception:
                 c.warn(traceback.format_exc())
+            finally:
+                self.busy = None
 
 
 class App(xbmcgui.WindowXML):
     def setup(self, tab='guide'):
         self.tab = tab
         self.guide = library.Guide()
-        self.draw, self.slow = Drawer(), Drawer()
+        # what is drawn, what is read for the screen, what may take long: none of them waits for another
+        self.draw, self.slow, self.back_work = Drawer(), Drawer(), Drawer()
+        self.handling, self.told = None, set()
+        self.found, self.which, self.scores_at, self.asked = [], {}, 0, False
         self.kept = {}                          # what each control shows now, so that nothing is set twice
         self.ready = self.leaving = False
         self.groups, self.gid, self.chans = [], '', []
@@ -77,19 +85,24 @@ class App(xbmcgui.WindowXML):
         self.kind, self.vod_rows = 'movie', {}
         self.idle_at = time.time()
         self.first = True
-        self.here = 0
+        self.here = self.wanted = 0
+        self.shape = None
         return self
 
     # ---- opening and closing
 
     def onInit(self):
+        self.window_thread = threading.current_thread()
         if not self.first:                      # back from full screen or from another window
             self.kept = {}
             return self.come_back()
         self.first = False
         self.setProperty('tab', self.tab)
+        for k in ('g_c1', 'g_c2'):              # a colour that is empty at first stays white
+            self.setProperty(k, 'FF27304A')
         self.draw.start()
         self.slow.start()
+        self.back_work.start()
         self.rebase()
         self.clock()
         threading.Thread(target=self.tick, daemon=True).start()
@@ -103,7 +116,7 @@ class App(xbmcgui.WindowXML):
         """The highlight returns to where it was."""
         if self.tab in ('sports', 'vod') and self.here:
             self.setProperty('tab', self.tab)
-            return self.setFocusId(self.here)
+            return self.aim(self.here)
         self.show_tab(self.tab, True)
 
     def first_lists(self):
@@ -129,6 +142,7 @@ class App(xbmcgui.WindowXML):
         self.leaving = True
         self.draw.stop()
         self.slow.stop()
+        self.back_work.stop()
         if self.playing and xbmc.getCondVisibility('Player.HasVideo'):
             xbmc.Player().stop()
         self.close()
@@ -146,6 +160,10 @@ class App(xbmcgui.WindowXML):
     def watchful(self, now):
         """Four times a second: the clock, a typed number, changed lists, a picture that ended."""
         playing = self.playing
+        self.stuck(now)
+        if self.tab == 'sports' and self.scores_at and now - self.scores_at > 60 and not xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
+            self.scores_at = now
+            self.back_work.ask('scores', self.get_scores)
         if self.digits and now - self.digits_at > 1.4:
             self.jump()
         if int(now // 60) != self.minute:
@@ -156,6 +174,7 @@ class App(xbmcgui.WindowXML):
         if stamp != self.seen:                  # lists or guide changed underneath
             self.seen = stamp
             self.guide.forget()
+            self.which = {}
             self.slow.ask('groups', lambda: self.load_groups(False), .5)
         if playing and not xbmc.getCondVisibility('Player.HasMedia') and now - playing['at'] > 25:
             self.playing = None
@@ -165,6 +184,16 @@ class App(xbmcgui.WindowXML):
                 'Player.HasVideo + !Window.IsActive(fullscreenvideo) + !System.HasModalDialog'):
             self.idle_at = now
             self.wake('ABLive.Full')
+
+    def stuck(self, now):
+        """Anything that takes longer than it should says in the log where it is, once."""
+        jobs = [(d, d.busy) for d in (self.draw, self.slow, self.back_work)] + [(self.window_thread, self.handling)]
+        for thread, busy in jobs:
+            limit = 30 if thread is self.back_work else 8
+            if busy and now - busy[1] > limit and busy not in self.told and not xbmc.getCondVisibility('System.HasModalDialog | Window.IsActive(fullscreenvideo)'):
+                self.told.add(busy)
+                frame = sys._current_frames().get(thread.ident)
+                c.warn('"%s" has been at it for %d s:\n%s' % (busy[0], now - busy[1], ''.join(traceback.format_stack(frame)[-8:]) if frame else '?'))
 
     def wake(self, what):
         """Full screen has to be opened from the window's own thread: hand it a key it understands."""
@@ -196,6 +225,24 @@ class App(xbmcgui.WindowXML):
             y = self.kept[(cid, 'y')] = self.getControl(cid).getY()
         return y
 
+    LISTS = (600, 700, 5001, 6001, 6501) + tuple(range(5210, 5210 + SPORT_ROWS)) + tuple(range(6210, 6210 + VOD_ROWS))
+
+    def aim(self, cid):
+        """Give the highlight to a control that can take it. An empty list cannot, and then nothing on screen would
+        have it and no key would work: the tab's own button holds it until the list has filled."""
+        self.wanted = 0
+        if cid in self.LISTS and not self.getControl(cid).size():
+            self.wanted = cid
+            cid = next(i for i, x in TABS.items() if x == self.tab)
+        self.setFocusId(cid)
+
+    def filled(self, cid):
+        """A list has its rows now: if the highlight was waiting for it, there it goes."""
+        if self.wanted == cid:
+            xbmc.sleep(80)                      # Kodi hands the rows over a moment later
+            if self.wanted == cid and screens.focused(self) in tuple(TABS) + (0,):
+                self.aim(cid)
+
     # ---- tabs
 
     def show_tab(self, tab, focus=False):
@@ -204,15 +251,15 @@ class App(xbmcgui.WindowXML):
         if tab in ('guide', 'channels'):
             self.refresh_view()
             if focus:
-                self.setFocusId(1001 if tab == 'guide' else 3001)
+                self.aim(1001 if tab == 'guide' else 3001)
         elif tab == 'sports':
             self.slow.ask('sports', self.load_sports)
             if focus:
-                self.setFocusId(5001)
+                self.aim(5001)
         elif tab == 'vod':
             self.slow.ask('vod', self.load_vod)
             if focus:
-                self.setFocusId(6001)
+                self.aim(6001)
 
     def refresh_view(self):
         if self.tab == 'guide':
@@ -227,13 +274,17 @@ class App(xbmcgui.WindowXML):
     def load_groups(self, opening):
         self.groups = library.groups()
         rows = [li(g['title'], str(g['n']), g['icon'], star=g.get('star')) for g in self.groups]
-        held = self.getFocusId()                # a list that is emptied lets go of the highlight
+        shape = [(g['id'], g['title'], g['n']) for g in self.groups]
+        if shape == self.shape and not opening: # nothing new to list: leave the lists, and the highlight, alone
+            return self.pick_group(self.gid, True) if self.last_key[0] else self.load_opening()
+        self.shape = shape
+        held = screens.focused(self)                # a list that is emptied lets go of the highlight
         for cid in (600, 700):
             box = self.getControl(cid)
             box.reset()
             box.addItems(rows if cid == 600 else [li(g['title'], str(g['n']), g['icon'], star=g.get('star')) for g in self.groups])
         if held in (600, 700):
-            self.setFocusId(held)
+            self.aim(held)
         if opening or not self.last_key[0]:     # also while nobody has touched the remote: the guide just came in
             self.load_opening()
         else:
@@ -263,7 +314,7 @@ class App(xbmcgui.WindowXML):
         self.setProperty('guidenote', '' if self.chans else c.T(30408 if gid == 'favs' else 30428))
         at = next((i for i, g in enumerate(self.groups) if g['id'] == gid), 0)
         for cid in (600, 700):
-            if not (self.getFocusId() == cid):
+            if not (screens.focused(self) == cid):
                 self.getControl(cid).selectItem(at)
         self.ready = True
         self.refresh_view()
@@ -275,12 +326,14 @@ class App(xbmcgui.WindowXML):
             self.pick_group(self.groups[i]['id'])
 
     def open_groups(self):
+        if not self.getControl(600).size():     # being filled at this moment: stay, the next press finds it
+            return
         self.setProperty('groups', '1')
-        self.setFocusId(600)
+        self.aim(600)
 
     def close_groups(self):
         self.clearProperty('groups')
-        self.setFocusId(1001)
+        self.aim(1001)
 
     def search(self):
         q = screens.ask(c.T(30104), self.query)
@@ -291,7 +344,7 @@ class App(xbmcgui.WindowXML):
             self.setProperty('busy', c.T(30425))
             self.slow.ask('search', lambda: (self.pick_group('search'), self.clearProperty('busy')))
             self.clearProperty('groups')
-            self.setFocusId(1001 if self.tab == 'guide' else 3001)
+            self.aim(1001 if self.tab == 'guide' else 3001)
 
     # ---- the guide
 
@@ -430,7 +483,7 @@ class App(xbmcgui.WindowXML):
         when = '' if gap else c.T(30105) if live else c.day(b['start'])
         put('i_channel', '  •  '.join(x for x in (str(library.number(ch)), c.show_name(ch['name']), when) if x))
         put('i_logo', ch['logo'] or overlay.ICON_TV)
-        put('i_poster', b['icon'] if str(b['icon']).startswith('http') else '')
+        put('i_poster', b['icon'] if str(b['icon']).startswith('http') and str(b['icon']).count('http') == 1 else '')
         title, mark = library.tidy(b['title'])
         put('i_title', title or c.show_name(ch['name']))
         tags = [c.T(30127) if mark == 'live' and b['stop'] > now else '', c.T(30426) if mark == 'new' else c.T(30427) if ch['cu_type'] else '', quality, (b['cat'] or '').split(' / ')[0][:26]]
@@ -480,9 +533,9 @@ class App(xbmcgui.WindowXML):
         to = self.row + by
         if abs(by) == 1 and not 0 <= to < n:
             if self.held:
-                return self.setFocusId(next(i for i, t in TABS.items() if t == self.tab)) if by < 0 else None
+                return self.aim(next(i for i, t in TABS.items() if t == self.tab)) if by < 0 else None
             if by < 0:                          # the first channel: up to the tabs
-                return self.setFocusId(next(i for i, t in TABS.items() if t == self.tab))
+                return self.aim(next(i for i, t in TABS.items() if t == self.tab))
             to = 0
         self.row = max(0, min(n - 1, to))
         self.refresh_view()
@@ -668,17 +721,34 @@ class App(xbmcgui.WindowXML):
     FILTERS = (('mine', 30450), ('live', 30451), ('today', 30120), ('tomorrow', 30121), ('yesterday', 30122), ('soccer', 30452), ('basketball', 30453), ('other', 30454), ('leagues', 30107))
 
     def load_sports(self):
+        """What is here already shows at once; the feed is asked behind it."""
         chips = self.getControl(5001)
         if not chips.size():
             chips.addItems([li(c.T(sid), on=1 if f == self.sport_filter else '') for f, sid in self.FILTERS])
-        if not self.games:
-            self.setProperty('sportsnote', c.T(30425))
-        found = sports.games()
-        self.setProperty('sportsnote', '')
-        self.fill_sports(found)
+            self.filled(5001)
+        self.found = sports.games(ask=False)
+        self.setProperty('sportsnote', '' if self.found else c.T(30425))
+        if self.found:
+            self.fill_sports()
+        self.scores_at = time.time()
+        self.back_work.ask('scores', self.get_scores)
 
-    def fill_sports(self, found):
-        now, f = time.time(), self.sport_filter
+    def get_scores(self):
+        gone = lambda: self.leaving or self.tab != 'sports'
+        for days in ((0,), None):               # today first, the days around it after
+            found = sports.games(only=days, stop=gone)
+            if gone():
+                return
+            self.asked = True
+            if found or days is None:
+                self.found = found
+                self.slow.ask('sports', self.fill_sports)
+        self.which_channels(found)
+
+    def fill_sports(self):
+        if self.tab != 'sports':
+            return
+        found, now, f = self.found, time.time(), self.sport_filter
         teams = set(store.user()['teams'])
         day = lambda g: time.localtime(g['start'])[:3]
         on = lambda diff: time.localtime(now + diff * 86400)[:3]
@@ -696,40 +766,71 @@ class App(xbmcgui.WindowXML):
             for lid in dict.fromkeys(g['league'] for g in sorted(part, key=lambda g: list(sports.LEAGUES).index(g['league']))):
                 rows.append((sports.league_name(lid), [g for g in part if g['league'] == lid]))
         rows = [(t, gs[:30]) for t, gs in rows if gs][:SPORT_ROWS]
-        self.games = {}
-        for r in range(SPORT_ROWS):
-            cid = 5210 + r
-            box = self.getControl(cid)
-            box.reset()
-            title, gs = rows[r] if r < len(rows) else ('', [])
-            self.setProperty('row%d' % cid, title)
-            self.games[cid] = gs
-            box.addItems([game_card(g, teams) for g in gs])
+        held = screens.focused(self)
+        was = dict(self.games)
+        self.games = {5210 + r: rows[r][1] if r < len(rows) else [] for r in range(SPORT_ROWS)}
+        for cid, gs in self.games.items():
+            r = cid - 5210
+            box, old = self.getControl(cid), was.get(cid, [])
+            self.setProperty('row%d' % cid, rows[r][0] if r < len(rows) else '')
+            same = bool(gs) and [g['id'] for g in old] == [g['id'] for g in gs] and box.size() == len(gs)
+            if same:                            # the same games: only what they say changes, the highlight stays
+                for i, g in enumerate(gs):
+                    if g != old[i]:
+                        box.getListItem(i).setProperties(self.card(g, teams))
+            elif gs or box.size():
+                at = box.getSelectedPosition() if held == cid else 0
+                box.reset()
+                box.addItems([li(sports.title(g), **self.card(g, teams)) for g in gs])
+                if held == cid and gs:
+                    box.selectItem(min(max(at, 0), len(gs) - 1))
+                    self.aim(cid)
+        if held in self.games and not self.games[held]:
+            self.aim(5001)
+        busy = self.back_work.busy              # nothing yet, nothing at all, or nobody answers: three different things
+        self.setProperty('sportsnote', '' if rows else c.T(30155) if found else c.T(30425) if busy and busy[0] == 'scores' and not self.asked else c.T(30466) if sports.unreachable else c.T(30155))
         if not rows:
-            self.setProperty('sportsnote', c.T(30155))
             self.setProperty('g_title', '')
+        elif held in self.games and self.games[held]:
+            self.hero_focus()
         else:
             self.hero(rows[0][1][0])
-        self.slow.ask('which', self.which_channels, .1)
 
-    def which_channels(self):
-        """Your best channel for each game in the first rows, written on its card as it is found."""
-        done = {}
-        for cid, gs in list(self.games.items())[:4]:
+    def card(self, g, teams):
+        p = screens.game_props(g)
+        out = {k: p[k] for k in ('c1', 'c2', 'home', 'hlogo', 'alogo', 'live')}
+        hit = self.which.get(g['id'])
+        out.update(score=screens.score(g, '-') if g['state'] != 'pre' else '', when=screens.when(g, True), mine='1' if sports.is_mine(g, teams) else '',
+                   sub=sub_line(g, c.show_name(hit[0][1]['name']), len(hit) - 1) if hit else sub_line(g))
+        return out
+
+    def which_channels(self, found):
+        """Your best channel for each game, written on its card as it is found."""
+        want = [g for g in found if g['state'] in ('live', 'pre') and g['id'] not in self.which]
+        want.sort(key=lambda g: (g['state'] != 'live', g['start']))
+        if not want:
+            return
+        began, matcher = time.time(), sports.Matcher(want)
+        for n, g in enumerate(want):
+            if self.leaving or self.tab != 'sports':
+                return
+            self.which[g['id']] = [x for x in matcher.channels(g, 6) if x[0] >= 50]
+            time.sleep(.004)
+            if n % 12 == 11 or n == len(want) - 1:
+                self.slow.ask('cards', self.write_channels)
+        c.log('channels for %d games in %.1f s' % (len(want), time.time() - began))
+
+    def write_channels(self):
+        for cid, gs in self.games.items():
             box = self.getControl(cid)
-            for i, g in enumerate(gs[:10]):
-                if self.leaving or self.tab != 'sports' or self.games.get(cid) is not gs:
-                    return
-                if g['id'] not in done:
-                    done[g['id']] = [x for x in sports.channels(g, 6) if x[0] >= 50]
-                hit = done[g['id']]
+            for i, g in enumerate(gs[:box.size()]):
+                hit = self.which.get(g['id'])
                 if hit:
                     box.getListItem(i).setProperty('sub', sub_line(g, c.show_name(hit[0][1]['name']), len(hit) - 1))
-        self.kept['which'] = done
-        self.slow.ask('hero', self.hero_focus)
+        self.hero_focus()
 
     def hero_focus(self):
-        cid = self.getFocusId()
+        cid = screens.focused(self)
         gs = self.games.get(cid)
         if gs:
             i = self.getControl(cid).getSelectedPosition()
@@ -739,11 +840,11 @@ class App(xbmcgui.WindowXML):
     def hero(self, g):
         for k, v in screens.game_props(g).items():
             self.setProperty('g_' + k, v)
-        hit = self.kept.get('which', {}).get(g['id'])
+        hit = self.which.get(g['id'])
         self.setProperty('g_channel', '%s: %s' % (c.T(30401), '  •  '.join(dict.fromkeys(c.show_name(x[1]['name']) for x in hit[:3]))) if hit else ', '.join(g['nets'][:3]))
 
     def open_game(self, g):
-        self.here = self.getFocusId()
+        self.here = screens.focused(self)
         key = screens.game(g)
         if key:
             self.watch(store.channel(key), True)
@@ -755,6 +856,7 @@ class App(xbmcgui.WindowXML):
         chips = self.getControl(6001)
         if not chips.size():
             chips.addItems([li(c.T(30109), on=1 if self.kind == 'movie' else ''), li(c.T(30110), on=1 if self.kind == 'series' else ''), li(c.T(30104))])
+            self.filled(6001)
         off, on = _allowed(self.kind)
         self.vod_ok = off, on
         cats = [x for x in store.rows('SELECT k.*, (SELECT COUNT(*) FROM vod v WHERE v.kind=k.kind AND v.src=k.src AND v.cat=k.id) n FROM vod_cats k '
@@ -815,7 +917,7 @@ class App(xbmcgui.WindowXML):
         self.setProperty('v_plot', v['plot'] or '')
 
     def vod_focus(self):
-        cid = self.getFocusId()
+        cid = screens.focused(self)
         found = self.vod_rows.get(cid)
         if found:
             i = self.getControl(cid).getSelectedPosition()
@@ -835,7 +937,7 @@ class App(xbmcgui.WindowXML):
         if found:
             self.vod_hero(found[0])
             xbmc.sleep(60)
-            self.setFocusId(6501)
+            self.aim(6501)
 
     def vod_search(self):
         q = c.norm(screens.ask(c.T(30104))).strip()
@@ -889,6 +991,13 @@ class App(xbmcgui.WindowXML):
             self.slow.ask('vhero', self.vod_focus, .12)
 
     def onClick(self, cid):
+        self.handling = ('click %d' % cid, time.time())
+        try:
+            self.click(cid)
+        finally:
+            self.handling = None
+
+    def click(self, cid):
         self.idle_at = time.time()
         if cid in TABS:
             self.clearProperty('groups')
@@ -904,7 +1013,7 @@ class App(xbmcgui.WindowXML):
             if cid == 600:
                 self.close_groups()
             elif self.chans:
-                self.setFocusId(3001)
+                self.aim(3001)
         elif cid == 5001:
             f = self.FILTERS[self.getControl(5001).getSelectedPosition()][0]
             if f == 'leagues':
@@ -912,6 +1021,7 @@ class App(xbmcgui.WindowXML):
             else:
                 self.sport_filter = f
                 self.chips(5001, [x[0] for x in self.FILTERS].index(f))
+                return self.slow.ask('sports', self.fill_sports)
             self.slow.ask('sports', self.load_sports)
         elif cid in self.games:
             i = self.getControl(cid).getSelectedPosition()
@@ -944,7 +1054,14 @@ class App(xbmcgui.WindowXML):
     last_key = (0, 0)
 
     def onAction(self, action):
-        a, cid = action.getId(), self.getFocusId()
+        self.handling = ('key %d' % action.getId(), time.time())
+        try:
+            self.key(action)
+        finally:
+            self.handling = None
+
+    def key(self, action):
+        a, cid = action.getId(), screens.focused(self)
         now = time.time()
         if a not in (0, 107, 999):              # noop and the mouse moving are not somebody at the remote
             self.held = a == self.last_key[0] and now - self.last_key[1] < .22
@@ -969,6 +1086,10 @@ class App(xbmcgui.WindowXML):
             if xbmc.getCondVisibility('Player.Paused'):
                 xbmc.Player().pause()
             return self.full()
+        if not cid and a in (LEFT, RIGHT, UP, DOWN, SELECT) + BACK:
+            return self.aim({'guide': 1001, 'channels': 3001, 'sports': 5001, 'vod': 6001}[self.tab])
+        if cid:
+            self.wanted = 0                     # the person moved on: nothing jumps any more
         if a in BACK:
             return self.back(cid)
         if cid in (1001, 3001):
@@ -980,16 +1101,16 @@ class App(xbmcgui.WindowXML):
             if a in (UP, DOWN, PAGE_UP, PAGE_DOWN):
                 self.slow.ask('pass', lambda: self.passing_group(600), .35)
             if a == LEFT:
-                return self.setFocusId(101)
+                return self.aim(101)
         elif cid == 700:
             if a in (UP, DOWN, PAGE_UP, PAGE_DOWN):
                 self.slow.ask('pass', lambda: self.passing_group(700), .35)
             if a == LEFT:
-                return self.setFocusId(102)
+                return self.aim(102)
         elif cid in TABS or cid in (105, 106):
             if a == DOWN:
                 self.clearProperty('groups')
-                self.setFocusId({'guide': 1001, 'channels': 3001, 'sports': 5001, 'vod': 6001}[self.tab])
+                self.aim({'guide': 1001, 'channels': 3001, 'sports': 5001, 'vod': 6001}[self.tab])
         elif cid in self.games:
             if a in (LEFT, RIGHT):
                 self.slow.ask('hero', self.hero_focus, .12)
@@ -1000,9 +1121,7 @@ class App(xbmcgui.WindowXML):
         elif cid in self.vod_rows and a in (LEFT, RIGHT, UP, DOWN):
             self.slow.ask('vhero', self.vod_focus, .12)
         elif cid == 6100:                       # down from the chips: to the rows, or to the page of posters
-            self.setFocusId(6501 if self.getProperty('grid') else 6210 if self.vod_rows else 6001)
-        elif cid == 0:
-            self.show_tab(self.tab, True)
+            self.aim(6501 if self.getProperty('grid') else 6210 if self.vod_rows else 6001)
 
     def list_key(self, a):
         if a in (UP, DOWN):
@@ -1013,11 +1132,11 @@ class App(xbmcgui.WindowXML):
             return self.ok(True)
         if not self.chans:
             if a == LEFT:
-                return self.open_groups() if self.tab == 'guide' else self.setFocusId(700)
+                return self.open_groups() if self.tab == 'guide' else self.aim(700)
             return None
         if self.tab == 'channels':
             if a == LEFT:
-                self.setFocusId(700)
+                self.aim(700)
             elif a == RIGHT and self.playing:
                 self.full()
             return None
@@ -1042,24 +1161,24 @@ class App(xbmcgui.WindowXML):
             return self.open_groups()
         if cid == 600:
             self.clearProperty('groups')
-            return self.setFocusId(101)
+            return self.aim(101)
         if cid == 3001:
-            return self.setFocusId(700)
+            return self.aim(700) if self.getControl(700).size() else None
         if cid == 700:
-            return self.setFocusId(102)
+            return self.aim(102)
         if cid == 6501:
             self.clearProperty('grid')
             self.vod_rows.pop(6501, None)
-            return self.setFocusId(6210)
+            return self.aim(6210)
         if cid in self.games or cid in self.vod_rows:
             box = self.getControl(cid)
             if box.getSelectedPosition() > 0:
                 return box.selectItem(0)
-            return self.setFocusId(5001 if cid in self.games else 6001)
+            return self.aim(5001 if cid in self.games else 6001)
         if cid in (5001, 6001):
-            return self.setFocusId(103 if cid == 5001 else 104)
+            return self.aim(103 if cid == 5001 else 104)
         if cid not in TABS and cid not in (105, 106):       # out only from the bar at the top
-            return self.setFocusId(next(i for i, x in TABS.items() if x == self.tab))
+            return self.aim(next(i for i, x in TABS.items() if x == self.tab))
         self.leave()
 
 
@@ -1075,13 +1194,6 @@ def sub_line(g, channel='', more=0):
     now = time.time()
     day = '' if g['state'] == 'live' or time.localtime(g['start'])[:3] == time.localtime(now)[:3] else c.day(g['start'])
     return '  •  '.join(x for x in (day, channel + ('  +%d' % more if more > 0 else '') if channel else sports.league_name(g['league'])) if x)
-
-
-def game_card(g, mine):
-    p = screens.game_props(g)
-    out = li(p['title'], c1=p['c1'], c2=p['c2'], home=p['home'], hlogo=p['hlogo'], alogo=p['alogo'], live=p['live'], score=screens.score(g, '-') if g['state'] != 'pre' else '',
-             when=screens.when(g, True), sub=sub_line(g), mine=1 if sports.is_mine(g, mine) else '')
-    return out
 
 
 def poster(v):

@@ -23,6 +23,15 @@ def li(label, label2='', icon='', **props):
     return out
 
 
+def focused(window):
+    """The control with the highlight, 0 when nothing has it: Kodi raises an error then, and a key that ends in
+    an error does nothing at all."""
+    try:
+        return window.getFocusId()
+    except RuntimeError:
+        return 0
+
+
 class Menu(xbmcgui.WindowXMLDialog):
     """A panel on the right. pick() gives back what stands behind the row that was chosen, or None."""
 
@@ -107,17 +116,12 @@ class Game(xbmcgui.WindowXMLDialog):
         self.setProperty('venue', g.get('venue') or '')
         self.setProperty('page', 'channels')
         self.getControl(60).addItems([li(c.T(30401), on=1)])
-        self.found = sports.channels(g)
-        names = {s['id']: s['name'] for s in store.sources()}
-        tag = lambda s: 30433 if s >= 200 else 30434 if s >= 85 else 30435
-        rows = [li(c.show_name(ch['name']), why if why != ch['name'] else names.get(ch['src'], ''), ch['logo'], channel=1, tag=c.T(tag(s))) for s, ch, why in self.found]
-        rows.append(li(c.T(30200), c.T(30201), ICON % 'search'))
-        self.getControl(70).addItems(rows)
-        self.setFocusId(70)
+        self.found = []
         self.setProperty('moments', c.T(30192))
         threading.Thread(target=self.load, daemon=True).start()
 
     def load(self):
+        self.channels()
         try:
             self.more = match.fetch(self.g)
         except Exception as e:
@@ -148,6 +152,22 @@ class Game(xbmcgui.WindowXMLDialog):
         self.pages = [None] + [p[1] for p in pages]
         if pages:
             self.getControl(60).addItems([li(p[0]) for p in pages])
+
+    def channels(self):
+        names = {s['id']: s['name'] for s in store.sources()}
+        tag = lambda s: 30433 if s >= 200 else 30434 if s >= 85 else 30435
+        found = sports.channels(self.g)
+        if self.gone:
+            return
+        rows = [li(c.show_name(ch['name']), why if why != ch['name'] else names.get(ch['src'], ''), ch['logo'], channel=1, tag=c.T(tag(s))) for s, ch, why in found]
+        rows.append(li(c.T(30200), c.T(30201), ICON % 'search'))
+        self.found = found
+        self.getControl(70).addItems(rows)
+        for _ in range(30):                     # a list takes the highlight only once its rows have arrived
+            if self.gone or focused(self) not in (0, 59):
+                break
+            self.setFocusId(70)
+            xbmc.sleep(60)
 
     def stats(self):
         out = [li('', mid=label, l=h, r=a) for label, h, a in self.more['stats']]
@@ -206,9 +226,11 @@ class Game(xbmcgui.WindowXMLDialog):
         a = action.getId()
         if a in BACK:
             self.leave()
+        elif a in (LEFT, RIGHT, UP, DOWN, SELECT) and not focused(self):
+            self.setFocusId(70)
         elif a in (MENU, INFO):
             game_menu(self.g)
-        elif a in (LEFT, RIGHT) and self.getFocusId() == 60:
+        elif a in (LEFT, RIGHT) and focused(self) == 60:
             self.show(self.getControl(60).getSelectedPosition())
 
 
@@ -375,7 +397,9 @@ class Title(xbmcgui.WindowXMLDialog):
         if a in BACK:
             self.gone = True
             self.close()
-        elif a in (LEFT, RIGHT) and self.getFocusId() == 60:
+        elif a in (LEFT, RIGHT, UP, DOWN, SELECT) and not focused(self):
+            self.setFocusId(81)
+        elif a in (LEFT, RIGHT) and focused(self) == 60:
             self.show(self.getControl(60).getSelectedPosition())
 
 

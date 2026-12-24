@@ -826,3 +826,7 @@ msgstr "هل تريد تحديث قسم AB Live في الواجهة لتفتح �
 msgctxt "#30465"
 msgid "%s is not broadcasting right now"
 msgstr "%s لا تبث الآن"
+
+msgctxt "#30466"
+msgid "The scores service is not answering. It is asked again every minute."
+msgstr "خدمة النتائج لا ترد الآن. تُعاد المحاولة كل دقيقة."

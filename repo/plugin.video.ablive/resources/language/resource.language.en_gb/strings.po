@@ -826,3 +826,7 @@ msgstr ""
 msgctxt "#30465"
 msgid "%s is not broadcasting right now"
 msgstr ""
+
+msgctxt "#30466"
+msgid "The scores service is not answering. It is asked again every minute."
+msgstr ""

@@ -83,4 +83,4 @@ TEAMS = {
 }
 NOT_LIVE = ('highlights', 'highlight', 'hlts', 'replay', 'rerun', 're run', 'classic', 'classics', 'rewind', 'recap', 'review',
             'condensed', 'best of', 'encore', 'magazine', 'preview show', 'goals', 'match of the day', 'motd', 'repeat', 'as live',
-            'ملخص', 'ملخصات', 'اعاده', 'معاد', 'مسجله', 'اهداف', 'ابرز', 'استوديو', 'مجله', 'كلاسيكو الذاكره')
+            'ملخص', 'ملخصات', 'اعاده', 'معاد', 'معاده', 'مسجله', 'اهداف', 'ابرز', 'استوديو', 'مجله', 'كلاسيكو الذاكره')

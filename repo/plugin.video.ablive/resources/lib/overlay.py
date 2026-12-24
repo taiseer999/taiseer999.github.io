@@ -9,7 +9,7 @@ import xbmc
 import xbmcgui
 
 from resources.lib import common as c, layout, library, play, store
-from resources.lib.screens import BACK, DOWN, LEFT, MENU, RIGHT, SELECT, STOP, UP, li, pick
+from resources.lib.screens import BACK, DOWN, LEFT, MENU, RIGHT, SELECT, STOP, UP, focused, li, pick
 
 INFO_KEY, PAUSE, PLAYPAUSE, PAGE_UP, PAGE_DOWN, CH_UP, CH_DOWN, NEXT, PREV, PREV_CH = 11, 12, 229, 5, 6, 184, 185, 14, 15, 186
 DIGITS = {58 + n: str(n) for n in range(10)}
@@ -277,6 +277,8 @@ class Overlay(xbmcgui.WindowXMLDialog):
             return self.do('last', recent)
         if a in (MENU, INFO_KEY):
             return self.options()
+        if self.mode and not focused(self):     # never without a highlight: keys would go nowhere
+            self.setFocusId({'bar': 201, 'quick': 201, 'side': 410}.get(self.mode, 200))
         if self.mode in ('', 'toast'):
             if a in BACK:
                 return self.finish('back')
@@ -297,7 +299,7 @@ class Overlay(xbmcgui.WindowXMLDialog):
             self.until = time.time() + 8
             if a == DOWN:
                 self.quick()
-        elif self.mode == 'quick' and a == UP and self.getFocusId() != 300:
+        elif self.mode == 'quick' and a == UP and focused(self) != 300:
             self.set_mode('bar', 8)
 
 

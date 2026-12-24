@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
+import re
 import sys
 import traceback
 from urllib.parse import parse_qsl
@@ -20,7 +21,7 @@ def main():
     if action == 'root' and p.get('lists') != '1' and p.get('widget') != '1':       # opened by hand: the app itself
         import xbmc
         xbmcplugin.endOfDirectory(handle, False)
-        xbmc.executebuiltin('RunScript(%s)' % c.ID)
+        xbmc.executebuiltin('RunScript(%s,tab=%s)' % (c.ID, re.sub('[^a-z]', '', p.get('tab') or 'guide')))
         return
     if action in listings:
         from resources.lib import views

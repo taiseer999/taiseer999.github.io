@@ -611,7 +611,7 @@ def menu_window(p):
     for id_, y, h, vis in ((50, 122, 880, 'String.IsEmpty(Window.Property(plot))'), (51, 250, 756, '!String.IsEmpty(Window.Property(plot))')):
         p.list(18, y, 614, h, id_, row, (614, 84), nav=nav(up=id_, down=id_, left=id_, right=id_), vis=vis)
     p.close()
-    return p.window(50)
+    return p.window(0)
 
 
 def game_window(p):
@@ -676,7 +676,8 @@ def game_window(p):
         p.lab(134, 0, 510, 60, '$INFO[ListItem.Label]', 'm', 'text')
     p.list(1195, 484, 650, 540, 72, moment, (650, 60), nav=nav(up=60, down=72, left=70, right=72))
     p.lab(1195, 640, 650, 100, prop('moments'), 's', 'dim', align='center')
-    return p.window(60)
+    p.btn(1, 1070, 1, 1, 59, nav=nav(up=60, down=70, left=70, right=70))        # holds the highlight until the lists have filled
+    return p.window(59)
 
 
 def _chips_at(p, id_, y, down, w=212):

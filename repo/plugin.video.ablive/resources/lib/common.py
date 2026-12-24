@@ -182,6 +182,7 @@ def opener(target):
 
 _AR = str.maketrans({'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ة': 'ه',
                      'ـ': None, 'گ': 'ك', 'ک': 'ك', 'ی': 'ي', 'ڤ': 'ف', 'پ': 'ب', 'چ': 'ج'})
+_POINTS = re.compile('[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]')
 _NOT = re.compile(r'[^0-9a-z\u0621-\u064a]+')
 _INITIALS = re.compile(r'\b(?:[A-Za-z]\.){2,}[A-Za-z]?')
 
@@ -189,8 +190,11 @@ _INITIALS = re.compile(r'\b(?:[A-Za-z]\.){2,}[A-Za-z]?')
 def norm(text):
     """Lower case, no accents or diacritics, Arabic letter forms unified, words between single spaces."""
     s = _INITIALS.sub(lambda m: m.group(0).replace('.', ''), text or '')
-    s = unicodedata.normalize('NFKD', s.translate(_AR))
-    s = ''.join(c for c in s if not unicodedata.combining(c)).translate(_AR)
+    if not s.isascii():                         # most titles need far less than the full treatment
+        s = s.translate(_AR)
+        if not unicodedata.is_normalized('NFKD', s):
+            s = unicodedata.normalize('NFKD', s).translate(_AR)
+        s = _POINTS.sub('', s)
     return ' %s ' % _NOT.sub(' ', s.lower().replace('&', ' and ')).strip()
 
 
