@@ -1,3 +1,8 @@
+v5.2.77  (2026-12-24)
+- Statistics Window, Aeon MQ 9: the scale of the HDR Live graph showed menu
+  words (Home, Weather, Pictures ...) instead of its numbers: Kodi reads a
+  label that is only a number as the id of a text.
+
 v5.2.76  (2026-12-24)
 - Statistics Window, Aeon MQ 9: updated to Aeon MQ 9 Mod 1.9.0 - its new "HDR
   Live" graph (by DMD61): scene brightness from the Dolby Vision metadata

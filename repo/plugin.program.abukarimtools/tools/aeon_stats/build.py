@@ -29,6 +29,11 @@ def label(l, t, w, h, text, font=F, colour=WHITE, align='left', scroll=True, vis
              % (l, t, w, h, align, font, colour, 'true' if scroll else 'false', text, '<visible>%s</visible>' % vis if vis else ''))
 
 
+def number(n):
+    """A bare number in <label> is a string id to Kodi (10000 = "Home"): the tag keeps it a number."""
+    return '[COLOR FF9A9A9A]%d[/COLOR]' % n
+
+
 def section(key, icon, left, top, rows, lw, vw, bars=False):
     x.append('<control type="group"><visible>%s</visible>' % HAS(key))
     image(left, top + 1, 26, 26, 'abk_aeon/%s.png' % icon, TEAL)
@@ -69,7 +74,7 @@ for dx, w, k, c in ((0, 205, 'live.max', 'FF7C9BFF'), (205, 195, 'live.avg', 'FF
 for nits, code in ((1, 153), (10, 307), (100, 520), (400, 668), (1000, 769), (4000, 923), (10000, 1023)):   # nits left, PQ 10-bit code right
     y = GY + round(GH * (1 - code / 1023.0))
     image(GX, y, GW, 1, 'abk_aeon/white.png', '30FFFFFF')
-    label(GX - 76, y - 12, 68, 24, str(nits), 'abk_lp_font_pi_sub', 'FF9A9A9A', 'right', False); label(GX + GW + 8, y - 12, 56, 24, str(code), 'abk_lp_font_pi_sub', 'FF9A9A9A', scroll=False)
+    label(GX - 76, y - 12, 68, 24, number(nits), 'abk_lp_font_pi_sub', 'FF9A9A9A', 'right', False); label(GX + GW + 8, y - 12, 56, 24, number(code), 'abk_lp_font_pi_sub', 'FF9A9A9A', scroll=False)
 for n in range(60):
     for k in 'ma':
         image(GX + n * CW, GY, CW, GH, P('g.%s.%d' % (k, n)))
@@ -95,6 +100,8 @@ xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<window type="dialog">\n'
        '    <defaultcontrol always="true">101</defaultcontrol>\n    <controls>\n<control type="group">\n'
        + SL % ('0,1080', '0,0', 'out', 'WindowOpen') + '\n' + SL % ('0,0', '0,1080', 'in', 'WindowClose') + '\n'
        + '\n'.join(x) + '\n</control>\n    </controls>\n</window>\n')
+import re
+assert not re.search(r'<label>\s*\d+\s*</label>', xml), 'a bare number is a string id'
 open(os.path.join(OUT, 'ABK_AeonStats.xml'), 'w', encoding='utf-8').write(xml)
 
 # ---- pictures
