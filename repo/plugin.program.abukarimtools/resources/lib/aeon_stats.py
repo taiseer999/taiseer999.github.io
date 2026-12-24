@@ -17,7 +17,7 @@ looked for in this order, and a row nobody can fill is left out:
      script.module.sidedata when that add-on is on the box (TinyPPI installs it)
 
 Written once a second into Window(Home) properties abk.aq.<key>: <section>.<n>.l / .v / .b (label, value,
-bar step 0-20), title, sub, img.hdr / audio / res / codec / channels (picture names), sp.<speaker>.
+bar step 0-20), g.m.<n> / g.a.<n> (columns of the HDR Live graph), live, title, sub, img.hdr / audio / res / codec / channels (picture names), sp.<speaker>.
 """
 import base64
 import json
@@ -381,6 +381,84 @@ def meta_rows(r, blocks):
     return [(a, b + unit if b else '') for a, b, unit in rows]
 
 
+# ============================================================================ HDR Live (5.2.76)
+class HdrLive(object):
+    """The scrolling graph of Aeon MQ 9 Mod 1.9.0 ("HDR Live" by DMD61): the scene brightness the film's
+    Dolby Vision metadata states (RPU L1), read from the file, not measured from the picture. Four
+    readings a second; each column is the peak (blue) and the mean (violet) of its second, on the PQ
+    (SMPTE ST 2084) scale. The mod reads video.dovi.l1.*; CoreELEC 22 has it in the side data."""
+    COLUMNS, READS, LEVELS = 60, 4, 100
+    PICTURES = 'special://home/addons/plugin.program.abukarimtools/resources/aeon_stats/hdrlive/'
+
+    def __init__(self):
+        self.path, self.seen = None, False
+        self.reset()
+
+    def reset(self):
+        self.columns = {'m': [0] * self.COLUMNS, 'a': [0] * self.COLUMNS}
+        self.readings = []
+        self.ticks = 0
+
+    @classmethod
+    def level(cls, nits):
+        if nits <= 0:
+            return 0
+        y = (min(nits, 10000.0) / 10000.0) ** 0.1593017578125
+        pq = ((0.8359375 + 18.8515625 * y) / (1 + 18.6875 * y)) ** 78.84375
+        return max(1, min(cls.LEVELS, int(round(pq * cls.LEVELS))))
+
+    @staticmethod
+    def read():
+        """(max, avg) nits of the frame on screen, or None."""
+        top, mean = pp('video.dovi.l1.max.nits'), pp('video.dovi.l1.avg.nits')
+        if not top:
+            raw = pp('video.sidedata')
+            l1 = ((sidedata(raw).get('rpu') or {}).get('l1') or {}) if raw else {}
+            top, mean = l1.get('max_nits'), l1.get('avg_nits')
+        if top in (None, ''):
+            return None
+        return lp.number(str(top)), lp.number(str(mean or 0))
+
+    def tick(self):
+        """Every quarter second. Properties to write (empty when nothing changed)."""
+        path = label('Player.Filenameandpath')
+        out = {}
+        if path != self.path:                                  # another film: an empty graph
+            self.path, self.seen = path, False
+            self.reset()
+            out = self.drawn()
+            out.update({'live': '', 'live.max': '', 'live.avg': ''})
+        if xbmc.getCondVisibility('Player.Paused'):            # a still picture adds nothing
+            return out
+        got = self.read()
+        if got:
+            self.readings.append(got)
+            if not self.seen:
+                self.seen = True
+                out['live'] = '1'
+        self.ticks += 1
+        if self.ticks >= self.READS:
+            self.ticks = 0
+            if self.readings:
+                peak = max(r[0] for r in self.readings)
+                mean = sum(r[1] for r in self.readings) / len(self.readings)
+                self.readings = []
+                self.columns['m'] = self.columns['m'][1:] + [self.level(peak)]
+                self.columns['a'] = self.columns['a'][1:] + [self.level(mean)]
+                out.update(self.drawn())
+                out['live.max'] = say('Max: %s cd/m²', 'الأقصى: %s cd/m²') % self.short(peak)
+                out['live.avg'] = say('Avg: %s cd/m²', 'المتوسط: %s cd/m²') % self.short(mean)
+        return out
+
+    @staticmethod
+    def short(nits):
+        return '%d' % round(nits) if nits >= 10 else _num(round(nits, 2))
+
+    def drawn(self):
+        return {'g.%s.%d' % (k, n): '%s%s_%03d.png' % (self.PICTURES, k, v) if v else ''
+                for k in ('m', 'a') for n, v in enumerate(self.columns[k])}
+
+
 # ============================================================================ one update
 def _badges(r, dv):
     """Names of the pictures (AB AF3 Extra Flags, aeonmq/)."""
@@ -410,6 +488,8 @@ def collect(now):
     dv = _dovi(r, side)
     blocks = _blocks(r, side)
     out = {}
+    top = (blocks['src'] or blocks['mdl']).split(' | ')[-1]           # the mastering display's peak
+    out['live.mdl'] = 'MDL: %s' % top if top else ''
     show = label('VideoPlayer.TVShowTitle')
     out['title'] = show or label('VideoPlayer.Title') or label('Player.Title') or r.filename
     season, episode = label('VideoPlayer.Season'), label('VideoPlayer.Episode')
@@ -445,6 +525,7 @@ def write(values):
 
 HEADS = (('h.video', 'VIDEO', 'الفيديو'), ('h.proc', 'PROCESSING', 'المعالجة'), ('h.sys', 'SYSTEM', 'النظام'),
          ('h.audio', 'AUDIO', 'الصوت'), ('h.dv', 'DOLBY VISION', 'DOLBY VISION'), ('h.meta', 'METADATA', 'البيانات الوصفية'),
+         ('h.live', 'HDR LIVE', 'HDR LIVE'), ('live.note', 'Dolby Vision L1 · last 60 s', 'Dolby Vision L1 · آخر 60 ثانية'),
          ('h.close', 'Close', 'إغلاق'))
 
 
@@ -466,16 +547,20 @@ class AeonWindow(xbmcgui.WindowXMLDialog):
     def _update(self):
         monitor = xbmc.Monitor()
         warned = False
+        live, ticks = HdrLive(), 0
         while not self.done and not monitor.abortRequested():
-            if monitor.waitForAbort(1):
+            if monitor.waitForAbort(1.0 / HdrLive.READS):
                 return
             if self.done:
                 return
             if HOME.getProperty(PREFIX + 'close') or not xbmc.getCondVisibility('Player.HasVideo'):
                 self.close()
                 return
+            ticks += 1
             try:
-                write(collect(time.time()))
+                write(live.tick())
+                if ticks % HdrLive.READS == 0:                # the rows once a second, as before
+                    write(collect(time.time()))
             except Exception as e:
                 if not warned:
                     warned = True
@@ -502,6 +587,7 @@ def open_window():
         return
     HOME.clearProperty(PREFIX + 'close')
     HOME.setProperty(PREFIX + 'open', '1')
+    HOME.clearProperty(PREFIX + 'live')                    # no old graph for the first moment
     try:
         write({k: say(en, ar) for k, en, ar in HEADS})
         try:

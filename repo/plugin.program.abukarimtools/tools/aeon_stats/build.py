@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
-"""Builds resources/aeon_stats/: the statistics panel of the skin Aeon MQ 9 for AF3 (5.2.75).
+"""Builds resources/aeon_stats/: the statistics panel of the skin Aeon MQ 9 for AF3 (5.2.75;
+5.2.76: HDR Live of Aeon MQ 9 Mod 1.9.0 - hdrlive/ holds that mod's script.dmd61.hdrlive/img).
 
   python3 build.py aeonmq9-textures-dir
 
@@ -52,10 +53,27 @@ image(48, 128, 134, 2, 'abk_aeon/white.png', '40FFFFFF')
 FLAG = 'resource://resource.images.af3.frbadges/aeonmq/%s.png'
 KEEP = '<aspectratio align="center" aligny="center">keep</aspectratio>'
 image(44, 46, 142, 70, FLAG % P('img.hdr'), vis=HAS('img.hdr'), extra=KEEP); image(44, 142, 142, 70, FLAG % P('img.audio'), vis=HAS('img.audio'), extra=KEEP)
-label(236, 40, 1080, 48, '[B]%s[/B]' % P('title'), 'abk_lp_font_pi_title'); label(236, 86, 1080, 34, P('sub'), colour='B3FFFFFF')
+NOLIVE = 'String.IsEmpty(Window(Home).Property(abk.aq.live))'
+for w, v in ((1080, NOLIVE), (440, HAS('live'))):          # beside the graph a long title scrolls
+    label(236, 40, w, 48, '[B]%s[/B]' % P('title'), 'abk_lp_font_pi_title', vis=v); label(236, 86, w, 34, P('sub'), colour='B3FFFFFF', vis=v)
 x.append('<control type="grouplist"><left>236</left><top>142</top><width>1080</width><height>70</height><orientation>horizontal</orientation><itemgap>34</itemgap>')
 for k, w in (('img.res', 118), ('img.codec', 118), ('img.channels', 118)):
     image(0, 0, w, 66, FLAG % P(k), vis=HAS(k), extra=KEEP)
+x.append('</control>')
+# HDR Live: between the title and the speaker room, only while the film carries Dolby Vision L1
+GX, GY, GW, GH, CW = 764, 102, 540, 250, 9
+x.append('<control type="group"><visible>%s</visible><animation effect="fade" start="0" end="100" time="300">Visible</animation>' % HAS('live'))
+label(GX, 30, 150, 34, '[B]%s[/B]' % P('h.live'), FB, scroll=False); label(GX + 150, 31, GW - 150, 34, P('live.note'), 'abk_lp_font_pi_m', 'FF9A9A9A', scroll=False)
+for dx, w, k, c in ((0, 205, 'live.max', 'FF7C9BFF'), (205, 195, 'live.avg', 'FFB08CF0'), (400, 140, 'live.mdl', 'FFE06060')):
+    label(GX + dx, 62, w, 28, P(k), 'abk_lp_font_pi_mb', c, scroll=False)
+for nits, code in ((1, 153), (10, 307), (100, 520), (400, 668), (1000, 769), (4000, 923), (10000, 1023)):   # nits left, PQ 10-bit code right
+    y = GY + round(GH * (1 - code / 1023.0))
+    image(GX, y, GW, 1, 'abk_aeon/white.png', '30FFFFFF')
+    label(GX - 76, y - 12, 68, 24, str(nits), 'abk_lp_font_pi_sub', 'FF9A9A9A', 'right', False); label(GX + GW + 8, y - 12, 56, 24, str(code), 'abk_lp_font_pi_sub', 'FF9A9A9A', scroll=False)
+for n in range(60):
+    for k in 'ma':
+        image(GX + n * CW, GY, CW, GH, P('g.%s.%d' % (k, n)))
+image(GX, GY + GH, GW, 1, 'abk_aeon/white.png', '60FFFFFF')
 x.append('</control>')
 x.append('<control type="group"><left>1390</left><top>34</top>')
 image(0, 0, 500, 333, 'abk_aeon/room.jpg')

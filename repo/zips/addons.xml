@@ -623,7 +623,7 @@ updated YouTube addon URL
 				<screenshot />
 		</assets>
 	</extension>
-</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.75" provider-name="Abukarim">
+</addon><addon id="plugin.program.abukarimtools" name="AB Tools" version="5.2.76" provider-name="Abukarim">
 
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
@@ -660,7 +660,7 @@ updated YouTube addon URL
     <summary lang="ar_SA">أدوات أبوكريم - حزمة متكاملة لصيانة كودي وإدارة الواجهات</summary>
     <description lang="ar_SA">أدوات أبوكريم هي أداة شاملة لإدارة نظام كودي لديك. تجمع بين مثبّت الواجهات ومبدّل الواجهات، والنسخ الاحتياطي الكامل لبيانات المستخدم واستعادتها، ووصولاً سريعاً إلى معالج أبوكريم وأدوات الصيانة فيه (التنظيف الشامل وحذف الصور المصغّرة القديمة). كما تتضمّن أداة ترقيع مدمجة تُبقي الإضافات الشائعة (Seren وTinyPPI وArctic Fuse 3 وTMDbHelper وRedLight وغيرها) تعمل بشكل صحيح على CoreELEC وكودي، وتعيد تطبيق إصلاحاتها تلقائياً بعد تحديث تلك الإضافات. وتشمل أيضاً أدوات صيانة مفيدة مثل اختبار السرعة واختبار أداء المعالج وإعادة بناء قاعدة بيانات الإضافات.</description>
     <license>LicenseRef-ABTools (personal use only, no redistribution - see LICENSE.txt)</license>
-    <news>v5.2.75: Statistics Window - the Aeon MQ 9 panel as a second choice for the player's Statistics button. v5.2.74: new player flags style Aeon MQ 9. v5.2.71: Widgets Layout - Light = New Look; Back keeps the layout. v5.2.70: YouTube TV window freed from memory when it closes (it leaked each time). v5.2.68-69: faster setup - add-ons no repository offers are skipped at once (was up to 90 s each); add-ons and the skin a prebuilt build carries are adopted (dependencies, enabled, repository origin), not downloaded again. v5.2.66-67: YouTube subtitles - the video's own track when YouTube refuses a translation (HTTP 429); CC switches reliably and shows the result; Stop moved into the bar's gear menu. v5.2.58: YouTube "playback failed" until a Kodi restart (inputstream.adaptive Permanent failure): the cause found and put right. v5.2.56: Badges-Nuvio style - the badges its set does not have (MKV, aspect ratio, languages, Arabic ...) are now metallic and frameless like its logos. v5.2.55: Two new Flags Styles - Tinted (the colour tells the quality) and Badges-Nuvio by Vincent Grimond (downloaded from his page). Arabic audio / Arabic subtitles badges in Search All and the Glass source windows. v5.2.54: YouTube's menus, dialogs and settings in Arabic; the TV window's entry is now Custom settings, with an account picture option.</news>
+    <news>v5.2.76: Aeon MQ 9 statistics - HDR Live graph. v5.2.75: Statistics Window - the Aeon MQ 9 panel as a second choice for the player's Statistics button. v5.2.74: new player flags style Aeon MQ 9. v5.2.71: Widgets Layout - Light = New Look; Back keeps the layout. v5.2.70: YouTube TV window freed from memory when it closes (it leaked each time). v5.2.68-69: faster setup - add-ons no repository offers are skipped at once (was up to 90 s each); add-ons and the skin a prebuilt build carries are adopted (dependencies, enabled, repository origin), not downloaded again. v5.2.66-67: YouTube subtitles - the video's own track when YouTube refuses a translation (HTTP 429); CC switches reliably and shows the result; Stop moved into the bar's gear menu. v5.2.58: YouTube "playback failed" until a Kodi restart (inputstream.adaptive Permanent failure): the cause found and put right. v5.2.56: Badges-Nuvio style - the badges its set does not have (MKV, aspect ratio, languages, Arabic ...) are now metallic and frameless like its logos. v5.2.55: Two new Flags Styles - Tinted (the colour tells the quality) and Badges-Nuvio by Vincent Grimond (downloaded from his page). Arabic audio / Arabic subtitles badges in Search All and the Glass source windows. v5.2.54: YouTube's menus, dialogs and settings in Arabic; the TV window's entry is now Custom settings, with an account picture option.</news>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
@@ -2685,6 +2685,27 @@ v1.0.0 - first release: the fonts moved out of skin.arctic.fuse.3 (55.12.47) the
 		<summary lang="en">Pack of images that can be used as background overlay</summary>
 		<description lang="en">Pack of images that can be used as background overlay</description>
 		<platform>all</platform>
+	</extension>
+</addon><addon id="resource.images.moviecountryicons.flags" name="Movie Country Icons - Flags" version="0.0.1" provider-name="braz">
+	<extension point="kodi.resource.images" compile="false" type="moviecountryicons" />
+	<requires>
+		<import addon="kodi.resource" version="1.0.0" />
+	</requires>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en">Flag icons for the Countries node in Movies. Flags courtesy of lipis, https://github.com/lipis/flag-icon-css.</summary>
+		<description lang="en">Flag icons for the Countries node in Movies. Flags courtesy of lipis, https://github.com/lipis/flag-icon-css</description>
+		<disclaimer lang="en">Requires implementation by skinner.</disclaimer>
+		<platform>all</platform>
+		<license>GNU GENERAL PUBLIC LICENSE. Version 2, June 1991</license>
+		<forum />
+		<website />
+		<email />
+		<source>https://github.com/braz96/resource.images.moviecountryicons.flags</source>
+		<assets>
+			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
+			<screenshot>screenshot.jpg</screenshot>
+		</assets>
 	</extension>
 </addon><addon id="resource.images.moviecountryicons.maps" name="Movie Country Icons - Maps" version="0.0.1" provider-name="braz">
 	<extension point="kodi.resource.images" compile="false" type="moviecountryicons" />
@@ -5333,29 +5354,24 @@ Version 1.30.0
 		<language />
 		<platform>all</platform>
 	</extension>
-</addon><addon id="script.skinshortcuts" name="Skin Shortcuts" version="3.0.1" provider-name="MikeSiLVO">
+</addon><addon id="script.skinshortcuts" name="Skin Shortcuts" version="2.0.3" provider-name="BigNoid, marcelveldt, SiLVO, anxdpanic">
     <requires>
-        <import addon="xbmc.python" version="3.0.2" />
+        <import addon="xbmc.python" version="3.0.0" />
+        <import addon="script.module.unidecode" version="1.1.1+matrix.2" />
+        <import addon="script.module.simpleeval" version="0.9.10" />
     </requires>
-    <extension point="xbmc.python.script" library="default.py" />
+    <extension point="xbmc.python.library" library="resources/lib/entry_point.py" />
     <extension point="xbmc.addon.metadata">
         <news>
-3.0.1
-  - Add: show a source as a library view instead of files (movies, TV shows, episodes, music videos, songs, albums, artists), or everything except it, with a sort order
-  - Add: a global submenuPath element under menus, plus a submenuPath property on menu items for their widget submenu
-  - Add: prompt to switch skins or downgrade the add-on when a skin is built for Skin Shortcuts v2
-  - Add: program add-ons that expose plugin content are browsable in the content picker
-  - Add: skin icon overrides apply to the add-on content placeholder
-  - Fix: Create menu item to here names the menu item after the add-on category
-  - Fix: templateonly now hides a property's numbered slot variants
-  - Fix: a playlist shortcut or background resolves to a valid path
-  - Updated translations
+[fix] translations in PVR |contrib: Dis90|
+[fix] titles missing in some dialogs
+[fix] handle missing profiles.xml gracefully (fixes Apple TV)
+[lang] update translations from Weblate
         </news>
-        <summary lang="en_GB">Custom menus, properties, and artwork for skins</summary>
         <platform>all</platform>
         <license>GPL-2.0-only</license>
-        <forum>https://forum.kodi.tv/showthread.php?tid=383314</forum>
-        <source>https://github.com/MikeSiLVO/script.skinshortcuts</source>
+        <forum>https://forum.kodi.tv/showthread.php?tid=178294</forum>
+        <source>https://github.com/mikesilvo164/script.skinshortcuts</source>
         <assets>
             <icon>resources/media/icon.png</icon>
             <fanart>resources/media/fanart.jpg</fanart>

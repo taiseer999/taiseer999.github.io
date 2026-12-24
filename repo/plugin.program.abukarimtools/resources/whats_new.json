@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.76",
+   "en": [
+    "Aeon MQ 9 statistics panel: new HDR Live graph - the brightness of Dolby Vision scenes over the last 60 seconds."
+   ],
+   "ar": [
+    "لوحة إحصاءات Aeon MQ 9: رسم بياني جديد HDR Live يعرض سطوع مشاهد Dolby Vision خلال آخر 60 ثانية."
+   ]
+  },
+  {
    "v": "5.2.75",
    "en": [
     "Player > Statistics Window: the full-screen Aeon MQ 9 panel, with the speaker room, can open from the player's Statistics button instead of the player's own window."

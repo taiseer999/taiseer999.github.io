@@ -15,12 +15,163 @@
 <control type="image"><left>48</left><top>128</top><width>134</width><height>2</height><texture colordiffuse="40FFFFFF">abk_aeon/white.png</texture></control>
 <control type="image"><left>44</left><top>46</top><width>142</width><height>70</height><aspectratio align="center" aligny="center">keep</aspectratio><texture>resource://resource.images.af3.frbadges/aeonmq/$INFO[Window(Home).Property(abk.aq.img.hdr)].png</texture><visible>!String.IsEmpty(Window(Home).Property(abk.aq.img.hdr))</visible></control>
 <control type="image"><left>44</left><top>142</top><width>142</width><height>70</height><aspectratio align="center" aligny="center">keep</aspectratio><texture>resource://resource.images.af3.frbadges/aeonmq/$INFO[Window(Home).Property(abk.aq.img.audio)].png</texture><visible>!String.IsEmpty(Window(Home).Property(abk.aq.img.audio))</visible></control>
-<control type="label"><left>236</left><top>40</top><width>1080</width><height>48</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_title</font><textcolor>FFFFFAFA</textcolor><shadowcolor>80000000</shadowcolor><scroll>true</scroll><label>[B]$INFO[Window(Home).Property(abk.aq.title)][/B]</label></control>
-<control type="label"><left>236</left><top>86</top><width>1080</width><height>34</height><align>left</align><aligny>center</aligny><font>abk_lp_font10</font><textcolor>B3FFFFFF</textcolor><shadowcolor>80000000</shadowcolor><scroll>true</scroll><label>$INFO[Window(Home).Property(abk.aq.sub)]</label></control>
+<control type="label"><left>236</left><top>40</top><width>1080</width><height>48</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_title</font><textcolor>FFFFFAFA</textcolor><shadowcolor>80000000</shadowcolor><scroll>true</scroll><label>[B]$INFO[Window(Home).Property(abk.aq.title)][/B]</label><visible>String.IsEmpty(Window(Home).Property(abk.aq.live))</visible></control>
+<control type="label"><left>236</left><top>86</top><width>1080</width><height>34</height><align>left</align><aligny>center</aligny><font>abk_lp_font10</font><textcolor>B3FFFFFF</textcolor><shadowcolor>80000000</shadowcolor><scroll>true</scroll><label>$INFO[Window(Home).Property(abk.aq.sub)]</label><visible>String.IsEmpty(Window(Home).Property(abk.aq.live))</visible></control>
+<control type="label"><left>236</left><top>40</top><width>440</width><height>48</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_title</font><textcolor>FFFFFAFA</textcolor><shadowcolor>80000000</shadowcolor><scroll>true</scroll><label>[B]$INFO[Window(Home).Property(abk.aq.title)][/B]</label><visible>!String.IsEmpty(Window(Home).Property(abk.aq.live))</visible></control>
+<control type="label"><left>236</left><top>86</top><width>440</width><height>34</height><align>left</align><aligny>center</aligny><font>abk_lp_font10</font><textcolor>B3FFFFFF</textcolor><shadowcolor>80000000</shadowcolor><scroll>true</scroll><label>$INFO[Window(Home).Property(abk.aq.sub)]</label><visible>!String.IsEmpty(Window(Home).Property(abk.aq.live))</visible></control>
 <control type="grouplist"><left>236</left><top>142</top><width>1080</width><height>70</height><orientation>horizontal</orientation><itemgap>34</itemgap>
 <control type="image"><left>0</left><top>0</top><width>118</width><height>66</height><aspectratio align="center" aligny="center">keep</aspectratio><texture>resource://resource.images.af3.frbadges/aeonmq/$INFO[Window(Home).Property(abk.aq.img.res)].png</texture><visible>!String.IsEmpty(Window(Home).Property(abk.aq.img.res))</visible></control>
 <control type="image"><left>0</left><top>0</top><width>118</width><height>66</height><aspectratio align="center" aligny="center">keep</aspectratio><texture>resource://resource.images.af3.frbadges/aeonmq/$INFO[Window(Home).Property(abk.aq.img.codec)].png</texture><visible>!String.IsEmpty(Window(Home).Property(abk.aq.img.codec))</visible></control>
 <control type="image"><left>0</left><top>0</top><width>118</width><height>66</height><aspectratio align="center" aligny="center">keep</aspectratio><texture>resource://resource.images.af3.frbadges/aeonmq/$INFO[Window(Home).Property(abk.aq.img.channels)].png</texture><visible>!String.IsEmpty(Window(Home).Property(abk.aq.img.channels))</visible></control>
+</control>
+<control type="group"><visible>!String.IsEmpty(Window(Home).Property(abk.aq.live))</visible><animation effect="fade" start="0" end="100" time="300">Visible</animation>
+<control type="label"><left>764</left><top>30</top><width>150</width><height>34</height><align>left</align><aligny>center</aligny><font>abk_lp_font12_bold</font><textcolor>FFFFFAFA</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>[B]$INFO[Window(Home).Property(abk.aq.h.live)][/B]</label></control>
+<control type="label"><left>914</left><top>31</top><width>390</width><height>34</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_m</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>$INFO[Window(Home).Property(abk.aq.live.note)]</label></control>
+<control type="label"><left>764</left><top>62</top><width>205</width><height>28</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_mb</font><textcolor>FF7C9BFF</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>$INFO[Window(Home).Property(abk.aq.live.max)]</label></control>
+<control type="label"><left>969</left><top>62</top><width>195</width><height>28</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_mb</font><textcolor>FFB08CF0</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>$INFO[Window(Home).Property(abk.aq.live.avg)]</label></control>
+<control type="label"><left>1164</left><top>62</top><width>140</width><height>28</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_mb</font><textcolor>FFE06060</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>$INFO[Window(Home).Property(abk.aq.live.mdl)]</label></control>
+<control type="image"><left>764</left><top>315</top><width>540</width><height>1</height><texture colordiffuse="30FFFFFF">abk_aeon/white.png</texture></control>
+<control type="label"><left>688</left><top>303</top><width>68</width><height>24</height><align>right</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>1</label></control>
+<control type="label"><left>1312</left><top>303</top><width>56</width><height>24</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>153</label></control>
+<control type="image"><left>764</left><top>277</top><width>540</width><height>1</height><texture colordiffuse="30FFFFFF">abk_aeon/white.png</texture></control>
+<control type="label"><left>688</left><top>265</top><width>68</width><height>24</height><align>right</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>10</label></control>
+<control type="label"><left>1312</left><top>265</top><width>56</width><height>24</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>307</label></control>
+<control type="image"><left>764</left><top>225</top><width>540</width><height>1</height><texture colordiffuse="30FFFFFF">abk_aeon/white.png</texture></control>
+<control type="label"><left>688</left><top>213</top><width>68</width><height>24</height><align>right</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>100</label></control>
+<control type="label"><left>1312</left><top>213</top><width>56</width><height>24</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>520</label></control>
+<control type="image"><left>764</left><top>189</top><width>540</width><height>1</height><texture colordiffuse="30FFFFFF">abk_aeon/white.png</texture></control>
+<control type="label"><left>688</left><top>177</top><width>68</width><height>24</height><align>right</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>400</label></control>
+<control type="label"><left>1312</left><top>177</top><width>56</width><height>24</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>668</label></control>
+<control type="image"><left>764</left><top>164</top><width>540</width><height>1</height><texture colordiffuse="30FFFFFF">abk_aeon/white.png</texture></control>
+<control type="label"><left>688</left><top>152</top><width>68</width><height>24</height><align>right</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>1000</label></control>
+<control type="label"><left>1312</left><top>152</top><width>56</width><height>24</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>769</label></control>
+<control type="image"><left>764</left><top>126</top><width>540</width><height>1</height><texture colordiffuse="30FFFFFF">abk_aeon/white.png</texture></control>
+<control type="label"><left>688</left><top>114</top><width>68</width><height>24</height><align>right</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>4000</label></control>
+<control type="label"><left>1312</left><top>114</top><width>56</width><height>24</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>923</label></control>
+<control type="image"><left>764</left><top>102</top><width>540</width><height>1</height><texture colordiffuse="30FFFFFF">abk_aeon/white.png</texture></control>
+<control type="label"><left>688</left><top>90</top><width>68</width><height>24</height><align>right</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>10000</label></control>
+<control type="label"><left>1312</left><top>90</top><width>56</width><height>24</height><align>left</align><aligny>center</aligny><font>abk_lp_font_pi_sub</font><textcolor>FF9A9A9A</textcolor><shadowcolor>80000000</shadowcolor><scroll>false</scroll><label>1023</label></control>
+<control type="image"><left>764</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.0)]</texture></control>
+<control type="image"><left>764</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.0)]</texture></control>
+<control type="image"><left>773</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.1)]</texture></control>
+<control type="image"><left>773</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.1)]</texture></control>
+<control type="image"><left>782</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.2)]</texture></control>
+<control type="image"><left>782</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.2)]</texture></control>
+<control type="image"><left>791</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.3)]</texture></control>
+<control type="image"><left>791</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.3)]</texture></control>
+<control type="image"><left>800</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.4)]</texture></control>
+<control type="image"><left>800</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.4)]</texture></control>
+<control type="image"><left>809</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.5)]</texture></control>
+<control type="image"><left>809</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.5)]</texture></control>
+<control type="image"><left>818</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.6)]</texture></control>
+<control type="image"><left>818</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.6)]</texture></control>
+<control type="image"><left>827</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.7)]</texture></control>
+<control type="image"><left>827</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.7)]</texture></control>
+<control type="image"><left>836</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.8)]</texture></control>
+<control type="image"><left>836</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.8)]</texture></control>
+<control type="image"><left>845</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.9)]</texture></control>
+<control type="image"><left>845</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.9)]</texture></control>
+<control type="image"><left>854</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.10)]</texture></control>
+<control type="image"><left>854</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.10)]</texture></control>
+<control type="image"><left>863</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.11)]</texture></control>
+<control type="image"><left>863</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.11)]</texture></control>
+<control type="image"><left>872</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.12)]</texture></control>
+<control type="image"><left>872</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.12)]</texture></control>
+<control type="image"><left>881</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.13)]</texture></control>
+<control type="image"><left>881</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.13)]</texture></control>
+<control type="image"><left>890</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.14)]</texture></control>
+<control type="image"><left>890</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.14)]</texture></control>
+<control type="image"><left>899</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.15)]</texture></control>
+<control type="image"><left>899</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.15)]</texture></control>
+<control type="image"><left>908</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.16)]</texture></control>
+<control type="image"><left>908</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.16)]</texture></control>
+<control type="image"><left>917</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.17)]</texture></control>
+<control type="image"><left>917</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.17)]</texture></control>
+<control type="image"><left>926</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.18)]</texture></control>
+<control type="image"><left>926</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.18)]</texture></control>
+<control type="image"><left>935</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.19)]</texture></control>
+<control type="image"><left>935</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.19)]</texture></control>
+<control type="image"><left>944</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.20)]</texture></control>
+<control type="image"><left>944</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.20)]</texture></control>
+<control type="image"><left>953</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.21)]</texture></control>
+<control type="image"><left>953</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.21)]</texture></control>
+<control type="image"><left>962</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.22)]</texture></control>
+<control type="image"><left>962</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.22)]</texture></control>
+<control type="image"><left>971</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.23)]</texture></control>
+<control type="image"><left>971</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.23)]</texture></control>
+<control type="image"><left>980</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.24)]</texture></control>
+<control type="image"><left>980</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.24)]</texture></control>
+<control type="image"><left>989</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.25)]</texture></control>
+<control type="image"><left>989</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.25)]</texture></control>
+<control type="image"><left>998</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.26)]</texture></control>
+<control type="image"><left>998</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.26)]</texture></control>
+<control type="image"><left>1007</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.27)]</texture></control>
+<control type="image"><left>1007</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.27)]</texture></control>
+<control type="image"><left>1016</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.28)]</texture></control>
+<control type="image"><left>1016</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.28)]</texture></control>
+<control type="image"><left>1025</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.29)]</texture></control>
+<control type="image"><left>1025</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.29)]</texture></control>
+<control type="image"><left>1034</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.30)]</texture></control>
+<control type="image"><left>1034</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.30)]</texture></control>
+<control type="image"><left>1043</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.31)]</texture></control>
+<control type="image"><left>1043</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.31)]</texture></control>
+<control type="image"><left>1052</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.32)]</texture></control>
+<control type="image"><left>1052</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.32)]</texture></control>
+<control type="image"><left>1061</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.33)]</texture></control>
+<control type="image"><left>1061</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.33)]</texture></control>
+<control type="image"><left>1070</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.34)]</texture></control>
+<control type="image"><left>1070</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.34)]</texture></control>
+<control type="image"><left>1079</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.35)]</texture></control>
+<control type="image"><left>1079</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.35)]</texture></control>
+<control type="image"><left>1088</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.36)]</texture></control>
+<control type="image"><left>1088</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.36)]</texture></control>
+<control type="image"><left>1097</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.37)]</texture></control>
+<control type="image"><left>1097</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.37)]</texture></control>
+<control type="image"><left>1106</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.38)]</texture></control>
+<control type="image"><left>1106</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.38)]</texture></control>
+<control type="image"><left>1115</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.39)]</texture></control>
+<control type="image"><left>1115</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.39)]</texture></control>
+<control type="image"><left>1124</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.40)]</texture></control>
+<control type="image"><left>1124</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.40)]</texture></control>
+<control type="image"><left>1133</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.41)]</texture></control>
+<control type="image"><left>1133</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.41)]</texture></control>
+<control type="image"><left>1142</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.42)]</texture></control>
+<control type="image"><left>1142</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.42)]</texture></control>
+<control type="image"><left>1151</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.43)]</texture></control>
+<control type="image"><left>1151</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.43)]</texture></control>
+<control type="image"><left>1160</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.44)]</texture></control>
+<control type="image"><left>1160</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.44)]</texture></control>
+<control type="image"><left>1169</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.45)]</texture></control>
+<control type="image"><left>1169</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.45)]</texture></control>
+<control type="image"><left>1178</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.46)]</texture></control>
+<control type="image"><left>1178</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.46)]</texture></control>
+<control type="image"><left>1187</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.47)]</texture></control>
+<control type="image"><left>1187</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.47)]</texture></control>
+<control type="image"><left>1196</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.48)]</texture></control>
+<control type="image"><left>1196</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.48)]</texture></control>
+<control type="image"><left>1205</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.49)]</texture></control>
+<control type="image"><left>1205</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.49)]</texture></control>
+<control type="image"><left>1214</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.50)]</texture></control>
+<control type="image"><left>1214</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.50)]</texture></control>
+<control type="image"><left>1223</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.51)]</texture></control>
+<control type="image"><left>1223</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.51)]</texture></control>
+<control type="image"><left>1232</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.52)]</texture></control>
+<control type="image"><left>1232</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.52)]</texture></control>
+<control type="image"><left>1241</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.53)]</texture></control>
+<control type="image"><left>1241</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.53)]</texture></control>
+<control type="image"><left>1250</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.54)]</texture></control>
+<control type="image"><left>1250</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.54)]</texture></control>
+<control type="image"><left>1259</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.55)]</texture></control>
+<control type="image"><left>1259</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.55)]</texture></control>
+<control type="image"><left>1268</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.56)]</texture></control>
+<control type="image"><left>1268</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.56)]</texture></control>
+<control type="image"><left>1277</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.57)]</texture></control>
+<control type="image"><left>1277</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.57)]</texture></control>
+<control type="image"><left>1286</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.58)]</texture></control>
+<control type="image"><left>1286</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.58)]</texture></control>
+<control type="image"><left>1295</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.m.59)]</texture></control>
+<control type="image"><left>1295</left><top>102</top><width>9</width><height>250</height><texture>$INFO[Window(Home).Property(abk.aq.g.a.59)]</texture></control>
+<control type="image"><left>764</left><top>352</top><width>540</width><height>1</height><texture colordiffuse="60FFFFFF">abk_aeon/white.png</texture></control>
 </control>
 <control type="group"><left>1390</left><top>34</top>
 <control type="image"><left>0</left><top>0</top><width>500</width><height>333</height><texture>abk_aeon/room.jpg</texture></control>
