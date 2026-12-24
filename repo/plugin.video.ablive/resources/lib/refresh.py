@@ -7,6 +7,7 @@ import io
 import json
 import os
 import re
+import threading
 import time
 import xml.etree.ElementTree as ET
 
@@ -403,3 +404,50 @@ def refresh_guides(abort=lambda: False, since=0):
         c.write_json('guides.json', times)
     c.write_json('guides.json', times)
     return True
+
+
+# ---- pictures ------------------------------------------------------------------
+
+def pictures(stop=lambda: False):
+    """Which picture servers do not answer: up to three pictures of each are asked for. common.known leaves theirs out."""
+    was = c.read_json('pics.json', {})
+    by_host = {}
+    with store.db() as con:                     # not store.rows: the ones left out now are asked again too
+        for sql in ('SELECT DISTINCT logo FROM channels', 'SELECT DISTINCT icon FROM epg', "SELECT DISTINCT icon FROM vod"):
+            for (link,) in con.execute(sql):
+                host = c.pic_host(link or '')
+                if host and len(by_host.setdefault(host, [])) < 3:
+                    by_host[host].append(link)
+    todo, dead, lock = list(by_host), [], threading.Lock()
+
+    def work():
+        while not stop():
+            with lock:
+                if not todo:
+                    return
+                host = todo.pop()
+            if not any(_answers(x) for x in by_host[host]):
+                dead.append(host)
+
+    crew = [threading.Thread(target=work, daemon=True) for _ in range(6)]
+    for t in crew:
+        t.start()
+    for t in crew:
+        t.join()
+    if stop() or not by_host or len(dead) == len(by_host) > 1:      # nobody at all: that is this box being offline
+        return
+    c.write_json('pics.json', {'at': int(time.time()), 'dead': sorted(dead)})
+    if sorted(dead) != was.get('dead', []):
+        c.log('pictures: %d of %d servers do not answer: %s' % (len(dead), len(by_host), ', '.join(sorted(dead)[:8])))
+        c.touch()
+
+
+def _answers(link):
+    try:
+        with c._open(link.split('|')[0].replace(' ', '%20'), timeout=8) as r:
+            r.read(1)
+        return True
+    except c.HttpError as e:
+        return e.code < 500                     # "not found" comes quickly and holds nobody up
+    except Exception:
+        return False

@@ -46,7 +46,7 @@ def db():
 
 def rows(sql, args=()):
     with db() as con:
-        return [dict(r) for r in con.execute(sql, args)]
+        return [c.known(dict(r)) for r in con.execute(sql, args)]
 
 
 def channel(key):
@@ -149,7 +149,7 @@ def now_next(channels, at=None):
 def moved(p, shift):
     p['start'] += shift
     p['stop'] += shift
-    return p
+    return c.known(p)
 
 
 def schedule(ch, start, stop):

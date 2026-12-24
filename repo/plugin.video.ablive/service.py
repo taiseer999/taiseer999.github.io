@@ -94,6 +94,11 @@ class Service(xbmc.Monitor):
         except Exception as e:
             c.warn('guide: %r' % e)
             c.home().clearProperty('ABLive.GuideDue')
+        try:
+            if due or time.time() - c.read_json('pics.json', {}).get('at', 0) > 43200:
+                refresh.pictures(self.stop_work)
+        except Exception as e:
+            c.warn('pictures: %r' % e)
 
     def draw(self):
         try:

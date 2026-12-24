@@ -47,7 +47,7 @@ class Overlay(xbmcgui.WindowXMLDialog):
     # ---- the clock behind it
 
     def watch(self):
-        monitor, lost, drawn, armed = xbmc.Monitor(), 0, 0, False
+        monitor, lost, drawn, armed, gone = xbmc.Monitor(), 0, 0, False, 0
         while not self.ended and not monitor.waitForAbort(.2):
             now = time.time()
             playing = xbmc.getCondVisibility('Player.HasVideo')
@@ -64,6 +64,10 @@ class Overlay(xbmcgui.WindowXMLDialog):
                 armed = armed or bool(state)
                 if now - self.opened > 40 or (armed and not state and not xbmc.getCondVisibility('Player.HasMedia')):
                     return self.finish('stop')
+            # a skin that is loaded anew takes this dialog off the screen without telling it
+            gone = 0 if xbmc.getCondVisibility('Window.IsActive(ablive-player.xml)') else gone + 1
+            if gone > 9:
+                return self.finish('reload')
             if self.mode in ('bar', 'toast') and self.until and now > self.until:
                 self.set_mode('')
             if self.digits and now - self.digits_at > 1.6:

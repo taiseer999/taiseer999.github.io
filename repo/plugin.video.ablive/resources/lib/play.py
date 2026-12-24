@@ -41,6 +41,14 @@ def item(link, name, art='', headers=None, props=None, live=False):
             for k in ('inputstream.adaptive.manifest_headers', 'inputstream.adaptive.stream_headers'):
                 li.setProperty(k, urllib.parse.urlencode(headers))
             li.setPath(link)
+    elif path.endswith('.mpd') and xbmc.getCondVisibility('System.AddonIsEnabled(inputstream.adaptive)'):
+        li.setProperty('inputstream', 'inputstream.adaptive')       # Kodi's own player cannot read these
+        if int(xbmc.getInfoLabel('System.BuildVersion').split('.')[0] or 21) < 21:
+            li.setProperty('inputstream.adaptive.manifest_type', 'mpd')
+        if headers:
+            for k in ('inputstream.adaptive.manifest_headers', 'inputstream.adaptive.stream_headers'):
+                li.setProperty(k, urllib.parse.urlencode(headers))
+            li.setPath(link)
     elif live and c.flag('timeshift') and xbmc.getCondVisibility('System.AddonIsEnabled(inputstream.ffmpegdirect)'):
         li.setProperty('inputstream', 'inputstream.ffmpegdirect')
         li.setProperty('inputstream.ffmpegdirect.stream_mode', 'timeshift')

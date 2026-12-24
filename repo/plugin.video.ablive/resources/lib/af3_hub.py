@@ -84,7 +84,13 @@ def _set(key, value):
 
 
 def _rebuild():
-    """The skin's own build list, so it runs exactly when and how AF3 would run it itself."""
+    """The skin's own build list, so it runs exactly when and how AF3 would run it itself. It reloads the skin, and a
+    window of ours that is open then loses its lists: while the app is open it has to wait. Tab does it afterwards."""
+    if c.home().getProperty('ABLive.App'):
+        state = c.read_json(STATE, {})
+        state['rebuild'] = 1
+        c.write_json(STATE, state)
+        return
     _set('Shortcuts.RebuildDateTime', time.strftime('%Y-%m-%d %H:%M:%S'))
     xbmc.executebuiltin('RunScript(%s,run_executebuiltin=special://skin/shortcuts/skinvariables-build-templates.json,use_rules=True)' % SKINVARS)
 
@@ -147,7 +153,11 @@ def install():
 
     _to_app(hubs, window, name=not state.get('window'))
     c.log('AF3 tab on hub %s opens the app' % window)
-    c.notify(c.T(30218), ms=6000)
+    _tell(30218)
+
+
+def _tell(text):
+    c.notify(c.T(30467 if c.home().getProperty('ABLive.App') else text), ms=6000)
 
 
 def _to_app(hubs, window, name):
@@ -200,7 +210,7 @@ def remove():
     _set('HomeSwitcher.%s.Mode' % window, state.get('mode'))
     c.write_json(STATE, {})
     _rebuild()
-    c.notify(c.T(30220), ms=6000)
+    _tell(30220)
 
 
 # ---- arriving at the tab opens the app ---------------------------------------
@@ -231,6 +241,12 @@ class Tab(threading.Thread):
         if now - self.read_at > 2:
             self.read_at = now
             state = c.read_json(STATE, {}) if xbmc.getSkinDir() == SKIN else {}
+            if state.get('rebuild') and not c.home().getProperty('ABLive.App') and not self.opened and not xbmc.getCondVisibility(
+                    'System.HasModalDialog | Window.IsActive(fullscreenvideo)'):
+                state.pop('rebuild')
+                c.write_json(STATE, state)
+                c.log('AF3 tab: the app is closed, the skin builds its menus now')
+                _rebuild()
             self.ours = HOME + int(state['window']) if state.get('window') and state.get('opens') == 'app' else 0
         if not self.ours:
             return

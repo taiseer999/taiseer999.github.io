@@ -87,6 +87,7 @@ class App(xbmcgui.WindowXML):
         self.first = True
         self.here = self.wanted = 0
         self.shape = None
+        self.again = False
         return self
 
     # ---- opening and closing
@@ -94,6 +95,8 @@ class App(xbmcgui.WindowXML):
     def onInit(self):
         self.window_thread = threading.current_thread()
         self.window_id = xbmcgui.getCurrentWindowId()
+        if not self.first and xbmc.getInfoLabel('Container(990).NumItems') == '0':
+            return self.start_again()
         if not self.first:                      # back from full screen or from another window
             self.kept = {}
             want = c.home().getProperty('ABLive.Tab')
@@ -102,6 +105,7 @@ class App(xbmcgui.WindowXML):
                 return self.show_tab(want, True)
             return self.come_back()
         self.first = False
+        self.getControl(990).addItems([li('1')])
         self.setProperty('tab', self.tab)
         for k in ('g_c1', 'g_c2'):              # a colour that is empty at first stays white
             self.setProperty(k, 'FF27304A')
@@ -116,6 +120,16 @@ class App(xbmcgui.WindowXML):
         else:
             self.slow.ask('groups', lambda: self.load_groups(True))
         self.show_tab(self.tab, True)
+
+    def start_again(self):
+        """The skin was loaded anew underneath: this window's lists are empty now and its controls are gone (touching
+        them can bring Kodi down). A new window takes over; what plays goes on."""
+        c.log('the skin was reloaded: the app opens anew')
+        self.again = True
+        self.leaving = True
+        for d in (self.draw, self.slow, self.back_work):
+            d.stop()
+        self.close()
 
     def come_back(self):
         """The highlight returns to where it was."""
@@ -655,6 +669,9 @@ class App(xbmcgui.WindowXML):
         listed = self.chans if gid == self.gid else library.channels(gid) or [ch]
         how, ch, listed, gid = overlay.watch(ch, listed, gid, self.guide, fresh)
         self.idle_at = time.time()
+        if how == 'reload':
+            self.playing = {'key': ch['key'], 'ch': ch, 'at': time.time()}
+            return self.start_again()
         if how == 'stop':
             self.playing = None
         else:
@@ -1222,12 +1239,15 @@ def run(tab='guide'):
     try:
         if refresh.seed():
             actions.guide_later()
-        w = App('ablive-main.xml', layout.ready(), 'Default', '1080i').setup(tab if tab in TABS.values() else 'guide')
-        w.t = layout.theme()
-        w.doModal()
-        w.leaving = True
-        w.guide.close()
-        del w
+        playing = None
+        while tab:
+            w = App('ablive-main.xml', layout.ready(), 'Default', '1080i').setup(tab if tab in TABS.values() else 'guide')
+            w.t, w.playing = layout.theme(), playing
+            w.doModal()
+            w.leaving = True
+            w.guide.close()
+            tab, playing = (w.tab, w.playing) if w.again else ('', None)
+            del w
     finally:
         for k in ('ABLive.App', 'ABLive.Tab', 'ABLive.Full'):
             c.home().clearProperty(k)

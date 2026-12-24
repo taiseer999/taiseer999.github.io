@@ -465,6 +465,11 @@ def _vod(p):
 
 
 def main_window(p):
+    # Somewhere the picture is always drawn, or Kodi's player waits for it and the sound stutters: behind the background
+    p.raw('<control type="videowindow" id="991"><left>0</left><top>0</top><width>64</width><height>36</height><visible>Player.HasVideo + '
+          '[String.IsEqual(Window.Property(tab),sports) | String.IsEqual(Window.Property(tab),vod)]</visible></control>')
+    # one row that is there for as long as this window is the same one (app.onInit looks at it)
+    p.raw('<control type="list" id="990"><left>-50</left><top>0</top><width>10</width><height>10</height><itemlayout width="10" height="10"/><focusedlayout width="10" height="10"/></control>')
     p.background()
     _top(p)
     _guide(p)

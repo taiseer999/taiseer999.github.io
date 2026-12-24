@@ -117,6 +117,27 @@ def write_json(name, data):
         os.replace(part, target)
 
 
+# ---- pictures ----------------------------------------------------------------
+
+_PICS = {'at': 0, 'dead': frozenset()}
+
+
+def pic_host(link):
+    return link.split('/', 3)[2].split('@')[-1].lower() if link[:4] == 'http' and link.count('/') > 2 else ''
+
+
+def known(row):
+    """A row without its picture when the server it is on does not answer (refresh.pictures finds that out). Kodi would
+    wait up to a minute for each one, with the few workers that also have to tell everybody that a channel started."""
+    if time.time() - _PICS['at'] > 60:
+        _PICS.update(at=time.time(), dead=frozenset(read_json('pics.json', {}).get('dead', ())))
+    if _PICS['dead']:
+        for k in ('logo', 'icon'):
+            if row.get(k) and pic_host(row[k]) in _PICS['dead']:
+                row[k] = ''
+    return row
+
+
 # ---- http -------------------------------------------------------------------
 
 class HttpError(Exception):

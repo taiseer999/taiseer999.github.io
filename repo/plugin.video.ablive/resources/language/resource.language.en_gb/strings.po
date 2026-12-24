@@ -830,3 +830,7 @@ msgstr ""
 msgctxt "#30466"
 msgid "The scores service is not answering. It is asked again every minute."
 msgstr ""
+
+msgctxt "#30467"
+msgid "The skin shows the change when you leave AB Live."
+msgstr ""

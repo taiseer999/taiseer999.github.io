@@ -830,3 +830,7 @@ msgstr "%s لا تبث الآن"
 msgctxt "#30466"
 msgid "The scores service is not answering. It is asked again every minute."
 msgstr "خدمة النتائج لا ترد الآن. تُعاد المحاولة كل دقيقة."
+
+msgctxt "#30467"
+msgid "The skin shows the change when you leave AB Live."
+msgstr "يظهر التغيير في الواجهة بعد خروجك من AB Live."
