@@ -838,3 +838,11 @@ msgstr ""
 msgctxt "#30468"
 msgid "World channels"
 msgstr ""
+
+msgctxt "#30469"
+msgid "%s did not open. Reading its list again…"
+msgstr ""
+
+msgctxt "#30470"
+msgid "%s was removed from its list: its link no longer works"
+msgstr ""

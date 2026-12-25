@@ -51,7 +51,11 @@ class Player(xbmc.Player):
         xbmc.executebuiltin('Dialog.Close(okdialog,true)')       # Kodi's own box: what happens next is said below
         if time.time() - state['at'] > 45 or not state['next']:
             c.home().clearProperty('ABLive.Playing')
-            c.notify(c.T(30465) % state['name'], xbmcgui.NOTIFICATION_WARNING)
+            if state.get('key') and self.may_renew(state['key']):
+                c.notify(c.T(30469) % state['name'], ms=4000)
+                threading.Thread(target=self.renew, args=(state,), daemon=True).start()
+            else:
+                c.notify(c.T(30465) % state['name'], xbmcgui.NOTIFICATION_WARNING)
             return
         n = state['next'].pop(0)
         state['at'] = time.time()
@@ -61,6 +65,33 @@ class Player(xbmc.Player):
         li = play.item(n['url'], state['name'], state['art'], n['headers'], n['props'], n['live'])
         li.getVideoInfoTag().setTitle(state['name'])
         self.play(li.getPath(), li, bool(state.get('windowed')) and not xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'))
+
+    @staticmethod
+    def may_renew(key):
+        """Public playlists replace dead links all the time: worth a look when this one was read over half an hour ago."""
+        ch = store.channel(key)
+        src = ch and store.source(ch['src'])
+        return bool(src and src['type'] == 'm3u' and time.time() - src.get('updated', 0) > 1800 and not c.home().getProperty('ABLive.Refreshing'))
+
+    def renew(self, state):
+        old = store.channel(state['key'])
+        c.home().setProperty('ABLive.Refreshing', '1')
+        try:
+            refresh.refresh_source(store.source(old['src']))
+            c.touch()
+        except Exception as e:
+            c.warn('list read again: %r' % e)
+            return c.notify(c.T(30465) % state['name'], xbmcgui.NOTIFICATION_WARNING)
+        finally:
+            c.home().clearProperty('ABLive.Refreshing')
+        new = store.channel(state['key'])
+        c.log('%s: %s' % (state['name'], 'not in its list any more' if not new else 'a new link' if new['url'] != old['url'] else 'the same link still'))
+        if not new:
+            c.notify(c.T(30470) % state['name'], xbmcgui.NOTIFICATION_WARNING, ms=7000)
+        elif new['url'] == old['url']:
+            c.notify(c.T(30465) % state['name'], xbmcgui.NOTIFICATION_WARNING)
+        elif not self.isPlaying() and not c.home().getProperty('ABLive.Playing'):    # nobody chose something else meanwhile
+            play.live(-1, state['key'], bool(state.get('windowed')))
 
 
 class Service(xbmc.Monitor):

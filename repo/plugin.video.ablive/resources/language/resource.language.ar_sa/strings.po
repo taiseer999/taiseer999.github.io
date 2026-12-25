@@ -838,3 +838,11 @@ msgstr "يظهر التغيير في الواجهة بعد خروجك من AB Li
 msgctxt "#30468"
 msgid "World channels"
 msgstr "قنوات العالم"
+
+msgctxt "#30469"
+msgid "%s did not open. Reading its list again…"
+msgstr "لم تفتح %s. يجري تحديث قائمتها…"
+
+msgctxt "#30470"
+msgid "%s was removed from its list: its link no longer works"
+msgstr "أُزيلت %s من قائمتها لأن رابطها لم يعد يعمل"

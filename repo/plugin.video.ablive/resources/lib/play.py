@@ -110,9 +110,9 @@ def alternates(ch):
     return out
 
 
-def _hand_over(links, name, art, windowed=False):
+def _hand_over(links, name, art, windowed=False, key=''):
     """What the service tries next, in order, when the link that starts now does not play."""
-    c.home().setProperty('ABLive.Playing', json.dumps({'at': time.time(), 'name': name, 'art': art, 'next': links, 'windowed': windowed}))
+    c.home().setProperty('ABLive.Playing', json.dumps({'at': time.time(), 'name': name, 'art': art, 'next': links, 'windowed': windowed, 'key': key}))
 
 
 def live(handle, key, windowed=False):
@@ -127,7 +127,7 @@ def live(handle, key, windowed=False):
     store.watched(key)
     spare = [x for x in alternates(ch) if web_page_free(x['url'])][:4] if c.flag('failover', True) else []
     _hand_over([{'url': x['url'], 'headers': json.loads(x['headers']), 'props': json.loads(x['props']), 'name': c.show_name(x['name']),
-                 'live': True} for x in spare], c.show_name(ch['name']), ch['logo'], windowed)
+                 'live': True} for x in spare], c.show_name(ch['name']), ch['logo'], windowed, key)
     on = store.now_next([ch]).get(key, [None])[0]
     if page:
         c.home().clearProperty('ABLive.Playing')

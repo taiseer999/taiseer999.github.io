@@ -214,7 +214,7 @@ class App(xbmcgui.WindowXML):
         """Anything that takes longer than it should says in the log where it is, once."""
         jobs = [(d, d.busy) for d in (self.draw, self.slow, self.back_work)] + [(self.window_thread, self.handling)]
         for thread, busy in jobs:
-            limit = 30 if thread is self.back_work else 8
+            limit = 60 if thread is self.back_work else 8
             if busy and now - busy[1] > limit and busy not in self.told and not xbmc.getCondVisibility('System.HasModalDialog | Window.IsActive(fullscreenvideo)'):
                 self.told.add(busy)
                 frame = sys._current_frames().get(thread.ident)
@@ -754,7 +754,7 @@ class App(xbmcgui.WindowXML):
         if not chips.size():
             chips.addItems([li(c.T(sid), on=1 if f == self.sport_filter else '') for f, sid in self.FILTERS])
             self.filled(5001)
-        self.found = sports.games(ask=False)
+        self.found = sports.games(sports.everything(), ask=False)
         self.setProperty('sportsnote', '' if self.found else c.T(30425))
         if self.found:
             self.fill_sports()
@@ -763,8 +763,8 @@ class App(xbmcgui.WindowXML):
 
     def get_scores(self):
         gone = lambda: self.leaving or self.tab != 'sports'
-        for days in ((0,), None):               # today first, the days around it after
-            found = sports.games(only=days, stop=gone)
+        for days in ((0,), (1,), None):         # today first, then tomorrow, then the days around them
+            found = sports.games(sports.everything(), only=days, stop=gone)
             if gone():
                 return
             self.asked = True
@@ -777,12 +777,14 @@ class App(xbmcgui.WindowXML):
         if self.tab != 'sports':
             return
         found, now, f = self.found, time.time(), self.sport_filter
-        teams = set(store.user()['teams'])
+        teams, mine_leagues = set(store.user()['teams']), sports.followed()
         day = lambda g: time.localtime(g['start'])[:3]
         on = lambda diff: time.localtime(now + diff * 86400)[:3]
         live = [g for g in found if g['state'] == 'live']
         rows = []
-        if f == 'mine':
+        if f == 'mine':                         # the leagues you follow; the other pages show every league there is
+            found = [g for g in found if g['league'] in mine_leagues or sports.is_mine(g, teams)]
+            live = [g for g in found if g['state'] == 'live']
             mine = [g for g in found if sports.is_mine(g, teams) and g['state'] in ('live', 'pre')]
             rows = [(c.T(30455), mine[:20]), (c.T(30451), live), (c.T(30120), [g for g in found if day(g) == on(0) and g['state'] == 'pre']),
                     (c.T(30121), [g for g in found if day(g) == on(1)]), (c.T(30456), sorted([g for g in found if g['state'] == 'post'], key=lambda g: -g['start']))]
@@ -791,7 +793,8 @@ class App(xbmcgui.WindowXML):
                     'soccer': [g for g in found if g['league'].startswith('soccer')], 'basketball': [g for g in found if g['league'].startswith('basketball')],
                     'other': [g for g in found if not g['league'].startswith(('soccer', 'basketball'))]}.get(f, [])
             part = [g for g in part if g['state'] != 'post' or f in ('yesterday', 'today')]
-            for lid in dict.fromkeys(g['league'] for g in sorted(part, key=lambda g: list(sports.LEAGUES).index(g['league']))):
+            order = {lid: i for i, lid in enumerate(sports.everything())}
+            for lid in dict.fromkeys(g['league'] for g in sorted(part, key=lambda g: order[g['league']])):
                 rows.append((sports.league_name(lid), [g for g in part if g['league'] == lid]))
         rows = [(t, gs[:30]) for t, gs in rows if gs][:SPORT_ROWS]
         held = screens.focused(self)
@@ -835,7 +838,8 @@ class App(xbmcgui.WindowXML):
     def which_channels(self, found):
         """Your best channel for each game, written on its card as it is found."""
         want = [g for g in found if g['state'] in ('live', 'pre') and g['id'] not in self.which]
-        want.sort(key=lambda g: (g['state'] != 'live', g['start']))
+        mine_leagues = set(sports.followed())
+        want.sort(key=lambda g: (g['league'] not in mine_leagues, g['state'] != 'live', g['start']))
         if not want:
             return
         began, matcher = time.time(), sports.Matcher(want)

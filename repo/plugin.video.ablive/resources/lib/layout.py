@@ -28,7 +28,7 @@ PX_MIN = 10.0
 GROUPS_W = 416
 SHIFT = GROUPS_W + 16
 CH_X, CH_W, CH_Y, CH_H, CH_ROWS = 480, 736, 146, 86, 10
-SPORT_ROWS, VOD_ROWS = 10, 14
+SPORT_ROWS, VOD_ROWS = 16, 14
 CARD, POSTER = (338, 300), (222, 372)
 
 TINTS = {'arctic': '2B5FB0', 'violet': '6A4FD0', 'emerald': '1FA58B', 'rose': 'B05A9A', 'copper': 'C8773A', 'graphite': '59606E', 'flat': ''}

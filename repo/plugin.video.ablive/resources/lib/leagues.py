@@ -17,6 +17,10 @@ LEAGUES = {
     'soccer/afc.champions': ('AFC Champions League Elite', 'دوري أبطال آسيا للنخبة', ('afc champions league', 'دوري ابطال اسيا'), 125, 'game'),
     'soccer/caf.champions': ('CAF Champions League', 'دوري أبطال أفريقيا', ('caf champions league', 'دوري ابطال افريقيا'), 125, 'game'),
     'soccer/caf.nations': ('Africa Cup of Nations', 'كأس الأمم الأفريقية', ('africa cup of nations', 'afcon', 'كاس الامم الافريقيه', 'كاس امم افريقيا'), 125, 'game'),
+    'soccer/afc.asian.cup': ('AFC Asian Cup', 'كأس آسيا', ('asian cup', 'كاس اسيا', 'كاس امم اسيا'), 125, 'game'),
+    'soccer/global.gulf_cup': ('Gulf Cup', 'كأس الخليج العربي', ('gulf cup', 'كاس الخليج', 'خليجي'), 125, 'game'),
+    'soccer/afc.cup': ('AFC Champions League Two', 'دوري أبطال آسيا 2', ('afc champions league two', 'دوري ابطال اسيا 2'), 125, 'game'),
+    'soccer/caf.confed': ('CAF Confederation Cup', 'كأس الكونفدرالية الأفريقية', ('confederation cup', 'كاس الكونفدراليه', 'الكونفدراليه'), 125, 'game'),
     'soccer/fifa.world': ('World Cup', 'كأس العالم', ('world cup', 'كاس العالم'), 125, 'game'),
     'soccer/uefa.nations': ('UEFA Nations League', 'دوري الأمم الأوروبية', ('nations league', 'دوري الامم الاوروبيه'), 125, 'game'),
     'soccer/uefa.euro': ('European Championship', 'كأس أمم أوروبا', ('european championship', 'uefa euro', 'كاس امم اوروبا'), 125, 'game'),
@@ -25,9 +29,24 @@ LEAGUES = {
     'soccer/eng.fa': ('FA Cup', 'كأس الاتحاد الإنجليزي', ('fa cup', 'كاس الاتحاد الانجليزي'), 125, 'game'),
     'soccer/eng.league_cup': ('Carabao Cup', 'كأس الرابطة الإنجليزية', ('carabao cup', 'efl cup', 'league cup', 'كاس الرابطه'), 125, 'game'),
     'soccer/esp.copa_del_rey': ('Copa del Rey', 'كأس ملك إسبانيا', ('copa del rey', 'كاس ملك اسبانيا', 'كاس الملك'), 125, 'game'),
+    'soccer/ita.coppa_italia': ('Coppa Italia', 'كأس إيطاليا', ('coppa italia', 'كاس ايطاليا'), 125, 'game'),
+    'soccer/ger.dfb_pokal': ('DFB-Pokal', 'كأس ألمانيا', ('dfb pokal', 'كاس المانيا'), 125, 'game'),
+    'soccer/fra.coupe_de_france': ('Coupe de France', 'كأس فرنسا', ('coupe de france', 'كاس فرنسا'), 125, 'game'),
+    'soccer/ksa.kings.cup': ("King's Cup", 'كأس خادم الحرمين الشريفين', ('kings cup', 'كاس خادم الحرمين', 'كاس الملك'), 125, 'game'),
+    'soccer/esp.super_cup': ('Spanish Super Cup', 'كأس السوبر الإسباني', ('spanish super cup', 'supercopa', 'السوبر الاسباني'), 125, 'game'),
+    'soccer/ita.super_cup': ('Italian Super Cup', 'كأس السوبر الإيطالي', ('italian super cup', 'supercoppa', 'السوبر الايطالي'), 125, 'game'),
+    'soccer/fifa.worldq.afc': ('World Cup Qualifying - Asia', 'تصفيات كأس العالم - آسيا', ('world cup qualif', 'تصفيات كاس العالم', 'تصفيات اسيا'), 120, 'game'),
+    'soccer/fifa.worldq.caf': ('World Cup Qualifying - Africa', 'تصفيات كأس العالم - أفريقيا', ('world cup qualif', 'تصفيات كاس العالم', 'تصفيات افريقيا'), 120, 'game'),
     'soccer/ned.1': ('Eredivisie', 'الدوري الهولندي', ('eredivisie', 'الدوري الهولندي'), 115, 'game'),
     'soccer/por.1': ('Primeira Liga', 'الدوري البرتغالي', ('primeira liga', 'liga portugal', 'الدوري البرتغالي'), 115, 'game'),
     'soccer/tur.1': ('Turkish Super Lig', 'الدوري التركي', ('super lig', 'الدوري التركي'), 115, 'game'),
+    'soccer/eng.2': ('Championship', 'دوري البطولة الإنجليزية', ('efl championship', 'championship', 'تشامبيونشيب'), 115, 'game'),
+    'soccer/sco.1': ('Scottish Premiership', 'الدوري الاسكتلندي', ('scottish premiership', 'الدوري الاسكتلندي'), 115, 'game'),
+    'soccer/bel.1': ('Belgian Pro League', 'الدوري البلجيكي', ('belgian pro league', 'الدوري البلجيكي'), 115, 'game'),
+    'soccer/gre.1': ('Greek Super League', 'الدوري اليوناني', ('greek super league', 'الدوري اليوناني'), 115, 'game'),
+    'soccer/arg.1': ('Argentine Primera', 'الدوري الأرجنتيني', ('argentin', 'الدوري الارجنتيني'), 115, 'game'),
+    'soccer/bra.1': ('Brasileirao', 'الدوري البرازيلي', ('brasileirao', 'الدوري البرازيلي'), 115, 'game'),
+    'soccer/aus.1': ('A-League', 'الدوري الأسترالي', ('a league', 'الدوري الاسترالي'), 115, 'game'),
     'soccer/usa.1': ('MLS', 'الدوري الأمريكي', ('mls', 'major league soccer', 'الدوري الامريكي'), 115, 'game'),
     'basketball/nba': ('NBA', 'دوري السلة الأمريكي', ('nba', 'السله الامريكي'), 150, 'game'),
     'football/nfl': ('NFL', 'كرة القدم الأمريكية', ('nfl',), 195, 'game'),
@@ -37,7 +56,8 @@ LEAGUES = {
     'mma/ufc': ('UFC', 'يو إف سي', ('ufc',), 300, 'event'),
 }
 DEFAULT = ['soccer/uefa.champions', 'soccer/eng.1', 'soccer/esp.1', 'soccer/ita.1', 'soccer/ger.1', 'soccer/fra.1',
-           'soccer/ksa.1', 'soccer/uefa.europa', 'soccer/afc.champions', 'soccer/caf.nations', 'soccer/fifa.world']
+           'soccer/ksa.1', 'soccer/uefa.europa', 'soccer/afc.champions', 'soccer/caf.nations', 'soccer/fifa.world',
+           'soccer/afc.asian.cup', 'soccer/global.gulf_cup', 'soccer/caf.champions', 'basketball/nba']
 
 # normalised English name: (Arabic name to show, other names guides use)
 TEAMS = {
@@ -54,6 +74,7 @@ TEAMS = {
     'brighton and hove albion': ('برايتون', 'brighton'), 'wolverhampton wanderers': ('وولفرهامبتون', 'wolves', 'ولفرهامبتون'),
     'nottingham forest': ('نوتنغهام فورست', 'nottm forest', 'نوتنجهام فورست'), 'crystal palace': ('كريستال بالاس',),
     'fulham': ('فولهام',), 'brentford': ('برينتفورد', 'برنتفورد'), 'afc bournemouth': ('بورنموث', 'bournemouth'),
+    'hull city': ('هال سيتي', 'hull'), 'coventry city': ('كوفنتري سيتي', 'coventry'),
     'leeds united': ('ليدز يونايتد', 'leeds', 'ليدز'), 'burnley': ('بيرنلي',), 'sunderland': ('سندرلاند',),
     'leicester city': ('ليستر سيتي', 'leicester', 'ليستر'), 'ipswich town': ('إيبسويتش تاون', 'ipswich'),
     'juventus': ('يوفنتوس', 'جوفنتوس'), 'ac milan': ('ميلان', 'milan', 'اي سي ميلان'),

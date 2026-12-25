@@ -24,6 +24,12 @@ def followed():
     return [x for x in (DEFAULT if mine is None else mine) if x in LEAGUES]
 
 
+def everything():
+    """Every league, the ones you follow first."""
+    mine = followed()
+    return mine + [x for x in LEAGUES if x not in mine]
+
+
 def league_name(lid):
     return LEAGUES[lid][1 if c.arabic() else 0]
 
@@ -115,6 +121,8 @@ def _keep(day, entry, now):
         return 120
     if any(g['state'] == 'live' or (g['state'] == 'pre' and -10800 < g['start'] - now < 900) for g in entry['games']):
         return 45
+    if not entry['games']:                      # most leagues do not play on most days
+        return 3 * 3600
     return 900 if day in (0, 1) else 6 * 3600
 
 
@@ -155,7 +163,7 @@ def games(leagues=None, back=1, ahead=2, ask=True, only=None, stop=None, seconds
 
 
 def _ask(due, seconds, stop=None):
-    """Eight at a time, and never longer than [seconds] for all of them: whoever has not answered is left behind."""
+    """Twelve at a time, and never longer than [seconds] for all of them: whoever has not answered is left behind."""
     jobs, answers = queue.Queue(), queue.Queue()
     for job in due:
         jobs.put(job)
@@ -173,7 +181,7 @@ def _ask(due, seconds, stop=None):
             except Exception as e:
                 answers.put((job, None, repr(e)))
 
-    for _ in range(min(8, len(due))):
+    for _ in range(min(12, len(due))):
         threading.Thread(target=work, daemon=True).start()
     got, errors, left = {}, {}, set(due)
     while left and time.time() < end and not (stop and stop()):
