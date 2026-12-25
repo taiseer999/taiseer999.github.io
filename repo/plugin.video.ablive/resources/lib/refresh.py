@@ -181,28 +181,32 @@ def suggested(guides):
     return [g for g in guides if guide_name(g) in want][:8]
 
 
-DEFAULT = {'id': 'arabic', 'type': 'm3u', 'url': 'https://iptv-org.github.io/iptv/languages/ara.m3u', 'on': True}
+DEFAULTS = (({'id': 'arabic', 'type': 'm3u', 'url': 'https://iptv-org.github.io/iptv/languages/ara.m3u', 'on': True}, 30409),
+            ({'id': 'world', 'type': 'm3u', 'url': 'https://iptv-org.github.io/iptv/index.m3u', 'on': True}, 30468))
 # iptv-org's lists name no guide of their own; these are the ones that carry the Arabic channels
 _FOR_IPTV_ORG = ['https://epgshare01.online/epgshare01/epg_ripper_%s.xml.gz' % x for x in ('AE1', 'BEIN1', 'SA2')]
 
 
 def seed():
-    """The public Arabic playlist the add-on starts with. Added once: remove it and it stays removed."""
+    """The public playlists the add-on comes with: the Arabic one, then the whole world. Each is added once: remove
+    it and it stays removed. "seeded" counts how many of them this installation has been given."""
     data = store.user()
-    if data.get('seeded'):
+    had = int(data.get('seeded') or 0)
+    if had >= len(DEFAULTS):
         return False
-    data['seeded'] = 1
+    data['seeded'] = len(DEFAULTS)
     store.save_user(data)
     have = store.sources()
-    if any(s.get('url') == DEFAULT['url'] for s in have):
-        return False
-    c.write_json('sources.json', [dict(DEFAULT, name=c.T(30409))] + have)
-    return True
+    new = [dict(s, name=c.T(sid)) for s, sid in DEFAULTS[had:] if not any(x.get('url') == s['url'] for x in have)]
+    if new:
+        first = [s for s in new if s['id'] == 'arabic']
+        c.write_json('sources.json', first + have + [s for s in new if s not in first])
+    return bool(new)
 
 
 def used_guides(src):
     guides = list(src.get('guides') or [])
-    if 'iptv-org' in src.get('url', '') and '/ara.m3u' in src['url']:
+    if 'iptv-org' in src.get('url', '') and ('/ara.m3u' in src['url'] or '/iptv/index.m3u' in src['url']):
         guides = _FOR_IPTV_ORG + guides
     if src.get('use') is not None:
         return [g for g in guides if g in src['use']]
@@ -329,21 +333,38 @@ def _wanted():
 def link_guide():
     """Which guide channel belongs to each channel: your own choice, then its id, then its name."""
     picks = store.user()['epg']
-    order = {gid: i for i, (gid, _l, _u) in enumerate(guide_links())}
+    order, arab = {}, set()
+    for i, (gid, link, _u) in enumerate(guide_links()):
+        order[gid] = i
+        if link in _FOR_IPTV_ORG:
+            arab.add(gid)
     with store.db() as con:
-        ids, names, alike = {}, {}, {}
+        ids, names, alike, land = {}, {}, {}, {}
         langs = ('ar:', '_ar.bein') if c.arabic() else ('en:', '_en.bein')
         for r in sorted(con.execute('SELECT * FROM guide_ch').fetchall(), key=lambda r: order.get(r['guide'], 99)):
             ids.setdefault(r['id'], r['eid'])
+            land[r['eid']] = c.country(r['id']) or ('sa' if r['guide'] in arab else '')
             if r['base']:
                 names.setdefault(r['base'], r['eid'])
             key = c.loose(r['id'])
             if len(key) > 2 and (key not in alike or (any(x in r['id'] for x in langs) and r['guide'] == alike[key][0])):
                 alike[key] = (r['guide'], r['eid'])
+        chans = con.execute('SELECT key, src, tvg_id, tvg_name, base FROM channels').fetchall()
+        # Arabic channels from elsewhere (France24Arabic.fr) belong with the Arab ones
+        arabic = {r['tvg_id'].split('@')[0].lower() for r in chans if r['src'] == 'arabic' and r['tvg_id']}
+
+        def near(r, eid):
+            """A name alone is not enough across the world: MBC in Seoul is not MBC in Riyadh."""
+            if not eid:
+                return None
+            stem = r['tvg_id'].split('@')[0].lower()
+            here = 'sa' if stem in arabic or 'arab' in stem else c.country(r['tvg_id'])
+            return eid if c.same_land(here, land.get(eid, '')) else None
+
         con.executemany('UPDATE channels SET eid=? WHERE key=?', [
-            (picks.get(r['key']) or ids.get(r['tvg_id'].lower()) or alike.get(c.loose(r['tvg_id']), ('', None))[1] or names.get(r['base'])
-             or (names.get(c.base_name(r['tvg_name'])) if r['tvg_name'] else None), r['key'])
-            for r in con.execute('SELECT key, tvg_id, tvg_name, base FROM channels').fetchall()])
+            (picks.get(r['key']) or ids.get(r['tvg_id'].lower()) or near(r, alike.get(c.loose(r['tvg_id']), ('', None))[1]) or near(r, names.get(r['base']))
+             or (near(r, names.get(c.base_name(r['tvg_name']))) if r['tvg_name'] else None), r['key'])
+            for r in chans])
 
 
 def refresh_sources(abort=lambda: False, step=lambda pct, text: None, only=None, force=True):
@@ -409,14 +430,14 @@ def refresh_guides(abort=lambda: False, since=0):
 # ---- pictures ------------------------------------------------------------------
 
 def pictures(stop=lambda: False):
-    """Which picture servers do not answer: up to three pictures of each are asked for. common.known leaves theirs out."""
+    """Which picture servers do not answer: up to two pictures of each are asked for. common.known leaves theirs out."""
     was = c.read_json('pics.json', {})
     by_host = {}
     with store.db() as con:                     # not store.rows: the ones left out now are asked again too
         for sql in ('SELECT DISTINCT logo FROM channels', 'SELECT DISTINCT icon FROM epg', "SELECT DISTINCT icon FROM vod"):
             for (link,) in con.execute(sql):
                 host = c.pic_host(link or '')
-                if host and len(by_host.setdefault(host, [])) < 3:
+                if host and len(by_host.setdefault(host, [])) < 2:
                     by_host[host].append(link)
     todo, dead, lock = list(by_host), [], threading.Lock()
 
@@ -429,7 +450,7 @@ def pictures(stop=lambda: False):
             if not any(_answers(x) for x in by_host[host]):
                 dead.append(host)
 
-    crew = [threading.Thread(target=work, daemon=True) for _ in range(6)]
+    crew = [threading.Thread(target=work, daemon=True) for _ in range(8)]
     for t in crew:
         t.start()
     for t in crew:

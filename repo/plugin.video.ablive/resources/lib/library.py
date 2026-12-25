@@ -40,13 +40,20 @@ def groups():
     hidden, adult = set(user['hidden']), c.flag('hide_adult', True)
     srcs = [s for s in store.sources() if s.get('on', True)]
     names = {s['id']: s['name'] for s in srcs}
-    out, total = [], 0
+    out, total, titles = [], 0, set()
     for r in store.rows('SELECT src, grp, COUNT(*) n, MIN(idx) i FROM channels GROUP BY src, grp ORDER BY src, i'):
         gid = '%s|%s' % (r['src'], r['grp'])
         if r['src'] not in names or gid in hidden or (adult and ADULT.search(r['grp'] or '')):
             continue
         total += r['n']
-        out.append({'id': gid, 'title': group_name(r['grp']) or c.T(30124), 'icon': group_icon(r['grp']), 'n': r['n'], 'src': names[r['src']] if len(srcs) > 1 else ''})
+        title = group_name(r['grp']) or c.T(30124)
+        if title in titles:                     # two playlists with a "News": the second says whose it is
+            title = '%s • %s' % (title, names[r['src']])
+        titles.add(title)
+        out.append({'id': gid, 'title': title, 'icon': group_icon(r['grp']), 'n': r['n'], 'src': names[r['src']] if len(srcs) > 1 else ''})
+    if len(srcs) > 1:                           # what is in two playlists counts once, as "all" shows it
+        shown = {g['id'] for g in out}
+        total = len({r['url'] for r in store.rows('SELECT url, src, grp FROM channels') if '%s|%s' % (r['src'], r['grp']) in shown})
     lead = [{'id': 'favs', 'title': c.T(30100), 'icon': ICON % 'star', 'star': '1', 'n': len(user['favs']), 'src': ''},
             {'id': 'recent', 'title': c.T(30102), 'icon': ICON % 'history', 'n': len(user['recent']), 'src': ''},
             {'id': 'all', 'title': c.T(30407), 'icon': ICON % 'grid', 'n': total, 'src': ''}]

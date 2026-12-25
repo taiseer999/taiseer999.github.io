@@ -146,7 +146,7 @@ class App(xbmcgui.WindowXML):
             if not c.home().getProperty('ABLive.Refreshing'):
                 c.home().setProperty('ABLive.Refreshing', '1')
                 try:
-                    refresh.refresh_sources(lambda: self.leaving)
+                    refresh.refresh_sources(lambda: self.leaving, only=store.sources()[0]['id'] if store.sources() else None)   # the service fetches the rest
                 finally:
                     c.home().clearProperty('ABLive.Refreshing')
             else:                               # the service is at it already
@@ -324,7 +324,7 @@ class App(xbmcgui.WindowXML):
         """Where to open the first time: the group with the most channels that have a guide."""
         have = {'%s|%s' % (r['src'], r['grp']): r['n'] for r in store.rows('SELECT src, grp, COUNT(*) n FROM channels WHERE eid IN (SELECT DISTINCT eid FROM epg) GROUP BY src, grp')}
         shown = [g for g in self.groups[3:] if g['n']]
-        return max(shown, key=lambda g: have.get(g['id'], 0))['id'] if shown else 'all'
+        return max(shown, key=lambda g: (g['id'].startswith('arabic|') and g['id'] in have, have.get(g['id'], 0)))['id'] if shown else 'all'
 
     def pick_group(self, gid, stay=False):
         key = self.chans[self.row]['key'] if stay and self.row < len(self.chans) else None

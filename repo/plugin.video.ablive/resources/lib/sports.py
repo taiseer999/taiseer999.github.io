@@ -306,7 +306,7 @@ class Matcher:
         for ch, n in zip(self.shown, self.names):
             if teams and _any(n, a) and _any(n, b):
                 add(ch, 95, ch['name'])
-            elif ch['base'] in nets:
+            elif ch['base'] in nets and c.country(ch['tvg_id']) in ('', 'us', 'ca'):      # the feed names American networks
                 add(ch, 50, ch['name'])
 
         # 4. the channel you picked yourself always leads

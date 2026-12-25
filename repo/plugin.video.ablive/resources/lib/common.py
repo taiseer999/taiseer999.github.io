@@ -262,6 +262,20 @@ def loose(ident):
     return _LOOSE_ALIAS.get(out, out)
 
 
+ARAB = frozenset('ae sa qa kw bh om ye iq sy lb jo ps eg sd ly tn dz ma mr so dj km'.split())
+
+
+def country(ident):
+    """'fr' of 'France24Arabic.fr@SD', '' when an id does not say."""
+    m = re.search(r'\.([a-z]{2})(?:@.*)?$', (ident or '').strip(), re.I)
+    return m.group(1).lower() if m else ''
+
+
+def same_land(a, b):
+    """Two countries that may well carry one channel. Most Arabic channels are for all Arab countries."""
+    return not a or not b or a == b or (a in ARAB and b in ARAB)
+
+
 def base_name(name):
     """The channel behind a name: 'AR| beIN SPORTS 1 FHD' and 'beIN Sports 1 HD' are one channel."""
     s = re.sub(r'^\s*[\[(|]?\s*[A-Za-z]{2,4}\s*[\])|:]\s*', '', no_marks(name))

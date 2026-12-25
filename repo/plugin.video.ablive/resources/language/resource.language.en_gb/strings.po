@@ -834,3 +834,7 @@ msgstr ""
 msgctxt "#30467"
 msgid "The skin shows the change when you leave AB Live."
 msgstr ""
+
+msgctxt "#30468"
+msgid "World channels"
+msgstr ""

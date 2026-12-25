@@ -101,7 +101,13 @@ def alternates(ch):
     if not ch['base']:
         return []
     found = store.rows('SELECT * FROM channels WHERE base=? AND key<>?', (ch['base'], ch['key']))
-    return sorted(found, key=lambda x: (-c.quality(x['name']), x['src'] != ch['src'], x['idx']))
+    found.sort(key=lambda x: (-c.quality(x['name']), x['src'] != ch['src'], x['idx']))
+    out, seen, land = [], {ch['url']}, c.country(ch['tvg_id'])
+    for x in found:                             # the same link in two playlists is no second chance
+        if x['url'] not in seen and c.same_land(land, c.country(x['tvg_id'])):
+            seen.add(x['url'])
+            out.append(x)
+    return out
 
 
 def _hand_over(links, name, art, windowed=False):

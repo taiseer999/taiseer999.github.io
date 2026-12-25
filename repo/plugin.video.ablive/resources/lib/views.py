@@ -65,8 +65,12 @@ def visible(src='', grp=None, user=None):
         where.append('grp=?')
         args.append(grp)
     on = {s['id'] for s in store.sources() if s.get('on', True)}
-    return [ch for ch in store.rows('SELECT * FROM channels WHERE %s ORDER BY src, idx' % ' AND '.join(where), args)
+    found = [ch for ch in store.rows('SELECT * FROM channels WHERE %s ORDER BY src, idx' % ' AND '.join(where), args)
             if ch['src'] in on and '%s|%s' % (ch['src'], ch['grp']) not in hidden and not (adult and ADULT.search(ch['grp'] or ''))]
+    if src or len(on) < 2:
+        return found
+    seen = set()                                # playlists overlap: each link once, from the first that has it
+    return [ch for ch in found if not (ch['url'] in seen or seen.add(ch['url']))]
 
 
 def in_order(keys):

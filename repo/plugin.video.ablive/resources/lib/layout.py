@@ -269,7 +269,7 @@ def _guide(p):
         b = 2000 + 100 * r
         p.open(0, ROW_Y + r * ROW_H, 1920, ROW_H, id_=b)
         p.img(NAME_X, 3, NAME_W, ROW_H - 6, 'r22', 'card', border='22', id_=b + 1)
-        p.lab(NAME_X + 6, 0, 56, ROW_H, '', 's', 'dim', id_=b + 5, align='center')
+        p.lab(NAME_X + 3, 0, 62, ROW_H, '', 'xs', 'dim', id_=b + 5, align='center')
         _logo(p, NAME_X + 66, 11, 96, 66, b + 2, b + 3)
         p.lab(NAME_X + 178, 0, 236, ROW_H, '', 'mb', 'soft', id_=b + 4)
         p.img(NAME_X + 422, 32, 24, 24, 'i_star', 'star', id_=b + 6)
@@ -309,7 +309,7 @@ def _channels(p):
         b = 4000 + 50 * r
         p.open(0, r * CH_H, w, CH_H, id_=b)
         p.img(0, 2, w, CH_H - 4, 'r22', '29FFFFFF', border='22', id_=b + 1)
-        p.lab(14, 0, 66, CH_H, '', 's', 'dim', id_=b + 2, align='center')
+        p.lab(11, 0, 72, CH_H, '', 'xs', 'dim', id_=b + 2, align='center')
         _logo(p, 90, 10, 92, 66, b + 3, b + 4)
         p.lab(200, 8, w - 340, 38, '', 'mb', 'text', id_=b + 5)
         p.lab(200, 44, w - 340, 32, '', 's', 'dim', id_=b + 6)
@@ -498,7 +498,7 @@ def _slim_channel(p, id_, w, h=86):
             p.img(0, 2, w, h - 4, 'r22', 'focus', border='22', vis=here)
             p.img(0, 18, 8, h - 36, 'bar', 'accent', vis=here)
             p.img(0, 2, w, h - 4, 'r22', '22FFFFFF', border='22', vis='!' + here)
-        p.lab(12, 0, 60, h, item('num'), 's', 'dim', align='center')
+        p.lab(9, 0, 66, h, item('num'), 'xs', 'dim', align='center')
         _logo(p, 78, 10, 92, h - 20, tex='$INFO[ListItem.Art(icon)]')
         on, off = '!String.IsEmpty(ListItem.Property(now))', 'String.IsEmpty(ListItem.Property(now))'
         p.lab(186, 8, w - 250, 38, '$INFO[ListItem.Label]', 'mb', 'text', scroll=focused, vis=on)
