@@ -851,8 +851,10 @@ def _rebuild_shortcuts():
     if not xbmcvfs.exists(tpl):
         _log('%s has no skinvariables build template - no rebuild' % xbmc.getSkinDir())
         return False
-    xbmc.executebuiltin('RunScript(script.skinvariables,run_executebuiltin=%s,use_rules)' % tpl)
-    return True
+    # 5.2.79: through skin_rebuild - one build at a time (this one used to start next to
+    # a running build and reload the skin by itself), none while setup holds them
+    from resources.lib import skin_rebuild
+    return skin_rebuild.force(xbmc.getSkinDir())
 
 
 def _after_restore(guisettings, bm=None, progress=None):

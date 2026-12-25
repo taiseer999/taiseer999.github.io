@@ -763,7 +763,7 @@ def _run_steps_inner(monitor, mode=None):
                 st = setup_flow.prepare_retry(st)
                 _log('Retrying failed steps: %s' % ', '.join(
                     k for k in setup_flow.STEP_KEYS
-                    if st['steps'][k]['status'] == setup_flow.PENDING))
+                    if (st['steps'].get(k) or {}).get('status') == setup_flow.PENDING))
             elif not setup_flow.unfinished(st) or st.get('phase') != 'apply':
                 _log('Resume requested but nothing is left to run.')
                 return False
@@ -1308,6 +1308,16 @@ def main():
     xbmc.log('[AbukarimTools Service] started v%s (%s)' % (ver, started_by),
              xbmc.LOGINFO)
 
+    # 5.2.79: a setup that will be resumed below holds the skin's own menu build from
+    # here on - else it starts now and reloads the skin in the middle of the steps.
+    try:
+        from resources.lib import setup_flow, skin_rebuild
+        if setup_flow.should_auto_resume():
+            skin_rebuild.setup_hold()
+    except Exception:
+        _log('Early build hold failed (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
     # 4.12.146: Kodi 21 - addon_data settings.xml saved by Kodi 22 (version
     # 3-5) are rejected ("unable to read setting values from version 4
     # (current version: 2)"): TMDb Helper / POV / YouTube ... run on defaults
@@ -1508,6 +1518,12 @@ def main():
     except Exception:
         _log('Setup resume / report crashed (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
+    finally:
+        try:
+            from resources.lib import skin_rebuild
+            skin_rebuild.setup_release()         # no-op when setup released it
+        except Exception:
+            pass
 
     # AF3 auto-trailers (3.1.16): their engine runs on its own thread for the
     # rest of the session and idles until turned on from Toggles. Started

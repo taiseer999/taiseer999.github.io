@@ -90,8 +90,10 @@ STEPS = (
     ('lists_ensure', 30955, 30660, True),
     ('language',     30956, 30776, True),
     ('cleanup',      30957, 30780, False),
+    ('menus',        30965, 30965, False),   # 5.2.79: the one menu build, from all of the above
 )
 STEP_KEYS = tuple(s[0] for s in STEPS)
+AF3_FONT = 'resource.font.abukarim'
 
 OK, FAILED, SKIPPED, PENDING, RUNNING = 'ok', 'failed', 'skipped', 'pending', 'running'
 
@@ -607,6 +609,10 @@ def _s_tinyppi(ctx, monitor, st):
 def _s_bootstrap(ctx, monitor, st):
     from resources.lib import bootstrap
     bootstrap.run()
+    try:
+        _ensure_af3_font()
+    except Exception as e:
+        _log('font check failed: %s' % e, xbmc.LOGWARNING)
     return OK
 
 
@@ -766,6 +772,28 @@ def _s_tmdbh_auth(ctx, monitor, st):
     return status
 
 
+def _s_menus(ctx, monitor, st):
+    """5.2.79: every step before this one only noted that the menus changed."""
+    from resources.lib import skin_rebuild
+    ok, detail = skin_rebuild.build_once(monitor)
+    st['steps']['menus']['detail'] = detail
+    if not ok:
+        st['steps']['menus']['error'] = detail
+    return OK if ok else FAILED
+
+
+def _ensure_af3_font():
+    """5.2.79: AF3's fonts live in resource.font.abukarim. AF3 before 55.60.2 does
+    not ask for it, so a fresh box ran on arial.ttf (kodi.log 2026-12-25: 45
+    "Couldn't load font" per skin load). Shown after the restart."""
+    from resources.lib import addon_portal
+    if xbmc.getSkinDir() != 'skin.arctic.fuse.3' or addon_portal._has_addon(AF3_FONT):
+        return
+    _log('%s is missing - installing it' % AF3_FONT)
+    if not addon_portal._kodi_install(AF3_FONT):
+        _log('%s could not be installed' % AF3_FONT, xbmc.LOGWARNING)
+
+
 def _s_cleanup(ctx, monitor, st):
     """Last step before the restart: offer to remove what the build no
     longer uses (Maintenance > Clean Unused Items, pre-ticked)."""
@@ -821,7 +849,7 @@ RUNNERS = {
     'layout': _s_layout, 'lists': _s_lists, 'patches': _s_patches,
     'webserver': _s_webserver, 'lists_ensure': _s_lists_ensure,
     'language': _s_language, 'cleanup': _s_cleanup, 'tmdbh_sync': _s_tmdbh_sync,
-    'toggles': _s_toggles, 'tmdbh_auth': _s_tmdbh_auth,
+    'toggles': _s_toggles, 'tmdbh_auth': _s_tmdbh_auth, 'menus': _s_menus,
 }
 
 
@@ -838,6 +866,23 @@ def _skip_from_phone(st):
 
 def apply_all(ctx, monitor, st):
     """Phase B. Runs every unfinished step; returns the state."""
+    from resources.lib import skin_rebuild
+    skin_rebuild.setup_hold()
+    try:
+        if skin_rebuild.busy():
+            # one that started before the hold ends in a skin reload, which tears down
+            # whatever dialog is open - let it finish before the first step
+            ctx._wait_skin_quiet(monitor)
+        return _apply_steps(ctx, monitor, st)
+    finally:
+        skin_rebuild.setup_release()
+
+
+def _apply_steps(ctx, monitor, st):
+    from resources.lib import skin_rebuild
+    # a setup saved by an older version has no entry for a step added since
+    for k in STEP_KEYS:
+        st['steps'].setdefault(k, {'status': PENDING, 'attempts': 0})
     _skip_from_phone(st)
     save(st)
     for key, _lab, overlay_id, reloads in STEPS:
@@ -861,6 +906,7 @@ def apply_all(ctx, monitor, st):
             kodi_updates.setup_hold(st)
         except Exception as e:
             _log('auto-update hold failed: %s' % e, xbmc.LOGWARNING)
+        skin_rebuild.setup_hold()
         ctx._overlay('step', overlay_id)
         idx = STEP_KEYS.index(key) + 1
         done_n = sum(1 for k in STEP_KEYS

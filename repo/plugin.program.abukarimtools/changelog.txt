@@ -1,3 +1,17 @@
+v5.2.79  (2026-12-25)
+- Installation Wizard: the skin's menus are built once, as the last step
+  (kodi.log 2026-12-25 02:00-02:03, AM6B: three builds of 73, 68 and 54 s side
+  by side, each with its own skin reload, and the chosen Widgets Layout was in
+  none of them).
+  * The steps only note that the menus changed. The skin's own build is held
+    too, also when an interrupted setup is resumed at start-up.
+  * The restore step started its build past the one-at-a-time check.
+  * The setup backdrop no longer waits 20 s, four times, for a running build.
+- Skin Installer: installs the newest release in the chosen repository when
+  skins.json names an older one, also over an older copy in the build.
+- Arctic Fuse 3's font add-on (resource.font.abukarim) is installed with the
+  skin, and by the setup when it is missing.
+
 v5.2.78  (2026-12-24)
 - Statistics Window, Aeon MQ 9: opened while the film was paused, the HDR Live
   graph stayed hidden until playback went on. It now shows at once with the

@@ -809,6 +809,7 @@ STRINGS = {
     # ---- 4.7.9: wizard - Toggles page + TMDb Helper accounts ----
     30963: ('TMDb Helper: link accounts', 'TMDb Helper: ربط الحسابات'),
     30964: ('Toggles', 'التبديلات'),
+    30965: ('Build menus and widgets', 'بناء القوائم والودجات'),
     30970: ('DPlex tab', 'تبويب DPlex'),
     30971: ('Korean Media tab', 'تبويب المحتوى الكوري'),
     30972: ('Colored section icons', 'أيقونات الأقسام الملونة'),

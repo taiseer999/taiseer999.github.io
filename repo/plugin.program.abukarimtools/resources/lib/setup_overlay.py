@@ -44,6 +44,7 @@ XML = 'abk_setup_overlay.xml'
 PROP_RUNNING = 'abk.setup.running'
 STABLE_S = 3.0
 ENSURE_MAX_S = 20.0
+BUILD_MAX_S = 4.0       # 5.2.79: a menu build takes a minute - do not sit out 20 s on it
 
 
 def _log(msg, level=xbmc.LOGINFO):
@@ -183,20 +184,29 @@ class _Overlay(object):
     def _wait_calm(self, max_s):
         mon = xbmc.Monitor()
         calm_since = None
-        deadline = time.time() + max_s
+        started = time.time()
+        deadline = started + max_s
+        building = None
         reason = ''
         while time.time() < deadline and not mon.abortRequested():
             reason = _busy()
             if reason:
                 calm_since = None
+                if reason.startswith('skin build') and 'files written' not in reason:
+                    building = building or time.time()
+                    if time.time() - building >= BUILD_MAX_S:
+                        break
+                else:
+                    building = None
             else:
+                building = None
                 calm_since = calm_since or time.time()
                 if time.time() - calm_since >= STABLE_S:
                     return True
             if mon.waitForAbort(0.25):
                 return False
         _log('screen not calm after %ds (%s) - backdrop stays off for now'
-             % (max_s, reason or '?'))
+             % (int(time.time() - started), reason or '?'))
         return False
 
     # -- public -----------------------------------------------------------

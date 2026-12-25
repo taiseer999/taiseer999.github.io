@@ -2172,6 +2172,10 @@ msgctxt "#30964"
 msgid "Toggles"
 msgstr ""
 
+msgctxt "#30965"
+msgid "Build menus and widgets"
+msgstr ""
+
 msgctxt "#30970"
 msgid "DPlex tab"
 msgstr ""

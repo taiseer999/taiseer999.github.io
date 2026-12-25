@@ -347,6 +347,8 @@ def _refresh(icon_rels):
     skin_rebuild.force(AF3_ID)
     if not active:
         return False
+    if skin_rebuild.setup_held():           # 5.2.79: setup builds once and restarts
+        return True
     monitor = xbmc.Monitor()
     monitor.waitForAbort(2)
     for _ in range(300):                    # let skinvariables finish writing

@@ -55,7 +55,8 @@ TITLE = 'ABUKARIM – Skin Installer'
 # automatically without hardcoding it here.
 # ---------------------------------------------------------------------------
 _SKIN_COMPANIONS = {
-    'skin.arctic.fuse.3': ['plugin.video.themoviedb.helper'],
+    'skin.arctic.fuse.3': ['plugin.video.themoviedb.helper',
+                           'resource.font.abukarim'],      # 5.2.79: AF3's fonts
 }
 
 
@@ -897,6 +898,59 @@ def _resolve_companion(repo_base_first, addonid):
     return None, '', None, ''
 
 
+def _ver_tuple(v):
+    import re
+    return tuple(int(x) for x in re.findall(r'\d+', v or ''))
+
+
+def _newer_release(skin_id, zipurl):
+    """5.2.79: (zip url, version) of the skin's current release in the repo zipurl
+    points into, when it is newer than zipurl's; else (zipurl, ''). skins.json names
+    a fixed zip and was left at AF3 55.12.56 with 55.60.2 in the same repo: setup
+    installed the old one, Kodi updated it right after, and patches and menus were
+    done twice. A release that asks for a newer xbmc.gui than this Kodi has is not
+    taken."""
+    import re
+    base = _repo_base_from_zipurl(zipurl)
+    named = re.search(r'-(\d[^/]*)\.zip$', zipurl)
+    if not base or not named:
+        return zipurl, ''
+    try:
+        req = urllib.request.Request('%s%s/addon.xml' % (base, skin_id),
+                                     headers={'User-Agent': 'Kodi'})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            text = resp.read().decode('utf-8', 'replace')
+        ver = re.search(r'<addon\b[^>]*\bversion="([^"]+)"', text).group(1)
+        if _ver_tuple(ver) <= _ver_tuple(named.group(1)):
+            return zipurl, ''
+        need = re.search(r'<import\b[^>]*addon="xbmc\.gui"[^>]*version="([^"]+)"', text)
+        if need:
+            with open(xbmcvfs.translatePath('special://xbmc/addons/xbmc.gui/addon.xml'),
+                      'r', encoding='utf-8') as f:
+                have = re.search(r'<addon\b[^>]*\bversion="([^"]+)"', f.read()).group(1)
+            if _ver_tuple(need.group(1)) > _ver_tuple(have):
+                _log('%s %s needs xbmc.gui %s, this Kodi has %s - %s installed instead'
+                     % (skin_id, ver, need.group(1), have, named.group(1)))
+                return zipurl, ''
+        _log('%s: the repository has %s, skins.json names %s - taking %s'
+             % (skin_id, ver, named.group(1), ver))
+        return '%s%s/%s-%s.zip' % (base, skin_id, skin_id, ver), ver
+    except Exception as e:
+        _log('newest release of %s not read (%s) - using skins.json' % (skin_id, e))
+        return zipurl, ''
+
+
+def _local_version(addonid):
+    import re
+    try:
+        with open(os.path.join(ADDONS_PATH, addonid, 'addon.xml'), 'r',
+                  encoding='utf-8', errors='replace') as f:
+            m = re.search(r'<addon\b[^>]*\bversion="([^"]+)"', f.read())
+        return m.group(1) if m else ''
+    except OSError:
+        return ''
+
+
 def _install_companions(skin_id, skin_zipurl, repo_id='', companions=None):
     """Silently install every companion mapped to skin_id.
 
@@ -916,6 +970,9 @@ def _install_companions(skin_id, skin_zipurl, repo_id='', companions=None):
 
     for addonid in companions:
         try:
+            if addonid.startswith('resource.') and os.path.isfile(
+                    os.path.join(ADDONS_PATH, addonid, 'addon.xml')):
+                continue
             zip_url, version, found_base, found_repo_id = _resolve_companion(
                 skin_repo_base, addonid)
             if not zip_url:
@@ -1020,11 +1077,18 @@ class SkinPortal(xbmcgui.WindowXMLDialog):
             _error(T(30120))
             return
 
+        zipurl, newer = _newer_release(addonid, zipurl)
+        sha256 = None if newer else entry.get('sha256')     # it is the named zip's
+
         # 5.2.69: in the setup, a skin the prebuilt build already carries is used as it
         # is - no question, no second download; companions, profile, enable and origin
         # below still run. The Skin Installer from the menu still reinstalls on request.
         prebuilt = (already and self.first_run and
                     os.path.isfile(os.path.join(ADDONS_PATH, addonid, 'addon.xml')))
+        if prebuilt and newer and _ver_tuple(_local_version(addonid)) < _ver_tuple(newer):
+            _log('the build carries %s %s - updating it to %s now, not after the setup'
+                 % (addonid, _local_version(addonid), newer))
+            prebuilt = False
         if prebuilt:
             _log('skin already on disk (prebuilt build) - not downloaded again: %s' % addonid)
         else:
@@ -1032,7 +1096,7 @@ class SkinPortal(xbmcgui.WindowXMLDialog):
             if not xbmcgui.Dialog().yesno(TITLE, msg):
                 return
 
-            zip_path = _download_zip(zipurl, addonid, sha256=entry.get('sha256'))
+            zip_path = _download_zip(zipurl, addonid, sha256=sha256)
             if not zip_path:
                 return
             if not _extract_zip(zip_path):

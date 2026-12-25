@@ -69,6 +69,15 @@ def held():
     return bool(t) and xbmc.getInfoLabel('Skin.String(%s)' % PATCHED) != t
 
 
+def mark_patched():
+    """5.2.79: setup has patched the installed AF3 and starts the build itself
+    (skin_rebuild.build_once) - release() then has nothing left to build."""
+    t = token()
+    if t:
+        xbmc.executebuiltin('Skin.SetString(%s,%s)' % (PATCHED, t), True)
+    xbmc.executebuiltin('Skin.SetString(%s,1)' % HOLDS, True)
+
+
 def release(reason=''):
     """Call after a patch pass that covered the installed AF3. Lets its menu
     build run and starts it (active skin only). True when a build was started

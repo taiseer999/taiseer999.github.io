@@ -291,7 +291,7 @@ def run_pending():
     """Watchdog poll: start a held rebuild once skinvariables is quiet.
     True if one was started. Never raises."""
     try:
-        if not os.path.exists(PENDING):
+        if not os.path.exists(PENDING) or setup_held():
             return False
         try:
             from resources.lib import patcher
@@ -318,12 +318,137 @@ def run_pending():
     return False
 
 
-def force(skin_id):
+# ---------------------------------------------------------------------------
+# 5.2.79: no menu build while the Installation Wizard applies its steps, ONE at
+# the end. kodi.log 2026-12-25 02:00-02:03 (AM6B): the skin's own build, a second
+# one after a skin reload and the restore step's ran side by side (73 + 68 + 54 s),
+# each ended in a ReloadSkin(), and what Widgets Layout wrote was in none of
+# them - its rebuild was held for the watchdog, which does not run during setup.
+#   * our own builds: force() only notes the request while the hold is on
+#   * the skin's own: its Home onload starts one only while no alarm named
+#     rebuild_shortcuts exists (all AF3 releases) - the hold is that alarm
+# Both live in Kodi's memory only, so a crash or restart ends the hold.
+# ---------------------------------------------------------------------------
+HOLD_PROP = 'abk.setup.holdbuilds'
+SKIN_ALARM = 'rebuild_shortcuts'
+
+
+def setup_held():
+    try:
+        return bool(xbmcgui.Window(10000).getProperty(HOLD_PROP))
+    except Exception:
+        return False
+
+
+def _note_pending(skin_id):
+    try:
+        os.makedirs(os.path.dirname(PENDING), exist_ok=True)
+        with open(PENDING, 'w', encoding='utf-8') as f:
+            f.write(skin_id)
+        return True
+    except Exception as e:
+        _log('could not hold rebuild: %s' % e, xbmc.LOGWARNING)
+        return False
+
+
+def _drop(*paths):
+    for p in paths:
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+
+
+def setup_hold():
+    """Hold every menu build (setup only). Called again before each step: an
+    editor window of the skin cancels the alarm. Never raises."""
+    try:
+        first = not setup_held()
+        alarm = xbmc.getCondVisibility('System.HasAlarm(%s)' % SKIN_ALARM)
+        if first:
+            xbmcgui.Window(10000).setProperty(HOLD_PROP, '1')
+            if alarm:                            # the skin's own 1 s timer
+                xbmc.executebuiltin('CancelAlarm(%s,true)' % SKIN_ALARM, True)
+                alarm = False
+            _log('setup: menu builds held until its last step')
+        if not alarm:
+            xbmc.executebuiltin('AlarmClock(%s,ClearProperty(%s,Home),120:00,silent)'
+                                % (SKIN_ALARM, HOLD_PROP), True)
+    except Exception as e:
+        _log('setup hold failed: %s' % e, xbmc.LOGWARNING)
+
+
+def setup_release():
+    """End of the hold, however setup ended. A skin that never got to build its
+    menus is noted, so the watchdog builds them. Never raises."""
+    try:
+        if not setup_held():
+            return
+        xbmcgui.Window(10000).clearProperty(HOLD_PROP)
+        xbmc.executebuiltin('CancelAlarm(%s,true)' % SKIN_ALARM, True)
+        skin = xbmc.getSkinDir()
+        if _templates_exist(skin) and not last_generated_write() and not pending():
+            _note_pending(skin)
+    except Exception as e:
+        _log('setup hold release failed: %s' % e, xbmc.LOGWARNING)
+
+
+def _wait_idle(monitor, timeout):
+    """True once no build is seen, False on timeout / Kodi stopping."""
+    deadline = time.time() + timeout
+    while busy():
+        if time.time() >= deadline or monitor.waitForAbort(1):
+            return False
+    return not monitor.abortRequested()
+
+
+def build_once(monitor, timeout=300):
+    """Setup's last step: the single menu build, from everything the steps
+    wrote. The restart that follows shows it, so no skin reload is made.
+    Returns (ok, detail)."""
+    skin = xbmc.getSkinDir()
+    if not _templates_exist(skin):
+        _drop(PENDING)
+        return True, 'nothing to build (%s)' % skin
+    if not _wait_idle(monitor, timeout):
+        return False, 'another build did not finish'
+    if skin == 'skin.arctic.fuse.3':
+        try:                                     # else AF3's list refuses to run, and
+            from resources.lib import af3_build_hold     # the next boot builds again
+            af3_build_hold.mark_patched()
+        except Exception as e:
+            _log('AF3 build rule not set: %s' % e, xbmc.LOGWARNING)
+    before = last_generated_write()
+    t0 = time.time()
+    if not force(skin, final=True):
+        return False, 'build could not start'
+    monitor.waitForAbort(2)
+    idle = _wait_idle(monitor, timeout)
+    if idle and last_generated_write() > before:
+        try:                                     # what the watchdog would fix (and reload
+            from resources.lib import af3_static_targets         # for) after the restart
+            af3_static_targets.poll()
+        except Exception as e:
+            _log('static targets after the build: %s' % e, xbmc.LOGWARNING)
+        _drop(PENDING, RELOAD_OWED, BUILD_MARKER)
+        return True, 'built in %ds' % int(time.time() - t0)
+    if monitor.abortRequested():
+        return False, 'Kodi is stopping'
+    # the new stamp is in the skin settings: the skin builds by itself at the next start
+    _drop(PENDING, RELOAD_OWED)
+    return False, 'no result after %ds - the skin builds its menus at the next start' \
+        % int(time.time() - t0)
+
+
+def force(skin_id, final=False):
     """Rebuild skin_id's skinvariables menus now (active) or on next load."""
     stamp = _stamp()
     if skin_id == xbmc.getSkinDir():
         if not _templates_exist(skin_id):
             return False
+        if setup_held() and not final:
+            _log('%s: rebuild noted - setup builds the menus once, at its end' % skin_id)
+            return _note_pending(skin_id)
         reason = busy()
         try:
             fresh = os.path.exists(BUILD_MARKER) and \
@@ -336,12 +461,7 @@ def force(skin_id):
             _log('%s: joins the build started a moment ago' % skin_id)
             return True
         if reason:
-            try:
-                os.makedirs(os.path.dirname(PENDING), exist_ok=True)
-                with open(PENDING, 'w', encoding='utf-8') as f:
-                    f.write(skin_id)
-            except Exception as e:
-                _log('could not hold rebuild: %s' % e, xbmc.LOGWARNING)
+            _note_pending(skin_id)
             _log('%s: a build is still running (%s) - this rebuild waits for it'
                  % (skin_id, reason))
             return True

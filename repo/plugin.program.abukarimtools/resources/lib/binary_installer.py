@@ -217,8 +217,11 @@ def run(auto=False):
     xbmc.sleep(400)
     DP.close()
 
-    # Refresh addon list
-    xbmc.executebuiltin('UpdateLocalAddons()')
+    # Refresh addon list. 5.2.79: not when all is in place - Kodi's own installer has
+    # registered it; in setup (kodi.log 2026-12-25 02:00:55) a skin reload came right
+    # after this rescan
+    if not (auto and all(ok for ok, _ in results)):
+        xbmc.executebuiltin('UpdateLocalAddons()')
 
     # Summary
     succeeded = sum(1 for ok, _ in results if ok)

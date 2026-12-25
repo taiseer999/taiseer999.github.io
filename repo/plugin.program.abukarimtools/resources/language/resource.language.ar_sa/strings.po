@@ -2172,6 +2172,10 @@ msgctxt "#30964"
 msgid "Toggles"
 msgstr "التبديلات"
 
+msgctxt "#30965"
+msgid "Build menus and widgets"
+msgstr "بناء القوائم والودجات"
+
 msgctxt "#30970"
 msgid "DPlex tab"
 msgstr "تبويب DPlex"

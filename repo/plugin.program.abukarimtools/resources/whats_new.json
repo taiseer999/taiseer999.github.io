@@ -2,6 +2,15 @@
  "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
  "entries": [
   {
+   "v": "5.2.79",
+   "en": [
+    "Installation Wizard: faster and without interruptions - the menus are built once, at the end, and the newest Arctic Fuse 3 and its fonts are installed from the start."
+   ],
+   "ar": [
+    "معالج التثبيت: أسرع ودون انقطاع، إذ تُبنى القوائم مرة واحدة في النهاية، ويُثبَّت أحدث إصدار من Arctic Fuse 3 مع خطوطه منذ البداية."
+   ]
+  },
+  {
    "v": "5.2.78",
    "en": [
     "Aeon MQ 9 statistics panel: the HDR Live graph also appears while the film is paused, and the panel is easier to read then."
