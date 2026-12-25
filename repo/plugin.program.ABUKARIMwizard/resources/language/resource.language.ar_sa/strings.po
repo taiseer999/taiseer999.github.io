@@ -2275,3 +2275,11 @@ msgstr "[COLOR FF8B5CF6]-- خوادم الذكاء الاصطناعي --[/COLOR]
 msgctxt "#40213"
 msgid "[COLOR FF4FC3F7]-- Usenet --[/COLOR]"
 msgstr "[COLOR FF4FC3F7]-- Usenet --[/COLOR]"
+
+msgctxt "#30720"
+msgid "Updating AB Tools and AB Wizard..."
+msgstr "جارٍ تحديث AB Tools وAB Wizard…"
+
+msgctxt "#30721"
+msgid "Installing %s %s"
+msgstr "جارٍ تثبيت %s %s"

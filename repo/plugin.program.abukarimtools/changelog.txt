@@ -1,3 +1,9 @@
+v5.2.80  (2026-12-25)
+- AB Wizard 4.5.0 brings AB Tools up to date at every start. The service and
+  the Installation Wizard wait for that check (15 s at most without an answer,
+  35 s when a setup is to be resumed), then go on with the new version's code,
+  without a restart.
+
 v5.2.79  (2026-12-25)
 - Installation Wizard: the skin's menus are built once, as the last step
   (kodi.log 2026-12-25 02:00-02:03, AM6B: three builds of 73, 68 and 54 s side

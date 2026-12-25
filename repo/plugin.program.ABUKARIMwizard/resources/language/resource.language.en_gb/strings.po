@@ -2245,3 +2245,11 @@ msgstr ""
 msgctxt "#40213"
 msgid "[COLOR FF4FC3F7]-- Usenet --[/COLOR]"
 msgstr ""
+
+msgctxt "#30720"
+msgid "Updating AB Tools and AB Wizard..."
+msgstr ""
+
+msgctxt "#30721"
+msgid "Installing %s %s"
+msgstr ""

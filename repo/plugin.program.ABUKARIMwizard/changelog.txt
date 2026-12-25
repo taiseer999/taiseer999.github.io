@@ -1,3 +1,13 @@
+v4.5.0
+- Mandatory update at start-up: AB Wizard and AB Tools are compared with the
+  ABUKARIM repository and brought up to date before anything else runs - no
+  question, no restart. Missing dependencies are installed first; the folder
+  is swapped only once the zip is complete, and goes back on any error.
+  * Kodi's auto-update is held (notify) during the swap, then restored.
+  * AB Tools 5.2.80+ waits for this before it starts or resumes its setup.
+  * No network within 25 s: start-up goes on with the installed versions. A
+    version that failed twice is tried again after a day.
+
 v4.4.0
 - Accounts > Collect accounts from add-ons (also in Accounts - Tools): the
   reverse of a sync. Looks in the installed add-ons for every account the

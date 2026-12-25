@@ -631,6 +631,12 @@ def run_now(monitor=None, remove_flag=True, force=False, mode=None):
     if monitor is None:
         monitor = xbmc.Monitor()
 
+    # 5.2.80: started from the menu while the wizard is updating AB Tools
+    if mode is None and _wait_core_update(monitor):
+        _log('AB Tools was just updated - setup starts with the new version.')
+        xbmc.executebuiltin('RunScript(plugin.program.abukarimtools,firstrun)')
+        return
+
     # Already completed → do nothing (this breaks the skin-startup loop).
     if not force and os.path.exists(DONE_FILE):
         _log('First-run already completed (done marker present) — skipping.')
@@ -1266,6 +1272,42 @@ def _tinyppi_boot(monitor):
     addon_portal.ensure_tinyppi()
 
 
+CORE_PROP = 'abwizard.core_update'      # Home: AB Wizard 4.5.0+ sets check / run / done
+
+
+def _wizard_updates():
+    """True when the installed, enabled AB Wizard updates AB Tools at start-up."""
+    try:
+        import re
+        path = xbmcvfs.translatePath('special://home/addons/%s/addon.xml' % WIZARD_ID)
+        with open(path, 'r', encoding='utf-8', errors='replace') as f:
+            v = re.search(r'<addon\b[^>]*\bversion="(\d+)\.(\d+)', f.read())
+        return (int(v.group(1)), int(v.group(2))) >= (4, 5) and \
+            bool(xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % WIZARD_ID))
+    except Exception:
+        return False
+
+
+def _wait_core_update(monitor, check_s=15, run_s=300):
+    """5.2.80: AB Wizard brings AB Tools up to date first; no setup under that.
+    Returns True when the files on disk are now another version than this code."""
+    ver = _paths.version()
+    home = xbmcgui.Window(10000)
+    if _wizard_updates():
+        t0 = time.time()
+        while not monitor.abortRequested():
+            state = home.getProperty(CORE_PROP)
+            if state == 'done' or time.time() - t0 >= (run_s if state == 'run' else check_s):
+                break
+            if monitor.waitForAbort(0.5):
+                break
+        if time.time() - t0 >= 1:
+            _log('waited %ds for the AB Wizard update check (%s)'
+                 % (time.time() - t0, home.getProperty(CORE_PROP) or 'not started'))
+    now = _paths.version(fresh=True)
+    return now not in ('', '?', ver)
+
+
 def main():
     monitor = xbmc.Monitor()
 
@@ -1316,6 +1358,20 @@ def main():
             skin_rebuild.setup_hold()
     except Exception:
         _log('Early build hold failed (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
+    # 5.2.80: the wizard's mandatory update first. New files on disk: this copy starts
+    # the new version's service and ends here, before it has done anything.
+    try:
+        from resources.lib import setup_flow
+        if _wait_core_update(monitor, 35 if setup_flow.should_auto_resume() else 15) \
+                and not monitor.abortRequested():
+            _log('AB Tools %s -> %s: the new version takes over.' % (ver, _paths.version()))
+            svc_state.release()
+            xbmc.executebuiltin('RunPlugin(plugin://plugin.program.abukarimtools/?run=service)')
+            return
+    except Exception:
+        _log('Core update wait failed (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
     # 4.12.146: Kodi 21 - addon_data settings.xml saved by Kodi 22 (version

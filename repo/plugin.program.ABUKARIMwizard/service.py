@@ -8,6 +8,14 @@ _LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'resources', 'li
 if _LIB not in sys.path:
     sys.path.insert(0, _LIB)
 
+# 4.5.0: AB Wizard + AB Tools brought up to date before anything else is imported
+if __name__ == '__main__':
+    try:
+        from resources.lib import core_update
+        core_update.run()
+    except Exception as e:
+        xbmc.log('[AB Wizard] core update skipped: %s' % e, xbmc.LOGERROR)
+
 from resources.lib.modules._service import Startup
 
 
