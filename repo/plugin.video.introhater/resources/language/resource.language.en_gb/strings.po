@@ -1,0 +1,83 @@
+# Kodi language file for plugin.video.introhater
+# Addon Name: IntroHater
+# Addon id: plugin.video.introhater
+# Addon Provider: IntroHater
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+
+# Skip button labels
+msgctxt "#32001"
+msgid "Skip Intro"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Skip Recap"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Skip Credits"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Skip Preview"
+msgstr ""
+
+# Settings: General category
+msgctxt "#32010"
+msgid "General"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Enable IntroHater lookups"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Extra seconds after segment end"
+msgstr ""
+
+# Settings: Segments category
+msgctxt "#32020"
+msgid "Segments"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Intro"
+msgstr ""
+
+msgctxt "#32022"
+msgid "Auto-skip intro"
+msgstr ""
+
+msgctxt "#32023"
+msgid "Recap"
+msgstr ""
+
+msgctxt "#32024"
+msgid "Auto-skip recap"
+msgstr ""
+
+msgctxt "#32025"
+msgid "Credits"
+msgstr ""
+
+msgctxt "#32026"
+msgid "Auto-skip credits"
+msgstr ""
+
+msgctxt "#32027"
+msgid "Preview"
+msgstr ""
+
+msgctxt "#32028"
+msgid "Auto-skip preview"
+msgstr ""
+
+# Settings: Debug category
+msgctxt "#32030"
+msgid "Debug"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Debug logging"
+msgstr ""

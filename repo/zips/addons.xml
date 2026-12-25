@@ -695,7 +695,7 @@ updated YouTube addon URL
             <screenshot>resources/screenshot-03.jpg</screenshot>
         </assets>
     </extension>
-</addon><addon id="plugin.video.ablive" name="AB Live" version="2.0.5" provider-name="Taiseer">
+</addon><addon id="plugin.video.ablive" name="AB Live" version="2.0.6" provider-name="Taiseer">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
         <import addon="script.module.pil" version="5.1.0" optional="true" />
@@ -714,7 +714,8 @@ updated YouTube addon URL
         <summary lang="ar_sa">البث المباشر والمباريات وأفلام مزوّدك، مع قسم في Arctic Fuse 3</summary>
         <description lang="en_gb">M3U playlists and Xtream logins with an XMLTV guide, catch-up, copies of a channel as backups, films and series, and a matches page that finds which of your channels show each game. Every list works as a widget. Opens as a full-screen app: a TV guide, channels, a sports hub with game pages, and on demand. Starts with iptv-org's public Arabic playlist, which you can remove; the add-on hosts no channels, and availability is up to the broadcasters.[CR]Based on Nuvio + IPTV 1.2.0 for Android TV and Mobile 1.1.0 by homelessbrian and contributors (GPL-3.0).</description>
         <description lang="ar_sa">قوائم M3U وحسابات Xtream مع دليل XMLTV وإعادة العرض ونسخ احتياطية للقنوات، وأفلام ومسلسلات، وصفحة مباريات تعرف أيّ قنواتك تنقل كل مباراة. كل قائمة تصلح ودجت. تفتح كتطبيق بملء الشاشة: دليل زمني، وقنوات، ومركز رياضة بصفحات للمباريات، وعند الطلب. تبدأ بقائمة iptv-org العربية العامة، ويمكنك حذفها؛ الإضافة لا تستضيف أي قنوات، وتوفّرها يعود إلى الجهات الناقلة.[CR]مبنية على Nuvio + IPTV 1.2.0 لأندرويد TV وMobile 1.1.0 من homelessbrian والمساهمين (GPL-3.0).</description>
-        <news>2.0.5: الرياضة تعرض كل البطولات في «مباشر الآن» و«اليوم» و«غدًا» و«أمس» وصفحات الرياضات، لا المتابَعة وحدها، مع ١٩ بطولة جديدة منها كأس آسيا وكأس الخليج؛ «رياضتي» للبطولات التي تتابعها؛ عند فشل قناة تُحدَّث قائمتها تلقائيًا ويُجرَّب رابطها الجديد إن وُجد.
+        <news>2.0.6: تصنيف القنوات حسب الدول بالأعلام: زر «حسب الدول» في قائمة المجموعات، والدول العربية أولًا.
+2.0.5: الرياضة تعرض كل البطولات في «مباشر الآن» و«اليوم» و«غدًا» و«أمس» وصفحات الرياضات، لا المتابَعة وحدها، مع ١٩ بطولة جديدة منها كأس آسيا وكأس الخليج؛ «رياضتي» للبطولات التي تتابعها؛ عند فشل قناة تُحدَّث قائمتها تلقائيًا ويُجرَّب رابطها الجديد إن وُجد.
 2.0.4: قائمة iptv-org العالمية (index.m3u) مدمجة إلى جانب القنوات العربية، وتُضاف أيضًا إلى التثبيت الحالي؛ القناة الموجودة في القائمتين تظهر مرة واحدة في «كل القنوات» والبحث؛ لا تأخذ قناة أجنبية دليل قناة عربية تشبهها في الاسم ولا تصير بديلًا لها.
 2.0.3: إصلاح تجمّد التطبيق عند إضافة قسم Arctic Fuse 3 من داخله: تُبنى قوائم الواجهة بعد خروجك منه؛ وإذا أُعيد تحميل الواجهة والتطبيق مفتوح يفتح من جديد دون إيقاف القناة؛ إصلاح تقطّع الصوت في الرياضة وعند الطلب أثناء تشغيل قناة؛ تجاوز خوادم الصور المتوقفة التي كانت تؤخر المشغّل؛ تشغيل قنوات DASH ‏(mpd) عبر InputStream Adaptive.
 2.0.2: قسم «البث المباشر» في Arctic Fuse 3 يفتح التطبيق نفسه بدل الصفوف والاختصارات، بعد ٥ ثوانٍ من الوقوف عليه أو فورًا بزر «موافق»، و«رجوع» يعيدك إلى القسم السابق؛ يتحول القسم الموجود تلقائيًا.
@@ -893,6 +894,21 @@ v6.5.1
         <news>INFO: For latest changes see Changelog within Tools of add-on.</news>
     </extension>
 
+</addon><addon id="plugin.video.introhater" name="IntroHater" version="1.0.0" provider-name="IntroHater">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0" />
+    </requires>
+    <extension point="xbmc.service" library="service.py" />
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Skip intro, recap, credits and preview segments in movies and TV shows using IntroHater</summary>
+        <description lang="en_GB">Looks up segment timings from IntroHater while you watch and shows a skip button (or auto-skips, if enabled) when playback reaches one. Uses the playing item's IMDb id (tt...) with season and episode. No account or API key is needed: IntroHater lookups are keyless.</description>
+        <license>GPL-3.0-or-later</license>
+        <source>https://github.com/introhaterapp/IntroHater</source>
+        <website>https://introhater.com</website>
+        <assets>
+            <icon>resources/icon.png</icon>
+        </assets>
+    </extension>
 </addon><addon id="plugin.video.kisskh" version="1.0.2" name="KissKH" provider-name="BetterPOV">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />

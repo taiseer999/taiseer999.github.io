@@ -846,3 +846,15 @@ msgstr "لم تفتح %s. يجري تحديث قائمتها…"
 msgctxt "#30470"
 msgid "%s was removed from its list: its link no longer works"
 msgstr "أُزيلت %s من قائمتها لأن رابطها لم يعد يعمل"
+
+msgctxt "#30471"
+msgid "By country"
+msgstr "حسب الدول"
+
+msgctxt "#30472"
+msgid "By category"
+msgstr "حسب التصنيف"
+
+msgctxt "#30473"
+msgid "Other channels"
+msgstr "قنوات بلا دولة محددة"

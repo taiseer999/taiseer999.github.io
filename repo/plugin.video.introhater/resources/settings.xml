@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+    <category label="32010">
+        <setting id="introhater_enabled" type="bool" label="32011" default="true"/>
+        <setting id="skip_offset" type="number" label="32012" default="2"/>
+    </category>
+    <category label="32020">
+        <setting id="enable_intro" type="bool" label="32021" default="true"/>
+        <setting id="auto_skip_intro" type="bool" label="32022" default="false"/>
+        <setting id="enable_recap" type="bool" label="32023" default="true"/>
+        <setting id="auto_skip_recap" type="bool" label="32024" default="false"/>
+        <setting id="enable_credits" type="bool" label="32025" default="true"/>
+        <setting id="auto_skip_credits" type="bool" label="32026" default="false"/>
+        <setting id="enable_preview" type="bool" label="32027" default="true"/>
+        <setting id="auto_skip_preview" type="bool" label="32028" default="false"/>
+    </category>
+    <category label="32030">
+        <setting id="debug_logging" type="bool" label="32031" default="false"/>
+    </category>
+</settings>

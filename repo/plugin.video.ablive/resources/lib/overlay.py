@@ -142,9 +142,9 @@ class Overlay(xbmcgui.WindowXMLDialog):
 
     def side(self):
         box = self.getControl(410)
-        self.groups = [g for g in library.groups() if g['n']]
+        self.groups = [g for g in library.groups() if g['n'] or g['id'] == library.SWITCH]
         box.reset()
-        box.addItems([li(g['title'], str(g['n']), g['icon'], star=g.get('star')) for g in self.groups])
+        box.addItems([li(g['title'], str(g['n'] or ''), g['icon'], star=g.get('star'), flag=g.get('flag')) for g in self.groups])
         self.side_gid, self.side_list = self.gid, self.listed
         box.selectItem(next((i for i, g in enumerate(self.groups) if g['id'] == self.gid), 0))
         self.side_channels()
@@ -255,6 +255,14 @@ class Overlay(xbmcgui.WindowXMLDialog):
             self.tune(self.side_list[self.side_from + self.getControl(400).getSelectedPosition()])
         elif cid == 410:
             g = self.groups[self.getControl(410).getSelectedPosition()]
+            if g['id'] == library.SWITCH:
+                data = store.user()
+                data['by'] = '' if data['by'] == 'cc' else 'cc'
+                store.save_user(data)
+                self.gid = self.gid if self.gid in ('favs', 'recent', 'all') else 'all'     # the other kind of group is not listed now
+                self.side()
+                self.getControl(410).selectItem(next((i for i, x in enumerate(self.groups) if x['id'] == library.SWITCH), 0))
+                return self.setFocusId(410)
             self.side_gid, self.side_list = g['id'], library.channels(g['id'])
             self.side_channels()
             if self.side_list:

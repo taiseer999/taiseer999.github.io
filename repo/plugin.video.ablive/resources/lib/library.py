@@ -7,8 +7,11 @@ import threading
 import time
 
 from resources.lib import common as c, store
+from resources.lib.countries import NAMES as COUNTRIES
 from resources.lib.views import ADULT, in_order, visible
 
+FLAG = 'special://home/addons/%s/resources/ui/flags/%%s.png' % c.ID
+SWITCH = '#by'          # the row that turns the list from kinds to countries and back
 ICON = 'special://home/addons/%s/resources/ui/i_%%s.png' % c.ID
 KINDS = (('sports', r'sport|رياض|bein|ssc|football|soccer|كرة|kora|nba|ufc'), ('film', r'movie|film|cinema|أفلام|افلام|سينما|osn'), ('kids', r'kid|child|cartoon|أطفال|اطفال|كرتون'),
          ('news', r'news|أخبار|اخبار|الإخبارية'), ('music', r'music|موسيق|أغاني|اغاني|طرب|radio|راديو|إذاع'), ('mosque', r'islam|quran|relig|إسلام|اسلام|قرآن|قران|ديني'),
@@ -34,6 +37,24 @@ def group_icon(title):
     return ICON % 'channels'
 
 
+def land(ch):
+    cc = c.country(ch['tvg_id'])
+    return cc if cc in COUNTRIES else ''
+
+
+def by_country():
+    """The Arab countries first, the most channels leading, then the others by name."""
+    count = {}
+    for ch in visible():
+        cc = land(ch)
+        count[cc] = count.get(cc, 0) + 1
+    name = lambda cc: COUNTRIES[cc][1 if c.arabic() else 0]
+    found = [cc for cc in count if cc]
+    order = sorted((cc for cc in found if cc in c.ARAB), key=lambda cc: -count[cc]) + sorted((cc for cc in found if cc not in c.ARAB), key=lambda cc: c.norm(name(cc)))
+    out = [{'id': 'cc|' + cc, 'title': name(cc), 'icon': FLAG % cc, 'flag': '1', 'n': count[cc], 'src': ''} for cc in order]
+    return out + ([{'id': 'cc|', 'title': c.T(30473), 'icon': ICON % 'globe', 'n': count[''], 'src': ''}] if out and count.get('') else [])
+
+
 def groups():
     """[{id, title, icon, n}]: favourites, recent, all, then the playlists' own."""
     user = store.user()
@@ -57,6 +78,11 @@ def groups():
     lead = [{'id': 'favs', 'title': c.T(30100), 'icon': ICON % 'star', 'star': '1', 'n': len(user['favs']), 'src': ''},
             {'id': 'recent', 'title': c.T(30102), 'icon': ICON % 'history', 'n': len(user['recent']), 'src': ''},
             {'id': 'all', 'title': c.T(30407), 'icon': ICON % 'grid', 'n': total, 'src': ''}]
+    lands = by_country() if user['by'] == 'cc' else []
+    if lands:
+        return lead + [{'id': SWITCH, 'title': c.T(30472), 'icon': ICON % 'list', 'n': 0, 'src': ''}] + lands
+    if any(c.country(r['tvg_id']) in COUNTRIES for r in store.rows("SELECT DISTINCT tvg_id FROM channels WHERE tvg_id LIKE '%.%'")):
+        lead.append({'id': SWITCH, 'title': c.T(30471), 'icon': ICON % 'globe', 'n': 0, 'src': ''})
     return lead + out
 
 
@@ -78,6 +104,8 @@ def channels(gid, query=''):
     if gid == 'all' or '|' not in gid:
         return guided_first(visible())
     src, grp = gid.split('|', 1)
+    if src == 'cc':
+        return guided_first([ch for ch in visible() if land(ch) == grp])
     return guided_first(visible(src, grp))
 
 

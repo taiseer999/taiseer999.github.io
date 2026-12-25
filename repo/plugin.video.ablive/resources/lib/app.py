@@ -298,7 +298,7 @@ class App(xbmcgui.WindowXML):
 
     def load_groups(self, opening):
         self.groups = library.groups()
-        rows = [li(g['title'], str(g['n']), g['icon'], star=g.get('star')) for g in self.groups]
+        rows = [li(g['title'], str(g['n'] or ''), g['icon'], star=g.get('star'), flag=g.get('flag')) for g in self.groups]
         shape = [(g['id'], g['title'], g['n']) for g in self.groups]
         if shape == self.shape and not opening: # nothing new to list: leave the lists, and the highlight, alone
             return self.pick_group(self.gid, True) if self.last_key[0] else self.load_opening()
@@ -307,7 +307,7 @@ class App(xbmcgui.WindowXML):
         for cid in (600, 700):
             box = self.getControl(cid)
             box.reset()
-            box.addItems(rows if cid == 600 else [li(g['title'], str(g['n']), g['icon'], star=g.get('star')) for g in self.groups])
+            box.addItems(rows if cid == 600 else [li(g['title'], str(g['n'] or ''), g['icon'], star=g.get('star'), flag=g.get('flag')) for g in self.groups])
         if held in (600, 700):
             self.aim(held)
         if opening or not self.last_key[0]:     # also while nobody has touched the remote: the guide just came in
@@ -323,7 +323,7 @@ class App(xbmcgui.WindowXML):
     def best_group(self):
         """Where to open the first time: the group with the most channels that have a guide."""
         have = {'%s|%s' % (r['src'], r['grp']): r['n'] for r in store.rows('SELECT src, grp, COUNT(*) n FROM channels WHERE eid IN (SELECT DISTINCT eid FROM epg) GROUP BY src, grp')}
-        shown = [g for g in self.groups[3:] if g['n']]
+        shown = [g for g in self.groups if '|' in g['id'] and g['n']]
         return max(shown, key=lambda g: (g['id'].startswith('arabic|') and g['id'] in have, have.get(g['id'], 0)))['id'] if shown else 'all'
 
     def pick_group(self, gid, stay=False):
@@ -349,6 +349,20 @@ class App(xbmcgui.WindowXML):
         i = self.getControl(cid).getSelectedPosition()
         if 0 <= i < len(self.groups) and self.groups[i]['id'] != self.gid and self.groups[i]['n']:
             self.pick_group(self.groups[i]['id'])
+
+    def switch_groups(self):
+        """Kinds or countries: the list stays open, with the highlight on the first of the new ones."""
+        data = store.user()
+        data['by'] = '' if data['by'] == 'cc' else 'cc'
+        store.save_user(data)
+        self.groups = library.groups()
+        self.gid = next((g['id'] for g in self.groups if '|' in g['id']), 'all') if data['by'] else self.best_group()
+        self.load_groups(False)
+        store_group(self.gid)
+        at = next((i for i, g in enumerate(self.groups) if g['id'] == self.gid), 0)
+        for cid in (600, 700):
+            self.getControl(cid).selectItem(at)
+        self.refresh_view()
 
     def open_groups(self):
         if not self.getControl(600).size():     # being filled at this moment: stay, the next press finds it
@@ -1041,6 +1055,9 @@ class App(xbmcgui.WindowXML):
         elif cid in (1001, 3001):
             self.ok()
         elif cid in (600, 700):
+            i = self.getControl(cid).getSelectedPosition()
+            if 0 <= i < len(self.groups) and self.groups[i]['id'] == library.SWITCH:
+                return self.slow.ask('groups', self.switch_groups)
             self.passing_group(cid)
             if cid == 600:
                 self.close_groups()

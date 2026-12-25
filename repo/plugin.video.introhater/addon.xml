@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.introhater" name="IntroHater" version="1.0.0" provider-name="IntroHater">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Skip intro, recap, credits and preview segments in movies and TV shows using IntroHater</summary>
+        <description lang="en_GB">Looks up segment timings from IntroHater while you watch and shows a skip button (or auto-skips, if enabled) when playback reaches one. Uses the playing item's IMDb id (tt...) with season and episode. No account or API key is needed: IntroHater lookups are keyless.</description>
+        <license>GPL-3.0-or-later</license>
+        <source>https://github.com/introhaterapp/IntroHater</source>
+        <website>https://introhater.com</website>
+        <assets>
+            <icon>resources/icon.png</icon>
+        </assets>
+    </extension>
+</addon>
