@@ -3,6 +3,7 @@
 """What the add-on keeps: library.db (can always be downloaded again) and user.json (yours)."""
 import contextlib
 import json
+import os
 import sqlite3
 import time
 import uuid
@@ -117,6 +118,46 @@ def watched(key):
     data = user()
     data['recent'] = ([key] + [k for k in data['recent'] if k != key])[:30]
     save_user(data)
+
+
+# ---- which channels work ----------------------------------------------------
+
+OFF_FOR = 12 * 3600                             # public links come back: an old "off" says nothing
+_health = {'at': 0, 'mark': None, 'data': {}}
+
+
+def health():
+    """{channel key: {'ok': when it last played, 'off': when it was last found off, 'h': height of its picture}}"""
+    now = time.time()
+    if now - _health['at'] > 1:
+        try:
+            mark = os.stat(c.profile('health.json')).st_mtime_ns
+        except OSError:
+            mark = 0
+        if mark != _health['mark']:
+            _health.update(mark=mark, data=c.read_json('health.json', {}))
+        _health['at'] = now
+    return _health['data']
+
+
+def off(key):
+    h = health().get(key)
+    return bool(h and h.get('off', 0) > max(h.get('ok', 0), time.time() - OFF_FOR))
+
+
+def seen(key, **what):
+    """Only the service writes this."""
+    data = dict(health())
+    data[key] = dict(data.get(key, {}), **what)
+    if len(data) > 3000:
+        data = dict(sorted(data.items(), key=lambda x: -max(x[1].get('ok', 0), x[1].get('off', 0)))[:2000])
+    c.write_json('health.json', data)
+    _health.update(at=0, mark=None)
+
+
+def forgive(keys):
+    c.write_json('health.json', {k: ({x: y for x, y in v.items() if x != 'off'} if k in keys else v) for k, v in health().items()})
+    _health.update(at=0, mark=None)
 
 
 # ---- the guide --------------------------------------------------------------

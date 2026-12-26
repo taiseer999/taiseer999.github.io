@@ -4,6 +4,7 @@
 
 Keys only change what should be on screen; one thread draws it. However fast the remote repeats, the screen
 goes straight to where the highlight ended up instead of working through every step."""
+import json
 import sys
 import threading
 import time
@@ -162,8 +163,8 @@ class App(xbmcgui.WindowXML):
         self.draw.stop()
         self.slow.stop()
         self.back_work.stop()
-        if self.playing and xbmc.getCondVisibility('Player.HasVideo'):
-            xbmc.Player().stop()
+        if self.playing:
+            play.stop()
         self.close()
 
     def tick(self):
@@ -201,7 +202,12 @@ class App(xbmcgui.WindowXML):
             self.guide.forget()
             self.which = {}
             self.slow.ask('groups', lambda: self.load_groups(False), .5)
-        if playing and not xbmc.getCondVisibility('Player.HasMedia') and now - playing['at'] > 25:
+        told = c.home().getProperty('ABLive.Playing') if playing else ''
+        if told and not xbmc.getCondVisibility('Window.IsActive(ablive-player.xml)'):
+            told = json.loads(told)
+            if told.get('key') != playing['key'] and playing['key'] in told.get('trail', ()):
+                self.moved_on(told['key'])
+        if playing and not told and not xbmc.getCondVisibility('Player.HasMedia') and now - playing['at'] > 25:
             self.playing = None
             self.draw.ask('playing', self.show_playing)
             self.refresh_view()
@@ -209,6 +215,17 @@ class App(xbmcgui.WindowXML):
                 'Player.HasVideo + !Window.IsActive(fullscreenvideo) + !System.HasModalDialog'):
             self.idle_at = now
             self.wake('ABLive.Full')
+
+    def moved_on(self, key):
+        """The channel that was chosen is off and the service went on to this one: the highlight goes along."""
+        ch = store.channel(key)
+        if not ch:
+            return
+        old, self.playing = self.playing['key'], {'key': key, 'ch': ch, 'at': time.time()}
+        if 0 <= self.row < len(self.chans) and self.chans[self.row]['key'] == old:
+            self.row = next((i for i, x in enumerate(self.chans) if x['key'] == key), self.row)
+        self.draw.ask('playing', self.show_playing)
+        self.refresh_view()
 
     def stuck(self, now):
         """Anything that takes longer than it should says in the log where it is, once."""
@@ -440,7 +457,7 @@ class App(xbmcgui.WindowXML):
         user = self.favs()
         here = i == self.row
         self.put(base + 1, 'setVisible', here)
-        self.put(base + 4, 'setLabel', ('[COLOR FFFFFFFF]%s[/COLOR]' if here else '%s') % c.show_name(ch['name']))
+        self.put(base + 4, 'setLabel', ('[COLOR FF77777C]%s[/COLOR]' if store.off(ch['key']) else '[COLOR FFFFFFFF]%s[/COLOR]' if here else '%s') % c.show_name(ch['name']))
         self.put(base + 5, 'setLabel', str(library.number(ch)))
         self.put(base + 3, 'setImage', ch['logo'] or overlay.ICON_TV, True)
         self.put(base + 6, 'setVisible', ch['key'] in user)
@@ -518,7 +535,7 @@ class App(xbmcgui.WindowXML):
         now = time.time()
         ch, b = self.chans[self.row], self.block()
         live, gap = b['start'] <= now < b['stop'], b.get('gap')
-        quality = {4: '4K', 3: 'FHD', 2: 'HD', 0: 'SD'}.get(c.quality(ch['name']), '')
+        quality = library.quality(ch)
         when = '' if gap else c.T(30105) if live else c.day(b['start'])
         put('i_channel', '  •  '.join(x for x in (str(library.number(ch)), c.show_name(ch['name']), when) if x))
         put('i_logo', ch['logo'] or overlay.ICON_TV)
@@ -599,7 +616,9 @@ class App(xbmcgui.WindowXML):
             on = self.guide.at(ch, now)[0]
             plays = bool(self.playing and self.playing['key'] == ch['key'])
             name = c.show_name(ch['name'])
-            quality = {4: '4K', 3: 'FHD', 2: 'HD', 0: 'SD'}.get(c.quality(ch['name']), '')
+            quality = library.quality(ch)
+            if store.off(ch['key']):
+                name, quality = '[COLOR FF77777C]%s[/COLOR]' % name, c.T(30479)
             self.put(b + 1, 'setVisible', plays)
             self.put(b + 2, 'setLabel', str(library.number(ch)))
             self.put(b + 4, 'setImage', ch['logo'] or overlay.ICON_TV, True)
@@ -653,7 +672,7 @@ class App(xbmcgui.WindowXML):
                 return self.channel_menu(ch, b)
         self.watch(ch)
 
-    def watch(self, ch, full=None):
+    def watch(self, ch, full=None, after=None):
         """The first OK plays it in the small picture, the second one opens it."""
         same = self.playing and self.playing['key'] == ch['key'] and xbmc.getCondVisibility('Player.HasMedia')
         if full is None:
@@ -662,7 +681,7 @@ class App(xbmcgui.WindowXML):
         if same and full:
             return self.full()
         self.playing = {'key': ch['key'], 'ch': ch, 'at': time.time()}
-        if not play.live(-1, ch['key'], windowed=not full):
+        if not play.live(-1, ch['key'], windowed=not full, after=after if after is not None else play.following(self.chans, ch['key']) or None):
             self.playing = None
             return
         self.draw.ask('playing', self.show_playing)
@@ -706,6 +725,17 @@ class App(xbmcgui.WindowXML):
         self.playing = None
         play.past(-1, ch['key'], b['start'], b['stop'])
 
+    def before(self, ch):
+        """Everything that can still be watched from this channel, the latest first."""
+        now = int(time.time())
+        found = [p for p in store.schedule(ch, now - max(1, ch['cu_days'] or 1) * 86400, now) if p['stop'] <= now and library.catchup(ch, p['start'])]
+        p = pick(c.show_name(ch['name']), [(library.tidy(p['title'])[0], p, 'replay', '%s   %s – %s' % (c.day(p['start']), c.clock(p['start']), c.clock(p['stop'])))
+                                           for p in reversed(found[-300:])], c.T(30478))
+        if p:
+            self.past(ch, p)
+        elif not found:
+            c.notify(c.T(30462))
+
     def channel_menu(self, ch, b):
         now = time.time()
         fav = ch['key'] in store.user()['favs']
@@ -720,11 +750,15 @@ class App(xbmcgui.WindowXML):
                 rows.append((c.T(30139), 'remind', 'bell'))
         rows += [(c.T(30131 if fav else 30130), 'fav', 'star' if fav else 'star_o'), (c.T(30421), 'copies', 'copies'), (c.T(30135), 'assign', 'guide'),
                  (c.T(30136), 'hide', 'hide')]
+        if ch['cu_type'] and ch['eid']:
+            rows.insert(-4, (c.T(30478), 'before', 'history'))
         got = pick(library.tidy(b['title'])[0] if b and not b.get('gap') else c.show_name(ch['name']), rows, title or c.show_name(ch['name']), plot)
         if got == 'watch':
             self.watch(ch, True)
         elif got == 'start':
             self.past(ch, b)
+        elif got == 'before':
+            self.before(ch)
         elif got == 'remind':
             actions.remind(b['start'], '%s • %s' % (b['title'], c.show_name(ch['name'])), ch['key'])
         elif got == 'fav':
@@ -892,8 +926,8 @@ class App(xbmcgui.WindowXML):
     def open_game(self, g):
         self.here = screens.focused(self)
         key = screens.game(g)
-        if key:
-            self.watch(store.channel(key), True)
+        if key:                                 # off: the other channels that show this game come next
+            self.watch(store.channel(key), True, [x[1]['key'] for x in sports.channels(g) if x[1]['key'] != key])
 
     # ---- on demand
 
@@ -1128,6 +1162,7 @@ class App(xbmcgui.WindowXML):
             self.digits_at = now
             return self.setProperty('number', self.digits)
         if a == STOP:
+            play.stop()
             self.playing = None
             self.draw.ask('playing', self.show_playing)
             return self.refresh_view()

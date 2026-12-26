@@ -858,3 +858,27 @@ msgstr ""
 msgctxt "#30473"
 msgid "Other channels"
 msgstr ""
+
+msgctxt "#30474"
+msgid "Go on to the next channel when one is off"
+msgstr ""
+
+msgctxt "#30475"
+msgid "Seconds to wait for a channel"
+msgstr ""
+
+msgctxt "#30476"
+msgid "No internet connection"
+msgstr ""
+
+msgctxt "#30477"
+msgid "The channels after it are off too"
+msgstr ""
+
+msgctxt "#30478"
+msgid "Past shows"
+msgstr ""
+
+msgctxt "#30479"
+msgid "Off"
+msgstr ""

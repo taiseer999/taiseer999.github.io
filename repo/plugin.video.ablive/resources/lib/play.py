@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Turning a channel, a past show or a title into something Kodi can play."""
+import http.client
 import json
 import re
+import ssl
 import time
+import urllib.error
 import urllib.parse
+import urllib.request
 
 import xbmc
 import xbmcgui
@@ -58,6 +62,13 @@ def item(link, name, art='', headers=None, props=None, live=False):
     return li
 
 
+def unnamed(ch):
+    """A link that does not say what it is. HLS among these plays only when Kodi is told. Xtream links are left alone:
+    they are plain streams, often one connection each."""
+    path = ch['url'].split('|')[0].split('?')[0]
+    return bool(re.match('https?://', path, re.I)) and not re.search(r'\.\w{2,4}$|/hls|/udp/|/rtp/|/[^/]+/[^/]+/\d+$', path, re.I) and web_page_free(path)
+
+
 _YT_ID = re.compile(r'(?:[?&]v=|youtu\.be/|/embed/|/live/|/shorts/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])')
 _DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 
@@ -101,7 +112,7 @@ def alternates(ch):
     if not ch['base']:
         return []
     found = store.rows('SELECT * FROM channels WHERE base=? AND key<>?', (ch['base'], ch['key']))
-    found.sort(key=lambda x: (-c.quality(x['name']), x['src'] != ch['src'], x['idx']))
+    found.sort(key=lambda x: (store.off(x['key']), -c.quality(x['name']), x['src'] != ch['src'], x['idx']))
     out, seen, land = [], {ch['url']}, c.country(ch['tvg_id'])
     for x in found:                             # the same link in two playlists is no second chance
         if x['url'] not in seen and c.same_land(land, c.country(x['tvg_id'])):
@@ -110,37 +121,126 @@ def alternates(ch):
     return out
 
 
-def _hand_over(links, name, art, windowed=False, key=''):
-    """What the service tries next, in order, when the link that starts now does not play."""
-    c.home().setProperty('ABLive.Playing', json.dumps({'at': time.time(), 'name': name, 'art': art, 'next': links, 'windowed': windowed, 'key': key}))
+def _hand_over(links, name, art, windowed=False, key='', **more):
+    """What the service tries next, in order, when the link that starts now does not play: other links of the
+    channel, then the channels after it in the list it was chosen from."""
+    now = time.time()
+    c.home().setProperty('ABLive.Playing', json.dumps(dict({'at': now, 'first': now, 'name': name, 'art': art, 'next': links, 'windowed': windowed, 'key': key}, **more)))
 
 
-def live(handle, key, windowed=False):
+def stop():
+    """Somebody wants it off: nothing is tried after this."""
+    c.home().clearProperty('ABLive.Playing')
+    if xbmc.getCondVisibility('Player.HasMedia'):
+        xbmc.Player().stop()
+
+
+def following(listed, key, by=1, most=40):
+    """The channels after this one in a list, in the direction somebody goes through it."""
+    at = next((i for i, x in enumerate(listed) if x['key'] == key), None)
+    if at is None:
+        return []
+    return [listed[(at + by * n) % len(listed)]['key'] for n in range(1, min(most, len(listed) - 1) + 1)]
+
+
+def _ask(link, headers, timeout, most):
+    """(address it ended at, first bytes). Certificates are not checked, as Kodi's own player does not either."""
+    ctx = ssl.create_default_context()
+    ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
+    ask = urllib.request.Request(link, headers=dict({'User-Agent': 'Lavf/61.7.100', 'Accept': '*/*'}, **headers))
+    with urllib.request.urlopen(ask, timeout=timeout, context=ctx) as r:
+        return r.geturl(), r.read(most)
+
+
+def alive(ch, timeout=5, deep=False):
+    """A look at a channel's playlist before Kodi gets it: Kodi would show a wheel, then a box. False only when it
+    is sure (no server, no answer, not there); anything else is left to the player. Plain streams are not asked:
+    many providers allow one connection. deep: down to the first piece of the picture."""
+    link = ch['url']
+    if not re.match('https?://', link, re.I) or not web_page_free(link) or not (link.split('?')[0].lower().endswith('.m3u8') or unnamed(ch)):
+        return True
+    plain = not link.split('?')[0].lower().endswith('.m3u8')
+    headers = {k: v for k, v in json.loads(ch['headers']).items()}
+    until = time.time() + timeout * 1.5
+    try:
+        for step in range(3 if deep else 1):
+            link, body = _ask(link, headers, max(1, min(timeout, until - time.time())), 188 if plain and not step or '.m3u8' not in link and step else 262144)
+            if step and not body:
+                return False
+            text = body.decode('utf-8', 'replace').lstrip('\ufeff \r\n')
+            if plain and not step:
+                return 'hls' if text.startswith('#EXTM3U') else True
+            if not text.startswith('#EXTM3U'):
+                return bool(text) and not text.startswith('<')
+            inner = [x.strip() for x in text.splitlines() if x.strip() and not x.startswith('#')]
+            if not inner:
+                return False
+            link = urllib.parse.urljoin(link, inner[0])
+        return True
+    except urllib.error.HTTPError as e:
+        return e.code not in (400, 404, 410, 451) and e.code < 500
+    except (OSError, ValueError, http.client.HTTPException) as e:
+        c.log('%s: %r' % (ch['name'], e))
+        return False
+
+
+def _neighbours(ch):
+    """Started from a row or a reminder: its favourites or its group."""
+    from resources.lib import library
+    gid = 'favs' if ch['key'] in store.user()['favs'] else '%s|%s' % (ch['src'], ch['grp'])
+    return following(library.channels(gid), ch['key'])
+
+
+def live(handle, key, windowed=False, after=None, trail=(), again=False, checked=False, hls=False):
+    """after: the channels to go on to when this one is off. trail: the ones that were off on the way here.
+    again: a second try at a channel that was playing. checked: the service has looked at its link."""
     ch = store.channel(key)
     if not ch:
         c.notify(c.T(30150), xbmcgui.NOTIFICATION_WARNING)
         return cancel(handle)
+    skip = c.flag('skip_dead', True)
+    if after is None:
+        after = _neighbours(ch) if skip else []
+    more = {'after': after if skip else [], 'trail': list(trail) + [key], 'again': again}
+    if skip and handle < 0 and not checked:     # the service looks at the link, and starts it or the next one
+        _hand_over([], c.show_name(ch['name']), ch['logo'], windowed, key, check=True, **more)
+        if not trail:
+            store.watched(key)
+        return True
+    if skip and handle >= 0 and not checked:                    # Kodi waits for one address: the first channel that answers
+        for n, k in enumerate([key] + after[:5]):
+            x = store.channel(k)
+            said = x and alive(x, 4, n > 0)
+            hls = said == 'hls'
+            if said:
+                if n:
+                    return live(handle, k, windowed, after[n:], list(trail) + [key] + after[:n - 1], checked=True, hls=hls)
+                break
     page = web_page(ch['url'])
     if page == '':
         c.notify(c.T(30157), xbmcgui.NOTIFICATION_WARNING)
         return cancel(handle)
-    store.watched(key)
+    if not trail and not checked:
+        store.watched(key)
     spare = [x for x in alternates(ch) if web_page_free(x['url'])][:4] if c.flag('failover', True) else []
     _hand_over([{'url': x['url'], 'headers': json.loads(x['headers']), 'props': json.loads(x['props']), 'name': c.show_name(x['name']),
-                 'live': True} for x in spare], c.show_name(ch['name']), ch['logo'], windowed, key)
+                 'live': True} for x in spare], c.show_name(ch['name']), ch['logo'], windowed, key, **more)
     on = store.now_next([ch]).get(key, [None])[0]
     if page:
-        c.home().clearProperty('ABLive.Playing')
+        _hand_over([], c.show_name(ch['name']), ch['logo'], windowed, key, slow=True, **more)
         resolve(handle, xbmcgui.ListItem(ch['name'], path=page), windowed)
         c.touch('Live')
         return True
     li = item(ch['url'], ch['name'], ch['logo'], json.loads(ch['headers']), json.loads(ch['props']), live=True)
+    if hls:
+        li.setMimeType('application/vnd.apple.mpegurl')
     tag = li.getVideoInfoTag()
     tag.setTitle('%s • %s' % (c.show_name(ch['name']), on['title']) if on else c.show_name(ch['name']))
     if on:
         tag.setPlot(on['descr'] or on['sub'])
     resolve(handle, li, windowed)
-    c.touch('Live')
+    if not trail:
+        c.touch('Live')
     if handle >= 0 and c.flag('overlay', True) and not c.home().getProperty('ABLive.App'):
         xbmc.executebuiltin('RunScript(%s,player=%s)' % (c.ID, key))        # the play bar and quick channels, from any widget
     return True

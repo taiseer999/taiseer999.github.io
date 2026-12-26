@@ -121,6 +121,14 @@ def number(ch):
     return ch['chno'] or ch['idx'] + 1
 
 
+def quality(ch):
+    """From the picture itself once it has played, else from the name."""
+    h = store.health().get(ch['key'], {}).get('h', 0)
+    if h:
+        return '4K' if h > 1440 else 'FHD' if h > 800 else 'HD' if h > 650 else 'SD'
+    return {4: '4K', 3: 'FHD', 2: 'HD', 0: 'SD'}.get(c.quality(ch['name']), '')
+
+
 def catchup(ch, start):
     from resources.lib import catchup as cu
     return cu.available(ch['cu_type'], ch['cu_days'], start)

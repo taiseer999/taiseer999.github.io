@@ -275,7 +275,7 @@ def game(handle, gid):
         return play.cancel(handle)
     found = sports.channels(g)
     if found and found[0][0] >= 200 and c.flag('autoplay_game'):
-        return play.live(handle, found[0][1]['key'])
+        return play.live(handle, found[0][1]['key'], after=[x[1]['key'] for x in found[1:]])
     names = {s['id']: s['name'] for s in store.sources()}
     rows = []
     for score, ch, why in found:
@@ -287,7 +287,7 @@ def game(handle, gid):
     if pick < 0:
         return play.cancel(handle)
     if pick < len(found):
-        return play.live(handle, found[pick][1]['key'])
+        return play.live(handle, found[pick][1]['key'], after=[x[1]['key'] for x in found[pick + 1:] + found[:pick]])       # the same game elsewhere
     # not listed, or the wrong ones: choose it by hand and keep it for this game
     q = D().input(c.T(30104))
     from resources.lib import views
@@ -301,7 +301,7 @@ def game(handle, gid):
     if D().yesno('AB Live', c.T(30202) % sports.league_name(g['league'])):
         data['picks'][g['league']] = some[i]['key']
     store.save_user(data)
-    play.live(handle, some[i]['key'])
+    play.live(handle, some[i]['key'], after=[])
 
 
 def remind(start, title, key='', gid=''):

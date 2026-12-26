@@ -858,3 +858,27 @@ msgstr "حسب التصنيف"
 msgctxt "#30473"
 msgid "Other channels"
 msgstr "قنوات بلا دولة محددة"
+
+msgctxt "#30474"
+msgid "Go on to the next channel when one is off"
+msgstr "الانتقال إلى القناة التالية عند تعطّل القناة"
+
+msgctxt "#30475"
+msgid "Seconds to wait for a channel"
+msgstr "ثواني انتظار القناة"
+
+msgctxt "#30476"
+msgid "No internet connection"
+msgstr "لا يوجد اتصال بالإنترنت"
+
+msgctxt "#30477"
+msgid "The channels after it are off too"
+msgstr "القنوات التالية متوقفة أيضًا"
+
+msgctxt "#30478"
+msgid "Past shows"
+msgstr "البرامج السابقة"
+
+msgctxt "#30479"
+msgid "Off"
+msgstr "متوقفة"

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Over the full-screen picture: the play bar, Quick Channels, and the channel list with its groups.
 It is an invisible dialog until it is needed, so every key reaches it first."""
+import json
 import threading
 import time
 
@@ -51,18 +52,22 @@ class Overlay(xbmcgui.WindowXMLDialog):
         while not self.ended and not monitor.waitForAbort(.2):
             now = time.time()
             playing = xbmc.getCondVisibility('Player.HasVideo')
-            if playing and self.opened and xbmc.getCondVisibility('!Player.Caching'):
+            state = c.home().getProperty('ABLive.Playing')
+            told = json.loads(state) if state else {}
+            waits = bool(told) and c.home().getProperty('ABLive.On') != str(told['at'])     # the service is still at it
+            if told.get('key') != self.ch['key'] and self.ch['key'] in told.get('trail', ()):
+                self.moved_on(told['key'])
+            if playing and self.opened and not waits and xbmc.getCondVisibility('!Player.Caching'):
                 self.opened = 0
                 self.clearProperty('wait')
             if not self.opened:                 # stopped, or somebody left full screen another way
                 full = xbmc.getCondVisibility('Window.IsActive(fullscreenvideo) | Window.IsActive(12901)')
-                lost = 0 if playing and full else lost + 1
+                lost = 0 if playing and full or waits else lost + 1
                 if lost > 12:
                     return self.finish('stop' if not playing else 'back')
             else:                               # the service clears this when nothing is left to try
-                state = c.home().getProperty('ABLive.Playing')
                 armed = armed or bool(state)
-                if now - self.opened > 40 or (armed and not state and not xbmc.getCondVisibility('Player.HasMedia')):
+                if now - self.opened > (90 if state else 40) or (armed and not state and not xbmc.getCondVisibility('Player.HasMedia')):
                     return self.finish('stop')
             # a skin that is loaded anew takes this dialog off the screen without telling it
             gone = 0 if xbmc.getCondVisibility('Window.IsActive(ablive-player.xml)') else gone + 1
@@ -73,11 +78,24 @@ class Overlay(xbmcgui.WindowXMLDialog):
             if self.digits and now - self.digits_at > 1.6:
                 self.jump()
             if self.sleep_at and now > self.sleep_at:
-                xbmc.Player().stop()
+                play.stop()
                 return self.finish('stop')
             if self.mode and now - drawn > 20:
                 drawn = now
                 self.header()
+
+    def moved_on(self, key):
+        """That channel is off: the service went on to this one."""
+        ch = next((x for x in self.listed if x['key'] == key), None) or store.channel(key)
+        if not ch:
+            return
+        self.ch, self.quick_for = ch, None
+        self.opened = time.time()
+        self.setProperty('wait', '1')
+        if self.mode in ('', 'toast'):
+            self.set_mode('toast', 6)
+        else:
+            self.header()
 
     def finish(self, how):
         if not self.ended:
@@ -160,21 +178,21 @@ class Overlay(xbmcgui.WindowXMLDialog):
 
     # ---- what it does
 
-    def tune(self, ch):
+    def tune(self, ch, by=1):
         if not ch or ch['key'] == self.ch['key']:
             return self.set_mode('toast', 4)
         self.ch = ch
         self.setProperty('wait', '1')
         self.set_mode('toast', 6)
         self.setFocusId(200)
-        ok = play.live(-1, ch['key'])
+        ok = play.live(-1, ch['key'], after=play.following(self.listed, ch['key'], by) or None)
         self.opened = time.time() if ok else 0
         if not ok:
             self.clearProperty('wait')
 
     def step(self, by):
         at = next((i for i, x in enumerate(self.listed) if x['key'] == self.ch['key']), -1)
-        self.tune(self.listed[(at + by) % len(self.listed)])
+        self.tune(self.listed[(at + by) % len(self.listed)], by)
 
     def jump(self):
         n, self.digits = int(self.digits), ''
@@ -225,7 +243,7 @@ class Overlay(xbmcgui.WindowXMLDialog):
         elif what == 'osd':
             self.finish('osd')
         elif what == 'stop':
-            xbmc.Player().stop()
+            play.stop()
             self.finish('stop')
 
     # ---- keys
@@ -278,7 +296,7 @@ class Overlay(xbmcgui.WindowXMLDialog):
             self.setProperty('number', self.digits)
             return
         if a == STOP:
-            xbmc.Player().stop()
+            play.stop()
             return self.finish('stop')
         if a in (PAGE_UP, CH_UP, NEXT):
             return self.step(1 if a != PAGE_DOWN else -1) if self.mode != 'side' else None
@@ -341,10 +359,13 @@ def watch(ch, listed=None, gid='all', guide=None, fresh=False):
 
 def over_widget(key):
     """A channel was started from one of the skin's rows: give it the same play bar."""
-    monitor, end = xbmc.Monitor(), time.time() + 25
+    monitor, end = xbmc.Monitor(), time.time() + 60
     while not xbmc.getCondVisibility('Player.HasVideo + Window.IsActive(fullscreenvideo)'):
-        if time.time() > end or monitor.waitForAbort(.2):
+        if time.time() > end or monitor.waitForAbort(.2) or (time.time() > end - 35 and not c.home().getProperty('ABLive.Playing')):
             return
+    told = json.loads(c.home().getProperty('ABLive.Playing') or '{}')
+    if key in told.get('trail', ()):            # it was off, and the service went on
+        key = told['key']
     ch = store.channel(key)
     if not ch or c.home().getProperty('ABLive.App'):
         return
@@ -364,7 +385,7 @@ def after(how, app):
         xbmc.executebuiltin('ActivateWindow(videoosd)')
     elif how in ('back', 'guide') and xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
         if app is None and how == 'back':       # opened from a row: Back means stop watching
-            xbmc.Player().stop()
+            play.stop()
         elif app is None:
             xbmc.executebuiltin('RunScript(%s,tab=guide)' % c.ID)
         else:

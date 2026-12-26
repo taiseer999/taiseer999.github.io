@@ -42,9 +42,13 @@ class Menu(xbmcgui.WindowXMLDialog):
         self.at = 51 if self.plot else 50
         box = self.getControl(self.at)
         box.addItems([li(label, sub, icon if not pic else '', logo=pic) for label, sub, icon, pic, _v in self.rows])
-        self.setFocusId(self.at)
         if self.start:
             box.selectItem(self.start)
+        for _ in range(20):                     # the list shows a frame after its text is set, and takes no highlight before
+            xbmc.sleep(40)
+            self.setFocusId(self.at)
+            if focused(self) == self.at:
+                break
 
     def onClick(self, cid):
         if cid == self.at:
@@ -54,6 +58,8 @@ class Menu(xbmcgui.WindowXMLDialog):
     def onAction(self, action):
         if action.getId() in BACK + (MENU, LEFT):
             self.close()
+        elif focused(self) != self.at:
+            self.setFocusId(self.at)
 
 
 def pick(title, rows, sub='', plot='', start=0):

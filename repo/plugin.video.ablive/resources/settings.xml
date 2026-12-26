@@ -10,6 +10,8 @@
 <category id="c1" label="30300" help=""><group id="1">
 <setting id="live_format" type="string" label="30301" help=""><level>0</level><default>auto</default><constraints><options><option label="30302">auto</option><option label="30303">ts</option><option label="30304">hls</option></options></constraints><control type="list" format="string"><heading>30301</heading></control></setting>
 <setting id="failover" type="boolean" label="30306" help=""><level>0</level><default>true</default><control type="toggle"/></setting>
+<setting id="skip_dead" type="boolean" label="30474" help=""><level>0</level><default>true</default><control type="toggle"/></setting>
+<setting id="skip_after" type="integer" label="30475" help=""><level>0</level><default>10</default><constraints><minimum>5</minimum><step>1</step><maximum>30</maximum></constraints><control type="slider" format="integer"><popup>false</popup></control></setting>
 <setting id="timeshift" type="boolean" label="30305" help=""><level>0</level><default>false</default><control type="toggle"/></setting>
 <setting id="catchup_format" type="string" label="30307" help=""><level>0</level><default>auto</default><constraints><options><option label="30302">auto</option><option label="30304">hls</option></options></constraints><control type="list" format="string"><heading>30307</heading></control></setting>
 <setting id="catchup_pad" type="integer" label="30308" help=""><level>0</level><default>5</default><constraints><minimum>0</minimum><step>5</step><maximum>60</maximum></constraints><control type="slider" format="integer"><popup>false</popup></control></setting>

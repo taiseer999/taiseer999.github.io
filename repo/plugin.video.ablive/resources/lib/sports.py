@@ -322,7 +322,7 @@ class Matcher:
             ch = next((x for x in self.shown if x['key'] == key), None) if key else None
             if ch:
                 add(ch, 200, ch['name'])
-        return sorted(found.values(), key=lambda x: (-x[0], -c.quality(x[1]['name']), x[1]['idx']))[:limit]
+        return sorted(found.values(), key=lambda x: (45 * store.off(x[1]['key']) - x[0], -c.quality(x[1]['name']), x[1]['idx']))[:limit]
 
 
 def channels(g, limit=40):
