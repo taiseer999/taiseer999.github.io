@@ -89,7 +89,8 @@ GROUPS = {
                                    ('xray_setup', 32674)]),                      # 5.1.2: Kodi X-Ray
     # 4.12.113: the home-screen setups (widgets layout, my lists, streaming
     # services) moved here from Setup & Install, beside the tabs
-    'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('af3_hubside', 32621),   # 4.12.168
+    'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('af3_hubside', 32621),
+                                   ('af3_mwhubs', 32873),                        # 5.2.81   # 4.12.168
                                    ('trakt_hubs', 30660),
                                    ('streaming_rows', 32488), ('korean_toggle', 32487), ('arabic_hub', 32539),
                                    ('youtube_tab', 32475),
@@ -188,6 +189,7 @@ ICON_FILES = {
     'yt_look':        'resources/icons/yt_look.png',          # 5.2.4
     'af3_plotsize':   'resources/icons/af3_plotsize.png',
     'af3_hubside':    'resources/icons/af3_hubside.png',      # 4.12.168
+    'af3_mwhubs':     'resources/icons/af3_hubside.png',      # 5.2.81
     'af3_discmenu':   'resources/icons/af3_discmenu.png',
     'af3_defaultosd': 'resources/icons/af3_defaultosd.png',
     'mr_colours':     'resources/icons/mr_colours.png',
@@ -272,6 +274,7 @@ DESC = {
     'mr_colours': 32644, 'mr_ratings': 32645, 'mr_logo': 32646,
     'af3_hubcodecs': 32655,
     'af3_hubside': 32620,
+    'af3_mwhubs': 32874,                    # 5.2.81
     'af3_lookkeep': 32665,                  # 5.0.5
     'af3_stats': 32869,                     # 5.2.75
     'xray_setup': 32675,                    # 5.1.2
@@ -361,6 +364,9 @@ def switch_state(mode):
                     and not xbmc.getCondVisibility('System.Platform.Android'))
         if mode == 'af3_lucentplayer':              # 4.12.136: Player Style - a value, not a switch
             return None
+        if mode == 'af3_mwhubs':                    # 5.2.81
+            from resources.lib import af3_mwhubs
+            return af3_mwhubs.is_on()
         if mode == 'af3_hubcodecs':                 # 4.12.166
             return bool(xbmc.getCondVisibility('Skin.HasSetting(abk.hubcodecs)'))
         if mode in ('mr_ratings', 'mr_logo'):       # 4.12.165

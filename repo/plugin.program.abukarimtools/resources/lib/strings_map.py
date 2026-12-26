@@ -1672,4 +1672,10 @@ STRINGS = {
     32871: ('TinyPPI, or the statistics card of the Glass Player', 'TinyPPI، أو بطاقة الإحصاءات في المشغّل الزجاجي'),
     32872: ('Full-screen panel with the speaker room, from the skin by MarcosQui', 'لوحة بملء الشاشة مع غرفة السماعات، من واجهة MarcosQui'),
     32859: ('Custom layout (menus, search, channel page)', 'التخطيط الخاص (القوائم والبحث وصفحة القناة)'),
+    32873: ('Hub icons from MasterWork', 'أيقونات الأقسام من MasterWork'),
+    32874: ("The Arctic Fuse 3 top menu takes each hub's icon and name from the same tab of the MasterWork skin, and shows like MasterWork's: icons only, the open hub as a pill with its icon and name. Off: the hubs get their own icons and names back.", 'تأخذ القائمة العلوية في Arctic Fuse 3 أيقونة كل قسم واسمه من القسم نفسه في واجهة MasterWork، وتظهر مثلها: أيقونات فقط، والقسم المفتوح كبسولةً فيها أيقونته واسمه. عند الإيقاف تعود للأقسام أيقوناتها وأسماؤها.'),
+    32875: ('MasterWork (skin.master.work) is not installed. Install it from Skins first.', 'واجهة MasterWork \u200f(skin.master.work) غير مثبّتة. ثبّتها أولًا من قسم الواجهات.'),
+    32876: ('Hub icons from MasterWork: on', 'أيقونات الأقسام من MasterWork: مفعّلة'),
+    32877: ('Hub icons from MasterWork: off - the hubs have their own icons again', 'أيقونات الأقسام من MasterWork: متوقفة - عادت للأقسام أيقوناتها'),
+    32878: ('No Arctic Fuse 3 hub matches a MasterWork tab.', 'لا يطابق أيُّ قسم في Arctic Fuse 3 قسمًا في MasterWork.'),
 }

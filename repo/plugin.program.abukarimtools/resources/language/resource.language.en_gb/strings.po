@@ -5368,3 +5368,27 @@ msgctxt "#32872"
 msgid "Full-screen panel with the speaker room, from the skin by MarcosQui"
 msgstr ""
 
+
+msgctxt "#32873"
+msgid "Hub icons from MasterWork"
+msgstr ""
+
+msgctxt "#32874"
+msgid "The Arctic Fuse 3 top menu takes each hub's icon and name from the same tab of the MasterWork skin, and shows like MasterWork's: icons only, the open hub as a pill with its icon and name. Off: the hubs get their own icons and names back."
+msgstr ""
+
+msgctxt "#32875"
+msgid "MasterWork (skin.master.work) is not installed. Install it from Skins first."
+msgstr ""
+
+msgctxt "#32876"
+msgid "Hub icons from MasterWork: on"
+msgstr ""
+
+msgctxt "#32877"
+msgid "Hub icons from MasterWork: off - the hubs have their own icons again"
+msgstr ""
+
+msgctxt "#32878"
+msgid "No Arctic Fuse 3 hub matches a MasterWork tab."
+msgstr ""

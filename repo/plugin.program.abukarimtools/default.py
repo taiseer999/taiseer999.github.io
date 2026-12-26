@@ -46,6 +46,7 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'af3_plotsize',
                 # 4.12.168: AF3 Hub Positions (picker)
                 'af3_hubside',
+                'af3_mwhubs',                      # 5.2.81: hub icons from MasterWork (switch)
                 # 5.0.5: Look - after an Arctic Fuse 3 update (picker)
                 'af3_lookkeep',
                 # 5.1.2: Player - Kodi X-Ray set-up (dialogs only)
@@ -707,6 +708,10 @@ def router():
     elif mode == 'af3_lucentplayer':
         from resources.lib import af3_lucentplayer_toggle
         af3_lucentplayer_toggle.run()
+    elif mode == 'af3_mwhubs':                             # 5.2.81
+        _end_directory()
+        from resources.lib import af3_mwhubs
+        af3_mwhubs.run()
     elif mode == 'af3_hubcodecs':                          # 4.12.166
         from resources.lib import af3_flagstyle
         af3_flagstyle.toggle_hub_codecs()

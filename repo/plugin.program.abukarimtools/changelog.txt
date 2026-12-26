@@ -1,3 +1,12 @@
+v5.2.81  (2026-12-26)
+- Home screen: "Hub icons from MasterWork". The Arctic Fuse 3 top menu takes
+  each hub's icon and name from the MasterWork tab of the same name (also
+  Home and Power), and shows like MasterWork's: icons only, the open hub as
+  a pill with its icon and name. The icons are copied out of the installed
+  MasterWork into AB Tools' data folder, so skin updates keep them; nothing
+  of MasterWork ships with AB Tools. Off puts back the hubs' own icons and
+  names and the two menu settings; the order of the hubs is never touched.
+
 v5.2.80  (2026-12-25)
 - AB Wizard 4.5.0 brings AB Tools up to date at every start. The service and
   the Installation Wizard wait for that check (15 s at most without an answer,
