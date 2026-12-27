@@ -620,6 +620,19 @@ def menu_window(p):
     return p.window(0)
 
 
+def phone_window(p):
+    p.img(0, 0, 1920, 1080, 'white', 'B3000000', extra='<animation effect="fade" time="150">WindowOpen</animation>')
+    p.open(460, 140, 1000, 800)
+    p.img(0, 0, 1000, 800, 'r22', 'card', border='22')
+    p.lab(50, 36, 900, 56, c.T(30488), 'xl', 'text', align='center')
+    p.lab(50, 100, 900, 40, c.T(30489), 'm', 'soft', align='center')
+    p.img(260, 166, 480, 480, prop('qr'), aspect='keep')
+    p.lab(50, 664, 900, 40, prop('link'), 'mb', 'text', align='center')
+    p.lab(50, 716, 900, 40, c.T(30490), 's', 'dim', align='center')
+    p.close()
+    return p.window(0)
+
+
 def game_window(p):
     p.background()
     two = '!String.IsEmpty(Window.Property(home))'
@@ -743,7 +756,7 @@ def title_window(p):
     return p.window(81)
 
 
-SCREENS = {'main': main_window, 'player': player_window, 'menu': menu_window, 'game': game_window, 'title': title_window}
+SCREENS = {'main': main_window, 'player': player_window, 'menu': menu_window, 'phone': phone_window, 'game': game_window, 'title': title_window}
 
 
 def ready():

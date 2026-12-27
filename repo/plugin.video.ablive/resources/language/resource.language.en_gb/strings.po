@@ -882,3 +882,75 @@ msgstr ""
 msgctxt "#30479"
 msgid "Off"
 msgstr ""
+
+msgctxt "#30480"
+msgid "Move this channel"
+msgstr ""
+
+msgctxt "#30481"
+msgid "Test this group's channels"
+msgstr ""
+
+msgctxt "#30482"
+msgid "Up and down to move, OK to drop"
+msgstr ""
+
+msgctxt "#30483"
+msgid "Stop the test"
+msgstr ""
+
+msgctxt "#30484"
+msgid "Testing channels: %d of %d"
+msgstr ""
+
+msgctxt "#30485"
+msgid "%d channels work, %d are off"
+msgstr ""
+
+msgctxt "#30486"
+msgid "From your phone (QR code)"
+msgstr ""
+
+msgctxt "#30487"
+msgid "These channels cannot be tested ahead of time"
+msgstr ""
+
+msgctxt "#30488"
+msgid "Add from your phone"
+msgstr ""
+
+msgctxt "#30489"
+msgid "Scan the code with the phone's camera"
+msgstr ""
+
+msgctxt "#30490"
+msgid "The phone has to be on the same network. Back closes this."
+msgstr ""
+
+msgctxt "#30491"
+msgid "Send to the TV"
+msgstr ""
+
+msgctxt "#30492"
+msgid "Sent. Carry on at the TV."
+msgstr ""
+
+msgctxt "#30493"
+msgid "Fill in a playlist link, or the server with its username and password."
+msgstr ""
+
+msgctxt "#30494"
+msgid "%d channels will be tested in the background. This can take a long time. Start?"
+msgstr ""
+
+msgctxt "#30495"
+msgid "Move this group"
+msgstr ""
+
+msgctxt "#30496"
+msgid "Back to the original order"
+msgstr ""
+
+msgctxt "#30497"
+msgid "Hide channels that are off"
+msgstr ""

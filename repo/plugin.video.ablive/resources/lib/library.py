@@ -80,13 +80,32 @@ def groups():
             {'id': 'all', 'title': c.T(30407), 'icon': ICON % 'grid', 'n': total, 'src': ''}]
     lands = by_country() if user['by'] == 'cc' else []
     if lands:
-        return lead + [{'id': SWITCH, 'title': c.T(30472), 'icon': ICON % 'list', 'n': 0, 'src': ''}] + lands
+        return lead + [{'id': SWITCH, 'title': c.T(30472), 'icon': ICON % 'list', 'n': 0, 'src': ''}] + arrange(lands, user['order'].get('lands'), 'id')
     if any(c.country(r['tvg_id']) in COUNTRIES for r in store.rows("SELECT DISTINCT tvg_id FROM channels WHERE tvg_id LIKE '%.%'")):
         lead.append({'id': SWITCH, 'title': c.T(30471), 'icon': ICON % 'globe', 'n': 0, 'src': ''})
-    return lead + out
+    return lead + arrange(out, user['order'].get('groups'), 'id')
+
+
+def arrange(found, moved, key='key'):
+    """The places somebody chose for a few of them; the rest keep the list's own order around those."""
+    if not moved:
+        return found
+    out = [x for x in found if x[key] not in moved]
+    for x in sorted((x for x in found if x[key] in moved), key=lambda x: moved[x[key]]):
+        out.insert(moved[x[key]], x)
+    return out
 
 
 def channels(gid, query=''):
+    found = _channels(gid, query)
+    if gid in ('favs', 'recent', 'search'):
+        return found
+    if c.flag('hide_off', False):
+        found = [ch for ch in found if not store.off(ch['key'])]
+    return arrange(found, store.user()['order'].get(gid))
+
+
+def _channels(gid, query=''):
     if gid == 'favs':
         return in_order(store.user()['favs'])
     if gid == 'recent':

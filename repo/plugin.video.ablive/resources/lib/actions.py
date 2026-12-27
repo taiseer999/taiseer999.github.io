@@ -12,7 +12,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from resources.lib import common as c, play, refresh, sports, store, xtream
+from resources.lib import common as c, phone, play, refresh, sports, store, xtream
 from resources.lib.leagues import LEAGUES
 
 D = xbmcgui.Dialog
@@ -43,12 +43,22 @@ def _iptv_simple():
 
 def add_source():
     ready = _iptv_simple()
-    options = [c.T(30170), c.T(30171), c.T(30172)] + [c.T(30173) % n for n, _l, _g in ready]
-    pick = D().select(c.T(30111), options)
-    if pick < 0:
+    options = [c.T(30486), c.T(30170), c.T(30171), c.T(30172)] + [c.T(30173) % n for n, _l, _g in ready]
+    pick = D().select(c.T(30111), options) - 1
+    if pick < -1:
         return
-    src = {'on': True}
-    if pick == 0:
+    src, name = {'on': True}, None
+    if pick == -1:
+        got = phone.ask()
+        if not got:
+            return
+        if got.get('link'):
+            src.update(xtream.from_link(got['link']) or {'type': 'm3u', 'url': got['link']}, epg=got.get('epg', ''))
+        else:
+            base = got['server'] if '://' in got['server'] else 'http://' + got['server']
+            src.update(type='xtream', url=xtream.clean_base(base), user=got['user'], **{'pass': got['pass']})
+        name = got.get('name', '')
+    elif pick == 0:
         base = D().input(c.T(30174), 'http://')
         user = D().input(c.T(30175)) if xtream.clean_base(base) not in ('', 'http:') else ''
         pw = D().input(c.T(30176)) if user else ''
@@ -70,7 +80,7 @@ def add_source():
         name, link, guide = ready[pick - 3]
         src.update(xtream.from_link(link) or {'type': 'm3u', 'url': link}, epg=guide, name=name)
     host = re.sub(r'^https?://([^/:]+).*$', r'\1', src['url'], flags=re.I) if src['url'].lower().startswith('http') else os.path.basename(src['url'])
-    src['name'] = D().input(c.T(30178), src.get('name') or host) or host
+    src['name'] = (D().input(c.T(30178), src.get('name') or host) if name is None else name) or host
     if src['type'] == 'xtream':
         try:
             src['account'] = xtream.locate(src)

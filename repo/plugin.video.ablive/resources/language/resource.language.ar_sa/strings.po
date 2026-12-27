@@ -882,3 +882,75 @@ msgstr "البرامج السابقة"
 msgctxt "#30479"
 msgid "Off"
 msgstr "متوقفة"
+
+msgctxt "#30480"
+msgid "Move this channel"
+msgstr "نقل هذه القناة"
+
+msgctxt "#30481"
+msgid "Test this group's channels"
+msgstr "اختبار قنوات هذه المجموعة"
+
+msgctxt "#30482"
+msgid "Up and down to move, OK to drop"
+msgstr "أعلى وأسفل للنقل، ثم OK للتثبيت"
+
+msgctxt "#30483"
+msgid "Stop the test"
+msgstr "إيقاف الاختبار"
+
+msgctxt "#30484"
+msgid "Testing channels: %d of %d"
+msgstr "اختبار القنوات: %d من %d"
+
+msgctxt "#30485"
+msgid "%d channels work, %d are off"
+msgstr "القنوات العاملة: %d، والمتوقفة: %d"
+
+msgctxt "#30486"
+msgid "From your phone (QR code)"
+msgstr "من الهاتف (رمز QR)"
+
+msgctxt "#30487"
+msgid "These channels cannot be tested ahead of time"
+msgstr "لا يمكن اختبار هذه القنوات مسبقًا"
+
+msgctxt "#30488"
+msgid "Add from your phone"
+msgstr "الإضافة من الهاتف"
+
+msgctxt "#30489"
+msgid "Scan the code with the phone's camera"
+msgstr "امسح الرمز بكاميرا الهاتف"
+
+msgctxt "#30490"
+msgid "The phone has to be on the same network. Back closes this."
+msgstr "يجب أن يكون الهاتف على الشبكة نفسها. زر الرجوع للإغلاق."
+
+msgctxt "#30491"
+msgid "Send to the TV"
+msgstr "إرسال إلى التلفاز"
+
+msgctxt "#30492"
+msgid "Sent. Carry on at the TV."
+msgstr "تم الإرسال. تابع على التلفاز."
+
+msgctxt "#30493"
+msgid "Fill in a playlist link, or the server with its username and password."
+msgstr "اكتب رابط قائمة، أو عنوان الخادم مع اسم المستخدم وكلمة المرور."
+
+msgctxt "#30494"
+msgid "%d channels will be tested in the background. This can take a long time. Start?"
+msgstr "سيجري اختبار %d قناة في الخلفية، وقد يستغرق ذلك وقتًا طويلًا. هل تريد البدء؟"
+
+msgctxt "#30495"
+msgid "Move this group"
+msgstr "نقل هذه المجموعة"
+
+msgctxt "#30496"
+msgid "Back to the original order"
+msgstr "العودة إلى الترتيب الأصلي"
+
+msgctxt "#30497"
+msgid "Hide channels that are off"
+msgstr "إخفاء القنوات المتوقفة"

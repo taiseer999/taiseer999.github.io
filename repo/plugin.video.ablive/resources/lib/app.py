@@ -13,7 +13,7 @@ import traceback
 import xbmc
 import xbmcgui
 
-from resources.lib import actions, common as c, layout, library, overlay, play, refresh, screens, sports, store
+from resources.lib import actions, checkup, common as c, layout, library, overlay, play, refresh, screens, sports, store
 from resources.lib.layout import (CELLS, CH_H, CH_ROWS, GRID_W, GRID_X, PX_MIN, ROW_H, ROW_Y, ROWS, SPORT_ROWS, VOD_ROWS)
 from resources.lib.screens import BACK, DOWN, INFO, LEFT, MENU, RIGHT, SELECT, STOP, UP, li, pick
 
@@ -457,7 +457,7 @@ class App(xbmcgui.WindowXML):
         user = self.favs()
         here = i == self.row
         self.put(base + 1, 'setVisible', here)
-        self.put(base + 4, 'setLabel', ('[COLOR FF77777C]%s[/COLOR]' if store.off(ch['key']) else '[COLOR FFFFFFFF]%s[/COLOR]' if here else '%s') % c.show_name(ch['name']))
+        self.put(base + 4, 'setLabel', ('↕  ' if self.moving and self.moving[1] == ch['key'] else '') + ('[COLOR FF77777C]%s[/COLOR]' if store.off(ch['key']) else '[COLOR FFFFFFFF]%s[/COLOR]' if here else '%s') % c.show_name(ch['name']))
         self.put(base + 5, 'setLabel', str(library.number(ch)))
         self.put(base + 3, 'setImage', ch['logo'] or overlay.ICON_TV, True)
         self.put(base + 6, 'setVisible', ch['key'] in user)
@@ -615,7 +615,7 @@ class App(xbmcgui.WindowXML):
             ch = self.chans[i]
             on = self.guide.at(ch, now)[0]
             plays = bool(self.playing and self.playing['key'] == ch['key'])
-            name = c.show_name(ch['name'])
+            name = ('↕  ' if self.moving and self.moving[1] == ch['key'] else '') + c.show_name(ch['name'])
             quality = library.quality(ch)
             if store.off(ch['key']):
                 name, quality = '[COLOR FF77777C]%s[/COLOR]' % name, c.T(30479)
@@ -736,6 +736,118 @@ class App(xbmcgui.WindowXML):
         elif not found:
             c.notify(c.T(30462))
 
+    # ---- your own order
+
+    moving = None                               # (group, channel, where it was) or (list control, group, where it was)
+
+    def shift(self, by):
+        """The channel that is being moved goes along with the highlight."""
+        to = max(0, min(len(self.chans) - 1, self.row + by))
+        self.chans.insert(to, self.chans.pop(self.row))
+        self.row = to
+        self.refresh_view()
+
+    def drop(self, keep=True):
+        (gid, key, was), self.moving = self.moving, None
+        if not keep:
+            self.shift(was - self.row)
+        elif gid == 'favs':
+            data = store.user()
+            data['favs'] = [ch['key'] for ch in self.chans] + [k for k in data['favs'] if k not in {ch['key'] for ch in self.chans}]
+            store.save_user(data)
+        elif self.row != was:
+            data = store.user()
+            data['order'].setdefault(gid, {})[key] = self.row
+            store.save_user(data)
+        self.refresh_view()
+
+    def own(self):
+        """Where the groups that can be moved begin: favourites, recent, all and the switch stay on top."""
+        return next((i for i, g in enumerate(self.groups) if '|' in g['id']), len(self.groups))
+
+    def dress(self, cid):
+        box = self.getControl(cid)
+        for i, g in enumerate(self.groups[:box.size()]):
+            x, up = box.getListItem(i), self.moving and self.moving[1] == g['id']
+            x.setLabel(('↕  ' if up else '') + g['title'])
+            x.setLabel2(str(g['n'] or ''))
+            x.setArt({'icon': g['icon']})
+            x.setProperty('star', str(g.get('star') or ''))
+            x.setProperty('flag', str(g.get('flag') or ''))
+
+    def shift_group(self, cid):
+        """Kodi has moved the highlight already: the group follows it."""
+        at = next((i for i, g in enumerate(self.groups) if g['id'] == self.moving[1]), None)
+        if at is None:
+            self.moving = None
+            return
+        to = max(self.own(), self.getControl(cid).getSelectedPosition())
+        if to != at:
+            self.groups.insert(to, self.groups.pop(at))
+            self.dress(cid)
+        self.getControl(cid).selectItem(to)
+
+    def drop_group(self, cid, keep=True):
+        gid, was = self.moving[1:]
+        self.moving = None
+        at = next(i for i, g in enumerate(self.groups) if g['id'] == gid)
+        if not keep:
+            self.groups.insert(was, self.groups.pop(at))
+            self.getControl(cid).selectItem(was)
+        elif at != was:
+            data = store.user()
+            data['order'].setdefault('lands' if gid.startswith('cc|') else 'groups', {})[gid] = at - self.own()
+            store.save_user(data)
+        self.dress(600)
+        self.dress(700)
+        self.shape = [(g['id'], g['title'], g['n']) for g in self.groups]
+
+    def group_menu(self, cid):
+        i = self.getControl(cid).getSelectedPosition()
+        if not 0 <= i < len(self.groups) or self.groups[i]['id'] == library.SWITCH:
+            return
+        g = self.groups[i]
+        rows = [(c.T(30483), 'halt', 'stop') if checkup.running() else (c.T(30481), 'test', 'check')]
+        if '|' in g['id']:
+            rows.append((c.T(30495), 'move', 'move'))
+            if not g['id'].startswith('cc|'):
+                rows.append((c.T(30136), 'hide', 'hide'))
+        if store.user()['order']:
+            rows.append((c.T(30496), 'reset', 'refresh'))
+        got = pick(g['title'], rows, '%s %s' % (g['n'], c.T(30125)) if g['n'] else '')
+        if got == 'halt':
+            checkup.stop()
+        elif got == 'test':
+            if g['n'] <= 400 or xbmcgui.Dialog().yesno('AB Live', c.T(30494) % g['n']):
+                checkup.start(g['id'])
+        elif got == 'move':
+            self.moving = cid, g['id'], i
+            self.dress(cid)
+            c.notify(c.T(30482), ms=5000)
+        elif got == 'hide':
+            store.toggle('hidden', g['id'])
+            self.gid = 'all'
+            c.touch('Live')
+        elif got == 'reset':
+            data = store.user()
+            data['order'] = {}
+            store.save_user(data)
+            self.slow.ask('groups', lambda: self.load_groups(False))
+
+    def moving_key(self, a, cid):
+        """While something is being moved, the keys only move it."""
+        groups = self.moving[0] in (600, 700)
+        if cid != (self.moving[0] if groups else {'guide': 1001, 'channels': 3001}.get(self.tab)):
+            return self.drop_group(self.moving[0]) if groups else self.drop()
+        if a in BACK or a == STOP:
+            return self.drop_group(cid, False) if groups else self.drop(False)
+        if a in (UP, DOWN, PAGE_UP, PAGE_DOWN, CH_UP, CH_DOWN):
+            if groups:
+                return self.shift_group(cid)
+            return self.shift({UP: -1, DOWN: 1}.get(a) or (-8 if a in (PAGE_UP, CH_UP) else 8))
+        if a in (LEFT, RIGHT):
+            return self.drop_group(cid) if groups else self.drop()
+
     def channel_menu(self, ch, b):
         now = time.time()
         fav = ch['key'] in store.user()['favs']
@@ -750,6 +862,8 @@ class App(xbmcgui.WindowXML):
                 rows.append((c.T(30139), 'remind', 'bell'))
         rows += [(c.T(30131 if fav else 30130), 'fav', 'star' if fav else 'star_o'), (c.T(30421), 'copies', 'copies'), (c.T(30135), 'assign', 'guide'),
                  (c.T(30136), 'hide', 'hide')]
+        if self.gid not in ('recent', 'search') and len(self.chans) > 1:
+            rows.insert(-1, (c.T(30480), 'move', 'move'))
         if ch['cu_type'] and ch['eid']:
             rows.insert(-4, (c.T(30478), 'before', 'history'))
         got = pick(library.tidy(b['title'])[0] if b and not b.get('gap') else c.show_name(ch['name']), rows, title or c.show_name(ch['name']), plot)
@@ -769,6 +883,9 @@ class App(xbmcgui.WindowXML):
             key = overlay.copies(ch)
             if key:
                 self.watch(store.channel(key), True)
+        elif got == 'move':
+            self.moving = self.gid, ch['key'], self.row
+            c.notify(c.T(30482), ms=5000)
         elif got == 'assign':
             actions.assign(ch['key'])
             self.guide.forget()
@@ -1086,6 +1203,11 @@ class App(xbmcgui.WindowXML):
             self.search()
         elif cid == 106:
             self.tools()
+        elif self.moving:
+            if self.moving[0] in (600, 700):
+                self.drop_group(self.moving[0])
+            else:
+                self.drop()
         elif cid in (1001, 3001):
             self.ok()
         elif cid in (600, 700):
@@ -1174,8 +1296,14 @@ class App(xbmcgui.WindowXML):
             return self.aim({'guide': 1001, 'channels': 3001, 'sports': 5001, 'vod': 6001}[self.tab])
         if cid:
             self.wanted = 0                     # the person moved on: nothing jumps any more
+        if self.moving and a not in (0, 107, 999):
+            if a != SELECT:                     # OK comes as a click
+                self.moving_key(a, cid)
+            return None
         if a in BACK:
             return self.back(cid)
+        if cid in (600, 700) and a in (MENU, INFO):
+            return self.group_menu(cid)
         if cid in (1001, 3001):
             return self.list_key(a)
         if cid == 600:

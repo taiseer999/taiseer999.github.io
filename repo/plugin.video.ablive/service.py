@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from resources.lib import af3_hub, common as c, play, refresh, sports, store
+from resources.lib import af3_hub, checkup, common as c, play, refresh, sports, store
 
 REACH = (('iptv-org.github.io', 443), ('1.1.1.1', 443), ('8.8.8.8', 443))
 
@@ -356,6 +356,8 @@ class Service(xbmc.Monitor):
     def run(self):
         c.home().clearProperty('ABLive.Refreshing')
         c.home().clearProperty('ABLive.Playing')
+        c.home().clearProperty('ABLive.Testing')
+        self.test = None
         af3_hub.Tab(self).start()
         ticks = -20                             # let the skin and the box start first
         quarters = 0
@@ -367,6 +369,14 @@ class Service(xbmc.Monitor):
             quarters += 1
             if quarters % 4:
                 continue
+            want = c.home().getProperty('ABLive.Test')
+            if want:
+                c.home().clearProperty('ABLive.Test')
+                if self.test and self.test.is_alive():
+                    self.test.halt = True
+                elif want != '-':
+                    self.test = checkup.Checkup(want, self.player.online)
+                    self.test.start()
             ticks += 1
             if ticks < 0:
                 continue
@@ -386,6 +396,8 @@ class Service(xbmc.Monitor):
             asked = ticks % 5 == 0 and c.home().getProperty('ABLive.GuideDue')
             if (asked or (ticks >= 100 and ticks % 300 == 100)) and not self.player.isPlaying():
                 self.background(self.refresh_due)
+        if self.test:
+            self.test.halt = True
         if self.worker and self.worker.is_alive():
             self.worker.join(4)
 

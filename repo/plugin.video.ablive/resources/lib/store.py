@@ -5,6 +5,7 @@ import contextlib
 import json
 import os
 import sqlite3
+import threading
 import time
 import uuid
 
@@ -91,7 +92,7 @@ def drop_source(sid):
 
 # ---- your own things --------------------------------------------------------
 
-EMPTY = {'favs': [], 'recent': [], 'hidden': [], 'reminders': [], 'teams': [], 'leagues': None, 'picks': {}, 'epg': {}, 'titles': [], 'by': ''}
+EMPTY = {'favs': [], 'recent': [], 'hidden': [], 'reminders': [], 'teams': [], 'leagues': None, 'picks': {}, 'epg': {}, 'titles': [], 'by': '', 'order': {}}
 
 
 def user():
@@ -123,6 +124,7 @@ def watched(key):
 # ---- which channels work ----------------------------------------------------
 
 OFF_FOR = 12 * 3600                             # public links come back: an old "off" says nothing
+_health_lock = threading.RLock()
 _health = {'at': 0, 'mark': None, 'data': {}}
 
 
@@ -146,18 +148,26 @@ def off(key):
 
 
 def seen(key, **what):
+    seen_all({key: what})
+
+
+def seen_all(found):
     """Only the service writes this."""
-    data = dict(health())
-    data[key] = dict(data.get(key, {}), **what)
-    if len(data) > 3000:
-        data = dict(sorted(data.items(), key=lambda x: -max(x[1].get('ok', 0), x[1].get('off', 0)))[:2000])
-    c.write_json('health.json', data)
-    _health.update(at=0, mark=None)
+    with _health_lock:
+        _health.update(at=0)
+        data = dict(health())
+        for key, what in found.items():
+            data[key] = dict(data.get(key, {}), **what)
+        if len(data) > 9000:
+            data = dict(sorted(data.items(), key=lambda x: -max(x[1].get('ok', 0), x[1].get('off', 0)))[:7000])
+        c.write_json('health.json', data)
+        _health.update(at=0, mark=None)
 
 
 def forgive(keys):
-    c.write_json('health.json', {k: ({x: y for x, y in v.items() if x != 'off'} if k in keys else v) for k, v in health().items()})
-    _health.update(at=0, mark=None)
+    with _health_lock:
+        c.write_json('health.json', {k: ({x: y for x, y in v.items() if x != 'off'} if k in keys else v) for k, v in health().items()})
+        _health.update(at=0, mark=None)
 
 
 # ---- the guide --------------------------------------------------------------
