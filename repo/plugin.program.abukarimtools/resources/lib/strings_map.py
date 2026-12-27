@@ -1678,4 +1678,9 @@ STRINGS = {
     32876: ('Hub icons from MasterWork: on', 'أيقونات الأقسام من MasterWork: مفعّلة'),
     32877: ('Hub icons from MasterWork: off - the hubs have their own icons again', 'أيقونات الأقسام من MasterWork: متوقفة - عادت للأقسام أيقوناتها'),
     32878: ('No Arctic Fuse 3 hub matches a MasterWork tab.', 'لا يطابق أيُّ قسم في Arctic Fuse 3 قسمًا في MasterWork.'),
+    32879: ('Back button closes the video', 'زر الرجوع يغلق الفيديو'),
+    32880: ('One press', 'ضغطة واحدة'),
+    32881: ('Two presses', 'ضغطتان'),
+    32882: ('Off (the video keeps playing behind the menus)', 'متوقف (يستمرّ الفيديو خلف القوائم)'),
+    32883: ('Press Back again to close the video', 'اضغط زر الرجوع مرة أخرى لإغلاق الفيديو'),
 }

@@ -104,8 +104,16 @@ SCRIPT = 'special://home/addons/%s/resources/lib/tt_player.py' % ADDON_ID
 YT_KEYMAP_PATH = KEYMAP_DIR + 'zzzzz-abk-tizentube-youtube.xml'
 YT_KEYS = ((('keyboard', 'return'), ('keyboard', 'enter'), ('keyboard', 'up'), ('keyboard', 'down'),
             ('remote', 'select'), ('remote', 'enter'), ('remote', 'up'), ('remote', 'down')))
+# 5.2.82: Back over a playing YouTube video closes it, as in YouTube's TV app (Kodi's own Back leaves the video
+# playing behind the menus). Plain keymap actions, so there is no script to wait for.
+BACK_KEYS = (('keyboard', 'backspace'), ('keyboard', 'browser_back'), ('keyboard', 'escape'), ('keyboard', 'exit'),
+             ('remote', 'back'))
+BACK_OFF, BACK_ONCE, BACK_TWICE = 0, 1, 2
+BACK_LABELS = ((BACK_ONCE, 32880), (BACK_TWICE, 32881), (BACK_OFF, 32882))
+BACK_PROP = 'abk.tt.back'                    # Home: set by the keymap at each Back (two presses to close)
+BACK_WINDOW = 3.0                            # seconds the second Back has
 
-DEFAULTS = {'tt_on': True, 'tt_keys': True, 'tt_osd': True, 'tt_button': 1, 'tt_speed': 1.0, 'tt_sb': True, 'tt_sb_cats': dict(DEFAULT_CATS),
+DEFAULTS = {'tt_on': True, 'tt_keys': True, 'tt_osd': True, 'tt_back': BACK_ONCE, 'tt_button': 1, 'tt_speed': 1.0, 'tt_sb': True, 'tt_sb_cats': dict(DEFAULT_CATS),
             'tt_toasts': True, 'tt_hide': 6, 'tt_yt_sb_saved': None}
 
 
@@ -155,6 +163,8 @@ def load():
     if isinstance(cfg['tt_sb_cats'], dict):
         cats.update({k: int(v) for k, v in cfg['tt_sb_cats'].items() if k in cats})
     cfg['tt_sb_cats'] = cats
+    if cfg['tt_back'] not in (BACK_OFF, BACK_ONCE, BACK_TWICE):
+        cfg['tt_back'] = BACK_ONCE
     return cfg
 
 
@@ -262,6 +272,15 @@ def fetch_segments(video_id, cats):
     return out
 
 
+def _lucent_player():
+    """AF3's Lucent Player is on (its Back also closes the seek bar, see lucent_back.py)."""
+    try:
+        from resources.lib import lucent_back
+        return bool(lucent_back.lucent_player_on())
+    except Exception:
+        return False
+
+
 class SkipPrompt(xbmcgui.WindowXMLDialog):
     """TizenTube's manual skip button, bottom right. OK = skip; Left / Right still seek; Back closes."""
 
@@ -318,6 +337,7 @@ class Engine(object):
         self.prompt_yes = None
         self.guard_at = 0.0
         self.keys_on = None                     # None: remove a keymap left by a crash at the first tick
+        self.back_at = 0.0                      # when Back was pressed once (two presses to close)
 
     # settings: read again when the file changed
     def refresh_cfg(self):
@@ -350,7 +370,9 @@ class Engine(object):
     def _reset(self):
         self._close_prompt()
         self.video, self.segs, self.done, self.tempo_done = '', [], set(), False
+        self.back_at = 0.0
         _home().clearProperty(SEG_PROP)
+        _home().clearProperty(BACK_PROP)
 
     def _close_prompt(self):
         if self.prompt is not None:
@@ -398,10 +420,12 @@ class Engine(object):
         self.refresh_cfg()
         video = _home().getProperty(VIDEO_PROP)
         playing = bool(self.cfg['tt_on'] and video and _is('Player.HasVideo'))
-        want_keys = playing and self.cfg['tt_keys'] and not _is('Window.IsActive(%s)' % TV_WINDOW)
+        want_keys = (False, BACK_OFF, False)    # (OK / Up / Down open the bar, what Back does, asked here first)
+        if playing and not _is('Window.IsActive(%s)' % TV_WINDOW):
+            want_keys = (bool(self.cfg['tt_keys']), self.cfg['tt_back'], _lucent_player())
         if want_keys != self.keys_on:
             self.keys_on = want_keys
-            youtube_keys(want_keys)
+            youtube_keys(*want_keys)
         if not playing:
             if self.video:
                 self._reset()
@@ -420,6 +444,7 @@ class Engine(object):
         if _is('Window.IsActive(%s)' % TV_WINDOW):      # a preview in YouTube's TV window
             return
         self._osd_takeover()
+        self._watch_back()
         # TizenTube keeps the chosen speed for every video
         if not self.tempo_done and pos > 0.5:
             self.tempo_done = True
@@ -451,6 +476,34 @@ class Engine(object):
                                 lambda e=end, c=cat: self._skip_to(e, c), pos)
             elif pos >= end:
                 self.done.add(key)              # passed by (seeked over / started after it)
+
+    def _watch_back(self):
+        """5.2.82: the Back presses the keymap leaves to the engine. "Two presses" - the first says so, the second
+        within BACK_WINDOW closes the video. With AF3's Lucent Player, Back first ends fast-forward, rewind and
+        the seek bar (lucent_back.py's rule, whose keymap this one covers)."""
+        home = _home()
+        if not home.getProperty(BACK_PROP):
+            return
+        home.clearProperty(BACK_PROP)
+        mode = self.cfg['tt_back']
+        if mode == BACK_OFF:
+            return
+        if _lucent_player():
+            if _is('Player.Forwarding') or _is('Player.Rewinding'):
+                xbmc.executebuiltin('PlayerControl(Play)')
+                return
+            if _is('Player.Seeking') or _is('Player.HasPerformedSeek(3)'):
+                xbmc.executebuiltin('Dialog.Close(seekbar)')
+                return
+        now = time.time()
+        if mode == BACK_ONCE or now - self.back_at <= BACK_WINDOW:
+            self.back_at = 0.0
+            _log('Back: video closed')
+            xbmc.executebuiltin('PlayerControl(Stop)')
+        else:
+            self.back_at = now
+            xbmcgui.Dialog().notification('YouTube', T(32883, 'Press Back again to close the video'), ICON,
+                                          int(BACK_WINDOW * 1000), False)
 
     def _osd_takeover(self):
         """5.2.37: TizenTube's OK - the skin's OSD opened over a YouTube video becomes the bar.
@@ -495,11 +548,12 @@ class Engine(object):
                 self._guard_keymaps()
             except Exception as e:
                 _log('tick failed (ignored): %s' % e, xbmc.LOGWARNING)
-            fast = self.video and self.cfg['tt_osd']     # catch the OSD before it is seen
+            # catch the OSD before it is seen, and answer Back at once
+            fast = self.video and (self.cfg['tt_osd'] or self.cfg['tt_back'] != BACK_OFF)
             if self.monitor.waitForAbort(0.15 if fast else 0.4):
                 break
         self._close_prompt()
-        youtube_keys(False)
+        youtube_keys(False, BACK_OFF)
 
 
 # ---- the player bar ----------------------------------------------------------------------------------
@@ -1114,36 +1168,59 @@ def keymap_xml(button):
             '</keymap>\n') % body
 
 
-def youtube_keymap_xml():
-    action = 'RunScript(%s,bar,Action(OSD))' % SCRIPT      # not a YouTube video after all: Kodi's own OSD
+def youtube_keymap_xml(bar=True, back=BACK_OFF, ask=False):
     devices = {}
-    for device, key in YT_KEYS:
-        devices.setdefault(device, []).append('            <%s>%s</%s>\n' % (key, action, key))
+
+    def add(keys, action, mod=''):
+        for device, key in keys:
+            devices.setdefault(device, []).append(
+                '            <%s%s>%s</%s>\n' % (key, (' mod="%s"' % mod) if mod else '', action, key))
+
+    if bar:
+        add(YT_KEYS, 'RunScript(%s,bar,Action(OSD))' % SCRIPT)   # not a YouTube video after all: Kodi's own OSD
+    if back != BACK_OFF:
+        # to the engine (_watch_back) when there is something to decide first, Kodi's Stop otherwise
+        add(BACK_KEYS, 'SetProperty(%s,1,home)' % BACK_PROP if ask or back == BACK_TWICE else 'Stop')
+    if back == BACK_ONCE:
+        add(BACK_KEYS, 'Fullscreen', 'longpress')     # Kodi's two jobs of Back swapped: held = to the menus
+    if not devices:
+        return None
     body = ''.join('        <%s>\n%s        </%s>\n' % (d, ''.join(k), d) for d, k in devices.items())
     return ('<keymap>\n'
             '    <!-- AB Tools - YouTube: TizenTube player. Only while a YouTube video plays: OK, Up and\n'
-            '         Down open the player bar (Left / Right still seek). Removed when it ends. -->\n'
+            '         Down open the player bar (Left / Right still seek), Back closes the video - each as\n'
+            '         set in AB Tools. Removed when it ends. -->\n'
             '    <FullscreenVideo>\n%s    </FullscreenVideo>\n'
             '</keymap>\n') % body
 
 
-def youtube_keys(on):
-    """Write (on) or remove (off) the while-YouTube-plays keymap; Kodi reads its keymaps again on a change."""
+def youtube_keys(bar, back, ask=False):
+    """Write the while-YouTube-plays keymap (bar: OK / Up / Down open the bar; back: what Back does; ask: the engine answers it), or remove
+    it when neither is wanted; Kodi reads its keymaps again on a change."""
     try:
-        exists = xbmcvfs.exists(YT_KEYMAP_PATH)
-        if on and not exists:
+        wanted = youtube_keymap_xml(bar, back, ask)
+        current = None
+        if xbmcvfs.exists(YT_KEYMAP_PATH):
+            fh = xbmcvfs.File(YT_KEYMAP_PATH)
+            try:
+                current = fh.read()
+            finally:
+                fh.close()
+        if wanted == current:
+            return
+        if wanted:
             xbmcvfs.mkdirs(KEYMAP_DIR)
             fh = xbmcvfs.File(YT_KEYMAP_PATH, 'w')
             try:
-                fh.write(youtube_keymap_xml())
+                fh.write(wanted)
             finally:
                 fh.close()
-        elif not on and exists:
-            xbmcvfs.delete(YT_KEYMAP_PATH)
         else:
-            return
+            xbmcvfs.delete(YT_KEYMAP_PATH)
         xbmc.executebuiltin('Action(reloadkeymaps)')
-        _log('YouTube keys %s' % ('taken over (OK / Up / Down = bar)' if on else 'given back'))
+        taken = (['OK / Up / Down = bar'] if bar else []) + {
+            BACK_ONCE: ['Back = close'], BACK_TWICE: ['Back twice = close']}.get(back, [])
+        _log('YouTube keys %s' % ('taken over (%s)' % ', '.join(taken) if wanted else 'given back'))
     except Exception as e:
         _log('YouTube keys failed (ignored): %s' % e, xbmc.LOGWARNING)
 
@@ -1192,6 +1269,8 @@ def settings_page():
         rows = [('tt_on', '%s: %s' % (T(32755, 'TizenTube player'), on(cfg['tt_on'])))]
         if cfg['tt_on']:
             rows += [
+                ('tt_back', '%s: %s' % (T(32879, 'Back button closes the video'),
+                                        T(dict(BACK_LABELS)[cfg['tt_back']]))),
                 ('tt_keys', '%s: %s' % (T(32800, 'Take over OK / Up / Down while YouTube plays'), on(cfg['tt_keys']))),
                 ('tt_osd', '%s: %s' % (T(32798, 'OK opens the bar (in place of the OSD)'), on(cfg['tt_osd']))),
                 ('tt_button', '%s: %s' % (T(32799), T(dict(BUTTON_LABELS).get(int(cfg['tt_button']), 32760)))),
@@ -1207,6 +1286,13 @@ def settings_page():
         key = rows[pick][0]
         if key in ('tt_on', 'tt_keys', 'tt_osd', 'tt_sb', 'tt_toasts'):
             cfg[key] = not cfg[key]
+        elif key == 'tt_back':
+            values = [v for v, _l in BACK_LABELS]
+            p = xbmcgui.Dialog().select(T(32879, 'Back button closes the video'), [T(l) for _v, l in BACK_LABELS],
+                                        preselect=values.index(cfg['tt_back']))
+            if p < 0:
+                continue
+            cfg[key] = values[p]
         elif key == 'tt_button':
             values = [v for v, _l in BUTTON_LABELS]
             labels = [T(l) for _v, l in BUTTON_LABELS]

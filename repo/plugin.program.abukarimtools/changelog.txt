@@ -1,3 +1,13 @@
+v5.2.82  (2026-12-27)
+- YouTube: Back closes the playing video and returns to where it was opened
+  from, as in YouTube's TV app. Before, Back left it playing behind the menus
+  and Stop was in the bar's gear menu. With the player bar open, the first Back
+  hides the bar. Holding Back does what Back did (menus, video goes on).
+  Only while a YouTube video plays; other videos keep Kodi's own Back.
+  AF3: Lucent Player's Back still ends fast-forward and the seek bar first.
+  Settings (AB Tools > YouTube: TV look > player, and the TV window's settings):
+  one press (default), two presses, or off.
+
 v5.2.81  (2026-12-26)
 - Home screen: "Hub icons from MasterWork". The Arctic Fuse 3 top menu takes
   each hub's icon and name from the MasterWork tab of the same name (also

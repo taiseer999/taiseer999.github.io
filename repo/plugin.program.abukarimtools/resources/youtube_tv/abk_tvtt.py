@@ -122,6 +122,9 @@ _TEXT = {
     'fullscreen': ('Full preview goes full screen', 'المعاينة الكاملة تنتقل إلى ملء الشاشة'),
     'autoplay': ('Autoplay', 'التشغيل التلقائي'),
     'tt_speed': ('Playback speed', 'سرعة التشغيل'),
+    'tt_back': ('Back button closes the video', 'زر الرجوع يغلق الفيديو'),
+    'back_once': ('One press', 'ضغطة واحدة'),
+    'back_twice': ('Two presses', 'ضغطتان'),
     'tt_hide': ('Player bar hides after', 'يختفي شريط المشغّل بعد'),
     'tt_toasts': ('Skip notices', 'إشعارات التخطّي'),
     'audio_ar': ('Arabic audio first', 'الصوت العربي أولاً'),
@@ -1091,6 +1094,7 @@ def _sections():
         ('player', _t('sec_player'), 'sec_player.png', [
             ('tt_speed', 'choice', [0.8, 0.9, 1.0, 1.1, 1.2, 1.25, 1.3, 1.4, 1.5],
              ['%sx' % ('%g' % v) for v in (0.8, 0.9, 1.0, 1.1, 1.2, 1.25, 1.3, 1.4, 1.5)]),
+            ('tt_back', 'choice', [1, 2, 0], [_t('back_once'), _t('back_twice'), off]),
             ('tt_hide', 'choice', [4, 6, 8, 12], [_secs(n) for n in (4, 6, 8, 12)]),
             ('tt_toasts', 'bool', None, None),
             ('audio_ar', 'bool', None, None),
@@ -1107,7 +1111,7 @@ def _sections():
 SETTING_DEFAULTS = {'tt_layout': True, 'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'clock': 0,
                     'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0, 'previews': True, 'delay': 3,
                     'length': 40, 'sound': True, 'fullscreen': True, 'autoplay': True, 'tt_speed': 1.0,
-                    'tt_hide': 6, 'tt_toasts': True, 'audio_ar': True, 'tt_kodi_kb': False, 'tt_rtl': True}
+                    'tt_back': 1, 'tt_hide': 6, 'tt_toasts': True, 'audio_ar': True, 'tt_kodi_kb': False, 'tt_rtl': True}
 SB_DEFAULTS = {'sponsor': 1, 'selfpromo': 1, 'interaction': 1, 'intro': 2, 'outro': 2, 'preview': 1, 'hook': 0,
                'filler': 0, 'music_offtopic': 1, 'poi_highlight': 2}  # tt_player.DEFAULT_CATS
 LOOK_KEYS = ('tt_avatar', 'tt_rtl', 'tt_layout', 'bg', 'rail', 'columns', 'zoom', 'clock', 'clock_secs', 'dim', 'dim_level', 'previews')

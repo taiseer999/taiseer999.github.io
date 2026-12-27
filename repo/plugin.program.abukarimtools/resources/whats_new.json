@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.2.82",
+      "en": [
+        "YouTube: the Back button closes the video at once, without the menu. Two presses or off can be chosen in the custom player's settings."
+      ],
+      "ar": [
+        "يوتيوب: زر الرجوع يغلق الفيديو مباشرةً دون فتح القائمة. ويمكن اختيار ضغطتين أو إيقاف الميزة من إعدادات المشغّل الخاص."
+      ]
+    },
+    {
       "v": "5.2.81",
       "en": [
         "New on the Home screen page: Hub icons from MasterWork - the Arctic Fuse 3 top menu with MasterWork's icons and names, icons only, the open hub as a pill."
