@@ -31,24 +31,45 @@ CREATE TABLE IF NOT EXISTS vod_cats(src TEXT, kind TEXT, id TEXT, name TEXT, ord
 '''
 
 
+_made = []
+
+
 @contextlib.contextmanager
 def db():
-    con = sqlite3.connect(c.profile('library.db'), timeout=30)
+    where = c.profile('library.db')
+    if not os.path.exists(where):
+        _made.clear()
+    con = sqlite3.connect(where, timeout=30)
     try:
         con.row_factory = sqlite3.Row
         con.create_function('norm', 1, c.norm, deterministic=True)
-        con.execute('PRAGMA journal_mode=WAL')
         con.execute('PRAGMA synchronous=NORMAL')
-        con.executescript(SCHEMA)
+        if not _made:                  # once for each start of the add-on is enough
+            con.execute('PRAGMA journal_mode=WAL')
+            con.executescript(SCHEMA)
+            _made.append(1)
         yield con
         con.commit()
     finally:
         con.close()
 
 
+def read(con, sql, args=()):
+    """[{column: value}], everything in one step. Python's sqlite lets go of the interpreter at each row, and all the
+    add-ons in Kodi share one: next to two or three busy ones a list of 12,000 channels took minutes, row by row."""
+    try:
+        names = [d[0] for d in con.execute('SELECT * FROM (%s) LIMIT 0' % sql, args).description]
+        if len({n.lower() for n in names}) == len(names) <= 60:
+            whole = con.execute('SELECT json_group_array(json_array(%s)) FROM (%s)' % (','.join('"%s"' % n for n in names), sql), args).fetchone()[0]
+            return [dict(zip(names, r)) for r in json.loads(whole)]
+    except (sqlite3.Error, ValueError) as e:
+        c.log('read row by row: %r' % e)
+    return [dict(r) for r in con.execute(sql, args)]
+
+
 def rows(sql, args=()):
     with db() as con:
-        return [c.known(dict(r)) for r in con.execute(sql, args)]
+        return [c.known(r) for r in read(con, sql, args)]
 
 
 def channel(key):

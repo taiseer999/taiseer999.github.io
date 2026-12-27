@@ -47,10 +47,15 @@ def form(note=''):
 def read(data):
     """What came from the page: {link, epg, server, user, pass, name}, or None when it is not enough."""
     got = {k: v[0].strip() for k, v in urllib.parse.parse_qs(data, max_num_fields=12).items()}
-    link = got.get('link', '')
-    if link and not link.lower().startswith(('http://', 'https://')):
-        got['link'] = link = 'http://' + link
-    return got if link or got.get('server') and got.get('user') and got.get('pass') else None
+    for k in ('link', 'epg'):
+        text = got.get(k, '')
+        if text and '://' not in text:          # typed without http://
+            text = 'http://' + text
+        got[k] = c.link(text)
+    for k in ('server', 'user', 'pass'):        # one word each: a phone may paste more than was meant
+        got[k] = (got.get(k, '').split() or [''])[0]
+    got['name'] = got.get('name', '').split('\n')[0][:60]
+    return got if got['link'] or got.get('server') and got.get('user') and got.get('pass') else None
 
 
 class Page(http.server.BaseHTTPRequestHandler):

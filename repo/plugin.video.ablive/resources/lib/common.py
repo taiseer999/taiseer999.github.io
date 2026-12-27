@@ -126,6 +126,13 @@ def pic_host(link):
     return link.split('/', 3)[2].split('@')[-1].lower() if link[:4] == 'http' and link.count('/') > 2 else ''
 
 
+def link(text):
+    """The first web address in what somebody typed or pasted, '' without one. A link has no spaces and no Arabic in
+    it: what follows came along by accident."""
+    m = re.search(r'https?://[!-~]+', text or '', re.I)
+    return m.group(0) if m else ''
+
+
 def known(row):
     """A row without its picture when the server it is on does not answer (refresh.pictures finds that out). Kodi would
     wait up to a minute for each one, with the few workers that also have to tell everybody that a channel started."""

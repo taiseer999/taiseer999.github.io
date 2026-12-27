@@ -382,6 +382,8 @@ class Service(xbmc.Monitor):
                 continue
             if ticks == 0:
                 af3_hub.convert()
+            if ticks == 0 and refresh.mend():   # links pasted with other text around them
+                c.home().setProperty('ABLive.GuideDue', str(int(time.time())))
             if ticks == 0 and refresh.seed():   # the public Arabic playlist it starts with
                 c.home().setProperty('ABLive.GuideDue', str(int(time.time())))
             if ticks % 30 == 0:

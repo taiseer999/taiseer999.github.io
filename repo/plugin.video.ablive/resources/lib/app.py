@@ -197,7 +197,7 @@ class App(xbmcgui.WindowXML):
             self.draw.ask('clock', self.clock)
             self.refresh_view()
         stamp = c.home().getProperty('ABLive.Reload.Live')
-        if stamp != self.seen:                  # lists or guide changed underneath
+        if stamp != self.seen and not self.moving:      # lists or guide changed underneath
             self.seen = stamp
             self.guide.forget()
             self.which = {}
@@ -314,6 +314,9 @@ class App(xbmcgui.WindowXML):
     # ---- groups
 
     def load_groups(self, opening):
+        if self.moving and not opening:         # it waits until what is being moved has its place
+            self.seen = None
+            return
         self.groups = library.groups()
         rows = [li(g['title'], str(g['n'] or ''), g['icon'], star=g.get('star'), flag=g.get('flag')) for g in self.groups]
         shape = [(g['id'], g['title'], g['n']) for g in self.groups]

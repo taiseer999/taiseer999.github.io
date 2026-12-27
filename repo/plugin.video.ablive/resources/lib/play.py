@@ -148,11 +148,18 @@ def _ask(link, headers, timeout, most):
     ctx = ssl.create_default_context()
     ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
     ask = urllib.request.Request(link, headers=dict({'User-Agent': 'Lavf/61.7.100', 'Accept': '*/*'}, **headers))
+    try:
+        ctx.set_ciphers('DEFAULT:@SECLEVEL=0')  # old servers, which the player takes too
+    except ssl.SSLError:
+        pass
     with urllib.request.urlopen(ask, timeout=timeout, context=ctx) as r:
-        return r.geturl(), r.read(most)
+        try:
+            return r.geturl(), r.read(most)
+        except http.client.IncompleteRead as e: # shorter than it said: what came is there
+            return r.geturl(), e.partial
 
 
-def alive(ch, timeout=5, deep=False):
+def alive(ch, timeout=5, deep=False, quiet=False):
     """A look at a channel's playlist before Kodi gets it: Kodi would show a wheel, then a box. False only when it
     is sure (no server, no answer, not there); anything else is left to the player. Plain streams are not asked:
     many providers allow one connection. deep: down to the first piece of the picture."""
@@ -172,15 +179,19 @@ def alive(ch, timeout=5, deep=False):
                 return 'hls' if text.startswith('#EXTM3U') else True
             if not text.startswith('#EXTM3U'):
                 return bool(text) and not text.startswith('<')
-            inner = [x.strip() for x in text.splitlines() if x.strip() and not x.startswith('#')]
+            # as the player reads it: an address is the line after one of these two, whatever else stands around
+            inner = re.search(r'^#(?:EXTINF|EXT-X-STREAM-INF):.*(?:\r?\n#.*|\r?\n[ \t]*)*\r?\n([^#\s].*)', text, re.M)
             if not inner:
                 return False
-            link = urllib.parse.urljoin(link, inner[0])
+            link = urllib.parse.urljoin(link, inner.group(1).strip())
+            if not link.lower().startswith('http'):
+                return True
         return True
     except urllib.error.HTTPError as e:
         return e.code not in (400, 404, 410, 451) and e.code < 500
     except (OSError, ValueError, http.client.HTTPException) as e:
-        c.log('%s: %r' % (ch['name'], e))
+        if not quiet:
+            c.log('%s: %r' % (ch['name'], e))
         return False
 
 

@@ -204,6 +204,27 @@ def seed():
     return bool(new)
 
 
+def mend():
+    """Links that came with other text around them (pasted from a phone) are put right, and the same list added again
+    in the attempts is dropped. True when something can now be read."""
+    listed, out, seen, news = store.sources(), [], set(), False
+    for s in listed:
+        for k in ('url', 'epg'):
+            link = s.get(k) or ''
+            if link.lower().startswith('http') and c.link(link) != link:
+                s[k], news = c.link(link), True
+                s.update(tried=0, updated=0)
+        mark = (s.get('url'), s.get('user', ''))
+        if mark in seen and s.get('error'):
+            news = True
+            continue
+        seen.add(mark)
+        out.append(s)
+    if news:
+        c.write_json('sources.json', out)
+    return news
+
+
 def used_guides(src):
     guides = list(src.get('guides') or [])
     if 'iptv-org' in src.get('url', '') and ('/ara.m3u' in src['url'] or '/iptv/index.m3u' in src['url']):
@@ -341,7 +362,7 @@ def link_guide():
     with store.db() as con:
         ids, names, alike, land = {}, {}, {}, {}
         langs = ('ar:', '_ar.bein') if c.arabic() else ('en:', '_en.bein')
-        for r in sorted(con.execute('SELECT * FROM guide_ch').fetchall(), key=lambda r: order.get(r['guide'], 99)):
+        for r in sorted(store.read(con, 'SELECT * FROM guide_ch'), key=lambda r: order.get(r['guide'], 99)):
             ids.setdefault(r['id'], r['eid'])
             land[r['eid']] = c.country(r['id']) or ('sa' if r['guide'] in arab else '')
             if r['base']:
@@ -349,7 +370,7 @@ def link_guide():
             key = c.loose(r['id'])
             if len(key) > 2 and (key not in alike or (any(x in r['id'] for x in langs) and r['guide'] == alike[key][0])):
                 alike[key] = (r['guide'], r['eid'])
-        chans = con.execute('SELECT key, src, tvg_id, tvg_name, base FROM channels').fetchall()
+        chans = store.read(con, 'SELECT key, src, tvg_id, tvg_name, base FROM channels')
         # Arabic channels from elsewhere (France24Arabic.fr) belong with the Arab ones
         arabic = {r['tvg_id'].split('@')[0].lower() for r in chans if r['src'] == 'arabic' and r['tvg_id']}
 

@@ -51,7 +51,7 @@ class Checkup(threading.Thread):
             time.sleep(.5)
         if self.halt:
             return None
-        return bool(play.alive(ch, 5, True) or play.alive(ch, 8, True))         # twice before it is called off
+        return bool(play.alive(ch, 5, True, True) or play.alive(ch, 8, True, True))         # twice before it is called off
 
     def go(self, bar):
         found = [ch for ch in library._channels(self.gid) if can(ch)]

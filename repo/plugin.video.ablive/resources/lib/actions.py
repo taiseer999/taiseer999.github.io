@@ -66,7 +66,7 @@ def add_source():
             return
         src.update(type='xtream', url=xtream.clean_base(base), user=user, **{'pass': pw})
     elif pick == 1:
-        link = D().input(c.T(30177), 'http://')
+        link = c.link(D().input(c.T(30177), 'http://'))
         if not re.match(r'https?://.+', link, re.I):
             return
         # a get.php link is an Xtream login: that way films, series and catch-up come along
@@ -94,7 +94,7 @@ def add_source():
             if not D().yesno('AB Live', c.T(30180)):
                 return
     elif 'epg' not in src:
-        src['epg'] = D().input(c.T(30181))
+        src['epg'] = c.link(D().input(c.T(30181)))
     store.save_source(src)
     run_refresh(src['id'])
     _reload()
@@ -141,6 +141,8 @@ def edit_source(sid):
         store.save_source(s)
     else:
         text = D().input(options[pick][0], s.get(what, ''))
+        if what in ('url', 'epg') and s['type'] == 'm3u':
+            text = c.link(text) or text
         if text or what in ('epg', 'ua'):
             s[what] = xtream.clean_base(text) if what == 'url' and s['type'] == 'xtream' else text
             if s['type'] == 'xtream' and what in ('url', 'user', 'pass'):         # the login itself changed: check it before it counts
