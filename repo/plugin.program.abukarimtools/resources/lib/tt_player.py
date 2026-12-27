@@ -101,7 +101,11 @@ KEYMAP_PATH = KEYMAP_DIR + 'abk-tizentube-player.xml'
 SCRIPT = 'special://home/addons/%s/resources/lib/tt_player.py' % ADDON_ID
 # 5.2.37: keys taken over only while a YouTube video plays (written when it starts, removed when it
 # ends). Named to load after every other keymap (Kodi reads them alphabetically; later wins).
-YT_KEYMAP_PATH = KEYMAP_DIR + 'zzzzz-abk-tizentube-youtube.xml'
+# 5.2.83: a name of its own, loaded after the old one. kodi.log 2026-12-27 07:49-07:54 (AM9): AB Tools updated
+# without a restart, so the engine of 5.2.81 was still alive and wrote its keymap (no Back) into the same file
+# within the same millisecond; whichever came last decided what Back did.
+YT_KEYMAP_PATH = KEYMAP_DIR + 'zzzzzz-abk-youtube-keys.xml'
+YT_KEYMAP_OLD = KEYMAP_DIR + 'zzzzz-abk-tizentube-youtube.xml'
 YT_KEYS = ((('keyboard', 'return'), ('keyboard', 'enter'), ('keyboard', 'up'), ('keyboard', 'down'),
             ('remote', 'select'), ('remote', 'enter'), ('remote', 'up'), ('remote', 'down')))
 # 5.2.82: Back over a playing YouTube video closes it, as in YouTube's TV app (Kodi's own Back leaves the video
@@ -533,6 +537,8 @@ class Engine(object):
             return
         self.guard_at = time.time()
         sync_keymap(self.cfg)
+        if self.keys_on is not None:
+            youtube_keys(*self.keys_on)          # does nothing while the file is as it should be
         try:
             from resources.lib import invoker_rescue
             invoker_rescue.sync_keymap()
@@ -540,9 +546,15 @@ class Engine(object):
             pass
 
     def loop(self):
+        from resources.lib import svc_state
         sync_youtube_sponsorblock(self.cfg)
+        _remove_old_keymap()
         _log('engine started')
         while not self.monitor.abortRequested():
+            if not svc_state.still_mine():       # 5.2.83: AB Tools was updated - the new version's engine has it
+                _log('a newer AB Tools service is live - this engine stops')
+                self._close_prompt()
+                return                           # the keymap is the new engine's now
             try:
                 self.tick()
                 self._guard_keymaps()
@@ -1223,6 +1235,16 @@ def youtube_keys(bar, back, ask=False):
         _log('YouTube keys %s' % ('taken over (%s)' % ', '.join(taken) if wanted else 'given back'))
     except Exception as e:
         _log('YouTube keys failed (ignored): %s' % e, xbmc.LOGWARNING)
+
+
+def _remove_old_keymap():
+    """The while-YouTube-plays keymap under its name before 5.2.83 (left by a crash or an older engine)."""
+    try:
+        if xbmcvfs.exists(YT_KEYMAP_OLD):
+            xbmcvfs.delete(YT_KEYMAP_OLD)
+            xbmc.executebuiltin('Action(reloadkeymaps)')
+    except Exception as e:
+        _log('old YouTube keymap not removed (ignored): %s' % e, xbmc.LOGWARNING)
 
 
 def sync_keymap(cfg=None):

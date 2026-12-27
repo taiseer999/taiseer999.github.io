@@ -2,7 +2,8 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
-      "v": "5.2.82",
+      "v": "5.2.83",
+      "from": "5.2.82",
       "en": [
         "YouTube: the Back button closes the video at once, without the menu. Two presses or off can be chosen in the custom player's settings."
       ],

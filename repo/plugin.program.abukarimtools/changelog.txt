@@ -1,4 +1,9 @@
-v5.2.82  (2026-12-27)
+v5.2.83  (2026-12-27)
+- YouTube: Back closed the video only some of the time after AB Tools was
+  updated without a restart (kodi.log 2026-12-27 07:49-07:54): the player engine
+  of the version before kept running and wrote its own keys into the same keymap
+  file. The keymap has its own file now, loaded last, is checked while a video
+  plays, and an engine stops once a newer AB Tools service is live.
 - YouTube: Back closes the playing video and returns to where it was opened
   from, as in YouTube's TV app. Before, Back left it playing behind the menus
   and Stop was in the bar's gear menu. With the player bar open, the first Back
