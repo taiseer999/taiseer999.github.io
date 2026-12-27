@@ -343,7 +343,7 @@ def copies(ch):
     if not found:
         c.notify(c.T(30419))
         return None
-    return pick(c.T(30421), [(c.show_name(x['name']), x['key'], '', '%s   %s' % (names.get(x['src'], ''), x['grp']), x['logo']) for x in found], c.show_name(ch['name']))
+    return pick(c.T(30421), [(c.show_name(x['name']), x['key'], '', '%s   %s' % (names.get(x['src'], ''), library.group_name(x['grp'])), x['logo']) for x in found], c.show_name(ch['name']))
 
 
 def watch(ch, listed=None, gid='all', guide=None, fresh=False):

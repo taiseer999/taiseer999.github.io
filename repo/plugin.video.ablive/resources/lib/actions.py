@@ -12,7 +12,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from resources.lib import common as c, phone, play, refresh, sports, store, xtream
+from resources.lib import common as c, library, phone, play, refresh, sports, store, xtream
 from resources.lib.leagues import LEAGUES
 
 D = xbmcgui.Dialog
@@ -226,7 +226,7 @@ def choose_groups():
     rows = store.rows('SELECT src, grp, COUNT(*) n, MIN(idx) i FROM channels GROUP BY src, grp ORDER BY src, i')
     keys = ['%s|%s' % (r['src'], r['grp']) for r in rows]
     many = len({r['src'] for r in rows}) > 1
-    labels = ['%s  (%d)%s' % (r['grp'] or c.T(30124), r['n'], '  [%s]' % names.get(r['src'], '') if many else '') for r in rows]
+    labels = ['%s  (%d)%s' % (library.group_name(r['grp']) or c.T(30124), r['n'], '  [%s]' % names.get(r['src'], '') if many else '') for r in rows]
     picks = D().multiselect(c.T(30162), labels, preselect=[i for i, k in enumerate(keys) if k not in data['hidden']])
     if picks is None:
         return

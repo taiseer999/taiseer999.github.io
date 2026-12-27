@@ -962,3 +962,7 @@ msgstr ""
 msgctxt "#30499"
 msgid "Free US channels"
 msgstr ""
+
+msgctxt "#30500"
+msgid "US picks"
+msgstr ""

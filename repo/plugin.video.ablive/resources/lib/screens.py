@@ -267,7 +267,7 @@ def choose_channel(g):
     n = c.norm(ask(c.T(30104))).strip()
     from resources.lib.views import visible
     some = [ch for ch in visible() if n and n in c.norm(ch['name'])][:80]
-    key = pick(sports.title(g), [(ch['name'], ch['key'], '', ch['grp'], ch['logo']) for ch in some]) if some else None
+    key = pick(sports.title(g), [(ch['name'], ch['key'], '', library.group_name(ch['grp']), ch['logo']) for ch in some]) if some else None
     if not key:
         return None
     data = store.user()

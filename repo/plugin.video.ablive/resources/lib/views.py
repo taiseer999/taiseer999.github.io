@@ -137,6 +137,7 @@ def recent(ls):
 
 
 def groups(ls):
+    from resources.lib import library
     found, names = {}, {s['id']: s['name'] for s in store.sources()}
     for ch in visible():
         g = found.setdefault((ch['src'], ch['grp']), [0, ''])
@@ -144,7 +145,7 @@ def groups(ls):
         g[1] = g[1] or ch['logo']
     many = len({k[0] for k in found}) > 1
     for (src, grp), (count, logo) in found.items():
-        label = grp or c.T(30124)
+        label = library.group_name(grp) or c.T(30124)
         if many:
             label += '  [COLOR gray]%s[/COLOR]' % names.get(src, '')
         li = xbmcgui.ListItem(label, str(count))

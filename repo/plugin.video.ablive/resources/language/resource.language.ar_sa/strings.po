@@ -962,3 +962,7 @@ msgstr "القنوات الأمريكية"
 msgctxt "#30499"
 msgid "Free US channels"
 msgstr "قنوات أمريكية مجانية"
+
+msgctxt "#30500"
+msgid "US picks"
+msgstr "مختارات أمريكية"

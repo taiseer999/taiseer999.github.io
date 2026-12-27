@@ -27,6 +27,8 @@ NAMES = {'General': 'عامة', 'News': 'أخبار', 'Religious': 'دينية',
 
 def group_name(title):
     """iptv-org names its groups in English."""
+    if (title or '').strip() == '★ Favorites':   # free-us-tv's own picks: not to be taken for yours
+        return c.T(30500)
     return NAMES.get(title, title) if c.arabic() else title
 
 
