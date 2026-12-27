@@ -1,3 +1,24 @@
+v5.2.84  (2026-12-27)
+- YouTube, custom layout: the sizes, order and look of TizenTube Cobalt, measured
+  on its home screen at 1920x1080 (abk_tvtt v5):
+  * Three tiles of 528x297 to a row (were four of 368x207), 36 px apart, from
+    x 156; the next one shows at the edge. "Tiles per row" at Standard is three;
+    a number chosen for the layout before goes back to it once (kept as
+    columns_before in youtube_tv_look.json), one chosen from now on stays.
+  * Names in bold on two lines, then the channel, then views and age, which move
+    up under a one-line name. The focused tile's are white, the others' grey.
+    New skin fonts abk_yt_name/name4/name5/line/line5/shelf/head (patcher).
+  * Rounder pictures, a duration badge as wide as its text.
+  * Side menu: thin outline icons, filled for the page shown; Search, Home,
+    Shorts / Subscriptions, library, history / topics, a line between them;
+    Custom settings and Settings always at its foot (list 110). It pushes the
+    page aside instead of darkening it.
+  * The search box is a pill and leaves with the first row; the rows move up.
+  * Search results, uploads and comments are cut into rows as wide as the page.
+  * Custom settings: TizenTube's panel of cards at the side (at the left in
+    Arabic): sections, then a section's settings in their place; Back returns.
+  * The clock stands in line with the search box.
+
 v5.2.83  (2026-12-27)
 - YouTube: Back closed the video only some of the time after AB Tools was
   updated without a restart (kodi.log 2026-12-27 07:49-07:54): the player engine

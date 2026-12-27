@@ -26,7 +26,11 @@ version's own template has: a version that needs something new opens with its ow
   Arabic    (5.2.52) right to left, as TizenTube in Arabic: the side menu on the right, the header, channel page and
             search mirrored, and the rows starting on the right - each row is handed to Kodi in reverse with the
             focused tile in the last slot (YouTube's window code still sees its own order through RTLList), Left
-            and Right swapped on the rows. Off in TizenTube > Appearance ('tt_rtl')."""
+            and Right swapped on the rows. Off in TizenTube > Appearance ('tt_rtl').
+  measures  (5.2.84) TizenTube Cobalt's own, measured on its home screen at 1920x1080: three tiles to a row unless
+            the viewer chose a number (tt_measures), its text sizes (ROLES), the header going with the first
+            row, a side menu of outline icons that pushes the page aside, Settings at its foot (list 110), and the
+            settings as TizenTube's panel at the side"""
 import json
 import math
 import os
@@ -41,7 +45,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '4'
+VERSION = '5'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 AB = 'special://home/addons/plugin.program.abukarimtools/resources/youtube_tv/'
 TEMPLATE = 'abk_tizentube.xml'
@@ -51,6 +55,7 @@ MARK = '<!-- abk-tt -->'
 ROWS3 = (200, 201, 202)
 TABS, SUBSCRIBE = 210, 211
 HEADER_SEARCH = 220
+FOOT = 110  # the side menu's foot: the custom settings, Settings
 KEYS, SUGGEST, KEYROW = 300, 301, 302
 RAIL_ENTRY = 'abk_tt'
 
@@ -58,18 +63,35 @@ RAIL_ENTRY = 'abk_tt'
 # the details panel (plot, plot.scroll) and the rail's tint.
 DROPPED = {'plot', 'plot.scroll', 'tint'}
 
-# TizenTube's measures, from YouTube's (tv/skin.py geometry): rows from the top of the page
-ROW0_TITLE = 170     # under the header (its search box: 52-128)
-TITLE_TO_ROW = 66   # the row's name clear of the focused tile's grown frame
-ROW_GAP = 20
-CHANNEL_SHIFT = 242  # the rows' drop on a channel (no header there), under its banner, Subscribe and tabs
-TITLE_H = 70         # a tile's title: two lines
-LINE_H = 32          # its channel, then its views - age
+# TizenTube Cobalt's measures at 1920x1080
+STD_COLUMNS = 3       # tiles to a row ('columns' 0 in the settings: standard)
+LEFT, RIGHT = 156, 1811  # the first tile's left edge and the last whole tile's right edge
+TILE_GAP = 36
+PAD = 20              # a tile's picture in its slot
+ROW0_TITLE = 173      # under the header (its search box: 68-140)
+TITLE_TO_ROW = 56
+ROW_GAP = 36
+CHANNEL_SHIFT = 202   # the rows' drop on a channel (no header there), under its banner, Subscribe and tabs
+TOP_SHIFT = -112      # the rows' rise once the header is gone (the second row and on)
+FRAME = 8             # the focus frame's reach outside the picture
+LINE_H = 38           # a tile's channel, then its views - age
+# tiles to a row -> (title's box, the channel's line under it, how far that rises under a one-line title,
+#                    the title's font role, the lines' font role)
+TEXT = {3: (108, 100, -46, 'name', 'line'), 4: (92, 86, -40, 'name4', 'line'), 5: (80, 74, -34, 'name5', 'line5'),
+        6: (80, 74, -34, 'name5', 'line5')}
+# This layout's font roles: (size, bold). AB Tools registers abk_yt_<role> in the skin (patcher._YT_FONTS, same sizes)
+ROLES = {'name': (31, True), 'name4': (26, True), 'name5': (23, True), 'line': (22, False), 'line5': (19, False),
+         'shelf': (27, True), 'head': (31, True)}
+FALLBACKS = {'name': 'row_title', 'name4': 'tile_title', 'name5': 'tile_title', 'line': 'tile_meta',
+             'line5': 'tile_meta', 'shelf': 'row_title', 'head': 'row_title'}
+BADGES = (66, 80, 108, 166)  # a badge's width by its text (abk.bw 1-4)
 
 # YouTube's app's side menu, top to bottom (YouTube's guide ids); anything else keeps its place after these
 RAIL_ORDER = ('accounts', 'search', 'FEwhat_to_watch', 'FEtopics', 'shorts', 'FEsubscriptions',
               'subscribed_channels', 'local_subscriptions', 'all_subscriptions', 'FEmy_youtube', 'FElibrary',
               'FEhistory', 'favourites')
+# then the topics, by their icon: the order of YouTube's 2026 side menu
+TOPIC_ORDER = ('news', 'live', 'podcasts', 'music', 'gaming', 'sports', 'movies')
 
 KB_COLUMNS = 6  # keys to a row (abk_tizentube.xml panel 300: 6 x 107)
 KB_AR = list('ابتثجحخدذرزسشصضطظعغفقكلمنهويءةىأإآؤئ')
@@ -98,8 +120,7 @@ _TEXT = {
     'sec_player': ('Player', 'المشغّل'),
     'sec_sb': ('SponsorBlock', 'SponsorBlock'),
     'sec_more': ('AB Tools', 'AB Tools'),
-    'hint': ('OK changes a setting. The window is laid out again when you close this.',
-             'يغيّر زرّ موافق الإعداد، وتُعاد تهيئة النافذة عند الإغلاق.'),
+    'hint': ('Changes to the look show when you close this', 'تظهر تغييرات المظهر عند الإغلاق'),
     'tt_layout': ('Custom layout', 'التخطيط الخاص'),
     'tt_avatar': ('Account picture', 'صورة الحساب'),
     'avatar_none': ('None', 'لا توجد'),
@@ -131,6 +152,7 @@ _TEXT = {
     'more': ('All of these settings in AB Tools', 'كل هذه الإعدادات في AB Tools'),
     'youtube_settings': ("YouTube add-on's settings", 'إعدادات إضافة يوتيوب'),
     'default': ("YouTube's", 'افتراضي يوتيوب'),
+    'standard': ('Standard (3)', 'قياسي (3)'),
     'off': ('Off', 'إيقاف'),
     'never': ('Never', 'أبداً'),
     'whole': ('Whole video', 'الفيديو كاملاً'),
@@ -238,36 +260,100 @@ def is_main_template(template):
             and 'id="201"' in template and 'id="100"' in template)
 
 
-def tt_measures(g):
-    """YouTube's measures with TizenTube's rows (three, from the top) and the preview inside the focused tile."""
+def columns_of(cfg=None):
+    """Tiles to a row: the viewer's choice, else TizenTube's three."""
+    chosen = (read_config() if cfg is None else cfg).get('columns')
+    return chosen if chosen in TEXT else STD_COLUMNS
+
+
+def tt_fonts(skin, fonts, columns):
+    """The window's fonts with this layout's own roles: abk_yt_<role> where the skin has it (AB Tools registers them),
+    else the skin's closest, else the font of the YouTube role next to it."""
+    fonts = dict(fonts or {})
+    found = {}
+    try:
+        path, height = skin._skin_font_xml()
+        listed = skin.read_fonts(path, skin._fontset(), height)
+        names = {font[0] for font in listed}
+        found = skin.pick_fonts(listed, ROLES)
+        found.update({role: 'abk_yt_' + role for role in ROLES if 'abk_yt_' + role in names})
+    except Exception as exc:
+        _log('fonts: %s' % exc, xbmc.LOGWARNING)
+    for role in ROLES:
+        fonts[role] = found.get(role) or fonts.get(FALLBACKS[role]) or 'font13'
+    fonts['name'], fonts['line'] = fonts[TEXT[columns][3]], fonts[TEXT[columns][4]]
+    return fonts
+
+
+def tt_measures(g, columns=STD_COLUMNS):
+    """TizenTube's measures for rows of `columns` tiles, over YouTube's own (whatever else a version has stays):
+    the rows from the top and the preview inside the focused tile."""
     g = dict(g)
-    # under the picture: the title on two lines, the channel, then views - age (YouTube's app)
-    g['ch'] = int(g['title']) + TITLE_H - 2
-    g['meta2'] = g['ch'] + LINE_H
-    g['ch_focused'] = int(g['title_focused']) + TITLE_H - 2
-    g['meta2_focused'] = g['ch_focused'] + LINE_H
-    g['slot_h'] = g['meta2_focused'] + LINE_H + 10
-    slot_h = int(g['slot_h'])
+    title_h, to_channel, rise = TEXT[columns][:3]
+    slot = float(RIGHT + TILE_GAP - LEFT) / columns
+    w = int(round(slot)) - TILE_GAP
+    h = int(round(w * 9 / 16.0))
+    top = 2 * FRAME
+    centre = top + h / 2.0
+    title = top + h + 24
+    icon = int(h * 0.36)
+    g.update({
+        'w': w, 'h': h, 'pad': PAD, 'top': top, 'slot_w': w + TILE_GAP,
+        'title': title, 'title_focused': title,
+        'zoom_x': PAD + w // 2, 'zoom_y': int(centre),
+        'frame_left': PAD - FRAME, 'frame_top': top - FRAME, 'frame_w': w + 2 * FRAME, 'frame_h': h + 2 * FRAME,
+        'round_left': PAD + (w - h) // 2, 'rframe_left': PAD + (w - h) // 2 - FRAME,
+        'icon': icon, 'icon_left': PAD + (w - icon) // 2, 'icon_top': top + (h - icon) // 2,
+        'text_left': PAD + 24, 'text_w': w - 48,
+        'cpic_left': PAD + 20, 'cpic_top': top + 20,
+        'ctext_left': PAD + 92, 'ctext_top': top + 16, 'ctext_w': w - 112, 'ctext_h': h - 29,
+        'cfade_top': top + h - 83,
+        'prog_left': PAD, 'prog_top': top + h - 6, 'prog_w': w,
+        'badge_left': PAD + w - 130, 'badge_top': top + h - 47,
+        'title_h': title_h, 'one_line': rise,
+    })
+    for n, width in enumerate(BADGES, 1):
+        g['badge%d_left' % n] = PAD + w - width - 10
+    # under the picture: the title on two lines, the channel, then views - age
+    g['ch'] = g['ch_focused'] = title + to_channel
+    g['meta2'] = g['meta2_focused'] = g['ch'] + LINE_H
+    g['meta'], g['meta_focused'] = g['ch'], g['ch_focused']
+    slot_h = g['slot_h'] = g['meta2'] + 36
+    g['list_left'] = LEFT - PAD
+    g['list_w'] = SCREEN_W - g['list_left']
     g['row0_title'] = ROW0_TITLE
     g['row0_list'] = ROW0_TITLE + TITLE_TO_ROW
-    g['row1_title'] = g['row0_list'] + slot_h + ROW_GAP
-    g['row1_list'] = g['row1_title'] + TITLE_TO_ROW
-    g['row2_title'] = g['row1_list'] + slot_h + ROW_GAP
-    g['row2_list'] = g['row2_title'] + TITLE_TO_ROW
-    g['ch_shift'] = CHANNEL_SHIFT
-    g['pv_left'] = 160 + int(g['pad'])
-    g['pv_top'] = g['row0_list'] + int(g['top'])
-    g['pv_cx'] = 160 + int(g['zoom_x'])
-    g['pv_cy'] = g['row0_list'] + int(g['zoom_y'])
+    for row in (1, 2):
+        g['row%d_title' % row] = g['row%d_list' % (row - 1)] + slot_h + ROW_GAP
+        g['row%d_list' % row] = g['row%d_title' % row] + TITLE_TO_ROW
+    g['ch_shift'], g['top_shift'] = CHANNEL_SHIFT, TOP_SHIFT
+    g['pv_left'] = g['list_left'] + PAD
+    g['pv_top'] = g['row0_list'] + top
+    g['pv_cx'] = g['list_left'] + g['zoom_x']
+    g['pv_cy'] = g['row0_list'] + g['zoom_y']
     return g
+
+
+SCREEN_W = 1920
+RAIL_W = 466      # the open side menu
+RAIL_PUSH = 336   # how far it moves the page (closed, it is 130 wide)
+_OPEN = 'Control.HasFocus(100) | Control.HasFocus(%d)' % FOOT
+
+
+def fill_in(template):
+    """The template's own marks: the side menu open / shut, the page's move aside, AB Tools' pictures."""
+    push = ('<animation effect="slide" end="%d,0" time="180" tween="cubic" easing="out" condition="%s">Conditional'
+            '</animation>' % (RAIL_PUSH, _OPEN))
+    return (template.replace('@push@', push).replace('@open@', '[%s]' % _OPEN).replace('@shut@', '![%s]' % _OPEN))
 
 
 # ---- right to left -----------------------------------------------------------------------------------
 
-SCREEN_W = 1920
-RTL_EDGE = 1740       # the rows end here: the focused tile, grown and framed, stays clear of the side menu (1790-)
+# the rows end here, the slot of the focused tile: its picture ends 156 from the right, as it starts left to right
+RTL_EDGE = SCREEN_W - LEFT + TILE_GAP - PAD
 ROW_IDS = ('200', '201', '202')
-MIRROR_INSIDE = ('100', '301')  # lists whose items are mirrored too (the side menu, the suggestions)
+MIRROR_INSIDE = ('100', '110', '301', '10', '20')  # lists whose items are mirrored too (the side menu and its foot,
+# the suggestions, the settings panel's)
 _ALIGN = {None: 'right', 'left': 'right', 'right': 'left'}
 
 
@@ -284,7 +370,7 @@ def rtl_measures(g):
     g['rtl_list_left'] = RTL_EDGE - slots * slot_w
     g['rtl_list_w'] = slots * slot_w
     g['rtl_focus'] = slots - 1
-    g['rtl_title_w'] = RTL_EDGE - pad - 40
+    g['rtl_title_w'] = SCREEN_W - LEFT - 40
     g['rtl_pv_left'] = RTL_EDGE - slot_w + pad
     g['rtl_pv_cx'] = RTL_EDGE - slot_w + int(g['zoom_x'])
     return g
@@ -391,18 +477,20 @@ def rtl_transform(template):
             for group in include.findall('control'):
                 left = _num(group, 'left')
                 if left is not None:
-                    _set(group, 'left', 440 - left - 48)
+                    _set(group, 'left', RAIL_W - left - 48)
     # the mark sits before the root element, which the parser leaves out: abk_tvlook needs it
     return '<?xml version="1.0" encoding="UTF-8"?>\n%s\n%s' % (MARK, ET.tostring(root, encoding='unicode'))
 
 
-_CLOCK = re.compile(r'(<control type="label"><left>)1380(</left><top>22</top><width>500</width><height>60</height>'
+_CLOCK = re.compile(r'(<control type="label"><left>)1380(</left><top>)22(</top><width>500</width><height>60</height>'
                     r'<align>)right(</align>)')
 
 
-def rtl_after(xml):
-    """What abk_tvlook adds at the top right (its clock) goes to the top left, clear of the side menu."""
-    return _CLOCK.sub(r'\g<1>40\g<2>left\g<3>', xml)
+def place_clock(xml, right_to_left):
+    """What abk_tvlook adds at the top right (its clock) goes where the logo was: in line with the search box and the
+    tiles' far edge, at the left when the page reads from the right."""
+    left, align = (SCREEN_W - RIGHT, 'left') if right_to_left else (RIGHT - 500, 'right')
+    return _CLOCK.sub(r'\g<1>%d\g<2>74\g<3>%s\g<4>' % (left, align), xml)
 
 
 class RTLList(object):
@@ -456,24 +544,36 @@ class RTLList(object):
 def _patch_skin(skin, window_mod):
     render = skin.render
     rows2 = tuple(getattr(window_mod, 'ROWS', (200, 201)))
+    columns_setting = skin.columns_setting
+
+    def columns():
+        if enabled() and not _state['reason']:
+            return columns_of()
+        return columns_setting()
+
+    skin.columns_setting = columns
 
     def rendered(template, *args, **kwargs):
         _state['active'] = False
         if is_main_template(template) and enabled():
             try:
                 with open(_path(TEMPLATE), encoding='utf-8') as handle:
-                    ours = handle.read()
+                    ours = fill_in(handle.read())
                 gap = missing(template, ours)
                 if gap:
                     _state['reason'] = gap
                     _log('this YouTube version needs %s - its own layout is used' % gap, xbmc.LOGWARNING)
                 else:
                     args = list(args)
-                    if len(args) >= 4:
-                        args[3] = tt_measures(args[3] or skin.geometry())
-                    else:
-                        kwargs['measures'] = tt_measures(kwargs.get('measures') or skin.geometry())
                     cfg = read_config()
+                    count = columns_of(cfg)
+                    if len(args) >= 4:
+                        args[3] = tt_measures(args[3] or skin.geometry(), count)
+                    else:
+                        kwargs['measures'] = tt_measures(kwargs.get('measures') or skin.geometry(), count)
+                    args[0] = tt_fonts(skin, args[0], count)
+                    _state['name_px'] = ROLES[TEXT[count][3]][0]
+                    _state['tile_w'] = (args[3] if len(args) >= 4 else kwargs['measures'])['w']
                     zoom = cfg.get('zoom', 105)
                     if cfg.get('clock'):  # abk_tvlook's clock takes that corner
                         ours = re.sub(r'<!--abk-logo-->.*?<!--/abk-logo-->', '', ours, flags=re.S)
@@ -494,11 +594,13 @@ def _patch_skin(skin, window_mod):
             except Exception as exc:
                 _log('template: %s - YouTube\'s own layout is used' % exc, xbmc.LOGWARNING)
         window_mod.ROWS = ROWS3 if _state['active'] else rows2
+        if 'model' in _NS:  # a grid (search results, uploads) as wide as a row; YouTube's own layout: its own
+            _NS['model'].GRID_COLUMNS = count if _state['active'] else _NS['grid']
         _log('laid out: %s' % ((('TizenTube, right to left' if _state.get('rtl') else 'TizenTube')
                                  if _state['active'] else "YouTube's own")))
         xml = render(template, *args, **kwargs)
-        if _state['active'] and _state.get('rtl') and isinstance(xml, str):
-            xml = rtl_after(xml)
+        if _state['active'] and isinstance(xml, str):
+            xml = place_clock(xml, bool(_state.get('rtl')))
         return xml
 
     skin.render = rendered
@@ -537,43 +639,51 @@ def _patch_window(window_mod, skin, items):
     # -- the side menu
     def _load_rail(self):
         base['_load_rail'](self)
-        if not active():
-            return
-        try:
-            entries = list(self.entries)
-            settings = [e for e in entries if e.get('id') == 'settings']
-            rest = [e for e in entries if e.get('id') != 'settings']
-            rank = {entry_id: i for i, entry_id in enumerate(RAIL_ORDER)}
-            first = sorted((e for e in rest if e.get('id') in rank), key=lambda e: rank[e['id']])
-            others = [e for e in rest if e.get('id') not in rank]
-            tt = {'id': RAIL_ENTRY, 'title': _t('tt'), 'target': {'type': RAIL_ENTRY}, 'thumb': '',
-                  'art': _media('tt_tune.png')}
-            self.entries = first + others + [tt] + settings
-            self._fill_rail()
-        except Exception as exc:
-            _log('side menu: %s' % exc, xbmc.LOGWARNING)
 
     def _fill_rail(self):
-        base['_fill_rail'](self)
+        s = st(self)
         if not active():
-            return
-        picture = avatar_path()
-        if not picture:
-            return
+            if s.get('foot') and not any(e.get('id') == 'settings' for e in self.entries):
+                self.entries = list(self.entries) + [e for e in s['foot'] if e.get('id') != RAIL_ENTRY]
+            s['foot'] = []
+            return base['_fill_rail'](self)
         try:
-            index = self.rail_ids.index('accounts')
-            li = self.getControl(rail_ids).getListItem(index)
-            li.setArt({'icon': picture, 'thumb': picture})
-            li.setProperty('round', '1')
-        except (ValueError, RuntimeError, AttributeError):
-            pass
+            _arrange(self, s)
+        except Exception as exc:
+            _log('side menu: %s' % exc, xbmc.LOGWARNING)
+        base['_fill_rail'](self)
+        rail = self.getControl(rail_ids)
+        picture = avatar_path()
+        for index, entry_id in enumerate(self.rail_ids):
+            try:
+                li = rail.getListItem(index)
+                if entry_id == 'accounts' and picture:
+                    li.setArt({'icon': picture, 'thumb': picture})
+                    li.setProperty('round', '1')
+                elif li.getProperty('round') != '1':
+                    _outline(li)
+                if entry_id in s.get('seps', ()):
+                    li.setProperty('sep', '1')
+            except (RuntimeError, AttributeError):
+                pass
+        try:
+            foot = self.getControl(FOOT)
+            keep = foot.getSelectedPosition() if foot.size() else 0
+            foot.reset()
+            for entry in s['foot']:
+                li = items.rail_item(entry)
+                _outline(li)
+                foot.addItem(li)
+            foot.selectItem(max(0, min(keep, len(s['foot']) - 1)))
+        except (RuntimeError, AttributeError) as exc:
+            _log("side menu's foot: %s" % exc, xbmc.LOGWARNING)
 
     def _open_entry(self, entry):
         if entry.get('id') == RAIL_ENTRY:
             open_settings(self, skin)
             return
         base['_open_entry'](self, entry)
-        if active() and entry.get('id') == 'search' and self.getFocusId() != rail_ids:
+        if active() and entry.get('id') == 'search' and self.getFocusId() not in (rail_ids, FOOT):
             self.setFocusId(KEYS)
             if kodi_keyboard():
                 _kodi_input(self)
@@ -596,6 +706,7 @@ def _patch_window(window_mod, skin, items):
         base['_show_rows'](self)
         self.setProperty('abk.q.hint', _t('search_hint'))
         self.setProperty('abk.sub', '1' if len(self.stack) > 1 else '')
+        self.setProperty('abk.top', '1' if self.top > (1 if s['skip_tabs'] else 0) and not searching else '')
         self.setProperty('abk.search', '1' if searching else '')
         if searching:
             _show_search(self)
@@ -626,7 +737,7 @@ def _patch_window(window_mod, skin, items):
             self.setFocusId(KEYS)
 
     def _back(self, focus):
-        base['_back'](self, focus)
+        base['_back'](self, rail_ids if focus == FOOT else focus)
         if active() and self.getProperty('abk.search') and self.getFocusId() != rail_ids:
             self.setFocusId(SUGGEST)
 
@@ -647,6 +758,9 @@ def _patch_window(window_mod, skin, items):
         li = base['_tile'](self, row, item)
         if active():
             _split_meta(li, item)
+            li.setProperty('abk.bw', _badge_width(li.getProperty('badge')))
+            if _one_line(li.getLabel()):
+                li.setProperty('abk.one', '1')
         return li
 
     # -- right to left: the rows in reverse for Kodi, in YouTube's order for its code
@@ -679,6 +793,12 @@ def _patch_window(window_mod, skin, items):
     def onClick(self, control_id):  # noqa: N802
         if active():
             try:
+                if control_id == FOOT:
+                    foot = st(self).get('foot') or []
+                    position = self.getControl(FOOT).getSelectedPosition()
+                    if 0 <= position < len(foot):
+                        self._guarded(self._open_entry, foot[position])
+                    return None
                 if control_id == KEYS:
                     return _type_key(self)
                 if control_id == KEYROW:
@@ -713,6 +833,67 @@ def _patch_window(window_mod, skin, items):
 
 
 _NS = {}
+
+
+def _arrange(window, s):
+    """The side menu's entries in YouTube's order: search, home and Shorts; subscriptions and the library; topics, a
+    line between the three; the custom settings and Settings apart, for its foot."""
+    entries = list(window.entries)
+    settings = [e for e in entries if e.get('id') == 'settings']
+    if settings or not s.get('foot'):
+        tt = {'id': RAIL_ENTRY, 'title': _t('tt'), 'target': {'type': RAIL_ENTRY}, 'thumb': '',
+              'art': _media('tt_tune.png')}
+        s['foot'] = [tt] + settings
+    rest = [e for e in entries if e.get('id') not in ('settings', RAIL_ENTRY)]
+    rank = {entry_id: i for i, entry_id in enumerate(RAIL_ORDER)}
+    topics = {name: i for i, name in enumerate(TOPIC_ORDER)}
+
+    def topic(entry):
+        name = os.path.basename(_NS['items'].rail_icon(entry)).replace('icon_', '').replace('.png', '')
+        return topics.get(name, len(topics))
+
+    known = sorted((e for e in rest if e.get('id') in rank), key=lambda e: rank[e['id']])
+    others = [e for e in rest if e.get('id') not in rank]
+    channels = [e for e in others if e.get('thumb') and (e.get('pinned') or e.get('channel'))]
+    plain = sorted((e for e in others if e not in channels), key=topic)  # stable: YouTube's order within a kind
+    middle = rank['FEsubscriptions']
+    groups = [[e for e in known if rank[e['id']] < middle], [e for e in known if rank[e['id']] >= middle] + channels,
+              plain]
+    groups = [g for g in groups if g]
+    s['seps'] = [g[0]['id'] for g in groups[1:]]
+    window.entries = [e for g in groups for e in g]
+
+
+def _outline(li):
+    """A side menu entry's icon as an outline, and YouTube's own filled one for the page shown."""
+    path = li.getArt('icon') or ''
+    name = os.path.basename(path)
+    ours = _media(name.replace('icon_', 'rail_')) if name.startswith('icon_') else ''
+    li.setArt({'icon': ours if ours and os.path.exists(ours) else path, 'fill': path})
+
+
+def _patch_grid(model):
+    """Rows of a single list cut for another number of tiles are cut again before it grows."""
+    add = model.Screen._add_grid_items
+
+    def _add_grid_items(self, items, token):
+        rows, count = self.rows[self.grid['start']:], model.GRID_COLUMNS
+        if any(len(r.items) != count for r in rows[:-1]) or (rows and len(rows[-1].items) > count):
+            del self.rows[self.grid['start']:]
+        return add(self, items, token)
+
+    model.Screen._add_grid_items = _add_grid_items
+
+
+def _one_line(title):
+    """Whether a title surely fits one line of its tile (its channel then sits right under it)."""
+    size, width = _state.get('name_px') or 33, _state.get('tile_w') or 528
+    return bool(title) and len(title) * size * 0.72 <= width
+
+
+def _badge_width(text):
+    n = len(text or '')
+    return '1' if n <= 4 else '2' if n == 5 else '3' if n <= 8 else '4'
 
 
 class _Swapped(object):
@@ -1071,7 +1252,7 @@ def _sections():
             ('tt_layout', 'bool', None, None),
             ('bg', 'choice', colours, colour_labels),
             ('rail', 'choice', colours, colour_labels),
-            ('columns', 'choice', [0, 3, 4, 5, 6], [default, '3', '4', '5', '6']),
+            ('columns', 'choice', [0, 3, 4, 5, 6], [_t('standard'), '3', '4', '5', '6']),
             ('zoom', 'choice', [100, 105, 110, 115], ['100%', '105%', '110%', '115%']),
             ('clock', 'choice', [0, 1, 2, 3], [off, _t('kodi_fmt'), _t('h24'), _t('h12')]),
             ('clock_secs', 'bool', None, None),
@@ -1128,21 +1309,32 @@ class TTSettings(xbmcgui.WindowXMLDialog):
     def __init__(self, *args, **kwargs):
         self.sections = _sections()
         self.section = 0
+        self.open = False  # a section's settings are shown, not the sections
         self.changed = set()
         self.after = None  # what to do once closed ('more', 'youtube_settings')
 
     def onInit(self):  # noqa: N802 (Kodi API)
-        self.setProperty('title', _t('tt'))
-        self.setProperty('hint', _t('hint'))
         side = self.getControl(10)
         side.reset()
         for _key, label, icon, _opts in self.sections:
             li = xbmcgui.ListItem(label)
             li.setArt({'icon': _media(icon)})
             side.addItem(li)
-        side.selectItem(self.section)
-        self._fill()
-        self.setFocusId(20)
+        self._show(None)
+
+    def _show(self, section):
+        """The panel's sections (None), or a section's settings in their place, as TizenTube's panels open."""
+        self.open = section is not None
+        self.setProperty('title', self.sections[section][1] if self.open else _t('tt'))
+        self.setProperty('hint', _t('tt') if self.open else _t('hint'))
+        self.setProperty('sec', '1' if self.open else '')
+        if self.open:
+            self.section = section
+            self._fill()
+            self.setFocusId(20)
+        else:
+            self.getControl(10).selectItem(self.section)
+            self.setFocusId(10)
 
     def _fill(self, keep=0):
         cfg = read_config()
@@ -1168,18 +1360,16 @@ class TTSettings(xbmcgui.WindowXMLDialog):
         control.selectItem(max(0, min(keep, control.size() - 1)))
 
     def onAction(self, action):  # noqa: N802
-        if action.getId() in (9, 10, 92):
+        if action.getId() in (9, 92) and self.open:
+            self._show(None)
+        elif action.getId() in (9, 10, 92):
             self.close()
-            return
-        if self.getFocusId() == 10:
-            position = self.getControl(10).getSelectedPosition()
-            if position != self.section and 0 <= position < len(self.sections):
-                self.section = position
-                self._fill()
 
     def onClick(self, control_id):  # noqa: N802
         if control_id == 10:
-            self.setFocusId(20)
+            position = self.getControl(10).getSelectedPosition()
+            if 0 <= position < len(self.sections):
+                self._show(position)
             return
         if control_id != 20:
             return
@@ -1265,6 +1455,14 @@ def _render_settings(skin):
     """The settings window for the current skin's fonts, beside YouTube's window."""
     with open(_path(SETTINGS_TEMPLATE), encoding='utf-8') as handle:
         xml = handle.read()
+    right = rtl_wanted()
+    if right:
+        try:
+            xml = rtl_transform(xml)
+        except Exception as exc:
+            right = False
+            _log('settings, right to left: %s' % exc, xbmc.LOGWARNING)
+    xml = xml.replace('@chev@', 'chev_left' if right else 'chev_right')
     fonts = skin.current_fonts()
     fallback = getattr(skin, 'FALLBACK', 'font13')
     xml = re.sub(r'@font:(\w+)@', lambda m: fonts.get(m.group(1), fallback), xml)
@@ -1299,6 +1497,22 @@ def open_settings(window, skin):
         window._lay_out_again()
 
 
+def _go_standard():
+    """Once, after the update to 5.2.84: the standard tile size in place of a number chosen for the layout before (kept
+    as 'columns_before'). A number chosen after that stays."""
+    try:
+        cfg = read_config()
+        if cfg.get('tt_std') or not cfg.get('tt_layout', True):
+            return
+        changes = {'tt_std': 1}
+        if cfg.get('columns'):
+            changes.update({'columns': 0, 'columns_before': cfg['columns']})
+        write_config(changes)
+        _log('standard sizes (tiles per row before: %s)' % (cfg.get('columns') or 0))
+    except Exception as exc:
+        _log('standard sizes: %s' % exc, xbmc.LOGWARNING)
+
+
 # ---- wiring -----------------------------------------------------------------------------------------
 
 def apply():
@@ -1311,6 +1525,7 @@ def apply():
         skin = importlib.import_module(tv + '.skin')
         window_mod = importlib.import_module(tv + '.window')
         items = importlib.import_module(tv + '.items')
+        model = importlib.import_module(tv + '.model')
     except Exception as exc:
         _log('no TV window (%s) - nothing done' % exc, xbmc.LOGWARNING)
         return
@@ -1322,4 +1537,10 @@ def apply():
     except Exception as exc:
         _log('skipped (%s) - YouTube\'s own layout' % exc, xbmc.LOGWARNING)
         return
+    _NS.update(model=model, grid=getattr(model, 'GRID_COLUMNS', 4))
+    try:
+        _patch_grid(model)
+    except Exception as exc:
+        _log('grids: %s' % exc, xbmc.LOGWARNING)
+    _go_standard()
     _log('v%s applied' % VERSION)

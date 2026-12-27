@@ -132,11 +132,12 @@ def run():
     changed = False
     while True:
         secs = T(32726)
+        standard = 32884 if cfg['tt_layout'] else 32720   # 5.2.84: the custom layout's three
         rows = [
             ('tt_layout', '%s: %s' % (T(32859), _on(cfg['tt_layout']))),   # 5.2.45: abk_tvtt.py
             ('bg', '%s: %s' % (T(32703), _color_label(cfg['bg']))),
             ('rail', '%s: %s' % (T(32704), _color_label(cfg['rail']))),
-            ('columns', '%s: %s' % (T(32705), cfg['columns'] or T(32720))),
+            ('columns', '%s: %s' % (T(32705), cfg['columns'] or T(standard))),
             ('zoom', '%s: %d%%' % (T(32721), cfg['zoom'])),
             ('previews', '%s: %s' % (T(32706), _on(cfg['previews']))),
             ('delay', '%s: %d %s' % (T(32707), cfg['delay'], secs)),
@@ -172,7 +173,7 @@ def run():
         if key in ('bg', 'rail'):
             value = _pick_color(cfg[key])
         elif key == 'columns':
-            value = _choose(T(32705), COLUMNS, [T(32720) if c == 0 else str(c) for c in COLUMNS], cfg['columns'])
+            value = _choose(T(32705), COLUMNS, [T(standard) if c == 0 else str(c) for c in COLUMNS], cfg['columns'])
         elif key == 'zoom':
             value = _choose(T(32721), ZOOMS, ['%d%%' % z for z in ZOOMS], cfg['zoom'])
         elif key in ('clock', 'dearrow'):

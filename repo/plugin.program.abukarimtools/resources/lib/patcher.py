@@ -8050,6 +8050,15 @@ _YT_FONTS = (  # (name, bold, size, linespacing) - sizes at 1080 lines
     ('abk_yt_tile_meta',    False, '20', ''),
     ('abk_yt_rail',         False, '28', ''),
     ('abk_yt_badge',        True,  '19', ''),
+    # 5.2.84: the custom layout's own (abk_tvtt.ROLES): a tile's name by tiles per row, its lines, the shelf's name,
+    # the search box - TizenTube's sizes
+    ('abk_yt_name',         True,  '31', '0.9'),
+    ('abk_yt_name4',        True,  '26', '0.9'),
+    ('abk_yt_name5',        True,  '23', '0.9'),
+    ('abk_yt_line',         False, '22', ''),
+    ('abk_yt_line5',        False, '19', ''),
+    ('abk_yt_shelf',        True,  '27', ''),
+    ('abk_yt_head',         True,  '31', ''),
 )
 _YT_UNSUITABLE = re.compile(r'mono|clock|weather|flag|italic|thin|light|symbol|icon', re.I)
 _YT_PARAM_RE = re.compile(r'<param\s+name\s*=\s*"(font_regular|font_bold)"\s*>\s*([^<]*?)\s*</param>')
