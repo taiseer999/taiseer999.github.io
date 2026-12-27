@@ -1,3 +1,14 @@
+v4.6.1
+- Accounts > TMDb Helper + MasterWork > Authorize all of TMDb Helper (new):
+  TMDb account, keys (OMDb, MDBList, Gemini, TVDb, Fanart.tv, RatingPosterDB
+  on one phone page) and Trakt, one after the other. The missing steps are
+  ticked, any step can be skipped.
+  * For TMDb Helper alone: nothing is written to another add-on.
+  * Trakt uses TMDb Helper's own sign-in: no sync list, Kodi is not closed.
+  * Missing TMDb Helper modules are installed after one question.
+  * Kept apart from the shared accounts and stronger inside TMDb Helper;
+    put back after a build (all but Trakt).
+
 v4.6.0
 - Accounts > TMDb Helper + MasterWork (new): what TMDb Helper and the
   MasterWork skin need, entered once in the wizard and written to both.

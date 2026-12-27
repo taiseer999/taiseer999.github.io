@@ -91,6 +91,12 @@ def _targets():
     return out
 
 
+def _own(addon_id, label):
+    """Set for TMDb Helper alone (tmdbh_only.py): the shared value stays out."""
+    from acctmgr.modules.auth import tmdbh_only
+    return addon_id != hub.SKIN and ('access' if label == 'account' else label) in tmdbh_only.held()
+
+
 def _same(label, a, b):
     if label != 'account' or not (a and b):
         return a == b
@@ -124,7 +130,7 @@ def push(force=False):
     """Returns the labels written."""
     done = []
     for addon_id, label, get, put, value in _targets():
-        if not value:
+        if not value or _own(addon_id, label):
             continue
         try:
             now = get()
@@ -148,7 +154,7 @@ def push(force=False):
 def clear(ids):
     """Remove these ('tmdb', 'omdb', ..., 'mdblist', 'account') where they are the wizard's."""
     for addon_id, label, get, put, value in _targets():
-        if label not in ids or not value:
+        if label not in ids or not value or _own(addon_id, label):
             continue
         try:
             if _same(label, get(), value):
@@ -235,7 +241,9 @@ class Auth:
                 now = get()
             except Exception:
                 now = ''
-            if value and _same(label, now, value):
+            if _own(addon_id, label) and not _empty(label, now):
+                text = green % hub.T(30483)
+            elif value and _same(label, now, value):
                 text = green % hub.T(30482)                 # same as the wizard
             elif not _empty(label, now):
                 text = (red if value else green) % hub.T(30483)     # has its own

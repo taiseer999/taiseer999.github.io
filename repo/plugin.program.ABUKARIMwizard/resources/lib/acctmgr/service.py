@@ -329,6 +329,12 @@ def SyncManager():  # Auto-sync credentials with recently installed/supported ad
 	except Exception:
 		log_utils.error("Startup Usenet Startup Sync FAILED")
 
+	try:	# what was set for TMDb Helper alone, first: it wins there
+		from acctmgr.modules.auth import tmdbh_only
+		tmdbh_only.push()
+	except Exception:
+		log_utils.error("Startup TMDb Helper only Sync FAILED")
+
 	try:	# TMDb account + keys: TMDb Helper and MasterWork, only what is empty there
 		from acctmgr.modules.sync import tmdb_skin_sync
 		tmdb_skin_sync.push()

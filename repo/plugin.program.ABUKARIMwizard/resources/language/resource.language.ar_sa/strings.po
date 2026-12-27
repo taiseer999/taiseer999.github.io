@@ -2467,3 +2467,39 @@ msgstr "هل تريد حذف تسجيل دخول TMDb ومفاتيح TMDb وOMDb
 msgctxt "#30437"
 msgid "Scan the code, sign in, then press:"
 msgstr "امسح الرمز وسجّل الدخول ثم اضغط:"
+
+msgctxt "#30438"
+msgid "Lists, watchlist and extra ratings."
+msgstr "القوائم وقائمة المشاهدة وتقييمات إضافية."
+
+msgctxt "#30439"
+msgid "TMDb Helper needs these small modules: {}[CR]Install them now?"
+msgstr "يحتاج TMDb Helper إلى هذه الوحدات الصغيرة: {}[CR]هل تريد تثبيتها الآن؟"
+
+msgctxt "#30507"
+msgid "TMDb Helper: sync with"
+msgstr "خدمة المزامنة في TMDb Helper"
+
+msgctxt "#30508"
+msgid "API keys"
+msgstr "مفاتيح API"
+
+msgctxt "#30509"
+msgid "TMDb Helper is not installed."
+msgstr "لم يُثبَّت TMDb Helper."
+
+msgctxt "#30511"
+msgid "Authorize all of TMDb Helper"
+msgstr "توثيق TMDb Helper بالكامل"
+
+msgctxt "#30518"
+msgid "Remove what was set only for TMDb Helper: TMDb account and keys? If Trakt was signed in there, it asks about that next."
+msgstr "هل تريد حذف ما ضُبط لـ TMDb Helper وحده: حساب TMDb والمفاتيح؟ وإن كان Trakt مفعّلًا فيه فسيُسأل عنه بعد ذلك."
+
+msgctxt "#30521"
+msgid "TMDb account, all keys on one phone page, and Trakt - for TMDb Helper alone, no other add-on is touched. Any step can be skipped."
+msgstr "حساب TMDb، وكل المفاتيح في صفحة واحدة على الجوال، ثم Trakt؛ لـ TMDb Helper وحده دون أي إضافة أخرى. يمكن تخطي أي خطوة."
+
+msgctxt "#30522"
+msgid "Revoke TMDb Helper only"
+msgstr "إلغاء توثيق TMDb Helper وحده"

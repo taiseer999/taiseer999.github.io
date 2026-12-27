@@ -245,6 +245,7 @@ def _tmdbskin_rows(am, label, icon, state):
         add_dir(color(local_string(text)), _run(action), 25, icon, addon_fanart, COLOR2(local_string(desc)), isFolder=False)
     add_dir(COLOR4(f'[B]{label}[/B]   [{state or local_string(30407)}]'), '', '', icon, addon_fanart,
             COLOR2(local_string(30456)), isFolder=False)
+    row(30511, 'tmdbhOnlyAuth', 30521)                                            # TMDb Helper alone
     row(30497, 'tmdbskinLoginAuth', 30457)                                        # TMDb account
     row(30498, 'tmdbskinAuth', 30458)                                             # keys, by phone
     for key in ('trakt', 'mdblist'):
@@ -257,6 +258,8 @@ def _tmdbskin_rows(am, label, icon, state):
     row(30414, 'tmdbskinViewer', 30415)
     if state:
         row(30416, 'tmdbskinRevoke', 30417, COLOR3)
+    if am.getSetting('tmdbh.only'):
+        row(30522, 'tmdbhOnlyRevoke', 30521, COLOR3)
     row(30426, 'ShowSupported_TMDbSkin', 30427)
 
 

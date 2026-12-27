@@ -2437,3 +2437,39 @@ msgstr ""
 msgctxt "#30437"
 msgid "Scan the code, sign in, then press:"
 msgstr ""
+
+msgctxt "#30438"
+msgid "Lists, watchlist and extra ratings."
+msgstr ""
+
+msgctxt "#30439"
+msgid "TMDb Helper needs these small modules: {}[CR]Install them now?"
+msgstr ""
+
+msgctxt "#30507"
+msgid "TMDb Helper: sync with"
+msgstr ""
+
+msgctxt "#30508"
+msgid "API keys"
+msgstr ""
+
+msgctxt "#30509"
+msgid "TMDb Helper is not installed."
+msgstr ""
+
+msgctxt "#30511"
+msgid "Authorize all of TMDb Helper"
+msgstr ""
+
+msgctxt "#30518"
+msgid "Remove what was set only for TMDb Helper: TMDb account and keys? If Trakt was signed in there, it asks about that next."
+msgstr ""
+
+msgctxt "#30521"
+msgid "TMDb account, all keys on one phone page, and Trakt - for TMDb Helper alone, no other add-on is touched. Any step can be skipped."
+msgstr ""
+
+msgctxt "#30522"
+msgid "Revoke TMDb Helper only"
+msgstr ""

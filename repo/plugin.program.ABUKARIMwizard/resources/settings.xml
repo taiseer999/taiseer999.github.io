@@ -57,6 +57,7 @@
 		<setting id="ai.mistral_key" type="text" default="" visible="false" />
 		<setting id="ai.tmdb_key" type="text" default="" visible="false" />
 		<setting id="ai.omdb_key" type="text" default="" visible="false" />
+		<setting id="tmdbh.only" type="text" default="" visible="false" />
 		<setting id="tmdb.access" type="text" default="" visible="false" />
 		<setting id="tmdb.skin" type="text" default="" visible="false" />
 		<setting id="tmdb.username" type="text" default="" visible="false" />

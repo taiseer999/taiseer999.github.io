@@ -1085,6 +1085,17 @@ elif action in ('tmdbskinLoginAuth', 'tmdbskinAuth'):
                 control.notification(tmdb_skin.NAME, tmdb_skin.T(30453), icon=tmdb_skin.icon)
         xbmc.executebuiltin('Container.Refresh')
 
+elif action == 'tmdbhOnlyAuth':                 # TMDb Helper alone, step by step
+        from acctmgr.modules.auth import tmdbh_only
+        tmdbh_only.run()
+        xbmc.executebuiltin('Container.Refresh')
+
+elif action == 'tmdbhOnlyRevoke':
+        from acctmgr.modules.auth import tmdbh_only
+        if tmdbh_only.revoke():
+                control.notification(tmdbh_only.NAME, tmdbh_only.T(30453), icon=tmdbh_only.ICON)
+        xbmc.executebuiltin('Container.Refresh')
+
 elif action == 'tmdbskinReSync':
         from acctmgr.modules.auth import tmdb_skin
         from acctmgr.modules.sync import tmdb_skin_sync
@@ -1134,7 +1145,7 @@ elif action == 'allRevoke':
                 'aiostreams.uuid',
                 'subs.subdl_key', 'subs.subsource_key',
                 'aiostreams.meta', 'usenet.provider', 'usenet.indexers',
-                'tmdb.access', 'tmdb.skin', 'tmdb.tvdb_key', 'tmdb.fanart_key', 'tmdb.rpdb_key',
+                'tmdbh.only', 'tmdb.access', 'tmdb.skin', 'tmdb.tvdb_key', 'tmdb.fanart_key', 'tmdb.rpdb_key',
         ) + tuple('ai.%s_key' % p for p in ('gemini', 'groq', 'cerebras', 'openrouter', 'openai',
                                               'deepseek', 'grok', 'claude', 'mistral', 'tmdb', 'omdb'))
 
@@ -1248,6 +1259,8 @@ elif action == 'allRevoke':
         try:                                    # before AI Servers: the two share keys
                 from acctmgr.modules.sync import tmdb_skin_sync
                 from acctmgr.modules.auth import tmdb_skin
+                from acctmgr.modules.auth import tmdbh_only
+                tmdbh_only.revoke(ask=False)
                 tmdb_skin_sync.clear(('mdblist',))
                 if tmdb_skin.authorized():
                         tmdb_skin_sync.Auth().tmdbskin_revoke()

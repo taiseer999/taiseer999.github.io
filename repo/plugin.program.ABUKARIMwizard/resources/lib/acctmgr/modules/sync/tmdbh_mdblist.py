@@ -83,6 +83,8 @@ def ensure_settings():
 def set_key(key):
     if not enabled():
         raise RuntimeError('MDBList provider not installed/enabled')
+    from acctmgr.modules.auth import tmdbh_only     # a key for TMDb Helper alone wins there (4.6.1)
+    key = tmdbh_only.held().get('mdblist') or key
     addon = xbmcaddon.Addon(PROVIDER)
     # 4.3.6: write only a changed key - every write makes TMDb Helper re-read
     # its sync settings (kodi.log 2026-12-16: "Invalid setting type" at boot)
@@ -166,5 +168,6 @@ def startup_install():
 
 def revoke():
     control.setSetting(PENDING, 'false')
-    if installed():
+    from acctmgr.modules.auth import tmdbh_only
+    if installed() and 'mdblist' not in tmdbh_only.held():
         xbmcaddon.Addon(PROVIDER).setSettingString('apikey', '')

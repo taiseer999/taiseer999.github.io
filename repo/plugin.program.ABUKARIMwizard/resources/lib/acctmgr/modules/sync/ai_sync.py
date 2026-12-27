@@ -79,6 +79,10 @@ def installed(addon_id):
 
 def _wanted(addon_id, m):
     w = {}
+    if addon_id == GEMINI:                      # a key for TMDb Helper alone wins there (4.6.1)
+        from acctmgr.modules.auth import tmdbh_only
+        if 'gemini' in tmdbh_only.held():
+            return w
     for am_key, sid in MAP[addon_id].items():
         if m.get(am_key):
             w[sid] = m[am_key]
