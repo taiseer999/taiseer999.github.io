@@ -5413,6 +5413,6 @@ msgid "Press Back again to close the video"
 msgstr ""
 
 msgctxt "#32884"
-msgid "Standard (3)"
+msgid "Standard"
 msgstr ""
 

@@ -65,7 +65,7 @@ def _monitor():
             _SHARED['monitor'] = xbmc.Monitor()
         return _SHARED['monitor']
 
-DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
+DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 100, 'previews': True, 'delay': 3, 'length': 40,
             'sound': True, 'fullscreen': True, 'autoplay': True,
             'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0, 'tt_layout': True}
 CLOCKS = (0, 1, 2, 3)  # off, Kodi's format, 24-hour, 12-hour

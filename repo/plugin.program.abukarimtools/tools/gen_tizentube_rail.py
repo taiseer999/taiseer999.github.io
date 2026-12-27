@@ -12,7 +12,7 @@ import cairocffi as cairo
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join('resources', 'youtube_tv', 'media')
 S = 96
-LINE = 1.7
+LINE = 1.9
 
 
 def surface(w=S, h=S, units=24.0):
@@ -196,6 +196,33 @@ def plate(name, w, h, r):
     surf.write_to_png(os.path.join(OUT, name + '.png'))
 
 
+def frame():
+    """The focused tile's frame: 8 px, right around the picture's rounded corners."""
+    surf, c = surface(96, 96, None)
+    rrect(c, 0, 0, 96, 96, 24)
+    rrect(c, 8, 8, 80, 80, 16)
+    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+    c.fill()
+    surf.write_to_png(os.path.join(OUT, 'frame.png'))
+
+
+def bookmark(c):
+    poly(c, (5.4, 3.4), (18.6, 3.4), (18.6, 20.6), (12, 16.2), (5.4, 20.6))
+    c.stroke()
+
+
+def people(c):
+    circle(c, 9, 8, 3.6)
+    c.arc(9, 20, 6.4, math.pi, 2 * math.pi)
+    c.close_path()
+    c.stroke()
+    c.arc(15.6, 8, 3.6, -math.pi * .5, math.pi * .5)
+    c.stroke()
+    c.move_to(17.4, 14.2)
+    c.curve_to(20, 15, 21.6, 17.4, 21.6, 20)
+    c.stroke()
+
+
 def small(name, draw):
     surf, c = surface(64, 64)
     c.set_line_width(2.4)
@@ -218,10 +245,11 @@ def box_off(c):
 
 if __name__ == '__main__':
     for fn in (search, home, shorts, subscriptions, library, history, account, gaming, movies, music, news, podcasts,
-               live, sports, topic, settings):
+               live, sports, topic, settings, bookmark, people):
         surface_, ctx_ = surface()
         fn(ctx_)
         surface_.write_to_png(os.path.join(OUT, 'rail_%s.png' % fn.__name__))
+    frame()
     plate('pill', 72, 72, 36)
     plate('card', 32, 32, 13)
     plate('badge', 20, 20, 7)

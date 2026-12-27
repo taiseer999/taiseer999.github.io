@@ -2,12 +2,13 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
-      "v": "5.2.84",
+      "v": "5.2.85",
+      "from": "5.2.84",
       "en": [
-        "YouTube has the TV app's standard look: three large videos to a row, bigger names, outline icons in an ordered side menu with Settings at its foot, and a side panel for the custom settings."
+        "YouTube has the TV app's standard look: large videos in the chosen row and three to a row below it, bigger names, outline icons in an ordered side menu with Settings at its foot, and a side panel for the custom settings."
       ],
       "ar": [
-        "يوتيوب بالمظهر القياسي لتطبيق التلفاز: ثلاثة فيديوهات كبيرة في كل صف، وعناوين أكبر، وأيقونات خطّية في قائمة جانبية مرتّبة والإعدادات في أسفلها، ولوحة جانبية للإعداد الخاص."
+        "يوتيوب بالمظهر القياسي لتطبيق التلفاز: فيديوهات كبيرة في الصف المحدَّد وثلاثة في كل صف تحته، وعناوين أكبر، وأيقونات خطّية في قائمة جانبية مرتّبة والإعدادات في أسفلها، ولوحة جانبية للإعداد الخاص."
       ]
     },
     {

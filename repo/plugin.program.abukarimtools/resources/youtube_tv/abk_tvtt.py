@@ -27,8 +27,8 @@ version's own template has: a version that needs something new opens with its ow
             search mirrored, and the rows starting on the right - each row is handed to Kodi in reverse with the
             focused tile in the last slot (YouTube's window code still sees its own order through RTLList), Left
             and Right swapped on the rows. Off in TizenTube > Appearance ('tt_rtl').
-  measures  (5.2.84) TizenTube Cobalt's own, measured on its home screen at 1920x1080: three tiles to a row unless
-            the viewer chose a number (tt_measures), its text sizes (ROLES), the header going with the first
+  measures  (5.2.84) TizenTube Cobalt's own, measured on its home screen at 1920x1080: three tiles to a row, two larger
+            ones to the focused row (5.2.85), unless the viewer chose a number (tt_measures), its text sizes (ROLES), the header going with the first
             row, a side menu of outline icons that pushes the page aside, Settings at its foot (list 110), and the
             settings as TizenTube's panel at the side"""
 import json
@@ -45,7 +45,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-VERSION = '5'
+VERSION = '6'
 CONFIG = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
 AB = 'special://home/addons/plugin.program.abukarimtools/resources/youtube_tv/'
 TEMPLATE = 'abk_tizentube.xml'
@@ -65,22 +65,23 @@ DROPPED = {'plot', 'plot.scroll', 'tint'}
 
 # TizenTube Cobalt's measures at 1920x1080
 STD_COLUMNS = 3       # tiles to a row ('columns' 0 in the settings: standard)
+BIG_W = 720           # and a tile of the focused row, at standard
 LEFT, RIGHT = 156, 1811  # the first tile's left edge and the last whole tile's right edge
 TILE_GAP = 36
 PAD = 20              # a tile's picture in its slot
 ROW0_TITLE = 173      # under the header (its search box: 68-140)
 TITLE_TO_ROW = 56
-ROW_GAP = 36
+ROW_GAP = 48
 CHANNEL_SHIFT = 202   # the rows' drop on a channel (no header there), under its banner, Subscribe and tabs
 TOP_SHIFT = -112      # the rows' rise once the header is gone (the second row and on)
 FRAME = 8             # the focus frame's reach outside the picture
 LINE_H = 38           # a tile's channel, then its views - age
 # tiles to a row -> (title's box, the channel's line under it, how far that rises under a one-line title,
 #                    the title's font role, the lines' font role)
-TEXT = {3: (108, 100, -46, 'name', 'line'), 4: (92, 86, -40, 'name4', 'line'), 5: (80, 74, -34, 'name5', 'line5'),
+TEXT = {3: (112, 98, -46, 'name', 'line'), 4: (92, 86, -40, 'name4', 'line'), 5: (80, 74, -34, 'name5', 'line5'),
         6: (80, 74, -34, 'name5', 'line5')}
 # This layout's font roles: (size, bold). AB Tools registers abk_yt_<role> in the skin (patcher._YT_FONTS, same sizes)
-ROLES = {'name': (31, True), 'name4': (26, True), 'name5': (23, True), 'line': (22, False), 'line5': (19, False),
+ROLES = {'name': (34, True), 'name4': (26, True), 'name5': (23, True), 'line': (24, False), 'line5': (19, False),
          'shelf': (27, True), 'head': (31, True)}
 FALLBACKS = {'name': 'row_title', 'name4': 'tile_title', 'name5': 'tile_title', 'line': 'tile_meta',
              'line5': 'tile_meta', 'shelf': 'row_title', 'head': 'row_title'}
@@ -152,7 +153,7 @@ _TEXT = {
     'more': ('All of these settings in AB Tools', 'كل هذه الإعدادات في AB Tools'),
     'youtube_settings': ("YouTube add-on's settings", 'إعدادات إضافة يوتيوب'),
     'default': ("YouTube's", 'افتراضي يوتيوب'),
-    'standard': ('Standard (3)', 'قياسي (3)'),
+    'standard': ('Standard', 'قياسي'),
     'off': ('Off', 'إيقاف'),
     'never': ('Never', 'أبداً'),
     'whole': ('Whole video', 'الفيديو كاملاً'),
@@ -285,22 +286,21 @@ def tt_fonts(skin, fonts, columns):
     return fonts
 
 
-def tt_measures(g, columns=STD_COLUMNS):
-    """TizenTube's measures for rows of `columns` tiles, over YouTube's own (whatever else a version has stays):
-    the rows from the top and the preview inside the focused tile."""
-    g = dict(g)
+def tile_measures(w, columns, zoom):
+    """A slot with a picture `w` wide and its text. The focused tile grows from its outer edge (the side menu's side)
+    into the page, so the menu never covers it."""
+    g = {}
     title_h, to_channel, rise = TEXT[columns][:3]
-    slot = float(RIGHT + TILE_GAP - LEFT) / columns
-    w = int(round(slot)) - TILE_GAP
     h = int(round(w * 9 / 16.0))
     top = 2 * FRAME
     centre = top + h / 2.0
-    title = top + h + 24
+    title = top + h + 26
+    title_focused = max(title, int(centre + (h / 2.0 + FRAME) * zoom / 100.0 + 8.5))
     icon = int(h * 0.36)
     g.update({
         'w': w, 'h': h, 'pad': PAD, 'top': top, 'slot_w': w + TILE_GAP,
-        'title': title, 'title_focused': title,
-        'zoom_x': PAD + w // 2, 'zoom_y': int(centre),
+        'title': title, 'title_focused': title_focused,
+        'zoom_x': PAD - FRAME, 'zoom_y': int(centre),
         'frame_left': PAD - FRAME, 'frame_top': top - FRAME, 'frame_w': w + 2 * FRAME, 'frame_h': h + 2 * FRAME,
         'round_left': PAD + (w - h) // 2, 'rframe_left': PAD + (w - h) // 2 - FRAME,
         'icon': icon, 'icon_left': PAD + (w - icon) // 2, 'icon_top': top + (h - icon) // 2,
@@ -315,22 +315,35 @@ def tt_measures(g, columns=STD_COLUMNS):
     for n, width in enumerate(BADGES, 1):
         g['badge%d_left' % n] = PAD + w - width - 10
     # under the picture: the title on two lines, the channel, then views - age
-    g['ch'] = g['ch_focused'] = title + to_channel
-    g['meta2'] = g['meta2_focused'] = g['ch'] + LINE_H
+    g['ch'], g['ch_focused'] = title + to_channel, title_focused + to_channel
+    g['meta2'], g['meta2_focused'] = g['ch'] + LINE_H, g['ch_focused'] + LINE_H
     g['meta'], g['meta_focused'] = g['ch'], g['ch_focused']
-    slot_h = g['slot_h'] = g['meta2'] + 36
+    g['slot_h'] = g['meta2_focused'] + 36
+    return g
+
+
+def tt_measures(g, columns=STD_COLUMNS, big=False, zoom=100):
+    """TizenTube's measures for rows of `columns` tiles, over YouTube's own (whatever else a version has stays):
+    the rows from the top and the preview inside the focused tile. The focused row's have names of their own (b_...):
+    with `big` its tiles are TizenTube's larger ones."""
+    g = dict(g)
+    w = int(round(float(RIGHT + TILE_GAP - LEFT) / columns)) - TILE_GAP
+    g.update(tile_measures(w, columns, 100))
+    first = tile_measures(BIG_W if big else w, columns, zoom)
+    g.update({'b_' + name: value for name, value in first.items()})
     g['list_left'] = LEFT - PAD
     g['list_w'] = SCREEN_W - g['list_left']
     g['row0_title'] = ROW0_TITLE
     g['row0_list'] = ROW0_TITLE + TITLE_TO_ROW
     for row in (1, 2):
-        g['row%d_title' % row] = g['row%d_list' % (row - 1)] + slot_h + ROW_GAP
+        g['row%d_title' % row] = g['row%d_list' % (row - 1)] + (first if row == 1 else g)['slot_h'] + ROW_GAP
         g['row%d_list' % row] = g['row%d_title' % row] + TITLE_TO_ROW
     g['ch_shift'], g['top_shift'] = CHANNEL_SHIFT, TOP_SHIFT
     g['pv_left'] = g['list_left'] + PAD
-    g['pv_top'] = g['row0_list'] + top
-    g['pv_cx'] = g['list_left'] + g['zoom_x']
-    g['pv_cy'] = g['row0_list'] + g['zoom_y']
+    g['pv_top'] = g['row0_list'] + first['top']
+    g['pv_w'], g['pv_h'] = first['w'], first['h']
+    g['pv_cx'] = g['list_left'] + first['zoom_x']
+    g['pv_cy'] = g['row0_list'] + first['zoom_y']
     return g
 
 
@@ -344,6 +357,19 @@ def fill_in(template):
     """The template's own marks: the side menu open / shut, the page's move aside, AB Tools' pictures."""
     push = ('<animation effect="slide" end="%d,0" time="180" tween="cubic" easing="out" condition="%s">Conditional'
             '</animation>' % (RAIL_PUSH, _OPEN))
+    # the focused row (list 200) is drawn with measures of its own (b_...), its snippets too
+    def own(text):
+        return re.sub(r'@g:(\w+)@', r'@g:b_\1@', text).replace('Property(abk.one)', 'Property(abk.one.big)')
+
+    copies = ''.join('<include name="%s_big">%s</include>\n' % (name, own(body)) for name, body in
+                     re.findall(r'<include name="(tile\w*)">(.*?)</include>', template, flags=re.S))
+    start = template.index('<control type="fixedlist" id="200">')
+    end = template.index('</focusedlayout>', start)
+    inside = template.index('<itemlayout', start)
+    row = re.sub(r'@include:(\w+)@', r'@include:\1_big@', own(template[inside:end]))
+    head = template[start:inside].replace('@g:slot_h@', '@g:b_slot_h@')
+    template = template[:start] + head + row + template[end:]
+    template = template.replace('</window>', copies + '</window>')
     return (template.replace('@push@', push).replace('@open@', '[%s]' % _OPEN).replace('@shut@', '![%s]' % _OPEN))
 
 
@@ -363,16 +389,21 @@ def rtl_wanted():
 
 def rtl_measures(g):
     """The rows from the right: the focused tile in the last slot, ending beside the side menu, the slots before
-    it running off the left edge (a part of the next tile shows, as in YouTube's app)."""
+    it running off the left edge (a part of the next tile shows, as in YouTube's app). Badges at the left, and the
+    focused tile grows leftwards."""
     g = dict(g)
-    slot_w, pad = int(g['slot_w']), int(g['pad'])
-    slots = max(1, int(math.ceil(float(RTL_EDGE) / slot_w)))
-    g['rtl_list_left'] = RTL_EDGE - slots * slot_w
-    g['rtl_list_w'] = slots * slot_w
-    g['rtl_focus'] = slots - 1
+    for own in ('', 'b_'):
+        slot_w = int(g[own + 'slot_w'])
+        slots = max(1, int(math.ceil(float(RTL_EDGE) / slot_w)))
+        g[own + 'rtl_list_left'] = RTL_EDGE - slots * slot_w
+        g[own + 'rtl_list_w'] = slots * slot_w
+        g[own + 'rtl_focus'] = slots - 1
+        g[own + 'zoom_x'] = PAD + int(g[own + 'w']) + FRAME
+        for n in range(1, len(BADGES) + 1):
+            g['%sbadge%d_left' % (own, n)] = PAD + 10
     g['rtl_title_w'] = SCREEN_W - LEFT - 40
-    g['rtl_pv_left'] = RTL_EDGE - slot_w + pad
-    g['rtl_pv_cx'] = RTL_EDGE - slot_w + int(g['zoom_x'])
+    g['rtl_pv_left'] = RTL_EDGE - int(g['b_slot_w']) + PAD
+    g['rtl_pv_cx'] = RTL_EDGE - int(g['b_slot_w']) + int(g['b_zoom_x'])
     return g
 
 
@@ -438,9 +469,10 @@ def _walk(parent, width):
             continue
         kind, cid = el.get('type'), el.get('id')
         if cid in ROW_IDS:
-            _set(el, 'left', '@g:rtl_list_left@')
-            _set(el, 'width', '@g:rtl_list_w@')
-            _set(el, 'focusposition', '@g:rtl_focus@')
+            own = 'b_' if cid == ROW_IDS[0] else ''
+            _set(el, 'left', '@g:%srtl_list_left@' % own)
+            _set(el, 'width', '@g:%srtl_list_w@' % own)
+            _set(el, 'focusposition', '@g:%srtl_focus@' % own)
             _swap_nav(el)
             continue
         if kind == 'videowindow' and (el.findtext('left') or '').strip() == '@g:pv_left@':
@@ -567,17 +599,20 @@ def _patch_skin(skin, window_mod):
                     args = list(args)
                     cfg = read_config()
                     count = columns_of(cfg)
+                    zoom = cfg.get('zoom') if cfg.get('zoom') in (100, 105, 110, 115) else SETTING_DEFAULTS['zoom']
+                    big = cfg.get('columns') not in TEXT
                     if len(args) >= 4:
-                        args[3] = tt_measures(args[3] or skin.geometry(), count)
+                        args[3] = tt_measures(args[3] or skin.geometry(), count, big, zoom)
                     else:
-                        kwargs['measures'] = tt_measures(kwargs.get('measures') or skin.geometry(), count)
+                        kwargs['measures'] = tt_measures(kwargs.get('measures') or skin.geometry(), count, big,
+                                                         zoom)
                     args[0] = tt_fonts(skin, args[0], count)
                     _state['name_px'] = ROLES[TEXT[count][3]][0]
-                    _state['tile_w'] = (args[3] if len(args) >= 4 else kwargs['measures'])['w']
-                    zoom = cfg.get('zoom', 105)
+                    laid = args[3] if len(args) >= 4 else kwargs['measures']
+                    _state['tile_w'], _state['big_w'] = laid['w'], laid['b_w']
                     if cfg.get('clock'):  # abk_tvlook's clock takes that corner
                         ours = re.sub(r'<!--abk-logo-->.*?<!--/abk-logo-->', '', ours, flags=re.S)
-                    ours = ours.replace('end="105" center="@g:pv_cx@', 'end="%d" center="@g:pv_cx@' % int(zoom))
+                    ours = re.sub(r'end="105" center="@g:(pv_cx|b_zoom_x)@', r'end="%d" center="@g:\1@' % zoom, ours)
                     _state['rtl'] = False
                     if rtl_wanted():
                         try:
@@ -661,7 +696,7 @@ def _patch_window(window_mod, skin, items):
                     li.setArt({'icon': picture, 'thumb': picture})
                     li.setProperty('round', '1')
                 elif li.getProperty('round') != '1':
-                    _outline(li)
+                    _outline(li, entry_id)
                 if entry_id in s.get('seps', ()):
                     li.setProperty('sep', '1')
             except (RuntimeError, AttributeError):
@@ -759,8 +794,9 @@ def _patch_window(window_mod, skin, items):
         if active():
             _split_meta(li, item)
             li.setProperty('abk.bw', _badge_width(li.getProperty('badge')))
-            if _one_line(li.getLabel()):
-                li.setProperty('abk.one', '1')
+            for name, width in (('abk.one', _state.get('tile_w')), ('abk.one.big', _state.get('big_w'))):
+                if _one_line(li.getLabel(), width):
+                    li.setProperty(name, '1')
         return li
 
     # -- right to left: the rows in reverse for Kodi, in YouTube's order for its code
@@ -864,10 +900,18 @@ def _arrange(window, s):
     window.entries = [e for g in groups for e in g]
 
 
-def _outline(li):
+OWN_ICONS = {'favourites': 'rail_bookmark.png', 'subscribed_channels': 'rail_people.png',
+             'local_subscriptions': 'rail_people.png'}  # YouTube's icons say the same for these as for others
+
+
+def _outline(li, entry_id=''):
     """A side menu entry's icon as an outline, and YouTube's own filled one for the page shown."""
     path = li.getArt('icon') or ''
     name = os.path.basename(path)
+    if entry_id in OWN_ICONS and os.path.exists(_media(OWN_ICONS[entry_id])):
+        path = _media(OWN_ICONS[entry_id])
+        li.setArt({'icon': path, 'fill': path})
+        return
     ours = _media(name.replace('icon_', 'rail_')) if name.startswith('icon_') else ''
     li.setArt({'icon': ours if ours and os.path.exists(ours) else path, 'fill': path})
 
@@ -885,10 +929,18 @@ def _patch_grid(model):
     model.Screen._add_grid_items = _add_grid_items
 
 
-def _one_line(title):
-    """Whether a title surely fits one line of its tile (its channel then sits right under it)."""
-    size, width = _state.get('name_px') or 33, _state.get('tile_w') or 528
-    return bool(title) and len(title) * size * 0.72 <= width
+def _one_line(title, width):
+    """Whether a title surely fits one line `width` wide (its channel then sits right under it): letters counted a
+    little wider than the skins' bold fonts draw them."""
+    size, total = _state.get('name_px') or 34, 0.0
+    for ch in title or '':
+        if ch == ' ':
+            total += 0.32
+        elif '\u0600' <= ch <= '\u06ff':
+            total += 0.0 if '\u064b' <= ch <= '\u0652' else 0.56
+        else:
+            total += 0.85 if ch.isupper() or ch in 'mwMW@%' or ord(ch) > 0x2e80 else 0.64
+    return bool(title) and total * size <= (width or 528)
 
 
 def _badge_width(text):
@@ -1289,7 +1341,7 @@ def _sections():
 
 
 # what each setting is when youtube_tv_look.json doesn't have it (as AB Tools' pages)
-SETTING_DEFAULTS = {'tt_layout': True, 'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'clock': 0,
+SETTING_DEFAULTS = {'tt_layout': True, 'bg': '', 'rail': '', 'columns': 0, 'zoom': 100, 'clock': 0,
                     'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0, 'previews': True, 'delay': 3,
                     'length': 40, 'sound': True, 'fullscreen': True, 'autoplay': True, 'tt_speed': 1.0,
                     'tt_back': 1, 'tt_hide': 6, 'tt_toasts': True, 'audio_ar': True, 'tt_kodi_kb': False, 'tt_rtl': True}
@@ -1502,13 +1554,16 @@ def _go_standard():
     as 'columns_before'). A number chosen after that stays."""
     try:
         cfg = read_config()
-        if cfg.get('tt_std') or not cfg.get('tt_layout', True):
+        done = cfg.get('tt_std') or 0
+        if done >= 2 or not cfg.get('tt_layout', True):
             return
-        changes = {'tt_std': 1}
-        if cfg.get('columns'):
+        changes = {'tt_std': 2}
+        if done < 1 and cfg.get('columns'):
             changes.update({'columns': 0, 'columns_before': cfg['columns']})
+        if cfg.get('zoom', 100) != 100:  # 5.2.85: a frame around the focused tile, which keeps its size
+            changes.update({'zoom': 100, 'zoom_before': cfg['zoom']})
         write_config(changes)
-        _log('standard sizes (tiles per row before: %s)' % (cfg.get('columns') or 0))
+        _log('standard sizes (before: %s tiles per row, zoom %s)' % (cfg.get('columns') or 0, cfg.get('zoom')))
     except Exception as exc:
         _log('standard sizes: %s' % exc, xbmc.LOGWARNING)
 

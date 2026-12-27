@@ -1,3 +1,19 @@
+v5.2.85  (2026-12-27)
+- YouTube, custom layout (abk_tvtt v6), after a photo of the TV app on the box
+  owner's own TV:
+  * The focused row is larger: tiles of 720x405, two and a part of the third.
+    The rows under it keep three of 528x297. With a number of tiles chosen,
+    every row has that size, as before.
+  * The focused tile was cut at the side menu (screenshot 13:26, focused tile at
+    115%): it keeps its size now, with an 8 px frame around it, and a growth
+    chosen in the settings goes into the page, away from the menu. The growth
+    set before goes back to 100% once (kept as zoom_before).
+  * Names larger, on two lines (three were squeezed in); lines larger too.
+    Skin fonts abk_yt_name 34, abk_yt_line 24.
+  * In Arabic the duration is at the picture's left, as in YouTube's app.
+  * Side menu: larger, brighter icons; Favourites and the subscribed channels
+    have icons of their own.
+
 v5.2.84  (2026-12-27)
 - YouTube, custom layout: the sizes, order and look of TizenTube Cobalt, measured
   on its home screen at 1920x1080 (abk_tvtt v5):

@@ -1682,6 +1682,6 @@ STRINGS = {
     32880: ('One press', 'ضغطة واحدة'),
     32881: ('Two presses', 'ضغطتان'),
     32882: ('Off (the video keeps playing behind the menus)', 'متوقف (يستمرّ الفيديو خلف القوائم)'),
-    32884: ('Standard (3)', 'قياسي (3)'),   # 5.2.84: tiles per row, the custom layout's own
+    32884: ('Standard', 'قياسي'),   # 5.2.84: tiles per row, the custom layout's own
     32883: ('Press Back again to close the video', 'اضغط زر الرجوع مرة أخرى لإغلاق الفيديو'),
 }

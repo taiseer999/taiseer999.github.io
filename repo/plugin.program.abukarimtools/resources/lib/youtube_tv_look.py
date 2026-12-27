@@ -28,7 +28,7 @@ from resources.lib.i18n import T
 
 TITLE = 'ABUKARIM TOOLS'
 PATH = xbmcvfs.translatePath('special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json')
-DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 105, 'previews': True, 'delay': 3, 'length': 40,
+DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 100, 'previews': True, 'delay': 3, 'length': 40,
             'sound': True, 'fullscreen': True, 'autoplay': True,
             'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0,
             'audio_ar': True, 'tt_layout': True}
@@ -132,7 +132,7 @@ def run():
     changed = False
     while True:
         secs = T(32726)
-        standard = 32884 if cfg['tt_layout'] else 32720   # 5.2.84: the custom layout's three
+        standard = 32884 if cfg['tt_layout'] else 32720   # 5.2.84: the custom layout's own
         rows = [
             ('tt_layout', '%s: %s' % (T(32859), _on(cfg['tt_layout']))),   # 5.2.45: abk_tvtt.py
             ('bg', '%s: %s' % (T(32703), _color_label(cfg['bg']))),
