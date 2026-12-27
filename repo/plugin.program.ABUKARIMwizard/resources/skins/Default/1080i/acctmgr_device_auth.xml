@@ -119,7 +119,7 @@
                 </control>
 
                 <!-- Step 2 Text -->
-                <control type="label">
+                <control type="label" id="107">
                     <left>0</left>
                     <top>110</top>
                     <width>610</width>

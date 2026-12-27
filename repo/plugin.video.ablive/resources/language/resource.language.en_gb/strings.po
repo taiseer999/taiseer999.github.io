@@ -954,3 +954,11 @@ msgstr ""
 msgctxt "#30497"
 msgid "Hide channels that are off"
 msgstr ""
+
+msgctxt "#30498"
+msgid "US channels"
+msgstr ""
+
+msgctxt "#30499"
+msgid "Free US channels"
+msgstr ""

@@ -1,0 +1,18 @@
+[B]TMDb Helper + MasterWork[/B]
+
+[B]TMDb Helper[/B]
+   TMDb account (watchlist, favourites, ratings, lists)
+   OMDb, Fanart.tv, RatingPosterDB
+   TVDb  -  module script.module.tmdbhelper.sync.tvdb
+   Gemini  -  module script.module.tmdbhelper.sync.gemini
+   Trakt, MDBList  -  from their own sections
+
+[B]MasterWork skin[/B]
+   TMDb account
+   TMDb, OMDb and MDBList keys
+   Trakt  -  through TMDb Helper (skin 0.77.0 or newer)
+
+[B]The same keys also go to[/B]
+   TMDb: AI Search, SubDL.com, Dex Hub
+   OMDb: AI Search
+   Gemini: AI Search, Najd Smart Subtitles, Dex Hub

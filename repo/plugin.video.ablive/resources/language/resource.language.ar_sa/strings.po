@@ -954,3 +954,11 @@ msgstr "العودة إلى الترتيب الأصلي"
 msgctxt "#30497"
 msgid "Hide channels that are off"
 msgstr "إخفاء القنوات المتوقفة"
+
+msgctxt "#30498"
+msgid "US channels"
+msgstr "القنوات الأمريكية"
+
+msgctxt "#30499"
+msgid "Free US channels"
+msgstr "قنوات أمريكية مجانية"

@@ -51,6 +51,9 @@ SERVICES = [
                                                    'deepseek', 'grok', 'claude', 'mistral', 'tmdb', 'omdb')),
                                                                                False, 'AI'),
     ('usenet',     'Usenet',      ('usenet.provider', 'usenet.indexers'),      False, 'Usenet'),
+    ('tmdbskin',   'TMDb Helper + MasterWork',
+                   ('tmdb.access', 'tmdb.skin', 'ai.tmdb_key', 'ai.omdb_key', 'tmdb.tvdb_key', 'tmdb.fanart_key', 'tmdb.rpdb_key'),
+                                                                               False, 'TMDbSkin'),
     ('trakt',      'Trakt',       ('trakt.username', 'trakt.token'),           True,  'Trakt'),
     ('simkl',      'Simkl',       ('simkl.username', 'simkl.token'),           True,  'Simkl'),
     ('mdblist',    'MDBList',     ('mdblist.username', 'mdblist.apikey'),      False, 'MDBList'),
@@ -83,7 +86,7 @@ def _am_icon(key):
 
 
 # Services shown only when the bundled Account Manager ships their module.
-_NEEDS_MODULE = {'simkl': 'simkl.py', 'aiostreams': 'aiostreams.py', 'subtitles': 'subtitles.py', 'ai': 'ai.py', 'usenet': 'usenet.py'}
+_NEEDS_MODULE = {'simkl': 'simkl.py', 'aiostreams': 'aiostreams.py', 'subtitles': 'subtitles.py', 'ai': 'ai.py', 'usenet': 'usenet.py', 'tmdbskin': 'tmdb_skin.py'}
 # Account Viewer is built in: every service has its viewer.
 _AM_VIEWER = tuple(s[0] for s in SERVICES)
 # Services where "Authorize" stays offered after the first account (several accounts in one).
@@ -112,6 +115,11 @@ def _status(am, key):
             except Exception:
                 pass
         return '%s (%d)' % (local_string(30405), n) if n else ''
+    if key == 'tmdbskin':                               # TMDb user name + number of keys
+        ids = _BY_KEY[key][2]
+        keys = sum(1 for sid in ids[2:] if am.getSetting(sid))
+        user = (am.getSetting('tmdb.username') or 'TMDb') if any(am.getSetting(sid) for sid in ids[:2]) else ''
+        return ' + '.join(x for x in (user, local_string(30455).format(keys) if keys else '') if x)
     if key == 'usenet':                                 # the news server's host
         import json as _json
         try:
@@ -193,6 +201,10 @@ def authorize_submenu(name, icon=None):
     state = _status(am, key)
     xbmcplugin.setPluginCategory(HANDLE, label)
 
+    if key == 'tmdbskin':
+        _tmdbskin_rows(am, label, icon, state)
+        return
+
     if state:
         add_dir(COLOR4(f'[B]{label}[/B]   [{state}]'), '', '', icon, addon_fanart,
                 COLOR2(local_string(30406).format(label, state)), isFolder=False)
@@ -225,6 +237,27 @@ def authorize_submenu(name, icon=None):
                 COLOR2(local_string(30431)), isFolder=False)                  # AIOMetadata (optional)
     add_dir(COLOR2(local_string(30426)), _run(f'ShowSupported_{supported}'), 25, icon, addon_fanart,
             COLOR2(local_string(30427)), isFolder=False)                          # Supported add-ons
+
+
+def _tmdbskin_rows(am, label, icon, state):
+    """TMDb Helper + MasterWork: the TMDb account, all keys, and the way to Trakt / MDBList."""
+    def row(text, action, desc, color=COLOR2):
+        add_dir(color(local_string(text)), _run(action), 25, icon, addon_fanart, COLOR2(local_string(desc)), isFolder=False)
+    add_dir(COLOR4(f'[B]{label}[/B]   [{state or local_string(30407)}]'), '', '', icon, addon_fanart,
+            COLOR2(local_string(30456)), isFolder=False)
+    row(30497, 'tmdbskinLoginAuth', 30457)                                        # TMDb account
+    row(30498, 'tmdbskinAuth', 30458)                                             # keys, by phone
+    for key in ('trakt', 'mdblist'):
+        s = _status(am, key)
+        name = _BY_KEY[key][1]
+        add_dir(COLOR2(f'{name}   ') + (COLOR4(f'[{s}]') if s else f'[COLOR FF8F9BA6][{local_string(30407)}][/COLOR]'),
+                '', 27, _am_icon(key), addon_fanart, COLOR2(local_string(30459)), name2=key)
+    if state:
+        row(30412, 'tmdbskinReSync', 30413)
+    row(30414, 'tmdbskinViewer', 30415)
+    if state:
+        row(30416, 'tmdbskinRevoke', 30417, COLOR3)
+    row(30426, 'ShowSupported_TMDbSkin', 30427)
 
 
 def open_am_settings():

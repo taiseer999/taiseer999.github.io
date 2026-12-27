@@ -107,6 +107,7 @@ class BaseDeviceAuth:
 
             window = DeviceAuthWindow(
                 DeviceAuthWindow.XML_FILE, control.addonInfo('path'), 'Default', '1080i')
+            window.code_caption = device_data.get('code_caption') or ''
             window.set_auth_details(qr_path, user_code, verification_url,
                                     title='Authorize %s' % self.provider_name)
             window.show()

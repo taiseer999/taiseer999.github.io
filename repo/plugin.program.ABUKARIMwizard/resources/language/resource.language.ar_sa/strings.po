@@ -2283,3 +2283,187 @@ msgstr "جارٍ تحديث AB Tools وAB Wizard…"
 msgctxt "#30721"
 msgid "Installing %s %s"
 msgstr "جارٍ تثبيت %s %s"
+
+msgctxt "#30455"
+msgid "{} key(s)"
+msgstr "المفاتيح: {}"
+
+msgctxt "#30456"
+msgid "Accounts and keys for TMDb Helper and the MasterWork skin. Entered once here, written to both."
+msgstr "حسابات ومفاتيح TMDb Helper وسمة MasterWork. تُدخل هنا مرة واحدة وتُكتب في الاثنين."
+
+msgctxt "#30457"
+msgid "Scan a code with the phone and approve. Signs in TMDb Helper and the skin; TMDb may ask for a second approval for the skin."
+msgstr "امسح الرمز بالجوال ثم وافق. يسجّل دخول TMDb Helper والسمة، وقد يطلب TMDb موافقة ثانية للسمة."
+
+msgctxt "#30458"
+msgid "TMDb, OMDb, Gemini, TVDb, Fanart.tv and RatingPosterDB on one page on your phone. Every key is checked before it is saved."
+msgstr "مفاتيح TMDb وOMDb وGemini وTVDb وFanart.tv وRatingPosterDB في صفحة واحدة على جوالك. يُتحقق من كل مفتاح قبل حفظه."
+
+msgctxt "#30459"
+msgid "Also used by TMDb Helper and the MasterWork skin (Trakt: skin 0.77.0 or newer)."
+msgstr "يستخدمه أيضًا TMDb Helper وسمة MasterWork (في Trakt: السمة 0.77.0 أو أحدث)."
+
+msgctxt "#30460"
+msgid "Optional: TMDb Helper and the skin have a key built in."
+msgstr "اختياري، ففي TMDb Helper والسمة مفتاح مدمج."
+
+msgctxt "#30461"
+msgid "Ratings of IMDb, Rotten Tomatoes and Metacritic."
+msgstr "تقييمات IMDb وRotten Tomatoes وMetacritic."
+
+msgctxt "#30462"
+msgid "Recommendations by AI."
+msgstr "توصيات الذكاء الاصطناعي."
+
+msgctxt "#30463"
+msgid "Lists and awards of TheTVDB. Optional: TMDb Helper has a key built in."
+msgstr "قوائم TheTVDB وجوائزها. اختياري، ففي TMDb Helper مفتاح مدمج."
+
+msgctxt "#30464"
+msgid "New artwork sooner, with your personal key."
+msgstr "وصول أسرع إلى الصور الجديدة بمفتاحك الشخصي."
+
+msgctxt "#30465"
+msgid "Posters with the ratings on them."
+msgstr "ملصقات تظهر عليها التقييمات."
+
+msgctxt "#30466"
+msgid "Neither TMDb Helper nor the MasterWork skin is installed."
+msgstr "لم يُثبَّت TMDb Helper ولا سمة MasterWork."
+
+msgctxt "#30467"
+msgid "TMDb Helper was not signed in. Sign in only the MasterWork skin?"
+msgstr "لم يُسجَّل دخول TMDb Helper. هل تريد تسجيل دخول سمة MasterWork فقط؟"
+
+msgctxt "#30468"
+msgid "TMDb Helper is signed in. TMDb asks for one more approval for the MasterWork skin. Show the code now?"
+msgstr "سُجّل دخول TMDb Helper. يطلب TMDb موافقة أخرى لسمة MasterWork. هل تريد عرض الرمز الآن؟"
+
+msgctxt "#30469"
+msgid "The key works. Saved."
+msgstr "المفتاح يعمل، وقد حُفظ."
+
+msgctxt "#30470"
+msgid "This key was refused. Not saved."
+msgstr "رُفض هذا المفتاح، ولم يُحفظ."
+
+msgctxt "#30471"
+msgid "A new OMDb key works only after the link in their e-mail."
+msgstr "لا يعمل مفتاح OMDb الجديد إلا بعد فتح الرابط في رسالتهم."
+
+msgctxt "#30472"
+msgid "Saved, but it could not be checked now."
+msgstr "حُفظ المفتاح، لكن تعذّر التحقق منه الآن."
+
+msgctxt "#30473"
+msgid "Saved. This service has no way to check a key."
+msgstr "حُفظ المفتاح. لا توفّر هذه الخدمة طريقة للتحقق منه."
+
+msgctxt "#30474"
+msgid "Enter keys with the phone (all on one page)"
+msgstr "إدخال المفاتيح من الجوال (كلها في صفحة واحدة)"
+
+msgctxt "#30475"
+msgid "Type one key with the remote"
+msgstr "كتابة مفتاح واحد بجهاز التحكم"
+
+msgctxt "#30476"
+msgid "Remove a key"
+msgstr "حذف مفتاح"
+
+msgctxt "#30477"
+msgid "Remove the {} key from the wizard and from the add-ons that got it from here?"
+msgstr "هل تريد حذف مفتاح {} من المعالج ومن الإضافات التي أخذته منه؟"
+
+msgctxt "#30478"
+msgid "{} key removed"
+msgstr "حُذف مفتاح {}"
+
+msgctxt "#30479"
+msgid "TMDb Helper uses this key only with a small module: {}[CR]Install it now?"
+msgstr "لا يستخدم TMDb Helper هذا المفتاح إلا مع وحدة صغيرة: {}[CR]هل تريد تثبيتها الآن؟"
+
+msgctxt "#30480"
+msgid "The module could not be installed: {}[CR]The key is kept in the wizard and written once the module is there."
+msgstr "تعذّر تثبيت الوحدة: {}[CR]المفتاح محفوظ في المعالج، وسيُكتب عند توفر الوحدة."
+
+msgctxt "#30481"
+msgid "TMDb account"
+msgstr "حساب TMDb"
+
+msgctxt "#30482"
+msgid "From the wizard"
+msgstr "من المعالج"
+
+msgctxt "#30483"
+msgid "Has its own"
+msgstr "له قيمته الخاصة"
+
+msgctxt "#30484"
+msgid "Not installed"
+msgstr "غير مثبّت"
+
+msgctxt "#30485"
+msgid "Fill in only the keys you want to add or replace. An empty box changes nothing."
+msgstr "املأ فقط المفاتيح التي تريد إضافتها أو استبدالها. الخانة الفارغة لا تغيّر شيئًا."
+
+msgctxt "#30486"
+msgid "Code on the TV"
+msgstr "الرمز الظاهر على الشاشة"
+
+msgctxt "#30487"
+msgid "The four digits next to the QR code."
+msgstr "الأرقام الأربعة بجانب رمز QR."
+
+msgctxt "#30488"
+msgid "Saved"
+msgstr "تم الحفظ"
+
+msgctxt "#30489"
+msgid "Paste the key here"
+msgstr "الصق المفتاح هنا"
+
+msgctxt "#30490"
+msgid "Get the key"
+msgstr "احصل على المفتاح"
+
+msgctxt "#30491"
+msgid "Check and save"
+msgstr "تحقّق واحفظ"
+
+msgctxt "#30492"
+msgid "Too many wrong codes. Start again on the TV."
+msgstr "محاولات خاطئة كثيرة. ابدأ من جديد على الشاشة."
+
+msgctxt "#30493"
+msgid "Wrong code. Look at the number on the TV and send again."
+msgstr "الرمز غير صحيح. انظر إلى الرقم على الشاشة ثم أرسل من جديد."
+
+msgctxt "#30494"
+msgid "No key was filled in."
+msgstr "لم تُدخل أي مفتاح."
+
+msgctxt "#30495"
+msgid "Done. You can close this page."
+msgstr "اكتمل الحفظ. يمكنك إغلاق هذه الصفحة."
+
+msgctxt "#30496"
+msgid "Writing the accounts..."
+msgstr "جارٍ توزيع الحسابات..."
+
+msgctxt "#30497"
+msgid "Sign in to TMDb (scan a code)"
+msgstr "تسجيل الدخول إلى TMDb (بمسح رمز)"
+
+msgctxt "#30498"
+msgid "Enter the API keys (phone)"
+msgstr "إدخال مفاتيح API (من الجوال)"
+
+msgctxt "#30499"
+msgid "Remove the TMDb sign-in and the TMDb, OMDb, TVDb, Fanart.tv and RatingPosterDB keys from the wizard, TMDb Helper, the skin and the add-ons that got them from here?"
+msgstr "هل تريد حذف تسجيل دخول TMDb ومفاتيح TMDb وOMDb وTVDb وFanart.tv وRatingPosterDB من المعالج وTMDb Helper والسمة والإضافات التي أخذتها منه؟"
+
+msgctxt "#30437"
+msgid "Scan the code, sign in, then press:"
+msgstr "امسح الرمز وسجّل الدخول ثم اضغط:"

@@ -89,7 +89,7 @@ def _wanted(addon_id, m):
 
 class Auth:
 
-    def ai_auth(self):
+    def ai_auth(self, force=True):
         m = ai.master()
         for name, addon_id in SUPPORTED:
             if not installed(addon_id):
@@ -103,6 +103,8 @@ class Auth:
             except Exception as e:
                 log_utils.error('%s AI keys sync failed: %s' % (name, e))
         dexhub_sync.push_ai(m)
+        from acctmgr.modules.sync import tmdb_skin_sync     # TMDb / OMDb key: TMDb Helper and MasterWork
+        tmdb_skin_sync.push(force)
 
     def _clear(self, pids):
         m = ai.master()
@@ -117,6 +119,8 @@ class Auth:
             except Exception as e:
                 log_utils.error('%s AI keys revoke failed: %s' % (name, e))
         dexhub_sync.revoke_ai(m, pids)
+        from acctmgr.modules.sync import tmdb_skin_sync
+        tmdb_skin_sync.clear(tuple(p for p in pids if p in ('tmdb', 'omdb')))
 
     def revoke_one(self, pid):
         self._clear((pid,))

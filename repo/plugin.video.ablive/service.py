@@ -303,6 +303,11 @@ class Service(xbmc.Monitor):
                 refresh.pictures(self.stop_work)
         except Exception as e:
             c.warn('pictures: %r' % e)
+        try:
+            if not self.stop_work():
+                store.shrink()
+        except Exception as e:
+            c.warn('shrink: %r' % e)
 
     def draw(self):
         try:

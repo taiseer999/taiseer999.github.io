@@ -10,6 +10,7 @@ CTRL_CODE = 103
 CTRL_PROGRESS = 104
 CTRL_TIME = 105
 CTRL_LOGO = 106
+CTRL_CODE_CAPTION = 107
 CTRL_QR_GROUP = 110
 CTRL_CANCEL = 200
 
@@ -32,6 +33,7 @@ class DeviceAuthWindow(xbmcgui.WindowXMLDialog):
         self._verification_url = ''
         self._percent = 100
         self._time_text = ''
+        self.code_caption = ''              # instead of 'Enter the authorization code:'
 
     def set_auth_details(self, qr_url, user_code, verification_url, title=''):
         """Set auth details and apply to controls if dialog is ready."""
@@ -72,6 +74,8 @@ class DeviceAuthWindow(xbmcgui.WindowXMLDialog):
         self._safe(CTRL_TITLE, lambda c: c.setLabel(self._title))
         self._safe(CTRL_URL, lambda c: c.setLabel(self._verification_url))
         self._safe(CTRL_CODE, lambda c: c.setLabel(self._user_code))
+        if self.code_caption:
+            self._safe(CTRL_CODE_CAPTION, lambda c: c.setLabel(self.code_caption))
         if self._qr_path:
             self._safe(CTRL_QR, lambda c: c.setImage(self._qr_path, False))
         else:

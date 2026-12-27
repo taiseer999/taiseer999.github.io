@@ -2253,3 +2253,187 @@ msgstr ""
 msgctxt "#30721"
 msgid "Installing %s %s"
 msgstr ""
+
+msgctxt "#30455"
+msgid "{} key(s)"
+msgstr ""
+
+msgctxt "#30456"
+msgid "Accounts and keys for TMDb Helper and the MasterWork skin. Entered once here, written to both."
+msgstr ""
+
+msgctxt "#30457"
+msgid "Scan a code with the phone and approve. Signs in TMDb Helper and the skin; TMDb may ask for a second approval for the skin."
+msgstr ""
+
+msgctxt "#30458"
+msgid "TMDb, OMDb, Gemini, TVDb, Fanart.tv and RatingPosterDB on one page on your phone. Every key is checked before it is saved."
+msgstr ""
+
+msgctxt "#30459"
+msgid "Also used by TMDb Helper and the MasterWork skin (Trakt: skin 0.77.0 or newer)."
+msgstr ""
+
+msgctxt "#30460"
+msgid "Optional: TMDb Helper and the skin have a key built in."
+msgstr ""
+
+msgctxt "#30461"
+msgid "Ratings of IMDb, Rotten Tomatoes and Metacritic."
+msgstr ""
+
+msgctxt "#30462"
+msgid "Recommendations by AI."
+msgstr ""
+
+msgctxt "#30463"
+msgid "Lists and awards of TheTVDB. Optional: TMDb Helper has a key built in."
+msgstr ""
+
+msgctxt "#30464"
+msgid "New artwork sooner, with your personal key."
+msgstr ""
+
+msgctxt "#30465"
+msgid "Posters with the ratings on them."
+msgstr ""
+
+msgctxt "#30466"
+msgid "Neither TMDb Helper nor the MasterWork skin is installed."
+msgstr ""
+
+msgctxt "#30467"
+msgid "TMDb Helper was not signed in. Sign in only the MasterWork skin?"
+msgstr ""
+
+msgctxt "#30468"
+msgid "TMDb Helper is signed in. TMDb asks for one more approval for the MasterWork skin. Show the code now?"
+msgstr ""
+
+msgctxt "#30469"
+msgid "The key works. Saved."
+msgstr ""
+
+msgctxt "#30470"
+msgid "This key was refused. Not saved."
+msgstr ""
+
+msgctxt "#30471"
+msgid "A new OMDb key works only after the link in their e-mail."
+msgstr ""
+
+msgctxt "#30472"
+msgid "Saved, but it could not be checked now."
+msgstr ""
+
+msgctxt "#30473"
+msgid "Saved. This service has no way to check a key."
+msgstr ""
+
+msgctxt "#30474"
+msgid "Enter keys with the phone (all on one page)"
+msgstr ""
+
+msgctxt "#30475"
+msgid "Type one key with the remote"
+msgstr ""
+
+msgctxt "#30476"
+msgid "Remove a key"
+msgstr ""
+
+msgctxt "#30477"
+msgid "Remove the {} key from the wizard and from the add-ons that got it from here?"
+msgstr ""
+
+msgctxt "#30478"
+msgid "{} key removed"
+msgstr ""
+
+msgctxt "#30479"
+msgid "TMDb Helper uses this key only with a small module: {}[CR]Install it now?"
+msgstr ""
+
+msgctxt "#30480"
+msgid "The module could not be installed: {}[CR]The key is kept in the wizard and written once the module is there."
+msgstr ""
+
+msgctxt "#30481"
+msgid "TMDb account"
+msgstr ""
+
+msgctxt "#30482"
+msgid "From the wizard"
+msgstr ""
+
+msgctxt "#30483"
+msgid "Has its own"
+msgstr ""
+
+msgctxt "#30484"
+msgid "Not installed"
+msgstr ""
+
+msgctxt "#30485"
+msgid "Fill in only the keys you want to add or replace. An empty box changes nothing."
+msgstr ""
+
+msgctxt "#30486"
+msgid "Code on the TV"
+msgstr ""
+
+msgctxt "#30487"
+msgid "The four digits next to the QR code."
+msgstr ""
+
+msgctxt "#30488"
+msgid "Saved"
+msgstr ""
+
+msgctxt "#30489"
+msgid "Paste the key here"
+msgstr ""
+
+msgctxt "#30490"
+msgid "Get the key"
+msgstr ""
+
+msgctxt "#30491"
+msgid "Check and save"
+msgstr ""
+
+msgctxt "#30492"
+msgid "Too many wrong codes. Start again on the TV."
+msgstr ""
+
+msgctxt "#30493"
+msgid "Wrong code. Look at the number on the TV and send again."
+msgstr ""
+
+msgctxt "#30494"
+msgid "No key was filled in."
+msgstr ""
+
+msgctxt "#30495"
+msgid "Done. You can close this page."
+msgstr ""
+
+msgctxt "#30496"
+msgid "Writing the accounts..."
+msgstr ""
+
+msgctxt "#30497"
+msgid "Sign in to TMDb (scan a code)"
+msgstr ""
+
+msgctxt "#30498"
+msgid "Enter the API keys (phone)"
+msgstr ""
+
+msgctxt "#30499"
+msgid "Remove the TMDb sign-in and the TMDb, OMDb, TVDb, Fanart.tv and RatingPosterDB keys from the wizard, TMDb Helper, the skin and the add-ons that got them from here?"
+msgstr ""
+
+msgctxt "#30437"
+msgid "Scan the code, sign in, then press:"
+msgstr ""

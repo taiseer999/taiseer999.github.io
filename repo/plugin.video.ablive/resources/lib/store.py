@@ -54,6 +54,26 @@ def db():
         con.close()
 
 
+def shrink():
+    """A guide that is read again leaves the room of the old one empty in the file, and the file never gets smaller by
+    itself. Only when most of it is empty: it takes some seconds."""
+    with db() as con:
+        size, pages, free = (con.execute('PRAGMA ' + x).fetchone()[0] for x in ('page_size', 'page_count', 'freelist_count'))
+    if free * size < 40 << 20 or free * 2 < pages:
+        return False
+    con = sqlite3.connect(c.profile('library.db'), timeout=10, isolation_level=None)
+    try:
+        con.execute('VACUUM')
+        con.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+    except sqlite3.Error as e:                  # in use, or no room for the copy: next time
+        c.log('shrink: %r' % e)
+        return False
+    finally:
+        con.close()
+    c.log('library.db: %d MB given back' % (free * size >> 20))
+    return True
+
+
 def read(con, sql, args=()):
     """[{column: value}], everything in one step. Python's sqlite lets go of the interpreter at each row, and all the
     add-ons in Kodi share one: next to two or three busy ones a list of 12,000 channels took minutes, row by row."""

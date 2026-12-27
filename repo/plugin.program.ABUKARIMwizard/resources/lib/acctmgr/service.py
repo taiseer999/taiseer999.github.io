@@ -316,7 +316,7 @@ def SyncManager():  # Auto-sync credentials with recently installed/supported ad
 			from acctmgr.modules.sync import ai_sync
 			from acctmgr.modules.auth import ai
 			if ai.authorized():
-				ai_sync.Auth().ai_auth()
+				ai_sync.Auth().ai_auth(force=False)
 	except Exception:
 		log_utils.error("Startup AI Servers Startup Sync FAILED")
 
@@ -328,6 +328,12 @@ def SyncManager():  # Auto-sync credentials with recently installed/supported ad
 				usenet_sync.Auth().usenet_auth()
 	except Exception:
 		log_utils.error("Startup Usenet Startup Sync FAILED")
+
+	try:	# TMDb account + keys: TMDb Helper and MasterWork, only what is empty there
+		from acctmgr.modules.sync import tmdb_skin_sync
+		tmdb_skin_sync.push()
+	except Exception:
+		log_utils.error("Startup TMDb / skin Startup Sync FAILED")
 		
 def compute_file_hash(path): # Compute a simple hash of a file's contents to detect changes
 	if not os.path.exists(path):

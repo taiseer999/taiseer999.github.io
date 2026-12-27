@@ -1,3 +1,16 @@
+v4.6.0
+- Accounts > TMDb Helper + MasterWork (new): what TMDb Helper and the
+  MasterWork skin need, entered once in the wizard and written to both.
+  * TMDb account: scan a code, approve on the phone. The skin is signed in
+    from the same approval when TMDb allows it, else one more code follows.
+  * API keys on ONE phone page: TMDb, OMDb, Gemini, TVDb, Fanart.tv,
+    RatingPosterDB. Checked before saving; a refused key is not saved.
+  * Trakt and MDBList from the same page; the MDBList key now also goes to
+    the skin, the OMDb key to TMDb Helper and the skin.
+  * Start-up puts back what is empty there (after a build), and leaves a key
+    typed into the add-on itself alone.
+  * Collect accounts and Revoke all include it.
+
 v4.5.0
 - Mandatory update at start-up: AB Wizard and AB Tools are compared with the
   ABUKARIM repository and brought up to date before anything else runs - no

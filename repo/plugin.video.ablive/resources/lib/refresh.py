@@ -182,7 +182,10 @@ def suggested(guides):
 
 
 DEFAULTS = (({'id': 'arabic', 'type': 'm3u', 'url': 'https://iptv-org.github.io/iptv/languages/ara.m3u', 'on': True}, 30409),
-            ({'id': 'world', 'type': 'm3u', 'url': 'https://iptv-org.github.io/iptv/index.m3u', 'on': True}, 30468))
+            ({'id': 'world', 'type': 'm3u', 'url': 'https://iptv-org.github.io/iptv/index.m3u', 'on': True}, 30468),
+            ({'id': 'us', 'type': 'm3u', 'url': 'https://iptv-org.github.io/iptv/countries/us.m3u', 'on': True}, 30498),
+            ({'id': 'freeus', 'type': 'm3u', 'url': 'https://raw.githubusercontent.com/Smore10/free-us-tv/main/playlist.m3u',
+              'epg': 'https://raw.githubusercontent.com/Smore10/free-us-tv/main/epg.xml.gz', 'on': True}, 30499))
 # iptv-org's lists name no guide of their own; these are the ones that carry the Arabic channels
 _FOR_IPTV_ORG = ['https://epgshare01.online/epgshare01/epg_ripper_%s.xml.gz' % x for x in ('AE1', 'BEIN1', 'SA2')]
 
@@ -207,8 +210,11 @@ def seed():
 def mend():
     """Links that came with other text around them (pasted from a phone) are put right, and the same list added again
     in the attempts is dropped. True when something can now be read."""
-    listed, out, seen, news = store.sources(), [], set(), False
+    listed, out, seen, news, named = store.sources(), [], set(), False, False
+    ours = {s['url']: sid for s, sid in DEFAULTS}
     for s in listed:
+        if s.get('url') in ours and s.get('name') == s['url'].split('/')[2]:        # added by hand, before it came built in
+            s['name'], named = c.T(ours[s['url']]), True
         for k in ('url', 'epg'):
             link = s.get(k) or ''
             if link.lower().startswith('http') and c.link(link) != link:
@@ -220,7 +226,7 @@ def mend():
             continue
         seen.add(mark)
         out.append(s)
-    if news:
+    if news or named:
         c.write_json('sources.json', out)
     return news
 

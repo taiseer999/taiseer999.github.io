@@ -4,6 +4,7 @@ import hmac
 import html
 import ipaddress
 import secrets
+import socketserver
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
@@ -90,6 +91,9 @@ class _Handler(BaseHTTPRequestHandler):
             return self._send(400, self.server.form_page('Invalid request.'))
         form = parse_qs(self.rfile.read(length).decode('utf-8', 'replace'), keep_blank_values=True)
         pin = (form.get('pin') or [''])[0].strip()
+        if hasattr(self.server, 'submit_many'):
+            status, payload = self.server.submit_many(pin, form)
+            return self._send(status, payload)
         value = (form.get('value') or [''])[0].strip()
         status, payload = self.server.submit(pin, value)
         self._send(status, payload)
@@ -111,6 +115,11 @@ class _Server(ThreadingHTTPServer):
         self.locked = False
         self.attempts = 0
         self._lock = threading.Lock()
+
+    def server_bind(self):
+        # without HTTPServer's reverse DNS lookup, which can take many seconds
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def form_page(self, error=None):
         e = html.escape
@@ -187,6 +196,10 @@ class RemoteKeyEntry(BaseDeviceAuth):
     def run(self):
         return self.token_data if self.authenticate() else None
 
+    def _make_server(self, ip, secret_path, pin):
+        return _Server((ip, 0), secret_path, pin, self._validator,
+                       'Send %s to Kodi' % self._field_label, self._field_label, self._help_url)
+
     def get_device_code(self):
         ip = local_ip()
         if not ip:
@@ -195,8 +208,7 @@ class RemoteKeyEntry(BaseDeviceAuth):
         pin = '%04d' % secrets.randbelow(10000)
         secret_path = '/' + secrets.token_urlsafe(9)
         try:
-            server = _Server((ip, 0), secret_path, pin, self._validator,
-                             'Send %s to Kodi' % self._field_label, self._field_label, self._help_url)
+            server = self._make_server(ip, secret_path, pin)
         except OSError as e:
             log_utils.error('RemoteKeyEntry: could not bind a local port: %s' % e)
             return None
@@ -249,3 +261,96 @@ class RemoteKeyEntry(BaseDeviceAuth):
     def _notify(self, message):
         if message:
             BaseDeviceAuth._notify(self, message)
+
+
+# ---------------------------------------------------------------- several keys on one page (4.6.0)
+MANY_EXPIRES_IN = 900
+_MANY_CSS = """*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#0e1013;color:#eef0f3;margin:0 auto;
+padding:20px 16px 48px;max-width:560px;line-height:1.5}h1{font-size:1.35rem;margin:4px 0}p{color:#a9b0ba;margin:0 0 14px}
+section{background:#191c21;border-radius:14px;padding:14px 16px 16px;margin:12px 0}label{font-weight:600}
+small{color:#a9b0ba;display:block;margin:2px 0 10px}input{width:100%;padding:13px;font-size:1rem;color:#fff;
+background:#0e1013;border:1px solid #474e59;border-radius:10px;direction:ltr;text-align:left}a{color:#8fd8fb;display:inline-block;
+padding:10px 0 0}button{width:100%;padding:15px;border:0;border-radius:12px;background:#4fc3f7;color:#08222e;font-size:1.05rem;
+font-weight:600;margin-top:8px}.m{border-radius:10px;padding:9px 12px;margin:8px 0}.ok{background:#143524;color:#a5ebc4}
+.err{background:#43201f;color:#ffc2bd}.wait{background:#3a3016;color:#f6dc9a}"""
+
+
+def _t(sid):
+    import xbmcaddon
+    return xbmcaddon.Addon('plugin.program.ABUKARIMwizard').getLocalizedString(sid)
+
+
+class _ManyServer(_Server):
+    def __init__(self, address, secret_path, pin, title, fields, save):
+        _Server.__init__(self, address, secret_path, pin, None, title, '', '')
+        self.fields, self.save, self.saved = fields, save, []
+
+    def _page(self, body):
+        arabic = (xbmc.getLanguage(xbmc.ISO_639_1) or '') == 'ar'
+        return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" '
+                'content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>%s</title>'
+                '<style>%s</style></head><body><h1>%s</h1>%s</body></html>'
+                % ('ar' if arabic else 'en', 'rtl' if arabic else 'ltr', html.escape(self.title), _MANY_CSS,
+                   html.escape(self.title), body)).encode('utf-8')
+
+    def form_page(self, error=None, done=None, pin='', typed=None):
+        """pin: only after it was right once, so it need not be typed again."""
+        e, done = html.escape, done or {}
+        out = ['<div class="m err" role="alert">%s</div>' % e(error) if error else '',
+               '<p>%s</p><form method="post" autocomplete="off">' % e(_t(30485))]
+        if pin:
+            out.append('<input type="hidden" name="pin" value="%s">' % e(pin))
+        else:
+            out.append('<section><label for="pin">%s</label><small>%s</small><input id="pin" name="pin" inputmode="numeric" '
+                       'pattern="[0-9]*" maxlength="8" required></section>' % (e(_t(30486)), e(_t(30487))))
+        for kid, name, why, link, now in self.fields():
+            out.append('<section><label for="%s">%s</label><small>%s</small>' % (kid, e(name), e(why)))
+            if kid in done:
+                state, text = done[kid]
+                out.append('<div class="m %s" role="status">%s</div>'
+                           % ('ok' if state else 'wait' if state is None else 'err', e(text)))
+            out.append('<input id="%s" name="%s" value="%s" maxlength="512" placeholder="%s" autocapitalize="off" autocorrect="off" '
+                       'spellcheck="false" autocomplete="off"><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></section>'
+                       % (kid, kid, e((typed or {}).get(kid, '')), e('%s %s' % (_t(30488), now) if now else _t(30489)), e(link, quote=True), e(_t(30490))))
+        out.append('<button type="submit">%s</button></form>' % e(_t(30491)))
+        return self._page(''.join(out))
+
+    def submit_many(self, pin, form):
+        with self._lock:                                # one at a time
+            if self.locked:
+                return 429, self._page('<div class="m err">%s</div>' % html.escape(_t(30492)))
+            known = [f[0] for f in self.fields()]
+            values = {k: form[k][0].strip() for k in known if (form.get(k) or [''])[0].strip()}
+            if not hmac.compare_digest(pin.encode('utf-8'), self.pin.encode('utf-8')):
+                self.attempts += 1
+                self.locked = self.attempts >= MAX_ATTEMPTS
+                return 200, self.form_page(_t(30493), typed=values)     # what was pasted is not lost
+            if not values:
+                return 200, self.form_page(_t(30494), pin=pin)
+            done = self.save(values)
+            self.saved += [k for k, (state, _x) in done.items() if state is not False and k not in self.saved]
+            if any(state is False for state, _x in done.values()):
+                return 200, self.form_page(done=done, pin=pin)      # the refused ones can be corrected
+            self.result = {'value': ','.join(self.saved)}
+            rows = ''.join('<div class="m %s">%s: %s</div>' % ('ok' if state else 'wait', html.escape(name), html.escape(done[k][1]))
+                           for k, name, _w, _l, _n in self.fields() if k in done for state in (done[k][0],))
+            return 200, self._page(rows + '<p>%s</p>' % html.escape(_t(30495)))
+
+
+class MultiKeyEntry(RemoteKeyEntry):
+    """fields() -> [(id, name, why, link, dots)]; save({id: key}) -> {id: (True | None | False, text)}"""
+
+    def __init__(self, title, fields, save, icon=None):
+        RemoteKeyEntry.__init__(self, title, None, icon=icon)
+        self._fields, self._save, self.saved = fields, save, []
+
+    def _make_server(self, ip, secret_path, pin):
+        server = _ManyServer((ip, 0), secret_path, pin, self.provider_name, self._fields, self._save)
+        self.saved = server.saved                       # kept when the window is closed half-way
+        return server
+
+    def get_device_code(self):
+        data = RemoteKeyEntry.get_device_code(self)
+        if data:
+            data['expires_in'] = MANY_EXPIRES_IN
+        return data

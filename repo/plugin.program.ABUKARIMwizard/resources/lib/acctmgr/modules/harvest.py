@@ -38,7 +38,7 @@ NAMES = {FEN: 'Fen Light', RED: 'Red Light', GEARS: 'The Gears', POV: 'POV', BPO
          UMB: 'Umbrella', RURL: 'ResolveURL', DEX: 'Dex Hub', ABS: 'AB Scrapers', A4K: 'a4kSubtitles',
          NAJD: 'Najd', OSCOM: 'OpenSubtitles.com', SUBDL: 'SubDL.com', AIS: 'AI Search',
          GEM: 'TMDbHelper Gemini', AIO: 'AIOStreams', MDBP: 'TMDbHelper MDBList', ENX: 'EasyNewsX',
-         'abtools': 'AB Tools'}
+         'abtools': 'AB Tools', 'plugin.video.themoviedb.helper': 'TMDb Helper', 'skin.master.work': 'MasterWork'}
 
 
 # ------------------------------------------------------------------ readers
@@ -260,6 +260,34 @@ def _ai_found():
     return found
 
 
+def _tmdb_skin_found():
+    """{wizard key: (value, source id)} - TMDb account and keys in TMDb Helper / the MasterWork skin."""
+    from acctmgr.modules.auth import tmdb_skin as hub
+    from acctmgr.modules.sync import tmdb_skin_sync as ts
+    found = {}
+
+    def add(key, value, src):
+        if value and value not in ('{}', 'null') and key not in found:
+            found[key] = (value, src)
+    get = _xml(hub.HELPER)
+    if get:
+        add('tmdb.access', get('tmdb_user_token'), hub.HELPER)
+        add('ai.omdb_key', get('omdb_apikey'), hub.HELPER)
+        add('tmdb.fanart_key', get('fanarttv_clientkey'), hub.HELPER)
+        add('tmdb.rpdb_key', get('ratingposterdb_apikey'), hub.HELPER)
+    get = _xml(ts.TVDB)
+    if get:
+        add('tmdb.tvdb_key', get('apikey'), hub.HELPER)
+    if _installed(hub.SKIN):
+        add('ai.omdb_key', ts.read_skin('omdb.key'), hub.SKIN)
+        add('ai.tmdb_key', ts.read_skin('tmdb_key.txt'), hub.SKIN)
+        data = _json(hub.SKIN, 'tmdb_account.json')
+        if data.get('session'):
+            add('tmdb.skin', json.dumps(data), hub.SKIN)
+            add('tmdb.username', str(data.get('user') or 'TMDb'), hub.SKIN)
+    return found
+
+
 def _usenet_found():
     """(provider, indexers, source id) when the wizard has no Usenet yet."""
     from acctmgr.modules.auth import usenet
@@ -308,6 +336,14 @@ def scan():
     except Exception as e:
         log_utils.error('Collect accounts: AI: %s' % e)
     try:
+        taken = {k for _l, vals, _s in out for k in vals}
+        ts = {k: v for k, v in _tmdb_skin_found().items() if k not in taken and not wiz.getSetting(k)}
+        if set(ts) - {'tmdb.username'}:
+            out.append(('TMDb Helper + MasterWork (%d)' % len([k for k in ts if k != 'tmdb.username']),
+                        {k: v for k, (v, _a) in ts.items()}, ', '.join(sorted({NAMES.get(a, a) for _v, a in ts.values()}))))
+    except Exception as e:
+        log_utils.error('Collect accounts: TMDb / skin: %s' % e)
+    try:
         u = _usenet_found()
         if u:
             out.append(('Usenet', {'__usenet__': (u[0], u[1])}, u[2]))
@@ -355,7 +391,7 @@ SYNC = {   # label prefix -> sync call (run after collecting, when asked)
     'MDBList': ('mdblist_sync', 'mdblist_auth'), 'AIOStreams': ('aiostreams_sync', 'aiostreams_auth'),
     'AIOMetadata': ('aiostreams_sync', 'aiostreams_auth'), 'SubDL': ('subtitles_sync', 'subtitles_auth'),
     'SubSource': ('subtitles_sync', 'subtitles_auth'), 'OpenSubtitles': ('subtitles_sync', 'subtitles_auth'),
-    'AI servers': ('ai_sync', 'ai_auth'), 'Usenet': ('usenet_sync', 'usenet_auth'),
+    'TMDb Helper': ('tmdb_skin_sync', 'tmdbskin_auth'), 'AI servers': ('ai_sync', 'ai_auth'), 'Usenet': ('usenet_sync', 'usenet_auth'),
 }
 
 

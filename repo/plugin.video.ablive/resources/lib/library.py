@@ -37,9 +37,16 @@ def group_icon(title):
     return ICON % 'channels'
 
 
+_whole = {'at': 0, 'src': {}}
+
+
 def land(ch):
     cc = c.country(ch['tvg_id'])
-    return cc if cc in COUNTRIES else ''
+    if cc in COUNTRIES:
+        return cc
+    if time.time() - _whole['at'] > 5:          # a list of one country whose channels do not say so
+        _whole.update(at=time.time(), src={s['id']: 'us' for s in store.sources() if '/free-us-tv/' in s.get('url', '')})
+    return _whole['src'].get(ch['src'], '')
 
 
 def by_country():
@@ -75,8 +82,9 @@ def groups():
     if len(srcs) > 1:                           # what is in two playlists counts once, as "all" shows it
         shown = {g['id'] for g in out}
         total = len({r['url'] for r in store.rows('SELECT url, src, grp FROM channels') if '%s|%s' % (r['src'], r['grp']) in shown})
-    lead = [{'id': 'favs', 'title': c.T(30100), 'icon': ICON % 'star', 'star': '1', 'n': len(user['favs']), 'src': ''},
-            {'id': 'recent', 'title': c.T(30102), 'icon': ICON % 'history', 'n': len(user['recent']), 'src': ''},
+    here = {r['key'] for r in store.rows('SELECT key FROM channels WHERE key IN (%s)' % store.marks(user['favs'] + user['recent']), user['favs'] + user['recent'])}
+    lead = [{'id': 'favs', 'title': c.T(30100), 'icon': ICON % 'star', 'star': '1', 'n': sum(k in here for k in user['favs']), 'src': ''},
+            {'id': 'recent', 'title': c.T(30102), 'icon': ICON % 'history', 'n': sum(k in here for k in user['recent']), 'src': ''},
             {'id': 'all', 'title': c.T(30407), 'icon': ICON % 'grid', 'n': total, 'src': ''}]
     lands = by_country() if user['by'] == 'cc' else []
     if lands:

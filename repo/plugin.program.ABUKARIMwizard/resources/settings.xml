@@ -57,6 +57,15 @@
 		<setting id="ai.mistral_key" type="text" default="" visible="false" />
 		<setting id="ai.tmdb_key" type="text" default="" visible="false" />
 		<setting id="ai.omdb_key" type="text" default="" visible="false" />
+		<setting id="tmdb.access" type="text" default="" visible="false" />
+		<setting id="tmdb.skin" type="text" default="" visible="false" />
+		<setting id="tmdb.username" type="text" default="" visible="false" />
+		<setting id="tmdb.tvdb_key" type="text" default="" visible="false" />
+		<setting id="tmdb.fanart_key" type="text" default="" visible="false" />
+		<setting id="tmdb.rpdb_key" type="text" default="" visible="false" />
+		<setting type="lsep" label="TMDb Helper + MasterWork" />
+		<setting type="action" label="30497" option="close" action="RunPlugin(plugin://plugin.program.ABUKARIMwizard/?action=tmdbskinLoginAuth)" />
+		<setting type="action" label="30498" option="close" action="RunPlugin(plugin://plugin.program.ABUKARIMwizard/?action=tmdbskinAuth)" />
 		<setting type="lsep" label="AI Servers" />
 		<setting type="action" label="Authorize / edit AI keys" option="close" action="RunPlugin(plugin://plugin.program.ABUKARIMwizard/?action=aiAuth)" />
 		<setting type="lsep" label="Usenet" />

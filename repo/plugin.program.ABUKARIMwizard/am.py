@@ -298,6 +298,8 @@ elif action == 'mdblistAuth':
 
         from acctmgr.modules.sync import mdblist_sync
         mdblist_sync.Auth().mdblist_auth()                                                              
+        from acctmgr.modules.sync import tmdb_skin_sync
+        tmdb_skin_sync.push(force=True)                 # MasterWork's MDBList key
         xbmc.sleep(200)
         control.setSetting('sync.mdb.service', 'true')                                                 
         control.notification('MDBList', 'Sync Complete!', icon=mdb_icon)
@@ -320,6 +322,8 @@ elif action == 'mdblistReSync':
         xbmc.sleep(3000)
         from acctmgr.modules.sync import mdblist_sync
         control.function_monitor(mdblist_sync.Auth().mdblist_auth)
+        from acctmgr.modules.sync import tmdb_skin_sync
+        tmdb_skin_sync.push(force=True)
         xbmc.sleep(200)
         control.notification('MDBList', 'Sync Complete!', icon=mdb_icon)
         xbmc.sleep(3000)
@@ -330,6 +334,8 @@ elif action == 'mdblistRevoke':
         xbmc.sleep(300)
         yes = dialog.yesno('AB Wizard', 'Are you sure?', 'No', 'Yes')
         if yes:
+                from acctmgr.modules.sync import tmdb_skin_sync
+                tmdb_skin_sync.clear(('mdblist',))
                 if exists(var.chk_gears):
                         chk_auth_gears = chk_auth_db.chk_auth(var.gears_settings_db, "mdblist.api_key")
                         if chk_auth_gears not in ('empty_setting', '', None):
@@ -1063,6 +1069,50 @@ elif action == 'aiViewer':
         from acctmgr.modules.sync import ai_sync
         _viewer_lines('AI Servers', 'svc_ai.png', lambda: ai_sync.Auth().status_lines())
 
+#TMDB HELPER + MASTERWORK SKIN (TMDb account, keys)
+elif action in ('tmdbskinLoginAuth', 'tmdbskinAuth'):
+        from acctmgr.modules.auth import tmdb_skin
+        from acctmgr.modules.sync import tmdb_skin_sync
+        if action == 'tmdbskinLoginAuth':
+                changed, ids = tmdb_skin.login(), []
+        else:
+                ids = tmdb_skin.enter_keys()
+                changed = bool(ids)
+        if changed:
+                control.notification(tmdb_skin.NAME, tmdb_skin.T(30496), icon=tmdb_skin.icon)
+                tmdb_skin_sync.modules(ids)
+                tmdb_skin_sync.Auth().tmdbskin_auth()
+                control.notification(tmdb_skin.NAME, tmdb_skin.T(30453), icon=tmdb_skin.icon)
+        xbmc.executebuiltin('Container.Refresh')
+
+elif action == 'tmdbskinReSync':
+        from acctmgr.modules.auth import tmdb_skin
+        from acctmgr.modules.sync import tmdb_skin_sync
+        control.notification(tmdb_skin.NAME, tmdb_skin.T(30496), icon=tmdb_skin.icon)
+        control.function_monitor(tmdb_skin_sync.Auth().tmdbskin_auth)
+        control.notification(tmdb_skin.NAME, tmdb_skin.T(30453), icon=tmdb_skin.icon)
+
+elif action == 'tmdbskinRevoke':
+        from acctmgr.modules.auth import tmdb_skin
+        control.closeAll()
+        xbmc.sleep(300)
+        if dialog.yesno(tmdb_skin.NAME, tmdb_skin.T(30499)):
+                from acctmgr.modules.sync import tmdb_skin_sync
+                tmdb_skin_sync.Auth().tmdbskin_revoke()
+                tmdb_skin.revoke_am()
+                control.notification(tmdb_skin.NAME, tmdb_skin.T(30453), icon=tmdb_skin.icon)
+        xbmc.executebuiltin('Container.Refresh')
+
+elif action == 'tmdbskinViewer':
+        control.closeAll()
+        xbmc.sleep(300)
+        from acctmgr.modules.sync import tmdb_skin_sync
+        _viewer_lines('TMDb Helper + MasterWork', 'svc_tmdbskin.png', lambda: tmdb_skin_sync.Auth().status_lines())
+
+elif action == 'ShowSupported_TMDbSkin':
+	from acctmgr.modules import changelog
+	changelog.get_supported_tmdbskin()
+
 #REVOKE ALL SERVICES
 elif action == 'collectAccounts':                                                                      # 4.4.0: add-ons -> wizard (all but Trakt)
         from acctmgr.modules import harvest
@@ -1084,6 +1134,7 @@ elif action == 'allRevoke':
                 'aiostreams.uuid',
                 'subs.subdl_key', 'subs.subsource_key',
                 'aiostreams.meta', 'usenet.provider', 'usenet.indexers',
+                'tmdb.access', 'tmdb.skin', 'tmdb.tvdb_key', 'tmdb.fanart_key', 'tmdb.rpdb_key',
         ) + tuple('ai.%s_key' % p for p in ('gemini', 'groq', 'cerebras', 'openrouter', 'openai',
                                               'deepseek', 'grok', 'claude', 'mistral', 'tmdb', 'omdb'))
 
@@ -1193,6 +1244,16 @@ elif action == 'allRevoke':
                         control.setSetting('sync.nzb.service', 'false')
         except Exception as e:
                 log_utils.error(f"Usenet revoke all failed: {e}")
+
+        try:                                    # before AI Servers: the two share keys
+                from acctmgr.modules.sync import tmdb_skin_sync
+                from acctmgr.modules.auth import tmdb_skin
+                tmdb_skin_sync.clear(('mdblist',))
+                if tmdb_skin.authorized():
+                        tmdb_skin_sync.Auth().tmdbskin_revoke()
+                        tmdb_skin.revoke_am()
+        except Exception as e:
+                log_utils.error(f"TMDb / skin revoke all failed: {e}")
 
         try:
                 from acctmgr.modules.sync import ai_sync
