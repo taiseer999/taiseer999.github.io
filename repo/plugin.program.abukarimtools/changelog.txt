@@ -1,3 +1,14 @@
+v5.2.86  (2026-12-28)
+- Glass Player: a Hades PPI button (6017) between Statistics and the player
+  process info opens script.hades.ppi.ce. It takes the place of the subtitle
+  sync button (6010), in the OSD and in the pop-ups' copy of the row. The sync
+  button stays where Hades PPI is not installed and in the other players; the
+  sync itself is still in the Subtitle Look panel (Aa).
+- CoreELEC 22 only: Hades PPI is a required add-on, installed from
+  repository.taiseerKODI22 (ABUKARIM Piers) by the setup and at start-up, with a
+  notice; put back when removed, enabled when disabled, and its updates come
+  from that repository. Nothing happens on any other system.
+
 v5.2.85  (2026-12-27)
 - YouTube, custom layout (abk_tvtt v6), after a photo of the TV app on the box
   owner's own TV:

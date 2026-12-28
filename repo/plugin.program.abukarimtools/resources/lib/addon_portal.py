@@ -58,6 +58,9 @@ PORTAL_ICON = os.path.join(ADDON_PATH, 'resources', 'icons', 'addon_portal.png')
 # Bootstrap source for repository zips (all five are mirrored here).
 TAISEER_ZIPS = ('https://raw.githubusercontent.com/taiseer999/'
                 'taiseer999.github.io/main/repo/zips/')
+# 5.2.86: the Kodi 22 (Piers) repository's zips
+PIERS_ZIPS = ('https://raw.githubusercontent.com/taiseer999/'
+              'taiseer999Piers.github.io/main/repo/zips/')
 
 # (addon id, display name, pinned repo, remote icon fallback)
 CATALOG = [
@@ -102,6 +105,9 @@ CATALOG = [
      TAISEER_ZIPS + 'plugin.video.seren/resources/images/ico-seren-3.png'),
     ('script.tinyppi',           'TinyPPI',     'repository.jamal2362',
      TAISEER_ZIPS + 'script.tinyppi/icon.png'),
+    # 5.2.86: required on CoreELEC 22, never listed elsewhere (ensure_hades)
+    ('script.hades.ppi.ce',      'Hades PPI',   'repository.taiseerKODI22',
+     PIERS_ZIPS + 'script.hades.ppi.ce/icon.png'),
     ('plugin.video.umbrella',    'Umbrella',    'repository.umbrella',
      'https://raw.githubusercontent.com/umbrellaplug/umbrellaplug.github.io/'
      'master/nexus/zips/plugin.video.umbrella/icon.png'),
@@ -112,14 +118,16 @@ CATALOG = [
 
 # Optional one-line note shown after the repository name in the list
 # (string id from strings.po, or plain text from portal.json "note").
-NOTES = {'plugin.video.aiostreams': 30420, 'plugin.video.easynewsx': 30421}
+NOTES = {'plugin.video.aiostreams': 30420, 'plugin.video.easynewsx': 30421,
+         'script.hades.ppi.ce': 32886}
 
 # 3.4.24: add-ons that exist ONLY where their upstream requirements are met.
 # TinyPPI = CoreELEC + Kodi 22+ (xbmc.python 3.1.0), installed from
 # repository.jamal2362 - on any other system AB Tools does nothing with it:
 # not listed in the portal / phone setup / presets, never installed by a
 # restore, no fallback to the old ABUKARIM build in repository.taiseer.
-UPSTREAM_ONLY = {'script.tinyppi'}
+# 5.2.86: Hades PPI too (it reads CoreELEC 22's own values), from the Piers repository.
+UPSTREAM_ONLY = {'script.tinyppi', 'script.hades.ppi.ce'}
 
 # 3.4.10: add-ons that come from their AUTHOR'S repository whenever this box
 # meets the upstream add-on's own requirements; every other box keeps the
@@ -127,6 +135,7 @@ UPSTREAM_ONLY = {'script.tinyppi'}
 #   addon id -> (upstream repo, name of the local requirement check)
 UPSTREAM = {
     'script.tinyppi': ('repository.jamal2362', '_tinyppi_upstream_ok'),
+    'script.hades.ppi.ce': ('repository.taiseerKODI22', '_tinyppi_upstream_ok'),
 }
 
 # Where a repository's own zip is found when it is NOT mirrored in
@@ -134,6 +143,7 @@ UPSTREAM = {
 REPO_SOURCES = {
     'repository.jamal2362': ('https://raw.githubusercontent.com/CE-Repo/'
                              'repository.jamal2362/main/addons/zips/'),
+    'repository.taiseerKODI22': PIERS_ZIPS,
 }
 
 # addon id -> catalogue repo, for entries switched to UPSTREAM (fallback).
@@ -143,6 +153,7 @@ REPO_NAMES = {
     'repository.jamal2362':    'Jamal2362',
     'repository.dexworld':     'DexWorld',
     'repository.taiseer':      'ABUKARIM',
+    'repository.taiseerKODI22': 'ABUKARIM Piers',   # 5.2.86
     'repository.kodifitzwell': 'kodifitzwell',
     'repository.redwizard':    'The Red Repo',
     'repository.umbrella':     'Umbrella',
@@ -346,7 +357,9 @@ def _route_upstream(entries):
             # 3.4.24: upstream or nothing (TinyPPI: CoreELEC 22 only).
             if _upstream_local_ok(aid) and _upstream_meta_ok(aid, spec[0]):
                 _log('%s: upstream requirements met -> %s' % (aid, spec[0]))
-                out.append((aid, name, spec[0]))
+                # 5.2.86: as its folder is spelled here (repository.taiseerKodi22 exists too)
+                from resources.lib import origin_fix
+                out.append((aid, name, origin_fix._local_dir_for(spec[0]) or spec[0]))
             else:
                 _log('%s: not for this system (upstream only) - skipped' % aid)
             continue
@@ -1243,3 +1256,50 @@ def ensure_tinyppi(force=False):
         except Exception:
             pass
     return ok
+
+
+HADES_ID = 'script.hades.ppi.ce'
+
+
+def _notify_hades():
+    try:
+        xbmcgui.Dialog().notification(T(32885), T(32886),
+                                      xbmcgui.NOTIFICATION_INFO, 7000)
+    except Exception:
+        pass
+
+
+def ensure_hades():
+    """5.2.86 - Hades PPI is a required add-on on CoreELEC 22, from
+    repository.taiseerKODI22 (ABUKARIM Piers) and nowhere else.
+
+    CoreELEC 22: missing -> installed; disabled -> enabled; linked to another
+    repository or none -> linked to Piers. Any other system: nothing at all
+    (an import in addon.xml would install it everywhere, so it is done here).
+    Runs from the Installation Wizard and at every boot; a failed download is
+    tried again at the next boot. Returns 'installed', 'present' or ''.
+    """
+    if not _upstream_local_ok(HADES_ID):
+        return ''
+    piers = UPSTREAM[HADES_ID][0]
+    if _is_local(HADES_ID):
+        if not _si()._addon_is_enabled(HADES_ID):
+            _log('Hades PPI: disabled - enabling (required on CoreELEC 22)')
+            with _YesWatchdog():
+                _enable(HADES_ID)
+        origin = _installed_origin(HADES_ID)
+        if origin is not None and origin.lower() != piers.lower():
+            from resources.lib import origin_fix
+            if origin_fix.ensure_repo_installed(piers):
+                _force_origin(HADES_ID, origin_fix._local_dir_for(piers) or piers)
+        return 'present'
+    if not _upstream_meta_ok(HADES_ID, piers):
+        _log('Hades PPI: %s does not offer it right now - retry next boot'
+             % piers, xbmc.LOGWARNING)
+        return ''
+    _notify_hades()
+    res = _install_selection([(HADES_ID, 'Hades PPI', piers)])
+    ok = bool(res) and all(r[1] for r in res) and _is_local(HADES_ID)
+    _log('Hades PPI (CoreELEC 22) from %s: %s' % (piers, res),
+         xbmc.LOGINFO if ok else xbmc.LOGWARNING)
+    return 'installed' if ok else ''

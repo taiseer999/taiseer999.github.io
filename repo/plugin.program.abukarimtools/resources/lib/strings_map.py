@@ -1684,4 +1684,8 @@ STRINGS = {
     32882: ('Off (the video keeps playing behind the menus)', 'متوقف (يستمرّ الفيديو خلف القوائم)'),
     32884: ('Standard', 'قياسي'),   # 5.2.84: tiles per row, the custom layout's own
     32883: ('Press Back again to close the video', 'اضغط زر الرجوع مرة أخرى لإغلاق الفيديو'),
+    # 5.2.86: Hades PPI (CoreELEC 22 only)
+    32885: ('Hades PPI', 'معلومات Hades PPI'),
+    32886: ('Required add-on - from ABUKARIM Piers, CoreELEC 22 only', 'إضافة إلزامية من مستودع ABUKARIM Piers، لـ CoreELEC 22 فقط'),
+    32887: ('AB Tools has installed Hades PPI from the ABUKARIM Piers repository.[CR][CR]It is a required add-on on CoreELEC 22 only, and it is installed again if it is removed. Open it from the Glass Player, with the button after Statistics; it takes the place of the subtitle sync button.', 'ثبّتت أدوات أبوكريم إضافة Hades PPI من مستودع ABUKARIM Piers.[CR][CR]هذه إضافة إلزامية على CoreELEC 22 فقط، ويُعاد تثبيتها إذا حُذفت. افتحها من المشغّل الزجاجي بالزر الذي يلي الإحصائيات، وقد حلّ محلّ زر مزامنة الترجمة.'),
 }

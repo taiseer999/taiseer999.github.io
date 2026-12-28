@@ -5416,3 +5416,15 @@ msgctxt "#32884"
 msgid "Standard"
 msgstr ""
 
+msgctxt "#32885"
+msgid "Hades PPI"
+msgstr ""
+
+msgctxt "#32886"
+msgid "Required add-on - from ABUKARIM Piers, CoreELEC 22 only"
+msgstr ""
+
+msgctxt "#32887"
+msgid "AB Tools has installed Hades PPI from the ABUKARIM Piers repository.[CR][CR]It is a required add-on on CoreELEC 22 only, and it is installed again if it is removed. Open it from the Glass Player, with the button after Statistics; it takes the place of the subtitle sync button."
+msgstr ""
+

@@ -1272,6 +1272,29 @@ def _tinyppi_boot(monitor):
     addon_portal.ensure_tinyppi()
 
 
+def _hades_boot(monitor):
+    """5.2.86: Hades PPI, required on CoreELEC 22 (every boot: put back when it
+    is missing), with a notice after it was installed."""
+    from resources.lib import addon_portal
+    if not addon_portal._upstream_local_ok(addon_portal.HADES_ID):
+        return                                   # not CoreELEC 22
+    if os.path.exists(LOCK_FILE):
+        _log('Hades PPI check: setup running - it installs it itself.')
+        return
+    if not addon_portal._is_local(addon_portal.HADES_ID):
+        waited = 0
+        while not xbmc.getCondVisibility('Window.IsVisible(home)'):
+            if monitor.waitForAbort(2):
+                return
+            waited += 2
+            if waited > 180:
+                _log('Hades PPI check: Home never came up - next boot.')
+                return
+        _wait_no_modal(monitor, timeout=120)
+    if addon_portal.ensure_hades() == 'installed':
+        xbmcgui.Dialog().ok(T(32885), T(32887))
+
+
 CORE_PROP = 'abwizard.core_update'      # Home: AB Wizard 4.5.0+ sets check / run / done
 
 
@@ -1632,6 +1655,14 @@ def main():
         _tinyppi_boot(monitor)
     except Exception:
         _log('TinyPPI check crashed (ignored):\n%s'
+             % traceback.format_exc(), xbmc.LOGERROR)
+
+    # 5.2.86: Hades PPI on CoreELEC 22 = repository.taiseerKODI22, required.
+    # After TinyPPI (it brings script.module.sidedata, which Hades PPI uses).
+    try:
+        _hades_boot(monitor)
+    except Exception:
+        _log('Hades PPI check crashed (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
     # 3.2.57: Custom Trakt lists - re-apply the saved picks to an AF3 hub

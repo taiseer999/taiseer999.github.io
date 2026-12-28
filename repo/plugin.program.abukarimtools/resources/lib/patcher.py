@@ -465,6 +465,13 @@ _A4KSUBS_DECODE_NEW_B64 = 'ICAgICAgICAgICAgaWYgbm90IGVuY29kaW5nOgogICAgICAgICAgI
 
 
 
+# 5.2.86: in the Glass Player the Hades PPI button (6017, next to Statistics)
+# takes the place of the subtitle sync button. Where Hades PPI is not there (it
+# is CoreELEC 22 only) and in the other players, the sync button stays.
+_AF3_HADES_VIS = 'Skin.HasSetting(abk.lucentplayer) + System.AddonIsEnabled(script.hades.ppi.ce)'
+_AF3_SYNC_VIS_OLD = 'System.AddonIsEnabled(service.subtitles.dexworld)'
+_AF3_SYNC_VIS = _AF3_SYNC_VIS_OLD + ' + ![' + _AF3_HADES_VIS + ']'
+
 # ── AF3: Subtitle Buttons - OSD XML (inserted after the Subtitles button) ──
 _AF3_SUBTOOLS_ANCHOR = (
     '                            <param name="groupid">6107</param>\n'
@@ -479,11 +486,11 @@ _AF3_SUBTOOLS_XML = (
     '                        <!-- DexSubtitles AutoSync: sync the playing subtitle (autosync.py) -->\n'
     '                        <control type="button" id="6010">\n'
     '                            <include>Defs_OSD_Button</include>\n'
-    '                            <visible>System.AddonIsEnabled(service.subtitles.dexworld)</visible>\n'
+    '                            <visible>' + _AF3_SYNC_VIS + '</visible>\n'
     '                            <onclick>CancelAlarm(osd_timeout,true)</onclick>\n'
     '                            <onclick>RunScript(special://home/addons/service.subtitles.dexworld/abk_osd_sync.py)</onclick>\n'
     '                        </control>\n'
-    '                        <include content="OSD_Button_Icon_Overlay" condition="System.AddonIsEnabled(service.subtitles.dexworld)">\n'
+    '                        <include content="OSD_Button_Icon_Overlay" condition="' + _AF3_SYNC_VIS + '">\n'
     '                            <param name="icon">$VAR[ABK_LucentIcon_dexsync]</param>\n'
     '                            <param name="id">6010</param>\n'
     '                            <param name="groupid">6110</param>\n'
@@ -837,7 +844,9 @@ _OSDBTN_SLOT_WIDTH = (
 def _osdbtn_slots(xml):
     return xml.replace('                    <width>80</width>\n', _OSDBTN_SLOT_WIDTH)
 
-_AF3_SUBTOOLS_POPUP_XML = _osdbtn_slots(_AF3_SUBTOOLS_POPUP_XML_V1)
+_AF3_SUBTOOLS_POPUP_XML_V2 = _osdbtn_slots(_AF3_SUBTOOLS_POPUP_XML_V1)     # 4.7.43-5.2.85
+_AF3_SUBTOOLS_POPUP_XML = _AF3_SUBTOOLS_POPUP_XML_V2.replace(
+    '<visible>' + _AF3_SYNC_VIS_OLD + '</visible>', '<visible>' + _AF3_SYNC_VIS + '</visible>')
 _AF3_SUBSTYLE_POPUP_XML = _osdbtn_slots(_AF3_SUBSTYLE_POPUP_XML_V1)
 
 
@@ -5796,6 +5805,92 @@ PATCHES += [
         'new': _AF3_SUBTOOLS_POPUP_XML,
         'already_patched_check': None,
         'description': 'AF3 Lucent Look - subtitle buttons popup slots follow the size',
+    },
+    # ── 5.2.86: Hades PPI in the Glass Player ──
+    # 6017 between Statistics (6013) and the player process info (6009): opens
+    # script.hades.ppi.ce, installed by addon_portal.ensure_hades() on CoreELEC 22
+    # only. It stands in for the subtitle sync button (6010): the first three
+    # entries take that one out of a skin patched before 5.2.86.
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'VideoOSD.xml'),
+        'not_found_ok': True,
+        'old': '                            <visible>' + _AF3_SYNC_VIS_OLD + '</visible>\n',
+        'new': '                            <visible>' + _AF3_SYNC_VIS + '</visible>\n',
+        'already_patched_check': None,
+        'description': 'AF3 Glass Player - Hades PPI replaces the subtitle sync button',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'VideoOSD.xml'),
+        'not_found_ok': True,
+        'old': '<include content="OSD_Button_Icon_Overlay" condition="' + _AF3_SYNC_VIS_OLD + '">',
+        'new': '<include content="OSD_Button_Icon_Overlay" condition="' + _AF3_SYNC_VIS + '">',
+        'already_patched_check': None,
+        'description': 'AF3 Glass Player - Hades PPI replaces the subtitle sync icon',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_OSD.xml'),
+        'not_found_ok': True,
+        'old': _AF3_SUBTOOLS_POPUP_XML_V2,
+        'new': _AF3_SUBTOOLS_POPUP_XML,
+        'already_patched_check': None,
+        'description': 'AF3 Glass Player - no subtitle sync slot in the OSD pop-ups with Hades PPI',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_u3k.xml'),
+        'not_found_ok': True,
+        'old': '',
+        'new': '',
+        'already_patched_check': '<!-- ABK_HADES -->',
+        'fallback_pattern': r'(\n[ \t]*<control type="button" id="6009">)',
+        'fallback_repl': ('\n\t\t<!-- ABK_HADES -->'
+                          '\n\t\t<control type="button" id="6017">'
+                          '\n\t\t\t<include>Defs_OSD_Button</include>'
+                          '\n\t\t\t<visible>' + _AF3_HADES_VIS + '</visible>'
+                          '\n\t\t\t<onclick>CancelAlarm(osd_timeout,true)</onclick>'
+                          '\n\t\t\t<onclick>RunScript(script.hades.ppi.ce)</onclick>'
+                          '\n\t\t\t<onclick>Close</onclick>'
+                          '\n\t\t</control>'
+                          '\n\t\t<include content="OSD_Button_Icon_Overlay" condition="' + _AF3_HADES_VIS + '">'
+                          '\n\t\t\t<param name="icon">abk_lp/af3/hades.png</param>'
+                          '\n\t\t\t<param name="id">6017</param>'
+                          '\n\t\t\t<param name="groupid">6117</param>'
+                          '\n\t\t\t<param name="itemgap">osd_itemgap</param>'
+                          '\n\t\t</include>\\1'),
+        'description': 'AF3 Glass Player - Hades PPI button in the AF3 OSD',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('1080i', 'Includes_OSD.xml'),
+        'not_found_ok': True,
+        'old': '                <include content="OSD_CustomDialog_FakeButton" condition="![$PARAM[button_9]]">',
+        'new': ('                <!-- ABK_HADES slot -->\n'
+                '                <control type="button" id="6017">\n'
+                + _OSDBTN_SLOT_WIDTH +
+                '                    <texturefocus />\n'
+                '                    <texturenofocus />\n'
+                '                    <font />\n'
+                '                    <label />\n'
+                '                    <visible>' + _AF3_HADES_VIS + '</visible>\n'
+                '                    <onfocus>Close</onfocus>\n'
+                '                    <onfocus>SetFocus(6017)</onfocus>\n'
+                '                </control>\n'
+                '                <include content="OSD_CustomDialog_FakeButton" condition="![$PARAM[button_9]]">'),
+        'already_patched_check': '<!-- ABK_HADES slot -->',
+        'description': 'AF3 Glass Player - Hades PPI button slot in the OSD pop-ups',
+    },
+    {
+        'addon_id': 'skin.arctic.fuse.3',
+        'rel_path': os.path.join('media', 'abk_lp', 'af3', 'hades.png'),
+        'inject_file': True,
+        'binary': True,
+        'replace': True,
+        'not_found_ok': True,
+        'inject_source': os.path.join('resources', 'lucent_player', 'af3', 'hades.png'),
+        'description': 'AF3 Glass Player - Hades PPI button icon',
     },
     {
         'addon_id': 'skin.arctic.fuse.3',

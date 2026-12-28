@@ -603,6 +603,10 @@ def _s_binaries(ctx, monitor, st):
 def _s_tinyppi(ctx, monitor, st):
     from resources.lib import addon_portal
     addon_portal.ensure_tinyppi(force=True)
+    try:                                 # 5.2.86: required on CoreELEC 22
+        addon_portal.ensure_hades()
+    except Exception as e:
+        _log('Hades PPI: %s (retried at the next boot)' % e, xbmc.LOGWARNING)
     return OK
 
 

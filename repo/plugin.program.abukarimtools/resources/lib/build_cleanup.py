@@ -65,6 +65,7 @@ KEEP = {
     SELF_ID,
     'plugin.program.ABUKARIMwizard',
     'script.module.abscrapers',
+    'script.hades.ppi.ce',          # 5.2.86: required on CoreELEC 22
 }
 
 # Programs that are only skin helpers: offered like any module when no
