@@ -127,7 +127,8 @@ NOTES = {'plugin.video.aiostreams': 30420, 'plugin.video.easynewsx': 30421,
 # not listed in the portal / phone setup / presets, never installed by a
 # restore, no fallback to the old ABUKARIM build in repository.taiseer.
 # 5.2.86: Hades PPI too (it reads CoreELEC 22's own values), from the Piers repository.
-UPSTREAM_ONLY = {'script.tinyppi', 'script.hades.ppi.ce'}
+# 5.2.87: Spatial Vision (its engine is for 64-bit CoreELEC 22), from the Piers repository.
+UPSTREAM_ONLY = {'script.tinyppi', 'script.hades.ppi.ce', 'service.spatialvision'}
 
 # 3.4.10: add-ons that come from their AUTHOR'S repository whenever this box
 # meets the upstream add-on's own requirements; every other box keeps the
@@ -136,6 +137,7 @@ UPSTREAM_ONLY = {'script.tinyppi', 'script.hades.ppi.ce'}
 UPSTREAM = {
     'script.tinyppi': ('repository.jamal2362', '_tinyppi_upstream_ok'),
     'script.hades.ppi.ce': ('repository.taiseerKODI22', '_tinyppi_upstream_ok'),
+    'service.spatialvision': ('repository.taiseerKODI22', '_spatial_upstream_ok'),
 }
 
 # Where a repository's own zip is found when it is NOT mirrored in
@@ -242,6 +244,12 @@ def _tinyppi_upstream_ok():
         return False
     py = _abi_version('xbmc.python')
     return not py or _vtuple(py) >= (3, 1, 0)
+
+
+def _spatial_upstream_ok():
+    """5.2.87: Spatial Vision with the audio engine inside: CoreELEC 22, and a
+    system whose programs are 64-bit (the engine is one)."""
+    return _tinyppi_upstream_ok() and os.path.exists('/lib/ld-linux-aarch64.so.1')
 
 
 def _upstream_local_ok(addon_id):
@@ -1303,3 +1311,51 @@ def ensure_hades():
     _log('Hades PPI (CoreELEC 22) from %s: %s' % (piers, res),
          xbmc.LOGINFO if ok else xbmc.LOGWARNING)
     return 'installed' if ok else ''
+
+
+SPATIAL_ID = 'service.spatialvision'
+SPATIAL_MIN = (1, 1, 2, 3)      # the first with the engine that also runs on CoreELEC 22
+
+
+def spatial_ready():
+    """Whether Spatial Vision is on this box, enabled, and not too old."""
+    if not _is_local(SPATIAL_ID) or not _si()._addon_is_enabled(SPATIAL_ID):
+        return False
+    try:
+        import xbmcaddon
+        return _vtuple(xbmcaddon.Addon(SPATIAL_ID).getAddonInfo('version')) >= SPATIAL_MIN
+    except Exception as e:
+        _log('Spatial Vision: version not read: %s' % e, xbmc.LOGWARNING)
+        return False
+
+
+def ensure_spatial():
+    """5.2.87 - Spatial Vision, when it is chosen as the Statistics Window
+    (af3_statsstyle.py), from repository.taiseerKODI22 (ABUKARIM Piers) only.
+
+    Missing, or older than SPATIAL_MIN (its author's own build has no engine
+    for CoreELEC 22) -> installed; disabled -> enabled; linked to another
+    repository or none -> linked to Piers, so no other build replaces it.
+    Returns True when it is ready for use.
+    """
+    if not _upstream_local_ok(SPATIAL_ID):
+        return False
+    piers = UPSTREAM[SPATIAL_ID][0]
+    if _is_local(SPATIAL_ID) and not _si()._addon_is_enabled(SPATIAL_ID):
+        with _YesWatchdog():
+            _enable(SPATIAL_ID)
+    if spatial_ready():
+        origin = _installed_origin(SPATIAL_ID)
+        if origin is not None and origin.lower() != piers.lower():
+            from resources.lib import origin_fix
+            if origin_fix.ensure_repo_installed(piers):
+                _force_origin(SPATIAL_ID, origin_fix._local_dir_for(piers) or piers)
+        return True
+    if not _upstream_meta_ok(SPATIAL_ID, piers):
+        _log('Spatial Vision: %s does not offer it right now' % piers, xbmc.LOGWARNING)
+        return False
+    res = _install_selection([(SPATIAL_ID, 'Spatial Vision', piers)])
+    ok = bool(res) and all(r[1] for r in res) and spatial_ready()
+    _log('Spatial Vision (CoreELEC 22) from %s: %s' % (piers, res),
+         xbmc.LOGINFO if ok else xbmc.LOGWARNING)
+    return ok

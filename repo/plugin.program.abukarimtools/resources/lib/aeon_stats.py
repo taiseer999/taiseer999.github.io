@@ -607,4 +607,6 @@ def open_window():
 
 if __name__ == '__main__':
     xbmc.executebuiltin('Dialog.Close(videoosd,true)')
-    open_window()
+    from resources.lib import af3_statsstyle
+    if not af3_statsstyle.open_spatial():                       # 5.2.87: "Statistics Window: Spatial Vision"
+        open_window()

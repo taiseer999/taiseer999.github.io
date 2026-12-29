@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.2.87",
+      "en": [
+        "Player > Statistics Window: Spatial Vision (3D sound scene, heat map, playback info) can open from the player's Statistics button. CoreELEC 22 only; it is installed by itself when you choose it."
+      ],
+      "ar": [
+        "المشغّل > نافذة الإحصاءات: يمكن لزر الإحصاءات أن يفتح Spatial Vision (مشهد صوتي ثلاثي الأبعاد وخريطة حرارية ومعلومات التشغيل). لـ CoreELEC 22 فقط، وتُثبَّت تلقائيًا عند اختيارها."
+      ]
+    },
+    {
       "v": "5.2.86",
       "en": [
         "CoreELEC 22 only: the Hades PPI add-on is installed from the ABUKARIM Piers repository (required). A new button after Statistics in the Glass Player opens it, in place of the subtitle sync button."

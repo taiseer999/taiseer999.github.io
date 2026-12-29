@@ -1,3 +1,16 @@
+v5.2.87  (2026-12-29)
+- Player page > Statistics Window: a third choice, Spatial Vision
+  (service.spatialvision by Nestya): the player's Statistics button opens its
+  view selector (3D sound scene, heat map, playback info ...). In all three
+  players and for Kodi's process info action, switched live, no skin patch.
+  * CoreELEC 22 (64-bit) only. Choosing it installs it from
+    repository.taiseerKODI22 (ABUKARIM Piers), or enables it, or replaces a
+    build older than 1.1.2.3 (those have no audio engine for CoreELEC 22). Its
+    updates come from that repository only. If that fails, the choice stays as
+    it was.
+  * If it is removed later, the button opens the Aeon MQ 9 panel; choosing
+    Spatial Vision again installs it again.
+
 v5.2.86  (2026-12-28)
 - Glass Player: a Hades PPI button (6017) between Statistics and the player
   process info opens script.hades.ppi.ce. It takes the place of the subtitle

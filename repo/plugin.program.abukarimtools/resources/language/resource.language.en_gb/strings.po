@@ -5353,7 +5353,7 @@ msgid "Statistics Window"
 msgstr ""
 
 msgctxt "#32869"
-msgid "What the Statistics button of the player opens: the player's own window, or the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use)."
+msgid "What the Statistics button of the player opens: the player's own window, the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use), or Spatial Vision (CoreELEC 22: 3D sound scene, heat map, playback info)."
 msgstr ""
 
 msgctxt "#32870"
@@ -5426,5 +5426,21 @@ msgstr ""
 
 msgctxt "#32887"
 msgid "AB Tools has installed Hades PPI from the ABUKARIM Piers repository.[CR][CR]It is a required add-on on CoreELEC 22 only, and it is installed again if it is removed. Open it from the Glass Player, with the button after Statistics; it takes the place of the subtitle sync button."
+msgstr ""
+
+msgctxt "#32888"
+msgid "Spatial Vision"
+msgstr ""
+
+msgctxt "#32889"
+msgid "3D sound scene, heat map and playback info. CoreELEC 22 only, installed by itself from ABUKARIM Piers"
+msgstr ""
+
+msgctxt "#32890"
+msgid "Spatial Vision works on CoreELEC 22 (64-bit) only. Your current choice was kept."
+msgstr ""
+
+msgctxt "#32891"
+msgid "Spatial Vision could not be installed from the ABUKARIM Piers repository. Your current choice was kept. Check the connection and try again."
 msgstr ""
 

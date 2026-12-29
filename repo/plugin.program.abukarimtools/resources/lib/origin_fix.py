@@ -98,6 +98,10 @@ PINNED_ORIGINS = {
     # 4.12.63: YouTube is a hard import of AB Tools and updates from repository.taiseer
     'plugin.video.youtube':           'repository.taiseer',
 }
+# 5.2.87: Spatial Vision on Kodi 22: the build with the engine for CoreELEC 22,
+# or its author's repository would put one without it in its place
+if _kodi_major() >= 22:
+    PINNED_ORIGINS['service.spatialvision'] = 'repository.taiseerKODI22'
 # Pins whose repository wins even when it carries an OLDER version than the
 # one installed (the 4.7.5 "don't freeze a newer add-on" guard is skipped):
 # a Kodi 21 box that took AF3 from the Piers repo must still move to
