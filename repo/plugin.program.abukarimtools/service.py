@@ -1370,6 +1370,8 @@ def main():
     _OWNS_HEARTBEAT = True
     started_by = 'menu' if home.getProperty(SERVICE_PROP + '.kick') else 'boot'
     svc_state.claim('%s/%s/%d' % (ver, started_by, int(time.time() * 1000)))
+    # 5.2.88: what the background engines wait on: ends them when a newer copy takes over
+    live = svc_state.LiveMonitor(monitor)
     xbmc.log('[AbukarimTools Service] started v%s (%s)' % (ver, started_by),
              xbmc.LOGINFO)
 
@@ -1420,7 +1422,7 @@ def main():
     # with no window at all - black screen that looks like a freeze. Fenced.
     try:
         from resources.lib import window_rescue
-        window_rescue.start(monitor)
+        window_rescue.start(live)
     except Exception:
         _log('Window rescue failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
@@ -1430,7 +1432,7 @@ def main():
     # Own thread, early, no-op elsewhere. Fenced.
     try:
         from resources.lib import clock_fix
-        clock_fix.start(monitor)
+        clock_fix.start(live)
     except Exception:
         _log('Clock fix failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
@@ -1609,7 +1611,7 @@ def main():
     # before the boot repo-linking/watchdog so it never waits on them. Fenced.
     try:
         from resources.lib.af3_trailers import engine as trailers_engine
-        trailers_engine.start(monitor)
+        trailers_engine.start(live)
     except Exception:
         _log('AF3 auto-trailers failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
@@ -1618,7 +1620,7 @@ def main():
     # seek bar. Own thread for the session, idles while off (Toggles). Fenced.
     try:
         from resources.lib.seek_preview import engine as seek_preview_engine
-        seek_preview_engine.start(monitor)
+        seek_preview_engine.start(live)
     except Exception:
         _log('Seek Preview failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
@@ -1627,7 +1629,7 @@ def main():
     # one opens the add-on's interface, Back returns to the previous tab.
     try:
         from resources.lib import addon_tabs
-        addon_tabs.start(monitor)
+        addon_tabs.start(live)
     except Exception:
         _log('Add-on tabs failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
@@ -1786,7 +1788,7 @@ def main():
     # replay of the launching TMDbHelper item searches the NEXT episode.
     try:
         from resources.lib import search_nextep
-        search_nextep.start(monitor)
+        search_nextep.start(live)
     except Exception:
         _log('Search All next-episode listener failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
@@ -1806,7 +1808,7 @@ def main():
     # (isa_rescue.py). Fenced.
     try:
         from resources.lib import isa_rescue
-        isa_rescue.start(monitor)
+        isa_rescue.start(live)
     except Exception:
         _log('ISA rescue failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
@@ -1816,7 +1818,7 @@ def main():
     # does it on demand (invoker_rescue.py). Fenced.
     try:
         from resources.lib import invoker_rescue
-        invoker_rescue.start(monitor)
+        invoker_rescue.start(live)
     except Exception:
         _log('Playback rescue failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
@@ -1826,7 +1828,7 @@ def main():
     # videos (tt_player.py). Fenced.
     try:
         from resources.lib import tt_player
-        tt_player.start(monitor)
+        tt_player.start(live)
     except Exception:
         _log('TizenTube player failed to start (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)

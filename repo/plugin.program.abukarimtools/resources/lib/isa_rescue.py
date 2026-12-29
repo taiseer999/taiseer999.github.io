@@ -199,8 +199,8 @@ def clear_root_entry():
     return bool(top)
 
 
-def _guard():
-    monitor = xbmc.Monitor()
+def _guard(monitor=None):
+    monitor = monitor or xbmc.Monitor()
     try:
         while clear_root_entry():
             if monitor.waitForAbort(GUARD_EVERY):
@@ -393,5 +393,5 @@ def start(monitor=None):
     _move_ignored_copy()
     if not _players:
         _players.append(_Watch())
-        threading.Thread(target=_guard, name='abk-isa-guard', daemon=True).start()
+        threading.Thread(target=_guard, args=(monitor,), name='abk-isa-guard', daemon=True).start()
     _log('watching for inputstream.adaptive "Permanent failure"')

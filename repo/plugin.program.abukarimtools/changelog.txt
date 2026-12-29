@@ -1,3 +1,10 @@
+v5.2.88  (2026-12-29)
+- After an update of AB Tools without a Kodi restart, the background engines of
+  the old version end within seconds: Seek Preview (each picture was made by
+  both), add-on tabs, next episode, AF3 trailers, playback rescue, clock,
+  inputstream guard. svc_state.LiveMonitor. The disc and NZB servers of the old
+  copy stay: a film may still be playing from them.
+
 v5.2.87  (2026-12-29)
 - Player page > Statistics Window: a third choice, Spatial Vision
   (service.spatialvision by Nestya): the player's Statistics button opens its
