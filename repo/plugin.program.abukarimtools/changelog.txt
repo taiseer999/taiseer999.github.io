@@ -1,4 +1,4 @@
-v5.2.91  (2026-12-29)
+v5.2.92  (2026-12-29)
 - YouTube, subtitles by the video's language: a video heard in Arabic (also its
   Arabic audio track) starts without subtitles; any other starts with Arabic
   ones - uploaded, else machine-translated - else English. When YouTube refuses
@@ -8,6 +8,9 @@ v5.2.91  (2026-12-29)
   what is chosen during it stays; previews are left alone.
   Switch: YouTube: TV look, and Custom settings > Player (on by default).
   Hooks at the end of YouTube's router.py, playback.py and service.py.
+- 5.2.91 stopped YouTube on Kodi 22 (its window and service: "cannot modify
+  read-only attribute SubtitlesOn.onAVStarted"). Fixed; a hook that fails is
+  now left out instead of stopping YouTube.
 
 v5.2.88  (2026-12-29)
 - After an update of AB Tools without a Kodi restart, the background engines of

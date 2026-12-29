@@ -8535,7 +8535,10 @@ PATCHES += [
 #   router.py    works out the language and puts the Arabic and English tracks first (kept in a Home property)
 #   playback.py  turns the subtitles off, or on with that track, once as the video starts
 #   service.py   an Arabic machine translation YouTube refuses (HTTP 429): the English track in its place
-_YT_SUBS_MARK = '# -- ABK subtitle language (by ABUKARIM TOOLS) -- v1'
+# v2 (5.2.92): Kodi 22 refuses a new callback on a class made from xbmc.Player, and v1's playback.py hook stopped
+# YouTube's service and window at import. SubtitlesOn is now replaced by a class made from it, and a hook that fails
+# in any way is logged and left out.
+_YT_SUBS_MARK = '# -- ABK subtitle language (by ABUKARIM TOOLS) -- v2'
 _YT_SUBS_TAIL = r'\s*(?:# -- ABK subtitle language \(by ABUKARIM TOOLS\) --[\s\S]*)?\Z'
 _YT_SUBS_ROUTER_HOOK = '\n\n' + _YT_SUBS_MARK + """
 # Arabic video: no subtitles. Any other: Arabic, else English. Put back after every update.
@@ -8621,15 +8624,15 @@ try:
         except Exception as exc:
             kodi.log('subtitles: AB Tools: %s' % exc)
         return subs
-except NameError as _abk_exc:
+except Exception as _abk_exc:
     xbmc.log('[plugin.video.youtube] ABK subtitle language not loaded (router): %s' % _abk_exc, xbmc.LOGWARNING)
 """
 _YT_SUBS_PLAYBACK_HOOK = '\n\n' + _YT_SUBS_MARK + """
 # As the video starts: subtitles off for an Arabic one, else on in Arabic / English (chosen in router.py).
 try:
-    if '_abk_subs_start' in globals():  # hooked twice: keep the first one
+    if '_abk_SubtitlesOn' in globals():  # hooked twice: keep the first one
         raise NameError('already hooked')
-    _abk_subs_start = SubtitlesOn.onAVStarted
+    _abk_SubtitlesOn = SubtitlesOn
     _abk_subs_done = {'at': None}
 
     def _abk_on_start(self):
@@ -8639,10 +8642,10 @@ try:
         except ValueError:
             plan = {}
         if not plan or window.getProperty('youtube.preview'):
-            return _abk_subs_start(self)
+            return _abk_SubtitlesOn.onAVStarted(self)
         try:
             if not self.isPlayingVideo() or not _own_video(self) or not _playing(self, plan['v']):
-                return _abk_subs_start(self)
+                return _abk_SubtitlesOn.onAVStarted(self)
             if _abk_subs_done['at'] == plan['at']:
                 return None  # its streams started again: what the viewer chose since stays
             _abk_subs_done['at'] = plan['at']
@@ -8660,8 +8663,10 @@ try:
             pass
         return None
 
-    SubtitlesOn.onAVStarted = _abk_on_start
-except NameError as _abk_exc:
+    class SubtitlesOn(_abk_SubtitlesOn):
+        def onAVStarted(self):  # noqa: N802 (Kodi API)
+            return _abk_on_start(self)
+except Exception as _abk_exc:
     xbmc.log('[plugin.video.youtube] ABK subtitle language not loaded (playback): %s' % _abk_exc, xbmc.LOGWARNING)
 """
 _YT_SUBS_SERVICE_HOOK = '\n\n' + _YT_SUBS_MARK + """
@@ -8705,7 +8710,7 @@ try:
             return body
         kodi.log('subtitle %s: Arabic translation refused - English instead (AB Tools)' % video_id)
         return _abk_subtitle(video_id, english, fmt)
-except NameError as _abk_exc:
+except Exception as _abk_exc:
     xbmc.log('[plugin.video.youtube] ABK subtitle language not loaded (service): %s' % _abk_exc, xbmc.LOGWARNING)
 """
 PATCHES += [
