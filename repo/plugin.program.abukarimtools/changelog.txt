@@ -1,3 +1,14 @@
+v5.2.91  (2026-12-29)
+- YouTube, subtitles by the video's language: a video heard in Arabic (also its
+  Arabic audio track) starts without subtitles; any other starts with Arabic
+  ones - uploaded, else machine-translated - else English. When YouTube refuses
+  the Arabic translation (HTTP 429), English is shown in its place.
+  The language is that of the audio track played, else of YouTube's own
+  transcript, else of the channel's name. Applied once as a video starts, so
+  what is chosen during it stays; previews are left alone.
+  Switch: YouTube: TV look, and Custom settings > Player (on by default).
+  Hooks at the end of YouTube's router.py, playback.py and service.py.
+
 v5.2.88  (2026-12-29)
 - After an update of AB Tools without a Kodi restart, the background engines of
   the old version end within seconds: Seek Preview (each picture was made by

@@ -11,6 +11,9 @@ previews, and (5.2.18) its clock, screen dimming and DeArrow titles/thumbnails.
 (5.2.22) 'audio_ar': the audio-language hooks AB Tools appends to YouTube's
 mpd.py / sabr.py read it at every playback - on: Arabic audio, else English,
 else the original; off: YouTube's own Audio track setting.
+(5.2.91) 'subs_ar': subtitles by the video's language, the hooks AB Tools appends to
+YouTube's router.py / playback.py / service.py - on: none in an Arabic video, else
+Arabic, else English; off: YouTube's own Subtitles settings.
 (5.2.45) 'tt_layout': TizenTube's own layout, side menu, search keyboard, channel
 page and in-window settings (abk_tvtt.py, injected beside abk_tvlook.py).
 Stored as one JSON file in AB Tools' addon_data, which the YouTube
@@ -31,7 +34,7 @@ PATH = xbmcvfs.translatePath('special://profile/addon_data/plugin.program.abukar
 DEFAULTS = {'bg': '', 'rail': '', 'columns': 0, 'zoom': 100, 'previews': True, 'delay': 3, 'length': 40,
             'sound': True, 'fullscreen': True, 'autoplay': True,
             'clock': 0, 'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0,
-            'audio_ar': True, 'tt_layout': True}
+            'audio_ar': True, 'subs_ar': True, 'tt_layout': True}
 # (colour, label id): '' = YouTube's own; None = type one
 PRESETS = (('', 32709), ('#0F0F0F', 32710), ('#000000', 32711), ('#181818', 32712),
            ('#0B1A2A', 32713), ('#1A0F24', 32714), ('#0E1F17', 32715), (None, 32716))
@@ -157,6 +160,7 @@ def run():
         rows += [
             ('dearrow', '%s: %s' % (T(32743), T(dict(DEARROWS).get(cfg['dearrow'], 32725)))),
             ('audio_ar', '%s: %s' % (T(32746), _on(cfg['audio_ar']))),
+            ('subs_ar', '%s: %s' % (T(32899), _on(cfg['subs_ar']))),   # 5.2.91
             ('tt', '%s: %s' % (T(32755), _on(_tt_on()))),   # 5.2.34: TizenTube player (tt_player.py)
             ('reset', T(32727)),
         ]
@@ -184,7 +188,8 @@ def run():
             value = _choose(T(32739), DIMS, ['%d %s' % (d, T(32741)) if d else T(32740) for d in DIMS], cfg['dim'])
         elif key == 'dim_level':
             value = _choose(T(32742), DIM_LEVELS, ['%d%%' % d for d in DIM_LEVELS], cfg['dim_level'])
-        elif key in ('previews', 'sound', 'fullscreen', 'autoplay', 'clock_secs', 'audio_ar', 'tt_layout'):
+        elif key in ('previews', 'sound', 'fullscreen', 'autoplay', 'clock_secs', 'audio_ar', 'subs_ar',
+                     'tt_layout'):
             value = not cfg[key]
         elif key == 'delay':
             value = _choose(T(32707), DELAYS, ['%d %s' % (d, secs) for d in DELAYS], cfg['delay'])

@@ -150,6 +150,7 @@ _TEXT = {
     'tt_hide': ('Player bar hides after', 'يختفي شريط المشغّل بعد'),
     'tt_toasts': ('Skip notices', 'إشعارات التخطّي'),
     'audio_ar': ('Arabic audio first', 'الصوت العربي أولاً'),
+    'subs_ar': ('Automatic subtitles', 'الترجمة التلقائية'),
     'more': ('All of these settings in AB Tools', 'كل هذه الإعدادات في AB Tools'),
     'youtube_settings': ("YouTube add-on's settings", 'إعدادات إضافة يوتيوب'),
     'default': ("YouTube's", 'افتراضي يوتيوب'),
@@ -1331,6 +1332,7 @@ def _sections():
             ('tt_hide', 'choice', [4, 6, 8, 12], [_secs(n) for n in (4, 6, 8, 12)]),
             ('tt_toasts', 'bool', None, None),
             ('audio_ar', 'bool', None, None),
+            ('subs_ar', 'bool', None, None),
         ]),
         # tt_player.py's codes: OFF, AUTO (skip), ASK = 0, 1, 2
         ('sb', _t('sec_sb'), 'sec_sb.png', [('sb:' + c, 'choice', [0, 2, 1],
@@ -1344,7 +1346,8 @@ def _sections():
 SETTING_DEFAULTS = {'tt_layout': True, 'bg': '', 'rail': '', 'columns': 0, 'zoom': 100, 'clock': 0,
                     'clock_secs': False, 'dim': 0, 'dim_level': 80, 'dearrow': 0, 'previews': True, 'delay': 3,
                     'length': 40, 'sound': True, 'fullscreen': True, 'autoplay': True, 'tt_speed': 1.0,
-                    'tt_back': 1, 'tt_hide': 6, 'tt_toasts': True, 'audio_ar': True, 'tt_kodi_kb': False, 'tt_rtl': True}
+                    'tt_back': 1, 'tt_hide': 6, 'tt_toasts': True, 'audio_ar': True, 'subs_ar': True,
+                    'tt_kodi_kb': False, 'tt_rtl': True}
 SB_DEFAULTS = {'sponsor': 1, 'selfpromo': 1, 'interaction': 1, 'intro': 2, 'outro': 2, 'preview': 1, 'hook': 0,
                'filler': 0, 'music_offtopic': 1, 'poi_highlight': 2}  # tt_player.DEFAULT_CATS
 LOOK_KEYS = ('tt_avatar', 'tt_rtl', 'tt_layout', 'bg', 'rail', 'columns', 'zoom', 'clock', 'clock_secs', 'dim', 'dim_level', 'previews')

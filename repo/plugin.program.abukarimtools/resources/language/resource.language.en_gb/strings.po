@@ -5444,3 +5444,7 @@ msgctxt "#32891"
 msgid "Spatial Vision could not be installed from the ABUKARIM Piers repository. Your current choice was kept. Check the connection and try again."
 msgstr ""
 
+msgctxt "#32899"
+msgid "Subtitles: off if Arabic, else Arabic / English"
+msgstr ""
+

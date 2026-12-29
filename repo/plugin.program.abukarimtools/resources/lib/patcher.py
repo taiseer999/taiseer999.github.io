@@ -8528,6 +8528,203 @@ PATCHES += [
     },
 ]
 
+# 5.2.91: YouTube's subtitles by the video's language - spoken in Arabic (or playing its Arabic audio track): no
+# subtitles; any other language: Arabic ones, else English. Switch: 'subs_ar' in youtube_tv_look.json (AB Tools >
+# YouTube: TV look, and the window's custom settings > Player), read at every playback, on by default; off =
+# YouTube's own subtitle settings, as before. Hooks appended to the end of YouTube's files, as for the audio:
+#   router.py    works out the language and puts the Arabic and English tracks first (kept in a Home property)
+#   playback.py  turns the subtitles off, or on with that track, once as the video starts
+#   service.py   an Arabic machine translation YouTube refuses (HTTP 429): the English track in its place
+_YT_SUBS_MARK = '# -- ABK subtitle language (by ABUKARIM TOOLS) -- v1'
+_YT_SUBS_TAIL = r'\s*(?:# -- ABK subtitle language \(by ABUKARIM TOOLS\) --[\s\S]*)?\Z'
+_YT_SUBS_ROUTER_HOOK = '\n\n' + _YT_SUBS_MARK + """
+# Arabic video: no subtitles. Any other: Arabic, else English. Put back after every update.
+ABK_SUBS_SWITCH = 'special://profile/addon_data/plugin.program.abukarimtools/youtube_tv_look.json'
+ABK_SUBS_PROPERTY = 'youtube.abk_subs'
+
+
+def _abk_subs_on():
+    try:
+        import xbmcvfs
+        with open(xbmcvfs.translatePath(ABK_SUBS_SWITCH), encoding='utf-8') as handle:
+            return json.load(handle).get('subs_ar', True) is not False
+    except Exception:
+        return True
+
+
+def _abk_is(code, language):
+    return str(code or '').replace('_', '-').split('-')[0].lower() == language
+
+
+def _abk_arabic_text(value):
+    letters = [ch for ch in str(value or '') if ch.isalpha()]
+    return sum('\\u0600' <= ch <= '\\u06ff' for ch in letters) * 2 > len(letters)
+
+
+def _abk_spoken(resp, hl):
+    \"\"\"The language heard: the audio track the video starts on, else the one YouTube transcribed. Without either,
+    'ar' for an Arabic channel (or an Arabic title with Arabic subtitles), else ''.\"\"\"
+    formats = resp.get('streamingData', {}).get('adaptiveFormats', [])
+    keys = [mpd._audio_language(f) for f in formats if f.get('audioTrack')]
+    if keys:
+        test = mpd._main_audio_test(keys, kodi.setting('audio_track') or 'original', hl)
+        heard = next((key[0] for key in keys if test(key)), '')
+        if heard and heard != 'und':
+            return heard
+    tracks = resp.get('captions', {}).get('playerCaptionsTracklistRenderer', {}).get('captionTracks', [])
+    heard = next((t.get('languageCode') for t in tracks if t.get('kind') == 'asr'), '')
+    if heard:
+        return heard
+    details = resp.get('videoDetails', {})
+    uploaded = any(_abk_is(t.get('languageCode'), 'ar') for t in tracks)
+    if _abk_arabic_text(details.get('author')) or (uploaded and _abk_arabic_text(details.get('title'))):
+        return 'ar'
+    return ''
+
+
+def _abk_order(subs, resp, fmt):
+    \"\"\"The best Arabic track, the best English one, then the tracks offered anyway: (tracks, has Arabic, English's
+    place or None). Best: uploaded, then auto-generated English / machine-translated.\"\"\"
+    offered = mpd.subtitle_tracks(resp, True, ['ar', 'en'], mode='all', fmt=fmt)
+
+    def best(language, kinds):
+        found = [s for s in offered if _abk_is(s['lang'], language)]
+        return min(found, key=lambda s: kinds.index(s['kind']) if s['kind'] in kinds else -1) if found else None
+
+    arabic, english = best('ar', ('translated', 'asr')), best('en', ('asr', 'translated'))
+    first = [s for s in (arabic, english) if s]
+    rest = [s for s in subs if s['url'] not in [f['url'] for f in first]]
+    return first + rest, arabic is not None, (first.index(english) if english else None)
+
+
+try:
+    if '_abk_subtitles' in globals():  # hooked twice: keep the first one
+        raise NameError('already hooked')
+    _abk_subtitles = _subtitles
+
+    def _subtitles(resp, hl, fmt=None):
+        subs = _abk_subtitles(resp, hl, fmt)
+        window = xbmcgui.Window(10000)
+        window.clearProperty(ABK_SUBS_PROPERTY)
+        try:
+            if not _abk_subs_on() or kodi.setting('subs_mode') == 'off':
+                return subs
+            spoken = _abk_spoken(resp, hl)
+            plan = {'v': resp.get('videoDetails', {}).get('videoId', ''), 'at': time.time(), 'lang': '', 'en': None}
+            if not _abk_is(spoken, 'ar'):
+                subs, arabic, english = _abk_order(subs, resp, fmt or kodi.setting('subs_format') or 'vtt')
+                plan.update(lang='ar' if arabic else 'en' if english is not None else '', en=english)
+                if kodi.setting_bool(SINGLE_SUBTITLE):
+                    subs, plan['en'] = subs[:1], None
+            window.setProperty(ABK_SUBS_PROPERTY, json.dumps(plan))
+            kodi.log('subtitles: the video is in "%s" - %s (AB Tools)' % (spoken or '?', plan['lang'] or 'off'))
+        except Exception as exc:
+            kodi.log('subtitles: AB Tools: %s' % exc)
+        return subs
+except NameError as _abk_exc:
+    xbmc.log('[plugin.video.youtube] ABK subtitle language not loaded (router): %s' % _abk_exc, xbmc.LOGWARNING)
+"""
+_YT_SUBS_PLAYBACK_HOOK = '\n\n' + _YT_SUBS_MARK + """
+# As the video starts: subtitles off for an Arabic one, else on in Arabic / English (chosen in router.py).
+try:
+    if '_abk_subs_start' in globals():  # hooked twice: keep the first one
+        raise NameError('already hooked')
+    _abk_subs_start = SubtitlesOn.onAVStarted
+    _abk_subs_done = {'at': None}
+
+    def _abk_on_start(self):
+        window = xbmcgui.Window(10000)
+        try:
+            plan = json.loads(window.getProperty('youtube.abk_subs') or '{}')
+        except ValueError:
+            plan = {}
+        if not plan or window.getProperty('youtube.preview'):
+            return _abk_subs_start(self)
+        try:
+            if not self.isPlayingVideo() or not _own_video(self) or not _playing(self, plan['v']):
+                return _abk_subs_start(self)
+            if _abk_subs_done['at'] == plan['at']:
+                return None  # its streams started again: what the viewer chose since stays
+            _abk_subs_done['at'] = plan['at']
+            streams = self.getAvailableSubtitleStreams()
+            codes = {'ar': ('ar', 'ara'), 'en': ('en', 'eng')}.get(plan['lang'], ())
+            index = next((i for i, name in enumerate(streams)
+                          if str(name).lower().replace('_', '-').split('-')[0] in codes), None)
+            if index is None:
+                self.showSubtitles(False)
+            else:
+                self.setSubtitleStream(index)
+                self.showSubtitles(True)
+            kodi.log('subtitles: %s (AB Tools)' % ('off' if index is None else '%s, track %d' % (plan['lang'], index)))
+        except RuntimeError:  # playback already ended
+            pass
+        return None
+
+    SubtitlesOn.onAVStarted = _abk_on_start
+except NameError as _abk_exc:
+    xbmc.log('[plugin.video.youtube] ABK subtitle language not loaded (playback): %s' % _abk_exc, xbmc.LOGWARNING)
+"""
+_YT_SUBS_SERVICE_HOOK = '\n\n' + _YT_SUBS_MARK + """
+# An Arabic machine translation YouTube refuses: the video's English subtitles in its place.
+try:
+    if '_abk_subtitle' in globals():  # hooked twice: keep the first one
+        raise NameError('already hooked')
+    _abk_subtitle = _subtitle
+
+    def _abk_translation(video_id, index, fmt):
+        \"\"\"(Arabic translation or None, English track's place); None when this track isn't that translation.\"\"\"
+        plan = json.loads(xbmcgui.Window(10000).getProperty('youtube.abk_subs') or '{}')
+        if index != 0 or plan.get('v') != video_id or plan.get('lang') != 'ar' or not plan.get('en'):
+            return None
+        with open(os.path.join(kodi.TEMP_DIR, '%s.subs.json' % video_id), encoding='utf-8') as handle:
+            info = json.load(handle)
+        if '&tlang=' not in info['urls'][0]:
+            return None
+        for attempt in range(2):
+            try:
+                _, body = http.request(info['urls'][0], headers={'User-Agent': info.get('ua', '')}, timeout=15)
+                if body.lstrip().startswith(SUBTITLE_REPLIES[fmt][1]):
+                    return body, plan['en']
+                break
+            except http.HTTPError as exc:
+                if exc.status != 429 or attempt:
+                    break
+                time.sleep(1.5)
+        return None, plan['en']
+
+    def _subtitle(video_id, index, fmt='vtt'):
+        try:
+            found = _abk_translation(video_id, index, fmt)
+        except Exception as exc:
+            kodi.log('subtitles: AB Tools: %s' % exc)
+            found = None
+        if not found:
+            return _abk_subtitle(video_id, index, fmt)
+        body, english = found
+        if body is not None:
+            return body
+        kodi.log('subtitle %s: Arabic translation refused - English instead (AB Tools)' % video_id)
+        return _abk_subtitle(video_id, english, fmt)
+except NameError as _abk_exc:
+    xbmc.log('[plugin.video.youtube] ABK subtitle language not loaded (service): %s' % _abk_exc, xbmc.LOGWARNING)
+"""
+PATCHES += [
+    {
+        'addon_id': 'plugin.video.youtube',
+        'rel_path': os.path.join('resources', 'lib', 'youtube', _yt_file),
+        'old': '', 'new': '',
+        'already_patched_check': _YT_SUBS_MARK,
+        'fallback_pattern': _YT_SUBS_TAIL,
+        'fallback_repl': _yt_hook.replace('\\', '\\\\'),
+        'not_found_ok': True,
+        'skip_if_present': (os.path.join('resources', 'lib', 'youtube', 'text.py'),),
+        'description': 'YouTube - subtitles: off in Arabic videos, else Arabic / English (%s)' % _yt_file,
+    }
+    for _yt_file, _yt_hook in (('router.py', _YT_SUBS_ROUTER_HOOK), ('playback.py', _YT_SUBS_PLAYBACK_HOOK),
+                               ('service.py', _YT_SUBS_SERVICE_HOOK))
+]
+
+
 def _ensure_youtube_fonts():
     """Register / update abk_yt_* in every fontset of the active skin.
     Returns (all_present, wrote). Never raises."""

@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.2.91",
+      "en": [
+        "YouTube subtitles follow the video's language: none in Arabic videos; Arabic, else English, in all others."
+      ],
+      "ar": [
+        "ترجمة يوتيوب تتبع لغة الفيديو: دون ترجمة للفيديو العربي، وبالعربية أو الإنجليزية لأي لغة أخرى."
+      ]
+    },
+    {
       "v": "5.2.88",
       "en": [
         "An AB Tools update no longer needs a Kodi restart to stop the old version's background tasks."

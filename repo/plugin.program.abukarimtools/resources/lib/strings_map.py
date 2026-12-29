@@ -1682,6 +1682,8 @@ STRINGS = {
     32880: ('One press', 'ضغطة واحدة'),
     32881: ('Two presses', 'ضغطتان'),
     32882: ('Off (the video keeps playing behind the menus)', 'متوقف (يستمرّ الفيديو خلف القوائم)'),
+    32899: ('Subtitles: off if Arabic, else Arabic / English',
+            'الترجمة: دون ترجمة للعربي، ولغيره بالعربية أو الإنجليزية'),   # 5.2.91
     32884: ('Standard', 'قياسي'),   # 5.2.84: tiles per row, the custom layout's own
     32883: ('Press Back again to close the video', 'اضغط زر الرجوع مرة أخرى لإغلاق الفيديو'),
     # 5.2.86: Hades PPI (CoreELEC 22 only)
