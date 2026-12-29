@@ -68,7 +68,7 @@ from resources.lib.i18n import T
 
 SKIN_ID = 'skin.arctic.fuse.3'
 # 4.10.4: skins that ship the Lucent Player and read Skin.String(abk.flagstyle)
-LP_SKINS = (SKIN_ID, 'skin.arctic.zephyr.rounded')
+LP_SKINS = (SKIN_ID, 'skin.arctic.zephyr.rounded', 'skin.plexux')     # 5.2.93: PlexUX, ABUKARIM build
 RES_ID = 'resource.images.af3.frbadges'
 TITLE = 'ABUKARIM TOOLS'
 DEFAULT = 'auto'

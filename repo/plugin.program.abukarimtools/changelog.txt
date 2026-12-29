@@ -1,3 +1,7 @@
+v5.2.93  (2026-12-29)
+- PlexUX skin (skin.plexux, ABUKARIM build): Seek Preview pictures sit above its
+  seek bar, and the OSD Flags Style chosen for AF3 is used by its player too.
+
 v5.2.92  (2026-12-29)
 - YouTube, subtitles by the video's language: a video heard in Arabic (also its
   Arabic audio track) starts without subtitles; any other starts with Arabic

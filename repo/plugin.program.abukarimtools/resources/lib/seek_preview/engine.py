@@ -66,6 +66,7 @@ CARD_GAP = 10
 GRAB_WIDTH = 426                        # pictures are made once, at the largest size
 # where the seek bar is: x range and the line the card sits above (OSD closed / open)
 BAR_LUCENT = (64, 1216, 585, 556)       # AF3 with Lucent Player (bar 96..1824 at 1080p)
+BAR_PLEXUX = (64, 1216, 574, 460)       # skin.plexux (bar 96..1824 at 1080p, flags row above the title)
 BAR_OTHER = (64, 1216, 570, 510)
 
 FOCUS_HOLD = 30                         # s: prefetch stays around the last skip target
@@ -279,6 +280,8 @@ def skip_reason(playing):
 
 # ---------------------------------------------------------------------- the card
 def _bar():
+    if xbmc.getSkinDir() == 'skin.plexux':
+        return BAR_PLEXUX
     if (xbmc.getSkinDir() == 'skin.arctic.fuse.3'
             and xbmc.getCondVisibility('Skin.HasSetting(abk.lucentplayer)')):
         return BAR_LUCENT
