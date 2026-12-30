@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.2.97",
+      "en": [
+        "YouTube player bar: pressing OK twice while the bar is opening no longer pauses the video by mistake."
+      ],
+      "ar": [
+        "شريط مشغّل يوتيوب: لم يعد الضغط على «موافق» مرّتين أثناء ظهور الشريط يوقف الفيديو مؤقتًا عن غير قصد."
+      ]
+    },
+    {
       "v": "5.2.96",
       "from": "5.2.95",
       "en": [

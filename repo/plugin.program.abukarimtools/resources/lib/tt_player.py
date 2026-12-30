@@ -572,6 +572,9 @@ class Engine(object):
 # 5.2.41: the buttons and look of YouTube's TV app (December 2026) - see abk_ttplayer.xml.
 
 SEEK = 300
+# 5.2.97: the bar takes about a second to come up, and a second OK pressed meanwhile lands on play / pause,
+# which has the focus - the video paused "by itself" (kodi.log 2026-12-30 15:16:44)
+OPEN_GUARD = 1.5
 L_CHANNEL, L_TEXT, L_TRANSPORT, L_ACTIONS, L_TOOLS = 101, 105, 102, 103, 104
 CAPSULES = {L_ACTIONS: 203, L_TOOLS: 204}
 LISTS = (L_CHANNEL, L_TEXT, L_TRANSPORT, L_ACTIONS, L_TOOLS)       # left to right
@@ -671,6 +674,7 @@ class Bar(xbmcgui.WindowXMLDialog):
         self.cfg = load()
         self.last_key = time.time()
         self.alive = True
+        self.ready_at = None                     # when the bar could first take a press (OPEN_GUARD)
         self.rtl = is_rtl()
         self.facts = {}
         self.chapters = []
@@ -712,6 +716,7 @@ class Bar(xbmcgui.WindowXMLDialog):
             self.getControl(L_TRANSPORT).selectItem(self._play_index())   # play / pause first, as YouTube
         except Exception:
             pass
+        self.ready_at = time.monotonic()
         threading.Thread(target=self._timer, name='abk-tt-bar', daemon=True).start()
 
     def _meta(self):
@@ -932,7 +937,14 @@ class Bar(xbmcgui.WindowXMLDialog):
             return
         item = self.getControl(control_id).getSelectedItem()
         if item is not None:
-            self.do(item.getProperty('key'))
+            key = item.getProperty('key')
+            if key == 'play' and self._just_opened() and not _is('Player.Paused'):
+                _log('bar: play ignored - pressed while the bar was opening')
+                return
+            self.do(key)
+
+    def _just_opened(self):
+        return self.ready_at is None or time.monotonic() - self.ready_at < OPEN_GUARD
 
     def _url(self, route, **params):
         return YT_BASE + route + '/' + ('?' + urllib.parse.urlencode(params) if params else '')

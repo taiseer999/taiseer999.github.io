@@ -1,3 +1,11 @@
+v5.2.97  (2026-12-30)
+- YouTube player bar: a video could pause "by itself" (kodi.log 2026-12-30
+  15:16:44, paused for four minutes). The bar takes about a second to come up
+  with play / pause focused, so a second OK pressed meanwhile paused the video.
+  OK on play / pause is now ignored for the bar's first 1.5 seconds while the
+  video plays (the log says "play ignored"). A paused video still resumes at
+  once, and the remote's own play / pause key works as before.
+
 v5.2.96  (2026-12-30)
 - Ready Libraries: from 8 to about 100, in groups - Arabic (Ramadan series by
   year, countries, networks, Egyptian classics, Gulf, Levant, Maghreb, stars),
