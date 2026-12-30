@@ -1,0 +1,26 @@
+{
+ "name": "قنوات الأطفال",
+ "icon": "",
+ "list": [
+  {
+   "name": "Cartoon Network",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_kids_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=56&sort_by=popularity.desc&vote_count.gte=20&with_id=True"
+  },
+  {
+   "name": "Nickelodeon",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_kids_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=13&sort_by=popularity.desc&vote_count.gte=20&with_id=True"
+  },
+  {
+   "name": "Disney Channel",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_kids_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=54&sort_by=popularity.desc&vote_count.gte=20&with_id=True"
+  },
+  {
+   "name": "Adult Swim",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_kids_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=80&sort_by=popularity.desc&vote_count.gte=20&with_id=True"
+  }
+ ]
+}

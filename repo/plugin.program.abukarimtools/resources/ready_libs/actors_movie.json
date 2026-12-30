@@ -1,0 +1,146 @@
+{
+ "name": "الممثلون",
+ "icon": "",
+ "list": [
+  {
+   "name": "ليوناردو دي كابريو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=6193&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "توم كروز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=500&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "براد بيت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=287&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "دينزل واشنطن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=5292&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "مورغان فريمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=192&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "كريستيان بيل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=3894&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "مات ديمون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1892&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "روبرت داوني جونيور",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=3223&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جوني ديب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=85&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جيسون ستاثام",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=976&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "دوين جونسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=18918&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "رايان رينولدز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=10859&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "كلينت إيستوود",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=190&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "هاريسون فورد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=3&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "أرنولد شوارزنيغر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1100&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "سيلفستر ستالون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=16483&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جاكي شان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=18897&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "صامويل جاكسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=2231&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "نيكولاس كيج",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=2963&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جورج كلوني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_19.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1461&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "ماثيو ماكونهي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_20.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=10297&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جيك جيلنهال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_21.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=131&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "دانيال كريغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_22.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=8784&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جيم كاري",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_23.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=206&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "آدم ساندلر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_24.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=19292&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "روبن ويليامز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_25.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=2157&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "توم هولاند",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_26.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1136406&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "تيموثي شالاميه",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors_27.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1190668&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  }
+ ]
+}

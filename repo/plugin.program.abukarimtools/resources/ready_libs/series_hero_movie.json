@@ -1,0 +1,41 @@
+{
+ "name": "سلاسل الأبطال الخارقين",
+ "icon": "",
+ "list": [
+  {
+   "name": "فارس الظلام",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_hero_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=263"
+  },
+  {
+   "name": "سبايدرمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_hero_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=556"
+  },
+  {
+   "name": "سبايدرفيرس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_hero_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=573436"
+  },
+  {
+   "name": "حراس المجرة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_hero_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=284433"
+  },
+  {
+   "name": "إكس مِن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_hero_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=748"
+  },
+  {
+   "name": "رجل الفولاذ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_hero_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=209131"
+  },
+  {
+   "name": "بليد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_hero_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=735"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "name": "حسب الموضوع",
+ "icon": "",
+ "list": [
+  {
+   "name": "السفر عبر الزمن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=4379%7C10854%7C186760&with_genres=878&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "الانتقام",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=9748%7C232766%7C155244&with_genres=28%7C53&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "الجواسيس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=470%7C5265%7C4289%7C4654%7C3637&with_genres=28%7C53&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "السحر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=2343%7C177912%7C5147%7C40931%7C10821&with_genres=14&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "البحث عن الكنز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=6956%7C208278%7C11088%7C215470%7C41586&with_genres=12%7C28&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "كوميديا رومانسية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=371534%7C9799%7C169993%7C165301&with_genres=35%7C10749&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "النضوج والشباب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=10683%7C2796%7C704%7C10049&with_genres=18&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "الأبطال الخارقون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=9715%7C155030%7C33637%7C158456&with_genres=28%7C878&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "الفضاء",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=9882%7C3801%7C252937%7C14626%7C161176&with_genres=878%7C12&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "فنون القتال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=779%7C780%7C3436%7C156159%7C156162%7C14731&with_genres=28&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "مصاصو الدماء",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=3133%7C9259%7C342966%7C4978%7C185629&with_genres=27%7C14&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "السخرية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/themes_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_keywords=8201%7C169086%7C11514%7C252201%7C362329&with_genres=35&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6&with_id=True"
+  }
+ ]
+}

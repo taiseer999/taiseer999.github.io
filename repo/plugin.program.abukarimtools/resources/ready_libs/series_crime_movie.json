@@ -1,0 +1,56 @@
+{
+ "name": "سلاسل الجريمة والغموض",
+ "icon": "",
+ "list": [
+  {
+   "name": "العراب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=230"
+  },
+  {
+   "name": "أوشن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=304"
+  },
+  {
+   "name": "أخرج السكاكين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=722971"
+  },
+  {
+   "name": "شرلوك هولمز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=102322"
+  },
+  {
+   "name": "روبرت لانغدون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=115776"
+  },
+  {
+   "name": "الآن تراني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=382685"
+  },
+  {
+   "name": "إينولا هولمز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=829314"
+  },
+  {
+   "name": "سيكاريو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=496796"
+  },
+  {
+   "name": "هانيبال ليكتر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=9743"
+  },
+  {
+   "name": "ديرتي هاري",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_crime_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=10456"
+  }
+ ]
+}

@@ -66,7 +66,6 @@ CATEGORIES = [
     ('profiles', 32473, 'cat_profiles', [
         ('skin_switch',     30009),
         ('lucent_from_af3', 32089),
-        ('mr_from_af3',     32694),         # 5.2.2: Moonrise rows + menu from AF3
         ('profile_export',  30596),
         ('profile_restore', 30597),
     ]),
@@ -92,6 +91,7 @@ GROUPS = {
     'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('af3_hubside', 32621),
                                    ('af3_mwhubs', 32873),                        # 5.2.81   # 4.12.168
                                    ('trakt_hubs', 30660), ('ready_libs', 32900),     # 5.2.95
+                                   ('hide_shortcuts', 32918),                    # 5.2.96
                                    ('streaming_rows', 32488), ('korean_toggle', 32487), ('arabic_hub', 32539),
                                    ('youtube_tab', 32475),
                                    ('dexhub_tab', 32476), ('dexhub_dexworld', 32414),
@@ -185,7 +185,6 @@ ICON_FILES = {
     'af3_lucent':     'resources/icons/af3_lucent.png',
     'af3_lucentplayer': 'resources/icons/af3_lucentplayer.png',
     'lucent_from_af3': 'resources/icons/lucent_from_af3.png',
-    'mr_from_af3':    'resources/icons/mr_from_af3.png',      # 5.2.2
     'yt_look':        'resources/icons/yt_look.png',          # 5.2.4
     'af3_plotsize':   'resources/icons/af3_plotsize.png',
     'af3_hubside':    'resources/icons/af3_hubside.png',      # 4.12.168
@@ -220,6 +219,7 @@ ICON_FILES = {
     'trakt_hubs':     'resources/icons/trakt_hubs.png',
     'streaming_rows': 'resources/icons/streaming_rows.png',
     'ready_libs':     'resources/icons/ready_libs.png',      # 5.2.95
+    'hide_shortcuts': 'resources/icons/hide_shortcuts.png',  # 5.2.96
     'phone_setup':    'resources/icons/phone_setup.png',
     'bootstrap':      'resources/icons/bootstrap.png',
     'hw_tuning':      'resources/icons/hw_tuning.png',
@@ -279,8 +279,8 @@ DESC = {
     'af3_lookkeep': 32665,                  # 5.0.5
     'af3_stats': 32869,                     # 5.2.75
     'xray_setup': 32675,                    # 5.1.2
-    'mr_from_af3': 32701,                   # 5.2.2
     'ready_libs': 32915,                    # 5.2.95
+    'hide_shortcuts': 32919,                # 5.2.96
     'yt_look': 32729,                       # 5.2.4
     'net_boost': 32840,                     # 5.2.40
 }

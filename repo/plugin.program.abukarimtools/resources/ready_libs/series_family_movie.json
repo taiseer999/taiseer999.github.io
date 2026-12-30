@@ -1,0 +1,96 @@
+{
+ "name": "سلاسل العائلة والرسوم",
+ "icon": "",
+ "list": [
+  {
+   "name": "حكاية لعبة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=10194"
+  },
+  {
+   "name": "شريك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=2150"
+  },
+  {
+   "name": "أنا الحقير",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=86066"
+  },
+  {
+   "name": "العصر الجليدي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=8354"
+  },
+  {
+   "name": "كونغ فو باندا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=77816"
+  },
+  {
+   "name": "مدغشقر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=14740"
+  },
+  {
+   "name": "سيارات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=87118"
+  },
+  {
+   "name": "كيف تروض تنينك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=89137"
+  },
+  {
+   "name": "نيمو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=137697"
+  },
+  {
+   "name": "شركة المرعبين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=137696"
+  },
+  {
+   "name": "الخارقون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=468222"
+  },
+  {
+   "name": "فندق ترانسلفانيا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=185103"
+  },
+  {
+   "name": "وحدي في المنزل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=9888"
+  },
+  {
+   "name": "بادينغتون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=488924"
+  },
+  {
+   "name": "سينغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=544670"
+  },
+  {
+   "name": "زعيم الصغار",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=519457"
+  },
+  {
+   "name": "رالف المدمر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=404825"
+  },
+  {
+   "name": "ألفين والسناجب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_family_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=167613"
+  }
+ ]
+}

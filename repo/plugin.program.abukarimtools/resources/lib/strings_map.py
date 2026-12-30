@@ -73,7 +73,7 @@ ID ranges:
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
-  32900-32915  Home screen: Ready Libraries (5.2.95)
+  32900-32936  Home screen: Ready Libraries (5.2.95), Hide Shortcuts (5.2.96)
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
   32732-32733  Look: AB Tools skin-style icons (5.2.16)
@@ -1698,19 +1698,38 @@ STRINGS = {
     32891: ('Spatial Vision could not be installed from the ABUKARIM Piers repository. Your current choice was kept. Check the connection and try again.', 'تعذّر تثبيت Spatial Vision من مستودع ABUKARIM Piers، وبقي اختيارك الحالي كما هو. تحقّق من الاتصال ثم أعد المحاولة.'),
     # 5.2.95: Ready Libraries (Arctic Fuse 3 Movies / TV Shows hubs)
     32900: ('Ready Libraries', 'مكتبات جاهزة'),
-    32901: ('IMDb Top 250 Movies', 'أفضل 250 فيلمًا على IMDb'),
-    32902: ('IMDb Top 250 TV Shows', 'أفضل 250 مسلسلًا على IMDb'),
-    32903: ('Marvel Cinematic Universe', 'عالم مارفل السينمائي'),
-    32904: ('Latest 4K Releases', 'أحدث إصدارات 4K'),
-    32905: ('Streaming Platforms', 'منصات البث'),
-    32906: ('Genres', 'الأنواع'),
-    32907: ('Studios', 'الاستوديوهات'),
-    32908: ('World Cinema and TV', 'حول العالم'),
+    32901: ('Save and apply', 'حفظ وتطبيق'),
+    32902: ('Chosen: %d', 'المختار: %d'),
+    32903: ('%d chosen of %d', 'المختار %d من %d'),
+    32904: ('Untick everything', 'إلغاء تحديد الكل'),
+    32905: ('already in the build', 'موجودة أصلًا في البيلد'),
+    32906: ('%d libraries are not listed: the build already has them. Hide the original to choose one of them.', 'مكتبات لم تُعرض لوجودها أصلًا في البيلد: %d. أخفِ الاختصار الأصلي لتظهر هنا.'),
+    32907: ('Your choice has changed. Save and apply it?', 'تغيّر اختيارك. هل تريد حفظه وتطبيقه؟'),
+    32908: ('%d libraries in one section. That many rows make it slower to open.[CR][CR]"All libraries in one row" opens every library from a single row. Continue anyway?', 'اخترت %d مكتبة في قسم واحد، وكثرة الصفوف تبطئ فتحه.[CR][CR]خيار «كل المكتبات في صف واحد» يفتح المكتبات كلها من صف واحد. هل تريد المتابعة؟'),
     32909: ('Ready Libraries: %d chosen', 'المكتبات الجاهزة المختارة: %d'),
     32910: ('Ready Libraries removed', 'أزيلت المكتبات الجاهزة'),
     32911: ('Movies', 'الأفلام'),
     32912: ('TV Shows', 'المسلسلات'),
     32913: ('Movies and TV Shows', 'الأفلام والمسلسلات'),
     32914: ('The Movies / TV Shows widgets of Arctic Fuse 3 were not found. Open Arctic Fuse 3 once, or choose a Widgets Layout, then try again.', 'لم يُعثر على ودجات قسمي الأفلام والمسلسلات في Arctic Fuse 3. افتح واجهة Arctic Fuse 3 مرة واحدة، أو اختر ترتيبًا للودجات، ثم أعد المحاولة.'),
-    32915: ('Well-known libraries as rows of the Movies and TV Shows hubs: popular Trakt lists, streaming platforms, genres, studios and countries. Home and your current order are not changed; untick a library to remove it.', 'مكتبات معروفة تُضاف صفوفًا إلى قسمي الأفلام والمسلسلات: قوائم Trakt الشائعة ومنصات البث والأنواع والاستوديوهات ودول العالم. لا تتغيّر الصفحة الرئيسية ولا ترتيبك الحالي، ولإزالة مكتبة ألغِ تحديدها.'),
+    32915: ('About 100 well-known libraries as rows of the Movies, TV Shows and Arabic hubs: Arabic content, charts, awards, genres, platforms, film series, stars, kids and more. What the build already has is not offered. Home and your current order are not changed; untick a library to remove it.', 'نحو 100 مكتبة معروفة تُضاف صفوفًا إلى أقسام الأفلام والمسلسلات والعربي: المحتوى العربي والرائج والجوائز والأنواع والمنصات وسلاسل الأفلام والنجوم والأطفال وغيرها. لا يُعرض ما هو موجود أصلًا في البيلد. لا تتغيّر الصفحة الرئيسية ولا ترتيبك الحالي، ولإزالة مكتبة ألغِ تحديدها.'),
+    32916: ('Some of the chosen libraries come from MDBList and need your free MDBList key in the settings of TMDb Helper. Without it their rows stay empty.', 'بعض المكتبات المختارة من MDBList، وتحتاج إلى مفتاح MDBList المجاني في إعدادات TMDb Helper. من دونه تبقى صفوفها فارغة.'),
+    32917: ('Arabic section', 'القسم العربي'),
+    32918: ('Hide Shortcuts', 'إخفاء الاختصارات'),
+    32919: ("Hide the build's own rows and menu entries in Home, Movies, TV Shows, Korean and Arabic, and bring them back whenever you like. Nothing is deleted, and the choice stays after a restore or a new layout.", 'إخفاء صفوف البيلد وعناصر قوائمه الأصلية في الصفحة الرئيسية والأفلام والمسلسلات والكوري والعربي، وإعادتها متى شئت. لا يُحذف شيء، ويبقى اختيارك بعد الاستعادة أو تغيير ترتيب الودجات.'),
+    32920: ('ticked = shown', 'المحدد ظاهر'),
+    32921: ('hidden: %d', 'المخفي: %d'),
+    32922: ('Show everything again', 'إظهار كل المخفي'),
+    32923: ('Rows', 'الصفوف'),
+    32924: ('Sub-menu', 'القائمة الفرعية'),
+    32925: ('Home', 'الصفحة الرئيسية'),
+    32926: ('Korean', 'الكوري'),
+    32929: ('Lightest choice: a single row that opens every library', 'الأخف على الجهاز: صف واحد يفتح المكتبات كلها'),
+    32930: ("Hide the build's own rows and menu entries", 'إخفاء صفوف البيلد وعناصر قوائمه الأصلية'),
+    32931: ('Movie lists', 'قوائم الأفلام'),
+    32932: ('TV show lists', 'قوائم المسلسلات'),
+    32933: ('Movie genres', 'أنواع الأفلام'),
+    32934: ('TV show genres', 'أنواع المسلسلات'),
+    32935: ('Movie networks', 'شبكات الأفلام'),
+    32936: ('TV networks', 'شبكات المسلسلات'),
 }

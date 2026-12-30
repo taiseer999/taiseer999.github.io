@@ -1,0 +1,81 @@
+{
+ "name": "سلاسل الفانتازيا والمغامرات",
+ "icon": "",
+ "list": [
+  {
+   "name": "سيد الخواتم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=119"
+  },
+  {
+   "name": "الهوبيت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=121938"
+  },
+  {
+   "name": "هاري بوتر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=1241"
+  },
+  {
+   "name": "الوحوش المذهلة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=435259"
+  },
+  {
+   "name": "قراصنة الكاريبي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=295"
+  },
+  {
+   "name": "إنديانا جونز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=84"
+  },
+  {
+   "name": "نارنيا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=420"
+  },
+  {
+   "name": "جومانجي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=495527"
+  },
+  {
+   "name": "المومياء",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=1733"
+  },
+  {
+   "name": "توايلايت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=33514"
+  },
+  {
+   "name": "العالم السفلي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=2326"
+  },
+  {
+   "name": "بيرسي جاكسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=179919"
+  },
+  {
+   "name": "الكنز القومي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=52984"
+  },
+  {
+   "name": "ليلة في المتحف",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=85943"
+  },
+  {
+   "name": "صائدو الأشباح",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_fantasy_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=2980"
+  }
+ ]
+}

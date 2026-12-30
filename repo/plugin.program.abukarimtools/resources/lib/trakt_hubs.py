@@ -1012,6 +1012,11 @@ def ensure(rebuild=True):
         written += [w for w in ready_libs.ensure() if w not in written]
     except Exception as e:
         _log('ready libraries check failed: %s' % e, xbmc.LOGWARNING)
+    try:                                  # 5.2.96: shortcuts the user hid
+        from resources.lib import hide_shortcuts
+        written += [w for w in hide_shortcuts.ensure() if w not in written]
+    except Exception as e:
+        _log('hidden shortcuts check failed: %s' % e, xbmc.LOGWARNING)
     if written:
         _log('picks re-applied to %s' % ', '.join(written))
         if rebuild:

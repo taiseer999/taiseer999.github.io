@@ -1,0 +1,36 @@
+{
+ "name": "شبكات وثائقية وواقعية",
+ "icon": "",
+ "list": [
+  {
+   "name": "National Geographic",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_doc_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=43&sort_by=popularity.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "PBS",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_doc_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=14&sort_by=popularity.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "A&E",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_doc_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=129&sort_by=popularity.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "TLC",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_doc_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=84&sort_by=popularity.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "HGTV",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_doc_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=210&sort_by=popularity.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "Bravo",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_doc_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=74&sort_by=popularity.desc&vote_count.gte=5&with_id=True"
+  }
+ ]
+}

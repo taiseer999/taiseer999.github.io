@@ -1,3 +1,16 @@
+v5.2.96  (2026-12-30)
+- Ready Libraries: from 8 to about 100, in groups - Arabic (Ramadan series by
+  year, countries, networks, Egyptian classics, Gulf, Levant, Maghreb, stars),
+  new and popular, awards, genres and themes, platforms / networks / studios,
+  world, film series, actors and directors, kids / anime / documentaries, years /
+  length / age rating. TMDb, Trakt and MDBList (needs the user's MDBList key).
+  * The Arabic group goes to the Arabic hub.
+  * No doubles: what the hub already shows (rows, sub-menu, TMDb Helper nodes) is
+    not offered. "All libraries in one row" = one row with a tile per library.
+- New: Home screen > Hide Shortcuts. The build's own rows and sub-menu entries in
+  tick lists; nothing is deleted. Kept after a restore or a new layout.
+- Skins page: "Moonrise: widgets from AF3" removed.
+
 v5.2.95  (2026-12-30)
 - New: Home screen > Ready Libraries. Tick what you want; it becomes rows of the
   Arctic Fuse 3 Movies and TV Shows hubs:

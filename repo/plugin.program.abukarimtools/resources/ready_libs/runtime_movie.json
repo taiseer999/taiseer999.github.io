@@ -1,0 +1,31 @@
+{
+ "name": "حسب المدة",
+ "icon": "",
+ "list": [
+  {
+   "name": "أقل من 90 دقيقة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/runtime_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_runtime.lte=89&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6.5&with_id=True"
+  },
+  {
+   "name": "90 إلى 120 دقيقة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/runtime_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_runtime.gte=90&with_runtime.lte=120&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6.5&with_id=True"
+  },
+  {
+   "name": "ساعتان إلى ساعتين ونصف",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/runtime_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_runtime.gte=121&with_runtime.lte=150&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6.5&with_id=True"
+  },
+  {
+   "name": "ساعتان ونصف إلى ثلاث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/runtime_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_runtime.gte=151&with_runtime.lte=180&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6.5&with_id=True"
+  },
+  {
+   "name": "أكثر من ثلاث ساعات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/runtime_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_runtime.gte=181&sort_by=popularity.desc&vote_count.gte=25&with_release_type=4%7C5%7C6&vote_average.gte=6.5&with_id=True"
+  }
+ ]
+}

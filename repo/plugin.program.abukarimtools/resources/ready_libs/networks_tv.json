@@ -1,0 +1,96 @@
+{
+ "name": "شبكات أمريكية وبريطانية",
+ "icon": "",
+ "list": [
+  {
+   "name": "NBC",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=6&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "CBS",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=16&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "ABC",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "FOX",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=19&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "The CW",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=71&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "Showtime",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=67&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "AMC",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=174&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "STARZ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=318&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "TNT",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=41&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "USA Network",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=30&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "Syfy",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=77&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "TBS",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=68&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "Comedy Central",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=47&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "MTV",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=33&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "BBC One",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=4&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "BBC Two",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=332&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "ITV",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=9&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "Channel 4",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/networks_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=26&sort_by=popularity.desc&vote_count.gte=30&with_id=True"
+  }
+ ]
+}

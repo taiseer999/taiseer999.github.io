@@ -1,0 +1,46 @@
+{
+ "name": "سلاسل أفلام الأنمي",
+ "icon": "",
+ "list": [
+  {
+   "name": "قاتل الشياطين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_anime_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=925155"
+  },
+  {
+   "name": "دراغون بول",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_anime_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=386410"
+  },
+  {
+   "name": "ون بيس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_anime_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=23456"
+  },
+  {
+   "name": "ناروتو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_anime_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=23616"
+  },
+  {
+   "name": "المحقق كونان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_anime_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=39199"
+  },
+  {
+   "name": "أكاديمية الأبطال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_anime_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=1189668"
+  },
+  {
+   "name": "إيفانجيليون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_anime_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=210303"
+  },
+  {
+   "name": "بوكيمون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_anime_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=34055"
+  }
+ ]
+}

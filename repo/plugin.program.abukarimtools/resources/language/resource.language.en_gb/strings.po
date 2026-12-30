@@ -5453,35 +5453,35 @@ msgid "Ready Libraries"
 msgstr ""
 
 msgctxt "#32901"
-msgid "IMDb Top 250 Movies"
+msgid "Save and apply"
 msgstr ""
 
 msgctxt "#32902"
-msgid "IMDb Top 250 TV Shows"
+msgid "Chosen: %d"
 msgstr ""
 
 msgctxt "#32903"
-msgid "Marvel Cinematic Universe"
+msgid "%d chosen of %d"
 msgstr ""
 
 msgctxt "#32904"
-msgid "Latest 4K Releases"
+msgid "Untick everything"
 msgstr ""
 
 msgctxt "#32905"
-msgid "Streaming Platforms"
+msgid "already in the build"
 msgstr ""
 
 msgctxt "#32906"
-msgid "Genres"
+msgid "%d libraries are not listed: the build already has them. Hide the original to choose one of them."
 msgstr ""
 
 msgctxt "#32907"
-msgid "Studios"
+msgid "Your choice has changed. Save and apply it?"
 msgstr ""
 
 msgctxt "#32908"
-msgid "World Cinema and TV"
+msgid "%d libraries in one section. That many rows make it slower to open.[CR][CR]\\"All libraries in one row\\" opens every library from a single row. Continue anyway?"
 msgstr ""
 
 msgctxt "#32909"
@@ -5509,6 +5509,82 @@ msgid "The Movies / TV Shows widgets of Arctic Fuse 3 were not found. Open Arcti
 msgstr ""
 
 msgctxt "#32915"
-msgid "Well-known libraries as rows of the Movies and TV Shows hubs: popular Trakt lists, streaming platforms, genres, studios and countries. Home and your current order are not changed; untick a library to remove it."
+msgid "About 100 well-known libraries as rows of the Movies, TV Shows and Arabic hubs: Arabic content, charts, awards, genres, platforms, film series, stars, kids and more. What the build already has is not offered. Home and your current order are not changed; untick a library to remove it."
+msgstr ""
+
+msgctxt "#32916"
+msgid "Some of the chosen libraries come from MDBList and need your free MDBList key in the settings of TMDb Helper. Without it their rows stay empty."
+msgstr ""
+
+msgctxt "#32917"
+msgid "Arabic section"
+msgstr ""
+
+msgctxt "#32918"
+msgid "Hide Shortcuts"
+msgstr ""
+
+msgctxt "#32919"
+msgid "Hide the build's own rows and menu entries in Home, Movies, TV Shows, Korean and Arabic, and bring them back whenever you like. Nothing is deleted, and the choice stays after a restore or a new layout."
+msgstr ""
+
+msgctxt "#32920"
+msgid "ticked = shown"
+msgstr ""
+
+msgctxt "#32921"
+msgid "hidden: %d"
+msgstr ""
+
+msgctxt "#32922"
+msgid "Show everything again"
+msgstr ""
+
+msgctxt "#32923"
+msgid "Rows"
+msgstr ""
+
+msgctxt "#32924"
+msgid "Sub-menu"
+msgstr ""
+
+msgctxt "#32925"
+msgid "Home"
+msgstr ""
+
+msgctxt "#32926"
+msgid "Korean"
+msgstr ""
+
+msgctxt "#32929"
+msgid "Lightest choice: a single row that opens every library"
+msgstr ""
+
+msgctxt "#32930"
+msgid "Hide the build's own rows and menu entries"
+msgstr ""
+
+msgctxt "#32931"
+msgid "Movie lists"
+msgstr ""
+
+msgctxt "#32932"
+msgid "TV show lists"
+msgstr ""
+
+msgctxt "#32933"
+msgid "Movie genres"
+msgstr ""
+
+msgctxt "#32934"
+msgid "TV show genres"
+msgstr ""
+
+msgctxt "#32935"
+msgid "Movie networks"
+msgstr ""
+
+msgctxt "#32936"
+msgid "TV networks"
 msgstr ""
 

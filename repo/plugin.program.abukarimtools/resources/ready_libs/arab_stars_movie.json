@@ -1,0 +1,106 @@
+{
+ "name": "نجوم العرب",
+ "icon": "",
+ "list": [
+  {
+   "name": "عادل إمام",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Adel+Emam&sort_by=popularity.desc"
+  },
+  {
+   "name": "أحمد زكي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ahmed+Zaki&sort_by=popularity.desc"
+  },
+  {
+   "name": "عمر الشريف",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Omar+Sharif&sort_by=popularity.desc"
+  },
+  {
+   "name": "فاتن حمامة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Faten+Hamama&sort_by=popularity.desc"
+  },
+  {
+   "name": "سعاد حسني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Soad+Hosny&sort_by=popularity.desc"
+  },
+  {
+   "name": "نور الشريف",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Nour+El-Sherif&sort_by=popularity.desc"
+  },
+  {
+   "name": "محمود عبد العزيز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Mahmoud+Abdel+Aziz&sort_by=popularity.desc"
+  },
+  {
+   "name": "يحيى الفخراني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Yehia+El-Fakharany&sort_by=popularity.desc"
+  },
+  {
+   "name": "يسرا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Yousra&sort_by=popularity.desc"
+  },
+  {
+   "name": "كريم عبد العزيز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Karim+Abdel+Aziz&sort_by=popularity.desc"
+  },
+  {
+   "name": "أحمد عز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ahmed+Ezz&sort_by=popularity.desc"
+  },
+  {
+   "name": "أحمد حلمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ahmed+Helmy&sort_by=popularity.desc"
+  },
+  {
+   "name": "أحمد السقا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ahmed+El+Sakka&sort_by=popularity.desc"
+  },
+  {
+   "name": "محمد هنيدي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Mohamed+Henedy&sort_by=popularity.desc"
+  },
+  {
+   "name": "محمد رمضان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Mohamed+Ramadan&sort_by=popularity.desc"
+  },
+  {
+   "name": "منى زكي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Mona+Zaki&sort_by=popularity.desc"
+  },
+  {
+   "name": "هند صبري",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Hend+Sabry&sort_by=popularity.desc"
+  },
+  {
+   "name": "أمير كرارة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Amir+Karara&sort_by=popularity.desc"
+  },
+  {
+   "name": "دريد لحام",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Duraid+Lahham&sort_by=popularity.desc"
+  },
+  {
+   "name": "تيم حسن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_stars_19.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Taim+Hasan&sort_by=popularity.desc"
+  }
+ ]
+}

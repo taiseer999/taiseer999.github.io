@@ -1,0 +1,41 @@
+{
+ "name": "مزيج الأنواع",
+ "icon": "",
+ "list": [
+  {
+   "name": "حركة كوميدية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Action.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=10759%2C35&sort_by=popularity.desc&vote_count.gte=20&with_status=0%7C3%7C4%7C5&with_id=True"
+  },
+  {
+   "name": "جريمة كوميدية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=80%2C35&sort_by=popularity.desc&vote_count.gte=20&with_status=0%7C3%7C4%7C5&with_id=True"
+  },
+  {
+   "name": "خيال علمي وحركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Science Fiction.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=10765%2C10759&sort_by=popularity.desc&vote_count.gte=20&with_status=0%7C3%7C4%7C5&with_id=True"
+  },
+  {
+   "name": "غموض وجريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=9648%2C80&sort_by=popularity.desc&vote_count.gte=20&with_status=0%7C3%7C4%7C5&with_id=True"
+  },
+  {
+   "name": "دراما وجريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=18%2C80&sort_by=popularity.desc&vote_count.gte=20&with_status=0%7C3%7C4%7C5&with_id=True"
+  },
+  {
+   "name": "دراما كوميدية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Comedy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=18%2C35&sort_by=popularity.desc&vote_count.gte=20&with_status=0%7C3%7C4%7C5&with_id=True"
+  },
+  {
+   "name": "غموض وخيال علمي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=9648%2C10765&sort_by=popularity.desc&vote_count.gte=20&with_status=0%7C3%7C4%7C5&with_id=True"
+  }
+ ]
+}

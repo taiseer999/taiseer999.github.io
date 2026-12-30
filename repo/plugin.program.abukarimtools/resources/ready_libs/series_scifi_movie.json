@@ -1,0 +1,101 @@
+{
+ "name": "سلاسل الخيال العلمي",
+ "icon": "",
+ "list": [
+  {
+   "name": "حرب النجوم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=10"
+  },
+  {
+   "name": "ماتريكس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=2344"
+  },
+  {
+   "name": "ديون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=726871"
+  },
+  {
+   "name": "المدمر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=528"
+  },
+  {
+   "name": "الفضائي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=8091"
+  },
+  {
+   "name": "المفترس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=399"
+  },
+  {
+   "name": "الحديقة الجوراسية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=328"
+  },
+  {
+   "name": "العودة إلى المستقبل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=264"
+  },
+  {
+   "name": "بليد رانر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=422837"
+  },
+  {
+   "name": "ماد ماكس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=8945"
+  },
+  {
+   "name": "المتحولون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=8650"
+  },
+  {
+   "name": "رجال بالأسود",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=86055"
+  },
+  {
+   "name": "ستار تريك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=115575"
+  },
+  {
+   "name": "ألعاب الجوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=131635"
+  },
+  {
+   "name": "عداء المتاهة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=295130"
+  },
+  {
+   "name": "غودزيلا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=535313"
+  },
+  {
+   "name": "حافة المحيط الهادئ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=363369"
+  },
+  {
+   "name": "ترون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=63043"
+  },
+  {
+   "name": "روبوكوب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_scifi_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=5547"
+  }
+ ]
+}

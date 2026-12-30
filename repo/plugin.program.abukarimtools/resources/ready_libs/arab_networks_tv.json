@@ -1,0 +1,146 @@
+{
+ "name": "القنوات والمنصات العربية",
+ "icon": "",
+ "list": [
+  {
+   "name": "MBC 1",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=963&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "شاهد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=3626&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "MBC مصر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1054&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "MBC دراما",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1887%7C2554%7C8075&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "MBC 4",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2556&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "MBC العراق",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=4893&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "WATCH IT",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=4786&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "ON",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1928%7C8076&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "DMC",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=3070%7C1939&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "CBC",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "النهار",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1710%7C1948&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "الحياة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1929%7C8072&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "المصرية الأولى",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=7834&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "OSN",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1675%7C2555&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "روتانا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=967%7C8073%7C6746&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "تلفزيون دبي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=545&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "أبوظبي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=988&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "تلفزيون الكويت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1041&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "شاشا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=7324&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "LBCI",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_19.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=468&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "MTV لبنان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_20.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1173&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "الشرقية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_21.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=4899&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "وياك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_22.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=5369&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "TOD",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_23.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=7262&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "الجزيرة الوثائقية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_24.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=8111&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "الجزيرة 360",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_25.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=7962%7C8091&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "التلفزة التونسية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_26.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2165&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "الأولى المغربية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_networks_27.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=5305%7C3215&sort_by=popularity.desc&with_id=True"
+  }
+ ]
+}

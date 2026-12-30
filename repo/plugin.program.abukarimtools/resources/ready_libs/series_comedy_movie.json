@@ -1,0 +1,66 @@
+{
+ "name": "سلاسل الكوميديا",
+ "icon": "",
+ "list": [
+  {
+   "name": "ذا هانغ أوفر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=86119"
+  },
+  {
+   "name": "الفطيرة الأمريكية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=2806"
+  },
+  {
+   "name": "أوستن باورز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=1006"
+  },
+  {
+   "name": "فيلم مخيف",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=4246"
+  },
+  {
+   "name": "قابل الأهل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=51509"
+  },
+  {
+   "name": "إيس فينتورا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=3167"
+  },
+  {
+   "name": "21 جمب ستريت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=212562"
+  },
+  {
+   "name": "زولاندر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=352789"
+  },
+  {
+   "name": "أنكرمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=93791"
+  },
+  {
+   "name": "شرطي بيفرلي هيلز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=85861"
+  },
+  {
+   "name": "درجة الكمال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=306031"
+  },
+  {
+   "name": "بريدجيت جونز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_comedy_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=8936"
+  }
+ ]
+}

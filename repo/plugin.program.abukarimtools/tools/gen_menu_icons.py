@@ -280,7 +280,24 @@ def ready_libs(c):                      # 5.2.95: a stack of three layers
         _stroke(c, col)
 
 
+def hide_shortcuts(c):                  # 5.2.96: an eye, struck out
+    c.move_to(70, 256)
+    c.curve_to(150, 130, 362, 130, 442, 256)
+    c.curve_to(362, 382, 150, 382, 70, 256)
+    c.close_path()
+    _stroke(c)
+    c.arc(256, 256, 44, 0, 2 * math.pi)
+    _stroke(c)
+    c.move_to(112, 408)
+    c.line_to(400, 104)
+    _stroke(c, BG, 74)
+    c.move_to(112, 408)
+    c.line_to(400, 104)
+    _stroke(c, WHITE)
+
+
 ICONS = {
+    'hide_shortcuts': (hide_shortcuts, None, 0, 0),
     'ready_libs': (ready_libs, None, 0, 0),
     'af3_stats': (stats, '', 0, 0),
     'af3_defaultosd': (defaultosd, None, 0, 0),

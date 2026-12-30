@@ -1,0 +1,96 @@
+{
+ "name": "سلاسل الحركة",
+ "icon": "",
+ "list": [
+  {
+   "name": "جيمس بوند",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=645"
+  },
+  {
+   "name": "مهمة مستحيلة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=87359"
+  },
+  {
+   "name": "السرعة والغضب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=9485"
+  },
+  {
+   "name": "جون ويك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=404609"
+  },
+  {
+   "name": "بورن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=31562"
+  },
+  {
+   "name": "داي هارد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=1570"
+  },
+  {
+   "name": "رامبو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=5039"
+  },
+  {
+   "name": "المعادل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=523855"
+  },
+  {
+   "name": "كينغزمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=391860"
+  },
+  {
+   "name": "المرتزقة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=126125"
+  },
+  {
+   "name": "السلاح الفتاك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=945"
+  },
+  {
+   "name": "الناقل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=9518"
+  },
+  {
+   "name": "باد بويز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=14890"
+  },
+  {
+   "name": "ساعة الذروة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=90863"
+  },
+  {
+   "name": "توب غان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=531330"
+  },
+  {
+   "name": "روكي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=1575"
+  },
+  {
+   "name": "كريد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=553717"
+  },
+  {
+   "name": "إكس إكس إكس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_action_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=52785"
+  }
+ ]
+}

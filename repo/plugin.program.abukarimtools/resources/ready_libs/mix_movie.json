@@ -1,0 +1,81 @@
+{
+ "name": "مزيج الأنواع",
+ "icon": "",
+ "list": [
+  {
+   "name": "رومانسية كوميدية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Romance.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10749%2C35&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "حركة كوميدية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Action.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=28%2C35&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "رعب كوميدي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Horror.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=27%2C35&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "جريمة كوميدية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=80%2C35&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "خيال علمي وحركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Science Fiction.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=878%2C28&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "خيال علمي ورعب",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Science Fiction.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=878%2C27&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "غموض وجريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=9648%2C80&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "إثارة وغموض",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Thriller.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=53%2C9648&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "فانتازيا ومغامرات",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Fantasy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=14%2C12&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "دراما تاريخية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/History.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=18%2C36&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "دراما رومانسية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Drama.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=18%2C10749&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "دراما كوميدية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Comedy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=18%2C35&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "حرب وتاريخ",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/War.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10752%2C36&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "غموض وخيال علمي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=9648%2C878&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "مغامرات عائلية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Family.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=12%2C10751&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  }
+ ]
+}

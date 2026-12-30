@@ -1,0 +1,106 @@
+{
+ "name": "حسب السنة",
+ "icon": "",
+ "list": [
+  {
+   "name": "2026",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2026-01-01&primary_release_date.lte=2026-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2025",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2025-01-01&primary_release_date.lte=2025-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2024",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2024-01-01&primary_release_date.lte=2024-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2023",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2023-01-01&primary_release_date.lte=2023-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2022",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2022-01-01&primary_release_date.lte=2022-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2021",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2021-01-01&primary_release_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2020",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2020-01-01&primary_release_date.lte=2020-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2019",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2019-01-01&primary_release_date.lte=2019-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2018",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2018-01-01&primary_release_date.lte=2018-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2017",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2017-01-01&primary_release_date.lte=2017-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2016",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2016-01-01&primary_release_date.lte=2016-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2015",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2015-01-01&primary_release_date.lte=2015-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2014",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2014-01-01&primary_release_date.lte=2014-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2013",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2013-01-01&primary_release_date.lte=2013-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2012",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2012-01-01&primary_release_date.lte=2012-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2011",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2011-01-01&primary_release_date.lte=2011-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2010",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2010-01-01&primary_release_date.lte=2010-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2009",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2009-01-01&primary_release_date.lte=2009-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2008",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2008-01-01&primary_release_date.lte=2008-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "2007",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_19.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&primary_release_date.gte=2007-01-01&primary_release_date.lte=2007-12-31&sort_by=popularity.desc&vote_count.gte=100&with_release_type=4%7C5%7C6&with_id=True"
+  }
+ ]
+}

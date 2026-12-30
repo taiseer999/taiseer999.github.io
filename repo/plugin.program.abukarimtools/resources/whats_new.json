@@ -2,12 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
-      "v": "5.2.95",
+      "v": "5.2.96",
+      "from": "5.2.95",
       "en": [
-        "Ready Libraries (Home screen): popular Trakt lists, streaming platforms, genres, studios and countries as rows of the Movies and TV Shows hubs."
+        "Ready Libraries (Home screen): about 100 libraries as rows of the Movies, TV Shows and Arabic hubs - Arabic content, charts, awards, genres, platforms, film series, stars, kids and more.",
+        "Hide Shortcuts (Home screen): hide the build's own rows and menu entries, and bring them back whenever you like."
       ],
       "ar": [
-        "مكتبات جاهزة (من قسم الصفحة الرئيسية): قوائم Trakt الشائعة ومنصات البث والأنواع والاستوديوهات ودول العالم، صفوفًا في قسمي الأفلام والمسلسلات."
+        "مكتبات جاهزة (من قسم الصفحة الرئيسية): نحو 100 مكتبة تُضاف صفوفًا إلى أقسام الأفلام والمسلسلات والعربي: المحتوى العربي والرائج والجوائز والأنواع والمنصات وسلاسل الأفلام والنجوم والأطفال وغيرها.",
+        "إخفاء الاختصارات (من قسم الصفحة الرئيسية): أخفِ صفوف البيلد وعناصر قوائمه الأصلية وأعدها متى شئت."
       ]
     },
     {

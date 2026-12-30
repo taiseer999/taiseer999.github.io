@@ -1,0 +1,21 @@
+{
+ "name": "حسب التصنيف العمري",
+ "icon": "",
+ "list": [
+  {
+   "name": "لجميع الأعمار G",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ages_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&certification_country=US&certification=G&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "بإرشاد الوالدين PG",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ages_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&certification_country=US&certification=PG&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  },
+  {
+   "name": "فوق 13 سنة PG-13",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ages_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&certification_country=US&certification=PG-13&sort_by=popularity.desc&vote_count.gte=50&with_release_type=4%7C5%7C6&with_id=True"
+  }
+ ]
+}

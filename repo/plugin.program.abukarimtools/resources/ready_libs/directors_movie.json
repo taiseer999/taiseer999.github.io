@@ -1,0 +1,106 @@
+{
+ "name": "كبار المخرجين",
+ "icon": "",
+ "list": [
+  {
+   "name": "كريستوفر نولان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159441&list_name=%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%88%D9%81%D8%B1+%D9%86%D9%88%D9%84%D8%A7%D9%86&plugin_category=%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%88%D9%81%D8%B1+%D9%86%D9%88%D9%84%D8%A7%D9%86&tmdb_type=both"
+  },
+  {
+   "name": "كوينتن تارانتينو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159453&list_name=%D9%83%D9%88%D9%8A%D9%86%D8%AA%D9%86+%D8%AA%D8%A7%D8%B1%D8%A7%D9%86%D8%AA%D9%8A%D9%86%D9%88&plugin_category=%D9%83%D9%88%D9%8A%D9%86%D8%AA%D9%86+%D8%AA%D8%A7%D8%B1%D8%A7%D9%86%D8%AA%D9%8A%D9%86%D9%88&tmdb_type=both"
+  },
+  {
+   "name": "مارتن سكورسيزي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159467&list_name=%D9%85%D8%A7%D8%B1%D8%AA%D9%86+%D8%B3%D9%83%D9%88%D8%B1%D8%B3%D9%8A%D8%B2%D9%8A&plugin_category=%D9%85%D8%A7%D8%B1%D8%AA%D9%86+%D8%B3%D9%83%D9%88%D8%B1%D8%B3%D9%8A%D8%B2%D9%8A&tmdb_type=both"
+  },
+  {
+   "name": "ستيفن سبيلبرغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159455&list_name=%D8%B3%D8%AA%D9%8A%D9%81%D9%86+%D8%B3%D8%A8%D9%8A%D9%84%D8%A8%D8%B1%D8%BA&plugin_category=%D8%B3%D8%AA%D9%8A%D9%81%D9%86+%D8%B3%D8%A8%D9%8A%D9%84%D8%A8%D8%B1%D8%BA&tmdb_type=both"
+  },
+  {
+   "name": "ديفيد فينشر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159463&list_name=%D8%AF%D9%8A%D9%81%D9%8A%D8%AF+%D9%81%D9%8A%D9%86%D8%B4%D8%B1&plugin_category=%D8%AF%D9%8A%D9%81%D9%8A%D8%AF+%D9%81%D9%8A%D9%86%D8%B4%D8%B1&tmdb_type=both"
+  },
+  {
+   "name": "ستانلي كوبريك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159469&list_name=%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D9%8A+%D9%83%D9%88%D8%A8%D8%B1%D9%8A%D9%83&plugin_category=%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D9%8A+%D9%83%D9%88%D8%A8%D8%B1%D9%8A%D9%83&tmdb_type=both"
+  },
+  {
+   "name": "ألفرد هيتشكوك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159462&list_name=%D8%A3%D9%84%D9%81%D8%B1%D8%AF+%D9%87%D9%8A%D8%AA%D8%B4%D9%83%D9%88%D9%83&plugin_category=%D8%A3%D9%84%D9%81%D8%B1%D8%AF+%D9%87%D9%8A%D8%AA%D8%B4%D9%83%D9%88%D9%83&tmdb_type=both"
+  },
+  {
+   "name": "ريدلي سكوت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159454&list_name=%D8%B1%D9%8A%D8%AF%D9%84%D9%8A+%D8%B3%D9%83%D9%88%D8%AA&plugin_category=%D8%B1%D9%8A%D8%AF%D9%84%D9%8A+%D8%B3%D9%83%D9%88%D8%AA&tmdb_type=both"
+  },
+  {
+   "name": "جيمس كاميرون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159456&list_name=%D8%AC%D9%8A%D9%85%D8%B3+%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D9%88%D9%86&plugin_category=%D8%AC%D9%8A%D9%85%D8%B3+%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D9%88%D9%86&tmdb_type=both"
+  },
+  {
+   "name": "دوني فيلنوف",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159458&list_name=%D8%AF%D9%88%D9%86%D9%8A+%D9%81%D9%8A%D9%84%D9%86%D9%88%D9%81&plugin_category=%D8%AF%D9%88%D9%86%D9%8A+%D9%81%D9%8A%D9%84%D9%86%D9%88%D9%81&tmdb_type=both"
+  },
+  {
+   "name": "بيتر جاكسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159468&list_name=%D8%A8%D9%8A%D8%AA%D8%B1+%D8%AC%D8%A7%D9%83%D8%B3%D9%88%D9%86&plugin_category=%D8%A8%D9%8A%D8%AA%D8%B1+%D8%AC%D8%A7%D9%83%D8%B3%D9%88%D9%86&tmdb_type=both"
+  },
+  {
+   "name": "فرانسيس كوبولا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159465&list_name=%D9%81%D8%B1%D8%A7%D9%86%D8%B3%D9%8A%D8%B3+%D9%83%D9%88%D8%A8%D9%88%D9%84%D8%A7&plugin_category=%D9%81%D8%B1%D8%A7%D9%86%D8%B3%D9%8A%D8%B3+%D9%83%D9%88%D8%A8%D9%88%D9%84%D8%A7&tmdb_type=both"
+  },
+  {
+   "name": "ويس أندرسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159471&list_name=%D9%88%D9%8A%D8%B3+%D8%A3%D9%86%D8%AF%D8%B1%D8%B3%D9%88%D9%86&plugin_category=%D9%88%D9%8A%D8%B3+%D8%A3%D9%86%D8%AF%D8%B1%D8%B3%D9%88%D9%86&tmdb_type=both"
+  },
+  {
+   "name": "غييرمو ديل تورو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159466&list_name=%D8%BA%D9%8A%D9%8A%D8%B1%D9%85%D9%88+%D8%AF%D9%8A%D9%84+%D8%AA%D9%88%D8%B1%D9%88&plugin_category=%D8%BA%D9%8A%D9%8A%D8%B1%D9%85%D9%88+%D8%AF%D9%8A%D9%84+%D8%AA%D9%88%D8%B1%D9%88&tmdb_type=both"
+  },
+  {
+   "name": "ديفيد لينش",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159451&list_name=%D8%AF%D9%8A%D9%81%D9%8A%D8%AF+%D9%84%D9%8A%D9%86%D8%B4&plugin_category=%D8%AF%D9%8A%D9%81%D9%8A%D8%AF+%D9%84%D9%8A%D9%86%D8%B4&tmdb_type=both"
+  },
+  {
+   "name": "بول توماس أندرسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159464&list_name=%D8%A8%D9%88%D9%84+%D8%AA%D9%88%D9%85%D8%A7%D8%B3+%D8%A3%D9%86%D8%AF%D8%B1%D8%B3%D9%88%D9%86&plugin_category=%D8%A8%D9%88%D9%84+%D8%AA%D9%88%D9%85%D8%A7%D8%B3+%D8%A3%D9%86%D8%AF%D8%B1%D8%B3%D9%88%D9%86&tmdb_type=both"
+  },
+  {
+   "name": "سبايك لي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159452&list_name=%D8%B3%D8%A8%D8%A7%D9%8A%D9%83+%D9%84%D9%8A&plugin_category=%D8%B3%D8%A8%D8%A7%D9%8A%D9%83+%D9%84%D9%8A&tmdb_type=both"
+  },
+  {
+   "name": "جون كاربنتر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159457&list_name=%D8%AC%D9%88%D9%86+%D9%83%D8%A7%D8%B1%D8%A8%D9%86%D8%AA%D8%B1&plugin_category=%D8%AC%D9%88%D9%86+%D9%83%D8%A7%D8%B1%D8%A8%D9%86%D8%AA%D8%B1&tmdb_type=both"
+  },
+  {
+   "name": "براين دي بالما",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159449&list_name=%D8%A8%D8%B1%D8%A7%D9%8A%D9%86+%D8%AF%D9%8A+%D8%A8%D8%A7%D9%84%D9%85%D8%A7&plugin_category=%D8%A8%D8%B1%D8%A7%D9%8A%D9%86+%D8%AF%D9%8A+%D8%A8%D8%A7%D9%84%D9%85%D8%A7&tmdb_type=both"
+  },
+  {
+   "name": "غريتا غيرويغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_19.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159472&list_name=%D8%BA%D8%B1%D9%8A%D8%AA%D8%A7+%D8%BA%D9%8A%D8%B1%D9%88%D9%8A%D8%BA&plugin_category=%D8%BA%D8%B1%D9%8A%D8%AA%D8%A7+%D8%BA%D9%8A%D8%B1%D9%88%D9%8A%D8%BA&tmdb_type=both"
+  }
+ ]
+}

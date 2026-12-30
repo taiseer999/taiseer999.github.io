@@ -1,0 +1,1430 @@
+{
+ "groups": [
+  [
+   "arabic",
+   "Arabic",
+   "المحتوى العربي"
+  ],
+  [
+   "charts",
+   "New and popular",
+   "الجديد والرائج"
+  ],
+  [
+   "best",
+   "Awards and best rated",
+   "الجوائز والأعلى تقييمًا"
+  ],
+  [
+   "genres",
+   "Genres and themes",
+   "الأنواع والمواضيع"
+  ],
+  [
+   "nets",
+   "Platforms, networks, studios",
+   "المنصات والشبكات والاستوديوهات"
+  ],
+  [
+   "world",
+   "World",
+   "العالمي"
+  ],
+  [
+   "series",
+   "Film series",
+   "سلاسل الأفلام"
+  ],
+  [
+   "people",
+   "Actors and directors",
+   "النجوم والمخرجون"
+  ],
+  [
+   "kids",
+   "Kids, anime, documentaries",
+   "الأطفال والأنمي والوثائقيات"
+  ],
+  [
+   "time",
+   "Years, length, age rating",
+   "السنوات والمدة والتصنيف العمري"
+  ]
+ ],
+ "libs": [
+  {
+   "key": "all",
+   "group": "",
+   "en": "All libraries in one row",
+   "ar": "كل المكتبات في صف واحد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_all.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "ramadan",
+   "group": "arabic",
+   "en": "Ramadan series",
+   "ar": "مسلسلات رمضان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ramadan.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arabic",
+   "group": "arabic",
+   "en": "Arabic by genre",
+   "ar": "العربي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_years",
+   "group": "arabic",
+   "en": "Arabic by year",
+   "ar": "العربي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_countries",
+   "group": "arabic",
+   "en": "By Arab country",
+   "ar": "حسب الدولة العربية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_countries.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_networks",
+   "group": "arabic",
+   "en": "Arab networks",
+   "ar": "القنوات والمنصات العربية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_networks.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "egypt",
+   "group": "arabic",
+   "en": "Egyptian by genre",
+   "ar": "المصري حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_egypt.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "egypt_classics",
+   "group": "arabic",
+   "en": "Egyptian classics",
+   "ar": "كلاسيكيات السينما المصرية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_egypt_classics.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gulf",
+   "group": "arabic",
+   "en": "Gulf by genre",
+   "ar": "الخليجي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gulf.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "levant",
+   "group": "arabic",
+   "en": "Syrian and Levantine by genre",
+   "ar": "السوري والشامي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_levant.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "maghreb",
+   "group": "arabic",
+   "en": "North African by genre",
+   "ar": "المغاربي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_maghreb.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_stars",
+   "group": "arabic",
+   "en": "Arab stars",
+   "ar": "نجوم العرب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_stars.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "now",
+   "group": "charts",
+   "en": "Now showing",
+   "ar": "يُعرض الآن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_now.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=now_playing&tmdb_type=movie",
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=on_the_air&tmdb_type=tv"
+   },
+   "same": [
+    "info:now_playing",
+    "info:on_the_air"
+   ],
+   "src": "tmdb"
+  },
+  {
+   "key": "upcoming",
+   "group": "charts",
+   "en": "Upcoming movies",
+   "ar": "أفلام قادمة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_upcoming.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=upcoming&tmdb_type=movie"
+   },
+   "same": [
+    "info:upcoming"
+   ],
+   "src": "tmdb"
+  },
+  {
+   "key": "today",
+   "group": "charts",
+   "en": "Airing today",
+   "ar": "يُعرض اليوم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_today.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=airing_today&tmdb_type=tv"
+   },
+   "same": [
+    "info:airing_today"
+   ],
+   "src": "tmdb"
+  },
+  {
+   "key": "most_voted",
+   "group": "charts",
+   "en": "Most voted",
+   "ar": "الأكثر تصويتًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_most_voted.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=most_voted&tmdb_type=movie",
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=most_voted&tmdb_type=tv"
+   },
+   "same": [
+    "info:most_voted"
+   ],
+   "src": "tmdb"
+  },
+  {
+   "key": "revenue",
+   "group": "charts",
+   "en": "Highest grossing",
+   "ar": "الأعلى إيرادًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_revenue.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=revenue_movies&tmdb_type=movie"
+   },
+   "same": [
+    "info:revenue_movies"
+   ],
+   "src": "tmdb"
+  },
+  {
+   "key": "digital",
+   "group": "charts",
+   "en": "Latest streaming movies",
+   "ar": "أحدث الأفلام على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_digital.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=86934&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA&tmdb_type=both"
+   },
+   "same": [
+    "mdb:86934"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "week",
+   "group": "charts",
+   "en": "Top watched movies of the week",
+   "ar": "الأكثر مشاهدة هذا الأسبوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_week.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=14&list_name=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9&plugin_category=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:14",
+    "info:trending_week:movie"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "week10",
+   "group": "charts",
+   "en": "Top 10 movies of the week",
+   "ar": "أفضل 10 أفلام هذا الأسبوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_week10.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2236&list_name=%D8%A3%D9%81%D8%B6%D9%84+10+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+10+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2236"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "moviemeter",
+   "group": "charts",
+   "en": "IMDb Moviemeter",
+   "ar": "الأكثر بحثًا على IMDb",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_moviemeter.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=69&list_name=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D8%A8%D8%AD%D8%AB%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&plugin_category=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D8%A8%D8%AD%D8%AB%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&tmdb_type=both"
+   },
+   "same": [
+    "mdb:69"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "bluray",
+   "group": "charts",
+   "en": "Latest Blu-ray releases",
+   "ar": "أحدث إصدارات بلوراي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_bluray.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2202&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A8%D9%84%D9%88%D8%B1%D8%A7%D9%8A&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A8%D9%84%D9%88%D8%B1%D8%A7%D9%8A&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2202"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "latest_4k",
+   "group": "charts",
+   "en": "Latest 4K Releases",
+   "ar": "أحدث إصدارات 4K",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_latest_4k.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA+4K&list_slug=latest-4k-releases&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA+4K&tmdb_type=both&user_slug=giladg"
+   },
+   "same": [
+    "trakt:latest-4k-releases"
+   ],
+   "src": "trakt"
+  },
+  {
+   "key": "latest_tv",
+   "group": "charts",
+   "en": "Latest TV shows",
+   "ar": "أحدث المسلسلات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_latest_tv.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2194&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2194",
+    "trakt:latest-tv-shows"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "trakt_tv",
+   "group": "charts",
+   "en": "Trending on Trakt",
+   "ar": "الرائج على Trakt",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_trakt_tv.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=88434&list_name=%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC+%D8%B9%D9%84%D9%89+Trakt&plugin_category=%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC+%D8%B9%D9%84%D9%89+Trakt&tmdb_type=both"
+   },
+   "same": [
+    "mdb:88434",
+    "info:trakt_trending:tv"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "genres_new",
+   "group": "charts",
+   "en": "Newest by genre",
+   "ar": "الأحدث حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_genres_new.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "imdb_movies",
+   "group": "best",
+   "en": "IMDb Top 250 Movies",
+   "ar": "أفضل 250 فيلمًا على IMDb",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_imdb_movies.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%81%D9%8A%D9%84%D9%85%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&list_slug=imdb-top-rated-movies&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%81%D9%8A%D9%84%D9%85%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&tmdb_type=both&user_slug=justin"
+   },
+   "same": [
+    "trakt:imdb-top-rated-movies",
+    "mdb:101881"
+   ],
+   "src": "trakt"
+  },
+  {
+   "key": "imdb_tv",
+   "group": "best",
+   "en": "IMDb Top 250 TV Shows",
+   "ar": "أفضل 250 مسلسلًا على IMDb",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_imdb_tv.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%85%D8%B3%D9%84%D8%B3%D9%84%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&list_slug=imdb-top-rated-tv-shows&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%85%D8%B3%D9%84%D8%B3%D9%84%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&tmdb_type=both&user_slug=justin"
+   },
+   "same": [
+    "trakt:imdb-top-rated-tv-shows",
+    "mdb:101882"
+   ],
+   "src": "trakt"
+  },
+  {
+   "key": "rt100",
+   "group": "best",
+   "en": "100% on Rotten Tomatoes",
+   "ar": "بنسبة 100% على Rotten Tomatoes",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_rt100.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=3885&list_name=%D8%A8%D9%86%D8%B3%D8%A8%D8%A9+100%25+%D8%B9%D9%84%D9%89+Rotten+Tomatoes&plugin_category=%D8%A8%D9%86%D8%B3%D8%A8%D8%A9+100%25+%D8%B9%D9%84%D9%89+Rotten+Tomatoes&tmdb_type=both"
+   },
+   "same": [
+    "mdb:3885"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "oscar_nom",
+   "group": "best",
+   "en": "Academy Award nominees",
+   "ar": "مرشّحو الأوسكار",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_oscar_nom.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=33184&list_name=%D9%85%D8%B1%D8%B4%D9%91%D8%AD%D9%88+%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D9%83%D8%A7%D8%B1&plugin_category=%D9%85%D8%B1%D8%B4%D9%91%D8%AD%D9%88+%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D9%83%D8%A7%D8%B1&tmdb_type=both"
+   },
+   "same": [
+    "mdb:33184"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "globes",
+   "group": "best",
+   "en": "Golden Globe winners",
+   "ar": "الفائزون بالغولدن غلوب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_globes.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159385&list_name=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D8%A8%D8%A7%D9%84%D8%BA%D9%88%D9%84%D8%AF%D9%86+%D8%BA%D9%84%D9%88%D8%A8&plugin_category=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D8%A8%D8%A7%D9%84%D8%BA%D9%88%D9%84%D8%AF%D9%86+%D8%BA%D9%84%D9%88%D8%A8&tmdb_type=both"
+   },
+   "same": [
+    "mdb:159385"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "bafta",
+   "group": "best",
+   "en": "BAFTA winners",
+   "ar": "الفائزون بجائزة بافتا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_bafta.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=160235&list_name=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D8%A8%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9+%D8%A8%D8%A7%D9%81%D8%AA%D8%A7&plugin_category=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D8%A8%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9+%D8%A8%D8%A7%D9%81%D8%AA%D8%A7&tmdb_type=both"
+   },
+   "same": [
+    "mdb:160235"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "cannes",
+   "group": "best",
+   "en": "Cannes winners",
+   "ar": "الفائزون في مهرجان كان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_cannes.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=160006&list_name=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D9%81%D9%8A+%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86+%D9%83%D8%A7%D9%86&plugin_category=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D9%81%D9%8A+%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86+%D9%83%D8%A7%D9%86&tmdb_type=both"
+   },
+   "same": [
+    "mdb:160006"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "venice",
+   "group": "best",
+   "en": "Venice winners",
+   "ar": "الفائزون في مهرجان البندقية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_venice.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=146622&list_name=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D9%81%D9%8A+%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86+%D8%A7%D9%84%D8%A8%D9%86%D8%AF%D9%82%D9%8A%D8%A9&plugin_category=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D9%81%D9%8A+%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86+%D8%A7%D9%84%D8%A8%D9%86%D8%AF%D9%82%D9%8A%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:146622"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "emmy_comedy",
+   "group": "best",
+   "en": "Emmy: best comedy series",
+   "ar": "إيمي: أفضل مسلسل كوميدي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_emmy_comedy.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=202234&list_name=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A&plugin_category=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A&tmdb_type=both"
+   },
+   "same": [
+    "mdb:202234"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "emmy_drama",
+   "group": "best",
+   "en": "Emmy: best drama series",
+   "ar": "إيمي: أفضل مسلسل درامي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_emmy_drama.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=202235&list_name=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D8%AF%D8%B1%D8%A7%D9%85%D9%8A&plugin_category=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D8%AF%D8%B1%D8%A7%D9%85%D9%8A&tmdb_type=both"
+   },
+   "same": [
+    "mdb:202235"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "top_action",
+   "group": "best",
+   "en": "Top rated action",
+   "ar": "أفضل أفلام الحركة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_action.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2407&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2407"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "top_horror",
+   "group": "best",
+   "en": "Top rated horror",
+   "ar": "أفضل أفلام الرعب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_horror.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2410&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2410"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "top_scifi",
+   "group": "best",
+   "en": "Top rated fantasy and sci-fi",
+   "ar": "أفضل الفانتازيا والخيال العلمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_scifi.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2412&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D9%81%D8%A7%D9%86%D8%AA%D8%A7%D8%B2%D9%8A%D8%A7+%D9%88%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%84+%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D9%81%D8%A7%D9%86%D8%AA%D8%A7%D8%B2%D9%8A%D8%A7+%D9%88%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%84+%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2412"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "top_crime",
+   "group": "best",
+   "en": "Top rated crime",
+   "ar": "أفضل أفلام الجريمة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_crime.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2411&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2411"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "top_mystery",
+   "group": "best",
+   "en": "Top rated mystery",
+   "ar": "أفضل أفلام الغموض",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_mystery.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2416&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%BA%D9%85%D9%88%D8%B6&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%BA%D9%85%D9%88%D8%B6&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2416"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "top_comedy",
+   "group": "best",
+   "en": "Top rated comedy",
+   "ar": "أفضل أفلام الكوميديا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_comedy.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2195&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2195"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "genres_top",
+   "group": "best",
+   "en": "Top rated by genre",
+   "ar": "الأعلى تقييمًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_genres_top.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gems",
+   "group": "best",
+   "en": "Hidden gems",
+   "ar": "جواهر مخفية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "twists",
+   "group": "genres",
+   "en": "Crazy plot twists",
+   "ar": "نهايات غير متوقعة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_twists.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=3923&list_name=%D9%86%D9%87%D8%A7%D9%8A%D8%A7%D8%AA+%D8%BA%D9%8A%D8%B1+%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9&plugin_category=%D9%86%D9%87%D8%A7%D9%8A%D8%A7%D8%AA+%D8%BA%D9%8A%D8%B1+%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:3923"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "nostalgia",
+   "group": "genres",
+   "en": "80s and 90s nostalgia",
+   "ar": "ذكريات الثمانينيات والتسعينيات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_nostalgia.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=3922&list_name=%D8%B0%D9%83%D8%B1%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D9%86%D9%8A%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D9%8A%D9%86%D9%8A%D8%A7%D8%AA&plugin_category=%D8%B0%D9%83%D8%B1%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D9%86%D9%8A%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D9%8A%D9%86%D9%8A%D8%A7%D8%AA&tmdb_type=both"
+   },
+   "same": [
+    "mdb:3922"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "whodunit",
+   "group": "genres",
+   "en": "Whodunit",
+   "ar": "من القاتل؟",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_whodunit.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=83280&list_name=%D9%85%D9%86+%D8%A7%D9%84%D9%82%D8%A7%D8%AA%D9%84%D8%9F&plugin_category=%D9%85%D9%86+%D8%A7%D9%84%D9%82%D8%A7%D8%AA%D9%84%D8%9F&tmdb_type=both"
+   },
+   "same": [
+    "mdb:83280"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "zombies",
+   "group": "genres",
+   "en": "Zombies",
+   "ar": "الزومبي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_zombies.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=52950&list_name=%D8%A7%D9%84%D8%B2%D9%88%D9%85%D8%A8%D9%8A&plugin_category=%D8%A7%D9%84%D8%B2%D9%88%D9%85%D8%A8%D9%8A&tmdb_type=both"
+   },
+   "same": [
+    "mdb:52950"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "ww2",
+   "group": "genres",
+   "en": "World War II",
+   "ar": "الحرب العالمية الثانية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ww2.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=132036&list_name=%D8%A7%D9%84%D8%AD%D8%B1%D8%A8+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9&plugin_category=%D8%A7%D9%84%D8%AD%D8%B1%D8%A8+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:132036"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "classic_horror",
+   "group": "genres",
+   "en": "Classic horror",
+   "ar": "كلاسيكيات الرعب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_classic_horror.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=53741&list_name=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&plugin_category=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&tmdb_type=both"
+   },
+   "same": [
+    "mdb:53741"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "classic_western",
+   "group": "genres",
+   "en": "Classic westerns",
+   "ar": "كلاسيكيات الغرب الأمريكي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_classic_western.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=54498&list_name=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8+%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A&plugin_category=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8+%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A&tmdb_type=both"
+   },
+   "same": [
+    "mdb:54498"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "shorts",
+   "group": "genres",
+   "en": "Short films",
+   "ar": "أفلام قصيرة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_shorts.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=4595&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%82%D8%B5%D9%8A%D8%B1%D8%A9&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%82%D8%B5%D9%8A%D8%B1%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:4595"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "standup",
+   "group": "genres",
+   "en": "Stand-up comedy",
+   "ar": "عروض ستاند أب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_standup.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=16571&list_name=%D8%B9%D8%B1%D9%88%D8%B6+%D8%B3%D8%AA%D8%A7%D9%86%D8%AF+%D8%A3%D8%A8&plugin_category=%D8%B9%D8%B1%D9%88%D8%B6+%D8%B3%D8%AA%D8%A7%D9%86%D8%AF+%D8%A3%D8%A8&tmdb_type=both"
+   },
+   "same": [
+    "mdb:16571"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "games",
+   "group": "genres",
+   "en": "Based on video games",
+   "ar": "مقتبسة من ألعاب الفيديو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_games.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=153099&list_name=%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A3%D9%84%D8%B9%D8%A7%D8%A8+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88&plugin_category=%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A3%D9%84%D8%B9%D8%A7%D8%A8+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88&tmdb_type=both"
+   },
+   "same": [
+    "mdb:153099"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "books",
+   "group": "genres",
+   "en": "Based on books",
+   "ar": "مقتبسة من الكتب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_books.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=28688&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&tmdb_type=both",
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=28692&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&tmdb_type=both"
+   },
+   "same": [
+    "mdb:28688",
+    "mdb:28692"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "comics",
+   "group": "genres",
+   "en": "Based on comics",
+   "ar": "مقتبسة من القصص المصورة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_comics.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=28685&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&tmdb_type=both",
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=182657&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:28685",
+    "mdb:182657"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "murder_tv",
+   "group": "genres",
+   "en": "Murder mystery series",
+   "ar": "مسلسلات ألغاز الجرائم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_murder_tv.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=95828&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%84%D8%BA%D8%A7%D8%B2+%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%A6%D9%85&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%84%D8%BA%D8%A7%D8%B2+%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%A6%D9%85&tmdb_type=both"
+   },
+   "same": [
+    "mdb:95828"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "genres",
+   "group": "genres",
+   "en": "Genres",
+   "ar": "الأنواع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_genres.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [
+    "genre:28",
+    "genre:10759"
+   ],
+   "src": "tmdb"
+  },
+  {
+   "key": "mix",
+   "group": "genres",
+   "en": "Genre mixes",
+   "ar": "مزيج الأنواع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_mix.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "themes",
+   "group": "genres",
+   "en": "Themes",
+   "ar": "حسب الموضوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_themes.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "services",
+   "group": "nets",
+   "en": "Streaming platforms",
+   "ar": "منصات البث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_services.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [
+    "prov:8"
+   ],
+   "src": "tmdb"
+  },
+  {
+   "key": "services_new",
+   "group": "nets",
+   "en": "New on the platforms",
+   "ar": "جديد المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_services_new.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "networks",
+   "group": "nets",
+   "en": "US and UK networks",
+   "ar": "شبكات أمريكية وبريطانية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_networks.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "networks_doc",
+   "group": "nets",
+   "en": "Documentary networks",
+   "ar": "شبكات وثائقية وواقعية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_networks_doc.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studios",
+   "group": "nets",
+   "en": "Studios",
+   "ar": "الاستوديوهات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studios.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "turkish",
+   "group": "world",
+   "en": "Turkish by genre",
+   "ar": "التركي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_turkish.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "indian",
+   "group": "world",
+   "en": "Indian by genre",
+   "ar": "الهندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_indian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "spanish",
+   "group": "world",
+   "en": "Spanish by genre",
+   "ar": "الإسباني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_spanish.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "world",
+   "group": "world",
+   "en": "Around the world",
+   "ar": "حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_world.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "mcu",
+   "group": "series",
+   "en": "Marvel Cinematic Universe",
+   "ar": "عالم مارفل السينمائي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_mcu.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%B9%D8%A7%D9%84%D9%85+%D9%85%D8%A7%D8%B1%D9%81%D9%84+%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A&list_slug=marvel-cinematic-universe&plugin_category=%D8%B9%D8%A7%D9%84%D9%85+%D9%85%D8%A7%D8%B1%D9%81%D9%84+%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A&tmdb_type=both&user_slug=donxy"
+   },
+   "same": [
+    "trakt:marvel-cinematic-universe"
+   ],
+   "src": "trakt"
+  },
+  {
+   "key": "starwars_tv",
+   "group": "series",
+   "en": "Star Wars series",
+   "ar": "مسلسلات حرب النجوم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_starwars_tv.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=162861&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%AD%D8%B1%D8%A8+%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%AD%D8%B1%D8%A8+%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85&tmdb_type=both"
+   },
+   "same": [
+    "mdb:162861"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "series_action",
+   "group": "series",
+   "en": "Action series",
+   "ar": "سلاسل الحركة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_action.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "series_scifi",
+   "group": "series",
+   "en": "Sci-fi series",
+   "ar": "سلاسل الخيال العلمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_scifi.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "series_fantasy",
+   "group": "series",
+   "en": "Fantasy and adventure series",
+   "ar": "سلاسل الفانتازيا والمغامرات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_fantasy.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "series_hero",
+   "group": "series",
+   "en": "Superhero series",
+   "ar": "سلاسل الأبطال الخارقين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_hero.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "series_horror",
+   "group": "series",
+   "en": "Horror series",
+   "ar": "سلاسل الرعب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_horror.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "series_family",
+   "group": "series",
+   "en": "Family and animation series",
+   "ar": "سلاسل العائلة والرسوم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_family.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "series_comedy",
+   "group": "series",
+   "en": "Comedy series",
+   "ar": "سلاسل الكوميديا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_comedy.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "series_crime",
+   "group": "series",
+   "en": "Crime and mystery series",
+   "ar": "سلاسل الجريمة والغموض",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_crime.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "series_anime",
+   "group": "series",
+   "en": "Anime films",
+   "ar": "سلاسل أفلام الأنمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_anime.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "directors",
+   "group": "people",
+   "en": "Great directors",
+   "ar": "كبار المخرجين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_directors.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "mdblist"
+  },
+  {
+   "key": "actors",
+   "group": "people",
+   "en": "Actors",
+   "ar": "الممثلون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_actors.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "actresses",
+   "group": "people",
+   "en": "Actresses",
+   "ar": "الممثلات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_actresses.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "kids_movies",
+   "group": "kids",
+   "en": "Children's animated movies",
+   "ar": "أفلام كرتون للأطفال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_kids_movies.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2409&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%83%D8%B1%D8%AA%D9%88%D9%86+%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%83%D8%B1%D8%AA%D9%88%D9%86+%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2409"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "family_top",
+   "group": "kids",
+   "en": "Top rated family movies",
+   "ar": "أفضل الأفلام العائلية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_family_top.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2415&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2415"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "cn_classic",
+   "group": "kids",
+   "en": "Cartoon Network classics",
+   "ar": "كلاسيكيات Cartoon Network",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_cn_classic.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=68839&list_name=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+Cartoon+Network&plugin_category=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+Cartoon+Network&tmdb_type=both"
+   },
+   "same": [
+    "mdb:68839"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "anime_dub",
+   "group": "kids",
+   "en": "Dubbed anime",
+   "ar": "أنمي مدبلج",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime_dub.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=167253&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&tmdb_type=both",
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=167254&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:167253",
+    "mdb:167254"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "nature",
+   "group": "kids",
+   "en": "Nature documentaries",
+   "ar": "وثائقيات الطبيعة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_nature.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=113465&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:113465"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "history_doc",
+   "group": "kids",
+   "en": "History documentaries",
+   "ar": "وثائقيات التاريخ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_history_doc.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=79824&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE&tmdb_type=both"
+   },
+   "same": [
+    "mdb:79824"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "true_crime",
+   "group": "kids",
+   "en": "True crime",
+   "ar": "وثائقيات الجريمة الحقيقية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_true_crime.jpg",
+   "paths": {
+    "tv": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=24712&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:24712"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "doc_top",
+   "group": "kids",
+   "en": "Top rated documentaries",
+   "ar": "أفضل الأفلام الوثائقية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_doc_top.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2406&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A9&tmdb_type=both"
+   },
+   "same": [
+    "mdb:2406"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "natgeo",
+   "group": "kids",
+   "en": "National Geographic films",
+   "ar": "أفلام ناشيونال جيوغرافيك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_natgeo.jpg",
+   "paths": {
+    "movie": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=47025&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%86%D8%A7%D8%B4%D9%8A%D9%88%D9%86%D8%A7%D9%84+%D8%AC%D9%8A%D9%88%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D9%83&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%86%D8%A7%D8%B4%D9%8A%D9%88%D9%86%D8%A7%D9%84+%D8%AC%D9%8A%D9%88%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D9%83&tmdb_type=both"
+   },
+   "same": [
+    "mdb:47025"
+   ],
+   "src": "mdblist"
+  },
+  {
+   "key": "anime",
+   "group": "kids",
+   "en": "Anime by genre",
+   "ar": "الأنمي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "networks_kids",
+   "group": "kids",
+   "en": "Children's networks",
+   "ar": "قنوات الأطفال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_networks_kids.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "docs",
+   "group": "kids",
+   "en": "Documentaries by topic",
+   "ar": "الوثائقيات حسب الموضوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_docs.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "years",
+   "group": "time",
+   "en": "By year",
+   "ar": "حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "decades",
+   "group": "time",
+   "en": "By decade",
+   "ar": "حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_decades.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "runtime",
+   "group": "time",
+   "en": "By length",
+   "ar": "حسب المدة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_runtime.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "ages",
+   "group": "time",
+   "en": "By age rating",
+   "ar": "حسب التصنيف العمري",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ages.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "mini",
+   "group": "time",
+   "en": "Miniseries",
+   "ar": "مسلسلات قصيرة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_mini.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "ended",
+   "group": "time",
+   "en": "Completed series",
+   "ar": "مسلسلات مكتملة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ended.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "running",
+   "group": "time",
+   "en": "Series still running",
+   "ar": "مسلسلات مستمرة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_running.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  }
+ ]
+}

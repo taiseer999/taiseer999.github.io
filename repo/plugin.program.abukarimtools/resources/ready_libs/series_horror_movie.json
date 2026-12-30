@@ -1,0 +1,91 @@
+{
+ "name": "سلاسل الرعب",
+ "icon": "",
+ "list": [
+  {
+   "name": "الشعوذة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=313086"
+  },
+  {
+   "name": "المنشار",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=656"
+  },
+  {
+   "name": "الصرخة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=2602"
+  },
+  {
+   "name": "هالوين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=91361"
+  },
+  {
+   "name": "إنسيديوس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=228446"
+  },
+  {
+   "name": "إت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=477962"
+  },
+  {
+   "name": "مكان هادئ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=521226"
+  },
+  {
+   "name": "وجهة نهائية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=8864"
+  },
+  {
+   "name": "الشر المميت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=1960"
+  },
+  {
+   "name": "كابوس شارع إلم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=8581"
+  },
+  {
+   "name": "الجمعة 13",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=9735"
+  },
+  {
+   "name": "نشاط خارق",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=41437"
+  },
+  {
+   "name": "الحلقة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=14563"
+  },
+  {
+   "name": "طارد الأرواح",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=12263"
+  },
+  {
+   "name": "التطهير",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=256322"
+  },
+  {
+   "name": "الشر المقيم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=17255"
+  },
+  {
+   "name": "تشاكي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/series_horror_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=collection&tmdb_type=collection&tmdb_id=10455"
+  }
+ ]
+}

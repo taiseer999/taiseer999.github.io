@@ -1,0 +1,86 @@
+{
+ "name": "الممثلات",
+ "icon": "",
+ "list": [
+  {
+   "name": "مارغو روبي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=234352&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جينيفر لورانس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=72129&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "إيما ستون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=54693&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "أنجلينا جولي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=11701&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "ساندرا بولوك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=18277&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "ميريل ستريب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=5064&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "نيكول كيدمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=2227&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جوليا روبرتس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1204&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "آن هاثاواي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1813&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "ريس ويذرسبون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=368&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جينيفر أنيستون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=4491&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "زندايا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=505710&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "فلورنس بيو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1373737&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "سيدني سويني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=115440&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "جينا أورتيغا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=974169&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "ميلي بوبي براون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=1356210&sort_by=popularity.desc&vote_count.gte=100&with_id=True"
+  }
+ ]
+}
