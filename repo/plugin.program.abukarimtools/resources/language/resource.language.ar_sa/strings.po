@@ -5448,3 +5448,67 @@ msgctxt "#32899"
 msgid "Subtitles: off if Arabic, else Arabic / English"
 msgstr "الترجمة: دون ترجمة للعربي، ولغيره بالعربية أو الإنجليزية"
 
+msgctxt "#32900"
+msgid "Ready Libraries"
+msgstr "مكتبات جاهزة"
+
+msgctxt "#32901"
+msgid "IMDb Top 250 Movies"
+msgstr "أفضل 250 فيلمًا على IMDb"
+
+msgctxt "#32902"
+msgid "IMDb Top 250 TV Shows"
+msgstr "أفضل 250 مسلسلًا على IMDb"
+
+msgctxt "#32903"
+msgid "Marvel Cinematic Universe"
+msgstr "عالم مارفل السينمائي"
+
+msgctxt "#32904"
+msgid "Latest 4K Releases"
+msgstr "أحدث إصدارات 4K"
+
+msgctxt "#32905"
+msgid "Streaming Platforms"
+msgstr "منصات البث"
+
+msgctxt "#32906"
+msgid "Genres"
+msgstr "الأنواع"
+
+msgctxt "#32907"
+msgid "Studios"
+msgstr "الاستوديوهات"
+
+msgctxt "#32908"
+msgid "World Cinema and TV"
+msgstr "حول العالم"
+
+msgctxt "#32909"
+msgid "Ready Libraries: %d chosen"
+msgstr "المكتبات الجاهزة المختارة: %d"
+
+msgctxt "#32910"
+msgid "Ready Libraries removed"
+msgstr "أزيلت المكتبات الجاهزة"
+
+msgctxt "#32911"
+msgid "Movies"
+msgstr "الأفلام"
+
+msgctxt "#32912"
+msgid "TV Shows"
+msgstr "المسلسلات"
+
+msgctxt "#32913"
+msgid "Movies and TV Shows"
+msgstr "الأفلام والمسلسلات"
+
+msgctxt "#32914"
+msgid "The Movies / TV Shows widgets of Arctic Fuse 3 were not found. Open Arctic Fuse 3 once, or choose a Widgets Layout, then try again."
+msgstr "لم يُعثر على ودجات قسمي الأفلام والمسلسلات في Arctic Fuse 3. افتح واجهة Arctic Fuse 3 مرة واحدة، أو اختر ترتيبًا للودجات، ثم أعد المحاولة."
+
+msgctxt "#32915"
+msgid "Well-known libraries as rows of the Movies and TV Shows hubs: popular Trakt lists, streaming platforms, genres, studios and countries. Home and your current order are not changed; untick a library to remove it."
+msgstr "مكتبات معروفة تُضاف صفوفًا إلى قسمي الأفلام والمسلسلات: قوائم Trakt الشائعة ومنصات البث والأنواع والاستوديوهات ودول العالم. لا تتغيّر الصفحة الرئيسية ولا ترتيبك الحالي، ولإزالة مكتبة ألغِ تحديدها."
+

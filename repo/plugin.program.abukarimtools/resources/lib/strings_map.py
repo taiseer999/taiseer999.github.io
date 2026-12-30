@@ -73,6 +73,7 @@ ID ranges:
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
+  32900-32915  Home screen: Ready Libraries (5.2.95)
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
   32732-32733  Look: AB Tools skin-style icons (5.2.16)
@@ -1695,4 +1696,21 @@ STRINGS = {
     32889: ('3D sound scene, heat map and playback info. CoreELEC 22 only, installed by itself from ABUKARIM Piers', 'مشهد صوتي ثلاثي الأبعاد وخريطة حرارية ومعلومات التشغيل. لـ CoreELEC 22 فقط، وتُثبَّت تلقائيًا من ABUKARIM Piers'),
     32890: ('Spatial Vision works on CoreELEC 22 (64-bit) only. Your current choice was kept.', 'تعمل Spatial Vision على CoreELEC 22 ‏(64-bit) فقط. بقي اختيارك الحالي كما هو.'),
     32891: ('Spatial Vision could not be installed from the ABUKARIM Piers repository. Your current choice was kept. Check the connection and try again.', 'تعذّر تثبيت Spatial Vision من مستودع ABUKARIM Piers، وبقي اختيارك الحالي كما هو. تحقّق من الاتصال ثم أعد المحاولة.'),
+    # 5.2.95: Ready Libraries (Arctic Fuse 3 Movies / TV Shows hubs)
+    32900: ('Ready Libraries', 'مكتبات جاهزة'),
+    32901: ('IMDb Top 250 Movies', 'أفضل 250 فيلمًا على IMDb'),
+    32902: ('IMDb Top 250 TV Shows', 'أفضل 250 مسلسلًا على IMDb'),
+    32903: ('Marvel Cinematic Universe', 'عالم مارفل السينمائي'),
+    32904: ('Latest 4K Releases', 'أحدث إصدارات 4K'),
+    32905: ('Streaming Platforms', 'منصات البث'),
+    32906: ('Genres', 'الأنواع'),
+    32907: ('Studios', 'الاستوديوهات'),
+    32908: ('World Cinema and TV', 'حول العالم'),
+    32909: ('Ready Libraries: %d chosen', 'المكتبات الجاهزة المختارة: %d'),
+    32910: ('Ready Libraries removed', 'أزيلت المكتبات الجاهزة'),
+    32911: ('Movies', 'الأفلام'),
+    32912: ('TV Shows', 'المسلسلات'),
+    32913: ('Movies and TV Shows', 'الأفلام والمسلسلات'),
+    32914: ('The Movies / TV Shows widgets of Arctic Fuse 3 were not found. Open Arctic Fuse 3 once, or choose a Widgets Layout, then try again.', 'لم يُعثر على ودجات قسمي الأفلام والمسلسلات في Arctic Fuse 3. افتح واجهة Arctic Fuse 3 مرة واحدة، أو اختر ترتيبًا للودجات، ثم أعد المحاولة.'),
+    32915: ('Well-known libraries as rows of the Movies and TV Shows hubs: popular Trakt lists, streaming platforms, genres, studios and countries. Home and your current order are not changed; untick a library to remove it.', 'مكتبات معروفة تُضاف صفوفًا إلى قسمي الأفلام والمسلسلات: قوائم Trakt الشائعة ومنصات البث والأنواع والاستوديوهات ودول العالم. لا تتغيّر الصفحة الرئيسية ولا ترتيبك الحالي، ولإزالة مكتبة ألغِ تحديدها.'),
 }

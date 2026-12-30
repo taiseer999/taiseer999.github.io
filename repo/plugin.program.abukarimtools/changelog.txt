@@ -1,3 +1,13 @@
+v5.2.95  (2026-12-30)
+- New: Home screen > Ready Libraries. Tick what you want; it becomes rows of the
+  Arctic Fuse 3 Movies and TV Shows hubs:
+  * Trakt: IMDb Top 250 Movies, IMDb Top 250 TV Shows, Marvel Cinematic Universe,
+    Latest 4K Releases.
+  * Streaming Platforms, Genres, Studios, World: a row of picture tiles per hub,
+    with the titles of the focused tile under it. TMDb Helper only.
+  Home and the order of the other rows are not touched; unticking removes a row.
+  ready_libs.py, resources/ready_libs (tools/gen_ready_libs.py).
+
 v5.2.94  (2026-12-30)
 - Kodi freeze with Search All open (crashlog 2026-12-30 11:59): the known Kodi
   deadlock in the widget list provider, now through Arctic Fuse 3's Spotlight

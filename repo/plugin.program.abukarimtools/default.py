@@ -91,6 +91,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'najd_subs',
                 # 4.6.14: AF3 Streaming Services (dialogs only)
                 'streaming_rows',
+                # 5.2.95: AF3 Ready Libraries (dialogs only)
+                'ready_libs',
                 # 4.6.8: AF3 Lucent Look (Off / Glass / AMOLED picker)
                 'af3_lucent',
                 # 4.7.25: AF3 Lucent Player (on/off switch)
@@ -510,6 +512,9 @@ def router():
     elif mode == 'streaming_rows':
         from resources.lib import streaming_rows
         streaming_rows.run()
+    elif mode == 'ready_libs':
+        from resources.lib import ready_libs
+        ready_libs.run()
 
     elif mode == 'phone_setup':
         from resources.lib import phone_setup

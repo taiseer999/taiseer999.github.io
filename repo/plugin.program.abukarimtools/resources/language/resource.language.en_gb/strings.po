@@ -5448,3 +5448,67 @@ msgctxt "#32899"
 msgid "Subtitles: off if Arabic, else Arabic / English"
 msgstr ""
 
+msgctxt "#32900"
+msgid "Ready Libraries"
+msgstr ""
+
+msgctxt "#32901"
+msgid "IMDb Top 250 Movies"
+msgstr ""
+
+msgctxt "#32902"
+msgid "IMDb Top 250 TV Shows"
+msgstr ""
+
+msgctxt "#32903"
+msgid "Marvel Cinematic Universe"
+msgstr ""
+
+msgctxt "#32904"
+msgid "Latest 4K Releases"
+msgstr ""
+
+msgctxt "#32905"
+msgid "Streaming Platforms"
+msgstr ""
+
+msgctxt "#32906"
+msgid "Genres"
+msgstr ""
+
+msgctxt "#32907"
+msgid "Studios"
+msgstr ""
+
+msgctxt "#32908"
+msgid "World Cinema and TV"
+msgstr ""
+
+msgctxt "#32909"
+msgid "Ready Libraries: %d chosen"
+msgstr ""
+
+msgctxt "#32910"
+msgid "Ready Libraries removed"
+msgstr ""
+
+msgctxt "#32911"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#32912"
+msgid "TV Shows"
+msgstr ""
+
+msgctxt "#32913"
+msgid "Movies and TV Shows"
+msgstr ""
+
+msgctxt "#32914"
+msgid "The Movies / TV Shows widgets of Arctic Fuse 3 were not found. Open Arctic Fuse 3 once, or choose a Widgets Layout, then try again."
+msgstr ""
+
+msgctxt "#32915"
+msgid "Well-known libraries as rows of the Movies and TV Shows hubs: popular Trakt lists, streaming platforms, genres, studios and countries. Home and your current order are not changed; untick a library to remove it."
+msgstr ""
+

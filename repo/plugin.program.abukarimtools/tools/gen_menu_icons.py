@@ -268,7 +268,20 @@ def stats(c):                           # 5.2.75: Statistics Window - bars on a 
     _stroke(c)
 
 
+def ready_libs(c):                      # 5.2.95: a stack of three layers
+    for y, col in ((330, BLUE), (256, BLUE), (182, WHITE)):
+        c.move_to(256, y - 84)
+        c.line_to(424, y)
+        c.line_to(256, y + 84)
+        c.line_to(88, y)
+        c.close_path()
+        c.set_source_rgb(*BG)
+        c.fill_preserve()
+        _stroke(c, col)
+
+
 ICONS = {
+    'ready_libs': (ready_libs, None, 0, 0),
     'af3_stats': (stats, '', 0, 0),
     'af3_defaultosd': (defaultosd, None, 0, 0),
     'af3_osdpanel':   (osdpanel, None, 0, 0),

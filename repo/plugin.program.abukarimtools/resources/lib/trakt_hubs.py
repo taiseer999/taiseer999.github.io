@@ -874,6 +874,8 @@ def _apply_widgets(data, hub, picks, mode=ADD):
     _strip(data)
     if mode == REPLACE and picks:
         for it in data:
+            if str(it.get('guid') if isinstance(it, dict) else '').startswith('guid-abkl'):
+                continue                  # 5.2.95: Ready Libraries - chosen on their own
             if isinstance(it, dict) and str(it.get('disabled') or '').lower() != 'true':
                 # remember an existing (empty) "disabled" so Original restores
                 # the file exactly: 'off' = key was absent, 'off:<v>' = was <v>
@@ -1005,6 +1007,11 @@ def ensure(rebuild=True):
         written += [w for w in streaming_rows.ensure() if w not in written]
     except Exception as e:
         _log('streaming rows check failed: %s' % e, xbmc.LOGWARNING)
+    try:                                  # 5.2.95: Ready Libraries
+        from resources.lib import ready_libs
+        written += [w for w in ready_libs.ensure() if w not in written]
+    except Exception as e:
+        _log('ready libraries check failed: %s' % e, xbmc.LOGWARNING)
     if written:
         _log('picks re-applied to %s' % ', '.join(written))
         if rebuild:

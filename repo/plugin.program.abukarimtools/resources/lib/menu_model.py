@@ -91,7 +91,7 @@ GROUPS = {
     # services) moved here from Setup & Install, beside the tabs
     'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('af3_hubside', 32621),
                                    ('af3_mwhubs', 32873),                        # 5.2.81   # 4.12.168
-                                   ('trakt_hubs', 30660),
+                                   ('trakt_hubs', 30660), ('ready_libs', 32900),     # 5.2.95
                                    ('streaming_rows', 32488), ('korean_toggle', 32487), ('arabic_hub', 32539),
                                    ('youtube_tab', 32475),
                                    ('dexhub_tab', 32476), ('dexhub_dexworld', 32414),
@@ -219,6 +219,7 @@ ICON_FILES = {
     'af3_shortcuts':  'resources/icons/af3_shortcuts.png',
     'trakt_hubs':     'resources/icons/trakt_hubs.png',
     'streaming_rows': 'resources/icons/streaming_rows.png',
+    'ready_libs':     'resources/icons/ready_libs.png',      # 5.2.95
     'phone_setup':    'resources/icons/phone_setup.png',
     'bootstrap':      'resources/icons/bootstrap.png',
     'hw_tuning':      'resources/icons/hw_tuning.png',
@@ -279,6 +280,7 @@ DESC = {
     'af3_stats': 32869,                     # 5.2.75
     'xray_setup': 32675,                    # 5.1.2
     'mr_from_af3': 32701,                   # 5.2.2
+    'ready_libs': 32915,                    # 5.2.95
     'yt_look': 32729,                       # 5.2.4
     'net_boost': 32840,                     # 5.2.40
 }

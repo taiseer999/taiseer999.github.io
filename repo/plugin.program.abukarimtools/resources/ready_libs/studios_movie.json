@@ -1,0 +1,46 @@
+{
+  "name": "الاستوديوهات",
+  "icon": "",
+  "list": [
+    {
+      "name": "Marvel",
+      "icon": "special://home/addons/resource.images.abk.landscape/resources/Mar.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_companies=420%7C13252%7C7505&sort_by=popularity.desc&vote_count.gte=10&with_release_type=4%7C5%7C6&with_id=True"
+    },
+    {
+      "name": "DC",
+      "icon": "special://home/addons/resource.images.abk.landscape/resources/Dc.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_companies=184898%7C9993%7C429&sort_by=popularity.desc&vote_count.gte=10&with_release_type=4%7C5%7C6&with_id=True"
+    },
+    {
+      "name": "Pixar",
+      "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/pixar.jpg",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_companies=3&sort_by=popularity.desc&vote_count.gte=10&with_release_type=4%7C5%7C6&with_id=True"
+    },
+    {
+      "name": "DreamWorks",
+      "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/dreamworks.jpg",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_companies=521&sort_by=popularity.desc&vote_count.gte=10&with_release_type=4%7C5%7C6&with_id=True"
+    },
+    {
+      "name": "Studio Ghibli",
+      "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ghibli.jpg",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_companies=10342&sort_by=popularity.desc&vote_count.gte=10&with_release_type=4%7C5%7C6&with_id=True"
+    },
+    {
+      "name": "Lucasfilm",
+      "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lucasfilm.jpg",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_companies=1%7C108270&sort_by=popularity.desc&vote_count.gte=1&with_release_type=4%7C5%7C6&with_id=True"
+    },
+    {
+      "name": "Cartoon Network",
+      "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/cartoon.jpg",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_companies=176067%7C7899%7C274991&sort_by=popularity.desc&vote_count.gte=10&with_release_type=4%7C5%7C6&with_id=True"
+    },
+    {
+      "name": "Nickelodeon",
+      "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/nickelodeon.jpg",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_companies=2348%7C4859%7C5371&sort_by=popularity.desc&vote_count.gte=5&with_release_type=4%7C5%7C6&with_id=True"
+    }
+  ]
+}
