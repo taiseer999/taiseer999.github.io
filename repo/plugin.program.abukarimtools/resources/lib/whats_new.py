@@ -172,7 +172,20 @@ class _Window(xbmcgui.WindowXMLDialog):
         self.close()
 
 
+def _skin_loaded():
+    """5.2.94: False while Kodi has no skin (it unloads the skin for as long as
+    a skin update is being installed). A window made then has nothing behind it
+    and doModal() crashes Kodi (crashlog 2026-12-23 18:49). The label is empty
+    only without a skin; the window id is no use, Kodi keeps the last one."""
+    try:
+        return bool(xbmc.getInfoLabel('Skin.AspectRatio'))
+    except Exception:
+        return False
+
+
 def show(version=None, since=None):
+    if not _skin_loaded():
+        return False
     version = version or _version()
     items = entries_since(since, version) if since else entries(version)
     if not items:
@@ -197,6 +210,8 @@ def maybe_show():
     """Call when the user opened the add-on. Shows the screen once after an
     update; never raises."""
     try:
+        if not _skin_loaded():
+            return False                # not recorded: it is told later
         cur = _version()
         seen = _read_seen()
         if seen == cur:
@@ -242,6 +257,8 @@ PATCH_WAIT = 120                # longest wait for the patch run / skin reload
 
 
 def _quiet(waited=0):
+    if not _skin_loaded():
+        return False            # a skin update is being installed
     if xbmc.getCondVisibility(_BUSY):
         return False
     if waited >= PATCH_WAIT:

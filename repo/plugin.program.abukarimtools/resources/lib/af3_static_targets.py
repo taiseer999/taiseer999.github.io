@@ -29,6 +29,14 @@ sweep, poll() fixed the output, the reload made skinvariables rebuild (its
 output no longer matched), the rebuild was dynamic again - an endless reload
 loop (CoreELEC box, 70 s per rebuild, 2026-11-27). With the rule static the
 next rebuild is already static and the loop ends.
+5.2.94: crashlog 2026-12-30 11:59 (Search All open, widgets refreshing after
+the TMDbHelper splash) - the same deadlock through a target that is NOT window
+info. Since Kodi asks CVideoGUIInfo::GetLabel -> IsWindowActive -> GUI lock
+before it reaches the skin provider, $INFO[Skin.String(..)] blocks as well. The
+one in AF3 is the Spotlight list of the hubs (Includes_Hubs.xml, not a generated
+file): _fix_hubs() gives it a plain "videos", or "music" for a music Spotlight,
+chosen by the include's condition. In generated files any $INFO in a <content
+target> / categorytarget is made static now.
 Each dynamic target found is logged with its file and value, so the next
 log proves what was loaded. Value written: "videos" (Piers is a video build;
 the skin itself sets WidgetMeta.*.Target to videos for every non-music item).
@@ -49,13 +57,25 @@ _TAG = '[AbukarimTools StaticTargets]'
 # Container(n).*, Control.*, System.CurrentWindow/Control.
 _GUI_INFO = r'\$(?:ESC)?INFO\[\s*(?:Window|Container|Control|System\.Current)[^\]]*\]'
 # <content ... target="...$INFO[..]...">  (attribute anywhere in the tag)
-_ATTR_RE = re.compile(r'(<content\b[^>]*?\btarget=")([^"]*' + _GUI_INFO + r'[^"]*)(")')
+# 5.2.94: any info, not only the GUI windows' (see above)
+_ANY_INFO = r'\$(?:ESC)?INFO\[[^\]]*\]'
+_ATTR_RE = re.compile(r'(<content\b[^>]*?\btarget=")([^"]*' + _ANY_INFO + r'[^"]*)(")')
+_CAT_RE = re.compile(r'(<param name="categorytarget">)([^<]*' + _ANY_INFO + r'[^<]*)(</param>)')
 # <param name="categorytarget">...</param> / <param name="target">...</param>
 _PARAM_RE = re.compile(r'(<param name="(?:category)?target">)([^<]*' + _GUI_INFO + r'[^<]*)(</param>)')
 
 # the generator rule's own WidgetMeta target (as patcher.py _ABK_STATIC_TARGET_RE)
 _RULE_RE = re.compile(r'\$INFO\[Window\.Property\(WidgetMeta\.[^)\]]*\.Target\)\]')
 _RULES = (os.path.join('shortcuts', 'generator', 'data', 'setup', 'widgets_row.xml'),)
+
+# 5.2.94: the hubs' Spotlight list - one <include> whose target is a skin string
+_HUBS = os.path.join('1080i', 'Includes_Hubs.xml')
+_SPOT_RE = re.compile(
+    r'(?P<ind>[ \t]*)<include content="Hub_Spotlight_List" '
+    r'condition="!String\.IsEmpty\((?P<str>Skin\.String\([^"]*?\.Spotlight\.Target\))\)">'
+    r'(?P<body>(?:(?!</?include\b).)*?)</include>', re.S)
+_SPOT_TARGET_RE = re.compile(
+    r'(<param name="target">)\$INFO\[Skin\.String\([^<]*?\.Spotlight\.Target\)\](</param>)')
 
 _mtimes = {}
 _last_reload = [0.0]
@@ -81,6 +101,41 @@ def _fix_rules(root):
         _log('%s: generator rule target -> %s (%d)' % (rel, STATIC, k))
         n += k
     return n
+
+
+def _fix_hubs(root):
+    """Static target for the hubs' Spotlight list. Returns the count."""
+    path = os.path.join(root, _HUBS)
+    try:
+        with open(path, 'r', encoding='utf-8', newline='') as f:
+            src = f.read()
+    except (IOError, OSError, UnicodeDecodeError):
+        return 0
+    done = []
+
+    def _split(m):
+        body, k = _SPOT_TARGET_RE.subn(r'\g<1>@@\g<2>', m.group('body'))
+        if k != 1:
+            return m.group(0)
+        done.append(1)
+        nl = '\r\n' if '\r\n' in m.group(0) else '\n'
+        out = []
+        for value, cond in ((STATIC, '!String.IsEmpty(%s) + !String.IsEqual(%s,music)'),
+                            ('music', 'String.IsEqual(%s,music)')):
+            cond = cond.replace('%s', m.group('str'))
+            out.append('%s<include content="Hub_Spotlight_List" condition="%s">%s</include>'
+                       % (m.group('ind'), cond, body.replace('@@', value)))
+        return nl.join(out)
+
+    new = _SPOT_RE.sub(_split, src)
+    if not done:
+        return 0
+    tmp = path + '.abk_tmp'
+    with open(tmp, 'w', encoding='utf-8', newline='') as f:
+        f.write(new)
+    os.replace(tmp, path)
+    _log('%s: Spotlight target -> static (%d)' % (_HUBS, len(done)))
+    return len(done)
 
 
 def _log(msg, level=xbmc.LOGINFO):
@@ -117,6 +172,7 @@ def _fix_file(path):
         return m.group(1) + STATIC + m.group(3)
 
     new = _ATTR_RE.sub(_sub, src)
+    new = _CAT_RE.sub(_sub, new)
     new = _PARAM_RE.sub(_sub, new)
     if not found or new == src:
         return 0
@@ -137,7 +193,7 @@ def apply():
         root = _skin_root()
         if not root:
             return True, '[%s] not installed - static targets skipped.' % SKIN_ID, False
-        total = 0
+        total = _fix_hubs(root)
         _fix_rules(root)
         files = _generated_files(root)
         for path in files:
@@ -148,7 +204,7 @@ def apply():
                 pass
         if total:
             return True, ('[%s] Patched OK: static widget targets (%d in %d file(s))'
-                          % (SKIN_ID, total, len(files))), True
+                          % (SKIN_ID, total, len(files) + 1)), True
         return True, ('[%s] Static widget targets already in place (%d file(s)).'
                       % (SKIN_ID, len(files))), False
     except Exception as e:

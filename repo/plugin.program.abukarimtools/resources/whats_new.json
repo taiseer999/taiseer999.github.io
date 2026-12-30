@@ -2,6 +2,17 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.2.94",
+      "en": [
+        "Fixed a Kodi freeze that could happen while Search All was open.",
+        "Fixed a crash when What's New came up during a skin update."
+      ],
+      "ar": [
+        "إصلاح تجمّد كودي الذي كان قد يحدث أثناء فتح «كل المصادر».",
+        "إصلاح انهيار كان يحدث عند ظهور «ما الجديد» أثناء تحديث الواجهة."
+      ]
+    },
+    {
       "v": "5.2.93",
       "en": [
         "PlexUX skin: Seek Preview and the OSD Flags Style work in its player."

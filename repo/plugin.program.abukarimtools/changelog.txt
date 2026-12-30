@@ -1,3 +1,12 @@
+v5.2.94  (2026-12-30)
+- Kodi freeze with Search All open (crashlog 2026-12-30 11:59): the known Kodi
+  deadlock in the widget list provider, now through Arctic Fuse 3's Spotlight
+  list, whose target was a skin string. af3_static_targets.py makes it static
+  (videos, or music for a music Spotlight) in Includes_Hubs.xml, and any info
+  in a widget target of the generated files.
+- Crash 2026-12-23 18:49: What's New opened while Kodi had no skin loaded (an
+  AF3 update was being installed). It now waits for the skin.
+
 v5.2.93  (2026-12-29)
 - PlexUX skin (skin.plexux, ABUKARIM build): Seek Preview pictures sit above its
   seek bar, and the OSD Flags Style chosen for AF3 is used by its player too.
