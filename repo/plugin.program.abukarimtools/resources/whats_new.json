@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.2.98",
+      "en": [
+        "Ready Libraries: now about 300 - every platform by genre, many more countries, genres by decade, Arabic by year and country, Ramadan by region, more stars and children's content. New choice: one row with a tile per section."
+      ],
+      "ar": [
+        "مكتبات جاهزة: أصبحت نحو 300 مكتبة، منها كل منصة حسب النوع، ودول أكثر، والأنواع حسب العقد، والعربي حسب السنة والدولة، ورمضان حسب المنطقة، ونجوم أكثر ومحتوى أوسع للأطفال. وخيار جديد: صف واحد بمربع لكل قسم."
+      ]
+    },
+    {
       "v": "5.2.97",
       "en": [
         "YouTube player bar: pressing OK twice while the bar is opening no longer pauses the video by mistake."

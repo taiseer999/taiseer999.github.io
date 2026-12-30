@@ -1,0 +1,111 @@
+{
+ "name": "الأعلى تقييمًا حسب الدولة",
+ "icon": "",
+ "list": [
+  {
+   "name": "أمريكي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/c_us.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=US&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "بريطاني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/c_gb.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=GB&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "كوري",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/korean.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=ko&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "تركي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/turkish.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=tr&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "هندي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/indian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=IN&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "ياباني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/japanese.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=ja&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "صيني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/chinese.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=zh%7Ccn&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "فرنسي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/french.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=fr&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "إسباني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/spanish.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=ES&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "ألماني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/german.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=de&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "إيطالي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/italian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=it&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "إسكندنافي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/nordic.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=SE%7CNO%7CDK%7CFI%7CIS&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "روسي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/russian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=ru&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "برازيلي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/brazilian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=BR&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "أمريكا اللاتينية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/latin.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=AR%7CMX%7CCO%7CCL%7CPE%7CUY%7CPY%7CEC%7CVE%7CBO%7CCR%7CDO%7CGT%7CHN%7CNI%7CPA%7CSV%7CCU%7CPR&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "عربي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/c_ar.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=ar&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "كندي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/c_ca.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=CA&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "أسترالي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/c_au.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=AU&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "تايلندي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/c_th.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=th&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "هونغ كونغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/c_hk.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_origin_country=HK&vote_count.gte=30&with_id=True"
+  },
+  {
+   "name": "بولندي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/c_pl.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&sort_by=vote_average.desc&with_original_language=pl&vote_count.gte=30&with_id=True"
+  }
+ ]
+}

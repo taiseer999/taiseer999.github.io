@@ -1,0 +1,81 @@
+{
+ "name": "نجوم الكوميديا",
+ "icon": "",
+ "list": [
+  {
+   "name": "إيدي ميرفي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Eddie+Murphy&sort_by=popularity.desc"
+  },
+  {
+   "name": "ويل فيريل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Will+Ferrell&sort_by=popularity.desc"
+  },
+  {
+   "name": "بن ستيلر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ben+Stiller&sort_by=popularity.desc"
+  },
+  {
+   "name": "كيفن هارت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Kevin+Hart&sort_by=popularity.desc"
+  },
+  {
+   "name": "ستيف كاريل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Steve+Carell&sort_by=popularity.desc"
+  },
+  {
+   "name": "جاك بلاك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Jack+Black&sort_by=popularity.desc"
+  },
+  {
+   "name": "سيث روغن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Seth+Rogen&sort_by=popularity.desc"
+  },
+  {
+   "name": "أوين ويلسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Owen+Wilson&sort_by=popularity.desc"
+  },
+  {
+   "name": "ستيف مارتن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Steve+Martin&sort_by=popularity.desc"
+  },
+  {
+   "name": "بيل موراي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Bill+Murray&sort_by=popularity.desc"
+  },
+  {
+   "name": "ميليسا مكارثي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Melissa+McCarthy&sort_by=popularity.desc"
+  },
+  {
+   "name": "مايك مايرز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Mike+Myers&sort_by=popularity.desc"
+  },
+  {
+   "name": "ليزلي نيلسن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Leslie+Nielsen&sort_by=popularity.desc"
+  },
+  {
+   "name": "روان أتكينسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Rowan+Atkinson&sort_by=popularity.desc"
+  },
+  {
+   "name": "ساشا بارون كوهين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_comedy_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Sacha+Baron+Cohen&sort_by=popularity.desc"
+  }
+ ]
+}

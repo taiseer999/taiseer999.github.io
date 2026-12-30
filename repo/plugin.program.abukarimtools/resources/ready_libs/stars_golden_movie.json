@@ -1,0 +1,81 @@
+{
+ "name": "نجوم هوليوود الذهبية",
+ "icon": "",
+ "list": [
+  {
+   "name": "تشارلي تشابلن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Charlie+Chaplin&sort_by=popularity.desc"
+  },
+  {
+   "name": "همفري بوغارت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Humphrey+Bogart&sort_by=popularity.desc"
+  },
+  {
+   "name": "كاري غرانت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Cary+Grant&sort_by=popularity.desc"
+  },
+  {
+   "name": "جيمس ستيوارت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=James+Stewart&sort_by=popularity.desc"
+  },
+  {
+   "name": "أودري هيبورن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Audrey+Hepburn&sort_by=popularity.desc"
+  },
+  {
+   "name": "مارلين مونرو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Marilyn+Monroe&sort_by=popularity.desc"
+  },
+  {
+   "name": "إنغريد بيرغمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ingrid+Bergman&sort_by=popularity.desc"
+  },
+  {
+   "name": "غريس كيلي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Grace+Kelly&sort_by=popularity.desc"
+  },
+  {
+   "name": "مارلون براندو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Marlon+Brando&sort_by=popularity.desc"
+  },
+  {
+   "name": "جون واين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=John+Wayne&sort_by=popularity.desc"
+  },
+  {
+   "name": "إليزابيث تايلور",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Elizabeth+Taylor&sort_by=popularity.desc"
+  },
+  {
+   "name": "كيرك دوغلاس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Kirk+Douglas&sort_by=popularity.desc"
+  },
+  {
+   "name": "غريغوري بيك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Gregory+Peck&sort_by=popularity.desc"
+  },
+  {
+   "name": "بول نيومان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Paul+Newman&sort_by=popularity.desc"
+  },
+  {
+   "name": "صوفيا لورين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_golden_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Sophia+Loren&sort_by=popularity.desc"
+  }
+ ]
+}

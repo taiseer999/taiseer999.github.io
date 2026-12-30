@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 """
-ready_libs.py - ABUKARIM TOOLS (5.2.95; about 100 libraries in groups since 5.2.96)
+ready_libs.py - ABUKARIM TOOLS (5.2.95; about 100 libraries in groups since 5.2.96,
+about 300 since 5.2.98)
 
 "Ready Libraries" (مكتبات جاهزة): well-known libraries as widget rows of the
 Arctic Fuse 3 Movies (1101) and TV Shows (1102) hubs; the Arabic group goes
@@ -321,11 +322,11 @@ def _choose(current, dbl):
                     shown[key].append(x)
                 else:
                     skipped += 1
-    every = idx['by_key']['all']
+    one_row = [(idx['by_key']['sections'], 32937), (idx['by_key']['all'], 32929)]      # 5.2.98: two one-row choices
     pos = 0
     while True:
         lis = [_li(T(32901), T(32902) % len(chosen), 'DefaultAddonsInstalled.png'),
-               _li(('[COLOR FF38C172]✓[/COLOR]  ' if 'all' in chosen else '') + _name(every), T(32929), every['icon'])]
+               ] + [_li(('[COLOR FF38C172]✓[/COLOR]  ' if x['key'] in chosen else '') + _name(x), T(sid), x['icon']) for x, sid in one_row]
         for key, en, arabic in idx['groups']:
             n = sum(x['key'] in chosen for x in shown[key])
             lis.append(_li(arabic if ar else en, T(32903) % (n, len(shown[key])), shown[key][0]['icon'] if shown[key] else ''))
@@ -338,14 +339,14 @@ def _choose(current, dbl):
             return chosen
         if pos == 0:
             return chosen
-        if pos == 1:
-            chosen.symmetric_difference_update({'all'})
+        if pos <= len(one_row):
+            chosen.symmetric_difference_update({one_row[pos - 1][0]['key']})
         elif pos == len(lis) - 1:
             chosen.clear()
         elif pos == len(lis) - 2:
             return 'hide'
         else:
-            key, en, arabic = idx['groups'][pos - 2]
+            key, en, arabic = idx['groups'][pos - 1 - len(one_row)]
             _pick_group(arabic if ar else en, shown[key], chosen, dbl)
 
 

@@ -1,0 +1,76 @@
+{
+ "name": "السنوات والمدة والتصنيف العمري",
+ "icon": "",
+ "list": [
+  {
+   "name": "حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_years.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=years_movie.json&plugin_category=%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_decades.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=decades_movie.json&plugin_category=%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "حسب المدة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_runtime.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=runtime_movie.json&plugin_category=%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%85%D8%AF%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "حسب التصنيف العمري",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ages.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=ages_movie.json&plugin_category=%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81+%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D9%8A&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أبرز أعمال 2026 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2026.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=best_2026_movie.json&plugin_category=%D8%A3%D8%A8%D8%B1%D8%B2+%D8%A3%D8%B9%D9%85%D8%A7%D9%84+2026+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أبرز أعمال 2025 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2025.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=best_2025_movie.json&plugin_category=%D8%A3%D8%A8%D8%B1%D8%B2+%D8%A3%D8%B9%D9%85%D8%A7%D9%84+2025+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أبرز أعمال 2024 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2024.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=best_2024_movie.json&plugin_category=%D8%A3%D8%A8%D8%B1%D8%B2+%D8%A3%D8%B9%D9%85%D8%A7%D9%84+2024+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أبرز أعمال 2023 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2023.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=best_2023_movie.json&plugin_category=%D8%A3%D8%A8%D8%B1%D8%B2+%D8%A3%D8%B9%D9%85%D8%A7%D9%84+2023+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أبرز أعمال 2022 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2022.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=best_2022_movie.json&plugin_category=%D8%A3%D8%A8%D8%B1%D8%B2+%D8%A3%D8%B9%D9%85%D8%A7%D9%84+2022+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أبرز أعمال 2021 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2021.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=best_2021_movie.json&plugin_category=%D8%A3%D8%A8%D8%B1%D8%B2+%D8%A3%D8%B9%D9%85%D8%A7%D9%84+2021+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أبرز أعمال 2020 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2020.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=best_2020_movie.json&plugin_category=%D8%A3%D8%A8%D8%B1%D8%B2+%D8%A3%D8%B9%D9%85%D8%A7%D9%84+2020+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سنوات 1987 إلى 2006",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_years_old.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=years_old_movie.json&plugin_category=%D8%B3%D9%86%D9%88%D8%A7%D8%AA+1987+%D8%A5%D9%84%D9%89+2006&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أقل من 90 دقيقة حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_short_genres.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=short_genres_movie.json&plugin_category=%D8%A3%D9%82%D9%84+%D9%85%D9%86+90+%D8%AF%D9%82%D9%8A%D9%82%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "أكثر من ساعتين ونصف حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_long_genres.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=long_genres_movie.json&plugin_category=%D8%A3%D9%83%D8%AB%D8%B1+%D9%85%D9%86+%D8%B3%D8%A7%D8%B9%D8%AA%D9%8A%D9%86+%D9%88%D9%86%D8%B5%D9%81+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

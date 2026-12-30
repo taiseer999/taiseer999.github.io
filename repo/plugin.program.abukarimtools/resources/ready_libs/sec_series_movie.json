@@ -1,0 +1,56 @@
+{
+ "name": "سلاسل الأفلام",
+ "icon": "",
+ "list": [
+  {
+   "name": "عالم مارفل السينمائي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_mcu.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%B9%D8%A7%D9%84%D9%85+%D9%85%D8%A7%D8%B1%D9%81%D9%84+%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A&list_slug=marvel-cinematic-universe&plugin_category=%D8%B9%D8%A7%D9%84%D9%85+%D9%85%D8%A7%D8%B1%D9%81%D9%84+%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A&tmdb_type=both&user_slug=donxy"
+  },
+  {
+   "name": "سلاسل الحركة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_action.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_action_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل الخيال العلمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_scifi.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_scifi_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%84+%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل الفانتازيا والمغامرات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_fantasy.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_fantasy_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D9%81%D8%A7%D9%86%D8%AA%D8%A7%D8%B2%D9%8A%D8%A7+%D9%88%D8%A7%D9%84%D9%85%D8%BA%D8%A7%D9%85%D8%B1%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل الأبطال الخارقين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_hero.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_hero_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D8%A3%D8%A8%D8%B7%D8%A7%D9%84+%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D9%82%D9%8A%D9%86&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل الرعب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_horror.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_horror_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل العائلة والرسوم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_family.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_family_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D8%A9+%D9%88%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل الكوميديا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_comedy.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_comedy_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل الجريمة والغموض",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_crime.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_crime_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D9%88%D8%A7%D9%84%D8%BA%D9%85%D9%88%D8%B6&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل أفلام الأنمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_series_anime.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=series_anime_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%A3%D9%86%D9%85%D9%8A&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

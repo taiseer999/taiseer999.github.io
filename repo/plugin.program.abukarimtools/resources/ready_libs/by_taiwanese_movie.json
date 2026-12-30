@@ -1,0 +1,61 @@
+{
+ "name": "التايواني حسب النوع",
+ "icon": "",
+ "list": [
+  {
+   "name": "الأكثر شعبية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_pop.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "الأحدث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_new.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&sort_by=primary_release_date.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "الأعلى تقييمًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_top.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&sort_by=vote_average.desc&vote_count.gte=20&with_id=True"
+  },
+  {
+   "name": "حركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Action.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&with_genres=28&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "كوميديا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Comedy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&with_genres=35&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "دراما",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Drama.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&with_genres=18&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "جريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&with_genres=80&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "إثارة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Thriller.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&with_genres=53&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "رعب",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Horror.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&with_genres=27&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "رومانسية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Romance.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&with_genres=10749&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "عائلي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Family.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_origin_country=TW&with_genres=10751&sort_by=popularity.desc&vote_count.gte=2&primary_release_date.lte=t-0&with_id=True"
+  }
+ ]
+}

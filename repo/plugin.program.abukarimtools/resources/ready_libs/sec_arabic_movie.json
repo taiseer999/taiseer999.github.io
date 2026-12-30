@@ -1,0 +1,151 @@
+{
+ "name": "المحتوى العربي",
+ "icon": "",
+ "list": [
+  {
+   "name": "العربي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_movie.json&plugin_category=%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "العربي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_years.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_years_movie.json&plugin_category=%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "حسب الدولة العربية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_countries.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_countries_movie.json&plugin_category=%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "المصري حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_egypt.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=egypt_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "كلاسيكيات السينما المصرية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_egypt_classics.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=egypt_classics_movie.json&plugin_category=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الخليجي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gulf.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gulf_movie.json&plugin_category=%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "السوري والشامي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_levant.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=levant_movie.json&plugin_category=%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A+%D9%88%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "المغاربي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_maghreb.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=maghreb_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D8%BA%D8%A7%D8%B1%D8%A8%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "نجوم العرب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_stars.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_stars_movie.json&plugin_category=%D9%86%D8%AC%D9%88%D9%85+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "المصري حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_egypt_years.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=egypt_years_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الخليجي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gulf_years.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gulf_years_movie.json&plugin_category=%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "السوري والشامي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_levant_years.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=levant_years_movie.json&plugin_category=%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A+%D9%88%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "المغاربي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_maghreb_years.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=maghreb_years_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D8%BA%D8%A7%D8%B1%D8%A8%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "العربي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_decades.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_decades_movie.json&plugin_category=%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الدراما العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_drama.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_drama_movie.json&plugin_category=%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D9%85%D8%A7+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الكوميديا العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_comedy.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_comedy_movie.json&plugin_category=%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الجريمة العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_crime.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_crime_movie.json&plugin_category=%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الرومانسية العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_romance.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_romance_movie.json&plugin_category=%D8%A7%D9%84%D8%B1%D9%88%D9%85%D8%A7%D9%86%D8%B3%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الحركة العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_action.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_action_movie.json&plugin_category=%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "السعودية حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_sa.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_sa_movie.json&plugin_category=%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سوريا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_sy.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_sy_movie.json&plugin_category=%D8%B3%D9%88%D8%B1%D9%8A%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "لبنان حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_lb.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_lb_movie.json&plugin_category=%D9%84%D8%A8%D9%86%D8%A7%D9%86+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الكويت حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_kw.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_kw_movie.json&plugin_category=%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الإمارات حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_ae.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_ae_movie.json&plugin_category=%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "العراق حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_iq.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_iq_movie.json&plugin_category=%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "المغرب حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_ma.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_ma_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "تونس حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_tn.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_tn_movie.json&plugin_category=%D8%AA%D9%88%D9%86%D8%B3+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الجزائر حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_dz.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arab_dz_movie.json&plugin_category=%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأعلى تقييمًا حسب الدولة العربية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_top.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_top_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

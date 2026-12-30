@@ -1,0 +1,141 @@
+{
+ "name": "الأنواع حسب العقد والدولة",
+ "icon": "",
+ "list": [
+  {
+   "name": "حركة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_28.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_28_movie.json&plugin_category=%D8%AD%D8%B1%D9%83%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "حركة حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_28.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_28_movie.json&plugin_category=%D8%AD%D8%B1%D9%83%D8%A9+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "مغامرات حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_12_movie.json&plugin_category=%D9%85%D8%BA%D8%A7%D9%85%D8%B1%D8%A7%D8%AA+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "كوميديا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_35.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_35_movie.json&plugin_category=%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "كوميديا حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_35.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_35_movie.json&plugin_category=%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "دراما حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_18_movie.json&plugin_category=%D8%AF%D8%B1%D8%A7%D9%85%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "دراما حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_18_movie.json&plugin_category=%D8%AF%D8%B1%D8%A7%D9%85%D8%A7+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "جريمة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_80.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_80_movie.json&plugin_category=%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "جريمة حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_80.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_80_movie.json&plugin_category=%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "غموض حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_9648.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_9648_movie.json&plugin_category=%D8%BA%D9%85%D9%88%D8%B6+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "غموض حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_9648.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_9648_movie.json&plugin_category=%D8%BA%D9%85%D9%88%D8%B6+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "إثارة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_53.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_53_movie.json&plugin_category=%D8%A5%D8%AB%D8%A7%D8%B1%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "إثارة حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_53.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_53_movie.json&plugin_category=%D8%A5%D8%AB%D8%A7%D8%B1%D8%A9+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "رعب حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_27.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_27_movie.json&plugin_category=%D8%B1%D8%B9%D8%A8+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "رعب حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_27.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_27_movie.json&plugin_category=%D8%B1%D8%B9%D8%A8+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "خيال علمي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_878.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_878_movie.json&plugin_category=%D8%AE%D9%8A%D8%A7%D9%84+%D8%B9%D9%84%D9%85%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "خيال علمي حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_878.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_878_movie.json&plugin_category=%D8%AE%D9%8A%D8%A7%D9%84+%D8%B9%D9%84%D9%85%D9%8A+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "فانتازيا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_14_movie.json&plugin_category=%D9%81%D8%A7%D9%86%D8%AA%D8%A7%D8%B2%D9%8A%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "فانتازيا حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_14_movie.json&plugin_category=%D9%81%D8%A7%D9%86%D8%AA%D8%A7%D8%B2%D9%8A%D8%A7+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "رومانسية حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10749.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_10749_movie.json&plugin_category=%D8%B1%D9%88%D9%85%D8%A7%D9%86%D8%B3%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "رومانسية حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_10749.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=round_10749_movie.json&plugin_category=%D8%B1%D9%88%D9%85%D8%A7%D9%86%D8%B3%D9%8A%D8%A9+%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "عائلي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10751.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_10751_movie.json&plugin_category=%D8%B9%D8%A7%D8%A6%D9%84%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "رسوم متحركة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_16_movie.json&plugin_category=%D8%B1%D8%B3%D9%88%D9%85+%D9%85%D8%AA%D8%AD%D8%B1%D9%83%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "تاريخ حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_36.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_36_movie.json&plugin_category=%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "حرب حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10752.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_10752_movie.json&plugin_category=%D8%AD%D8%B1%D8%A8+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "وثائقي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_99.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_99_movie.json&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "غرب أمريكي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_37.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=dec_37_movie.json&plugin_category=%D8%BA%D8%B1%D8%A8+%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

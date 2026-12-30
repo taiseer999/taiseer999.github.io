@@ -1,0 +1,61 @@
+{
+ "name": "كل منصة وشبكة حسب النوع",
+ "icon": "",
+ "list": [
+  {
+   "name": "Netflix حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_netflix.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_netflix_movie.json&plugin_category=Netflix+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "Disney+ حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_disney.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_disney_movie.json&plugin_category=Disney%2B+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "Prime Video حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_primevideo.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_primevideo_movie.json&plugin_category=Prime+Video+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "Apple TV+ حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_appletv.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_appletv_movie.json&plugin_category=Apple+TV%2B+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "HBO Max حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_hbomax.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_hbomax_movie.json&plugin_category=HBO+Max+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "Hulu حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_hulu.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_hulu_movie.json&plugin_category=Hulu+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "Paramount+ حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_paramount.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_paramount_movie.json&plugin_category=Paramount%2B+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "Peacock حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_peacock.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_peacock_movie.json&plugin_category=Peacock+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "Crunchyroll حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_crunchyroll.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_crunchyroll_movie.json&plugin_category=Crunchyroll+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "JioHotstar حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_jiohotstar.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_jiohotstar_movie.json&plugin_category=JioHotstar+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "Starz حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_starz.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=svc_starz_movie.json&plugin_category=Starz+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "name": "العالمي",
+ "icon": "",
+ "list": [
+  {
+   "name": "التركي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_turkish.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=turkish_movie.json&plugin_category=%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الهندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_indian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=indian_movie.json&plugin_category=%D8%A7%D9%84%D9%87%D9%86%D8%AF%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الإسباني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_spanish.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=spanish_movie.json&plugin_category=%D8%A7%D9%84%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_world.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=world_movie.json&plugin_category=%D8%AD%D9%88%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الياباني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_japanese.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_japanese_movie.json&plugin_category=%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الصيني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_chinese.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_chinese_movie.json&plugin_category=%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الفرنسي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_french.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_french_movie.json&plugin_category=%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الألماني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_german.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_german_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الإيطالي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_italian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_italian_movie.json&plugin_category=%D8%A7%D9%84%D8%A5%D9%8A%D8%B7%D8%A7%D9%84%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الإسكندنافي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_nordic.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_nordic_movie.json&plugin_category=%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D9%86%D8%A7%D9%81%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الروسي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_russian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_russian_movie.json&plugin_category=%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "البرازيلي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_brazilian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_brazilian_movie.json&plugin_category=%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%B2%D9%8A%D9%84%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "اللاتيني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_latin.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_latin_movie.json&plugin_category=%D8%A7%D9%84%D9%84%D8%A7%D8%AA%D9%8A%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "البريطاني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_british.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_british_movie.json&plugin_category=%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الكندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_canadian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_canadian_movie.json&plugin_category=%D8%A7%D9%84%D9%83%D9%86%D8%AF%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأسترالي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_australian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_australian_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأيرلندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_irish.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_irish_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D9%8A%D8%B1%D9%84%D9%86%D8%AF%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "التايلندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_thai.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_thai_movie.json&plugin_category=%D8%A7%D9%84%D8%AA%D8%A7%D9%8A%D9%84%D9%86%D8%AF%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الإيراني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_iranian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_iranian_movie.json&plugin_category=%D8%A7%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الباكستاني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_pakistani.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_pakistani_movie.json&plugin_category=%D8%A7%D9%84%D8%A8%D8%A7%D9%83%D8%B3%D8%AA%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الفلبيني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_filipino.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_filipino_movie.json&plugin_category=%D8%A7%D9%84%D9%81%D9%84%D8%A8%D9%8A%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الإندونيسي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_indonesian.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_indonesian_movie.json&plugin_category=%D8%A7%D9%84%D8%A5%D9%86%D8%AF%D9%88%D9%86%D9%8A%D8%B3%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "هونغ كونغ حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_hongkong.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_hongkong_movie.json&plugin_category=%D9%87%D9%88%D9%86%D8%BA+%D9%83%D9%88%D9%86%D8%BA+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "التايواني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_taiwanese.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_taiwanese_movie.json&plugin_category=%D8%A7%D9%84%D8%AA%D8%A7%D9%8A%D9%88%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "البولندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_polish.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_polish_movie.json&plugin_category=%D8%A7%D9%84%D8%A8%D9%88%D9%84%D9%86%D8%AF%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الهولندي والبلجيكي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_dutch.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_dutch_movie.json&plugin_category=%D8%A7%D9%84%D9%87%D9%88%D9%84%D9%86%D8%AF%D9%8A+%D9%88%D8%A7%D9%84%D8%A8%D9%84%D8%AC%D9%8A%D9%83%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "اليوناني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_greek.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_greek_movie.json&plugin_category=%D8%A7%D9%84%D9%8A%D9%88%D9%86%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الإفريقي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_african.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_african_movie.json&plugin_category=%D8%A7%D9%84%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "البوليوودي (الهندية) حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_hindi.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_hindi_movie.json&plugin_category=%D8%A7%D9%84%D8%A8%D9%88%D9%84%D9%8A%D9%88%D9%88%D8%AF%D9%8A+%28%D8%A7%D9%84%D9%87%D9%86%D8%AF%D9%8A%D8%A9%29+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "التاميلي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_tamil.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_tamil_movie.json&plugin_category=%D8%A7%D9%84%D8%AA%D8%A7%D9%85%D9%8A%D9%84%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "التيلوغوي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_telugu.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_telugu_movie.json&plugin_category=%D8%A7%D9%84%D8%AA%D9%8A%D9%84%D9%88%D8%BA%D9%88%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "المالايالامي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_malayalam.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=by_malayalam_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D8%A7%D9%84%D8%A7%D9%8A%D8%A7%D9%84%D8%A7%D9%85%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "name": "الجديد والرائج",
+ "icon": "",
+ "list": [
+  {
+   "name": "يُعرض الآن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_now.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=now_playing&tmdb_type=movie"
+  },
+  {
+   "name": "أفلام قادمة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_upcoming.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=upcoming&tmdb_type=movie"
+  },
+  {
+   "name": "الأكثر تصويتًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_most_voted.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=most_voted&tmdb_type=movie"
+  },
+  {
+   "name": "الأعلى إيرادًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_revenue.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=revenue_movies&tmdb_type=movie"
+  },
+  {
+   "name": "أحدث الأفلام على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_digital.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=86934&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA&tmdb_type=both"
+  },
+  {
+   "name": "الأكثر مشاهدة هذا الأسبوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_week.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=14&list_name=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9&plugin_category=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9&tmdb_type=both"
+  },
+  {
+   "name": "أفضل 10 أفلام هذا الأسبوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_week10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2236&list_name=%D8%A3%D9%81%D8%B6%D9%84+10+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+10+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9&tmdb_type=both"
+  },
+  {
+   "name": "الأكثر بحثًا على IMDb",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_moviemeter.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=69&list_name=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D8%A8%D8%AD%D8%AB%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&plugin_category=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D8%A8%D8%AD%D8%AB%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&tmdb_type=both"
+  },
+  {
+   "name": "أحدث إصدارات بلوراي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_bluray.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2202&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A8%D9%84%D9%88%D8%B1%D8%A7%D9%8A&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A8%D9%84%D9%88%D8%B1%D8%A7%D9%8A&tmdb_type=both"
+  },
+  {
+   "name": "أحدث إصدارات 4K",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_latest_4k.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA+4K&list_slug=latest-4k-releases&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA+4K&tmdb_type=both&user_slug=giladg"
+  },
+  {
+   "name": "الأحدث حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_genres_new.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=genres_new_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%AD%D8%AF%D8%AB+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "قريبًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_soon.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=soon_movie.json&plugin_category=%D9%82%D8%B1%D9%8A%D8%A8%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "آخر 90 يومًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_last90.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=last90_movie.json&plugin_category=%D8%A2%D8%AE%D8%B1+90+%D9%8A%D9%88%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "آخر 90 يومًا حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_last90_world.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=last90_world_movie.json&plugin_category=%D8%A2%D8%AE%D8%B1+90+%D9%8A%D9%88%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأعلى إيرادًا حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gross_years.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gross_years_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%A5%D9%8A%D8%B1%D8%A7%D8%AF%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأعلى إيرادًا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gross_decades.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gross_decades_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%A5%D9%8A%D8%B1%D8%A7%D8%AF%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأعلى إيرادًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gross_genres.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gross_genres_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%A5%D9%8A%D8%B1%D8%A7%D8%AF%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأكثر تصويتًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_voted_genres.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=voted_genres_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D8%AA%D8%B5%D9%88%D9%8A%D8%AA%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

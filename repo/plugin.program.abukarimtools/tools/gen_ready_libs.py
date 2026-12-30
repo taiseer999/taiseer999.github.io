@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
-"""5.2.95 / 5.2.96: Ready Libraries - the data of resources/lib/ready_libs.py.
+"""5.2.95 / 5.2.96 / 5.2.98: Ready Libraries - the data of resources/lib/ready_libs.py.
 
     python3 tools/gen_ready_libs.py /path/to/fa-solid-900.ttf   nodes + cards
+    python3 tools/gen_ready_libs.py /path/to/fa-solid-900.ttf new   nodes + the cards that are missing
     python3 tools/gen_ready_libs.py                             nodes only
 
 Writes resources/ready_libs/index.json (every library: names, group, kind,
@@ -327,11 +328,15 @@ SERIES = {                               # film series: TMDb collection ids
                      ('أكاديمية الأبطال', 1189668), ('إيفانجيليون', 210303), ('بوكيمون', 34055)]}
 
 GROUPS = [('arabic', 'Arabic', 'المحتوى العربي'), ('charts', 'New and popular', 'الجديد والرائج'), ('best', 'Awards and best rated', 'الجوائز والأعلى تقييمًا'),
-          ('genres', 'Genres and themes', 'الأنواع والمواضيع'), ('nets', 'Platforms, networks, studios', 'المنصات والشبكات والاستوديوهات'),
-          ('world', 'World', 'العالمي'), ('series', 'Film series', 'سلاسل الأفلام'),
+          ('genres', 'Genres and themes', 'الأنواع والمواضيع'), ('genres2', 'Genres by decade and country', 'الأنواع حسب العقد والدولة'),
+          ('nets', 'Platforms, networks, studios', 'المنصات والشبكات والاستوديوهات'), ('nets2', 'Each platform and network by genre', 'كل منصة وشبكة حسب النوع'),
+          ('world', 'World', 'العالمي'), ('world2', 'Countries by year and decade', 'الدول حسب السنة والعقد'), ('series', 'Film series', 'سلاسل الأفلام'),
           ('people', 'Actors and directors', 'النجوم والمخرجون'), ('kids', 'Kids, anime, documentaries', 'الأطفال والأنمي والوثائقيات'),
           ('time', 'Years, length, age rating', 'السنوات والمدة والتصنيف العمري')]
 B = (MOVIE, TV)
+SECTION = {'arabic': 'moon', 'charts': 'fire', 'best': 'trophy', 'genres': 'masks-theater', 'genres2': 'hourglass-half', 'nets': 'tv',
+           'nets2': 'tower-broadcast', 'world': 'globe', 'world2': 'calendar-days', 'series': 'film', 'people': 'star', 'kids': 'child-reaching',
+           'time': 'clock'}
 # key, group, English, Arabic, glyph, {hub: path}, doubles in the build (tokens, ready_libs.tokens)
 def singles():
     t = lambda i, k: url(info=i, tmdb_type=k)
@@ -583,6 +588,302 @@ def nodes():
     return out
 
 
+# ------------------------------------------------------------------ 5.2.98
+# About 200 more tile libraries, made of the tables above. Only ids that were
+# already in use here, and TMDb network ids checked on themoviedb.org.
+# Their tiles share cards (years, decades, countries), so each library adds one.
+ORIGINALS = [('Netflix', '213', 'netflix1'), ('HBO', '49', 'hbo'), ('Prime Video', '1024', 'prime'), ('Apple TV+', '2552', 'Aptv'),
+             ('Disney+', '2739', 'disney')]
+SMALL = {MOVIE: ('28', '35', '18', '80', '53', '27', '10749', '10751'),    # genres of the smaller film countries
+         TV: ('10759', '35', '18', '80', '9648', '10765')}
+# key, name, adjective (EN), TMDb filter, card glyph / colour, all genres?
+COUNTRIES = [
+    ('japanese', 'الياباني', 'Japanese', 'with_original_language', 'ja', 1), ('chinese', 'الصيني', 'Chinese', 'with_original_language', 'zh|cn', 1),
+    ('french', 'الفرنسي', 'French', 'with_original_language', 'fr', 1), ('german', 'الألماني', 'German', 'with_original_language', 'de', 1),
+    ('italian', 'الإيطالي', 'Italian', 'with_original_language', 'it', 1), ('nordic', 'الإسكندنافي', 'Nordic', 'with_origin_country', 'SE|NO|DK|FI|IS', 0),
+    ('russian', 'الروسي', 'Russian', 'with_original_language', 'ru', 1), ('brazilian', 'البرازيلي', 'Brazilian', 'with_origin_country', 'BR', 0),
+    ('latin', 'اللاتيني', 'Latin American', 'with_origin_country', _LATIN, 0), ('british', 'البريطاني', 'British', 'with_origin_country', 'GB', 1),
+    ('canadian', 'الكندي', 'Canadian', 'with_origin_country', 'CA', 1), ('australian', 'الأسترالي', 'Australian', 'with_origin_country', 'AU|NZ', 0),
+    ('irish', 'الأيرلندي', 'Irish', 'with_origin_country', 'IE', 0), ('thai', 'التايلندي', 'Thai', 'with_original_language', 'th', 0),
+    ('iranian', 'الإيراني', 'Iranian', 'with_original_language', 'fa', 0), ('pakistani', 'الباكستاني', 'Pakistani', 'with_origin_country', 'PK', 0),
+    ('filipino', 'الفلبيني', 'Filipino', 'with_origin_country', 'PH', 0), ('indonesian', 'الإندونيسي', 'Indonesian', 'with_origin_country', 'ID', 0),
+    ('hongkong', 'هونغ كونغ', 'Hong Kong', 'with_origin_country', 'HK', 0), ('taiwanese', 'التايواني', 'Taiwanese', 'with_origin_country', 'TW', 0),
+    ('polish', 'البولندي', 'Polish', 'with_original_language', 'pl', 0), ('dutch', 'الهولندي والبلجيكي', 'Dutch and Belgian', 'with_origin_country', 'NL|BE', 0),
+    ('greek', 'اليوناني', 'Greek', 'with_original_language', 'el', 0), ('african', 'الإفريقي', 'African', 'with_origin_country', 'NG|ZA|KE|GH|SN|ET', 0),
+    ('hindi', 'البوليوودي (الهندية)', 'Hindi', 'with_original_language', 'hi', 1), ('tamil', 'التاميلي', 'Tamil', 'with_original_language', 'ta', 0),
+    ('telugu', 'التيلوغوي', 'Telugu', 'with_original_language', 'te', 0), ('malayalam', 'المالايالامي', 'Malayalam', 'with_original_language', 'ml', 0)]
+# tiles of the "around the world" libraries: name, card, filter
+ROUND = [('أمريكي', 'c_us', 'with_origin_country', 'US'), ('بريطاني', 'c_gb', 'with_origin_country', 'GB')] + WORLD + [
+    ('عربي', 'c_ar', 'with_original_language', 'ar'), ('كندي', 'c_ca', 'with_origin_country', 'CA'), ('أسترالي', 'c_au', 'with_origin_country', 'AU'),
+    ('تايلندي', 'c_th', 'with_original_language', 'th'), ('هونغ كونغ', 'c_hk', 'with_origin_country', 'HK'), ('بولندي', 'c_pl', 'with_original_language', 'pl')]
+ROUND_GLYPH = {'c_us': 'earth-americas', 'c_ca': 'earth-americas', 'c_gb': 'earth-europe', 'c_pl': 'earth-europe'}
+BY_NAME = [                              # looked up by name in TMDb, as STARS
+    ('bollywood_m', 'Bollywood actors', 'نجوم بوليوود', 'user', 'with_cast', [
+        ('شاه روخ خان', 'Shah Rukh Khan'), ('سلمان خان', 'Salman Khan'), ('عامر خان', 'Aamir Khan'), ('أميتاب باتشان', 'Amitabh Bachchan'),
+        ('هريثيك روشان', 'Hrithik Roshan'), ('أكشاي كومار', 'Akshay Kumar'), ('أجاي ديفغان', 'Ajay Devgn'), ('رانبير كابور', 'Ranbir Kapoor'),
+        ('رانفير سينغ', 'Ranveer Singh'), ('شاهيد كابور', 'Shahid Kapoor'), ('عرفان خان', 'Irrfan Khan'), ('برابهاس', 'Prabhas'), ('راجينيكانث', 'Rajinikanth')]),
+    ('bollywood_f', 'Bollywood actresses', 'نجمات بوليوود', 'star', 'with_cast', [
+        ('ديبيكا بادوكون', 'Deepika Padukone'), ('كارينا كابور', 'Kareena Kapoor'), ('كاجول', 'Kajol'), ('آيشواريا راي', 'Aishwarya Rai Bachchan'),
+        ('كاترينا كيف', 'Katrina Kaif'), ('بريانكا شوبرا', 'Priyanka Chopra Jonas'), ('عليا بهات', 'Alia Bhatt'), ('أنوشكا شارما', 'Anushka Sharma'),
+        ('مادهوري ديكسيت', 'Madhuri Dixit'), ('راني موخرجي', 'Rani Mukerji')]),
+    ('stars_korean', 'Korean film stars', 'نجوم السينما الكورية', 'user', 'with_cast', [
+        ('سونغ كانغ هو', 'Song Kang-ho'), ('لي بيونغ هون', 'Lee Byung-hun'), ('ما دونغ سوك', 'Ma Dong-seok'), ('غونغ يو', 'Gong Yoo'),
+        ('باي دونا', 'Bae Doona'), ('تشوي مين سيك', 'Choi Min-sik'), ('هوانغ جونغ مين', 'Hwang Jung-min'), ('جونغ وو سونغ', 'Jung Woo-sung'),
+        ('ها جونغ وو', 'Ha Jung-woo'), ('جون جي هيون', 'Jun Ji-hyun')]),
+    ('stars_martial', 'Martial arts stars', 'نجوم فنون القتال', 'hand-fist', 'with_cast', [
+        ('بروس لي', 'Bruce Lee'), ('جيت لي', 'Jet Li'), ('دوني ين', 'Donnie Yen'), ('توني جا', 'Tony Jaa'), ('ميشيل يوه', 'Michelle Yeoh'),
+        ('ستيفن سيغال', 'Steven Seagal'), ('جان كلود فان دام', 'Jean-Claude Van Damme'), ('تشاك نوريس', 'Chuck Norris'),
+        ('سكوت أدكنز', 'Scott Adkins'), ('إيكو أويس', 'Iko Uwais'), ('سامو هونغ', 'Sammo Hung')]),
+    ('stars_comedy', 'Comedy stars', 'نجوم الكوميديا', 'face-laugh', 'with_cast', [
+        ('إيدي ميرفي', 'Eddie Murphy'), ('ويل فيريل', 'Will Ferrell'), ('بن ستيلر', 'Ben Stiller'), ('كيفن هارت', 'Kevin Hart'),
+        ('ستيف كاريل', 'Steve Carell'), ('جاك بلاك', 'Jack Black'), ('سيث روغن', 'Seth Rogen'), ('أوين ويلسون', 'Owen Wilson'),
+        ('ستيف مارتن', 'Steve Martin'), ('بيل موراي', 'Bill Murray'), ('ميليسا مكارثي', 'Melissa McCarthy'), ('مايك مايرز', 'Mike Myers'),
+        ('ليزلي نيلسن', 'Leslie Nielsen'), ('روان أتكينسون', 'Rowan Atkinson'), ('ساشا بارون كوهين', 'Sacha Baron Cohen')]),
+    ('stars_golden', "Stars of Hollywood's golden age", 'نجوم هوليوود الذهبية', 'film', 'with_cast', [
+        ('تشارلي تشابلن', 'Charlie Chaplin'), ('همفري بوغارت', 'Humphrey Bogart'), ('كاري غرانت', 'Cary Grant'), ('جيمس ستيوارت', 'James Stewart'),
+        ('أودري هيبورن', 'Audrey Hepburn'), ('مارلين مونرو', 'Marilyn Monroe'), ('إنغريد بيرغمان', 'Ingrid Bergman'), ('غريس كيلي', 'Grace Kelly'),
+        ('مارلون براندو', 'Marlon Brando'), ('جون واين', 'John Wayne'), ('إليزابيث تايلور', 'Elizabeth Taylor'), ('كيرك دوغلاس', 'Kirk Douglas'),
+        ('غريغوري بيك', 'Gregory Peck'), ('بول نيومان', 'Paul Newman'), ('صوفيا لورين', 'Sophia Loren')]),
+    ('actors2', 'More actors', 'ممثلون آخرون', 'user', 'with_cast', [
+        ('آل باتشينو', 'Al Pacino'), ('روبرت دي نيرو', 'Robert De Niro'), ('توم هانكس', 'Tom Hanks'), ('ويل سميث', 'Will Smith'),
+        ('كيانو ريفز', 'Keanu Reeves'), ('هيو جاكمان', 'Hugh Jackman'), ('رايان غوسلينغ', 'Ryan Gosling'), ('جاك نيكلسون', 'Jack Nicholson'),
+        ('أنتوني هوبكنز', 'Anthony Hopkins'), ('ميل غيبسون', 'Mel Gibson'), ('بروس ويليس', 'Bruce Willis'), ('ليام نيسون', 'Liam Neeson'),
+        ('راسل كرو', 'Russell Crowe'), ('خواكين فينيكس', 'Joaquin Phoenix'), ('كيليان ميرفي', 'Cillian Murphy'), ('توم هاردي', 'Tom Hardy'),
+        ('بن أفليك', 'Ben Affleck'), ('مارك والبرغ', 'Mark Wahlberg'), ('كريس هيمسوورث', 'Chris Hemsworth'), ('كريس إيفانز', 'Chris Evans'),
+        ('كولين فاريل', 'Colin Farrell'), ('جيرارد بتلر', 'Gerard Butler'), ('إدوارد نورتون', 'Edward Norton'), ('بينيديكت كامبرباتش', 'Benedict Cumberbatch')]),
+    ('actresses2', 'More actresses', 'ممثلات أخريات', 'star', 'with_cast', [
+        ('سكارليت جوهانسون', 'Scarlett Johansson'), ('تشارليز ثيرون', 'Charlize Theron'), ('ناتالي بورتمان', 'Natalie Portman'),
+        ('كيت بلانشيت', 'Cate Blanchett'), ('كيت وينسلت', 'Kate Winslet'), ('إيمي آدامز', 'Amy Adams'), ('إيميلي بلانت', 'Emily Blunt'),
+        ('غال غادوت', 'Gal Gadot'), ('فيولا ديفيس', 'Viola Davis'), ('سيغورني ويفر', 'Sigourney Weaver'), ('جودي فوستر', 'Jodie Foster'),
+        ('كيرا نايتلي', 'Keira Knightley'), ('ساويرس رونان', 'Saoirse Ronan'), ('آنا دي أرماس', 'Ana de Armas'), ('إيما واتسون', 'Emma Watson'),
+        ('ديمي مور', 'Demi Moore'), ('هيلين ميرين', 'Helen Mirren')]),
+    ('stars_europe', 'European stars', 'نجوم أوروبا', 'earth-europe', 'with_cast', [
+        ('بينيلوبي كروز', 'Penélope Cruz'), ('خافيير بارديم', 'Javier Bardem'), ('أنطونيو بانديراس', 'Antonio Banderas'), ('جان رينو', 'Jean Reno'),
+        ('ماريون كوتيار', 'Marion Cotillard'), ('فانسان كاسيل', 'Vincent Cassel'), ('عمر سي', 'Omar Sy'), ('مادس ميكلسن', 'Mads Mikkelsen'),
+        ('مونيكا بيلوتشي', 'Monica Bellucci'), ('كريستوف فالتز', 'Christoph Waltz'), ('ليا سيدو', 'Léa Seydoux'), ('آلان ديلون', 'Alain Delon')]),
+    ('directors_world', 'Directors of the world', 'مخرجون من العالم', 'video', 'with_crew', [
+        ('أكيرا كوروساوا', 'Akira Kurosawa'), ('هاياو ميازاكي', 'Hayao Miyazaki'), ('بونغ جون هو', 'Bong Joon Ho'), ('بارك تشان ووك', 'Park Chan-wook'),
+        ('وونغ كار واي', 'Wong Kar-wai'), ('يوسف شاهين', 'Youssef Chahine'), ('إنغمار بيرغمان', 'Ingmar Bergman'), ('فيديريكو فيليني', 'Federico Fellini'),
+        ('أندريه تاركوفسكي', 'Andrei Tarkovsky'), ('عباس كيارستمي', 'Abbas Kiarostami'), ('أصغر فرهادي', 'Asghar Farhadi'),
+        ('بيدرو ألمودوفار', 'Pedro Almodóvar'), ('جون وو', 'John Woo'), ('لارس فون ترير', 'Lars von Trier')]),
+    ('composers', 'Film composers', 'مؤلفو الموسيقى', 'music', 'with_crew', [
+        ('هانز زيمر', 'Hans Zimmer'), ('جون ويليامز', 'John Williams'), ('إنيو موريكوني', 'Ennio Morricone'), ('هوارد شور', 'Howard Shore'),
+        ('داني إلفمان', 'Danny Elfman'), ('جيمس هورنر', 'James Horner'), ('جيري غولدسميث', 'Jerry Goldsmith'), ('ألكسندر ديسبلا', 'Alexandre Desplat'),
+        ('مايكل جياكينو', 'Michael Giacchino'), ('لودفيغ غورانسون', 'Ludwig Göransson'), ('جو هيسايشي', 'Joe Hisaishi')])]
+
+
+def _years_card(i, y):
+    return auto_card('years_%02d' % i, str(y), 'calendar-days', i)
+
+
+def year_rows(kind, flt, votes=0, first=2026, last=2007, extra=()):
+    d = _date(kind)
+    return [(str(y), _years_card(2026 - y, y), _path(kind, list(flt) + [(d + '.gte', '%d-01-01' % y), (d + '.lte', '%d-12-31' % y)],
+                                                     votes, extra, False)) for y in range(first, last - 1, -1)]
+
+
+def decade_rows(kind, flt, votes=0, last=1950, extra=()):
+    d = _date(kind)
+    return [('%d' % y, auto_card('decades_%02d' % ((2020 - y) // 10), '%d' % y, 'hourglass-half', (2020 - y) // 10),
+             _path(kind, list(flt) + [(d + '.gte', '%d-01-01' % y), (d + '.lte', '%d-12-31' % (y + 9))], votes, extra, False))
+            for y in range(2020, last - 1, -10)]
+
+
+def genre_rows(kind, flt, votes=0, only=None, head=True, extra=()):
+    """most popular, newest and best, then a tile per genre"""
+    d = _date(kind)
+    rows = [('الأكثر شعبية', auto_card('sh_pop', 'الأكثر شعبية', 'fire', 4), _path(kind, flt, votes, (_today(kind),), False)),
+            ('الأحدث', auto_card('sh_new', 'الأحدث', 'calendar-days', 1), _path(kind, flt + [('sort_by', d + '.desc')], votes, (_today(kind),), False)),
+            ('الأعلى تقييمًا', auto_card('sh_top', 'الأعلى تقييمًا', 'star', 8),
+             _path(kind, flt + [('sort_by', 'vote_average.desc')], max(votes * 5, 20), (), False))] if head else []
+    return rows + _genre_rows(kind, [g for g in G if not only or g[2 if kind == MOVIE else 3] in only],
+                              lambda g: _path(kind, flt + [('with_genres', g)], votes, tuple(extra) + (_today(kind),), False))
+
+
+def round_rows(kind, flt, votes=0, extra=()):
+    rows = []
+    for i, (n, card, k, v) in enumerate(ROUND):
+        card = card if card.startswith('=') else auto_card(card, n, ROUND_GLYPH.get(card, 'earth-asia'), i)
+        rows.append((n, card, _path(kind, flt + [(k, v)], votes, extra, False)))
+    return rows
+
+
+def service_rows(kind, flt, votes=0, extra=()):
+    i = 2 if kind == MOVIE else 3
+    return [(x[0], x[1], _path(kind, [('watch_region', 'IN' if x[0] == 'JioHotstar' else 'US'), ('with_watch_providers', x[i])] + flt,
+                               votes, extra, False)) for x in SERVICES]
+
+
+def studio_rows(kind, flt, votes):
+    i = 2 if kind == MOVIE else 4
+    return [(x[0], x[1], _path(kind, [('with_companies', x[i])] + flt, votes, (_today(kind),), False)) for x in STUDIOS if x[i]]
+
+
+def more():
+    """[(key, group, English, Arabic, glyph, {kind: rows})]"""
+    out = []
+    M, S, BOTH = (MOVIE,), (TV,), B
+
+    def add(key, grp, en, ar, glyph, kinds, make):
+        out.append((key, grp, en, ar, glyph, {k: make(k) for k in kinds}))
+
+    slug = lambda n: ''.join(c for c in n.lower() if c.isalnum())
+    top = ('sort_by', 'vote_average.desc')
+    lang = ('with_original_language', 'ar')
+    d = _date
+    # -- Arabic
+    for key, en, ar, flt in (('egypt', 'Egyptian', 'المصري', ('with_origin_country', 'EG')),
+                             ('gulf', 'Gulf', 'الخليجي', ('with_origin_country', 'SA|KW|AE|QA|BH|OM')),
+                             ('levant', 'Syrian and Levantine', 'السوري والشامي', ('with_origin_country', 'SY|LB|JO|PS')),
+                             ('maghreb', 'North African', 'المغاربي', ('with_origin_country', 'MA|TN|DZ|LY'))):
+        add(key + '_years', 'arabic', en + ' by year', ar + ' حسب السنة', 'calendar-days', BOTH, lambda k, f=flt: year_rows(k, [f]))
+        if key != 'maghreb':
+            import datetime
+            day = lambda y, md, n: (datetime.date(y, int(md[:2]), int(md[3:])) + datetime.timedelta(days=n)).isoformat()
+            add('ramadan_' + key, 'arabic', '%s Ramadan series' % en, 'رمضان: ' + ar, 'moon', S, lambda k, f=flt: [
+                ('رمضان %d' % y, auto_card('ramadan_%02d' % i, 'رمضان %d' % y, 'moon', i),
+                 _path(k, [f, (d(k) + '.gte', day(y, a, -3)), (d(k) + '.lte', day(y, b, 0))], 0, released=False))
+                for i, (y, a, b) in enumerate(RAMADAN)])
+    add('arabic_decades', 'arabic', 'Arabic by decade', 'العربي حسب العقد', 'hourglass-half', BOTH, lambda k: decade_rows(k, [lang]))
+    for key, en, ar, gl, m, t in (('drama', 'drama', 'الدراما العربية', 'masks-theater', '18', '18'), ('comedy', 'comedy', 'الكوميديا العربية', 'face-laugh', '35', '35'),
+                                  ('crime', 'crime', 'الجريمة العربية', 'fingerprint', '80', '80'), ('romance', 'romance', 'الرومانسية العربية', 'heart', '10749', None),
+                                  ('action', 'action', 'الحركة العربية', 'bolt', '28', '10759')):
+        add('arabic_' + key, 'arabic', 'Arabic %s by year' % en, ar + ' حسب السنة', gl, BOTH if t else M,
+            lambda k, m=m, t=t: year_rows(k, [lang, ('with_genres', m if k == MOVIE else t)]))
+    for name, code in ARAB:
+        en = {'EG': '', 'SA': 'Saudi', 'SY': 'Syrian', 'LB': 'Lebanese', 'KW': 'Kuwaiti', 'AE': 'Emirati', 'IQ': 'Iraqi', 'MA': 'Moroccan',
+              'TN': 'Tunisian', 'DZ': 'Algerian'}.get(code)
+        if en:
+            add('arab_' + code.lower(), 'arabic', en + ' by genre', name + ' حسب النوع', 'location-dot', BOTH,
+                lambda k, c=code: genre_rows(k, [('with_origin_country', c)], 0, SMALL[k])[0:2] + genre_rows(k, [('with_origin_country', c)], 0, SMALL[k], False))
+    for name, net in ARAB_NET[:2] + ARAB_NET[6:7] + ARAB_NET[8:10]:
+        en = {'شاهد': 'Shahid'}.get(name, name)
+        add('net_ar_' + {'شاهد': 'shahid'}.get(name, slug(name)), 'arabic', en + ' by year', name + ' حسب السنة', 'tower-broadcast', S,
+            lambda k, n=net: year_rows(k, [('with_networks', n)], last=2015))
+    add('arabic_top', 'arabic', 'Best rated Arabic by country', 'الأعلى تقييمًا حسب الدولة العربية', 'star', BOTH, lambda k: [
+        (n, auto_card('arab_countries_%02d' % i, n, 'location-dot', i), _path(k, [('with_origin_country', c), top], 5, (), False)) for i, (n, c) in enumerate(ARAB)])
+    # -- new and popular
+    add('soon', 'charts', 'Coming soon by genre', 'قريبًا حسب النوع', 'calendar-days', BOTH, lambda k: _genre_rows(k, G, lambda g: _path(
+        k, [('with_genres', g), (d(k) + '.gte', 't+1'), (d(k) + '.lte', 't+180')], 0, (), False)))
+    add('last90', 'charts', 'Last 90 days by genre', 'آخر 90 يومًا حسب النوع', 'fire', BOTH, lambda k: _genre_rows(k, G, lambda g: _path(
+        k, [('with_genres', g), (d(k) + '.gte', 't-90')], 5, (_today(k),), False)))
+    add('last90_world', 'charts', 'Last 90 days by country', 'آخر 90 يومًا حسب الدولة', 'globe', BOTH, lambda k: round_rows(k, [(d(k) + '.gte', 't-90')], 0, (_today(k),)))
+    add('gross_years', 'charts', 'Highest grossing by year', 'الأعلى إيرادًا حسب السنة', 'sack-dollar', M, lambda k: year_rows(k, [('sort_by', 'revenue.desc')], 50, last=1990))
+    add('gross_decades', 'charts', 'Highest grossing by decade', 'الأعلى إيرادًا حسب العقد', 'sack-dollar', M, lambda k: decade_rows(k, [('sort_by', 'revenue.desc')], 50))
+    add('gross_genres', 'charts', 'Highest grossing by genre', 'الأعلى إيرادًا حسب النوع', 'sack-dollar', M,
+        lambda k: _genre_rows(k, G, lambda g: _path(k, [('with_genres', g), ('sort_by', 'revenue.desc')], 50, (), False)))
+    add('voted_genres', 'charts', 'Most voted by genre', 'الأكثر تصويتًا حسب النوع', 'thumbs-up', BOTH,
+        lambda k: _genre_rows(k, G, lambda g: _path(k, [('with_genres', g), ('sort_by', 'vote_count.desc')], 0, (), False)))
+    # -- best rated
+    many = lambda k: 300 if k == MOVIE else 80
+    add('top_years', 'best', 'Best rated by year', 'الأعلى تقييمًا حسب السنة', 'star', BOTH, lambda k: year_rows(k, [top], many(k), last=1990))
+    add('top_decades', 'best', 'Best rated by decade', 'الأعلى تقييمًا حسب العقد', 'star', BOTH, lambda k: decade_rows(k, [top], many(k)))
+    add('top_world', 'best', 'Best rated by country', 'الأعلى تقييمًا حسب الدولة', 'star', BOTH, lambda k: round_rows(k, [top], 100 if k == MOVIE else 30))
+    add('top_services', 'best', 'Best rated on the platforms', 'الأعلى تقييمًا على المنصات', 'star', BOTH, lambda k: service_rows(k, [top], many(k)))
+    gem = lambda k: (('vote_count.lte', '900' if k == MOVIE else '350'), ('vote_average.gte', '7.2' if k == MOVIE else '7.8'))
+    low = lambda k: 100 if k == MOVIE else 50
+    add('gems_decades', 'best', 'Hidden gems by decade', 'جواهر مخفية حسب العقد', 'gem', BOTH, lambda k: decade_rows(k, [], low(k), extra=gem(k)))
+    add('gems_world', 'best', 'Hidden gems by country', 'جواهر مخفية حسب الدولة', 'gem', BOTH, lambda k: round_rows(k, [], low(k) // 2, gem(k)))
+    add('gems_services', 'best', 'Hidden gems on the platforms', 'جواهر مخفية على المنصات', 'gem', BOTH, lambda k: service_rows(k, [], low(k), gem(k)))
+    # -- genres by decade / by country
+    EN = {'حركة': 'Action', 'مغامرات': 'Adventure', 'حركة ومغامرات': 'Action and adventure', 'كوميديا': 'Comedy', 'دراما': 'Drama', 'جريمة': 'Crime',
+          'غموض': 'Mystery', 'إثارة': 'Thriller', 'رعب': 'Horror', 'خيال علمي': 'Sci-fi', 'فانتازيا': 'Fantasy', 'خيال علمي وفانتازيا': 'Sci-fi and fantasy',
+          'رومانسية': 'Romance', 'عائلي': 'Family', 'رسوم متحركة': 'Animation', 'تاريخ': 'History', 'حرب': 'War', 'حرب وسياسة': 'War and politics',
+          'وثائقي': 'Documentary', 'غرب أمريكي': 'Western'}
+    GLYPH = {'28': 'bolt', '12': 'compass', '10759': 'bolt', '35': 'face-laugh', '18': 'masks-theater', '80': 'fingerprint', '9648': 'brain', '53': 'fire',
+             '27': 'ghost', '878': 'rocket', '14': 'dragon', '10765': 'rocket', '10749': 'heart', '10751': 'users', '16': 'child-reaching', '36': 'landmark',
+             '10752': 'plane', '10768': 'plane', '99': 'video', '37': 'sun'}
+    for name, _p, m, t in G:
+        kinds = tuple(k for k, g in ((MOVIE, m), (TV, t)) if g)
+        flt = lambda k, m=m, t=t: [('with_genres', m if k == MOVIE else t)]
+        gid = m or t
+        add('dec_' + gid, 'genres2', EN[name] + ' by decade', name + ' حسب العقد', GLYPH[gid], kinds,
+            lambda k, f=flt: decade_rows(k, f(k), 20 if k == MOVIE else 5))
+        if gid not in ('12', '10751', '16', '36', '10752', '10768', '99', '37'):     # 16 and 99: in the kids group
+            add('round_' + gid, 'genres2', EN[name] + ' around the world', name + ' حول العالم', GLYPH[gid], kinds,
+                lambda k, f=flt: round_rows(k, f(k), 5))
+    # -- platforms, networks, studios
+    for i, (n, pic, m, t, v) in enumerate(SERVICES):
+        if n in ('Discovery+', 'CuriosityStream', 'Shudder'):
+            continue                                     # one genre each
+        region = ('watch_region', 'IN' if n == 'JioHotstar' else 'US')
+        add('svc_' + slug(n), 'nets2', n + ' by genre', n + ' حسب النوع', 'tv', BOTH,
+            lambda k, r=region, m=m, t=t: genre_rows(k, [r, ('with_watch_providers', m if k == MOVIE else t)], 20 if k == MOVIE else 10))
+    add('originals', 'nets', "The platforms' own series", 'إنتاجات المنصات الأصلية', 'tv', S,
+        lambda k: [(n, pic, _path(k, [('with_networks', i)], 20, (_today(k),), False)) for n, i, pic in ORIGINALS])
+    add('originals_new', 'nets', "The platforms' own series: newest", 'أحدث إنتاجات المنصات الأصلية', 'bolt', S,
+        lambda k: [(n, pic, _path(k, [('with_networks', i), ('sort_by', d(k) + '.desc')], 3, (_today(k),), False)) for n, i, pic in ORIGINALS])
+    add('originals_top', 'nets', "The platforms' own series: best rated", 'أفضل إنتاجات المنصات الأصلية', 'star', S,
+        lambda k: [(n, pic, _path(k, [('with_networks', i), top], 100, (), False)) for n, i, pic in ORIGINALS])
+    for n, i, _pic_ in ORIGINALS:
+        add('orig_' + slug(n), 'nets2', n + ' originals by genre', 'إنتاجات %s الأصلية حسب النوع' % n, 'tv', S,
+            lambda k, i=i: genre_rows(k, [('with_networks', i)], 10))
+    for n, i in NETS:
+        if n in ('NBC', 'CBS', 'ABC', 'FOX', 'The CW', 'Showtime', 'AMC', 'BBC One', 'ITV', 'Channel 4'):
+            add('net_' + slug(n), 'nets2', n + ' by genre', n + ' حسب النوع', 'tower-broadcast', S,
+                lambda k, i=i: genre_rows(k, [('with_networks', i)], 10, ('10759', '35', '18', '80', '9648', '10765', '16')))
+    add('studios_new', 'nets', 'Newest by studio', 'أحدث أعمال الاستوديوهات', 'building', BOTH,
+        lambda k: studio_rows(k, [('sort_by', d(k) + '.desc')], 5))
+    add('studios_top', 'nets', 'Best rated by studio', 'أفضل أعمال الاستوديوهات', 'star', BOTH, lambda k: studio_rows(k, [top], 300 if k == MOVIE else 30))
+    for n, _p, m, _v, _t, _tv in STUDIOS:
+        if n in ('Warner Bros.', 'Universal', 'Paramount', 'Columbia', '20th Century', 'Walt Disney', 'MGM'):
+            add('studio_' + slug(n), 'nets', n + ' by decade', n + ' حسب العقد', 'building', M, lambda k, m=m: decade_rows(k, [('with_companies', m)], 10))
+        elif n in ('A24', 'Lionsgate', 'New Line'):
+            add('studio_' + slug(n), 'nets', n + ' by genre', n + ' حسب النوع', 'building', M,
+                lambda k, m=m: genre_rows(k, [('with_companies', m)], 10, SMALL[MOVIE] + ('878',)))
+    # -- world
+    for key, ar, en, f, v, full in COUNTRIES:
+        glyph = CARD[key][1] if key in CARD else 'earth-africa' if key == 'african' else \
+            'earth-europe' if key in ('british', 'irish', 'polish', 'dutch', 'greek') else 'earth-americas' if key == 'canadian' else 'earth-asia'
+        add('by_' + key, 'world', en + ' by genre', ar + ' حسب النوع', glyph, BOTH,
+            lambda k, f=f, v=v, full=full: genre_rows(k, [(f, v)], 5 if full else 2, None if full else SMALL[k]))
+    TABLE = [('turkish', 'التركي', 'Turkish', 'with_original_language', 'tr'), ('indian', 'الهندي', 'Indian', 'with_origin_country', 'IN'),
+             ('spanish', 'الإسباني', 'Spanish', 'with_original_language', 'es')] + [c[:5] for c in COUNTRIES if c[0] in (
+                 'japanese', 'chinese', 'french', 'german', 'italian', 'russian', 'british')]
+    for key, ar, en, f, v in TABLE:
+        glyph = CARD[key][1] if key in CARD else 'earth-europe'
+        add('yr_' + key, 'world2', en + ' by year', ar + ' حسب السنة', glyph, BOTH, lambda k, f=f, v=v: year_rows(k, [(f, v)], 2))
+        add('de_' + key, 'world2', en + ' by decade', ar + ' حسب العقد', glyph, BOTH if key in ('british', 'japanese') else M,
+            lambda k, f=f, v=v: decade_rows(k, [(f, v)], 3))
+    # -- people
+    for key, en, ar, glyph, param, table in BY_NAME:
+        add(key, 'people', en, ar, glyph, M, lambda k, key=key, glyph=glyph, param=param, table=table: [
+            (n, auto_card('%s_%02d' % (key, i), n, glyph, i), HELPER + urllib.parse.urlencode(
+                [('info', 'discover'), ('tmdb_type', MOVIE), (param, who), ('sort_by', 'popularity.desc')])) for i, (n, who) in enumerate(table)])
+    # -- children, anime, documentaries
+    toon, anime = ('with_genres', '16'), [('with_genres', '16'), ('with_original_language', 'ja')]
+    add('anime_years', 'kids', 'Anime by year', 'الأنمي حسب السنة', 'robot', BOTH, lambda k: year_rows(k, anime, 3))
+    add('anime_decades', 'kids', 'Anime by decade', 'الأنمي حسب العقد', 'robot', BOTH, lambda k: decade_rows(k, anime, 3, 1960))
+    add('anime_services', 'kids', 'Anime on the platforms', 'الأنمي على المنصات', 'robot', BOTH, lambda k: service_rows(k, anime, 3)[:9])
+    add('toon_years', 'kids', 'Animation by year', 'الرسوم المتحركة حسب السنة', 'child-reaching', BOTH, lambda k: year_rows(k, [toon], 10))
+    add('toon_world', 'kids', 'Animation around the world', 'الرسوم المتحركة حول العالم', 'globe', BOTH, lambda k: round_rows(k, [toon], 2))
+    add('toon_services', 'kids', 'Animation on the platforms', 'الرسوم المتحركة على المنصات', 'tv', BOTH, lambda k: service_rows(k, [toon], 5)[:9])
+    add('family_years', 'kids', 'Family by year', 'العائلي حسب السنة', 'users', BOTH, lambda k: year_rows(k, [('with_genres', '10751')], 5))
+    add('family_services', 'kids', 'Family on the platforms', 'العائلي على المنصات', 'users', BOTH, lambda k: service_rows(k, [('with_genres', '10751')], 5)[:9])
+    add('family_safe', 'kids', 'Family safe (G and PG) by genre', 'آمن للعائلة حسب النوع', 'users', M, lambda k: _genre_rows(
+        k, [g for g in G if g[2] not in ('27', '53', '80', '10752')],
+        lambda g: _path(k, [('certification_country', 'US'), ('certification.lte', 'PG'), ('with_genres', g)], 50, (), False)))
+    add('kids_tv', 'kids', "Children's series by year", 'مسلسلات الأطفال حسب السنة', 'child-reaching', S, lambda k: year_rows(k, [('with_genres', '10762')], 2))
+    add('docs_years', 'kids', 'Documentaries by year', 'الوثائقيات حسب السنة', 'video', BOTH, lambda k: year_rows(k, [('with_genres', '99')], 3))
+    add('docs_world', 'kids', 'Documentaries around the world', 'الوثائقيات حول العالم', 'video', BOTH, lambda k: round_rows(k, [('with_genres', '99')], 1))
+    add('docs_services', 'kids', 'Documentaries on the platforms', 'الوثائقيات على المنصات', 'video', BOTH, lambda k: service_rows(k, [('with_genres', '99')], 3))
+    # -- time
+    for i, y in enumerate(range(2026, 2019, -1)):
+        add('best_%d' % y, 'time', 'Best of %d by genre' % y, 'أبرز أعمال %d حسب النوع' % y, 'calendar-check', BOTH, lambda k, y=y: _genre_rows(
+            k, G, lambda g: _path(k, [('with_genres', g), (d(k) + '.gte', '%d-01-01' % y), (d(k) + '.lte', '%d-12-31' % y)], 20 if k == MOVIE else 5,
+                                  (('vote_average.gte', '6'),), False)))
+    add('years_old', 'time', '1987 to 2006 by year', 'سنوات 1987 إلى 2006', 'calendar-days', BOTH, lambda k: year_rows(k, [], 50 if k == MOVIE else 10, 2006, 1987))
+    add('short_genres', 'time', 'Under 90 minutes by genre', 'أقل من 90 دقيقة حسب النوع', 'clock', M, lambda k: _genre_rows(
+        k, G, lambda g: _path(k, [('with_genres', g), ('with_runtime.gte', '60'), ('with_runtime.lte', '89')], 50, (('vote_average.gte', '6'),), False)))
+    add('long_genres', 'time', 'Over two and a half hours by genre', 'أكثر من ساعتين ونصف حسب النوع', 'clock', M, lambda k: _genre_rows(
+        k, G, lambda g: _path(k, [('with_genres', g), ('with_runtime.gte', '150')], 50, (('vote_average.gte', '6'),), False)))
+    for key, en, ar, glyph, flt, v in (('mini', 'Miniseries', 'مسلسلات قصيرة', 'layer-group', [('with_type', '2')], 5),
+                                       ('ended', 'Completed series', 'مسلسلات مكتملة', 'circle-check', [('with_type', '4'), ('with_status', '3')], 10)):
+        add(key + '_world', 'time', en + ' by country', ar + ' حسب الدولة', glyph, S, lambda k, f=flt, v=v: round_rows(k, f, v))
+        add(key + '_services', 'time', en + ' on the platforms', ar + ' على المنصات', glyph, S, lambda k, f=flt, v=v: service_rows(k, f, v))
+    return out
+
+
 def build():
     """({file stem: node}, index)"""
     made, libs = nodes(), []
@@ -603,21 +904,40 @@ def build():
         assert kinds, key
         libs.append({'key': key, 'group': grp, 'en': en, 'ar': ar, 'icon': _pic(auto_card('lib_' + key, ar, glyph, n + 5)),
                      'tiles': kinds, 'same': same, 'src': 'mdblist' if key == 'directors' else 'tmdb'})
+    for n, (key, grp, en, ar, glyph, kinds) in enumerate(more()):
+        assert all(kinds.values()), key
+        for kind, rows in kinds.items():
+            assert '%s_%s' % (key, kind) not in made, key
+            made['%s_%s' % (key, kind)] = {'name': ar, 'icon': '', 'list': [{'name': a, 'icon': _pic(p), 'path': path} for a, p, path in rows]}
+        libs.append({'key': key, 'group': grp, 'en': en, 'ar': ar, 'icon': _pic(auto_card('lib_' + key, ar, glyph, n)),
+                     'tiles': list(kinds), 'same': [], 'src': 'tmdb'})
     libs.sort(key=lambda x: order[x['group']])                 # stable: the order above inside a group
     assert len({x['key'] for x in libs}) == len(libs)
     # "Everything in one row": a tile per library
     basedir = 'special://home/addons/plugin.program.abukarimtools/resources/ready_libs/'
     for kind in B:
-        rows = []
+        rows, sections = [], {}
         for x in libs:
+            at = len(rows)
             if kind in x.get('tiles', ()):
                 rows.append({'name': x['ar'], 'icon': x['icon'], 'path': url(info='dir_custom_node', filename='%s_%s.json' % (x['key'], kind),
                                                                             plugin_category=x['ar'], basedir=basedir)})
             elif kind in x.get('paths', {}):
                 rows.append({'name': x['ar'], 'icon': x['icon'], 'path': x['paths'][kind]})
+            sections.setdefault(x['group'], []).extend(rows[at:])
+        # 5.2.98: "a tile per section", each opens the libraries of that section
+        made['sections_' + kind] = {'name': 'المكتبات حسب الأقسام', 'icon': '', 'list': [
+            {'name': ar, 'icon': _pic(auto_card('sec_' + g, ar, SECTION[g], i)),
+             'path': url(info='dir_custom_node', filename='sec_%s_%s.json' % (g, kind), plugin_category=ar, basedir=basedir)}
+            for i, (g, _en, ar) in enumerate(GROUPS) if sections.get(g)]}
+        for g, _en, ar in GROUPS:
+            if sections.get(g):
+                made['sec_%s_%s' % (g, kind)] = {'name': ar, 'icon': '', 'list': sections[g]}
         made['all_' + kind] = {'name': 'كل المكتبات', 'icon': '', 'list': rows}
     libs.insert(0, {'key': 'all', 'group': '', 'en': 'All libraries in one row', 'ar': 'كل المكتبات في صف واحد',
                     'icon': _pic(auto_card('lib_all', 'كل المكتبات', 'layer-group', 1)), 'tiles': list(B), 'same': [], 'src': 'tmdb'})
+    libs.insert(1, {'key': 'sections', 'group': '', 'en': 'One row, a tile per section', 'ar': 'صف واحد بمربع لكل قسم',
+                    'icon': _pic(auto_card('lib_sections', 'المكتبات حسب الأقسام', 'shapes', 3)), 'tiles': list(B), 'same': [], 'src': 'tmdb'})
     return made, {'groups': [list(g) for g in GROUPS], 'libs': libs}
 
 
@@ -625,7 +945,7 @@ def text_of(node):
     return json.dumps(node, ensure_ascii=False, indent=1) + '\n'
 
 
-def cards(fa):
+def cards(fa, new=False):
     from fontTools.ttLib import TTFont
     from PIL import Image, ImageDraw, ImageFont
     code = {}
@@ -636,6 +956,8 @@ def cards(fa):
     noto = os.path.join(ROOT, 'resources', 'fonts', 'Noto-Bold.ttf')
     rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
     for key, (text, glyph, a, b) in list(CARD.items()) + list(_AUTO.items()):
+        if new and os.path.isfile(os.path.join(CARDS, key + '.jpg')):
+            continue
         a, b = rgb(a), rgb(b)
         small = Image.new('RGB', (64, 36))
         for y in range(36):
@@ -651,6 +973,8 @@ def cards(fa):
             if max(d.textlength(t, font=f) for t in text.split('\n')) <= 290:
                 break
             size -= 1
+        if ar:
+            text = text.replace('+', '+\u200e')           # Disney+, not +Disney
         lines = text.split('\n')
         step = int(size * 1.3)
         y = H / 2 - step * (len(lines) - 1) / 2.0
@@ -676,8 +1000,10 @@ def main():
             f.write(text_of(node))
     print('libraries:', len(index['libs']), 'nodes:', len(made), 'tiles:', sum(len(n['list']) for n in made.values()))
     if len(sys.argv) > 1:
-        shutil.rmtree(CARDS, ignore_errors=True)
-        cards(sys.argv[1])
+        new = sys.argv[2:] == ['new']
+        if not new:
+            shutil.rmtree(CARDS, ignore_errors=True)
+        cards(sys.argv[1], new)
 
 
 if __name__ == '__main__':

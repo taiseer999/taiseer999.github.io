@@ -1,0 +1,71 @@
+{
+ "name": "نجوم بوليوود",
+ "icon": "",
+ "list": [
+  {
+   "name": "شاه روخ خان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Shah+Rukh+Khan&sort_by=popularity.desc"
+  },
+  {
+   "name": "سلمان خان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Salman+Khan&sort_by=popularity.desc"
+  },
+  {
+   "name": "عامر خان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Aamir+Khan&sort_by=popularity.desc"
+  },
+  {
+   "name": "أميتاب باتشان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Amitabh+Bachchan&sort_by=popularity.desc"
+  },
+  {
+   "name": "هريثيك روشان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Hrithik+Roshan&sort_by=popularity.desc"
+  },
+  {
+   "name": "أكشاي كومار",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Akshay+Kumar&sort_by=popularity.desc"
+  },
+  {
+   "name": "أجاي ديفغان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ajay+Devgn&sort_by=popularity.desc"
+  },
+  {
+   "name": "رانبير كابور",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ranbir+Kapoor&sort_by=popularity.desc"
+  },
+  {
+   "name": "رانفير سينغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ranveer+Singh&sort_by=popularity.desc"
+  },
+  {
+   "name": "شاهيد كابور",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Shahid+Kapoor&sort_by=popularity.desc"
+  },
+  {
+   "name": "عرفان خان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Irrfan+Khan&sort_by=popularity.desc"
+  },
+  {
+   "name": "برابهاس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Prabhas&sort_by=popularity.desc"
+  },
+  {
+   "name": "راجينيكانث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_m_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Rajinikanth&sort_by=popularity.desc"
+  }
+ ]
+}

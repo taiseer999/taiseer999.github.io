@@ -1,0 +1,76 @@
+{
+ "name": "مخرجون من العالم",
+ "icon": "",
+ "list": [
+  {
+   "name": "أكيرا كوروساوا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Akira+Kurosawa&sort_by=popularity.desc"
+  },
+  {
+   "name": "هاياو ميازاكي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Hayao+Miyazaki&sort_by=popularity.desc"
+  },
+  {
+   "name": "بونغ جون هو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Bong+Joon+Ho&sort_by=popularity.desc"
+  },
+  {
+   "name": "بارك تشان ووك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Park+Chan-wook&sort_by=popularity.desc"
+  },
+  {
+   "name": "وونغ كار واي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Wong+Kar-wai&sort_by=popularity.desc"
+  },
+  {
+   "name": "يوسف شاهين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Youssef+Chahine&sort_by=popularity.desc"
+  },
+  {
+   "name": "إنغمار بيرغمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Ingmar+Bergman&sort_by=popularity.desc"
+  },
+  {
+   "name": "فيديريكو فيليني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Federico+Fellini&sort_by=popularity.desc"
+  },
+  {
+   "name": "أندريه تاركوفسكي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Andrei+Tarkovsky&sort_by=popularity.desc"
+  },
+  {
+   "name": "عباس كيارستمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Abbas+Kiarostami&sort_by=popularity.desc"
+  },
+  {
+   "name": "أصغر فرهادي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Asghar+Farhadi&sort_by=popularity.desc"
+  },
+  {
+   "name": "بيدرو ألمودوفار",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Pedro+Almod%C3%B3var&sort_by=popularity.desc"
+  },
+  {
+   "name": "جون وو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=John+Woo&sort_by=popularity.desc"
+  },
+  {
+   "name": "لارس فون ترير",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/directors_world_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Lars+von+Trier&sort_by=popularity.desc"
+  }
+ ]
+}

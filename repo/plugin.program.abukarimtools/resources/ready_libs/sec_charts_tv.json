@@ -1,0 +1,56 @@
+{
+ "name": "الجديد والرائج",
+ "icon": "",
+ "list": [
+  {
+   "name": "يُعرض الآن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_now.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=on_the_air&tmdb_type=tv"
+  },
+  {
+   "name": "يُعرض اليوم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_today.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=airing_today&tmdb_type=tv"
+  },
+  {
+   "name": "الأكثر تصويتًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_most_voted.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=most_voted&tmdb_type=tv"
+  },
+  {
+   "name": "أحدث المسلسلات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_latest_tv.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2194&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA&tmdb_type=both"
+  },
+  {
+   "name": "الرائج على Trakt",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_trakt_tv.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=88434&list_name=%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC+%D8%B9%D9%84%D9%89+Trakt&plugin_category=%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC+%D8%B9%D9%84%D9%89+Trakt&tmdb_type=both"
+  },
+  {
+   "name": "الأحدث حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_genres_new.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=genres_new_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%AD%D8%AF%D8%AB+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "قريبًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_soon.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=soon_tv.json&plugin_category=%D9%82%D8%B1%D9%8A%D8%A8%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "آخر 90 يومًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_last90.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=last90_tv.json&plugin_category=%D8%A2%D8%AE%D8%B1+90+%D9%8A%D9%88%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "آخر 90 يومًا حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_last90_world.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=last90_world_tv.json&plugin_category=%D8%A2%D8%AE%D8%B1+90+%D9%8A%D9%88%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأكثر تصويتًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_voted_genres.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=voted_genres_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D8%AA%D8%B5%D9%88%D9%8A%D8%AA%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

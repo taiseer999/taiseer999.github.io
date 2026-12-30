@@ -1,0 +1,61 @@
+{
+ "name": "أبرز أعمال 2021 حسب النوع",
+ "icon": "",
+ "list": [
+  {
+   "name": "حركة ومغامرات",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Action.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=10759&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "كوميديا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Comedy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=35&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "دراما",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Drama.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=18&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "جريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=80&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "غموض",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=9648&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "خيال علمي وفانتازيا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Science Fiction.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=10765&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "عائلي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Family.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=10751&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "رسوم متحركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Animation.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=16&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "حرب وسياسة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/War.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=10768&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "وثائقي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Documentary.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=99&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "غرب أمريكي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Western.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=37&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&vote_count.gte=5&vote_average.gte=6&with_id=True"
+  }
+ ]
+}

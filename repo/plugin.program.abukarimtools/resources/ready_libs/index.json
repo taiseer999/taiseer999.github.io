@@ -21,14 +21,29 @@
    "الأنواع والمواضيع"
   ],
   [
+   "genres2",
+   "Genres by decade and country",
+   "الأنواع حسب العقد والدولة"
+  ],
+  [
    "nets",
    "Platforms, networks, studios",
    "المنصات والشبكات والاستوديوهات"
   ],
   [
+   "nets2",
+   "Each platform and network by genre",
+   "كل منصة وشبكة حسب النوع"
+  ],
+  [
    "world",
    "World",
    "العالمي"
+  ],
+  [
+   "world2",
+   "Countries by year and decade",
+   "الدول حسب السنة والعقد"
   ],
   [
    "series",
@@ -58,6 +73,19 @@
    "en": "All libraries in one row",
    "ar": "كل المكتبات في صف واحد",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_all.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "sections",
+   "group": "",
+   "en": "One row, a tile per section",
+   "ar": "صف واحد بمربع لكل قسم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_sections.jpg",
    "tiles": [
     "movie",
     "tv"
@@ -200,6 +228,361 @@
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_stars.jpg",
    "tiles": [
     "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "egypt_years",
+   "group": "arabic",
+   "en": "Egyptian by year",
+   "ar": "المصري حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_egypt_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "ramadan_egypt",
+   "group": "arabic",
+   "en": "Egyptian Ramadan series",
+   "ar": "رمضان: المصري",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ramadan_egypt.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gulf_years",
+   "group": "arabic",
+   "en": "Gulf by year",
+   "ar": "الخليجي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gulf_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "ramadan_gulf",
+   "group": "arabic",
+   "en": "Gulf Ramadan series",
+   "ar": "رمضان: الخليجي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ramadan_gulf.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "levant_years",
+   "group": "arabic",
+   "en": "Syrian and Levantine by year",
+   "ar": "السوري والشامي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_levant_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "ramadan_levant",
+   "group": "arabic",
+   "en": "Syrian and Levantine Ramadan series",
+   "ar": "رمضان: السوري والشامي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ramadan_levant.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "maghreb_years",
+   "group": "arabic",
+   "en": "North African by year",
+   "ar": "المغاربي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_maghreb_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arabic_decades",
+   "group": "arabic",
+   "en": "Arabic by decade",
+   "ar": "العربي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_decades.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arabic_drama",
+   "group": "arabic",
+   "en": "Arabic drama by year",
+   "ar": "الدراما العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_drama.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arabic_comedy",
+   "group": "arabic",
+   "en": "Arabic comedy by year",
+   "ar": "الكوميديا العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_comedy.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arabic_crime",
+   "group": "arabic",
+   "en": "Arabic crime by year",
+   "ar": "الجريمة العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_crime.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arabic_romance",
+   "group": "arabic",
+   "en": "Arabic romance by year",
+   "ar": "الرومانسية العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_romance.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arabic_action",
+   "group": "arabic",
+   "en": "Arabic action by year",
+   "ar": "الحركة العربية حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_action.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_sa",
+   "group": "arabic",
+   "en": "Saudi by genre",
+   "ar": "السعودية حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_sa.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_sy",
+   "group": "arabic",
+   "en": "Syrian by genre",
+   "ar": "سوريا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_sy.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_lb",
+   "group": "arabic",
+   "en": "Lebanese by genre",
+   "ar": "لبنان حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_lb.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_kw",
+   "group": "arabic",
+   "en": "Kuwaiti by genre",
+   "ar": "الكويت حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_kw.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_ae",
+   "group": "arabic",
+   "en": "Emirati by genre",
+   "ar": "الإمارات حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_ae.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_iq",
+   "group": "arabic",
+   "en": "Iraqi by genre",
+   "ar": "العراق حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_iq.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_ma",
+   "group": "arabic",
+   "en": "Moroccan by genre",
+   "ar": "المغرب حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_ma.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_tn",
+   "group": "arabic",
+   "en": "Tunisian by genre",
+   "ar": "تونس حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_tn.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arab_dz",
+   "group": "arabic",
+   "en": "Algerian by genre",
+   "ar": "الجزائر حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arab_dz.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_ar_mbc1",
+   "group": "arabic",
+   "en": "MBC 1 by year",
+   "ar": "MBC 1 حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_ar_mbc1.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_ar_shahid",
+   "group": "arabic",
+   "en": "Shahid by year",
+   "ar": "شاهد حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_ar_shahid.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_ar_watchit",
+   "group": "arabic",
+   "en": "WATCH IT by year",
+   "ar": "WATCH IT حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_ar_watchit.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_ar_dmc",
+   "group": "arabic",
+   "en": "DMC by year",
+   "ar": "DMC حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_ar_dmc.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_ar_cbc",
+   "group": "arabic",
+   "en": "CBC by year",
+   "ar": "CBC حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_ar_cbc.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "arabic_top",
+   "group": "arabic",
+   "en": "Best rated Arabic by country",
+   "ar": "الأعلى تقييمًا حسب الدولة العربية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_arabic_top.jpg",
+   "tiles": [
+    "movie",
+    "tv"
    ],
    "same": [],
    "src": "tmdb"
@@ -398,6 +781,94 @@
    "en": "Newest by genre",
    "ar": "الأحدث حسب النوع",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_genres_new.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "soon",
+   "group": "charts",
+   "en": "Coming soon by genre",
+   "ar": "قريبًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_soon.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "last90",
+   "group": "charts",
+   "en": "Last 90 days by genre",
+   "ar": "آخر 90 يومًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_last90.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "last90_world",
+   "group": "charts",
+   "en": "Last 90 days by country",
+   "ar": "آخر 90 يومًا حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_last90_world.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gross_years",
+   "group": "charts",
+   "en": "Highest grossing by year",
+   "ar": "الأعلى إيرادًا حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gross_years.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gross_decades",
+   "group": "charts",
+   "en": "Highest grossing by decade",
+   "ar": "الأعلى إيرادًا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gross_decades.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gross_genres",
+   "group": "charts",
+   "en": "Highest grossing by genre",
+   "ar": "الأعلى إيرادًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gross_genres.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "voted_genres",
+   "group": "charts",
+   "en": "Most voted by genre",
+   "ar": "الأكثر تصويتًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_voted_genres.jpg",
    "tiles": [
     "movie",
     "tv"
@@ -658,6 +1129,97 @@
    "src": "tmdb"
   },
   {
+   "key": "top_years",
+   "group": "best",
+   "en": "Best rated by year",
+   "ar": "الأعلى تقييمًا حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "top_decades",
+   "group": "best",
+   "en": "Best rated by decade",
+   "ar": "الأعلى تقييمًا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_decades.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "top_world",
+   "group": "best",
+   "en": "Best rated by country",
+   "ar": "الأعلى تقييمًا حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_world.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "top_services",
+   "group": "best",
+   "en": "Best rated on the platforms",
+   "ar": "الأعلى تقييمًا على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_services.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gems_decades",
+   "group": "best",
+   "en": "Hidden gems by decade",
+   "ar": "جواهر مخفية حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems_decades.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gems_world",
+   "group": "best",
+   "en": "Hidden gems by country",
+   "ar": "جواهر مخفية حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems_world.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "gems_services",
+   "group": "best",
+   "en": "Hidden gems on the platforms",
+   "ar": "جواهر مخفية على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems_services.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
    "key": "twists",
    "group": "genres",
    "en": "Crazy plot twists",
@@ -886,6 +1448,402 @@
    "src": "tmdb"
   },
   {
+   "key": "dec_28",
+   "group": "genres2",
+   "en": "Action by decade",
+   "ar": "حركة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_28.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_28",
+   "group": "genres2",
+   "en": "Action around the world",
+   "ar": "حركة حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_28.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_12",
+   "group": "genres2",
+   "en": "Adventure by decade",
+   "ar": "مغامرات حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_12.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_10759",
+   "group": "genres2",
+   "en": "Action and adventure by decade",
+   "ar": "حركة ومغامرات حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10759.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_10759",
+   "group": "genres2",
+   "en": "Action and adventure around the world",
+   "ar": "حركة ومغامرات حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_10759.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_35",
+   "group": "genres2",
+   "en": "Comedy by decade",
+   "ar": "كوميديا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_35.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_35",
+   "group": "genres2",
+   "en": "Comedy around the world",
+   "ar": "كوميديا حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_35.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_18",
+   "group": "genres2",
+   "en": "Drama by decade",
+   "ar": "دراما حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_18.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_18",
+   "group": "genres2",
+   "en": "Drama around the world",
+   "ar": "دراما حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_18.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_80",
+   "group": "genres2",
+   "en": "Crime by decade",
+   "ar": "جريمة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_80.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_80",
+   "group": "genres2",
+   "en": "Crime around the world",
+   "ar": "جريمة حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_80.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_9648",
+   "group": "genres2",
+   "en": "Mystery by decade",
+   "ar": "غموض حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_9648.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_9648",
+   "group": "genres2",
+   "en": "Mystery around the world",
+   "ar": "غموض حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_9648.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_53",
+   "group": "genres2",
+   "en": "Thriller by decade",
+   "ar": "إثارة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_53.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_53",
+   "group": "genres2",
+   "en": "Thriller around the world",
+   "ar": "إثارة حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_53.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_27",
+   "group": "genres2",
+   "en": "Horror by decade",
+   "ar": "رعب حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_27.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_27",
+   "group": "genres2",
+   "en": "Horror around the world",
+   "ar": "رعب حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_27.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_878",
+   "group": "genres2",
+   "en": "Sci-fi by decade",
+   "ar": "خيال علمي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_878.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_878",
+   "group": "genres2",
+   "en": "Sci-fi around the world",
+   "ar": "خيال علمي حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_878.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_14",
+   "group": "genres2",
+   "en": "Fantasy by decade",
+   "ar": "فانتازيا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_14.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_14",
+   "group": "genres2",
+   "en": "Fantasy around the world",
+   "ar": "فانتازيا حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_14.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_10765",
+   "group": "genres2",
+   "en": "Sci-fi and fantasy by decade",
+   "ar": "خيال علمي وفانتازيا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10765.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_10765",
+   "group": "genres2",
+   "en": "Sci-fi and fantasy around the world",
+   "ar": "خيال علمي وفانتازيا حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_10765.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_10749",
+   "group": "genres2",
+   "en": "Romance by decade",
+   "ar": "رومانسية حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10749.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "round_10749",
+   "group": "genres2",
+   "en": "Romance around the world",
+   "ar": "رومانسية حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_round_10749.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_10751",
+   "group": "genres2",
+   "en": "Family by decade",
+   "ar": "عائلي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10751.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_16",
+   "group": "genres2",
+   "en": "Animation by decade",
+   "ar": "رسوم متحركة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_16.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_36",
+   "group": "genres2",
+   "en": "History by decade",
+   "ar": "تاريخ حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_36.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_10752",
+   "group": "genres2",
+   "en": "War by decade",
+   "ar": "حرب حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10752.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_10768",
+   "group": "genres2",
+   "en": "War and politics by decade",
+   "ar": "حرب وسياسة حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_10768.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_99",
+   "group": "genres2",
+   "en": "Documentary by decade",
+   "ar": "وثائقي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_99.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "dec_37",
+   "group": "genres2",
+   "en": "Western by decade",
+   "ar": "غرب أمريكي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_dec_37.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
    "key": "services",
    "group": "nets",
    "en": "Streaming platforms",
@@ -951,6 +1909,511 @@
    "src": "tmdb"
   },
   {
+   "key": "originals",
+   "group": "nets",
+   "en": "The platforms' own series",
+   "ar": "إنتاجات المنصات الأصلية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_originals.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "originals_new",
+   "group": "nets",
+   "en": "The platforms' own series: newest",
+   "ar": "أحدث إنتاجات المنصات الأصلية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_originals_new.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "originals_top",
+   "group": "nets",
+   "en": "The platforms' own series: best rated",
+   "ar": "أفضل إنتاجات المنصات الأصلية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_originals_top.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studios_new",
+   "group": "nets",
+   "en": "Newest by studio",
+   "ar": "أحدث أعمال الاستوديوهات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studios_new.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studios_top",
+   "group": "nets",
+   "en": "Best rated by studio",
+   "ar": "أفضل أعمال الاستوديوهات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studios_top.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_a24",
+   "group": "nets",
+   "en": "A24 by genre",
+   "ar": "A24 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_a24.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_warnerbros",
+   "group": "nets",
+   "en": "Warner Bros. by decade",
+   "ar": "Warner Bros. حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_warnerbros.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_universal",
+   "group": "nets",
+   "en": "Universal by decade",
+   "ar": "Universal حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_universal.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_paramount",
+   "group": "nets",
+   "en": "Paramount by decade",
+   "ar": "Paramount حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_paramount.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_columbia",
+   "group": "nets",
+   "en": "Columbia by decade",
+   "ar": "Columbia حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_columbia.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_20thcentury",
+   "group": "nets",
+   "en": "20th Century by decade",
+   "ar": "20th Century حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_20thcentury.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_waltdisney",
+   "group": "nets",
+   "en": "Walt Disney by decade",
+   "ar": "Walt Disney حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_waltdisney.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_lionsgate",
+   "group": "nets",
+   "en": "Lionsgate by genre",
+   "ar": "Lionsgate حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_lionsgate.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_newline",
+   "group": "nets",
+   "en": "New Line by genre",
+   "ar": "New Line حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_newline.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "studio_mgm",
+   "group": "nets",
+   "en": "MGM by decade",
+   "ar": "MGM حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_studio_mgm.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_netflix",
+   "group": "nets2",
+   "en": "Netflix by genre",
+   "ar": "Netflix حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_netflix.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_disney",
+   "group": "nets2",
+   "en": "Disney+ by genre",
+   "ar": "Disney+ حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_disney.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_primevideo",
+   "group": "nets2",
+   "en": "Prime Video by genre",
+   "ar": "Prime Video حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_primevideo.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_appletv",
+   "group": "nets2",
+   "en": "Apple TV+ by genre",
+   "ar": "Apple TV+ حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_appletv.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_hbomax",
+   "group": "nets2",
+   "en": "HBO Max by genre",
+   "ar": "HBO Max حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_hbomax.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_hulu",
+   "group": "nets2",
+   "en": "Hulu by genre",
+   "ar": "Hulu حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_hulu.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_paramount",
+   "group": "nets2",
+   "en": "Paramount+ by genre",
+   "ar": "Paramount+ حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_paramount.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_peacock",
+   "group": "nets2",
+   "en": "Peacock by genre",
+   "ar": "Peacock حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_peacock.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_crunchyroll",
+   "group": "nets2",
+   "en": "Crunchyroll by genre",
+   "ar": "Crunchyroll حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_crunchyroll.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_jiohotstar",
+   "group": "nets2",
+   "en": "JioHotstar by genre",
+   "ar": "JioHotstar حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_jiohotstar.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "svc_starz",
+   "group": "nets2",
+   "en": "Starz by genre",
+   "ar": "Starz حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_svc_starz.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "orig_netflix",
+   "group": "nets2",
+   "en": "Netflix originals by genre",
+   "ar": "إنتاجات Netflix الأصلية حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_orig_netflix.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "orig_hbo",
+   "group": "nets2",
+   "en": "HBO originals by genre",
+   "ar": "إنتاجات HBO الأصلية حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_orig_hbo.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "orig_primevideo",
+   "group": "nets2",
+   "en": "Prime Video originals by genre",
+   "ar": "إنتاجات Prime Video الأصلية حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_orig_primevideo.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "orig_appletv",
+   "group": "nets2",
+   "en": "Apple TV+ originals by genre",
+   "ar": "إنتاجات Apple TV+ الأصلية حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_orig_appletv.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "orig_disney",
+   "group": "nets2",
+   "en": "Disney+ originals by genre",
+   "ar": "إنتاجات Disney+ الأصلية حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_orig_disney.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_nbc",
+   "group": "nets2",
+   "en": "NBC by genre",
+   "ar": "NBC حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_nbc.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_cbs",
+   "group": "nets2",
+   "en": "CBS by genre",
+   "ar": "CBS حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_cbs.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_abc",
+   "group": "nets2",
+   "en": "ABC by genre",
+   "ar": "ABC حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_abc.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_fox",
+   "group": "nets2",
+   "en": "FOX by genre",
+   "ar": "FOX حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_fox.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_thecw",
+   "group": "nets2",
+   "en": "The CW by genre",
+   "ar": "The CW حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_thecw.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_showtime",
+   "group": "nets2",
+   "en": "Showtime by genre",
+   "ar": "Showtime حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_showtime.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_amc",
+   "group": "nets2",
+   "en": "AMC by genre",
+   "ar": "AMC حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_amc.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_bbcone",
+   "group": "nets2",
+   "en": "BBC One by genre",
+   "ar": "BBC One حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_bbcone.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_itv",
+   "group": "nets2",
+   "en": "ITV by genre",
+   "ar": "ITV حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_itv.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "net_channel4",
+   "group": "nets2",
+   "en": "Channel 4 by genre",
+   "ar": "Channel 4 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_net_channel4.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
    "key": "turkish",
    "group": "world",
    "en": "Turkish by genre",
@@ -995,6 +2458,622 @@
    "en": "Around the world",
    "ar": "حول العالم",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_world.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_japanese",
+   "group": "world",
+   "en": "Japanese by genre",
+   "ar": "الياباني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_japanese.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_chinese",
+   "group": "world",
+   "en": "Chinese by genre",
+   "ar": "الصيني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_chinese.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_french",
+   "group": "world",
+   "en": "French by genre",
+   "ar": "الفرنسي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_french.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_german",
+   "group": "world",
+   "en": "German by genre",
+   "ar": "الألماني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_german.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_italian",
+   "group": "world",
+   "en": "Italian by genre",
+   "ar": "الإيطالي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_italian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_nordic",
+   "group": "world",
+   "en": "Nordic by genre",
+   "ar": "الإسكندنافي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_nordic.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_russian",
+   "group": "world",
+   "en": "Russian by genre",
+   "ar": "الروسي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_russian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_brazilian",
+   "group": "world",
+   "en": "Brazilian by genre",
+   "ar": "البرازيلي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_brazilian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_latin",
+   "group": "world",
+   "en": "Latin American by genre",
+   "ar": "اللاتيني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_latin.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_british",
+   "group": "world",
+   "en": "British by genre",
+   "ar": "البريطاني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_british.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_canadian",
+   "group": "world",
+   "en": "Canadian by genre",
+   "ar": "الكندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_canadian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_australian",
+   "group": "world",
+   "en": "Australian by genre",
+   "ar": "الأسترالي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_australian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_irish",
+   "group": "world",
+   "en": "Irish by genre",
+   "ar": "الأيرلندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_irish.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_thai",
+   "group": "world",
+   "en": "Thai by genre",
+   "ar": "التايلندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_thai.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_iranian",
+   "group": "world",
+   "en": "Iranian by genre",
+   "ar": "الإيراني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_iranian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_pakistani",
+   "group": "world",
+   "en": "Pakistani by genre",
+   "ar": "الباكستاني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_pakistani.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_filipino",
+   "group": "world",
+   "en": "Filipino by genre",
+   "ar": "الفلبيني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_filipino.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_indonesian",
+   "group": "world",
+   "en": "Indonesian by genre",
+   "ar": "الإندونيسي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_indonesian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_hongkong",
+   "group": "world",
+   "en": "Hong Kong by genre",
+   "ar": "هونغ كونغ حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_hongkong.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_taiwanese",
+   "group": "world",
+   "en": "Taiwanese by genre",
+   "ar": "التايواني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_taiwanese.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_polish",
+   "group": "world",
+   "en": "Polish by genre",
+   "ar": "البولندي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_polish.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_dutch",
+   "group": "world",
+   "en": "Dutch and Belgian by genre",
+   "ar": "الهولندي والبلجيكي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_dutch.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_greek",
+   "group": "world",
+   "en": "Greek by genre",
+   "ar": "اليوناني حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_greek.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_african",
+   "group": "world",
+   "en": "African by genre",
+   "ar": "الإفريقي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_african.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_hindi",
+   "group": "world",
+   "en": "Hindi by genre",
+   "ar": "البوليوودي (الهندية) حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_hindi.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_tamil",
+   "group": "world",
+   "en": "Tamil by genre",
+   "ar": "التاميلي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_tamil.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_telugu",
+   "group": "world",
+   "en": "Telugu by genre",
+   "ar": "التيلوغوي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_telugu.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "by_malayalam",
+   "group": "world",
+   "en": "Malayalam by genre",
+   "ar": "المالايالامي حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_by_malayalam.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_turkish",
+   "group": "world2",
+   "en": "Turkish by year",
+   "ar": "التركي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_turkish.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_turkish",
+   "group": "world2",
+   "en": "Turkish by decade",
+   "ar": "التركي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_turkish.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_indian",
+   "group": "world2",
+   "en": "Indian by year",
+   "ar": "الهندي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_indian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_indian",
+   "group": "world2",
+   "en": "Indian by decade",
+   "ar": "الهندي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_indian.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_spanish",
+   "group": "world2",
+   "en": "Spanish by year",
+   "ar": "الإسباني حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_spanish.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_spanish",
+   "group": "world2",
+   "en": "Spanish by decade",
+   "ar": "الإسباني حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_spanish.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_japanese",
+   "group": "world2",
+   "en": "Japanese by year",
+   "ar": "الياباني حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_japanese.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_japanese",
+   "group": "world2",
+   "en": "Japanese by decade",
+   "ar": "الياباني حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_japanese.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_chinese",
+   "group": "world2",
+   "en": "Chinese by year",
+   "ar": "الصيني حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_chinese.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_chinese",
+   "group": "world2",
+   "en": "Chinese by decade",
+   "ar": "الصيني حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_chinese.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_french",
+   "group": "world2",
+   "en": "French by year",
+   "ar": "الفرنسي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_french.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_french",
+   "group": "world2",
+   "en": "French by decade",
+   "ar": "الفرنسي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_french.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_german",
+   "group": "world2",
+   "en": "German by year",
+   "ar": "الألماني حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_german.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_german",
+   "group": "world2",
+   "en": "German by decade",
+   "ar": "الألماني حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_german.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_italian",
+   "group": "world2",
+   "en": "Italian by year",
+   "ar": "الإيطالي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_italian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_italian",
+   "group": "world2",
+   "en": "Italian by decade",
+   "ar": "الإيطالي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_italian.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_russian",
+   "group": "world2",
+   "en": "Russian by year",
+   "ar": "الروسي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_russian.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_russian",
+   "group": "world2",
+   "en": "Russian by decade",
+   "ar": "الروسي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_russian.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "yr_british",
+   "group": "world2",
+   "en": "British by year",
+   "ar": "البريطاني حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_yr_british.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "de_british",
+   "group": "world2",
+   "en": "British by decade",
+   "ar": "البريطاني حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_de_british.jpg",
    "tiles": [
     "movie",
     "tv"
@@ -1175,6 +3254,138 @@
    "src": "tmdb"
   },
   {
+   "key": "bollywood_m",
+   "group": "people",
+   "en": "Bollywood actors",
+   "ar": "نجوم بوليوود",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_bollywood_m.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "bollywood_f",
+   "group": "people",
+   "en": "Bollywood actresses",
+   "ar": "نجمات بوليوود",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_bollywood_f.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "stars_korean",
+   "group": "people",
+   "en": "Korean film stars",
+   "ar": "نجوم السينما الكورية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_korean.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "stars_martial",
+   "group": "people",
+   "en": "Martial arts stars",
+   "ar": "نجوم فنون القتال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_martial.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "stars_comedy",
+   "group": "people",
+   "en": "Comedy stars",
+   "ar": "نجوم الكوميديا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_comedy.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "stars_golden",
+   "group": "people",
+   "en": "Stars of Hollywood's golden age",
+   "ar": "نجوم هوليوود الذهبية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_golden.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "actors2",
+   "group": "people",
+   "en": "More actors",
+   "ar": "ممثلون آخرون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_actors2.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "actresses2",
+   "group": "people",
+   "en": "More actresses",
+   "ar": "ممثلات أخريات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_actresses2.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "stars_europe",
+   "group": "people",
+   "en": "European stars",
+   "ar": "نجوم أوروبا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_europe.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "directors_world",
+   "group": "people",
+   "en": "Directors of the world",
+   "ar": "مخرجون من العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_directors_world.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "composers",
+   "group": "people",
+   "en": "Film composers",
+   "ar": "مؤلفو الموسيقى",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_composers.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
    "key": "kids_movies",
    "group": "kids",
    "en": "Children's animated movies",
@@ -1341,6 +3552,173 @@
    "src": "tmdb"
   },
   {
+   "key": "anime_years",
+   "group": "kids",
+   "en": "Anime by year",
+   "ar": "الأنمي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "anime_decades",
+   "group": "kids",
+   "en": "Anime by decade",
+   "ar": "الأنمي حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime_decades.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "anime_services",
+   "group": "kids",
+   "en": "Anime on the platforms",
+   "ar": "الأنمي على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime_services.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "toon_years",
+   "group": "kids",
+   "en": "Animation by year",
+   "ar": "الرسوم المتحركة حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_toon_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "toon_world",
+   "group": "kids",
+   "en": "Animation around the world",
+   "ar": "الرسوم المتحركة حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_toon_world.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "toon_services",
+   "group": "kids",
+   "en": "Animation on the platforms",
+   "ar": "الرسوم المتحركة على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_toon_services.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "family_years",
+   "group": "kids",
+   "en": "Family by year",
+   "ar": "العائلي حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_family_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "family_services",
+   "group": "kids",
+   "en": "Family on the platforms",
+   "ar": "العائلي على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_family_services.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "family_safe",
+   "group": "kids",
+   "en": "Family safe (G and PG) by genre",
+   "ar": "آمن للعائلة حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_family_safe.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "kids_tv",
+   "group": "kids",
+   "en": "Children's series by year",
+   "ar": "مسلسلات الأطفال حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_kids_tv.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "docs_years",
+   "group": "kids",
+   "en": "Documentaries by year",
+   "ar": "الوثائقيات حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_docs_years.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "docs_world",
+   "group": "kids",
+   "en": "Documentaries around the world",
+   "ar": "الوثائقيات حول العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_docs_world.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "docs_services",
+   "group": "kids",
+   "en": "Documentaries on the platforms",
+   "ar": "الوثائقيات على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_docs_services.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
    "key": "years",
    "group": "time",
    "en": "By year",
@@ -1420,6 +3798,182 @@
    "en": "Series still running",
    "ar": "مسلسلات مستمرة",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_running.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "best_2026",
+   "group": "time",
+   "en": "Best of 2026 by genre",
+   "ar": "أبرز أعمال 2026 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2026.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "best_2025",
+   "group": "time",
+   "en": "Best of 2025 by genre",
+   "ar": "أبرز أعمال 2025 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2025.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "best_2024",
+   "group": "time",
+   "en": "Best of 2024 by genre",
+   "ar": "أبرز أعمال 2024 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2024.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "best_2023",
+   "group": "time",
+   "en": "Best of 2023 by genre",
+   "ar": "أبرز أعمال 2023 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2023.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "best_2022",
+   "group": "time",
+   "en": "Best of 2022 by genre",
+   "ar": "أبرز أعمال 2022 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2022.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "best_2021",
+   "group": "time",
+   "en": "Best of 2021 by genre",
+   "ar": "أبرز أعمال 2021 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2021.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "best_2020",
+   "group": "time",
+   "en": "Best of 2020 by genre",
+   "ar": "أبرز أعمال 2020 حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_best_2020.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "years_old",
+   "group": "time",
+   "en": "1987 to 2006 by year",
+   "ar": "سنوات 1987 إلى 2006",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_years_old.jpg",
+   "tiles": [
+    "movie",
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "short_genres",
+   "group": "time",
+   "en": "Under 90 minutes by genre",
+   "ar": "أقل من 90 دقيقة حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_short_genres.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "long_genres",
+   "group": "time",
+   "en": "Over two and a half hours by genre",
+   "ar": "أكثر من ساعتين ونصف حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_long_genres.jpg",
+   "tiles": [
+    "movie"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "mini_world",
+   "group": "time",
+   "en": "Miniseries by country",
+   "ar": "مسلسلات قصيرة حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_mini_world.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "mini_services",
+   "group": "time",
+   "en": "Miniseries on the platforms",
+   "ar": "مسلسلات قصيرة على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_mini_services.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "ended_world",
+   "group": "time",
+   "en": "Completed series by country",
+   "ar": "مسلسلات مكتملة حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ended_world.jpg",
+   "tiles": [
+    "tv"
+   ],
+   "same": [],
+   "src": "tmdb"
+  },
+  {
+   "key": "ended_services",
+   "group": "time",
+   "en": "Completed series on the platforms",
+   "ar": "مسلسلات مكتملة على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ended_services.jpg",
    "tiles": [
     "tv"
    ],

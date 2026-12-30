@@ -1,0 +1,71 @@
+{
+ "name": "المكتبات حسب الأقسام",
+ "icon": "",
+ "list": [
+  {
+   "name": "المحتوى العربي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_arabic.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_arabic_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الجديد والرائج",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_charts.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_charts_movie.json&plugin_category=%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF+%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الجوائز والأعلى تقييمًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_best.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_best_movie.json&plugin_category=%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D8%A6%D8%B2+%D9%88%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8B%D8%A7&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأنواع والمواضيع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_genres.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_genres_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B6%D9%8A%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأنواع حسب العقد والدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_genres2.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_genres2_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF+%D9%88%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "المنصات والشبكات والاستوديوهات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_nets.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_nets_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%B4%D8%A8%D9%83%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "كل منصة وشبكة حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_nets2.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_nets2_movie.json&plugin_category=%D9%83%D9%84+%D9%85%D9%86%D8%B5%D8%A9+%D9%88%D8%B4%D8%A8%D9%83%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "العالمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_world.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_world_movie.json&plugin_category=%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الدول حسب السنة والعقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_world2.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_world2_movie.json&plugin_category=%D8%A7%D9%84%D8%AF%D9%88%D9%84+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9+%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "سلاسل الأفلام",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_series.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_series_movie.json&plugin_category=%D8%B3%D9%84%D8%A7%D8%B3%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "النجوم والمخرجون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_people.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_people_movie.json&plugin_category=%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85+%D9%88%D8%A7%D9%84%D9%85%D8%AE%D8%B1%D8%AC%D9%88%D9%86&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأطفال والأنمي والوثائقيات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_kids.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_kids_movie.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84+%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%85%D9%8A+%D9%88%D8%A7%D9%84%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "السنوات والمدة والتصنيف العمري",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_time.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=sec_time_movie.json&plugin_category=%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9+%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81+%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D9%8A&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "name": "ممثلات أخريات",
+ "icon": "",
+ "list": [
+  {
+   "name": "سكارليت جوهانسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Scarlett+Johansson&sort_by=popularity.desc"
+  },
+  {
+   "name": "تشارليز ثيرون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Charlize+Theron&sort_by=popularity.desc"
+  },
+  {
+   "name": "ناتالي بورتمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Natalie+Portman&sort_by=popularity.desc"
+  },
+  {
+   "name": "كيت بلانشيت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Cate+Blanchett&sort_by=popularity.desc"
+  },
+  {
+   "name": "كيت وينسلت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Kate+Winslet&sort_by=popularity.desc"
+  },
+  {
+   "name": "إيمي آدامز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Amy+Adams&sort_by=popularity.desc"
+  },
+  {
+   "name": "إيميلي بلانت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Emily+Blunt&sort_by=popularity.desc"
+  },
+  {
+   "name": "غال غادوت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Gal+Gadot&sort_by=popularity.desc"
+  },
+  {
+   "name": "فيولا ديفيس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Viola+Davis&sort_by=popularity.desc"
+  },
+  {
+   "name": "سيغورني ويفر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Sigourney+Weaver&sort_by=popularity.desc"
+  },
+  {
+   "name": "جودي فوستر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Jodie+Foster&sort_by=popularity.desc"
+  },
+  {
+   "name": "كيرا نايتلي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Keira+Knightley&sort_by=popularity.desc"
+  },
+  {
+   "name": "ساويرس رونان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Saoirse+Ronan&sort_by=popularity.desc"
+  },
+  {
+   "name": "آنا دي أرماس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ana+de+Armas&sort_by=popularity.desc"
+  },
+  {
+   "name": "إيما واتسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Emma+Watson&sort_by=popularity.desc"
+  },
+  {
+   "name": "ديمي مور",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Demi+Moore&sort_by=popularity.desc"
+  },
+  {
+   "name": "هيلين ميرين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actresses2_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Helen+Mirren&sort_by=popularity.desc"
+  }
+ ]
+}

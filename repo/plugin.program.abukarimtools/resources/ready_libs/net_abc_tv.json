@@ -1,0 +1,56 @@
+{
+ "name": "ABC حسب النوع",
+ "icon": "",
+ "list": [
+  {
+   "name": "الأكثر شعبية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_pop.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&sort_by=popularity.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "الأحدث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_new.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&sort_by=first_air_date.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "الأعلى تقييمًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_top.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&sort_by=vote_average.desc&vote_count.gte=50&with_id=True"
+  },
+  {
+   "name": "حركة ومغامرات",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Action.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&with_genres=10759&sort_by=popularity.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "كوميديا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Comedy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&with_genres=35&sort_by=popularity.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "دراما",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Drama.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&with_genres=18&sort_by=popularity.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "جريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&with_genres=80&sort_by=popularity.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "غموض",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&with_genres=9648&sort_by=popularity.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "خيال علمي وفانتازيا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Science Fiction.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&with_genres=10765&sort_by=popularity.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "رسوم متحركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Animation.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2&with_genres=16&sort_by=popularity.desc&vote_count.gte=10&first_air_date.lte=t-0&with_id=True"
+  }
+ ]
+}

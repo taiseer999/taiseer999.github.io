@@ -1,0 +1,66 @@
+{
+ "name": "نجوم أوروبا",
+ "icon": "",
+ "list": [
+  {
+   "name": "بينيلوبي كروز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Pen%C3%A9lope+Cruz&sort_by=popularity.desc"
+  },
+  {
+   "name": "خافيير بارديم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Javier+Bardem&sort_by=popularity.desc"
+  },
+  {
+   "name": "أنطونيو بانديراس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Antonio+Banderas&sort_by=popularity.desc"
+  },
+  {
+   "name": "جان رينو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Jean+Reno&sort_by=popularity.desc"
+  },
+  {
+   "name": "ماريون كوتيار",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Marion+Cotillard&sort_by=popularity.desc"
+  },
+  {
+   "name": "فانسان كاسيل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Vincent+Cassel&sort_by=popularity.desc"
+  },
+  {
+   "name": "عمر سي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Omar+Sy&sort_by=popularity.desc"
+  },
+  {
+   "name": "مادس ميكلسن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Mads+Mikkelsen&sort_by=popularity.desc"
+  },
+  {
+   "name": "مونيكا بيلوتشي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Monica+Bellucci&sort_by=popularity.desc"
+  },
+  {
+   "name": "كريستوف فالتز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Christoph+Waltz&sort_by=popularity.desc"
+  },
+  {
+   "name": "ليا سيدو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=L%C3%A9a+Seydoux&sort_by=popularity.desc"
+  },
+  {
+   "name": "آلان ديلون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_europe_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Alain+Delon&sort_by=popularity.desc"
+  }
+ ]
+}

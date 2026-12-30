@@ -1,0 +1,66 @@
+{
+ "name": "الجوائز والأعلى تقييمًا",
+ "icon": "",
+ "list": [
+  {
+   "name": "أفضل 250 مسلسلًا على IMDb",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_imdb_tv.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%85%D8%B3%D9%84%D8%B3%D9%84%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&list_slug=imdb-top-rated-tv-shows&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%85%D8%B3%D9%84%D8%B3%D9%84%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&tmdb_type=both&user_slug=justin"
+  },
+  {
+   "name": "إيمي: أفضل مسلسل كوميدي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_emmy_comedy.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=202234&list_name=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A&plugin_category=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A&tmdb_type=both"
+  },
+  {
+   "name": "إيمي: أفضل مسلسل درامي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_emmy_drama.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=202235&list_name=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D8%AF%D8%B1%D8%A7%D9%85%D9%8A&plugin_category=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D8%AF%D8%B1%D8%A7%D9%85%D9%8A&tmdb_type=both"
+  },
+  {
+   "name": "الأعلى تقييمًا حسب النوع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_genres_top.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=genres_top_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "جواهر مخفية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gems_tv.json&plugin_category=%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%85%D8%AE%D9%81%D9%8A%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأعلى تقييمًا حسب السنة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_years.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=top_years_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B3%D9%86%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأعلى تقييمًا حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_decades.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=top_decades_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأعلى تقييمًا حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_world.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=top_world_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الأعلى تقييمًا على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_services.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=top_services_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "جواهر مخفية حسب العقد",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems_decades.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gems_decades_tv.json&plugin_category=%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%85%D8%AE%D9%81%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "جواهر مخفية حسب الدولة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems_world.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gems_world_tv.json&plugin_category=%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%85%D8%AE%D9%81%D9%8A%D8%A9+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "جواهر مخفية على المنصات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems_services.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gems_services_tv.json&plugin_category=%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%85%D8%AE%D9%81%D9%8A%D8%A9+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

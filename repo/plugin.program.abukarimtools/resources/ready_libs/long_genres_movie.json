@@ -1,0 +1,91 @@
+{
+ "name": "أكثر من ساعتين ونصف حسب النوع",
+ "icon": "",
+ "list": [
+  {
+   "name": "حركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Action.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=28&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "مغامرات",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Adventure.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=12&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "كوميديا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Comedy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=35&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "دراما",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Drama.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=18&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "جريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=80&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "غموض",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=9648&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "إثارة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Thriller.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=53&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "رعب",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Horror.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=27&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "خيال علمي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Science Fiction.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=878&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "فانتازيا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Fantasy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=14&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "رومانسية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Romance.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10749&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "عائلي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Family.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10751&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "رسوم متحركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Animation.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=16&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "تاريخ",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/History.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=36&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "حرب",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/War.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10752&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "وثائقي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Documentary.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=99&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  },
+  {
+   "name": "غرب أمريكي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Western.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=37&with_runtime.gte=150&sort_by=popularity.desc&vote_count.gte=50&vote_average.gte=6&with_id=True"
+  }
+ ]
+}

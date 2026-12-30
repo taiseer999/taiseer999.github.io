@@ -1,0 +1,81 @@
+{
+ "name": "رمضان: المصري",
+ "icon": "",
+ "list": [
+  {
+   "name": "رمضان 2026",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2026-02-15&first_air_date.lte=2026-03-19&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2025",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2025-02-26&first_air_date.lte=2025-03-29&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2024",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2024-03-08&first_air_date.lte=2024-04-09&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2023",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2023-03-20&first_air_date.lte=2023-04-20&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2022",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2022-03-30&first_air_date.lte=2022-05-01&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2021",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2021-04-10&first_air_date.lte=2021-05-12&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2020",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2020-04-21&first_air_date.lte=2020-05-23&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2019",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2019-05-03&first_air_date.lte=2019-06-03&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2018",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2018-05-14&first_air_date.lte=2018-06-14&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2017",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2017-05-24&first_air_date.lte=2017-06-24&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2016",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2016-06-03&first_air_date.lte=2016-07-05&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2015",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2015-06-15&first_air_date.lte=2015-07-16&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2014",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2014-06-25&first_air_date.lte=2014-07-27&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2013",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2013-07-06&first_air_date.lte=2013-08-07&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رمضان 2012",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ramadan_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&first_air_date.gte=2012-07-17&first_air_date.lte=2012-08-18&sort_by=popularity.desc&with_id=True"
+  }
+ ]
+}

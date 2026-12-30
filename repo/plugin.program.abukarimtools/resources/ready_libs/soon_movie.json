@@ -1,0 +1,91 @@
+{
+ "name": "قريبًا حسب النوع",
+ "icon": "",
+ "list": [
+  {
+   "name": "حركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Action.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=28&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "مغامرات",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Adventure.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=12&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "كوميديا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Comedy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=35&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "دراما",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Drama.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=18&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "جريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=80&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "غموض",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=9648&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "إثارة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Thriller.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=53&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رعب",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Horror.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=27&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "خيال علمي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Science Fiction.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=878&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "فانتازيا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Fantasy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=14&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رومانسية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Romance.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10749&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "عائلي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Family.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10751&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "رسوم متحركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Animation.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=16&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "تاريخ",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/History.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=36&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "حرب",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/War.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10752&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "وثائقي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Documentary.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=99&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "غرب أمريكي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Western.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=37&primary_release_date.gte=t%2B1&primary_release_date.lte=t%2B180&sort_by=popularity.desc&with_id=True"
+  }
+ ]
+}

@@ -5481,7 +5481,7 @@ msgid "Your choice has changed. Save and apply it?"
 msgstr ""
 
 msgctxt "#32908"
-msgid "%d libraries in one section. That many rows make it slower to open.[CR][CR]\\"All libraries in one row\\" opens every library from a single row. Continue anyway?"
+msgid "%d libraries in one section. That many rows make it slower to open.[CR][CR]\\"One row, a tile per section\\" opens every library from a single row. Continue anyway?"
 msgstr ""
 
 msgctxt "#32909"
@@ -5509,7 +5509,7 @@ msgid "The Movies / TV Shows widgets of Arctic Fuse 3 were not found. Open Arcti
 msgstr ""
 
 msgctxt "#32915"
-msgid "About 100 well-known libraries as rows of the Movies, TV Shows and Arabic hubs: Arabic content, charts, awards, genres, platforms, film series, stars, kids and more. What the build already has is not offered. Home and your current order are not changed; untick a library to remove it."
+msgid "About 300 libraries as rows of the Movies, TV Shows and Arabic hubs: Arabic content, charts, awards, genres, platforms, film series, stars, kids and more. What the build already has is not offered. Home and your current order are not changed; untick a library to remove it."
 msgstr ""
 
 msgctxt "#32916"
@@ -5557,7 +5557,7 @@ msgid "Korean"
 msgstr ""
 
 msgctxt "#32929"
-msgid "Lightest choice: a single row that opens every library"
+msgid "A single long row with a tile per library"
 msgstr ""
 
 msgctxt "#32930"
@@ -5586,5 +5586,9 @@ msgstr ""
 
 msgctxt "#32936"
 msgid "TV networks"
+msgstr ""
+
+msgctxt "#32937"
+msgid "Lightest choice: each tile opens the libraries of its section"
 msgstr ""
 

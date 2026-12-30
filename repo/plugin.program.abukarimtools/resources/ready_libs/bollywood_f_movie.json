@@ -1,0 +1,56 @@
+{
+ "name": "نجمات بوليوود",
+ "icon": "",
+ "list": [
+  {
+   "name": "ديبيكا بادوكون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Deepika+Padukone&sort_by=popularity.desc"
+  },
+  {
+   "name": "كارينا كابور",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Kareena+Kapoor&sort_by=popularity.desc"
+  },
+  {
+   "name": "كاجول",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Kajol&sort_by=popularity.desc"
+  },
+  {
+   "name": "آيشواريا راي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Aishwarya+Rai+Bachchan&sort_by=popularity.desc"
+  },
+  {
+   "name": "كاترينا كيف",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Katrina+Kaif&sort_by=popularity.desc"
+  },
+  {
+   "name": "بريانكا شوبرا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Priyanka+Chopra+Jonas&sort_by=popularity.desc"
+  },
+  {
+   "name": "عليا بهات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Alia+Bhatt&sort_by=popularity.desc"
+  },
+  {
+   "name": "أنوشكا شارما",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Anushka+Sharma&sort_by=popularity.desc"
+  },
+  {
+   "name": "مادهوري ديكسيت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Madhuri+Dixit&sort_by=popularity.desc"
+  },
+  {
+   "name": "راني موخرجي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/bollywood_f_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Rani+Mukerji&sort_by=popularity.desc"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "name": "HBO Max حسب النوع",
+ "icon": "",
+ "list": [
+  {
+   "name": "الأكثر شعبية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_pop.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "الأحدث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_new.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&sort_by=primary_release_date.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "الأعلى تقييمًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_top.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&sort_by=vote_average.desc&vote_count.gte=100&with_id=True"
+  },
+  {
+   "name": "حركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Action.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=28&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "مغامرات",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Adventure.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=12&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "كوميديا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Comedy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=35&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "دراما",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Drama.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=18&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "جريمة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Crime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=80&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "غموض",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mystery.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=9648&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "إثارة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Thriller.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=53&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "رعب",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Horror.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=27&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "خيال علمي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Science Fiction.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=878&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "فانتازيا",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Fantasy.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=14&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "رومانسية",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Romance.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=10749&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "عائلي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Family.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=10751&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "رسوم متحركة",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Animation.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=16&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "تاريخ",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/History.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=36&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "حرب",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/War.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=10752&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "وثائقي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Documentary.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=99&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "غرب أمريكي",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Western.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=37&sort_by=popularity.desc&vote_count.gte=20&primary_release_date.lte=t-0&with_id=True"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "name": "نجوم السينما الكورية",
+ "icon": "",
+ "list": [
+  {
+   "name": "سونغ كانغ هو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Song+Kang-ho&sort_by=popularity.desc"
+  },
+  {
+   "name": "لي بيونغ هون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Lee+Byung-hun&sort_by=popularity.desc"
+  },
+  {
+   "name": "ما دونغ سوك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ma+Dong-seok&sort_by=popularity.desc"
+  },
+  {
+   "name": "غونغ يو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Gong+Yoo&sort_by=popularity.desc"
+  },
+  {
+   "name": "باي دونا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Bae+Doona&sort_by=popularity.desc"
+  },
+  {
+   "name": "تشوي مين سيك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Choi+Min-sik&sort_by=popularity.desc"
+  },
+  {
+   "name": "هوانغ جونغ مين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Hwang+Jung-min&sort_by=popularity.desc"
+  },
+  {
+   "name": "جونغ وو سونغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Jung+Woo-sung&sort_by=popularity.desc"
+  },
+  {
+   "name": "ها جونغ وو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ha+Jung-woo&sort_by=popularity.desc"
+  },
+  {
+   "name": "جون جي هيون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_korean_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Jun+Ji-hyun&sort_by=popularity.desc"
+  }
+ ]
+}

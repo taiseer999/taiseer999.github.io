@@ -1,0 +1,66 @@
+{
+ "name": "CBC حسب السنة",
+ "icon": "",
+ "list": [
+  {
+   "name": "2026",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2026-01-01&first_air_date.lte=2026-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2025",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2025-01-01&first_air_date.lte=2025-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2024",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2024-01-01&first_air_date.lte=2024-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2023",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2023-01-01&first_air_date.lte=2023-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2022",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2022-01-01&first_air_date.lte=2022-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2021",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2021-01-01&first_air_date.lte=2021-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2020",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2020-01-01&first_air_date.lte=2020-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2019",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2019-01-01&first_air_date.lte=2019-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2018",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2018-01-01&first_air_date.lte=2018-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2017",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2017-01-01&first_air_date.lte=2017-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2016",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2016-01-01&first_air_date.lte=2016-12-31&sort_by=popularity.desc&with_id=True"
+  },
+  {
+   "name": "2015",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/years_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2548%7C1952&first_air_date.gte=2015-01-01&first_air_date.lte=2015-12-31&sort_by=popularity.desc&with_id=True"
+  }
+ ]
+}

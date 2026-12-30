@@ -5481,8 +5481,8 @@ msgid "Your choice has changed. Save and apply it?"
 msgstr "تغيّر اختيارك. هل تريد حفظه وتطبيقه؟"
 
 msgctxt "#32908"
-msgid "%d libraries in one section. That many rows make it slower to open.[CR][CR]\\"All libraries in one row\\" opens every library from a single row. Continue anyway?"
-msgstr "اخترت %d مكتبة في قسم واحد، وكثرة الصفوف تبطئ فتحه.[CR][CR]خيار «كل المكتبات في صف واحد» يفتح المكتبات كلها من صف واحد. هل تريد المتابعة؟"
+msgid "%d libraries in one section. That many rows make it slower to open.[CR][CR]\\"One row, a tile per section\\" opens every library from a single row. Continue anyway?"
+msgstr "اخترت %d مكتبة في قسم واحد، وكثرة الصفوف تبطئ فتحه.[CR][CR]خيار «صف واحد بمربع لكل قسم» يفتح المكتبات كلها من صف واحد. هل تريد المتابعة؟"
 
 msgctxt "#32909"
 msgid "Ready Libraries: %d chosen"
@@ -5509,8 +5509,8 @@ msgid "The Movies / TV Shows widgets of Arctic Fuse 3 were not found. Open Arcti
 msgstr "لم يُعثر على ودجات قسمي الأفلام والمسلسلات في Arctic Fuse 3. افتح واجهة Arctic Fuse 3 مرة واحدة، أو اختر ترتيبًا للودجات، ثم أعد المحاولة."
 
 msgctxt "#32915"
-msgid "About 100 well-known libraries as rows of the Movies, TV Shows and Arabic hubs: Arabic content, charts, awards, genres, platforms, film series, stars, kids and more. What the build already has is not offered. Home and your current order are not changed; untick a library to remove it."
-msgstr "نحو 100 مكتبة معروفة تُضاف صفوفًا إلى أقسام الأفلام والمسلسلات والعربي: المحتوى العربي والرائج والجوائز والأنواع والمنصات وسلاسل الأفلام والنجوم والأطفال وغيرها. لا يُعرض ما هو موجود أصلًا في البيلد. لا تتغيّر الصفحة الرئيسية ولا ترتيبك الحالي، ولإزالة مكتبة ألغِ تحديدها."
+msgid "About 300 libraries as rows of the Movies, TV Shows and Arabic hubs: Arabic content, charts, awards, genres, platforms, film series, stars, kids and more. What the build already has is not offered. Home and your current order are not changed; untick a library to remove it."
+msgstr "نحو 300 مكتبة تُضاف صفوفًا إلى أقسام الأفلام والمسلسلات والعربي: المحتوى العربي والرائج والجوائز والأنواع والمنصات وسلاسل الأفلام والنجوم والأطفال وغيرها. لا يُعرض ما هو موجود أصلًا في البيلد. لا تتغيّر الصفحة الرئيسية ولا ترتيبك الحالي، ولإزالة مكتبة ألغِ تحديدها."
 
 msgctxt "#32916"
 msgid "Some of the chosen libraries come from MDBList and need your free MDBList key in the settings of TMDb Helper. Without it their rows stay empty."
@@ -5557,8 +5557,8 @@ msgid "Korean"
 msgstr "الكوري"
 
 msgctxt "#32929"
-msgid "Lightest choice: a single row that opens every library"
-msgstr "الأخف على الجهاز: صف واحد يفتح المكتبات كلها"
+msgid "A single long row with a tile per library"
+msgstr "صف واحد طويل فيه مربع لكل مكتبة"
 
 msgctxt "#32930"
 msgid "Hide the build's own rows and menu entries"
@@ -5587,4 +5587,8 @@ msgstr "شبكات الأفلام"
 msgctxt "#32936"
 msgid "TV networks"
 msgstr "شبكات المسلسلات"
+
+msgctxt "#32937"
+msgid "Lightest choice: each tile opens the libraries of its section"
+msgstr "الأخف على الجهاز: كل مربع يفتح مكتبات قسمه"
 

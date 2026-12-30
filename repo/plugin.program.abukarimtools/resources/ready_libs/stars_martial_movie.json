@@ -1,0 +1,61 @@
+{
+ "name": "نجوم فنون القتال",
+ "icon": "",
+ "list": [
+  {
+   "name": "بروس لي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Bruce+Lee&sort_by=popularity.desc"
+  },
+  {
+   "name": "جيت لي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Jet+Li&sort_by=popularity.desc"
+  },
+  {
+   "name": "دوني ين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Donnie+Yen&sort_by=popularity.desc"
+  },
+  {
+   "name": "توني جا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Tony+Jaa&sort_by=popularity.desc"
+  },
+  {
+   "name": "ميشيل يوه",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Michelle+Yeoh&sort_by=popularity.desc"
+  },
+  {
+   "name": "ستيفن سيغال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Steven+Seagal&sort_by=popularity.desc"
+  },
+  {
+   "name": "جان كلود فان دام",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Jean-Claude+Van+Damme&sort_by=popularity.desc"
+  },
+  {
+   "name": "تشاك نوريس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Chuck+Norris&sort_by=popularity.desc"
+  },
+  {
+   "name": "سكوت أدكنز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Scott+Adkins&sort_by=popularity.desc"
+  },
+  {
+   "name": "إيكو أويس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Iko+Uwais&sort_by=popularity.desc"
+  },
+  {
+   "name": "سامو هونغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/stars_martial_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Sammo+Hung&sort_by=popularity.desc"
+  }
+ ]
+}

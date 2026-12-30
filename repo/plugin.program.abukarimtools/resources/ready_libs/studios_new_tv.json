@@ -1,0 +1,96 @@
+{
+ "name": "أحدث أعمال الاستوديوهات",
+ "icon": "",
+ "list": [
+  {
+   "name": "Marvel",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Mar.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=420%7C38679%7C13252%7C7505&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "DC",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Dc.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=184898%7C9993%7C429&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Pixar",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/pixar.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=3&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "DreamWorks",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/dreamworks.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=42141&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Studio Ghibli",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/ghibli.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=10342&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Lucasfilm",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lucasfilm.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=1%7C108270&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "A24",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/a24.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=41077&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Warner Bros.",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/warner.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=174&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Universal",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/universal.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=33&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Paramount",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/paramount.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=4&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Columbia",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/columbia.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=5&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "20th Century",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/fox.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=25%7C127928&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Walt Disney",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/waltdisney.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=2&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Blumhouse",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/blumhouse.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=3172&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Legendary",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/legendary.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=923&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Lionsgate",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lionsgate.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=1632&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Cartoon Network",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/cartoon.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=176067%7C7899%7C67225&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Nickelodeon",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/nickelodeon.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_companies=4859%7C5371%7C287101&sort_by=first_air_date.desc&vote_count.gte=5&first_air_date.lte=t-0&with_id=True"
+  }
+ ]
+}

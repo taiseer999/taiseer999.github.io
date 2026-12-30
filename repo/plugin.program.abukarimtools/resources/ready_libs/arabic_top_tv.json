@@ -1,0 +1,66 @@
+{
+ "name": "الأعلى تقييمًا حسب الدولة العربية",
+ "icon": "",
+ "list": [
+  {
+   "name": "مصر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=EG&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "السعودية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=SA&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "سوريا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=SY&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "لبنان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=LB&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "الكويت",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=KW&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "الإمارات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=AE&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "الأردن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=JO&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "العراق",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=IQ&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "فلسطين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=PS&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "المغرب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=MA&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "تونس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=TN&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  },
+  {
+   "name": "الجزائر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/arab_countries_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_origin_country=DZ&sort_by=vote_average.desc&vote_count.gte=5&with_id=True"
+  }
+ ]
+}

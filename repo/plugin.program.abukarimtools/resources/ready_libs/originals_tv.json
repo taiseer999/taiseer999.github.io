@@ -1,0 +1,31 @@
+{
+ "name": "إنتاجات المنصات الأصلية",
+ "icon": "",
+ "list": [
+  {
+   "name": "Netflix",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/netflix1.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=213&sort_by=popularity.desc&vote_count.gte=20&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "HBO",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/hbo.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=49&sort_by=popularity.desc&vote_count.gte=20&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Prime Video",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/prime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=1024&sort_by=popularity.desc&vote_count.gte=20&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Apple TV+",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Aptv.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2552&sort_by=popularity.desc&vote_count.gte=20&first_air_date.lte=t-0&with_id=True"
+  },
+  {
+   "name": "Disney+",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/disney.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_networks=2739&sort_by=popularity.desc&vote_count.gte=20&first_air_date.lte=t-0&with_id=True"
+  }
+ ]
+}

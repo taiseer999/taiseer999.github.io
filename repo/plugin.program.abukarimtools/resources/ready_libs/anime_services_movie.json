@@ -1,0 +1,51 @@
+{
+ "name": "الأنمي على المنصات",
+ "icon": "",
+ "list": [
+  {
+   "name": "Netflix",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/netflix1.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=8%7C1796%7C175&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  },
+  {
+   "name": "Disney+",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/disney.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=337&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  },
+  {
+   "name": "Prime Video",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/prime.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=9%7C613%7C2100&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  },
+  {
+   "name": "Apple TV+",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/Aptv.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=350%7C2243&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  },
+  {
+   "name": "HBO Max",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/hbo.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=1899%7C1825&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  },
+  {
+   "name": "Hulu",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/hulu.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=15&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  },
+  {
+   "name": "Paramount+",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/paramount.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=2303%7C2616%7C582%7C633&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  },
+  {
+   "name": "Peacock",
+   "icon": "special://home/addons/resource.images.abk.landscape/resources/pea.png",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=386%7C387&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  },
+  {
+   "name": "Crunchyroll",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/crunchyroll.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=US&with_watch_providers=283%7C1968&with_genres=16&with_original_language=ja&sort_by=popularity.desc&vote_count.gte=3&with_id=True"
+  }
+ ]
+}

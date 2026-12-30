@@ -1,0 +1,76 @@
+{
+ "name": "النجوم والمخرجون",
+ "icon": "",
+ "list": [
+  {
+   "name": "كبار المخرجين",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_directors.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=directors_movie.json&plugin_category=%D9%83%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D9%85%D8%AE%D8%B1%D8%AC%D9%8A%D9%86&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الممثلون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_actors.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=actors_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D9%85%D8%AB%D9%84%D9%88%D9%86&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "الممثلات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_actresses.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=actresses_movie.json&plugin_category=%D8%A7%D9%84%D9%85%D9%85%D8%AB%D9%84%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "نجوم بوليوود",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_bollywood_m.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=bollywood_m_movie.json&plugin_category=%D9%86%D8%AC%D9%88%D9%85+%D8%A8%D9%88%D9%84%D9%8A%D9%88%D9%88%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "نجمات بوليوود",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_bollywood_f.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=bollywood_f_movie.json&plugin_category=%D9%86%D8%AC%D9%85%D8%A7%D8%AA+%D8%A8%D9%88%D9%84%D9%8A%D9%88%D9%88%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "نجوم السينما الكورية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_korean.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=stars_korean_movie.json&plugin_category=%D9%86%D8%AC%D9%88%D9%85+%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D9%83%D9%88%D8%B1%D9%8A%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "نجوم فنون القتال",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_martial.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=stars_martial_movie.json&plugin_category=%D9%86%D8%AC%D9%88%D9%85+%D9%81%D9%86%D9%88%D9%86+%D8%A7%D9%84%D9%82%D8%AA%D8%A7%D9%84&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "نجوم الكوميديا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_comedy.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=stars_comedy_movie.json&plugin_category=%D9%86%D8%AC%D9%88%D9%85+%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "نجوم هوليوود الذهبية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_golden.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=stars_golden_movie.json&plugin_category=%D9%86%D8%AC%D9%88%D9%85+%D9%87%D9%88%D9%84%D9%8A%D9%88%D9%88%D8%AF+%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "ممثلون آخرون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_actors2.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=actors2_movie.json&plugin_category=%D9%85%D9%85%D8%AB%D9%84%D9%88%D9%86+%D8%A2%D8%AE%D8%B1%D9%88%D9%86&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "ممثلات أخريات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_actresses2.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=actresses2_movie.json&plugin_category=%D9%85%D9%85%D8%AB%D9%84%D8%A7%D8%AA+%D8%A3%D8%AE%D8%B1%D9%8A%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "نجوم أوروبا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_stars_europe.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=stars_europe_movie.json&plugin_category=%D9%86%D8%AC%D9%88%D9%85+%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "مخرجون من العالم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_directors_world.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=directors_world_movie.json&plugin_category=%D9%85%D8%AE%D8%B1%D8%AC%D9%88%D9%86+%D9%85%D9%86+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "مؤلفو الموسيقى",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_composers.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=composers_movie.json&plugin_category=%D9%85%D8%A4%D9%84%D9%81%D9%88+%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "name": "ممثلون آخرون",
+ "icon": "",
+ "list": [
+  {
+   "name": "آل باتشينو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Al+Pacino&sort_by=popularity.desc"
+  },
+  {
+   "name": "روبرت دي نيرو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Robert+De+Niro&sort_by=popularity.desc"
+  },
+  {
+   "name": "توم هانكس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Tom+Hanks&sort_by=popularity.desc"
+  },
+  {
+   "name": "ويل سميث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Will+Smith&sort_by=popularity.desc"
+  },
+  {
+   "name": "كيانو ريفز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Keanu+Reeves&sort_by=popularity.desc"
+  },
+  {
+   "name": "هيو جاكمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Hugh+Jackman&sort_by=popularity.desc"
+  },
+  {
+   "name": "رايان غوسلينغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ryan+Gosling&sort_by=popularity.desc"
+  },
+  {
+   "name": "جاك نيكلسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Jack+Nicholson&sort_by=popularity.desc"
+  },
+  {
+   "name": "أنتوني هوبكنز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Anthony+Hopkins&sort_by=popularity.desc"
+  },
+  {
+   "name": "ميل غيبسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Mel+Gibson&sort_by=popularity.desc"
+  },
+  {
+   "name": "بروس ويليس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Bruce+Willis&sort_by=popularity.desc"
+  },
+  {
+   "name": "ليام نيسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_11.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Liam+Neeson&sort_by=popularity.desc"
+  },
+  {
+   "name": "راسل كرو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_12.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Russell+Crowe&sort_by=popularity.desc"
+  },
+  {
+   "name": "خواكين فينيكس",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_13.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Joaquin+Phoenix&sort_by=popularity.desc"
+  },
+  {
+   "name": "كيليان ميرفي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_14.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Cillian+Murphy&sort_by=popularity.desc"
+  },
+  {
+   "name": "توم هاردي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_15.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Tom+Hardy&sort_by=popularity.desc"
+  },
+  {
+   "name": "بن أفليك",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_16.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Ben+Affleck&sort_by=popularity.desc"
+  },
+  {
+   "name": "مارك والبرغ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_17.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Mark+Wahlberg&sort_by=popularity.desc"
+  },
+  {
+   "name": "كريس هيمسوورث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_18.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Chris+Hemsworth&sort_by=popularity.desc"
+  },
+  {
+   "name": "كريس إيفانز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_19.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Chris+Evans&sort_by=popularity.desc"
+  },
+  {
+   "name": "كولين فاريل",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_20.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Colin+Farrell&sort_by=popularity.desc"
+  },
+  {
+   "name": "جيرارد بتلر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_21.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Gerard+Butler&sort_by=popularity.desc"
+  },
+  {
+   "name": "إدوارد نورتون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_22.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Edward+Norton&sort_by=popularity.desc"
+  },
+  {
+   "name": "بينيديكت كامبرباتش",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/actors2_23.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_cast=Benedict+Cumberbatch&sort_by=popularity.desc"
+  }
+ ]
+}

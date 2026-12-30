@@ -1,0 +1,61 @@
+{
+ "name": "مؤلفو الموسيقى",
+ "icon": "",
+ "list": [
+  {
+   "name": "هانز زيمر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_00.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Hans+Zimmer&sort_by=popularity.desc"
+  },
+  {
+   "name": "جون ويليامز",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_01.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=John+Williams&sort_by=popularity.desc"
+  },
+  {
+   "name": "إنيو موريكوني",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_02.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Ennio+Morricone&sort_by=popularity.desc"
+  },
+  {
+   "name": "هوارد شور",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_03.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Howard+Shore&sort_by=popularity.desc"
+  },
+  {
+   "name": "داني إلفمان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_04.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Danny+Elfman&sort_by=popularity.desc"
+  },
+  {
+   "name": "جيمس هورنر",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_05.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=James+Horner&sort_by=popularity.desc"
+  },
+  {
+   "name": "جيري غولدسميث",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_06.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Jerry+Goldsmith&sort_by=popularity.desc"
+  },
+  {
+   "name": "ألكسندر ديسبلا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_07.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Alexandre+Desplat&sort_by=popularity.desc"
+  },
+  {
+   "name": "مايكل جياكينو",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_08.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Michael+Giacchino&sort_by=popularity.desc"
+  },
+  {
+   "name": "لودفيغ غورانسون",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_09.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Ludwig+G%C3%B6ransson&sort_by=popularity.desc"
+  },
+  {
+   "name": "جو هيسايشي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/composers_10.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_crew=Joe+Hisaishi&sort_by=popularity.desc"
+  }
+ ]
+}

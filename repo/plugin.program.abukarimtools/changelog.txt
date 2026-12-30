@@ -1,3 +1,14 @@
+v5.2.98  (2026-12-30)
+- Ready Libraries: from 100 to about 300. New: every platform by genre, the
+  platforms' own series, networks and studios, 28 more countries by genre, countries
+  by year / decade, genres by decade / around the world, Arabic by year, decade
+  and country, Ramadan by region, coming soon, best rated / highest grossing /
+  hidden gems, more stars, directors and composers, children / anime /
+  documentaries. All TMDb: no key, no account.
+  * New one-row choice "One row, a tile per section": it opens them all.
+  * There is no fixed limit; the question about slower opening still comes above
+    14 rows in one section. Earlier choices are kept.
+
 v5.2.97  (2026-12-30)
 - YouTube player bar: a video could pause "by itself" (kodi.log 2026-12-30
   15:16:44, paused for four minutes). The bar takes about a second to come up
