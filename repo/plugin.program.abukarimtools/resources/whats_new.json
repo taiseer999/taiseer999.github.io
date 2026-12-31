@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.3.3",
+      "en": [
+        "Ready Libraries, My Plex and Nuvio: the lists of Dex Hub show up now, by name."
+      ],
+      "ar": [
+        "مكتبات جاهزة، «مكتباتي من Plex وNuvio»: تظهر الآن قوائم Dex Hub بأسمائها."
+      ]
+    },
+    {
       "v": "5.3.2",
       "en": [
         "Ready Libraries: My Plex and Nuvio - add your own libraries from DPlex, Dex Hub, MegaNexus or PlexKodiConnect as rows on Home, Movies or TV Shows."

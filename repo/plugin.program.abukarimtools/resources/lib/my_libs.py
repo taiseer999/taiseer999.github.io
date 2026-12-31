@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 """
-my_libs.py - ABUKARIM TOOLS (5.3.2)
+my_libs.py - ABUKARIM TOOLS (5.3.2; Dex Hub's menu since 5.3.3)
 
 "My Plex and Nuvio" (مكتباتي من Plex وNuvio), in Ready Libraries: the user's own
 libraries as Arctic Fuse 3 widget rows. They differ on every box, so nothing
@@ -17,6 +17,13 @@ with a Stacked_Folder row under it. The rows carry a guid starting with
 "guid-abkm"; the widget files themselves are the only record, so a restored
 backup brings everything back, and widget_keep.py treats them as the user's.
 
+Dex Hub's root is no folder any more: while a busy dialog is up (ours, during
+the read) it takes the call for a launch, fails the listing and opens its own
+Home window (routes/simple_entry.py home / _home_ui_wanted). Its
+action=home_classic always lists its menu; _root() uses it where it exists.
+Links that are no lists (search opens a keyboard, sign-in, settings, "More",
+the way back) are left out of the pages.
+
 An address can hold a server token: no address is ever written to the log.
 """
 import hashlib
@@ -25,6 +32,7 @@ import os
 import re
 import threading
 import time
+from urllib.parse import parse_qsl, urlsplit
 
 import xbmc
 import xbmcgui
@@ -45,6 +53,18 @@ SOURCES = (
 )
 WAIT_S = 45                      # a server that does not answer must not hold the page
 PROBE_S = 15
+SLOW = 'slow'
+# add-ons whose root may open a window -> (file, word in it) that shows the menu's own address
+CLASSIC = ('plugin.video.dexhub', 'plugin.video.meganexus')
+CLASSIC_IN = ('resources/lib/routes/simple_entry.py', "'home_classic'")
+# Dex Hub / MegaNexus pages that are no lists of titles
+NO_LIST = re.compile(r'(?:^|_)(?:search|login|logout|connect|settings|setup|accounts?|refresh)(?:_|$)'
+                     r'|^(?:providers|home|home_ui|home_classic|nuvio_sync_menu|collection_set_\w+)$')
+MORE = ('المزيد', 'الصفحة التالية', 'more', 'next page')
+# their menu's names say neither the service nor, in Arabic, the list: action (media) -> string
+NAMES = {'continue': 32975, 'nextup': 32976, 'favorites': 32977, 'nuvio_home_media movie': 32978,
+         'nuvio_home_media series': 32979, 'collection_sets': 32980,
+         'silo_menu': 'Silo'}
 TITLES = ('movie', 'tvshow', 'season', 'episode', 'musicvideo')
 
 
@@ -64,7 +84,7 @@ def _query(path):
 
 
 def listing(path, wait=WAIT_S):
-    """The entries of a folder; None = it failed or did not answer in time."""
+    """The entries of a folder; None = it failed, SLOW = no answer in time."""
     box = {}
 
     def work():
@@ -81,6 +101,7 @@ def listing(path, wait=WAIT_S):
             return None
     if t.is_alive():
         _log('no answer after %d s' % wait, xbmc.LOGWARNING)
+        return SLOW
     return box.get('got')
 
 
@@ -102,15 +123,53 @@ def _icon(f):
     return art.get('icon') or art.get('thumb') or art.get('poster') or f.get('thumbnail') or 'DefaultFolder.png'
 
 
-def folders(aid, path, root):
-    """The sub-folders to show; titles (a show is a folder too) are left out."""
+def _root(source):
+    aid, _name, _what, root = source
+    if aid in CLASSIC:
+        try:
+            with open(os.path.join(xbmcvfs.translatePath('special://home/addons/%s/' % aid), *CLASSIC_IN[0].split('/')),
+                      'r', encoding='utf-8') as f:
+                if CLASSIC_IN[1] in f.read():
+                    return 'plugin://%s/?action=home_classic' % aid
+        except Exception:
+            pass
+    return root
+
+
+def _args(path):
+    return dict(parse_qsl(urlsplit(path).query))
+
+
+def _is_list(f, seen):
+    """False for the links of a Dex Hub page that are no lists. seen = the
+    arguments of the pages on the way here."""
+    a = _args(f['file'])
+    if NO_LIST.search(a.get('action') or '') or a in seen or _label(f).lower() in MORE:
+        return False
+    return True
+
+
+def folders(aid, path, root, seen=()):
+    """(sub-folders to show, does the page hold titles?), or None / SLOW.
+    Titles (a show is a folder too) are not sub-folders."""
     got = _busy(path)
-    if got is None:
-        return None
+    if got is None or got == SLOW:
+        _log('%s: "%s" %s' % (aid, _args(path).get('action') or 'root', 'did not answer in time' if got else 'gave no list'),
+             xbmc.LOGWARNING)
+        return got
+    if aid in CLASSIC:
+        got = [f for f in got if _is_list(f, seen)]
+        if path == root:
+            for f in got:
+                a = _args(f['file'])
+                name = NAMES.get(' '.join(x for x in (a.get('action'), a.get('media')) if x))
+                if name:
+                    f['label'] = T(name) if isinstance(name, int) else name
+    titles = any(f.get('type') in TITLES or f.get('filetype') == 'file' for f in got)
     out = [f for f in got if f.get('filetype') == 'directory' and f.get('type') not in TITLES and _label(f)]
     if aid == PKC and path == root:              # Kodi's own nodes are not Plex; PKC names its nodes Plex-<id>
         out = [f for f in out if re.match(r'library://video/plex-', f['file'], re.I)]
-    return out
+    return out, titles
 
 
 def installed():
@@ -162,7 +221,8 @@ def _row(num, name, path, branch, wide):
 
 def _kind(path):
     """(folder of folders?, wide pictures?) of a list, from its first entries."""
-    got = (_busy(path, PROBE_S) or [])[:10]
+    got = _busy(path, PROBE_S)
+    got = got[:10] if isinstance(got, list) else []
     if not got:
         return False, False
     if any(f.get('type') in TITLES or f.get('filetype') != 'directory' for f in got):
@@ -227,17 +287,20 @@ def _place(picks):
 
 
 def _browse(source):
-    aid, name, _what, root = source
+    aid, name = source[:2]
+    root = _root(source)
     added, stack = 0, [(name, root, 0)]
     cache = {}
     while stack:
         title, path, pos = stack[-1]
         if path not in cache:
-            cache[path] = folders(aid, path, root)
-        subs = cache[path]
-        if subs is None or (not subs and len(stack) == 1):
+            cache[path] = folders(aid, path, root, [_args(p) for _t, p, _n in stack])
+        page = cache[path]
+        subs, titles = page if isinstance(page, tuple) else ((), False)
+        if not subs and (not titles or len(stack) == 1):
             cache.pop(path)
-            xbmcgui.Dialog().ok(TITLE, T(32970) % name)
+            xbmcgui.Dialog().ok(TITLE, T(32974) % (title, WAIT_S) if page == SLOW else T(32973) % title if page is None
+                                else T(32970) % title)
             stack.pop()
             continue
         made = {str(it.get('path')) for _f, it in current()}

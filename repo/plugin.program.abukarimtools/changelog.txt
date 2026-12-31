@@ -1,3 +1,12 @@
+v5.3.3  (2026-12-31)
+- My Plex and Nuvio: Dex Hub said "No lists came from Dex Hub" although it was
+  signed in, and its own Home opened behind the message. Dex Hub fails a read
+  of its root while a busy dialog is up and opens its window instead; its
+  menu is read now (action=home_classic). MegaNexus too, where it has it.
+  Search, sign-in, settings, "More" and links back are left out of the pages.
+- The message says what happened: the add-on failed, the server did not
+  answer, or the page is empty.
+
 v5.3.2  (2026-12-31)
 - Ready Libraries: new "My Plex and Nuvio" - your own libraries as rows. The
   lists are read live from the installed add-ons (DPlex, Dex Hub, MegaNexus,

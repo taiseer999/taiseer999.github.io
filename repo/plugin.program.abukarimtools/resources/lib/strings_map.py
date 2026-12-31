@@ -73,7 +73,7 @@ ID ranges:
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
-  32900-32972  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96), Keep My Widgets (5.3.0, 5.3.1), My Plex and Nuvio (5.3.2)
+  32900-32980  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96), Keep My Widgets (5.3.0, 5.3.1), My Plex and Nuvio (5.3.2, 5.3.3)
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
   32732-32733  Look: AB Tools skin-style icons (5.2.16)
@@ -1768,7 +1768,16 @@ STRINGS = {
     32967: ('Where should it appear?', 'أين تريد أن تظهر؟'),
     32968: ('Lists added: %d', 'القوائم التي أُضيفت: %d'),
     32969: ('Already added there', 'مضافة هناك من قبل'),
-    32970: ('No lists came from %s. Check that you are signed in to it and that the server is running, then try again.', 'لم تصل أي قوائم من %s. تأكد من تسجيل الدخول فيها ومن أن الخادم يعمل، ثم أعد المحاولة.'),
+    32970: ('There are no lists in %s. If it needs an account, sign in to it in the add-on first.', 'لا توجد قوائم في %s. إن كانت تحتاج إلى حساب، فسجّل الدخول من داخل الإضافة أولًا.'),
     32971: ('Added', 'مضافة'),
     32972: ('No add-on with your Plex or Nuvio libraries is installed: DPlex, Dex Hub, MegaNexus or PlexKodiConnect.', 'لا توجد إضافة مثبّتة تعرض مكتباتك من Plex أو Nuvio، مثل DPlex أو Dex Hub أو MegaNexus أو PlexKodiConnect.'),
+    # 5.3.3: what went wrong, and Dex Hub's menu by name
+    32973: ('%s returned no list: the request failed inside the add-on. Try again, and send kodi.log if it stays like this.', 'لم تُرجع %s أي قائمة، فقد فشل الطلب داخل الإضافة. أعد المحاولة، وأرسل kodi.log إن تكرر ذلك.'),
+    32974: ('%s did not answer within %d seconds. Check that the server is running, then try again.', 'لم تستجب %s خلال %d ثانية. تأكد من أن الخادم يعمل، ثم أعد المحاولة.'),
+    32975: ('Continue Watching', 'متابعة المشاهدة'),
+    32976: ('Next Up', 'الحلقة التالية'),
+    32977: ('Favorites', 'المفضلة'),
+    32978: ('Nuvio Movies', 'أفلام Nuvio'),
+    32979: ('Nuvio TV Shows', 'مسلسلات Nuvio'),
+    32980: ('Collections', 'المجموعات'),
 }

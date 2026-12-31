@@ -5721,7 +5721,7 @@ msgid "Already added there"
 msgstr ""
 
 msgctxt "#32970"
-msgid "No lists came from %s. Check that you are signed in to it and that the server is running, then try again."
+msgid "There are no lists in %s. If it needs an account, sign in to it in the add-on first."
 msgstr ""
 
 msgctxt "#32971"
@@ -5730,5 +5730,37 @@ msgstr ""
 
 msgctxt "#32972"
 msgid "No add-on with your Plex or Nuvio libraries is installed: DPlex, Dex Hub, MegaNexus or PlexKodiConnect."
+msgstr ""
+
+msgctxt "#32973"
+msgid "%s returned no list: the request failed inside the add-on. Try again, and send kodi.log if it stays like this."
+msgstr ""
+
+msgctxt "#32974"
+msgid "%s did not answer within %d seconds. Check that the server is running, then try again."
+msgstr ""
+
+msgctxt "#32975"
+msgid "Continue Watching"
+msgstr ""
+
+msgctxt "#32976"
+msgid "Next Up"
+msgstr ""
+
+msgctxt "#32977"
+msgid "Favorites"
+msgstr ""
+
+msgctxt "#32978"
+msgid "Nuvio Movies"
+msgstr ""
+
+msgctxt "#32979"
+msgid "Nuvio TV Shows"
+msgstr ""
+
+msgctxt "#32980"
+msgid "Collections"
 msgstr ""
 
