@@ -1,3 +1,17 @@
+v5.3.1  (2026-12-31)
+- Installation Wizard: new page "Your widgets in <backup>" before Widgets
+  Layout - As in the backup / New layout with my widgets / New layout only.
+  Shown for the backup being restored, and on a new installation also when
+  nothing is restored but a backup with widgets is found on the box or a USB
+  stick (then only the widgets are taken from it). For a backup made before
+  5.3.0 the rows to keep are picked from a list.
+- Backup: TMDb Helper's custom nodes (its nodes folder) are included now;
+  widget rows that open them were empty after a restore on another box.
+- Restore: the Ready Libraries picks are read back from the restored rows (AB
+  Tools' own settings are not part of a backup), so the page shows them ticked
+  and saving it no longer removes them. The widgets of before the restore are
+  backed up first.
+
 v5.3.0  (2026-12-31)
 - New: Keep My Widgets (Home screen page, and the switches page of the
   Installation Wizard) - Automatic (default) / Ask each time / Off. New Look

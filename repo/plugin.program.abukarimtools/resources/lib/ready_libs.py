@@ -300,6 +300,19 @@ def apply(hubs):
     return {hub: _write_hub(hub, num, hubs.get(hub) or []) for hub, num in HUBS}
 
 
+def adopt():
+    """5.3.1: the picks as the rows in the hub files show them - after a
+    restore, which brings the rows but never AB Tools' own folder."""
+    found = {}
+    for hub, num in HUBS:
+        have = {it['guid'] for it in _read(hub_file(num)) or [] if ours(it)}
+        found[hub] = [x['key'] for x in index()['libs'] if have and hub in hubs_of(x)
+                      and any(items[0]['guid'] in have for items in rows(hub, [x['key']]))]
+    if found != {h: list(state().get(h) or []) for h, _n in HUBS}:
+        _save(found)
+        _log('picks taken from the rows: %s' % {h: len(v) for h, v in found.items()})
+
+
 def ensure():
     """Boot: a hub file with none of our rows although some are ticked for it
     (restore, Widgets Layout, a skin profile). Returns the files written."""

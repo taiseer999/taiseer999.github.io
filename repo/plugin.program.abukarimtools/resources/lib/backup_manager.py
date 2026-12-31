@@ -58,6 +58,11 @@ EXCLUDED_ADDONS = [
 PARTIAL_ADDONS = {
     'plugin.video.themoviedb.helper': {'settings.xml'},
 }
+#  ... and these sub-folders are kept whole (5.3.1: the user's own TMDb Helper
+#  nodes - widget rows open them, and were empty on a new box without them)
+PARTIAL_FOLDERS = {
+    'plugin.video.themoviedb.helper': ('nodes',),
+}
 
 #  Partial SKIP: for these addons EVERYTHING is kept EXCEPT these filenames.
 #  Format:  { addon_id: set_of_filenames_to_skip }
@@ -207,6 +212,10 @@ class BackupManager:
         False cancels. Returns (members, cancelled)."""
         members = zf.namelist()
         total = len(members)
+        menus = 'script.skinvariables' in include_skin
+        if menus:
+            from resources.lib import widget_keep
+            widget_keep.boot()                  # 5.3.1: the widgets of before the restore
         self._guisettings = None
         self._manifest = None
         self._repos_added = []
@@ -334,6 +343,8 @@ class BackupManager:
                 _log('Could not restore %s: %s' % (member, e),
                      xbmc.LOGWARNING)
 
+        if menus:
+            widget_keep.restored(members)       # 5.3.1
         return total, False
 
     def _do_restore(self, dialog, include_skin):
@@ -498,9 +509,11 @@ class BackupManager:
                 allowed = PARTIAL_ADDONS[addon_id]
                 _log('Partially including %s (keeping: %s)'
                      % (addon_id, ', '.join(allowed)))
+                folders = PARTIAL_FOLDERS.get(addon_id, ())
                 for root, dirs, files in os.walk(addon_dir):
+                    top = os.path.relpath(root, addon_dir).replace('\\', '/').split('/')[0]
                     for fname in files:
-                        if fname in allowed:
+                        if fname in allowed or top in folders:
                             abs_path = os.path.join(root, fname)
                             rel      = os.path.relpath(abs_path, self.userdata_path)
                             arc_name = rel.replace('\\', '/')

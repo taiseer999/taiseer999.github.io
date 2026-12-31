@@ -625,10 +625,11 @@ def once_pending():
         return False
 
 
-def apply(silent=False, auto=False):
+def apply(silent=False, auto=False, widgets=None):
     """Copy everything, then rebuild + reload. Returns True on success.
     auto (5.0.4): the re-apply after an AF3 update - no new backup, and the
-    hub settings saved by the first apply stay the ones Restore puts back."""
+    hub settings saved by the first apply stay the ones Restore puts back.
+    widgets (5.3.1): the wizard's answer about the user's rows (widget_keep)."""
     title = T(32494)
     dlg = xbmcgui.Dialog()
     af3 = _af3_dir()
@@ -680,7 +681,7 @@ def apply(silent=False, auto=False):
             _log('New Look menus put in once for AF3 %s (built in from now on)' % _af3_version())
     else:
         from resources.lib import widget_keep
-        snap = widget_keep.before()               # 5.3.0: the user's own widget rows
+        snap = widget_keep.before(widgets)        # 5.3.0: the user's own widget rows
         counts = {k: _copy(v) for k, v in plan.items()}
         _arabic_widgets()                         # 5.2.39
         try:                                      # 5.2.63: icons read from the resource add-on

@@ -2,6 +2,17 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.3.1",
+      "en": [
+        "Installation Wizard: choose what happens to the widgets in your backup - all as they were, a new layout with the rows you added, or a new layout only. On a new installation the widgets can be taken from a backup without restoring the rest.",
+        "Backups now include your TMDb Helper custom lists, so widgets that use them work after a restore."
+      ],
+      "ar": [
+        "معالج الإعداد: اختر مصير الودجات في نسختك الاحتياطية، إما كما كانت، أو ترتيب جديد مع الصفوف التي أضفتها، أو ترتيب جديد فقط. وفي التثبيت الجديد يمكن أخذ الودجات وحدها من النسخة دون استعادة بقيتها.",
+        "تشمل النسخ الاحتياطية الآن قوائم TMDb Helper المخصصة، فتعمل الودجات التي تعتمد عليها بعد الاستعادة."
+      ]
+    },
+    {
       "v": "5.3.0",
       "en": [
         "New: Keep My Widgets - rows you added stay when New Look or a Widgets Layout is applied. Automatic, ask each time, or off; also in the Installation Wizard.",

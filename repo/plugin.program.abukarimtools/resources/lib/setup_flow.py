@@ -468,6 +468,24 @@ def ask_layout(ctx, monitor):
                                 settle=lambda s: ctx._settle(monitor, s))
 
 
+def ask_widgets(answers, phone, prev=None):
+    """5.3.1: what happens to the widgets of a backup: the one restored in this
+    setup, else the newest one on the box or a USB stick that has any."""
+    from resources.lib import widget_keep
+    try:
+        path = answers.get('restore')
+        if path:
+            return widget_keep.ask_setup(path, True, prev)
+        if 'restore' in phone:
+            return None
+        for _mtime, _size, p in find_backups():
+            if widget_keep.read_zip(p):
+                return widget_keep.ask_setup(p, False, prev)
+    except Exception:
+        _log('widgets question failed (left out):\n%s' % traceback.format_exc(), xbmc.LOGWARNING)
+    return None
+
+
 def ask_lists(ctx, monitor):
     from resources.lib import trakt_hubs
     return trakt_hubs.choose(wait_clear=lambda: ctx._wait_no_modal(monitor),
@@ -501,12 +519,21 @@ def summary_text(answers):
         T(30926) % part('addons', ', '.join(names.get(a, a) for a in answers.get('addons') or [])
                         or T(30931)),
         T(30927) % part('layout', _mode_label('layout', answers.get('layout'))),
+    ] + ([T(32961) % _widgets_summary(answers)] if answers.get('widgets') else []) + [
         T(30928) % part('lists', _mode_label('lists', answers.get('lists'))),
         T(30976) % _toggles_summary(answers),
         T(30980) % _auth_summary(answers),
         T(30942),
     ]
     return '[CR]'.join(lines)
+
+
+def _widgets_summary(answers):
+    try:
+        from resources.lib import widget_keep
+        return widget_keep.setup_label(answers.get('widgets'))
+    except Exception:
+        return ''
 
 
 def _toggles_summary(answers):
@@ -576,7 +603,11 @@ def ask_all(ctx, monitor, phone):
             answers['addons'] = ask_addons(None if first else answers.get('addons'))
         if 'layout' not in phone:
             ctx._overlay('step', 30630)
-            answers['layout'] = ask_layout(ctx, monitor)
+            answers['widgets'] = ask_widgets(answers, phone, None if first else answers.get('widgets'))
+            if (answers['widgets'] or {}).get('what') == 'same':
+                answers['layout'] = 'keep'            # the backup's widgets are the layout
+            else:
+                answers['layout'] = ask_layout(ctx, monitor)
         if 'lists' not in phone and 'anime' not in phone:
             ctx._overlay('step', 30660)
             answers['lists'] = ask_lists(ctx, monitor)
@@ -708,6 +739,11 @@ def _s_layout(ctx, monitor, st):
     if keep:                                          # 5.3.0: counts for this step already
         from resources.lib import widget_keep
         widget_keep.set_mode(keep)
+    widgets = st['answers'].get('widgets')
+    if widgets:                                       # 5.3.1: the page about the backup's widgets
+        from resources.lib import widget_keep
+        st['steps']['layout']['changed'] = True
+        return OK if widget_keep.apply_setup(widgets, mode, af3_shortcuts.apply) else FAILED
     return OK if af3_shortcuts.apply(mode) else FAILED
 
 
@@ -835,7 +871,8 @@ def _may_reload(key, st):
     that could not reload anything cost ~40 s of a 194 s run)."""
     a = st['answers']
     if key == 'layout':
-        return a.get('layout') in ('light', 'moderate', 'full')   # 5.2.71: Light = New Look
+        return a.get('layout') in ('light', 'moderate', 'full') or \
+            (a.get('widgets') or {}).get('what') in ('same', 'rows')   # 5.2.71: Light = New Look; 5.3.1: widgets
     if key == 'language':
         if not a.get('arabic', True):
             return False

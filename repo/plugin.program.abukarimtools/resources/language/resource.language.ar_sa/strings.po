@@ -5652,3 +5652,39 @@ msgctxt "#32952"
 msgid "The backup could not be restored."
 msgstr "تعذّرت استعادة النسخة."
 
+msgctxt "#32953"
+msgid "Your widgets in %s"
+msgstr "ودجاتك في %s"
+
+msgctxt "#32954"
+msgid "As in the backup"
+msgstr "كما في النسخة الاحتياطية"
+
+msgctxt "#32955"
+msgid "Every widget row and its order, without choosing a new layout"
+msgstr "كل صفوف الودجات بترتيبها، دون اختيار ترتيب جديد"
+
+msgctxt "#32956"
+msgid "New layout with my widgets"
+msgstr "ترتيب جديد مع ودجاتي"
+
+msgctxt "#32957"
+msgid "Choose a layout next; the rows you added are put into it (%d)"
+msgstr "تختار الترتيب في الخطوة التالية، وتُضاف إليه الصفوف التي أضفتها (%d)"
+
+msgctxt "#32958"
+msgid "New layout only"
+msgstr "ترتيب جديد فقط"
+
+msgctxt "#32959"
+msgid "Without the widgets of the backup"
+msgstr "دون ودجات النسخة الاحتياطية"
+
+msgctxt "#32960"
+msgid "New layout with %d of my rows"
+msgstr "ترتيب جديد مع %d من صفوفي"
+
+msgctxt "#32961"
+msgid "Widgets: %s"
+msgstr "الودجات: %s"
+

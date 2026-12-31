@@ -73,7 +73,7 @@ ID ranges:
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
-  32900-32952  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96), Keep My Widgets (5.3.0)
+  32900-32961  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96), Keep My Widgets (5.3.0, 5.3.1)
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
   32732-32733  Look: AB Tools skin-style icons (5.2.16)
@@ -1749,4 +1749,14 @@ STRINGS = {
     32950: ('After the layout changes: %s', 'بعد تغيير الترتيب: %s'),
     32951: ('Home', 'الرئيسية'),
     32952: ('The backup could not be restored.', 'تعذّرت استعادة النسخة.'),
+    # 5.3.1: Installation Wizard - the widgets of a backup
+    32953: ('Your widgets in %s', 'ودجاتك في %s'),
+    32954: ('As in the backup', 'كما في النسخة الاحتياطية'),
+    32955: ('Every widget row and its order, without choosing a new layout', 'كل صفوف الودجات بترتيبها، دون اختيار ترتيب جديد'),
+    32956: ('New layout with my widgets', 'ترتيب جديد مع ودجاتي'),
+    32957: ('Choose a layout next; the rows you added are put into it (%d)', 'تختار الترتيب في الخطوة التالية، وتُضاف إليه الصفوف التي أضفتها (%d)'),
+    32958: ('New layout only', 'ترتيب جديد فقط'),
+    32959: ('Without the widgets of the backup', 'دون ودجات النسخة الاحتياطية'),
+    32960: ('New layout with %d of my rows', 'ترتيب جديد مع %d من صفوفي'),
+    32961: ('Widgets: %s', 'الودجات: %s'),
 }

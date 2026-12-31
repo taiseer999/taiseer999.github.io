@@ -26,6 +26,12 @@ during setup, where nothing may ask, only Ready Libraries rows are kept.
 Rows of Trakt Lists, Streaming Services and the anime rows have their own
 saved picks and come back through trakt_hubs.ensure().
 
+Installation Wizard (5.3.1, setup_flow.ask_widgets): when a backup of AB Tools
+is restored - or only lies on the box or a USB stick - the wizard asks what to
+do with the widgets in it: as in the backup / the new layout plus the user's
+rows / the new layout only. ask_setup() asks, apply_setup() does it in the
+layout step, with the rows read straight from the backup zip.
+
 Modes (widget_keep.json): auto (default), ask, off. Backups are made in every
 mode: before each replacement and at boot when something changed (10 kept).
 """
@@ -33,6 +39,7 @@ import json
 import os
 import re
 import time
+import zipfile
 
 import xbmc
 import xbmcgui
@@ -53,6 +60,9 @@ MODES = ((AUTO, 32940), (ASK, 32941), (OFF, 32942))
 KEPT = 10
 READY = 'guid-abkl'
 OWN_PICKS = ('guid-abkt', 'guid-abks', 'guid-abkn')     # trakt_hubs, streaming_rows, anime rows
+SAME, ROWS, NEW = 'same', 'rows', 'new'          # answers of the wizard's page
+_ZIP_NODES = 'addon_data/script.skinvariables/nodes/%s/' % AF3_ID
+_ZIP_TMDBH = 'addon_data/plugin.video.themoviedb.helper/nodes/'
 ASK_MS = 90000                       # no answer = every row is kept
 _FILE = re.compile(r'^skinvariables-shortcut-(?:home|\d+)widgets\.json$')
 
@@ -230,10 +240,10 @@ def _new_look_on():
         return False
 
 
-def _base(files):
-    """(guids, paths, certain)"""
+def _base(files, src=None):
+    """(guids, paths, certain). src: the backup the files come from."""
     ship = _shipped()
-    note = _load(os.path.join(NODES, BASE))
+    note = src['note'] if src else _load(os.path.join(NODES, BASE))
     if isinstance(note, dict) and note.get('guids'):
         have = {_guid(it) for rows in files.values() for it in rows}
         guids = set(note['guids'])
@@ -242,12 +252,12 @@ def _base(files):
             for name, p in (note.get('paths') or {}).items():
                 ship['paths'].setdefault(name, set()).update(p)
             return guids | ship['guids'], ship['paths'], True
-    return ship['guids'], ship['paths'], _new_look_on()
+    return ship['guids'], ship['paths'], not src and _new_look_on()
 
 
-def _mine(files):
+def _mine(files, src=None):
     """({file: [[row, its stacked rows...]]} of the user's rows, certain)"""
-    guids, paths, certain = _base(files)
+    guids, paths, certain = _base(files, src)
     out = {}
     for name, rows in files.items():
         groups = []
@@ -288,10 +298,10 @@ def _where(name):
     return (xbmc.getInfoLabel(lab) if lab.startswith('$') else lab) or num
 
 
-def _choose(mine):
+def _choose(mine, wait=ASK_MS):
     flat = [(name, g) for name, gs in mine.items() for g in gs]
     li = [xbmcgui.ListItem(str(g[0].get('label') or g[0].get('path') or ''), _where(name)) for name, g in flat]
-    got = xbmcgui.Dialog().multiselect(T(32948), li, autoclose=ASK_MS, preselect=list(range(len(li))), useDetails=True)
+    got = xbmcgui.Dialog().multiselect(T(32948), li, autoclose=wait, preselect=list(range(len(li))), useDetails=True)
     if got is None:
         return mine                            # Back / no answer: nothing is lost
     out = {}
@@ -300,10 +310,12 @@ def _choose(mine):
     return out
 
 
-def before():
+def before(plan=None):
     """Call before the widget files are replaced. Never raises."""
     try:
         backup()
+        if plan:
+            return plan                        # the wizard asked already
         m, files = mode(), _files()
         if m == OFF or not files:
             return {'mine': {}, 'files': files, 'off': m == OFF}
@@ -353,14 +365,17 @@ def _insert(new, old, group, mine):
     return True
 
 
-def after(snap, restored=False):
+def after(snap, restored=False, same_layout=False):
     """Call once the files are replaced, before the menu rebuild. restored:
     New Look was taken out again, so the note of before it counts again.
+    same_layout: nothing was replaced, only the rows are added.
     Returns the number of rows put back. Never raises."""
     count = 0
     try:
         files = _files()
-        if restored:
+        if same_layout:
+            pass
+        elif restored:
             _set_base(_state().get('prev_base'))
             _set_state(prev_base=None)
         else:
@@ -369,7 +384,10 @@ def after(snap, restored=False):
             _set_base(_ids({n: [it for it in rows if not _guid(it).startswith(OWN_PICKS + (READY,))]
                             for n, rows in files.items()}))
         for name, groups in (snap.get('mine') or {}).items():
-            new = list(files.get(name) or [])
+            new = files.get(name)
+            if new is None:                    # no file of the user's yet: AF3 shows its own rows
+                new = _load(xbmcvfs.translatePath('special://home/addons/%s/shortcuts/%s' % (AF3_ID, name)))
+            new = [it for it in new or [] if isinstance(it, dict)]
             ids = {_guid(it) for g in groups for it in g}
             put = [g for g in groups if _insert(new, snap['files'][name], g, ids)]
             if put:
@@ -384,6 +402,163 @@ def after(snap, restored=False):
     except Exception as e:
         _log('after: %s' % e, xbmc.LOGERROR)
     return count
+
+
+# ───────────────────────── backups of the whole box (backup_manager) ─────────────────────────
+
+def restored(names):
+    """A backup was written over userdata; names = its members. The widget
+    files are now the backup's, so a note that is not from it goes, and
+    Ready Libraries learns its picks from the rows (they are not in the
+    backup: AB Tools' own folder never is). Never raises."""
+    try:
+        names = {n.replace('\\', '/').lstrip('/') for n in names}
+        mine = [n for n in names if n.startswith(_ZIP_NODES) and _FILE.match(n[len(_ZIP_NODES):])]
+        if not mine:
+            return
+        if _ZIP_NODES + BASE not in names:
+            _set_base(None)
+        _adopt()
+    except Exception as e:
+        _log('restored: %s' % e, xbmc.LOGWARNING)
+
+
+def _adopt():
+    from resources.lib import ready_libs
+    ready_libs.adopt()
+
+
+def read_zip(path):
+    """{'files', 'note', 'path'} of the AF3 widgets in a backup, or None."""
+    try:
+        with zipfile.ZipFile(path) as zf:
+            files, note = {}, None
+            for n in zf.namelist():
+                rel = n.replace('\\', '/').lstrip('/')
+                if not rel.startswith(_ZIP_NODES):
+                    continue
+                name = rel[len(_ZIP_NODES):]
+                if name != BASE and not _FILE.match(name):
+                    continue
+                try:
+                    data = json.loads(zf.read(n).decode('utf-8'))
+                except ValueError:
+                    continue
+                if name == BASE:
+                    note = data if isinstance(data, dict) else None
+                elif isinstance(data, list):
+                    files[name] = [it for it in data if isinstance(it, dict)]
+        return {'files': files, 'note': note, 'path': path} if any(files.values()) else None
+    except Exception as e:
+        _log('%s: %s' % (os.path.basename(path), e), xbmc.LOGWARNING)
+        return None
+
+
+def _zip_nodes(path):
+    """TMDb Helper's custom nodes of a backup that are not on the box: rows can open them."""
+    count = 0
+    with zipfile.ZipFile(path) as zf:
+        for n in zf.namelist():
+            rel = n.replace('\\', '/').lstrip('/')
+            name = rel[len(_ZIP_TMDBH):] if rel.startswith(_ZIP_TMDBH) else ''
+            dest = os.path.join(_DATA, 'plugin.video.themoviedb.helper', 'nodes', name)
+            if not name.endswith('.json') or '/' in name or os.path.exists(dest):
+                continue
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            with open(dest, 'wb') as f:
+                f.write(zf.read(n))
+            count += 1
+    return count
+
+
+# ───────────────────────── Installation Wizard ─────────────────────────
+
+def _row_id(name, group):
+    return '%s|%s' % (name, _guid(group[0]) or _path(group[0]))
+
+
+def ask_setup(path, restoring, prev=None):
+    """The wizard's page. path: the backup; restoring: it is restored as a
+    whole in this setup. {'path', 'what', 'rows'} or None (no widgets in it)."""
+    from resources.lib import dialog_guard
+    src = read_zip(path)
+    if not src:
+        return None
+    mine, certain = _mine(src['files'], src)
+    count = sum(len(gs) for gs in mine.values())
+    keys = [SAME] + ([ROWS] if count else []) + [NEW]
+    texts = {SAME: (32954, T(32955)), ROWS: (32956, T(32957) % count), NEW: (32958, T(32959))}
+    li = [xbmcgui.ListItem(T(texts[k][0]), texts[k][1]) for k in keys]
+    old = (prev or {}).get('what')
+    pos = dialog_guard.select(T(32953) % os.path.basename(path), li, useDetails=True,
+                              preselect=keys.index(old) if old in keys else 0 if restoring else len(keys) - 1)
+    # Back: nothing is lost from a backup being restored, nothing is brought in from another one
+    what = keys[pos] if pos is not None and pos >= 0 else (SAME if restoring else NEW)
+    out = {'path': path, 'what': what, 'restoring': bool(restoring)}
+    if what == ROWS:
+        if not certain:                        # made before 5.3.0: which rows are the user's is a guess
+            mine = _choose(mine, 0)
+        out['rows'] = [_row_id(name, g) for name, gs in mine.items() for g in gs]
+    return out
+
+
+def setup_label(ans):
+    if not ans:
+        return ''
+    if ans['what'] == ROWS:
+        return T(32960) % len(ans.get('rows') or [])
+    return T({SAME: 32954, NEW: 32958}[ans['what']])
+
+
+def _put_all(src):
+    """The backup's widget files as they are (the rest of it is not restored)."""
+    for name, rows in src['files'].items():
+        _dump(os.path.join(NODES, name), rows)
+    _set_base(src['note'])
+
+
+def apply_setup(ans, layout, apply_layout):
+    """The layout step. apply_layout(mode, plan) puts a layout in; layout is
+    None / 'keep' when none was chosen. Returns True / False."""
+    from resources.lib import skin_rebuild
+    what = ans['what']
+    src = read_zip(ans['path']) if what != NEW else None
+    if what != NEW and not src and ans.get('restoring'):
+        # the stick is gone, but its files are on the box since the restore step
+        src = {'files': _files(), 'note': _load(os.path.join(NODES, BASE)), 'path': ''}
+    if what != NEW and not (src and src['files']):
+        _log('setup: %s cannot be read any more' % ans['path'], xbmc.LOGWARNING)
+        what, src, failed = NEW, None, True
+    else:
+        failed = False
+    if src and src['path']:
+        try:
+            _zip_nodes(src['path'])
+        except Exception as e:
+            _log('TMDb Helper nodes: %s' % e, xbmc.LOGWARNING)
+    if what == SAME:
+        if not ans.get('restoring'):
+            backup()
+            _put_all(src)
+            _adopt()
+            skin_rebuild.force(AF3_ID)
+        return True
+    plan = {'mine': {}, 'files': {}, 'off': True}
+    if what == ROWS:
+        rows = set(ans.get('rows') or ())
+        mine, _certain = _mine(src['files'], src)
+        plan = {'files': src['files'], 'mine': {
+            n: [g for g in gs if _row_id(n, g) in rows] for n, gs in mine.items()}}
+    ok = True
+    if layout and layout != 'keep':
+        ok = apply_layout(layout, plan)        # calls before(plan) / after()
+    elif what == ROWS and not ans.get('restoring'):
+        backup()
+        if after(plan, same_layout=True):
+            skin_rebuild.force(AF3_ID)
+    if what == ROWS or ans.get('restoring'):   # also: rows left behind must not come back at boot
+        _adopt()
+    return bool(ok) and not failed
 
 
 # ───────────────────────── menu ─────────────────────────

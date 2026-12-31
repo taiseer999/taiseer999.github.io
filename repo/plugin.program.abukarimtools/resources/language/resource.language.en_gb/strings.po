@@ -5652,3 +5652,39 @@ msgctxt "#32952"
 msgid "The backup could not be restored."
 msgstr ""
 
+msgctxt "#32953"
+msgid "Your widgets in %s"
+msgstr ""
+
+msgctxt "#32954"
+msgid "As in the backup"
+msgstr ""
+
+msgctxt "#32955"
+msgid "Every widget row and its order, without choosing a new layout"
+msgstr ""
+
+msgctxt "#32956"
+msgid "New layout with my widgets"
+msgstr ""
+
+msgctxt "#32957"
+msgid "Choose a layout next; the rows you added are put into it (%d)"
+msgstr ""
+
+msgctxt "#32958"
+msgid "New layout only"
+msgstr ""
+
+msgctxt "#32959"
+msgid "Without the widgets of the backup"
+msgstr ""
+
+msgctxt "#32960"
+msgid "New layout with %d of my rows"
+msgstr ""
+
+msgctxt "#32961"
+msgid "Widgets: %s"
+msgstr ""
+

@@ -329,14 +329,15 @@ def _save_state(mode, ok):
         pass
 
 
-def apply(mode):
-    """Apply a choice. Returns True when the box ends up as requested."""
+def apply(mode, widgets=None):
+    """Apply a choice. Returns True when the box ends up as requested.
+    widgets (5.3.1): the wizard's answer about the user's rows (widget_keep)."""
     global _SESSION_LOCK
     if mode == LIGHT:
         # 5.2.71: Light = New Look, chosen by hand on this screen
         try:
             from resources.lib import af3_newlook
-            ok = bool(af3_newlook.apply(silent=True))
+            ok = bool(af3_newlook.apply(silent=True, widgets=widgets))
         except Exception as e:
             _log('Light (New Look) failed: %s' % e, xbmc.LOGERROR)
             ok = False
@@ -361,7 +362,7 @@ def apply(mode):
             _save_state(mode, False)
             return False
         from resources.lib import widget_keep
-        snap = widget_keep.before()               # 5.3.0: the user's own widget rows
+        snap = widget_keep.before(widgets)               # 5.3.0: the user's own widget rows
         n = _replace_from_zip(tmp)
         if n and AF3_ID in _LAST_SKINS:
             widget_keep.after(snap)
