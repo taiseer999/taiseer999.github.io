@@ -5688,3 +5688,47 @@ msgctxt "#32961"
 msgid "Widgets: %s"
 msgstr ""
 
+msgctxt "#32962"
+msgid "My Plex and Nuvio"
+msgstr ""
+
+msgctxt "#32963"
+msgid "Your own libraries, read from the add-ons on this device"
+msgstr ""
+
+msgctxt "#32964"
+msgid "Added lists"
+msgstr ""
+
+msgctxt "#32965"
+msgid "Add this list: %s"
+msgstr ""
+
+msgctxt "#32966"
+msgid "Tick lists on this page"
+msgstr ""
+
+msgctxt "#32967"
+msgid "Where should it appear?"
+msgstr ""
+
+msgctxt "#32968"
+msgid "Lists added: %d"
+msgstr ""
+
+msgctxt "#32969"
+msgid "Already added there"
+msgstr ""
+
+msgctxt "#32970"
+msgid "No lists came from %s. Check that you are signed in to it and that the server is running, then try again."
+msgstr ""
+
+msgctxt "#32971"
+msgid "Added"
+msgstr ""
+
+msgctxt "#32972"
+msgid "No add-on with your Plex or Nuvio libraries is installed: DPlex, Dex Hub, MegaNexus or PlexKodiConnect."
+msgstr ""
+

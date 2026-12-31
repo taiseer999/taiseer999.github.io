@@ -1,3 +1,12 @@
+v5.3.2  (2026-12-31)
+- Ready Libraries: new "My Plex and Nuvio" - your own libraries as rows. The
+  lists are read live from the installed add-ons (DPlex, Dex Hub, MegaNexus,
+  PlexKodiConnect): open a folder or tick several lists, then choose Home,
+  Movies or TV Shows. A folder of folders gets a Stacked Folder under it.
+  "Added lists" removes them again. A server that does not answer is given up
+  after 45 seconds, and no address is written to the log.
+- Keep My Widgets always treats these rows as the user's, also during setup.
+
 v5.3.1  (2026-12-31)
 - Installation Wizard: new page "Your widgets in <backup>" before Widgets
   Layout - As in the backup / New layout with my widgets / New layout only.

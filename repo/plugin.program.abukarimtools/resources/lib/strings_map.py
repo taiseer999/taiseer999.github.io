@@ -73,7 +73,7 @@ ID ranges:
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
-  32900-32961  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96), Keep My Widgets (5.3.0, 5.3.1)
+  32900-32972  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96), Keep My Widgets (5.3.0, 5.3.1), My Plex and Nuvio (5.3.2)
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
   32732-32733  Look: AB Tools skin-style icons (5.2.16)
@@ -1759,4 +1759,16 @@ STRINGS = {
     32959: ('Without the widgets of the backup', 'دون ودجات النسخة الاحتياطية'),
     32960: ('New layout with %d of my rows', 'ترتيب جديد مع %d من صفوفي'),
     32961: ('Widgets: %s', 'الودجات: %s'),
+    # 5.3.2: My Plex and Nuvio (my_libs.py)
+    32962: ('My Plex and Nuvio', 'مكتباتي من Plex وNuvio'),
+    32963: ('Your own libraries, read from the add-ons on this device', 'مكتباتك الخاصة، تُقرأ من الإضافات المثبّتة على هذا الجهاز'),
+    32964: ('Added lists', 'القوائم المضافة'),
+    32965: ('Add this list: %s', 'إضافة هذه القائمة: %s'),
+    32966: ('Tick lists on this page', 'تحديد قوائم من هذه الصفحة'),
+    32967: ('Where should it appear?', 'أين تريد أن تظهر؟'),
+    32968: ('Lists added: %d', 'القوائم التي أُضيفت: %d'),
+    32969: ('Already added there', 'مضافة هناك من قبل'),
+    32970: ('No lists came from %s. Check that you are signed in to it and that the server is running, then try again.', 'لم تصل أي قوائم من %s. تأكد من تسجيل الدخول فيها ومن أن الخادم يعمل، ثم أعد المحاولة.'),
+    32971: ('Added', 'مضافة'),
+    32972: ('No add-on with your Plex or Nuvio libraries is installed: DPlex, Dex Hub, MegaNexus or PlexKodiConnect.', 'لا توجد إضافة مثبّتة تعرض مكتباتك من Plex أو Nuvio، مثل DPlex أو Dex Hub أو MegaNexus أو PlexKodiConnect.'),
 }

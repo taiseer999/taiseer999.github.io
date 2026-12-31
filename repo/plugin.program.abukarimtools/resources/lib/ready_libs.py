@@ -386,6 +386,7 @@ def _choose(current, dbl):
         for key, en, arabic in idx['groups']:
             n = sum(x['key'] in chosen for x in shown[key])
             lis.append(_li(arabic if ar else en, T(32903) % (n, len(shown[key])), shown[key][0]['icon'] if shown[key] else ''))
+        lis.append(_li(T(32962), T(32963), 'DefaultAddonPVRClient.png'))
         lis.append(_li(T(32918), (T(32906) % skipped) if skipped else T(32930), 'DefaultAddonNone.png'))
         lis.append(_li(T(32904), T(32902) % len(chosen), 'DefaultAddonNone.png'))
         pos = xbmcgui.Dialog().select(T(32900), lis, preselect=pos, useDetails=True)
@@ -401,6 +402,9 @@ def _choose(current, dbl):
             chosen.clear()
         elif pos == len(lis) - 2:
             return 'hide'
+        elif pos == len(lis) - 3:                     # 5.3.2: the page writes its own rows, the ticks here stay
+            from resources.lib import my_libs
+            my_libs.run()
         else:
             key, en, arabic = idx['groups'][pos - 1 - len(one_row)]
             _pick_group(arabic if ar else en, shown[key], chosen, dbl)

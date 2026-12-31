@@ -58,7 +58,7 @@ BASE = 'abk_widgets_base.json'
 AUTO, ASK, OFF = 'auto', 'ask', 'off'
 MODES = ((AUTO, 32940), (ASK, 32941), (OFF, 32942))
 KEPT = 10
-READY = 'guid-abkl'
+READY = ('guid-abkl', 'guid-abkm')              # ready_libs, my_libs: always the user's
 OWN_PICKS = ('guid-abkt', 'guid-abks', 'guid-abkn')     # trakt_hubs, streaming_rows, anime rows
 SAME, ROWS, NEW = 'same', 'rows', 'new'          # answers of the wizard's page
 _ZIP_NODES = 'addon_data/script.skinvariables/nodes/%s/' % AF3_ID
@@ -381,7 +381,7 @@ def after(snap, restored=False, same_layout=False):
         else:
             _set_state(prev_base=_load(os.path.join(NODES, BASE)))
             # rows with saved picks of their own are never the layout's
-            _set_base(_ids({n: [it for it in rows if not _guid(it).startswith(OWN_PICKS + (READY,))]
+            _set_base(_ids({n: [it for it in rows if not _guid(it).startswith(OWN_PICKS + READY)]
                             for n, rows in files.items()}))
         for name, groups in (snap.get('mine') or {}).items():
             new = files.get(name)
