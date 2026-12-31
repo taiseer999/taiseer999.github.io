@@ -5729,7 +5729,7 @@ msgid "Added"
 msgstr ""
 
 msgctxt "#32972"
-msgid "No add-on with your Plex or Nuvio libraries is installed: DPlex, Dex Hub, MegaNexus or PlexKodiConnect."
+msgid "No add-on with your Plex or Nuvio libraries is installed: DPlex, MegaNexus or PlexKodiConnect."
 msgstr ""
 
 msgctxt "#32973"

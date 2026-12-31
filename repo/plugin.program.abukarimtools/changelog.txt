@@ -1,3 +1,7 @@
+v5.3.4  (2026-12-31)
+- My Plex and Nuvio: Dex Hub removed from the add-ons offered. Rows already
+  added from it stay, and "Added lists" removes them.
+
 v5.3.3  (2026-12-31)
 - My Plex and Nuvio: Dex Hub said "No lists came from Dex Hub" although it was
   signed in, and its own Home opened behind the message. Dex Hub fails a read

@@ -5729,8 +5729,8 @@ msgid "Added"
 msgstr "مضافة"
 
 msgctxt "#32972"
-msgid "No add-on with your Plex or Nuvio libraries is installed: DPlex, Dex Hub, MegaNexus or PlexKodiConnect."
-msgstr "لا توجد إضافة مثبّتة تعرض مكتباتك من Plex أو Nuvio، مثل DPlex أو Dex Hub أو MegaNexus أو PlexKodiConnect."
+msgid "No add-on with your Plex or Nuvio libraries is installed: DPlex, MegaNexus or PlexKodiConnect."
+msgstr "لا توجد إضافة مثبّتة تعرض مكتباتك من Plex أو Nuvio، مثل DPlex أو MegaNexus أو PlexKodiConnect."
 
 msgctxt "#32973"
 msgid "%s returned no list: the request failed inside the add-on. Try again, and send kodi.log if it stays like this."

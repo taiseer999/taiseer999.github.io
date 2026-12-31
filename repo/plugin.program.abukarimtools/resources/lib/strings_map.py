@@ -1770,7 +1770,7 @@ STRINGS = {
     32969: ('Already added there', 'مضافة هناك من قبل'),
     32970: ('There are no lists in %s. If it needs an account, sign in to it in the add-on first.', 'لا توجد قوائم في %s. إن كانت تحتاج إلى حساب، فسجّل الدخول من داخل الإضافة أولًا.'),
     32971: ('Added', 'مضافة'),
-    32972: ('No add-on with your Plex or Nuvio libraries is installed: DPlex, Dex Hub, MegaNexus or PlexKodiConnect.', 'لا توجد إضافة مثبّتة تعرض مكتباتك من Plex أو Nuvio، مثل DPlex أو Dex Hub أو MegaNexus أو PlexKodiConnect.'),
+    32972: ('No add-on with your Plex or Nuvio libraries is installed: DPlex, MegaNexus or PlexKodiConnect.', 'لا توجد إضافة مثبّتة تعرض مكتباتك من Plex أو Nuvio، مثل DPlex أو MegaNexus أو PlexKodiConnect.'),
     # 5.3.3: what went wrong, and Dex Hub's menu by name
     32973: ('%s returned no list: the request failed inside the add-on. Try again, and send kodi.log if it stays like this.', 'لم تُرجع %s أي قائمة، فقد فشل الطلب داخل الإضافة. أعد المحاولة، وأرسل kodi.log إن تكرر ذلك.'),
     32974: ('%s did not answer within %d seconds. Check that the server is running, then try again.', 'لم تستجب %s خلال %d ثانية. تأكد من أن الخادم يعمل، ثم أعد المحاولة.'),

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-ABTools
 # Copyright (C) 2025-2026 Taiseer (Abukarim) - AB Tools. All rights reserved, see LICENSE.txt
 """
-my_libs.py - ABUKARIM TOOLS (5.3.2; Dex Hub's menu since 5.3.3)
+my_libs.py - ABUKARIM TOOLS (5.3.2; without Dex Hub since 5.3.4)
 
 "My Plex and Nuvio" (مكتباتي من Plex وNuvio), in Ready Libraries: the user's own
 libraries as Arctic Fuse 3 widget rows. They differ on every box, so nothing
@@ -17,6 +17,8 @@ with a Stacked_Folder row under it. The rows carry a guid starting with
 "guid-abkm"; the widget files themselves are the only record, so a restored
 backup brings everything back, and widget_keep.py treats them as the user's.
 
+Dex Hub itself is not offered (5.3.4, the user's choice); rows made from it
+before stay and are listed under "Added lists". MegaNexus shares its code:
 Dex Hub's root is no folder any more: while a busy dialog is up (ours, during
 the read) it takes the call for a launch, fails the listing and opens its own
 Home window (routes/simple_entry.py home / _home_ui_wanted). Its
@@ -47,7 +49,6 @@ PKC = 'plugin.video.plexkodiconnect'
 # add-on, name, what it holds, root folder
 SOURCES = (
     ('plugin.video.dplex', 'DPlex', 'Plex', 'plugin://plugin.video.dplex/?content_type=video'),
-    ('plugin.video.dexhub', 'Dex Hub', 'Plex · Nuvio', 'plugin://plugin.video.dexhub/?content_type=video'),
     ('plugin.video.meganexus', 'MegaNexus', 'Plex · Nuvio', 'plugin://plugin.video.meganexus/?content_type=video'),
     (PKC, 'PlexKodiConnect', 'Plex', 'library://video/'),
 )
@@ -55,9 +56,9 @@ WAIT_S = 45                      # a server that does not answer must not hold t
 PROBE_S = 15
 SLOW = 'slow'
 # add-ons whose root may open a window -> (file, word in it) that shows the menu's own address
-CLASSIC = ('plugin.video.dexhub', 'plugin.video.meganexus')
+CLASSIC = ('plugin.video.meganexus',)
 CLASSIC_IN = ('resources/lib/routes/simple_entry.py', "'home_classic'")
-# Dex Hub / MegaNexus pages that are no lists of titles
+# MegaNexus pages that are no lists of titles
 NO_LIST = re.compile(r'(?:^|_)(?:search|login|logout|connect|settings|setup|accounts?|refresh)(?:_|$)'
                      r'|^(?:providers|home|home_ui|home_classic|nuvio_sync_menu|collection_set_\w+)$')
 MORE = ('المزيد', 'الصفحة التالية', 'more', 'next page')
@@ -141,7 +142,7 @@ def _args(path):
 
 
 def _is_list(f, seen):
-    """False for the links of a Dex Hub page that are no lists. seen = the
+    """False for the links of a MegaNexus page that are no lists. seen = the
     arguments of the pages on the way here."""
     a = _args(f['file'])
     if NO_LIST.search(a.get('action') or '') or a in seen or _label(f).lower() in MORE:

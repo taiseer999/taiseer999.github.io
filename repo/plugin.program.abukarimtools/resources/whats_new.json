@@ -2,21 +2,22 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
-      "v": "5.3.3",
+      "v": "5.3.4",
+      "from": "5.3.3",
       "en": [
-        "Ready Libraries, My Plex and Nuvio: the lists of Dex Hub show up now, by name."
+        "Ready Libraries, My Plex and Nuvio: Dex Hub is no longer offered there. Rows you already added from it stay; remove them under Added lists."
       ],
       "ar": [
-        "مكتبات جاهزة، «مكتباتي من Plex وNuvio»: تظهر الآن قوائم Dex Hub بأسمائها."
+        "مكتبات جاهزة، «مكتباتي من Plex وNuvio»: لم يعد Dex Hub معروضًا فيها. تبقى الصفوف التي أضفتها منه، ويمكنك إزالتها من «القوائم المضافة»."
       ]
     },
     {
       "v": "5.3.2",
       "en": [
-        "Ready Libraries: My Plex and Nuvio - add your own libraries from DPlex, Dex Hub, MegaNexus or PlexKodiConnect as rows on Home, Movies or TV Shows."
+        "Ready Libraries: My Plex and Nuvio - add your own libraries from DPlex, MegaNexus or PlexKodiConnect as rows on Home, Movies or TV Shows."
       ],
       "ar": [
-        "مكتبات جاهزة: «مكتباتي من Plex وNuvio» - أضف مكتباتك الخاصة من DPlex أو Dex Hub أو MegaNexus أو PlexKodiConnect صفوفًا في الرئيسية أو الأفلام أو المسلسلات."
+        "مكتبات جاهزة: «مكتباتي من Plex وNuvio» - أضف مكتباتك الخاصة من DPlex أو MegaNexus أو PlexKodiConnect صفوفًا في الرئيسية أو الأفلام أو المسلسلات."
       ]
     },
     {
