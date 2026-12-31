@@ -704,6 +704,10 @@ def _s_layout(ctx, monitor, st):
     from resources.lib import af3_shortcuts
     if mode == af3_shortcuts.KEEP:
         st['steps']['layout']['changed'] = False      # Back / skip = nothing written
+    keep = (st['answers'].get('toggles') or {}).get('keep_widgets')
+    if keep:                                          # 5.3.0: counts for this step already
+        from resources.lib import widget_keep
+        widget_keep.set_mode(keep)
     return OK if af3_shortcuts.apply(mode) else FAILED
 
 

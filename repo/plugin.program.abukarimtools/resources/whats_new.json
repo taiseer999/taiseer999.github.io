@@ -2,6 +2,17 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.3.0",
+      "en": [
+        "New: Keep My Widgets - rows you added stay when New Look or a Widgets Layout is applied. Automatic, ask each time, or off; also in the Installation Wizard.",
+        "Your widgets are backed up by themselves and can be restored from the Home screen page."
+      ],
+      "ar": [
+        "جديد: الحفاظ على ودجاتي - تبقى الصفوف التي أضفتها عند تطبيق «المظهر الجديد» أو تغيير «ترتيب الودجات». الخيارات: تلقائي، أو السؤال في كل مرة، أو متوقف، وهو متاح أيضًا في معالج الإعداد.",
+        "تُحفظ نسخة من ودجاتك تلقائيًا، ويمكن استعادتها من صفحة الشاشة الرئيسية."
+      ]
+    },
+    {
       "v": "5.2.99",
       "en": [
         "Ready Libraries: the one-row choices now open level by level - section, library, its tiles, then the titles - each in its own row, with wide cards shown in full."

@@ -679,6 +679,8 @@ def apply(silent=False, auto=False):
             _save_state(True, menus_once=MENUS_ONCE)
             _log('New Look menus put in once for AF3 %s (built in from now on)' % _af3_version())
     else:
+        from resources.lib import widget_keep
+        snap = widget_keep.before()               # 5.3.0: the user's own widget rows
         counts = {k: _copy(v) for k, v in plan.items()}
         _arabic_widgets()                         # 5.2.39
         try:                                      # 5.2.63: icons read from the resource add-on
@@ -686,6 +688,7 @@ def apply(silent=False, auto=False):
             af3_icon_link.link_nodes()
         except Exception as e:
             _log('icon link failed: %s' % e, xbmc.LOGWARNING)
+        widget_keep.after(snap)
         prev = _apply_skin_settings(auto=auto)    # 4.12.170 (5.2.39: all of it unless auto)
     colors = ''
     if not auto and prev is not None:             # 5.2.39: AB Tools' own choices
@@ -726,6 +729,8 @@ def restore():
     bks = _backups()
     if not bks:
         return False
+    from resources.lib import widget_keep
+    snap = widget_keep.before()                   # 5.3.0
     try:
         n = _restore(bks[-1])
     except Exception as e:
@@ -736,6 +741,7 @@ def restore():
         os.remove(bks[-1])                  # the next restore goes one further back
     except OSError:
         pass
+    widget_keep.after(snap, restored=True)
     _restore_skin_settings(_load_state().get('skin_prev'))   # 4.12.170
     _save_state(False, skin_prev=None)
     _log('restored %d file(s) from %s' % (n, os.path.basename(bks[-1])))

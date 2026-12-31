@@ -73,7 +73,7 @@ ID ranges:
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
-  32900-32937  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96)
+  32900-32952  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96), Keep My Widgets (5.3.0)
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
   32732-32733  Look: AB Tools skin-style icons (5.2.16)
@@ -1733,4 +1733,20 @@ STRINGS = {
     32934: ('TV show genres', 'أنواع المسلسلات'),
     32935: ('Movie networks', 'شبكات الأفلام'),
     32936: ('TV networks', 'شبكات المسلسلات'),
+    # 5.3.0: Keep My Widgets (widget_keep.py)
+    32938: ('Keep My Widgets', 'الحفاظ على ودجاتي'),
+    32939: ('When New Look or a Widgets Layout replaces the widgets of Arctic Fuse 3, the rows you added are put back. The widgets are also backed up by themselves, and a backup can be restored here.', 'عندما يستبدل «المظهر الجديد» أو «ترتيب الودجات» ودجات Arctic Fuse 3، تعود الصفوف التي أضفتها. كما تُحفظ نسخة من الودجات تلقائيًا، ويمكن استعادتها من هنا.'),
+    32940: ('Automatic', 'تلقائي'),
+    32941: ('Ask each time', 'السؤال في كل مرة'),
+    32942: ('Off', 'متوقف'),
+    32943: ('Back up now', 'حفظ نسخة الآن'),
+    32944: ('Restore a backup', 'استعادة نسخة'),
+    32945: ('Your widgets are backed up', 'حُفظت نسخة من ودجاتك'),
+    32946: ('Put the widgets back as they were on %s? The current ones are backed up first.', 'هل تريد إعادة الودجات كما كانت في %s؟ ستُحفظ نسخة من الودجات الحالية أولًا.'),
+    32947: ('Your own widgets put back: %d', 'أُعيدت الودجات التي أضفتها: %d'),
+    32948: ('Which widgets should be kept?', 'ما الودجات التي تريد الحفاظ عليها؟'),
+    32949: ('There is no backup of the widgets yet.', 'لا توجد نسخة محفوظة من الودجات بعد.'),
+    32950: ('After the layout changes: %s', 'بعد تغيير الترتيب: %s'),
+    32951: ('Home', 'الرئيسية'),
+    32952: ('The backup could not be restored.', 'تعذّرت استعادة النسخة.'),
 }

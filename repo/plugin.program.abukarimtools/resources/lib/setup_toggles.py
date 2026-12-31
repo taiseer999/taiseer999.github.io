@@ -82,7 +82,8 @@ def rows(answers):
     out = []
     af3 = _af3_active()
     if af3:
-        from resources.lib import tab_toggle
+        from resources.lib import tab_toggle, widget_keep
+        out.append(('keep_widgets', T(32938), widget_keep.mode(), [(m, T(l)) for m, l in widget_keep.MODES]))   # 5.3.0
         for key, slot, lab in TABS:
             out.append((key, T(lab), bool(tab_toggle._current_state(slot)), None))
     try:
@@ -144,6 +145,9 @@ def _choice_label(key, value):
         if key == 'font_scale':
             from resources.lib import font_scale
             return font_scale.mode_label(value)
+        if key == 'keep_widgets':
+            from resources.lib import widget_keep
+            return widget_keep.mode_label(value)
         if key == 'af3_lucent':
             from resources.lib import af3_lucent_toggle
             return af3_lucent_toggle.mode_label(value)
@@ -248,6 +252,12 @@ def _set_lucentplayer(on):
     return lp.set_on(bool(on))
 
 
+def _set_keep(mode):
+    from resources.lib import widget_keep
+    widget_keep.set_mode(mode)
+    return 'keep my widgets: %s' % mode
+
+
 def _set_font(mode):
     from resources.lib import font_scale as fs
     fs.set_mode(mode)
@@ -288,7 +298,7 @@ def apply(changes):
     for key, fn in (('trailers', _set_trailers), ('waves', _set_waves),
                     ('af3_lucent', _set_af3_lucent),
                     ('lucentplayer', _set_lucentplayer),
-                    ('font_scale', _set_font)):
+                    ('keep_widgets', _set_keep), ('font_scale', _set_font)):
         if key in changes:
             jobs.append((key, lambda f=fn, k=key: f(changes[k])))
     for key, fn in jobs:

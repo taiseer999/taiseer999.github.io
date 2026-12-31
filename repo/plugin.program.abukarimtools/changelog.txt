@@ -1,3 +1,16 @@
+v5.3.0  (2026-12-31)
+- New: Keep My Widgets (Home screen page, and the switches page of the
+  Installation Wizard) - Automatic (default) / Ask each time / Off. New Look
+  and Widgets Layout replace AF3's widget files; the rows the user added are
+  now put back, each after the row it used to follow, with their stacked rows,
+  style and hidden state. Works for taking New Look out again too.
+  * The rows of a layout are noted in abk_widgets_base.json beside the widget
+    files. A layout put in before 5.3.0 has no note: with New Look the rows are
+    known anyway, with Moderate / Full AB Tools asks once which rows to keep.
+  * During setup nothing asks: without a note only Ready Libraries are kept.
+  * Widgets are backed up by themselves - before every replacement and at start
+    when they changed (10 kept) - in every mode; restore from the same page.
+
 v5.2.99  (2026-12-31)
 - Ready Libraries, the two one-row choices: the row under the tiles showed the
   libraries' wide cards as posters (cut off), and nothing followed them.

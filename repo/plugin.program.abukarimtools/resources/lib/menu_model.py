@@ -92,6 +92,7 @@ GROUPS = {
                                    ('af3_mwhubs', 32873),                        # 5.2.81   # 4.12.168
                                    ('trakt_hubs', 30660), ('ready_libs', 32900),     # 5.2.95
                                    ('hide_shortcuts', 32918),                    # 5.2.96
+                                   ('widget_keep', 32938),                       # 5.3.0
                                    ('streaming_rows', 32488), ('korean_toggle', 32487), ('arabic_hub', 32539),
                                    ('youtube_tab', 32475),
                                    ('dexhub_tab', 32476), ('dexhub_dexworld', 32414),
@@ -220,6 +221,7 @@ ICON_FILES = {
     'streaming_rows': 'resources/icons/streaming_rows.png',
     'ready_libs':     'resources/icons/ready_libs.png',      # 5.2.95
     'hide_shortcuts': 'resources/icons/hide_shortcuts.png',  # 5.2.96
+    'widget_keep':    'resources/icons/widget_keep.png',     # 5.3.0
     'phone_setup':    'resources/icons/phone_setup.png',
     'bootstrap':      'resources/icons/bootstrap.png',
     'hw_tuning':      'resources/icons/hw_tuning.png',
@@ -281,6 +283,7 @@ DESC = {
     'xray_setup': 32675,                    # 5.1.2
     'ready_libs': 32915,                    # 5.2.95
     'hide_shortcuts': 32919,                # 5.2.96
+    'widget_keep': 32939,                   # 5.3.0
     'yt_look': 32729,                       # 5.2.4
     'net_boost': 32840,                     # 5.2.40
 }
@@ -430,6 +433,9 @@ def mode_label2(mode):
         if mode == 'yt_look':                       # 5.2.4
             from resources.lib import youtube_tv_look
             return youtube_tv_look.mode_label()
+        if mode == 'widget_keep':                   # 5.3.0
+            from resources.lib import widget_keep
+            return widget_keep.mode_label()
         if mode == 'af3_lookkeep':                  # 5.0.5
             from resources.lib import af3_look_keep
             return af3_look_keep.mode_label()

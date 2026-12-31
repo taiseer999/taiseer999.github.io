@@ -296,7 +296,24 @@ def hide_shortcuts(c):                  # 5.2.96: an eye, struck out
     _stroke(c, WHITE)
 
 
+
+def widget_keep(c):                     # 5.3.0: a shield with a tick
+    c.move_to(256, 84)
+    c.line_to(404, 140)
+    c.line_to(404, 260)
+    c.curve_to(404, 346, 340, 404, 256, 436)
+    c.curve_to(172, 404, 108, 346, 108, 260)
+    c.line_to(108, 140)
+    c.close_path()
+    _stroke(c)
+    c.move_to(188, 260)
+    c.line_to(240, 312)
+    c.line_to(330, 208)
+    _stroke(c, WHITE)
+
+
 ICONS = {
+    'widget_keep': (widget_keep, None, 0, 0),
     'hide_shortcuts': (hide_shortcuts, None, 0, 0),
     'ready_libs': (ready_libs, None, 0, 0),
     'af3_stats': (stats, '', 0, 0),

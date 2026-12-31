@@ -5592,3 +5592,63 @@ msgctxt "#32937"
 msgid "Lightest choice: each tile opens the libraries of its section"
 msgstr ""
 
+msgctxt "#32938"
+msgid "Keep My Widgets"
+msgstr ""
+
+msgctxt "#32939"
+msgid "When New Look or a Widgets Layout replaces the widgets of Arctic Fuse 3, the rows you added are put back. The widgets are also backed up by themselves, and a backup can be restored here."
+msgstr ""
+
+msgctxt "#32940"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#32941"
+msgid "Ask each time"
+msgstr ""
+
+msgctxt "#32942"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32943"
+msgid "Back up now"
+msgstr ""
+
+msgctxt "#32944"
+msgid "Restore a backup"
+msgstr ""
+
+msgctxt "#32945"
+msgid "Your widgets are backed up"
+msgstr ""
+
+msgctxt "#32946"
+msgid "Put the widgets back as they were on %s? The current ones are backed up first."
+msgstr ""
+
+msgctxt "#32947"
+msgid "Your own widgets put back: %d"
+msgstr ""
+
+msgctxt "#32948"
+msgid "Which widgets should be kept?"
+msgstr ""
+
+msgctxt "#32949"
+msgid "There is no backup of the widgets yet."
+msgstr ""
+
+msgctxt "#32950"
+msgid "After the layout changes: %s"
+msgstr ""
+
+msgctxt "#32951"
+msgid "Home"
+msgstr ""
+
+msgctxt "#32952"
+msgid "The backup could not be restored."
+msgstr ""
+

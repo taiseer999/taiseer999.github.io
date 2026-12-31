@@ -1677,6 +1677,13 @@ def main():
         _log('Trakt Lists check crashed (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
+    # 5.3.0: a backup of the user's AF3 widgets when they changed
+    try:
+        from resources.lib import widget_keep
+        widget_keep.boot()
+    except Exception:
+        _log('Widget backup crashed (ignored):\n%s' % traceback.format_exc(), xbmc.LOGERROR)
+
     # 3.2: hide menu items / widgets whose add-on is missing (and bring back
     # ones whose add-on was installed since). No network, content-compared.
     try:

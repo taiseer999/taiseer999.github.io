@@ -60,7 +60,7 @@ ICONS = {
     'search_autonext': ('forward-step', None), 'search_folders': ('folder-open', None),
     'search_usenet': ('newspaper', None), 'sec_home': ('house', None), 'seek_preview': ('photo-film', None),
     'skin_installer': ('paint-roller', None), 'skin_switcher': ('arrow-right-arrow-left', None),
-    'hide_shortcuts': ('eye-slash', None), 'ready_libs': ('layer-group', None), 'sources': ('link', None), 'speedtest': ('gauge-high', None), 'streaming_rows': ('rectangle-list', None),
+    'hide_shortcuts': ('eye-slash', None), 'widget_keep': ('shield-halved', None), 'ready_libs': ('layer-group', None), 'sources': ('link', None), 'speedtest': ('gauge-high', None), 'streaming_rows': ('rectangle-list', None),
     'support': ('mug-hot', None), 'toggle_off': ('toggle-off', None), 'toggle_on': ('toggle-on', None),
     'total_clean': ('broom', None), 'trakt_hubs': ('heart', None), 'traktsc_anime': ('list', 'torii-gate'),
     'traktsc_custom': ('list', 'heart'), 'traktsc_original': ('list', 'circle-check'), 'webserver': ('server', None),

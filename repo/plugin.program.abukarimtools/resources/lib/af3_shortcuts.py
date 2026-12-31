@@ -360,7 +360,11 @@ def apply(mode):
             _log('%s: download cancelled' % mode)
             _save_state(mode, False)
             return False
+        from resources.lib import widget_keep
+        snap = widget_keep.before()               # 5.3.0: the user's own widget rows
         n = _replace_from_zip(tmp)
+        if n and AF3_ID in _LAST_SKINS:
+            widget_keep.after(snap)
     except Exception as e:
         _log('%s failed: %s' % (mode, e), xbmc.LOGERROR)
         xbmcgui.Dialog().ok(title, AR(30639))
