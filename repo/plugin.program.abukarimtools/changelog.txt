@@ -1,3 +1,14 @@
+v5.2.99  (2026-12-31)
+- Ready Libraries, the two one-row choices: the row under the tiles showed the
+  libraries' wide cards as posters (cut off), and nothing followed them.
+  * "One row, a tile per section" now has three stacked rows: libraries, the
+    tiles of the library (both Landscape), then the titles (Poster).
+  * "All libraries in one row" has two: tiles, then titles.
+  * Libraries that are a single list share the tile "Selected lists", so that
+    every level is equally deep and no row ever opens a title as a folder.
+  * Rows already on a box are completed at the next start; the order and the
+    hidden state are kept.
+
 v5.2.98  (2026-12-30)
 - Ready Libraries: from 100 to about 300. New: every platform by genre, the
   platforms' own series, networks and studios, 28 more countries by genre, countries

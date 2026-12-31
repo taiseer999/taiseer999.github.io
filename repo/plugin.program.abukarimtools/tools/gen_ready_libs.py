@@ -916,15 +916,25 @@ def build():
     # "Everything in one row": a tile per library
     basedir = 'special://home/addons/plugin.program.abukarimtools/resources/ready_libs/'
     for kind in B:
-        rows, sections = [], {}
+        rows, sections, lists = [], {}, {}
         for x in libs:
             at = len(rows)
             if kind in x.get('tiles', ()):
                 rows.append({'name': x['ar'], 'icon': x['icon'], 'path': url(info='dir_custom_node', filename='%s_%s.json' % (x['key'], kind),
                                                                             plugin_category=x['ar'], basedir=basedir)})
             elif kind in x.get('paths', {}):
-                rows.append({'name': x['ar'], 'icon': x['icon'], 'path': x['paths'][kind]})
+                # 5.2.99: a library that is one list opens titles at once; the others open tiles. The rows under
+                # these nodes follow each other, so all must be equally deep: the lists share one tile
+                lists.setdefault(x['group'], []).append({'name': x['ar'], 'icon': x['icon'], 'path': x['paths'][kind]})
             sections.setdefault(x['group'], []).extend(rows[at:])
+        for g, _en, ar in GROUPS:
+            if lists.get(g):
+                stem = 'picks_%s_%s' % (g, kind)
+                made[stem] = {'name': 'قوائم مختارة', 'icon': '', 'list': lists[g]}
+                path = url(info='dir_custom_node', filename=stem + '.json', plugin_category='قوائم مختارة', basedir=basedir)
+                sections.setdefault(g, []).insert(0, {'name': 'قوائم مختارة', 'path': path,
+                                                      'icon': _pic(auto_card('sh_picks', 'قوائم مختارة', 'star', 3))})
+                rows.append({'name': 'مختارات: ' + ar, 'icon': _pic(auto_card('sec_' + g, ar, SECTION[g], list(SECTION).index(g))), 'path': path})
         # 5.2.98: "a tile per section", each opens the libraries of that section
         made['sections_' + kind] = {'name': 'المكتبات حسب الأقسام', 'icon': '', 'list': [
             {'name': ar, 'icon': _pic(auto_card('sec_' + g, ar, SECTION[g], i)),
@@ -934,9 +944,9 @@ def build():
             if sections.get(g):
                 made['sec_%s_%s' % (g, kind)] = {'name': ar, 'icon': '', 'list': sections[g]}
         made['all_' + kind] = {'name': 'كل المكتبات', 'icon': '', 'list': rows}
-    libs.insert(0, {'key': 'all', 'group': '', 'en': 'All libraries in one row', 'ar': 'كل المكتبات في صف واحد',
+    libs.insert(0, {'key': 'all', 'group': '', 'en': 'All libraries in one row', 'ar': 'كل المكتبات في صف واحد', 'row': 'كل المكتبات', 'depth': 2,
                     'icon': _pic(auto_card('lib_all', 'كل المكتبات', 'layer-group', 1)), 'tiles': list(B), 'same': [], 'src': 'tmdb'})
-    libs.insert(1, {'key': 'sections', 'group': '', 'en': 'One row, a tile per section', 'ar': 'صف واحد بمربع لكل قسم',
+    libs.insert(1, {'key': 'sections', 'group': '', 'en': 'One row, a tile per section', 'ar': 'صف واحد بمربع لكل قسم', 'row': 'المكتبات حسب الأقسام', 'depth': 3,
                     'icon': _pic(auto_card('lib_sections', 'المكتبات حسب الأقسام', 'shapes', 3)), 'tiles': list(B), 'same': [], 'src': 'tmdb'})
     return made, {'groups': [list(g) for g in GROUPS], 'libs': libs}
 

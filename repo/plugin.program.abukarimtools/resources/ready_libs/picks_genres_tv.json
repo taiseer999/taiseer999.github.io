@@ -1,0 +1,21 @@
+{
+ "name": "قوائم مختارة",
+ "icon": "",
+ "list": [
+  {
+   "name": "مقتبسة من الكتب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_books.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=28692&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&tmdb_type=both"
+  },
+  {
+   "name": "مقتبسة من القصص المصورة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_comics.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=182657&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&tmdb_type=both"
+  },
+  {
+   "name": "مسلسلات ألغاز الجرائم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_murder_tv.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=95828&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%84%D8%BA%D8%A7%D8%B2+%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%A6%D9%85&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%84%D8%BA%D8%A7%D8%B2+%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%A6%D9%85&tmdb_type=both"
+  }
+ ]
+}

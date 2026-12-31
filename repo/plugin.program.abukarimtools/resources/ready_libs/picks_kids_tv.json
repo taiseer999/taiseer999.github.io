@@ -1,0 +1,31 @@
+{
+ "name": "قوائم مختارة",
+ "icon": "",
+ "list": [
+  {
+   "name": "كلاسيكيات Cartoon Network",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_cn_classic.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=68839&list_name=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+Cartoon+Network&plugin_category=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+Cartoon+Network&tmdb_type=both"
+  },
+  {
+   "name": "أنمي مدبلج",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime_dub.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=167254&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&tmdb_type=both"
+  },
+  {
+   "name": "وثائقيات الطبيعة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_nature.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=113465&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9&tmdb_type=both"
+  },
+  {
+   "name": "وثائقيات التاريخ",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_history_doc.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=79824&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE&tmdb_type=both"
+  },
+  {
+   "name": "وثائقيات الجريمة الحقيقية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_true_crime.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=24712&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9&tmdb_type=both"
+  }
+ ]
+}

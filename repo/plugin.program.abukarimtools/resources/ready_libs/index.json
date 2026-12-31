@@ -72,6 +72,8 @@
    "group": "",
    "en": "All libraries in one row",
    "ar": "كل المكتبات في صف واحد",
+   "row": "كل المكتبات",
+   "depth": 2,
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_all.jpg",
    "tiles": [
     "movie",
@@ -85,6 +87,8 @@
    "group": "",
    "en": "One row, a tile per section",
    "ar": "صف واحد بمربع لكل قسم",
+   "row": "المكتبات حسب الأقسام",
+   "depth": 3,
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_sections.jpg",
    "tiles": [
     "movie",

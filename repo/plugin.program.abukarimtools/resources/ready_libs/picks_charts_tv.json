@@ -1,0 +1,31 @@
+{
+ "name": "قوائم مختارة",
+ "icon": "",
+ "list": [
+  {
+   "name": "يُعرض الآن",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_now.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=on_the_air&tmdb_type=tv"
+  },
+  {
+   "name": "يُعرض اليوم",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_today.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=airing_today&tmdb_type=tv"
+  },
+  {
+   "name": "الأكثر تصويتًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_most_voted.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=most_voted&tmdb_type=tv"
+  },
+  {
+   "name": "أحدث المسلسلات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_latest_tv.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2194&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA&tmdb_type=both"
+  },
+  {
+   "name": "الرائج على Trakt",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_trakt_tv.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=88434&list_name=%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC+%D8%B9%D9%84%D9%89+Trakt&plugin_category=%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC+%D8%B9%D9%84%D9%89+Trakt&tmdb_type=both"
+  }
+ ]
+}

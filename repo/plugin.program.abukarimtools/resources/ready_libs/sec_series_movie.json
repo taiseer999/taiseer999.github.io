@@ -3,9 +3,9 @@
  "icon": "",
  "list": [
   {
-   "name": "عالم مارفل السينمائي",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_mcu.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%B9%D8%A7%D9%84%D9%85+%D9%85%D8%A7%D8%B1%D9%81%D9%84+%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A&list_slug=marvel-cinematic-universe&plugin_category=%D8%B9%D8%A7%D9%84%D9%85+%D9%85%D8%A7%D8%B1%D9%81%D9%84+%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A&tmdb_type=both&user_slug=donxy"
+   "name": "قوائم مختارة",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=picks_series_movie.json&plugin_category=%D9%82%D9%88%D8%A7%D8%A6%D9%85+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_picks.jpg"
   },
   {
    "name": "سلاسل الحركة",

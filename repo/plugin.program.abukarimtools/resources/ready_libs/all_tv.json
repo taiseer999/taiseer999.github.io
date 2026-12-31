@@ -183,31 +183,6 @@
    "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=arabic_top_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89+%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
   },
   {
-   "name": "يُعرض الآن",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_now.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=on_the_air&tmdb_type=tv"
-  },
-  {
-   "name": "يُعرض اليوم",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_today.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=airing_today&tmdb_type=tv"
-  },
-  {
-   "name": "الأكثر تصويتًا",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_most_voted.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=most_voted&tmdb_type=tv"
-  },
-  {
-   "name": "أحدث المسلسلات",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_latest_tv.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2194&list_name=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA&plugin_category=%D8%A3%D8%AD%D8%AF%D8%AB+%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA&tmdb_type=both"
-  },
-  {
-   "name": "الرائج على Trakt",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_trakt_tv.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=88434&list_name=%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC+%D8%B9%D9%84%D9%89+Trakt&plugin_category=%D8%A7%D9%84%D8%B1%D8%A7%D8%A6%D8%AC+%D8%B9%D9%84%D9%89+Trakt&tmdb_type=both"
-  },
-  {
    "name": "الأحدث حسب النوع",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_genres_new.jpg",
    "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=genres_new_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D8%AD%D8%AF%D8%AB+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
@@ -231,21 +206,6 @@
    "name": "الأكثر تصويتًا حسب النوع",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_voted_genres.jpg",
    "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=voted_genres_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1+%D8%AA%D8%B5%D9%88%D9%8A%D8%AA%D9%8B%D8%A7+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
-  },
-  {
-   "name": "أفضل 250 مسلسلًا على IMDb",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_imdb_tv.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%85%D8%B3%D9%84%D8%B3%D9%84%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&list_slug=imdb-top-rated-tv-shows&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%85%D8%B3%D9%84%D8%B3%D9%84%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&tmdb_type=both&user_slug=justin"
-  },
-  {
-   "name": "إيمي: أفضل مسلسل كوميدي",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_emmy_comedy.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=202234&list_name=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A&plugin_category=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A&tmdb_type=both"
-  },
-  {
-   "name": "إيمي: أفضل مسلسل درامي",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_emmy_drama.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=202235&list_name=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D8%AF%D8%B1%D8%A7%D9%85%D9%8A&plugin_category=%D8%A5%D9%8A%D9%85%D9%8A%3A+%D8%A3%D9%81%D8%B6%D9%84+%D9%85%D8%B3%D9%84%D8%B3%D9%84+%D8%AF%D8%B1%D8%A7%D9%85%D9%8A&tmdb_type=both"
   },
   {
    "name": "الأعلى تقييمًا حسب النوع",
@@ -291,21 +251,6 @@
    "name": "جواهر مخفية على المنصات",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_gems_services.jpg",
    "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=gems_services_tv.json&plugin_category=%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%85%D8%AE%D9%81%D9%8A%D8%A9+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
-  },
-  {
-   "name": "مقتبسة من الكتب",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_books.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=28692&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&tmdb_type=both"
-  },
-  {
-   "name": "مقتبسة من القصص المصورة",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_comics.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=182657&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "مسلسلات ألغاز الجرائم",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_murder_tv.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=95828&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%84%D8%BA%D8%A7%D8%B2+%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%A6%D9%85&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%84%D8%BA%D8%A7%D8%B2+%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%A6%D9%85&tmdb_type=both"
   },
   {
    "name": "الأنواع",
@@ -808,36 +753,6 @@
    "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=de_british_tv.json&plugin_category=%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D8%B9%D9%82%D8%AF&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
   },
   {
-   "name": "مسلسلات حرب النجوم",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_starwars_tv.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=162861&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%AD%D8%B1%D8%A8+%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%AD%D8%B1%D8%A8+%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85&tmdb_type=both"
-  },
-  {
-   "name": "كلاسيكيات Cartoon Network",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_cn_classic.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=68839&list_name=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+Cartoon+Network&plugin_category=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+Cartoon+Network&tmdb_type=both"
-  },
-  {
-   "name": "أنمي مدبلج",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime_dub.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=167254&list_name=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "وثائقيات الطبيعة",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_nature.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=113465&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "وثائقيات التاريخ",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_history_doc.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=79824&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE&tmdb_type=both"
-  },
-  {
-   "name": "وثائقيات الجريمة الحقيقية",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_true_crime.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=24712&list_name=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9&plugin_category=%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9+%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9&tmdb_type=both"
-  },
-  {
    "name": "الأنمي حسب النوع",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime.jpg",
    "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=anime_tv.json&plugin_category=%D8%A7%D9%84%D8%A3%D9%86%D9%85%D9%8A+%D8%AD%D8%B3%D8%A8+%D8%A7%D9%84%D9%86%D9%88%D8%B9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
@@ -996,6 +911,31 @@
    "name": "مسلسلات مكتملة على المنصات",
    "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ended_services.jpg",
    "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=ended_services_tv.json&plugin_category=%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA+%D9%85%D9%83%D8%AA%D9%85%D9%84%D8%A9+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "مختارات: الجديد والرائج",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_charts.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=picks_charts_tv.json&plugin_category=%D9%82%D9%88%D8%A7%D8%A6%D9%85+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "مختارات: الجوائز والأعلى تقييمًا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_best.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=picks_best_tv.json&plugin_category=%D9%82%D9%88%D8%A7%D8%A6%D9%85+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "مختارات: الأنواع والمواضيع",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_genres.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=picks_genres_tv.json&plugin_category=%D9%82%D9%88%D8%A7%D8%A6%D9%85+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "مختارات: سلاسل الأفلام",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_series.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=picks_series_tv.json&plugin_category=%D9%82%D9%88%D8%A7%D8%A6%D9%85+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
+  },
+  {
+   "name": "مختارات: الأطفال والأنمي والوثائقيات",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sec_kids.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=picks_kids_tv.json&plugin_category=%D9%82%D9%88%D8%A7%D8%A6%D9%85+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F"
   }
  ]
 }

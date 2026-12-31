@@ -1,0 +1,71 @@
+{
+ "name": "قوائم مختارة",
+ "icon": "",
+ "list": [
+  {
+   "name": "أفضل 250 فيلمًا على IMDb",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_imdb_movies.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%81%D9%8A%D9%84%D9%85%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&list_slug=imdb-top-rated-movies&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+250+%D9%81%D9%8A%D9%84%D9%85%D9%8B%D8%A7+%D8%B9%D9%84%D9%89+IMDb&tmdb_type=both&user_slug=justin"
+  },
+  {
+   "name": "بنسبة 100% على Rotten Tomatoes",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_rt100.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=3885&list_name=%D8%A8%D9%86%D8%B3%D8%A8%D8%A9+100%25+%D8%B9%D9%84%D9%89+Rotten+Tomatoes&plugin_category=%D8%A8%D9%86%D8%B3%D8%A8%D8%A9+100%25+%D8%B9%D9%84%D9%89+Rotten+Tomatoes&tmdb_type=both"
+  },
+  {
+   "name": "مرشّحو الأوسكار",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_oscar_nom.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=33184&list_name=%D9%85%D8%B1%D8%B4%D9%91%D8%AD%D9%88+%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D9%83%D8%A7%D8%B1&plugin_category=%D9%85%D8%B1%D8%B4%D9%91%D8%AD%D9%88+%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D9%83%D8%A7%D8%B1&tmdb_type=both"
+  },
+  {
+   "name": "الفائزون بالغولدن غلوب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_globes.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=159385&list_name=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D8%A8%D8%A7%D9%84%D8%BA%D9%88%D9%84%D8%AF%D9%86+%D8%BA%D9%84%D9%88%D8%A8&plugin_category=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D8%A8%D8%A7%D9%84%D8%BA%D9%88%D9%84%D8%AF%D9%86+%D8%BA%D9%84%D9%88%D8%A8&tmdb_type=both"
+  },
+  {
+   "name": "الفائزون بجائزة بافتا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_bafta.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=160235&list_name=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D8%A8%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9+%D8%A8%D8%A7%D9%81%D8%AA%D8%A7&plugin_category=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D8%A8%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9+%D8%A8%D8%A7%D9%81%D8%AA%D8%A7&tmdb_type=both"
+  },
+  {
+   "name": "الفائزون في مهرجان كان",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_cannes.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=160006&list_name=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D9%81%D9%8A+%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86+%D9%83%D8%A7%D9%86&plugin_category=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D9%81%D9%8A+%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86+%D9%83%D8%A7%D9%86&tmdb_type=both"
+  },
+  {
+   "name": "الفائزون في مهرجان البندقية",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_venice.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=146622&list_name=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D9%81%D9%8A+%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86+%D8%A7%D9%84%D8%A8%D9%86%D8%AF%D9%82%D9%8A%D8%A9&plugin_category=%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%88%D9%86+%D9%81%D9%8A+%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86+%D8%A7%D9%84%D8%A8%D9%86%D8%AF%D9%82%D9%8A%D8%A9&tmdb_type=both"
+  },
+  {
+   "name": "أفضل أفلام الحركة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_action.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2407&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9&tmdb_type=both"
+  },
+  {
+   "name": "أفضل أفلام الرعب",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_horror.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2410&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&tmdb_type=both"
+  },
+  {
+   "name": "أفضل الفانتازيا والخيال العلمي",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_scifi.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2412&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D9%81%D8%A7%D9%86%D8%AA%D8%A7%D8%B2%D9%8A%D8%A7+%D9%88%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%84+%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D9%81%D8%A7%D9%86%D8%AA%D8%A7%D8%B2%D9%8A%D8%A7+%D9%88%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%84+%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A&tmdb_type=both"
+  },
+  {
+   "name": "أفضل أفلام الجريمة",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_crime.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2411&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9&tmdb_type=both"
+  },
+  {
+   "name": "أفضل أفلام الغموض",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_mystery.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2416&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%BA%D9%85%D9%88%D8%B6&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%BA%D9%85%D9%88%D8%B6&tmdb_type=both"
+  },
+  {
+   "name": "أفضل أفلام الكوميديا",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_top_comedy.jpg",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2195&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7&tmdb_type=both"
+  }
+ ]
+}

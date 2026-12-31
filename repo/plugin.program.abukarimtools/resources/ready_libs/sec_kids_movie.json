@@ -3,29 +3,9 @@
  "icon": "",
  "list": [
   {
-   "name": "أفلام كرتون للأطفال",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_kids_movies.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2409&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%83%D8%B1%D8%AA%D9%88%D9%86+%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%83%D8%B1%D8%AA%D9%88%D9%86+%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84&tmdb_type=both"
-  },
-  {
-   "name": "أفضل الأفلام العائلية",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_family_top.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2415&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "أنمي مدبلج",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_anime_dub.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=167253&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A3%D9%86%D9%85%D9%8A+%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "أفضل الأفلام الوثائقية",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_doc_top.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=2406&list_name=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A9&plugin_category=%D8%A3%D9%81%D8%B6%D9%84+%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "أفلام ناشيونال جيوغرافيك",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_natgeo.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=47025&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%86%D8%A7%D8%B4%D9%8A%D9%88%D9%86%D8%A7%D9%84+%D8%AC%D9%8A%D9%88%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D9%83&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%86%D8%A7%D8%B4%D9%8A%D9%88%D9%86%D8%A7%D9%84+%D8%AC%D9%8A%D9%88%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D9%83&tmdb_type=both"
+   "name": "قوائم مختارة",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=picks_kids_movie.json&plugin_category=%D9%82%D9%88%D8%A7%D8%A6%D9%85+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_picks.jpg"
   },
   {
    "name": "الأنمي حسب النوع",

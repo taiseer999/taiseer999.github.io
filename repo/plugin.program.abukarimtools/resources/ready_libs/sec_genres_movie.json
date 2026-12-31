@@ -3,64 +3,9 @@
  "icon": "",
  "list": [
   {
-   "name": "نهايات غير متوقعة",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_twists.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=3923&list_name=%D9%86%D9%87%D8%A7%D9%8A%D8%A7%D8%AA+%D8%BA%D9%8A%D8%B1+%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9&plugin_category=%D9%86%D9%87%D8%A7%D9%8A%D8%A7%D8%AA+%D8%BA%D9%8A%D8%B1+%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "ذكريات الثمانينيات والتسعينيات",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_nostalgia.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=3922&list_name=%D8%B0%D9%83%D8%B1%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D9%86%D9%8A%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D9%8A%D9%86%D9%8A%D8%A7%D8%AA&plugin_category=%D8%B0%D9%83%D8%B1%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D9%86%D9%8A%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D9%8A%D9%86%D9%8A%D8%A7%D8%AA&tmdb_type=both"
-  },
-  {
-   "name": "من القاتل؟",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_whodunit.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=83280&list_name=%D9%85%D9%86+%D8%A7%D9%84%D9%82%D8%A7%D8%AA%D9%84%D8%9F&plugin_category=%D9%85%D9%86+%D8%A7%D9%84%D9%82%D8%A7%D8%AA%D9%84%D8%9F&tmdb_type=both"
-  },
-  {
-   "name": "الزومبي",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_zombies.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=52950&list_name=%D8%A7%D9%84%D8%B2%D9%88%D9%85%D8%A8%D9%8A&plugin_category=%D8%A7%D9%84%D8%B2%D9%88%D9%85%D8%A8%D9%8A&tmdb_type=both"
-  },
-  {
-   "name": "الحرب العالمية الثانية",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_ww2.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=132036&list_name=%D8%A7%D9%84%D8%AD%D8%B1%D8%A8+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9&plugin_category=%D8%A7%D9%84%D8%AD%D8%B1%D8%A8+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "كلاسيكيات الرعب",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_classic_horror.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=53741&list_name=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&plugin_category=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%B9%D8%A8&tmdb_type=both"
-  },
-  {
-   "name": "كلاسيكيات الغرب الأمريكي",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_classic_western.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=54498&list_name=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8+%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A&plugin_category=%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A7%D8%AA+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8+%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A&tmdb_type=both"
-  },
-  {
-   "name": "أفلام قصيرة",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_shorts.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=4595&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%82%D8%B5%D9%8A%D8%B1%D8%A9&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%82%D8%B5%D9%8A%D8%B1%D8%A9&tmdb_type=both"
-  },
-  {
-   "name": "عروض ستاند أب",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_standup.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=16571&list_name=%D8%B9%D8%B1%D9%88%D8%B6+%D8%B3%D8%AA%D8%A7%D9%86%D8%AF+%D8%A3%D8%A8&plugin_category=%D8%B9%D8%B1%D9%88%D8%B6+%D8%B3%D8%AA%D8%A7%D9%86%D8%AF+%D8%A3%D8%A8&tmdb_type=both"
-  },
-  {
-   "name": "مقتبسة من ألعاب الفيديو",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_games.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=153099&list_name=%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A3%D9%84%D8%B9%D8%A7%D8%A8+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88&plugin_category=%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A3%D9%84%D8%B9%D8%A7%D8%A8+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88&tmdb_type=both"
-  },
-  {
-   "name": "مقتبسة من الكتب",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_books.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=28688&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D9%85%D9%82%D8%AA%D8%A8%D8%B3%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%83%D8%AA%D8%A8&tmdb_type=both"
-  },
-  {
-   "name": "مقتبسة من القصص المصورة",
-   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/lib_comics.jpg",
-   "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=28685&list_name=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&plugin_category=%D8%A3%D9%81%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D9%82%D8%B5%D8%B5+%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1%D8%A9&tmdb_type=both"
+   "name": "قوائم مختارة",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=picks_genres_movie.json&plugin_category=%D9%82%D9%88%D8%A7%D8%A6%D9%85+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D8%A9&basedir=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.abukarimtools%2Fresources%2Fready_libs%2F",
+   "icon": "special://home/addons/plugin.program.abukarimtools/resources/ready_libs/cards/sh_picks.jpg"
   },
   {
    "name": "الأنواع",

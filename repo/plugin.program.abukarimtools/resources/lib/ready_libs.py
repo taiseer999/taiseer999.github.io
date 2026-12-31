@@ -15,6 +15,10 @@ All of them are in resources/ready_libs/index.json (tools/gen_ready_libs.py):
              the index) with a Stacked_Folder row under it that shows the
              titles of the focused tile, as the New Look rows do.
 
+The two one-row choices have more Stacked_Folder rows ('depth' in the index,
+5.2.99), each following the row above it: sections -> libraries -> tiles ->
+titles. Landscape for the cards, Poster for the titles in the last one.
+
 No doubles: build_tokens() reads what the hub already shows (its rows, its
 sub-menu and the TMDb Helper nodes they open). A library whose 'same' tokens
 are there is not offered and not added to that hub. Hidden shortcuts do not
@@ -192,7 +196,7 @@ def rows(hub, keys):
             continue
         kinds = _kinds(lib)
         for kind in (kinds if hub == 'arabic' else [hub]):
-            name = _clean(lib['ar'])
+            name = _clean(lib.get('row') or lib['ar'])
             if hub == 'arabic' and len(kinds) > 1:
                 name += ' - أفلام' if kind == 'movie' else ' - مسلسلات'
             if lib.get('tiles'):
@@ -201,10 +205,12 @@ def rows(hub, keys):
                     {'label': name, 'icon': lib['icon'], 'target': 'videos',
                      'path': 'plugin://%s/?info=dir_custom_node&filename=%s_%s.json&plugin_category=%s&basedir=%s%s'
                              % (TMDBH, key, kind, q(name), q(BASEDIR), WIDGET_SUFFIX),
-                     'guid': guid, 'widget_style': 'Landscape'},
+                     'guid': guid, 'widget_style': 'Landscape'}] + [
                     {'label': 'Stacked Folder', 'path': 'Stacked_Folder', 'target': '',
                      'icon': 'special://skin/extras/icons/list-ol.png',
-                     'guid': guid + '-stack', 'widget_style': 'Poster'}])
+                     'guid': guid + '-stack' + (str(n) if n > 1 else ''),
+                     'widget_style': 'Poster' if n == lib.get('depth', 1) else 'Landscape'}
+                    for n in range(1, lib.get('depth', 1) + 1)])
             else:
                 guid = '%s-%s' % (PREFIX, key) if len(kinds) == 1 else '%s-%s-%s' % (PREFIX, key, kind)
                 out.append([{'label': name, 'icon': lib['icon'], 'target': 'videos',
@@ -226,6 +232,35 @@ def merge(data, wanted):
     for items in wanted:
         if items[0]['guid'] not in have:
             out += items
+    return _chains(out, wanted)
+
+
+def _chains(data, wanted):
+    """5.2.99: the one-row choices with all their stacked rows, right under
+    them. One written by 5.2.96-5.2.98 (a single stacked row, posters) gets
+    the new styles and name; a complete one is left as the user has it."""
+    out = list(data)
+    for items in wanted:
+        head = next((it for it in out if ours(it) and it['guid'] == items[0]['guid']), None)
+        if len(items) < 3 or head is None:
+            continue
+        have = {it['guid']: it for it in out if ours(it)}
+        if all(it['guid'] in have for it in items):
+            continue
+        old = items[2]['guid'] not in have
+        stack = []
+        for it in items[1:]:
+            it = dict(have.get(it['guid']) or it, **({'widget_style': it['widget_style']} if old else {}))
+            it.pop('disabled', None)
+            if 'disabled' in head:                    # a hidden row hides its stacked rows too
+                it['disabled'] = head['disabled']
+            stack.append(it)
+        guids = {it['guid'] for it in stack}
+        out = [it for it in out if not (ours(it) and it['guid'] in guids)]
+        at = next(i for i, it in enumerate(out) if ours(it) and it['guid'] == head['guid'])
+        if old:
+            out[at] = dict(head, label=items[0]['label'], path=items[0]['path'])
+        out[at + 1:at + 1] = stack
     return out
 
 
@@ -236,17 +271,20 @@ def _write_hub(hub, num, keys):
     if data is None:
         return None
     try:
-        new = merge(data, rows(hub, keys))
-        if new == data:
-            return False
-        tmp = path + '.abk.part'
-        with open(tmp, 'w', encoding='utf-8') as f:
-            f.write(json.dumps(new, ensure_ascii=False, indent=4))
-        os.replace(tmp, path)
-        return True
+        return _store(path, data, merge(data, rows(hub, keys)))
     except Exception as e:
         _log('%s: %s' % (num, e), xbmc.LOGWARNING)
         return None
+
+
+def _store(path, data, new):
+    if new == data:
+        return False
+    tmp = path + '.abk.part'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(new, ensure_ascii=False, indent=4))
+    os.replace(tmp, path)
+    return True
 
 
 def plan(keys, before=None, dbl=None):
@@ -269,7 +307,12 @@ def ensure():
     written = []
     for hub, num in HUBS if any(st.values()) else ():
         data = _read(hub_file(num))
-        if data is None or any(ours(it) for it in data) or not rows(hub, st.get(hub) or []):
+        wanted = rows(hub, st.get(hub) or [])
+        if data is None or not wanted:
+            continue
+        if any(ours(it) for it in data):              # only the stacked rows a one-row choice lacks (5.2.99)
+            if _store(hub_file(num), data, _chains(data, wanted)):
+                written.append(os.path.basename(hub_file(num)))
             continue
         if _write_hub(hub, num, st[hub]):
             written.append(os.path.basename(hub_file(num)))
