@@ -5353,7 +5353,7 @@ msgid "Statistics Window"
 msgstr ""
 
 msgctxt "#32869"
-msgid "What the Statistics button of the player opens: the player's own window, the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use), or Spatial Vision (CoreELEC 22: 3D sound scene, heat map, playback info)."
+msgid "What the Statistics button of the player opens: the player's own window, the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use), Spatial Vision (CoreELEC 22: 3D sound scene, heat map, playback info), or Hades PPI (CoreELEC 22: detailed player info)."
 msgstr ""
 
 msgctxt "#32870"
@@ -5762,5 +5762,17 @@ msgstr ""
 
 msgctxt "#32980"
 msgid "Collections"
+msgstr ""
+
+msgctxt "#32981"
+msgid "Player info in pages: overview, video, Dolby Vision, sound, system, playback. CoreELEC 22 only, installed by itself from ABUKARIM Piers"
+msgstr ""
+
+msgctxt "#32982"
+msgid "Hades PPI works on CoreELEC 22 only. Your current choice was kept."
+msgstr ""
+
+msgctxt "#32983"
+msgid "Hades PPI could not be installed from the ABUKARIM Piers repository. Your current choice was kept. Check the connection and try again."
 msgstr ""
 

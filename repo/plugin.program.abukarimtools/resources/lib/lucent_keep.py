@@ -47,7 +47,8 @@ SKIN_ID = 'skin.arctic.fuse.3'
 COLORS_KEY = 'lookandfeel.skincolors'
 BOOLS = ('abk.lucent', 'abk.lucentplayer', 'abk.lucent.ownfocus', 'abk.moonriseplayer',  # 4.12.136
          'abk.stats.aeon',                                                             # 5.2.75
-         'abk.stats.spatial')                                                          # 5.2.87
+         'abk.stats.spatial',                                                          # 5.2.87
+         'abk.stats.hades')                                                            # 5.3.5
 STRINGS = ('abk.lucent.glass',)
 COLORS = 'colors'
 LUCENT_THEMES = ('Lucent Glass', 'Lucent Glass AMOLED')

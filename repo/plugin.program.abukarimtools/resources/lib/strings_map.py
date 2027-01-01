@@ -1668,7 +1668,7 @@ STRINGS = {
     32867: ('The media flags of the Aeon MQ 9 skin by MarcosQui: brand logos, red HD / 4K, country flags', 'شارات واجهة Aeon MQ 9 من MarcosQui: شعارات الشركات وHD و4K بالأحمر وأعلام الدول'),
     # 5.2.75: Player page > Statistics Window
     32868: ('Statistics Window', 'نافذة الإحصاءات'),
-    32869: ('What the Statistics button of the player opens: the player\'s own window, the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use), or Spatial Vision (CoreELEC 22: 3D sound scene, heat map, playback info).', 'ما يفتحه زر الإحصاءات في المشغّل: نافذة المشغّل نفسه، أو لوحة واجهة Aeon MQ 9 بملء الشاشة (الفيديو والمعالجة والنظام والصوت وبيانات Dolby Vision وHDR والسماعات المستخدمة)، أو Spatial Vision (على CoreELEC 22: مشهد صوتي ثلاثي الأبعاد وخريطة حرارية ومعلومات التشغيل).'),
+    32869: ('What the Statistics button of the player opens: the player\'s own window, the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use), Spatial Vision (CoreELEC 22: 3D sound scene, heat map, playback info), or Hades PPI (CoreELEC 22: detailed player info).', 'ما يفتحه زر الإحصاءات في المشغّل: نافذة المشغّل نفسه، أو لوحة واجهة Aeon MQ 9 بملء الشاشة (الفيديو والمعالجة والنظام والصوت وبيانات Dolby Vision وHDR والسماعات المستخدمة)، أو Spatial Vision (على CoreELEC 22: مشهد صوتي ثلاثي الأبعاد وخريطة حرارية ومعلومات التشغيل)، أو Hades PPI (على CoreELEC 22: معلومات مفصّلة عن التشغيل).'),
     32870: ('The player\'s own', 'نافذة المشغّل'),
     32871: ('TinyPPI, or the statistics card of the Glass Player', 'TinyPPI، أو بطاقة الإحصاءات في المشغّل الزجاجي'),
     32872: ('Full-screen panel with the speaker room, from the skin by MarcosQui', 'لوحة بملء الشاشة مع غرفة السماعات، من واجهة MarcosQui'),
@@ -1691,6 +1691,10 @@ STRINGS = {
     32885: ('Hades PPI', 'معلومات Hades PPI'),
     32886: ('Required add-on - from ABUKARIM Piers, CoreELEC 22 only', 'إضافة إلزامية من مستودع ABUKARIM Piers، لـ CoreELEC 22 فقط'),
     32887: ('AB Tools has installed Hades PPI from the ABUKARIM Piers repository.[CR][CR]It is a required add-on on CoreELEC 22 only, and it is installed again if it is removed. Open it from the Glass Player, with the button after Statistics; it takes the place of the subtitle sync button.', 'ثبّتت أدوات أبوكريم إضافة Hades PPI من مستودع ABUKARIM Piers.[CR][CR]هذه إضافة إلزامية على CoreELEC 22 فقط، ويُعاد تثبيتها إذا حُذفت. افتحها من المشغّل الزجاجي بالزر الذي يلي الإحصائيات، وقد حلّ محلّ زر مزامنة الترجمة.'),
+    # 5.3.5: Statistics Window > Hades PPI (CoreELEC 22 only)
+    32981: ('Player info in pages: overview, video, Dolby Vision, sound, system, playback. CoreELEC 22 only, installed by itself from ABUKARIM Piers', 'معلومات التشغيل في صفحات: نظرة عامة والفيديو وDolby Vision والصوت والنظام والتشغيل. لـ CoreELEC 22 فقط، وتُثبَّت تلقائيًا من ABUKARIM Piers'),
+    32982: ('Hades PPI works on CoreELEC 22 only. Your current choice was kept.', 'تعمل Hades PPI على CoreELEC 22 فقط. بقي اختيارك الحالي كما هو.'),
+    32983: ('Hades PPI could not be installed from the ABUKARIM Piers repository. Your current choice was kept. Check the connection and try again.', 'تعذّر تثبيت Hades PPI من مستودع ABUKARIM Piers، وبقي اختيارك الحالي كما هو. تحقّق من الاتصال ثم أعد المحاولة.'),
     # 5.2.87: Statistics Window > Spatial Vision (CoreELEC 22 only)
     32888: ('Spatial Vision', 'Spatial Vision'),
     32889: ('3D sound scene, heat map and playback info. CoreELEC 22 only, installed by itself from ABUKARIM Piers', 'مشهد صوتي ثلاثي الأبعاد وخريطة حرارية ومعلومات التشغيل. لـ CoreELEC 22 فقط، وتُثبَّت تلقائيًا من ABUKARIM Piers'),
