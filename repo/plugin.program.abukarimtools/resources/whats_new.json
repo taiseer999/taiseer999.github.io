@@ -2,12 +2,12 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
-      "v": "5.3.5",
+      "v": "5.3.6",
       "en": [
-        "Statistics Window (Player page): new choice Hades PPI, installed by itself when you pick it. CoreELEC 22 only."
+        "Statistics Window (Player page): the Hades PPI choice is removed. Hades PPI keeps its own button in the Glass Player."
       ],
       "ar": [
-        "نافذة الإحصاءات (صفحة المشغّل): خيار جديد هو Hades PPI، ويُثبَّت تلقائيًا عند اختياره. لـ CoreELEC 22 فقط."
+        "نافذة الإحصاءات (صفحة المشغّل): أُزيل خيار Hades PPI، ويبقى له زره الخاص في المشغّل الزجاجي."
       ]
     },
     {

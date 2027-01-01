@@ -1,9 +1,8 @@
-v5.3.5  (2027-01-01)
-- Statistics Window (Player page): new choice Hades PPI. Installed from
-  repository.taiseerKODI22 when it is chosen, CoreELEC 22 only, and enabled or
-  linked to that repository again if needed. The Statistics button of every
-  player style and Kodi's own player info key open it; without the add-on they
-  open the Aeon MQ 9 panel. The choice is kept over Arctic Fuse 3 updates.
+v5.3.6  (2027-01-01)
+- Statistics Window (Player page): the Hades PPI choice of 5.3.5 is removed,
+  everything is as in 5.3.4 again. Hades PPI keeps its own button in the Glass
+  Player. Where Hades PPI was chosen, the Statistics button opens the Aeon MQ 9
+  panel until another choice is made.
 
 v5.3.4  (2026-12-31)
 - My Plex and Nuvio: Dex Hub removed from the add-ons offered. Rows already

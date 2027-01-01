@@ -5353,8 +5353,8 @@ msgid "Statistics Window"
 msgstr "نافذة الإحصاءات"
 
 msgctxt "#32869"
-msgid "What the Statistics button of the player opens: the player's own window, the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use), Spatial Vision (CoreELEC 22: 3D sound scene, heat map, playback info), or Hades PPI (CoreELEC 22: detailed player info)."
-msgstr "ما يفتحه زر الإحصاءات في المشغّل: نافذة المشغّل نفسه، أو لوحة واجهة Aeon MQ 9 بملء الشاشة (الفيديو والمعالجة والنظام والصوت وبيانات Dolby Vision وHDR والسماعات المستخدمة)، أو Spatial Vision (على CoreELEC 22: مشهد صوتي ثلاثي الأبعاد وخريطة حرارية ومعلومات التشغيل)، أو Hades PPI (على CoreELEC 22: معلومات مفصّلة عن التشغيل)."
+msgid "What the Statistics button of the player opens: the player's own window, the full-screen panel of the Aeon MQ 9 skin (video, processing, system, audio, Dolby Vision / HDR metadata and the speakers in use), or Spatial Vision (CoreELEC 22: 3D sound scene, heat map, playback info)."
+msgstr "ما يفتحه زر الإحصاءات في المشغّل: نافذة المشغّل نفسه، أو لوحة واجهة Aeon MQ 9 بملء الشاشة (الفيديو والمعالجة والنظام والصوت وبيانات Dolby Vision وHDR والسماعات المستخدمة)، أو Spatial Vision (على CoreELEC 22: مشهد صوتي ثلاثي الأبعاد وخريطة حرارية ومعلومات التشغيل)."
 
 msgctxt "#32870"
 msgid "The player's own"
@@ -5763,16 +5763,4 @@ msgstr "مسلسلات Nuvio"
 msgctxt "#32980"
 msgid "Collections"
 msgstr "المجموعات"
-
-msgctxt "#32981"
-msgid "Player info in pages: overview, video, Dolby Vision, sound, system, playback. CoreELEC 22 only, installed by itself from ABUKARIM Piers"
-msgstr "معلومات التشغيل في صفحات: نظرة عامة والفيديو وDolby Vision والصوت والنظام والتشغيل. لـ CoreELEC 22 فقط، وتُثبَّت تلقائيًا من ABUKARIM Piers"
-
-msgctxt "#32982"
-msgid "Hades PPI works on CoreELEC 22 only. Your current choice was kept."
-msgstr "تعمل Hades PPI على CoreELEC 22 فقط. بقي اختيارك الحالي كما هو."
-
-msgctxt "#32983"
-msgid "Hades PPI could not be installed from the ABUKARIM Piers repository. Your current choice was kept. Check the connection and try again."
-msgstr "تعذّر تثبيت Hades PPI من مستودع ABUKARIM Piers، وبقي اختيارك الحالي كما هو. تحقّق من الاتصال ثم أعد المحاولة."
 
