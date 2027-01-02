@@ -17,6 +17,7 @@
   attacker's domain, so reads under a name no home network uses require the
   token (``trusted_host``).
 """
+
 from __future__ import annotations
 
 import hashlib

@@ -2,6 +2,7 @@
 # Copyright (c) 2026 U3knOwn
 
 """The dashboard's UI strings in Kodi's current language."""
+
 from __future__ import annotations
 
 import xbmc
@@ -133,14 +134,29 @@ _UI_STRINGS = {
     "chapter_marks":    32369,
     # What a screen reader calls the overview card's row of ratings.
     "ratings":          32383,
+    "awards":           32435,
+    "award_hint":       32436,
+    "description":      32437,
     # The overview card under what is playing: its title, and what its
     # rating marks say to a screen reader.
     "plot":             32370,
+    "plot_episode":     32434,
+    "plot_broadcast":   32440,
     "my_rating":        32372,
     "top250":           32373,
     # What an award's shield says it won or was nominated for, in figures.
     "award_won":        32389,
     "award_nominated":  32390,
+    # How many voted, under a rating's name in its tooltip.
+    "rating_votes":     32501,
+    "rating_vote":      32502,
+    # And the line under the shields: every award it won and was nominated
+    # for, counted ("4 wins & 7 nominations in total").
+    "awards_wins":      32496,
+    "awards_win":       32497,
+    "awards_nominations": 32498,
+    "awards_nomination": 32499,
+    "awards_total":     32500,
     # And what its credits are called.
     "director":         32386,
     "cast":             32378,
@@ -169,6 +185,31 @@ _UI_STRINGS = {
     "studio":           32408,
     "details_failed":   32409,
     "genre":            32410,
+    # A film's facts from TMDb on its details page.
+    "cinema":           32441,
+    "budget":           32442,
+    "revenue":          32443,
+    "country":          32444,
+    "profit":           32473,
+    "loss":             32474,
+    # Where a details page leads on to (see the related titles in
+    # web/library/details.py), and a show's state on TMDb.
+    "this_film":        32475,
+    "recommended":      32476,
+    "status":           32477,
+    "status_returning": 32478,
+    "status_ended":     32479,
+    "status_canceled":  32480,
+    "status_production": 32481,
+    "status_planned":   32482,
+    "status_pilot":     32483,
+    "network":          32484,
+    "next_episode":     32485,
+    "last_episode":     32486,
+    "seasons_episodes": 32487,
+    "on_tmdb":          32488,
+    # The heading over the directors and writers on a details page.
+    "crew":             32445,
     "close":            32411,
     # Arranging the cards on a tab, and the tabs on the bar.
     "cards_edit":       32415,

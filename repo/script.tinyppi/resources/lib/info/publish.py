@@ -8,6 +8,7 @@ Call ``publish_scene_properties`` on every polling tick,
 before a window is shown.  The readings themselves come from
 ``info.properties``.
 """
+
 from __future__ import annotations
 
 
@@ -17,6 +18,7 @@ from core.constants import HOME_WINDOW_ID
 from core.helpers import fps_display_texts
 from core.protocols import PropertyTarget
 from core.utils import (
+    PROP_DV_CONVERTED,
     PROP_HDR10PLUS_PRESENT,
     clean,
     home_window,
@@ -27,6 +29,7 @@ from core.utils import (
 from info.dvinfo import (
     get_cm_version,
     get_dv_bl_present,
+    get_dv_converted,
     get_dv_el_present,
     get_dv_el_type,
     get_dv_profile,
@@ -48,6 +51,7 @@ from info.dvinfo import (
 )
 from info.mediasource import get_MediaSourceVar
 from info.properties import (
+    get_AspectFormatVar,
     get_AspectRatioVar,
     get_AudioBitDepthVar,
     get_AudioBitrateKBVar,
@@ -82,6 +86,7 @@ from info.properties import (
     get_VideoLiveBitrateVar,
     get_VideoPixelFormatVar,
     get_VideoResolutionVar,
+    is_framing_known,
     output_mode_from_videoplayer,
     separated,
     with_unit,
@@ -201,6 +206,9 @@ def publish_hdr_type(home: PropertyTarget | None = None,
     ST 2094-40 payload next to its RPU: a hybrid grade VS10 cannot convert,
     so the dialog and dashboard offer no modes for it.
 
+    ``TinyPPI.DvConverted`` marks a Dolby Vision profile the decoder
+    converts (4/7 -> 8.1 on S5), shown by the Converting icon.
+
     *published* is the polling loop's record; without it every call writes.
     """
     hdr_type = get_hdr_format()
@@ -216,6 +224,7 @@ def publish_hdr_type(home: PropertyTarget | None = None,
             ("TinyPPI.HdrType", hdr_type),
             ("TinyPPI.EffectiveHdrType", _effective_hdr_type(hdr_type)),
             (PROP_HDR10PLUS_PRESENT, get_hdr10plus_present()),
+            (PROP_DV_CONVERTED, get_dv_converted()),
         ),
     )
 
@@ -279,6 +288,9 @@ def _publish_scene_properties(window: PropertyTarget, published: dict[str, str])
     # Active-area offsets of the current frame, the row's icon, and the
     # aspect ratio inside the bars.
     l5_offsets          = get_l5_offsets()
+    aspect_ratio        = get_AspectRatioVar(l5_offsets)
+    # Measured or declared by L5; if not, the ratio is only the coded frame.
+    framing_known       = is_framing_known(l5_offsets)
     l5_icon_visible     = (
         "true" if l5_offsets and not is_status_label(l5_offsets) else "false"
     )
@@ -303,7 +315,11 @@ def _publish_scene_properties(window: PropertyTarget, published: dict[str, str])
         window,
         published,
         (
-            ("AspectRatioVar", get_AspectRatioVar(l5_offsets)),
+            ("AspectRatioVar", aspect_ratio),
+            # The format's common name behind it (Scope, 16:9, ...).
+            ("AspectFormatVar", get_AspectFormatVar(aspect_ratio, framing_known)),
+            # Or the IMAX mark, while an IMAX scene plays.
+            ("ImaxVar", get_ImaxVar(aspect_ratio, framing_known)),
             ("DoviLevel5OffsetsVar", separated(l5_offsets)),
             ("DoviLevel5OffsetsIconVisible", l5_icon_visible),
             ("DoviCmVersionVar", get_cm_version()),
@@ -347,7 +363,7 @@ def _publish_static_properties(window: PropertyTarget, published: dict[str, str]
     # Uses the type just published; gates the channel graphics below.
     publish_channel_visibility(published=published)
 
-    fps_info_text, fps_out_text = fps_display_texts(
+    fps_info_text, fps_out_text, fps_total_text = fps_display_texts(
         clean(info("Player.Process(videofps)"))
     )
 
@@ -365,7 +381,6 @@ def _publish_static_properties(window: PropertyTarget, published: dict[str, str]
             ("VideoPixelFormatVar", get_VideoPixelFormatVar()),
             ("DisplayModeVar", get_DisplayModeVar()),
             ("VideoResolutionVar", get_VideoResolutionVar()),
-            ("ImaxVar", get_ImaxVar()),
             ("VideoBitrateMBVar", get_VideoBitrateMBVar()),
             ("VideoLiveBitrateVar", get_VideoLiveBitrateVar()),
             ("VideoCodecVar", get_VideoCodecVar()),
@@ -382,6 +397,7 @@ def _publish_static_properties(window: PropertyTarget, published: dict[str, str]
             ("GamutVar", get_GamutVar()),
             ("FpsInfoVar", fps_info_text),
             ("FpsDropVar", fps_out_text),
+            ("FpsDropTotalVar", fps_total_text),
             ("AudioBitrateKBVar", get_AudioBitrateKBVar()),
             ("AudioLiveBitrateVar", get_AudioLiveBitrateVar()),
             ("AudioCodecVar", get_AudioCodecVar()),

@@ -29,17 +29,19 @@ configuration record.
 CoreELEC 22 on Amlogic only; elsewhere the label is empty and every field
 falls back to N/A.
 """
+
 from __future__ import annotations
+
+from typing import Tuple  # py3.8: runtime type aliases
 
 import threading
 import time
 
 import xbmc
 from core.log import channel
-from core.utils import home_window, localized
+from core.utils import has_video, home_window, localized
 from info.dvfields import EL_TAGS, build_info, empty_info
 from info.dvformat import Block
-from typing import Tuple  # py3.8: runtime type aliases
 
 try:
     from sidedata import parse_sidedata as _parse_sidedata
@@ -81,7 +83,7 @@ _MAPPING_TTL = 1.0
 # display is only in frames with uncompressed DM data; without the latch the
 # MDL row would flip to L6 every other frame.  HDR10+ presence is a property
 # of the title (hybrid grade or not), so it is latched too.
-_STATIC_FIELDS = ("source_mdl", "hdr10plus_present")
+_STATIC_FIELDS = ("source_mdl", "hdr10plus_present", "dv_converted")
 
 # Problems already logged ("import", "derive"): each is logged once.
 _warned: set[str] = set()
@@ -259,7 +261,10 @@ class _Snapshots:
                 return self._info, self._playing
             mapping = now < self._mapping_until
 
-        if not xbmc.getCondVisibility("Player.HasVideo"):
+        # Not the condition: it waits for a GUI frame, and while the
+        # overlay fills its fields the snapshot expires and is renewed
+        # several times, so the waits added up to seconds.
+        if not has_video():
             empty = empty_info()
             with self._lock:
                 self._key     = None
@@ -383,6 +388,15 @@ def get_hdr10plus_present() -> str:
     per title (see ``_STATIC_FIELDS``).
     """
     return _raw("hdr10plus_present")
+
+
+def get_dv_converted() -> str:
+    """Return ``true`` when the decoder converts the DV profile, else ''.
+
+    Set from the ``converted`` side-data flag (profile 4/7 -> 8.1 on S5).
+    Latched per title (see ``_STATIC_FIELDS``).
+    """
+    return _raw("dv_converted")
 
 
 def get_output_mode() -> str:

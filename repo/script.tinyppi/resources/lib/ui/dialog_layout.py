@@ -8,6 +8,7 @@ live here so ``tools/gen_dialog_skins.py`` and the dialog share one
 description.  The generator imports this outside Kodi, so Kodi modules are
 optional.
 """
+
 from __future__ import annotations
 
 from typing import TypedDict

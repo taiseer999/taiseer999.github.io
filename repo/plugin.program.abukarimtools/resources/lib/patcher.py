@@ -7625,8 +7625,72 @@ def _read_raw(path):
 
 
 def _write_raw(path, content):
-    with open(path, 'w', encoding='utf-8', newline='') as f:
-        f.write(content)
+    """Replace the file in one step (5.4.2): never leaves it empty or cut off,
+    neither for a reader at that moment nor after a crash or power cut."""
+    tmp = path + '.abk_tmp'
+    try:
+        with open(tmp, 'w', encoding='utf-8', newline='') as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _ppi_xml_ok(text):
+    """True for a complete window file: a <window> root that is also closed.
+
+    5.4.2: Kodi 23 CRASHES (CGUIWindow::LoadXML, null root element) on a window
+    file that parses but has no root, e.g. only our marker comment."""
+    body = re.sub(r'<!--.*?-->', '', text or '', flags=re.S)
+    return bool(re.match(r'\ufeff?\s*(?:<\?xml[^>]*\?>)?\s*<window\b', body)
+                and re.search(r'</window>\s*$', body))
+
+
+def _ppi_shipped_xml(addon_path, name):
+    """TinyPPI's own copy of one skin XML for the INSTALLED version: from the
+    zip Kodi kept, else from the repositories. None when not available."""
+    import io
+    import zipfile
+    try:
+        head = _read_raw(os.path.join(addon_path, 'addon.xml'))
+        ver = re.search(r'<addon\b[^>]*?\sversion="([^"]+)"', head, re.S).group(1)
+    except Exception:
+        return None
+    zname = 'script.tinyppi-%s.zip' % ver
+    member = '/'.join(('script.tinyppi',) + tuple(_PPI_XML_DIR.split(os.sep)) + (name,))
+
+    def _from(src):
+        with zipfile.ZipFile(src) as z:
+            text = z.read(member).decode('utf-8')
+        return text if _ppi_xml_ok(text) else None
+
+    try:
+        text = _from(os.path.join(ADDONS_DIR, 'packages', zname))
+        if text:
+            return text
+    except Exception:
+        pass
+    try:
+        from resources.lib import addon_portal
+        bases = (addon_portal.TAISEER_ZIPS,
+                 addon_portal.REPO_SOURCES['repository.jamal2362'])
+    except Exception:
+        return None
+    for base in bases:
+        try:
+            text = _from(io.BytesIO(addon_portal._http_get(
+                base + 'script.tinyppi/' + zname, timeout=10)))
+            if text:
+                return text
+        except Exception:
+            continue
+    return None
 
 
 def _ppi_arabic_xml(orig, use_font):
@@ -8860,33 +8924,50 @@ def _reconcile_tinyppi_xml(addon_path, arabic):
     for name in _PPI_XML_FILES:
         live = os.path.join(addon_path, _PPI_XML_DIR, name)
         orig = live + '.abk_orig'
-        if not os.path.isfile(live):
-            continue
+        if not os.path.isfile(live) and not os.path.isfile(orig):
+            continue                    # this TinyPPI version has no such file
         try:
-            cur = _read_raw(live)
-            if _PPI_AR_MARKER not in cur:
+            cur = _read_raw(live) if os.path.isfile(live) else ''
+            base = _read_raw(orig) if os.path.isfile(orig) else ''
+            cur_ok, base_ok = _ppi_xml_ok(cur), _ppi_xml_ok(base)
+            if cur_ok and _PPI_AR_MARKER not in cur:
                 # TinyPPI's own file (fresh install/update) - or a main overlay
                 # edited in place by <=3.2.39, whose classic swap we undo here
                 # (main only: the VS10 dialog files use Dialog* tokens natively).
                 clean = _unclassic(cur) if name == 'script-tinyppi-main.xml' else cur
-                if not os.path.isfile(orig) or _read_raw(orig) != clean:
+                if base != clean:
                     _write_raw(orig, clean)
-            elif not os.path.isfile(orig):
-                # Ours, but the pristine copy is gone: rebuild it as well as we
-                # can (':' cannot come back - reinstall TinyPPI for those).
-                base = cur.replace(_PPI_AR_MARKER + '\n', '', 1)
-                for old, new, _size in _PPI_AR_FONTS:
-                    base = base.replace('<font>%s</font>' % new, '<font>%s</font>' % old)
+                base = clean
+            elif not base_ok:
+                # 5.4.2: the pristine copy is missing, empty or cut off.
+                base = _ppi_shipped_xml(addon_path, name)
+                if not base and cur_ok:
+                    # Rebuild it from ours as well as we can (':' cannot come
+                    # back - reinstall TinyPPI for those).
+                    base = cur.replace(_PPI_AR_MARKER + '\n', '', 1)
+                    for old, new, _size in _PPI_AR_FONTS:
+                        base = base.replace('<font>%s</font>' % new, '<font>%s</font>' % old)
+                    _log('PPI Arabic: %s pristine copy rebuilt from the live file '
+                         '(reinstall TinyPPI to get its label colons back).' % name,
+                         xbmc.LOGWARNING)
+                if not base:
+                    # Nothing to repair it with. Without the file TinyPPI only
+                    # fails to open; with the damaged one Kodi itself crashes.
+                    # The damaged pristine copy stays, so the next run retries.
+                    if not os.path.isfile(orig):
+                        _write_raw(orig, '')
+                    if os.path.isfile(live):
+                        os.remove(live)
+                    out.append((False, '[script.tinyppi] %s is damaged and could not be '
+                                       'restored - reinstall TinyPPI.' % name))
+                    continue
                 _write_raw(orig, base)
-                _log('PPI Arabic: %s pristine copy rebuilt from the live file '
-                     '(reinstall TinyPPI to get its label colons back).' % name,
-                     xbmc.LOGWARNING)
-            base = _read_raw(orig)
             want = _ppi_arabic_xml(base, use_font) if arabic else base
             if cur != want:
                 _write_raw(live, want)
-                out.append((True, '[script.tinyppi] Patched OK: %s -> %s.'
-                                  % (name, 'Arabic' if arabic else 'English')))
+                out.append((True, '[script.tinyppi] Patched OK: %s%s -> %s.'
+                                  % ('' if cur_ok else 'damaged file restored: ', name,
+                                     'Arabic' if arabic else 'English')))
         except Exception as e:
             out.append((False, '[script.tinyppi] %s reconcile failed: %s' % (name, e)))
     return out

@@ -5,6 +5,7 @@
 
 Kodi's add-on checker asks for entry points this small.
 """
+
 from __future__ import annotations
 
 import os

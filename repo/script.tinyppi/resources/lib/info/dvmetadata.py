@@ -24,7 +24,10 @@ source range, so the last received block is held until replaced (see
 ``_HeldBlocks``).  Given a parse result of its own, ``build_scene_rows`` holds
 nothing and simply formats it.
 """
+
 from __future__ import annotations
+
+from typing import Dict  # py3.8: runtime type aliases
 
 from collections.abc import Iterable
 from functools import lru_cache
@@ -56,7 +59,6 @@ from info.dvformat import (  # noqa: F401
     Value,
 )
 from info.dvinfo import get_sidedata
-from typing import Dict  # py3.8: runtime type aliases
 
 _SIDEDATA_ID = "script.module.sidedata"
 

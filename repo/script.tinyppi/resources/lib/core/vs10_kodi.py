@@ -7,6 +7,7 @@ Whether this build has the native ``vs10.*`` actions, the Dolby Vision LED
 setting, whether a video plays, and whether the stream is a DV + HDR10+
 hybrid.
 """
+
 from __future__ import annotations
 
 import json

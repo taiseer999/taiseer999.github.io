@@ -16,12 +16,11 @@ the colors settings start out on, see ui.theme) is left out of the count.  A
 setting stores the color's swatch, so a color keeps its place in a setting
 when a family grows; only its name moves on.
 """
+
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeVar
-
 from collections.abc import Mapping
-from typing import Tuple  # py3.8: runtime type aliases
+from typing import TYPE_CHECKING, Tuple, TypeVar
 
 # Text, icons, lines and accents: (family, ARGB colors).
 TEXT = (

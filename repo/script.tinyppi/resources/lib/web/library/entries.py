@@ -7,15 +7,15 @@ An entry carries an optional field only when Kodi had a meaningful value
 for it (see ``common.number``, ``common.rating``); js/films.js,
 js/series.js and js/continue.js read them.
 """
+
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypedDict
+from typing import TYPE_CHECKING, Dict, TypedDict, Union
 
 if TYPE_CHECKING:
     from typing import NotRequired
 
-from web.payloads import Award, Rating
-from typing import Dict, Union  # py3.8: runtime type aliases
+from web.payloads import Award, AwardsTotal, Rating
 
 # Artwork paths by library id and kind; kept beside a list, never sent.
 ArtPaths = Dict[int, Dict[str, str]]
@@ -125,6 +125,44 @@ class Person(TypedDict):
     name: str
     role: str
     thumbnail: NotRequired[str]
+    # The person's TMDb id, for a link to their page; only where TMDb's
+    # credits of the title name them unambiguously.
+    tmdb: NotRequired[int]
+
+
+class Related(TypedDict):
+    """A title a details page leads on to (``kind`` movie or tvshow).
+
+    One the library holds carries its library ``id`` and the tag of its
+    poster, as a tile does; one it does not, TMDb's poster as a ``portrait``
+    tag (see ``details.portrait_path``), and the clients open its TMDb page.
+    """
+
+    kind: str
+    tmdb: int
+    title: str
+    year: NotRequired[int]
+    id: NotRequired[int]
+    poster: NotRequired[str]
+    portrait: NotRequired[str]
+    # The title the page is about, in its own film series.
+    current: NotRequired[bool]
+
+
+class Collection(TypedDict):
+    """The film series a film belongs to on TMDb, in release order."""
+
+    name: str
+    parts: list[Related]
+
+
+class Airing(TypedDict):
+    """An episode of a show TMDb dates: the next to air or the last aired."""
+
+    season: int
+    episode: int
+    date: NotRequired[str]
+    title: NotRequired[str]
 
 
 class Details(TypedDict):
@@ -144,6 +182,28 @@ class Details(TypedDict):
     tagline: NotRequired[str]
     show: NotRequired[str]
     premiered: NotRequired[str]
+    # A film's from TMDb: budget and takings in US dollars, and the day it
+    # first ran in cinemas (YYYY-MM-DD) in the country Kodi's language names.
+    budget: NotRequired[int]
+    revenue: NotRequired[int]
+    cinema: NotRequired[str]
+    # The country that day is the first in cinemas of ("DE", "US"); absent
+    # where it is TMDb's primary release date instead.
+    cinema_country: NotRequired[str]
+    # A film's series on TMDb, with this film among its parts.
+    collection: NotRequired[Collection]
+    # Titles of the library TMDb recommends after this one, of its kind.
+    recommended: NotRequired[list[Related]]
+    # A show's state on TMDb: returning, ended, canceled, production,
+    # planned or pilot; who airs it; how many seasons and episodes there
+    # are in all (the library may hold fewer); and the episodes either
+    # side of today.
+    status: NotRequired[str]
+    networks: NotRequired[list[str]]
+    tmdb_seasons: NotRequired[int]
+    tmdb_episodes: NotRequired[int]
+    next_episode: NotRequired[Airing]
+    last_episode: NotRequired[Airing]
     mpaa: NotRequired[str]
     age: NotRequired[str]
     age_level: NotRequired[str]
@@ -155,12 +215,16 @@ class Details(TypedDict):
     userrating: NotRequired[int]
     top250: NotRequired[int]
     awards: NotRequired[list[Award]]
+    # Every award it won and was nominated for, counted (see web.omdb).
+    awards_total: NotRequired[AwardsTotal]
     genres: NotRequired[list[str]]
     directors: NotRequired[list[str]]
     writers: NotRequired[list[str]]
     studios: NotRequired[list[str]]
     countries: NotRequired[list[str]]
     cast: NotRequired[list[Person]]
+    # Regie/Drehbuch roles use stable codes: director or writer.
+    crew: NotRequired[list[Person]]
     cast_more: NotRequired[bool]
     # The tags of its pictures (see ``common.tag``), for /api/art.
     poster: NotRequired[str]
@@ -179,16 +243,22 @@ Rated = Union[Film, Show, Resumable, Upcoming]
 # --- As cached (``cache.lists``) ---------------------------------------------
 
 class Films(TypedDict):
-    """The film list; ``tag`` changes only with it (for 304 answers)."""
+    """The film list; ``tag`` changes only with it (for 304 answers).
+
+    ``tmdb`` finds a film by the TMDb id Kodi's scraper filed it under (for
+    the series and recommendations on a details page); never sent.
+    """
 
     movies: list[Film]
     art: ArtPaths
+    tmdb: dict[int, Film]
     tag: str
 
 
 class Shows(TypedDict):
     shows: list[Show]
     art: ArtPaths
+    tmdb: dict[int, Show]
     tag: str
 
 

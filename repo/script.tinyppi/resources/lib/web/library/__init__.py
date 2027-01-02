@@ -22,6 +22,7 @@ when the series is opened, then cached alongside.
 
 The rest of the add-on uses only the names below.
 """
+
 from __future__ import annotations
 
 from web.library import cache, common, details, films, marks, progress, series

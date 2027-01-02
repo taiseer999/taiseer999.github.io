@@ -7,6 +7,7 @@
 segments like the skin's ``$INFO`` (``render``).  ``overlay_rows`` mirrors
 the skin's conditional labels; ``web.snapshot`` fills the values.
 """
+
 from __future__ import annotations
 
 from collections.abc import Iterable
@@ -32,7 +33,9 @@ _VIDEO = (
     (32220, (S("VideoResolutionVar"),), ()),
     (32221, (S("VideoPixelFormatVar"),), (S("DoviTunnelVar", "(", ")"),)),
     (32222, (S("VideoBitDepthVar"),), ()),
-    (32223, (S("AspectRatioVar", "", ":1"),), (S("ImaxVar", "(", ")"),)),
+    # The format's name, or the IMAX mark during an IMAX scene: never both.
+    (32223, (S("AspectRatioVar", "", ":1"),),
+            (S("AspectFormatVar", "(", ")"), S("ImaxVar", "(", ")"))),
     (32224, (S("VideoDecoderNameVar"), S("VideoCodecVar")),
             (S("VideoDecoderVar", "(", ")"),)),
     (32225, (S("VideoDecoderLongVar"),), ()),
@@ -64,7 +67,9 @@ _AUDIO = (
 )
 
 _SYSTEM = (
-    (32248, (S("FpsInfoVar"), S("FpsDropVar", " = ", " FPS")), ()),
+    # The frames lost since the title started, while the driver counts them.
+    (32248, (S("FpsInfoVar"), S("FpsDropVar", " = ", " FPS")),
+            (S("FpsDropTotalVar", "(Σ ", ")"),)),
     (32249, (S("CpuUsageVar"),), ()),
     (32250, (S("CpuTemperature"),), ()),
     (32251, (S("CpuTopUsageVar"), S("MemoryUsed", " | ", "")), ()),

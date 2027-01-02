@@ -2,6 +2,7 @@
 # Copyright (c) 2026 U3knOwn
 
 """What the library's lists share: the JSON-RPC seam and the row helpers."""
+
 from __future__ import annotations
 
 import json
@@ -14,7 +15,7 @@ import xbmc
 from core.log import channel
 from web import player
 from web.library import cache
-from web.library.entries import Formats, Rated
+from web.library.entries import Details, Film, Formats, Rated
 from web.values import Json, clean_value
 
 # Every query of the library goes through here, so the tests answer them
@@ -80,6 +81,13 @@ def rows_of(answer: Json, key: str) -> list[Json]:
     result = answer.get("result")
     rows = (result.get(key) or []) if isinstance(result, dict) else []
     return [row for row in rows if isinstance(row, dict)]
+
+
+def tmdb_id(row: Json) -> int | None:
+    """Return the TMDb id Kodi's scraper filed *row* under, or None."""
+    ids = row.get("uniqueid")
+    text = str(ids.get("tmdb")) if isinstance(ids, dict) else ""
+    return int(text) if re.fullmatch(r"[0-9]{1,10}", text) and int(text) > 0 else None
 
 
 def clean_title(row: Json) -> str:
@@ -184,6 +192,13 @@ def formats(details: object) -> Formats:
     if family:
         found["audio"] = family
     return found
+
+
+def add_formats(entry: Film | Details, details: object) -> None:
+    """Add the formats of *details* (see ``formats``) to a film's tile or a
+    title's details, each only where Kodi has read it."""
+    for key, value in formats(details).items():
+        entry[key] = value  # type: ignore[literal-required]
 
 
 def _dv_profile(detail: object) -> str:

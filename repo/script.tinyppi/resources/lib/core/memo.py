@@ -2,6 +2,7 @@
 # Copyright (c) 2026 U3knOwn
 
 """A one-entry memo for readings recomputed on every tick."""
+
 from __future__ import annotations
 
 from collections.abc import Hashable

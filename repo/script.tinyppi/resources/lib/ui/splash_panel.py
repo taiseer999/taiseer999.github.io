@@ -7,6 +7,7 @@ Builds the ``ControlImage`` controls ``ui.splash`` adds to the fullscreen
 video window; sizes are fractions of the window's coordinate space
 (``window_dims``).
 """
+
 from __future__ import annotations
 
 import os

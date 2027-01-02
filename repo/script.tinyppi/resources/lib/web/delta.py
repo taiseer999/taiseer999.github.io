@@ -13,13 +13,13 @@ The two long lists are diffed by row while their shape (cards, row ids and
 labels) is unchanged; otherwise the whole list is sent.  Other keys are
 compared and sent whole.
 """
+
 from __future__ import annotations
 
 from core.compat import zip_strict
 
-from typing import TYPE_CHECKING, TypeVar
-
 from collections.abc import Callable, Mapping
+from typing import TYPE_CHECKING, TypeVar
 
 from web.payloads import DeltaFrame, Group, MetadataRow, RowsDelta, Snapshot
 

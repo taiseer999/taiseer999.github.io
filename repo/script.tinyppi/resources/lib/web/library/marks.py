@@ -2,6 +2,7 @@
 # Copyright (c) 2026 U3knOwn
 
 """Marking titles seen or unseen and clearing resume points."""
+
 from __future__ import annotations
 
 import time

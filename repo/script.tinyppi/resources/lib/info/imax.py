@@ -19,8 +19,10 @@ listed entry must match too, which keeps remakes apart.
 Unidentified films are never marked: guessing from the picture would mark
 every 1.78:1 film.
 """
+
 from __future__ import annotations
 
+from typing import Optional, Tuple  # py3.8: runtime type aliases
 from core.compat import zip_strict
 
 import os
@@ -33,7 +35,6 @@ import xbmcvfs
 from core import settings
 from core.log import channel
 from core.maps import IMAX_LOGO_MAP
-from typing import Optional, Tuple  # py3.8: runtime type aliases
 
 _TITLE_FILE = "imax_titles.txt"
 

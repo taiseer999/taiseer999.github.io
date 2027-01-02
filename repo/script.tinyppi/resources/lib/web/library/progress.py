@@ -3,6 +3,7 @@
 
 """The "continue watching" row: partly watched films and episodes; and the
 "next up" row: the next unwatched episode of each show being watched."""
+
 from __future__ import annotations
 
 from web.library import cache, common

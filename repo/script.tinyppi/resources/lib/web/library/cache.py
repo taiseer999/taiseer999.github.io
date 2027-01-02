@@ -2,6 +2,7 @@
 # Copyright (c) 2026 U3knOwn
 
 """The cached lists, the revision that versions them and pending drops."""
+
 from __future__ import annotations
 
 import importlib
@@ -11,7 +12,6 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Generic, TypeVar
 
 from web.library.entries import ArtPaths, Continuing, Episodes, Films, Shows
-from typing import Callable  # py3.8: runtime type aliases
 
 # Cache lifetime; changes normally arrive as notifications (see
 # ``invalidate``), so this only covers missed ones.

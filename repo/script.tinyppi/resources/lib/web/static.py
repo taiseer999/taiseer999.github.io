@@ -2,14 +2,16 @@
 # Copyright (c) 2026 U3knOwn
 
 """The dashboard's static files: the route table and a file cache."""
+
 from __future__ import annotations
+
+from typing import Optional, Tuple  # py3.8: runtime type aliases
 
 import gzip
 import os
 import threading
 
 from core import settings
-from typing import Optional, Tuple  # py3.8: runtime type aliases
 
 # A served file: its body, its gzip version (None when not worth it) and
 # its ETag.

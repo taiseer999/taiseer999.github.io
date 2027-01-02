@@ -5,6 +5,7 @@
 
 Imported by main.py (which sets up sys.path) and by the service.
 """
+
 from __future__ import annotations
 
 import contextlib
@@ -29,6 +30,7 @@ from core.utils import (
     effective_hdr_type,
     highlight_hold,
     home_window,
+    in_fullscreen_video,
     is_effective_dv,
     join_refresh_thread,
     localized,
@@ -107,6 +109,12 @@ _DV_VALUE_PROPERTIES = (
     "Hdr10MdlVar",
     "Hdr10MaxCllFallVar",
 )
+
+# The IMAX mark behind the aspect ratio, and the property that carries the
+# highlight color while the row is lit after an IMAX scene began or ended
+# (empty otherwise; the skin draws the row in it).
+_IMAX_MARK         = "ImaxVar"
+_IMAX_SWITCH_COLOR = "ImaxSwitchColor"
 
 _DV_CHANGED_COLOR    = "TinyPPI.OutputChangedColor"
 _DV_CHANGED_FALLBACK = "FF82B1FF"  # Blue, the setting's default
@@ -195,7 +203,7 @@ def _preflight(home: PropertyTarget, player: xbmc.Player, toggle_log: str) -> bo
         log("720p skin detected – unsupported", xbmc.LOGWARNING)
         return False
 
-    if not xbmc.getCondVisibility("Window.IsActive(fullscreenvideo)"):
+    if not in_fullscreen_video():
         return False
 
     if not player.isPlaying():
@@ -258,7 +266,10 @@ class TinyPPIDialog(xbmcgui.WindowXMLDialog):
         self._running   = False
         self._monitor   = xbmc.Monitor()
         self._opened_at = 0.0
-        self._offset: tuple[int, int] | None = None
+        # Where groups 5000 and 5100 are: the skin places both at (0, 0).
+        # Only a change is sent, as each setPosition waits for the gap
+        # between two GUI frames; the default placement sends none.
+        self._offset: tuple[int, int] = (0, 0)
         self._auto_hide = 0
         self._nudge     = (0, 0)
         self._nudge_on  = False
@@ -266,13 +277,18 @@ class TinyPPIDialog(xbmcgui.WindowXMLDialog):
         self._offset_pct    = (0, 0)
         self._dv_offset_pct = 100
         self._thread: threading.Thread | None = None
-        self._dv_channel_offset: tuple[int, int] | None = None
+        self._dv_channel_offset: tuple[int, int] = (0, 0)
         self._refresh_failed    = False
         # Highlight state for the DV readings, built in onInit.  _shown is
         # what the window holds (with markup), unlike self.published (see
         # _highlight_dv_changes).
         self._highlighter: ChangeHighlighter | None = None
         self._shown: dict[str, str] = {}
+        # Whether the IMAX mark was up at the last tick (None before onInit),
+        # and until when the aspect-ratio row stays lit after it switched.
+        self._imax_scene: bool | None = None
+        self._imax_lit_until = 0.0
+        self._hold = 0.0
         # Public: _show_overlay() fills it before doModal().
         self.published: dict[str, str] = {}
         self._color_missing     = False
@@ -305,8 +321,10 @@ class TinyPPIDialog(xbmcgui.WindowXMLDialog):
 
     def _remember_dv_values(self) -> None:
         """Record the opening DV readings as history, without highlighting."""
-        self._highlighter = ChangeHighlighter(highlight_hold(_DV_CHANGED_HOLD))
+        self._hold = highlight_hold(_DV_CHANGED_HOLD)
+        self._highlighter = ChangeHighlighter(self._hold)
         self._changed_color = self._dv_changed_color()
+        self._imax_scene = bool(self.getProperty(_IMAX_MARK))
         self._shown = {
             name: self.getProperty(name) for name in _DV_VALUE_PROPERTIES
         }
@@ -351,6 +369,25 @@ class TinyPPIDialog(xbmcgui.WindowXMLDialog):
             if self._shown.get(name) != highlighted:
                 self.setProperty(name, highlighted)
                 self._shown[name] = highlighted
+
+    def _highlight_imax_switch(self) -> None:
+        """Light the aspect-ratio row when an IMAX scene begins or ends.
+
+        The row is lit for the highlight duration whenever the IMAX mark
+        comes or goes, whatever the HDR type.  A ratio that changes without
+        the mark changing (one format to another) is not highlighted.
+        """
+        if self._imax_scene is None:  # before onInit
+            return
+        imax = bool(self.published.get(_IMAX_MARK, ""))
+        now  = time.monotonic()
+        if imax != self._imax_scene:
+            self._imax_scene = imax
+            self._imax_lit_until = now + self._hold
+        color = self._changed_color if now < self._imax_lit_until else ""
+        if self._shown.get(_IMAX_SWITCH_COLOR, "") != color:
+            self.setProperty(_IMAX_SWITCH_COLOR, color)
+            self._shown[_IMAX_SWITCH_COLOR] = color
 
     def _base_offset(self, wide: bool, up_limit: int) -> tuple[int, int]:
         """Return the configured (x, y) offset.
@@ -496,7 +533,7 @@ class TinyPPIDialog(xbmcgui.WindowXMLDialog):
             while self._running and not self._monitor.abortRequested():
                 if not player.isPlaying():
                     break
-                if not xbmc.getCondVisibility("Window.IsActive(fullscreenvideo)"):
+                if not in_fullscreen_video():
                     break
                 if self._auto_hide and time.time() - self._opened_at >= self._auto_hide:
                     break
@@ -506,6 +543,7 @@ class TinyPPIDialog(xbmcgui.WindowXMLDialog):
                     with read_pass():
                         publish.publish_scene_properties(self, self.published)
                         self._highlight_dv_changes()
+                        self._highlight_imax_switch()
                         self._apply_position_offset()
 
                         now = time.time()

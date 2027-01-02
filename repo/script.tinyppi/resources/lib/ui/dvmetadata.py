@@ -13,6 +13,7 @@ The rows come from info.dvmetadata.  This module fills and refreshes the
 list, highlights changed readings for the highlight duration, and marks
 sections held from earlier frames as ``(Cached)`` (see _paint).
 """
+
 from __future__ import annotations
 
 from core.compat import zip_strict
@@ -20,7 +21,7 @@ from core.compat import zip_strict
 import contextlib
 import threading
 import time
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Tuple, TypeVar
 
 import xbmc
 import xbmcgui
@@ -30,11 +31,11 @@ from core.utils import (
     ChangeHighlighter,
     highlight_hold,
     home_window,
+    in_fullscreen_video,
     join_refresh_thread,
     log_refresh_failure,
 )
 from info import dvmetadata
-from typing import Tuple  # py3.8: runtime type aliases
 
 # The add-on folder (via the shared settings handle, see core.settings).
 _ADDON_PATH = settings.addon().getAddonInfo("path")
@@ -534,7 +535,7 @@ class DVMetadataDialog(xbmcgui.WindowXMLDialog):
             while self._running and not self._monitor.abortRequested():
                 if not player.isPlaying():
                     break
-                if not xbmc.getCondVisibility("Window.IsActive(fullscreenvideo)"):
+                if not in_fullscreen_video():
                     break
 
                 try:

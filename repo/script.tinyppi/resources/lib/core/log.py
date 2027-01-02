@@ -12,6 +12,7 @@ brackets, so the add-on's output is easy to filter:
 ``log`` writes lines without an area; ``channel`` builds a module's ``_log``;
 ``redacted`` takes the credentials out of a path before it is logged.
 """
+
 from __future__ import annotations
 
 import re

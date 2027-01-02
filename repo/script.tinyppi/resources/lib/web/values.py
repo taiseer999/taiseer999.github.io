@@ -2,13 +2,13 @@
 # Copyright (c) 2026 U3knOwn
 
 """Text helpers shared by the snapshot, the player state and the library."""
+
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import Any, Dict
 
 from info.dvinfo import is_status_label
-from typing import Dict  # py3.8: runtime type aliases
 
 # A value straight from a request (query or JSON body): any type, or None.
 # The function receiving it validates and converts it.

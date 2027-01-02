@@ -671,14 +671,22 @@
 .plotopen:active { background: color-mix(in srgb, var(--text) 8%, var(--panel)); }
 .plotopen:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-/* The ratings, a centred row of their own over the slogan and the plot, as
+/* The ratings, left-aligned rows over the slogan and the plot, as
    the app draws them on a title's details page. */
 .ratings {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
 }
+/* Details separate ratings and awards without imposing a fixed shield width. */
+.ratinggroups { display: grid; gap: 32px; min-width: 0; }
+.ratinggroup { display: grid; gap: 10px; min-width: 0; }
+.ratinggroup h4 { margin: 0; color: var(--text); font-size: 20px; font-weight: 700; line-height: 26px; }
+/* Every award counted, under the shields of the big ones: what the title
+   has, not a footnote like the hint under it. */
+.ratingtotal { margin: 2px 0 0; color: var(--text); font-size: 14px; line-height: 1.6; }
+.ratingnote { margin: 2px 0 0; color: var(--dim); font-size: 12px; line-height: 1.6; }
 /* A shield: the house on the left, on a plate of its own colour, and what
    it gave on the right -- the whole shield washed in that colour and edged
    in it, so a row of them reads as the houses' colours before a word of it
@@ -726,6 +734,11 @@
   overflow-wrap: anywhere;
   pointer-events: none;
 }
+/* A line each: whose it is, standing out, then what belongs to it, and
+   quieter what is counted. */
+.rating-tip .tipline { display: block; }
+.rating-tip .tipline:first-child { font-weight: 600; }
+.rating-tip .tipline.quiet { color: var(--dim); }
 .rating .look {
   display: inline-flex;
   align-items: stretch;
@@ -751,7 +764,7 @@
 .rating:has(.side.imdb) { --house: #121212; --hue: #f5c518; }
 .rating:has(.side.top250) { --house: #f5c518; }
 .rating:has(.side.tmdb) { --house: #0d253f; --hue: #01b4e4; }
-.rating:has(.side.tvdb) { --house: #555; }
+.rating:has(.side.tvdb) { --house: #555; --hue: #6cd591; }
 .rating:has(.side.trakt) { --house: #9f42c6; }
 .rating:has(.side.letterboxd) { --house: #202830; --hue: #00e054; }
 .rating:has(.side.metacritic),
@@ -759,9 +772,9 @@
 .rating:has(.side.rottentomatoes) { --house: #f9d320; }
 .rating:has(.side.popcorn) { --house: #1e88e5; }
 .rating:has(.side.rogerebert) { --house: #c8102e; }
-.rating:has(.side.myanimelist) { --house: #2e51a2; }
+.rating:has(.side.myanimelist) { --house: #2e51a2; --hue: #7298f0; }
 .rating:has(.side.mdblist) { --house: #4284ca; }
-.rating:has(.side.fsk0) { --house: #ffffff; }
+.rating:has(.side.fsk0) { --house: #ffffff; --hue: #8a8a8a; }
 .rating:has(.side.fsk6),
 .rating:has(.side.mpa_pg),
 .rating:has(.side.tv_pg) { --house: #ffd500; }
@@ -778,21 +791,19 @@
 .rating:has(.side.bbfc_18) { --house: #e30613; }
 .rating:has(.side.mpa_pg13),
 .rating:has(.side.tv_14) { --house: #f7941d; }
-.rating:has(.side.mpa_nc17) { --house: #2e3192; }
+.rating:has(.side.mpa_nc17) { --house: #2e3192; --hue: #8a8fec; }
 .rating:has(.side.bbfc_pg) { --house: #fbb800; }
 .rating:has(.side.bbfc_12),
 .rating:has(.side.bbfc_12a) { --house: #f58220; }
 .rating:has(.side.bbfc_15) { --house: #e5007e; }
-.rating:has(.side.bbfc_r18) { --house: #1d1d6b; }
-/* An award's is its mark's ground; the two on a near-black or a deep one
-   are washed and edged in their drawing's gold instead. */
+.rating:has(.side.bbfc_r18) { --house: #1d1d6b; --hue: #8a8fec; }
+/* Dark award plates use a brighter gold for the shield's wash and edge. */
 .rating:has(.side.award_oscar) { --house: #e2b33c; }
-.rating:has(.side.award_globe) { --house: #9c6b1e; }
+.rating:has(.side.award_globe) { --house: #9c6b1e; --hue: #e2b33c; }
 .rating:has(.side.award_bafta) { --house: #141414; --hue: #e2b33c; }
 .rating:has(.side.award_emmy) { --house: #3b2a6b; --hue: #e2b33c; }
-/* One it was only nominated for, on a quieter shield: the line's wash and
-   the plate dimmed, so a row tells what it won from what it did not. */
-.ratings .rating.nominee { --hue: var(--line); }
+/* Nominations keep their coloured edge; the dimmed plate distinguishes
+   them from wins. */
 .ratings .rating.nominee .side { opacity: .6; }
 /* A source with no drawing: its first letter on a plain plate. */
 .rating .side.letter {
@@ -869,63 +880,72 @@
 /* --- a title's facts and cast -------------------------------------------
 
    A title's details page's (see factNodes and castParts in
-   js/live-panels.js), as the app draws them.  Each fact its
-   name, small, bold and quiet, over the names. */
+   js/live-details.js), as the app draws them.  Each fact its
+   name as a bold section heading over the names. */
 .facts { margin: 0; display: grid; gap: 12px; }
 .facts .fact { display: grid; gap: 2px; }
 .facts dt {
-  font-size: 12px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 16px;
-  letter-spacing: .5px;
-  color: var(--muted);
+  line-height: 26px;
+  color: var(--text);
 }
 .facts dd { margin: 0; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
 
-/* Each row shares its tallest card; the complete content block is centred
-   in every card. Names and roles remain free to wrap. */
-.castblock { display: grid; gap: 10px; min-width: 0; }
-.casthead { margin: 0; font-size: 16px; font-weight: 700; line-height: 22px; }
+/* Square portraits with left-aligned names and roles, on the page itself.
+   Names and roles remain free to wrap. */
+.castblock { display: grid; gap: 8px; min-width: 0; }
+.casthead { margin: 0; font-size: 20px; font-weight: 700; line-height: 26px; }
+.casthead .count { font-weight: 400; color: var(--muted); }
 .castrow {
   display: flex;
   align-items: stretch;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   padding: 0 0 4px;
   list-style: none;
   overflow-x: auto;
   scrollbar-width: thin;
 }
-/* Faded out at a side the row goes on past (see fadeRow in
-   js/live-panels.js), as the app's filter row is: the card at the edge runs
-   out softly rather than being cut off. */
-.castrow.fade-start, .castrow.fade-end {
-  --fade-start: 0px;
-  --fade-end: 0px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start),
-                                      #000 calc(100% - var(--fade-end)), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start),
-                              #000 calc(100% - var(--fade-end)), transparent);
-}
-.castrow.fade-start { --fade-start: 64px; }
-/* A mouse drags the row (see mouseScroll in js/live-panels.js). */
+/* A mouse drags the row (see mouseScroll in js/live-details.js). */
 @media (pointer: fine) {
   .castrow { cursor: grab; user-select: none; }
   .castrow.dragging { cursor: grabbing; }
 }
-.castrow.fade-end { --fade-end: 64px; }
 .castrow li {
   box-sizing: border-box;
-  flex: 0 0 136px;
+  flex: 0 0 144px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  align-items: center;
-  padding: 12px 12px 0;
-  border-radius: var(--radius);
-  background: var(--panel-2);
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
+}
+/* The whole card is the link to the person's page (see personPage in
+   js/live-details.js), looking like the card it was. */
+.castrow .castlink {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  -webkit-user-drag: none;
+}
+.castrow .castlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) {
+  .castrow .castlink:hover .initial { filter: brightness(1.12); }
+  .castrow .castlink:hover strong { text-decoration: underline; }
+}
+.castrow .initial .figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: rgb(255 255 255 / 0.55);
 }
 .castrow .initial img {
   position: absolute;
@@ -939,7 +959,7 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  width: 112px;
+  width: 144px;
   height: 144px;
   flex-shrink: 0;
   border-radius: 8px;
@@ -953,16 +973,16 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
-  gap: 6px;
+  justify-content: flex-start;
+  gap: 4px;
   width: 100%;
-  padding: 12px 0;
+  padding: 12px 0 0;
 }
 .castrow strong {
   display: block;
   width: 100%;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 20px;
   overflow-wrap: anywhere;
 }
@@ -976,6 +996,38 @@
   color: var(--muted);
 }
 .castrow .role:empty { display: none; }
+/* A title's page leads on to others (see relatedParts in js/live-details.js):
+   poster cards, as tall as a poster is, in the cast's row.  A card the
+   library holds is a key, one on TMDb a link, the page's own title neither. */
+.posterrow .initial { height: 216px; }
+.posterrow button.castlink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.posterrow .castlink.current { cursor: default; }
+.posterrow .castlink.current:hover .initial { filter: none; }
+.posterrow .castlink.current:hover strong { text-decoration: none; }
+.posterrow .castlink.current .initial { outline: 2px solid var(--accent); outline-offset: -2px; }
+.posterrow .posterbadge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  max-width: calc(100% - 12px);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .castrow li.more {
   display: grid;
   flex-basis: 32px;

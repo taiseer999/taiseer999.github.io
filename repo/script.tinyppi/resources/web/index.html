@@ -356,11 +356,17 @@
       </div>
     </div>
     <p id="detailsError" role="status" hidden></p>
-    <div class="ratings" id="detailsRatings" role="list"></div>
-    <p class="detailstagline" id="detailsTagline"></p>
-    <p class="detailsplot" id="detailsPlot"></p>
+    <div class="ratinggroups" id="detailsRatings"></div>
+    <section class="detailsdescription" id="detailsDescription" hidden>
+      <h4 id="detailsDescriptionTitle"></h4>
+      <div class="detailsdescriptiontext">
+        <p class="detailstagline" id="detailsTagline"></p>
+        <p class="detailsplot" id="detailsPlot"></p>
+      </div>
+    </section>
     <dl class="facts detailsfacts" id="detailsFacts"></dl>
     <div class="castblock detailscast" id="detailsCast"></div>
+    <div class="castblock detailscast" id="detailsRelated"></div>
   </div>
 </form></dialog>
 
@@ -392,6 +398,8 @@
 <script src="/js/readings.js"></script>
 <script src="/js/live-chapters.js"></script>
 <script src="/js/live-remote.js"></script>
+<script src="/js/live-details.js"></script>
+<script src="/js/live-charts.js"></script>
 <script src="/js/live-panels.js"></script>
 <script src="/js/metadata.js"></script>
 <script src="/js/dashboard.js"></script>

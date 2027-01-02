@@ -25,6 +25,7 @@ playing -- it is the same 250 films for everyone -- and is fetched at most
 twice a day.  Until it is in, and for a film without an IMDb id, the
 library's place stands.
 """
+
 from __future__ import annotations
 
 import http.client
@@ -35,6 +36,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping
+from typing import Dict, Tuple
 from urllib.parse import quote
 
 import xbmc
@@ -43,7 +45,6 @@ from core.log import channel
 from web.payloads import Ratings
 from web.ratings import IMDB_ID, rating_list
 from web.values import Json
-from typing import Dict, Tuple  # py3.8: runtime type aliases
 
 _log = channel("web")
 

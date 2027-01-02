@@ -9,6 +9,7 @@ in web/routes.py, delta frames in web/delta.py, artwork in web/artwork.py and
 the page's files in web/static.py.  Routes are a fixed table, never a filesystem lookup; every
 state change needs the token.  The server is off unless enabled.
 """
+
 from __future__ import annotations
 
 import contextlib
@@ -20,7 +21,7 @@ import time
 import traceback
 from collections.abc import Callable
 from http.server import ThreadingHTTPServer
-from typing import cast
+from typing import Tuple, Union, cast
 
 import xbmc
 import xbmcaddon
@@ -29,7 +30,6 @@ from core.log import channel
 from web import access, artwork, library, static
 from web.producer import Producer
 from web.routes import Handler
-from typing import Tuple, Union  # py3.8: runtime type aliases
 
 # Maximum concurrent event streams (each holds a thread while its tab is
 # open).

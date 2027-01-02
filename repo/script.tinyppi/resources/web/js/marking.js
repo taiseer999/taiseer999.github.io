@@ -9,8 +9,9 @@
    of js/dashboard.js and its other parts (see index.html for the order).
    What it uses from them and what it gives them is listed below. */
 
-/* global continueStale, control, el, filmsStale, formatName, refreshEpisodes,
-   requestContinue, requestFilms, requestSeries, runtime, seriesStale, T */
+/* global continueStale, control, el, filmQuestion, filmsStale, formatName, openShowDetails,
+   refreshEpisodes, requestContinue, requestFilms, requestSeries, runtime, seriesStale,
+   showQuestion, T */
 /* exported bindTitle, showDetails, slideIn, tintDialog */
 
 /* The currently opened title, including a details request still loading. */
@@ -23,6 +24,26 @@ let detailing = null;
    Forgotten at once whenever the library is written to (see reread). */
 const detailsRead = new Map();
 const DETAILS_KEEP_MS = 60000;
+/* How many details reads are out.  The box may wait a few seconds on
+   MDBList, WhatsOn and TMDb before it answers (see web/library/details.py),
+   and the page says it is on its way rather than sitting still (see
+   .detailsloading in css/dashboard.css). */
+let detailsLoading = 0;
+
+/* Keep what a details read answered, letting go of the answers too old to be
+   drawn again, so a long visit does not hold every title it ever opened. */
+function keepDetails(address, found) {
+  const now = Date.now();
+  for (const [held, kept] of detailsRead) {
+    if (now - kept.at >= DETAILS_KEEP_MS) detailsRead.delete(held);
+  }
+  detailsRead.set(address, { found, at: now });
+}
+
+function waitingForDetails(by) {
+  detailsLoading += by;
+  document.documentElement.classList.toggle("detailsloading", detailsLoading > 0);
+}
 
 /* Forget where a film or an episode got to, leaving it seen or unseen as it
    was: it leaves the row of things half-watched, and its bar leaves the wall. */
@@ -80,8 +101,9 @@ function reread() {
 
 /* --- a title's details ---------------------------------------------------- */
 
-/* How long a page takes to slide in or out (see .away in css/dashboard.css). */
-const SLIDE_MS = 250;
+/* How long a page takes to slide in or out, or to turn to the next (see
+   .away and .turning in css/dashboard.css) -- as long as the app's take. */
+const SLIDE_MS = 380;
 /* The pages sliding out, each with the timer it closes on. */
 const sliding = new Map();
 
@@ -132,12 +154,13 @@ function pullToClose(dialog, leave) {
 }
 
 /* The id a details request named, and the address of one of the title's
-   pictures by that id, or "" where it has none. */
+   pictures by that id, or "" where it has none.  Without an id, the playing
+   title's (see showSnapshotDetails). */
 function detailsArt(body, kind, tag) {
   if (!tag) return "";
   const [key] = Object.keys(body);
-  return "/api/art?kind=" + kind + "&" + key + "=" + encodeURIComponent(body[key]) +
-    "&v=" + encodeURIComponent(tag);
+  const named = key ? "&" + key + "=" + encodeURIComponent(body[key]) : "";
+  return "/api/art?kind=" + kind + named + "&v=" + encodeURIComponent(tag);
 }
 
 /* A picture of the details, or none: a picture the box cannot read leaves
@@ -161,7 +184,7 @@ function showPicture(image, url) {
    *replace* puts it in place of the details already open, in the same
    dialog -- an episode's give way to its show's (see the rows in
    js/continue.js) -- rather than being turned away as a second press is. */
-async function showDetails(question, replace) {
+async function showDetails(question, replace, turn) {
   /* A show's page under its seasons (see stays) gives way to an episode's. */
   if (detailing && !replace && !detailing.stays) return;
   clearTimeout(sliding.get(el.detailsDialog));
@@ -171,17 +194,22 @@ async function showDetails(question, replace) {
   const [key] = Object.keys(question.body);
   const address = "/api/details?" + key + "=" + encodeURIComponent(question.body[key]);
   const kept = detailsRead.get(address);
-  let found = kept && Date.now() - kept.at < DETAILS_KEEP_MS ? kept.found : null;
+  let found = question.found ||
+    (kept && Date.now() - kept.at < DETAILS_KEEP_MS ? kept.found : null);
   if (!found) {
+    waitingForDetails(1);
     try {
       found = await TinyPPI.getJSON(address);
-      detailsRead.set(address, { found, at: Date.now() });
+      keepDetails(address, found);
     } catch (_) {
       TinyPPI.toast(T.details_failed, true);
       found = {};
+    } finally {
+      waitingForDetails(-1);
     }
   }
   if (detailing !== question) return;
+  if (turn) turnPage(turn);
   showPicture(el.detailsBackdrop,
               detailsArt(question.body, found.fanart ? "fanart" : "thumb",
                          found.fanart || found.thumb));
@@ -200,18 +228,21 @@ async function showDetails(question, replace) {
     formats.append(chip);
   }
   el.detailsFormats.replaceChildren(formats);
-  el.detailsRatings.replaceChildren(...TinyPPI.panels.shields(found));
+  el.detailsRatings.replaceChildren(...TinyPPI.panels.ratingGroups(found));
+  el.detailsDescriptionTitle.textContent = T.description;
+  el.detailsDescription.hidden = !(found.tagline || found.plot);
   el.detailsTagline.textContent = found.tagline || "";
   el.detailsPlot.textContent = found.plot || "";
   el.detailsFacts.replaceChildren(...TinyPPI.panels.facts(found));
   el.detailsCast.replaceChildren(...TinyPPI.panels.cast(found));
+  el.detailsRelated.replaceChildren(...TinyPPI.panels.related(found, openRelated));
   tintDialog(el.detailsDialog, [el.detailsPoster, el.detailsBackdrop]);
   /* Library entries expose their actions here; the currently playing title
      opened from the overview is informational. */
   question.watched = found.watched ?? !!question.watched;
   question.resumable = found.resume === undefined ? !!question.resumable : found.resume > 0;
   if (question.onPlay && key !== "tvshowid") question.play = question.resumable ? T.films_resume : T.films_play;
-  el.detailsPlay.dataset.kind = key;
+  el.detailsPlay.dataset.kind = key || "";
   el.detailsError.hidden = true;
   renderDetailsActions(question);
   el.detailsDialog.returnValue = "";
@@ -220,7 +251,71 @@ async function showDetails(question, replace) {
      pass). */
   if (el.detailsDialog.open && !replace) el.detailsDialog.close();
   if (!el.detailsDialog.open) slideIn(el.detailsDialog);
-  el.detailsDialog.querySelector("form").scrollTop = 0;
+  /* A page gone back to is where it was left; any other starts at its top. */
+  el.detailsDialog.querySelector("form").scrollTop = turn === "back" ? question.scroll || 0 : 0;
+}
+
+/* The page turning away, while one title's page gives way to another's. */
+let turning = null;
+
+/* One title's page turning to another's, as the app's pages do: going
+   *forward* -- to a title the page leads on to -- the new page slides in
+   from the side over the old one, which moves a quarter of the way and
+   dims; going *back*, the page on top slides away over the one under it.
+   The old page is a copy left standing over the dialog for the turn (see
+   .pageghost in css/dashboard.css), at the place it was scrolled to, while
+   the dialog itself already holds the new one. */
+function turnPage(direction) {
+  endTurn();
+  const form = el.detailsDialog.querySelector("form");
+  const ghost = form.cloneNode(true);
+  for (const node of [ghost, ...ghost.querySelectorAll("[id]")]) node.removeAttribute("id");
+  ghost.classList.add("pageghost");
+  ghost.inert = true;
+  ghost.setAttribute("aria-hidden", "true");
+  el.detailsDialog.append(ghost);
+  ghost.scrollTop = form.scrollTop;
+  el.detailsDialog.classList.add("turning", "turn" + direction);
+  turning = { ghost, timer: setTimeout(endTurn, SLIDE_MS) };
+}
+
+function endTurn() {
+  if (!turning) return;
+  clearTimeout(turning.timer);
+  turning.ghost.remove();
+  el.detailsDialog.classList.remove("turning", "turnforward", "turnback");
+  turning = null;
+}
+
+/* A title of the library another title's page leads on to (see related in
+   js/live-panels.js): its own page in place of this one, with the actions
+   its shelf gives it -- a show's on the series tab, where its seasons open
+   (see openShowDetails) -- or, where its shelf has not been drawn, its page
+   alone. */
+function openRelated(item) {
+  /* Where the page was scrolled to, for coming back to it. */
+  detailing.scroll = el.detailsDialog.querySelector("form").scrollTop;
+  detailsTrail.push(detailing);
+  if (item.kind === "tvshow" && showQuestion(item.id)) {
+    openShowDetails(item.id, "forward");
+    return;
+  }
+  const key = item.kind === "tvshow" ? "tvshowid" : "movieid";
+  const question = key === "movieid" ? filmQuestion(item.id) : undefined;
+  showDetails(question || { title: item.title, body: { [key]: item.id } }, true, "forward");
+}
+
+/* The pages the open page was led on to from (see openRelated), the last on
+   top, so leaving a page led on to goes back to the one before it rather
+   than closing the details; let go of once they close. */
+const detailsTrail = [];
+
+/* Back, Escape or the close key: the page the open one was led on to from,
+   as it was, with its keys; on the first page, the details slide away. */
+function leaveDetails() {
+  const previous = detailsTrail.pop();
+  if (previous) showDetails(previous, true, "back");
+  else slideOut(el.detailsDialog);
 }
 
 /* Actions are updated without rebuilding the page or moving its scroll position. */
@@ -295,20 +390,50 @@ function tintDialog(dialog, pictures) {
 /* The overview card on the live tab opens the playing title's details (see
    renderPlot in js/live-panels.js). */
 TinyPPI.openDetails = (item) =>
-  showDetails({ title: item.title, body: { [item.kind + "id"]: item.id } });
+  showDetails({ title: item.title, body: { [item.kind + "id"]: item.id }, playing: item.playing });
+
+/* The details of a playing title the box hands out none for -- a broadcast,
+   a file the library does not know -- drawn from what the snapshot says of
+   it, with nothing to ask: the plot, the ratings and the credits, each of
+   the cast with who they played, under the playing title's own pictures.
+   No keys under the heading: it is already playing. */
+function showSnapshotDetails({ title, media, art, playing }) {
+  const roles = media.roles || [];
+  const found = Object.assign({}, media, {
+    cast: (media.cast || []).map((name, index) => ({ name, role: roles[index] || "" })),
+    poster: art.poster || "", fanart: art.fanart || ""
+  });
+  showDetails({ title, body: {}, found, playing });
+}
+TinyPPI.openSnapshotDetails = showSnapshotDetails;
+
+/* The playing title's details, opened from the overview card, go once it is
+   no longer playing: stopped, or another title started in its place.
+   Details opened from a shelf carry no *playing* and are left alone; a page
+   still being read is let go of, so it never opens (see showDetails). */
+TinyPPI.notePlaying = (snapshot) => {
+  const question = detailing;
+  if (!question || !question.playing) return;
+  if (TinyPPI.panels.playingKey(snapshot) === question.playing) return;
+  if (el.detailsDialog.open) slideOut(el.detailsDialog);
+  else detailing = null;
+};
 
 /* Every way a reader leaves a page slides it out: its key, Escape and the
    phone's back gesture (the dialog's cancel), and
    -- on a desktop, where the page stands in the middle of the screen -- a
-   click beside it. */
-for (const [dialog, key] of [[el.detailsDialog, el.detailsX], [el.seasonsDialog, el.seasonsX]]) {
+   click beside it.  The first three, on a title's page led on to from
+   another, go back to that one instead (see leaveDetails); a click beside
+   the page closes it, whatever it was led on to from. */
+for (const [dialog, key, leave] of [[el.detailsDialog, el.detailsX, leaveDetails],
+                                    [el.seasonsDialog, el.seasonsX, () => slideOut(el.seasonsDialog)]]) {
   key.addEventListener("click", (event) => {
     event.preventDefault();
-    slideOut(dialog);
+    leave();
   });
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
-    slideOut(dialog);
+    leave();
   });
   /* Only a press that began beside the page as well: a row of cards
      dragged until the pointer is let go out there is no click beside it. */
@@ -338,6 +463,8 @@ el.detailsDialog.addEventListener("close", () => {
   /* Shut only to be shown again in front (see showDetails): nothing was
      answered. */
   if (el.detailsDialog.open) return;
+  detailsTrail.length = 0;
+  endTurn();
   const answer = el.detailsDialog.returnValue;
   const question = detailing;
   detailing = null;

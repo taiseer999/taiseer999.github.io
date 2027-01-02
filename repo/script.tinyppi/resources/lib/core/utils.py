@@ -2,14 +2,14 @@
 # Copyright (c) 2026 U3knOwn
 
 """Kodi API wrappers and shared window-state helpers."""
-from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeVar
+from __future__ import annotations
 
 import re
 import threading
 import time
 from collections.abc import Collection, Hashable, Iterable
+from typing import TYPE_CHECKING, List, TypeVar
 
 import xbmc
 import xbmcgui
@@ -17,7 +17,6 @@ from core import settings
 from core.constants import HOME_WINDOW_ID
 from core.log import log
 from core.protocols import PropertyTarget
-from typing import List  # py3.8: runtime type aliases
 
 _DECIMAL_RE = re.compile(r"-?\d+(?:[.,]\d+)?")
 
@@ -40,6 +39,27 @@ PROP_EFFECTIVE_HDR_TYPE = "TinyPPI.EffectiveHdrType"
 # ST 2094-40 payload next to its RPU is a hybrid grade the driver cannot
 # convert with VS10 (issue #71), so the dialog and dashboard hide the modes.
 PROP_HDR10PLUS_PRESENT = "TinyPPI.Hdr10PlusPresent"
+
+# "true" while the decoder converts the Dolby Vision profile (4/7 -> 8.1 on
+# S5 / S928X, the enhancement layer dropped); drives the Converting icon.
+PROP_DV_CONVERTED = "TinyPPI.DvConverted"
+
+# The black bars measured from the picture, as ``L | R | T | B`` in coded
+# pixels; empty while nothing is confirmed (see info.barscan).
+PROP_MEASURED_BARS = "TinyPPI.MeasuredBars"
+
+# "1" once this Kodi build has delivered a frame of the video, so the bars
+# can be measured at all (the CoreELEC canary builds; see info.barscan).
+PROP_CAN_MEASURE = "TinyPPI.CanMeasure"
+
+# The widest aspect ratio the playing title has shown so far, e.g. ``2.39``;
+# empty until one has lasted (see info.framing).
+PROP_WIDEST_ASPECT = "TinyPPI.WidestAspect"
+
+# The frames the video driver drops, as ``rate|total`` (frames per second
+# now, frames since the title started); empty while no video plays or the
+# video layer's frame count cannot be read (see info.fpsdrop).
+PROP_FPS_DROP = "TinyPPI.FpsDrop"
 
 
 # Per-pass read caches, one per thread (the overlay and the metadata view
@@ -103,6 +123,34 @@ def cond(condition: str) -> bool:
     except KeyError:
         value = cache[condition] = xbmc.getCondVisibility(condition)
         return value
+
+
+# Kodi's fullscreen video window; the bits above the mask number instances.
+_WINDOW_FULLSCREEN_VIDEO = 12005
+_WINDOW_ID_MASK          = 0xFFFF
+
+
+def has_video() -> bool:
+    """Return whether a video plays: Kodi's ``Player.HasVideo``.
+
+    Asked of the player itself, which answers that condition from the same
+    state, as a condition would wait for a GUI frame (see
+    ``in_fullscreen_video``).
+    """
+    return xbmc.Player().isPlayingVideo()
+
+
+def in_fullscreen_video() -> bool:
+    """Return whether the fullscreen video window is the active window.
+
+    Kodi's ``Window.IsActive(fullscreenvideo)``: fullscreen video is a
+    window, never a dialog, so the active window id answers it.  A
+    condition is evaluated only between two frames of Kodi's GUI loop,
+    so during playback each ``getCondVisibility`` waits up to a frame
+    (42 ms at 24 Hz, longer when the GUI renders slower); the id comes
+    back at once.
+    """
+    return xbmcgui.getCurrentWindowId() & _WINDOW_ID_MASK == _WINDOW_FULLSCREEN_VIDEO
 
 
 def effective_hdr_type() -> str:
@@ -235,11 +283,11 @@ def _changed_parts(previous: object, current: str | list[str]) -> list[int]:
             if not index % 2 and part != before[index]]
 
 
+# ``Reading`` below: one string, or a list of cells (the metadata view's rows).
 if TYPE_CHECKING:
     Reading = TypeVar("Reading", str, List[str])
 
 
-# ``Reading`` below: one string, or a list of cells (the metadata view's rows).
 def _colored_parts(value: Reading, parts: Collection[int],
                    color: str) -> Reading:
     """Return *value* with the parts listed in *parts* colored.
@@ -351,6 +399,39 @@ def parse_offsets(value: str) -> tuple[int, int, int, int] | None:
     except ValueError:
         return None
     return left, right, top, bottom
+
+
+def declared_bars(offsets: str) -> tuple[int, int, int, int] | None:
+    """Return the L5 offsets when they declare black bars, else None.
+
+    All zeros declare none: that is dvinfo's placeholder for a missing L5,
+    or a picture that fills the frame.
+    """
+    bars = parse_offsets(offsets)
+    return bars if bars is not None and any(bars) else None
+
+
+def measured_offsets() -> str:
+    """Return the bars measured from the picture, or '' (see info.barscan)."""
+    return home_window().getProperty(PROP_MEASURED_BARS)
+
+
+def can_measure() -> bool:
+    """Return whether this build measures the bars (see info.barscan)."""
+    return home_window().getProperty(PROP_CAN_MEASURE) == "1"
+
+
+def widest_aspect() -> float | None:
+    """Return the widest aspect ratio of the title so far (see info.framing)."""
+    return first_float(home_window().getProperty(PROP_WIDEST_ASPECT))
+
+
+def fps_drop_reading() -> tuple[int, int] | None:
+    """Return the dropped frames as ``(rate, total)``, or None (see info.fpsdrop)."""
+    rate, sep, total = home_window().getProperty(PROP_FPS_DROP).partition("|")
+    if not sep or not rate.isdigit() or not total.isdigit():
+        return None
+    return int(rate), int(total)
 
 
 def coded_frame() -> tuple[int, int] | None:

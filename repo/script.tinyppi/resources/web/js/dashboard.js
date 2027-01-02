@@ -71,10 +71,11 @@ const el = {
   detailsDialog: $("detailsDialog"), detailsTitle: $("detailsTitle"),
   detailsMeta: $("detailsMeta"), detailsFormats: $("detailsFormats"),
   detailsTagline: $("detailsTagline"), detailsPlot: $("detailsPlot"),
+  detailsDescription: $("detailsDescription"), detailsDescriptionTitle: $("detailsDescriptionTitle"),
   detailsFacts: $("detailsFacts"),
   detailsHero: $("detailsHero"), detailsBackdrop: $("detailsBackdrop"),
   detailsPoster: $("detailsPoster"), detailsRatings: $("detailsRatings"),
-  detailsCast: $("detailsCast"), detailsX: $("detailsX"),
+  detailsCast: $("detailsCast"), detailsRelated: $("detailsRelated"), detailsX: $("detailsX"),
   detailsError: $("detailsError"), detailsActions: $("detailsActions"), detailsClear: $("detailsClear"),
   detailsWatched: $("detailsWatched"), detailsUnwatched: $("detailsUnwatched"),
   detailsPlay: $("detailsPlay"), detailsRestart: $("detailsRestart"),
@@ -266,6 +267,12 @@ function offerShelves(hello) {
   renderTabs();
 }
 
+/* Whether the box hands out a title's details: a film's with the film shelf,
+   an episode's with the series shelf (see _serve_details in web/routes.py).
+   The overview card asks before it offers its key (see renderPlot in
+   js/live-panels.js). */
+TinyPPI.detailsOffered = (kind) => (kind === "movie" ? offered.films : offered.series);
+
 el.tabBar.addEventListener("click", (event) => {
   const button = event.target.closest(".tab");
   if (button) selectTab(button.dataset.tab, true);
@@ -374,6 +381,8 @@ function render(next) {
      luminance chart on the metadata tab and the events on the history tab. */
   TinyPPI.panels.update(next);
   TinyPPI.metadata.render(next);
+  /* The playing title's details close with it (see js/marking.js). */
+  if (TinyPPI.notePlaying) TinyPPI.notePlaying(next);
   /* The former metrics card disappeared while idle; preserve that behaviour
      now that its grid lives inside the event card, which may hold the events
      of the title that just ended. */

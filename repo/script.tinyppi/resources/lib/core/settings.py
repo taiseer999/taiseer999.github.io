@@ -15,6 +15,7 @@ call instead of one load, and changes are still seen on the next call.
 Callers can compare the returned handle with the previous one (``is not``) to
 detect a settings change.
 """
+
 from __future__ import annotations
 
 import os

@@ -4,6 +4,8 @@
 Added by the ABUKARIM build so the add-on runs on every Kodi from 19
 (Matrix) on, not only on Kodi 22's Python 3.14.
 """
+
+
 from __future__ import annotations
 
 from typing import Any, Iterable, Iterator, Tuple

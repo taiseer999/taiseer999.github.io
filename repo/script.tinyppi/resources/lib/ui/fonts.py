@@ -16,6 +16,7 @@ running Kodi is caught on the next launch.
 A skin with several resolution folders (``<res folder=...>`` in its
 addon.xml) has one Font.xml per folder; each gets the entries.
 """
+
 from __future__ import annotations
 
 import contextlib

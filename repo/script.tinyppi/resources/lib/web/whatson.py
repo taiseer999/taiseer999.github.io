@@ -22,6 +22,7 @@ that builds the snapshot, and the answer is kept for half a day, a film
 WhatsOn does not know included.  A spent limit waits for as long as WhatsOn
 says.
 """
+
 from __future__ import annotations
 
 import http.client
@@ -32,6 +33,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping
+from typing import Dict, Tuple
 from urllib.parse import quote
 
 import xbmc
@@ -40,7 +42,6 @@ from core.log import channel
 from web.payloads import Ratings
 from web.ratings import rating_list
 from web.values import Json
-from typing import Dict, Tuple  # py3.8: runtime type aliases
 
 _log = channel("web")
 

@@ -12,6 +12,7 @@ A cached texture is named after the logo's content and the target size, so
 it survives Kodi restarts and add-on updates and is rebuilt only when either
 changes.  ``prune_cache`` removes copies that can no longer be requested.
 """
+
 from __future__ import annotations
 
 import binascii
@@ -25,14 +26,13 @@ import threading
 import time
 import zlib
 from collections.abc import Callable, Iterable, Iterator, Mapping
-from typing import NamedTuple
+from typing import NamedTuple, Tuple
 
 import xbmc
 import xbmcvfs
 from core.constants import PROFILE_DIR
 from core.files import atomic_write
 from core.log import channel
-from typing import Tuple  # py3.8: runtime type aliases
 
 # Display-sized textures, keyed by source name, size and content.
 _CACHE_DIR = f"{PROFILE_DIR}/scaled_images"

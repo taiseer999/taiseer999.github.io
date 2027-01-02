@@ -9,10 +9,11 @@ MDCV / CLL SEIs and HDR10+.  Each returns ``(name, value)`` pairs or full
 ``(kind, name, value)`` rows; ``info.dvmetadata`` arranges them into
 sections.  Names, units and scalings follow the parser module's FIELDS.md.
 """
+
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
 from functools import partial
+from typing import Callable, Sequence, Tuple  # py3.8: subscripted at runtime
 
 from info import dvformat as fmt
 from info.dvformat import (
@@ -26,7 +27,6 @@ from info.dvformat import (
     Entry,
     Pair,
 )
-from typing import Callable, Sequence, Tuple  # py3.8: runtime type aliases
 
 # HDR10+ maxRGB percentiles shown, in spec order.
 _HDR10PLUS_PERCENTILES = (1, 5, 10, 25, 50, 75, 90, 95, 99)
@@ -200,7 +200,8 @@ _TRIM_VECTORS = (
 _VECTOR_FIELDS = tuple((str(index), f"Field {index + 1}") for index in range(6))
 
 # One trim table: legend, controls, the block of a pass, the formatter.
-_TrimTable = Tuple[str, Sequence[Tuple[str, str]], Callable[[Block], Block], Callable[[object], str]]
+_TrimTable = Tuple[str, Sequence[Tuple[str, str]], Callable[[Block], Block],
+                   Callable[[object], str]]
 
 # Name-column legends of the heading rows.
 _LEGEND_RAW   = "Legend (raw)"

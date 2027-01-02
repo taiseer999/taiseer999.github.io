@@ -7,10 +7,10 @@ Written by web/snapshot.py, web/session.py, web/player.py and web/vs10.py,
 diffed by web/delta.py and read by js/core.js.  Readings Kodi or the page
 hand over unchecked stay ``object`` (a track index from JSON-RPC, say).
 """
+
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Literal, TypedDict
-from typing import Union  # py3.8: runtime type aliases
+from typing import TYPE_CHECKING, Literal, TypedDict, Union
 
 if TYPE_CHECKING:
     from typing import NotRequired
@@ -154,6 +154,14 @@ class Award(TypedDict):
     nominated: int
 
 
+class AwardsTotal(TypedDict):
+    """How many awards a title won and was nominated for in all, the small
+    ones with the big, as OMDb has IMDb's count (see web.omdb)."""
+
+    won: int
+    nominated: int
+
+
 class Credits(TypedDict):
     """Who made the playing title, as Kodi orders them (see
     web.values.name_list): every genre, director and writer, the first
@@ -171,8 +179,8 @@ class Credits(TypedDict):
 
 class LibraryItem(TypedDict, total=False):
     """Which library title is playing: "movie" or "episode" and its id, for
-    the page to open its details by; {} for a file the library does not
-    know."""
+    the page to open its details by; "broadcast" without an id for a live
+    channel; {} for a file the library does not know."""
 
     kind: str
     id: int
@@ -197,6 +205,9 @@ class Ratings(TypedDict):
     # A film's IMDb and TMDb ids ("imdb", "tmdb"), for MDBList to be asked
     # by (see web.mdblist); {} for an episode.  Not sent to the page.
     ids: dict[str, str]
+    # The IMDb id of the film or the show, an episode's show's, for OMDb to
+    # be asked by (see web.omdb); "" for none.  Not sent to the page.
+    imdb: str
     # Which library title it is, where it is one (see LibraryItem).
     item: LibraryItem
 

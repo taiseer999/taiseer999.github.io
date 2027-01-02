@@ -1,3 +1,13 @@
+v5.4.2  (2027-01-02)
+- FIX: Kodi crashed when TinyPPI was opened (CGUIWindow::LoadXML, no root
+  element). script-tinyppi-main.xml held only the PPI Arabic marker: the file
+  had been read while it was empty, the empty text was kept as the pristine
+  copy, and every later sweep took the result for patched. TinyPPI's window
+  files are now written in one step, checked for a complete <window>, and a
+  damaged one is restored from the installed version's zip (kept by Kodi, else
+  from the repository). If that fails the file is removed, so TinyPPI does not
+  open but Kodi keeps running.
+
 v5.4.1  (2027-01-02)
 - A skin reload still owed when Kodi was closed is dropped at the next start:
   Kodi has loaded the finished files by then. It used to fire later on, e.g.

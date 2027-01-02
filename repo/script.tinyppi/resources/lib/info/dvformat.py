@@ -6,13 +6,13 @@
 Shared by ``info.dvmetadata`` and ``info.dvcomposer``; ui.dvmetadata reads
 the row kinds through ``info.dvmetadata``.
 """
+
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, Dict, List, Tuple, Union
 
 import xbmc
-from typing import Dict, List, Tuple, Union  # py3.8: runtime type aliases
 
 # Row kinds for ui.dvmetadata: a heading, a name / value pair, a full-width
 # line, and an empty row.  Kodi lists scroll by a uniform item size, so the

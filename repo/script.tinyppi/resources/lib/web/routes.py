@@ -6,6 +6,7 @@
 Routes are a fixed table, never a filesystem lookup; every state change
 needs the token.
 """
+
 from __future__ import annotations
 
 import gzip
@@ -102,11 +103,6 @@ _PAGE_POLICY = "; ".join((
 _log = channel("web", xbmc.LOGINFO)
 
 
-def _unweak(tag: str) -> str:
-    """``tag.removeprefix("W/")`` (py3.8)."""
-    return tag[2:] if tag.startswith("W/") else tag
-
-
 def _param(query: dict[str, list[str]], name: str) -> str:
     """Return the first value of *name* in a parsed query, or ''."""
     return (query.get(name) or [""])[0]
@@ -179,7 +175,7 @@ class Handler(BaseHTTPRequestHandler):
         """Return whether the request's If-None-Match matches *etag*."""
         offered = self.headers.get("If-None-Match", "")
         return bool(etag) and etag in [
-            _unweak(part.strip()) for part in offered.split(",")
+            re.sub(r"^W/", "", part.strip()) for part in offered.split(",")
         ]
 
     def _send_json(self, payload: Mapping[str, object], status: HTTPStatus = HTTPStatus.OK,

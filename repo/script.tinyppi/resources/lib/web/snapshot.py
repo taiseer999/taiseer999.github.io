@@ -13,6 +13,7 @@ its string ids, so translations and label changes apply to both.
 The player's tracks and commands live in web/player.py, the VS10 modes in
 web/vs10.py and the title's history in web/session.py.
 """
+
 from __future__ import annotations
 
 import time
@@ -62,6 +63,7 @@ from web.player import (
     chapter_list,
     current_chapter,
     current_track_state,
+    is_live_tv,
     player_controls,
 )
 from web.ratings import no_ratings, playing_ratings
@@ -693,8 +695,9 @@ class SnapshotBuilder:
                 "userrating": ratings["userrating"],
                 "top250":     ratings["top250"],
                 "awards":     ratings["awards"],
-                # Which library title it is, for its details page.
-                "item":       ratings["item"],
+                # Which library title it is, for its details page; a live
+                # channel is a broadcast, for the overview to be named so.
+                "item":       ratings["item"] or ({"kind": "broadcast"} if is_live_tv() else {}),
                 "genres":         credits["genres"],
                 "directors":      credits["directors"],
                 "writers":        credits["writers"],

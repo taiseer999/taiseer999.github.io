@@ -8,6 +8,7 @@ exist and work, else through the driver's sysfs nodes.  No window is
 involved: the dialog (ui.mode_select), the dashboard (web.vs10) and
 ``RunScript(script.tinyppi,run_mode,<mode>)`` all switch through here.
 """
+
 from __future__ import annotations
 
 import threading
