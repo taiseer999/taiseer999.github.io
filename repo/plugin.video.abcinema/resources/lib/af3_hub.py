@@ -40,10 +40,30 @@ def folder():
     return xbmcvfs.translatePath('special://profile/addon_data/%s/nodes/%s%s/' % (SKINVARS, SKIN, '-' + user if user else ''))
 
 
-def read(name):
-    """(what the file holds, True when it is the user's own copy rather than the skin's default)."""
+def _kept():
+    """AB Tools' "AB Cinema Home": the menu in use is a bare one, the user's own menus are kept beside it.
+    Their folder while it is so, else ''."""
+    root = os.path.join(folder(), 'abk_cinema')
+    try:
+        with open(os.path.join(root, 'state.json'), 'r', encoding='utf-8') as f:
+            state = json.load(f)
+    except (OSError, ValueError):
+        return ''
+    if not isinstance(state, dict) or not state.get('on'):
+        return ''
+    return os.path.join(root, 'off') if state.get('place') != 'off' else folder()
+
+
+def is_home():
+    """AB Cinema stands in for all widgets of the skin."""
+    return bool(_kept())
+
+
+def read(name, own_menus=False):
+    """(what the file holds, True when it is the user's own copy rather than the skin's default).
+    own_menus: the menus with the user's widgets, also while the bare ones are in use."""
     here = 'special://skin/' if xbmc.getSkinDir() == SKIN else 'special://home/addons/%s/' % SKIN      # its defaults count under another skin too
-    for root, own in ((folder(), True), (xbmcvfs.translatePath(here + 'shortcuts/'), False)):
+    for root, own in ((own_menus and _kept() or folder(), True), (xbmcvfs.translatePath(here + 'shortcuts/'), False)):
         try:
             with open(os.path.join(root, name), 'r', encoding='utf-8') as f:
                 data = json.load(f)
@@ -115,14 +135,27 @@ def _hub(hubs, window):
 
 def active():
     """The tab is there and still opens the app: another tool may have set the menu anew since."""
-    window = c.read_json(STATE, {}).get('window')
-    hub = _hub(read(HUBS)[0] or [], window) if window and xbmc.getSkinDir() == SKIN else None
-    return bool(hub and not off(hub) and c.ID in str(hub.get('path')))
+    return bool(_window())
+
+
+def _window():
+    """The hub that opens the app now, '' for none: ours, or the one of AB Tools' "AB Cinema Home"."""
+    if xbmc.getSkinDir() != SKIN:
+        return ''
+    hubs = read(HUBS)[0] or []
+    if is_home():
+        hub = next((h for h in hubs if isinstance(h, dict) and not off(h) and c.ID in str(h.get('path'))), None)
+        return str(hub.get('window')) if hub else ''
+    state = c.read_json(STATE, {})
+    hub = _hub(hubs, state.get('window')) if state.get('window') and state.get('opens') == 'app' else None
+    return state['window'] if hub and not off(hub) and c.ID in str(hub.get('path')) else ''
 
 
 def install():
     if not _ready():
         return
+    if is_home():                           # AB Tools has the menu: nothing of it is changed from here
+        return _tell('af3_home')
     hubs, own = read(HUBS)
     if not hubs:
         xbmcgui.Dialog().ok(c.NAME, c.T('af3_nomenu'))
@@ -180,6 +213,8 @@ def _to_app(hubs, window, name):
 
 def remove():
     state = c.read_json(STATE, {})
+    if is_home():
+        return _tell('af3_home')
     window = state.get('window')
     if not window or not _ready():
         return
@@ -232,7 +267,8 @@ class Tab(threading.Thread):
                 c.log('AF3 tab: the app is closed, the skin builds its menus now')
                 _rebuild()
             self.wait = c.prefs()['wait']
-            self.ours = HOME + int(state['window']) if state.get('window') and state.get('opens') == 'app' and active() else 0
+            window = _window()
+            self.ours = HOME + int(window) if window else 0
         if not self.ours:
             return
         here, app = xbmcgui.getCurrentWindowId(), c.home().getProperty('ABCinema.App')

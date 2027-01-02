@@ -1,3 +1,15 @@
+v5.4.0  (2027-01-02)
+- Home screen: new "AB Cinema Home" (cinema_home.py). AB Cinema takes the
+  place of every widget of Arctic Fuse 3; the menu holds Add-ons (as Home), AB Cinema
+  and Skin settings. Needs AB Cinema 1.3.0, offered for installation.
+- The user's menus are kept whole beside the new ones and come back exactly.
+  AB Cinema reads its rows from them, and Trakt Lists, Ready Libraries, Hide
+  Shortcuts, Widgets Layout and the tabs go on working on them: each puts them
+  in place, works, and the menus of AB Cinema Home return with one build.
+- A box switched off during the change is put right at the next start. If AB
+  Cinema is removed, the widgets come back by themselves. Backups made in
+  this mode hold both sets.
+
 v5.3.6  (2027-01-01)
 - Statistics Window (Player page): the Hades PPI choice of 5.3.5 is removed,
   everything is as in 5.3.4 again. Hades PPI keeps its own button in the Glass

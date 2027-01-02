@@ -297,6 +297,24 @@ def hide_shortcuts(c):                  # 5.2.96: an eye, struck out
 
 
 
+def cinema_home(c):                     # 5.4.0: a house with a play sign
+    c.move_to(84, 260)
+    c.line_to(256, 96)
+    c.line_to(428, 260)
+    _stroke(c)
+    c.move_to(128, 236)
+    c.line_to(128, 424)
+    c.line_to(384, 424)
+    c.line_to(384, 236)
+    _stroke(c)
+    c.move_to(222, 262)
+    c.line_to(222, 372)
+    c.line_to(312, 317)
+    c.close_path()
+    c.set_source_rgb(1, 1, 1)
+    c.fill()
+
+
 def widget_keep(c):                     # 5.3.0: a shield with a tick
     c.move_to(256, 84)
     c.line_to(404, 140)
@@ -313,6 +331,7 @@ def widget_keep(c):                     # 5.3.0: a shield with a tick
 
 
 ICONS = {
+    'cinema_home': (cinema_home, None, 0, 0),
     'widget_keep': (widget_keep, None, 0, 0),
     'hide_shortcuts': (hide_shortcuts, None, 0, 0),
     'ready_libs': (ready_libs, None, 0, 0),

@@ -418,6 +418,9 @@ def restored(names):
             return
         if _ZIP_NODES + BASE not in names:
             _set_base(None)
+        if _ZIP_NODES + 'abk_cinema/state.json' not in names:       # 5.4.0
+            from resources.lib import cinema_home
+            cinema_home.forget()
         _adopt()
     except Exception as e:
         _log('restored: %s' % e, xbmc.LOGWARNING)
@@ -433,11 +436,21 @@ def read_zip(path):
     try:
         with zipfile.ZipFile(path) as zf:
             files, note = {}, None
-            for n in zf.namelist():
-                rel = n.replace('\\', '/').lstrip('/')
+            members = {n.replace('\\', '/').lstrip('/'): n for n in zf.namelist()}
+            # 5.4.0: made while AB Cinema was the home - the user's own rows are in its off/
+            kept, st = _ZIP_NODES + 'abk_cinema/', {}
+            if kept + 'state.json' in members:
+                try:
+                    st = json.loads(zf.read(members[kept + 'state.json']).decode('utf-8'))
+                except ValueError:
+                    pass
+            own = kept + 'off/' if st.get('on') and st.get('place') == 'on' else _ZIP_NODES
+            for rel, n in members.items():
                 if not rel.startswith(_ZIP_NODES):
                     continue
                 name = rel[len(_ZIP_NODES):]
+                if own != _ZIP_NODES and name != BASE:
+                    name = rel[len(own):] if rel.startswith(own) else ''
                 if name != BASE and not _FILE.match(name):
                     continue
                 try:

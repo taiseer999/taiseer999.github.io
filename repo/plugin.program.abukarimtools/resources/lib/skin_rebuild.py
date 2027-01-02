@@ -442,6 +442,14 @@ def build_once(monitor, timeout=300):
 
 def force(skin_id, final=False):
     """Rebuild skin_id's skinvariables menus now (active) or on next load."""
+    if skin_id == 'skin.arctic.fuse.3':                  # 5.4.0: AB Cinema Home - its menus are out while a tool works
+        try:
+            from resources.lib import cinema_home
+            if cinema_home.before_build(final):
+                _log('%s: rebuild noted - it runs when the menus of AB Cinema Home are back' % skin_id)
+                return True
+        except Exception as e:
+            _log('AB Cinema Home: %s' % e, xbmc.LOGWARNING)
     stamp = _stamp()
     if skin_id == xbmc.getSkinDir():
         if not _templates_exist(skin_id):

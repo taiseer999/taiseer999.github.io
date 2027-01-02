@@ -1,3 +1,7 @@
+1.3.0 (2027-01-02)
+- Can stand in for all widgets of Arctic Fuse 3: AB Tools > Home screen > AB Cinema Home. The rows still come from your own widgets, which are kept there, and it opens with Kodi (can be turned off).
+- Settings > System: add-ons, skin settings, Kodi settings, AB Tools and power.
+
 1.2.3 (2027-01-02)
 - A short new description.
 

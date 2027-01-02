@@ -5764,3 +5764,47 @@ msgctxt "#32980"
 msgid "Collections"
 msgstr "المجموعات"
 
+msgctxt "#32981"
+msgid "AB Cinema Home"
+msgstr "الرئيسية: AB Cinema"
+
+msgctxt "#32982"
+msgid "AB Cinema in place of all widgets"
+msgstr "تحل AB Cinema محل كل الودجات"
+
+msgctxt "#32983"
+msgid "AB Cinema"
+msgstr "AB Cinema"
+
+msgctxt "#32984"
+msgid "No widgets; the menu keeps Add-ons and Skin settings"
+msgstr "دون ودجات، ويبقى في القائمة الإضافات وإعدادات السكن"
+
+msgctxt "#32985"
+msgid "My widgets"
+msgstr "ودجاتي"
+
+msgctxt "#32986"
+msgid "AB Cinema is not installed. Install it now?"
+msgstr "إضافة AB Cinema غير مثبّتة. هل تريد تثبيتها الآن؟"
+
+msgctxt "#32987"
+msgid "AB Cinema %s or newer is needed. Update it first."
+msgstr "يلزم الإصدار %s من AB Cinema أو أحدث. حدّثها أولًا."
+
+msgctxt "#32988"
+msgid "The menu and all widgets as they were"
+msgstr "القائمة وكل الودجات كما كانت"
+
+msgctxt "#32989"
+msgid "AB Cinema is now your home. The menu is being built"
+msgstr "أصبحت AB Cinema هي الرئيسية، ويجري الآن بناء القائمة"
+
+msgctxt "#32990"
+msgid "The menu of Arctic Fuse 3 could not be changed."
+msgstr "تعذّر تغيير قائمة Arctic Fuse 3."
+
+msgctxt "#32991"
+msgid "Your widgets are back. The menu is being built"
+msgstr "عادت ودجاتك، ويجري الآن بناء القائمة"
+

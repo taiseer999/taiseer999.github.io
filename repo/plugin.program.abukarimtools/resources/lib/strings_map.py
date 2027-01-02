@@ -73,6 +73,7 @@ ID ranges:
   32688-32693  5.2.0: the AF3 page - Start, Home tabs, sections
   32694-32701  Skins: Moonrise rows and menu items from AF3 (5.2.2)
   32702-32729  Look: YouTube TV look - colours, tiles, previews (5.2.4)
+  32981-32991  Home screen: AB Cinema Home (5.4.0)
   32900-32980  Home screen: Ready Libraries (5.2.95, 5.2.98), Hide Shortcuts (5.2.96), Keep My Widgets (5.3.0, 5.3.1), My Plex and Nuvio (5.3.2, 5.3.3)
   32730        YouTube TV look: full screen after a whole preview (5.2.8)
   32731        YouTube TV look: autoplay the next related video (5.2.9)
@@ -1780,4 +1781,16 @@ STRINGS = {
     32978: ('Nuvio Movies', 'أفلام Nuvio'),
     32979: ('Nuvio TV Shows', 'مسلسلات Nuvio'),
     32980: ('Collections', 'المجموعات'),
+    # 5.4.0: AB Cinema Home (cinema_home.py)
+    32981: ('AB Cinema Home', 'الرئيسية: AB Cinema'),
+    32982: ('AB Cinema in place of all widgets', 'تحل AB Cinema محل كل الودجات'),
+    32983: ('AB Cinema', 'AB Cinema'),
+    32984: ('No widgets; the menu keeps Add-ons and Skin settings', 'دون ودجات، ويبقى في القائمة الإضافات وإعدادات السكن'),
+    32985: ('My widgets', 'ودجاتي'),
+    32986: ('AB Cinema is not installed. Install it now?', 'إضافة AB Cinema غير مثبّتة. هل تريد تثبيتها الآن؟'),
+    32987: ('AB Cinema %s or newer is needed. Update it first.', 'يلزم الإصدار %s من AB Cinema أو أحدث. حدّثها أولًا.'),
+    32988: ('The menu and all widgets as they were', 'القائمة وكل الودجات كما كانت'),
+    32989: ('AB Cinema is now your home. The menu is being built', 'أصبحت AB Cinema هي الرئيسية، ويجري الآن بناء القائمة'),
+    32990: ('The menu of Arctic Fuse 3 could not be changed.', 'تعذّر تغيير قائمة Arctic Fuse 3.'),
+    32991: ('Your widgets are back. The menu is being built', 'عادت ودجاتك، ويجري الآن بناء القائمة'),
 }

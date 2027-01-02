@@ -47,10 +47,10 @@ def _merged(path):
 def from_skin():
     """Every widget of Home and of the hubs. A row that follows the one above it (AF3's Stacked Folder) hangs on that one."""
     out, seen = [], set()
-    hubs = [h for h in af3_hub.read(af3_hub.HUBS)[0] or [] if isinstance(h, dict) and not af3_hub.off(h)]
+    hubs = [h for h in af3_hub.read(af3_hub.HUBS, True)[0] or [] if isinstance(h, dict) and not af3_hub.off(h)]
     for name, title in [('home', '')] + [(str(h.get('window')), label(h.get('label') or '')) for h in hubs]:
         above = None                                # the widget a stacked row would follow
-        for w in af3_hub.read('skinvariables-shortcut-%swidgets.json' % name)[0] or []:
+        for w in af3_hub.read('skinvariables-shortcut-%swidgets.json' % name, True)[0] or []:
             path = str(w.get('path') or '') if isinstance(w, dict) else ''
             if not path or str(w.get('disabled', '')).lower() == 'true' or c.ID in path:
                 continue

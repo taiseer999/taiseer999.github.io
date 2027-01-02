@@ -111,7 +111,12 @@ HUB_APPS = {
         'open_wait': 25.0,      # first run fetches the source manifests
     },
 }
-HUB_ORDER = ('arablite',)
+# 5.4.0: cinema_home.py - only while AB Cinema is the home: its Skin settings tab
+HUB_APPS['skinset'] = {
+    'addon': AF3_ID, 'window': '1103', 'slot': '03', 'label': ('Skin settings', 'إعدادات السكن'),
+    'launch': 'ActivateWindow(skinsettings)', 'open_wait': 10.0, 'grace': 0.3,
+}
+HUB_ORDER = ('arablite', 'skinset')
 WINDOWS = tuple(APPS[a]['window'] for a in ORDER)
 APP_OF = dict((APPS[a]['window'], a) for a in ORDER)
 
@@ -185,6 +190,20 @@ def load_config():
     except Exception:
         pass
     cfg.setdefault('delay', 'quick')
+    return cfg
+
+
+def _engine_config():
+    """What the engine watches. While AB Cinema is the home the tabs of this page are not in the menu."""
+    cfg = load_config()
+    try:
+        from resources.lib import cinema_home
+        on = cinema_home.is_on()
+    except Exception:
+        on = False
+    if on:
+        cfg.update({a: False for a in ORDER + HUB_ORDER})
+    cfg['skinset'] = on
     return cfg
 
 
@@ -814,6 +833,8 @@ def _is_open(app, cur):
         return True
     if xbmc.getCondVisibility('Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)'):
         return True
+    if app == 'skinset':
+        return not _is_tabwin(cur)
     if app == 'youtube':
         return xbmc.getCondVisibility('Window.IsActive(youtube-tv.xml)')
     if app == 'dexhub':
@@ -844,7 +865,7 @@ def _back_target(prev):
 
 
 def _run(monitor):
-    cfg, cfg_at = load_config(), 0.0
+    cfg, cfg_at = _engine_config(), 0.0
     state, since, app, target = 'idle', 0.0, None, 0
     gone_since = 0.0
     prev = WINDOW_HOME
@@ -852,7 +873,7 @@ def _run(monitor):
     while not monitor.abortRequested():
         now = time.time()
         if now - cfg_at > 1.0:
-            cfg, cfg_at = load_config(), now
+            cfg, cfg_at = _engine_config(), now
         if not _engine_on(cfg) or xbmc.getSkinDir() != AF3_ID:
             state = 'idle'
             if monitor.waitForAbort(1.0):
@@ -893,7 +914,7 @@ def _run(monitor):
             # add-on ends, the tab shows for a moment while the add-on puts its own window back
             # (YouTube's TV window); a ReplaceWindow then raced that window's doModal and Kodi
             # hung for good (kodi.log 2026-12-22 14:31:46, every GUI thread on the GUI lock).
-            if gone and gone_since and now - gone_since >= CLOSE_GRACE:
+            if gone and gone_since and now - gone_since >= _app(app).get('grace', CLOSE_GRACE):
                 back = _back_target(prev)
                 _log('%s closed - back to %s' % (_app(app)['addon'], back))
                 xbmc.executebuiltin('ReplaceWindow(%s)' % back)
@@ -939,5 +960,7 @@ def start(monitor):
     def _boot():
         if monitor.waitForAbort(25):
             return
-        ensure()
+        from resources.lib import cinema_home
+        with cinema_home.lifted():
+            ensure()
     threading.Thread(target=_boot, name='abk-addontabs-ensure', daemon=True).start()

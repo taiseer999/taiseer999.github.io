@@ -1628,6 +1628,11 @@ def main():
     # 4.12.81: AF3 add-on tabs (YouTube / Dex Hub) - hubs of their own; reaching
     # one opens the add-on's interface, Back returns to the previous tab.
     try:
+        from resources.lib import cinema_home      # 5.4.0: a switch that was cut off is finished first
+        cinema_home.boot()
+    except Exception:
+        _log('AB Cinema Home check crashed (ignored):\n%s' % traceback.format_exc(), xbmc.LOGERROR)
+    try:
         from resources.lib import addon_tabs
         addon_tabs.start(live)
     except Exception:
@@ -1671,25 +1676,28 @@ def main():
     # file that was replaced wholesale (restore, Widgets Layout, wizard
     # Patch GUI). No network; a hub edited by hand is left alone. Fenced.
     try:
-        from resources.lib import trakt_hubs
-        trakt_hubs.ensure()
+        from resources.lib import cinema_home, trakt_hubs
+        with cinema_home.lifted():
+            trakt_hubs.ensure()
     except Exception:
         _log('Trakt Lists check crashed (ignored):\n%s'
              % traceback.format_exc(), xbmc.LOGERROR)
 
     # 5.3.0: a backup of the user's AF3 widgets when they changed
     try:
-        from resources.lib import widget_keep
-        widget_keep.boot()
+        from resources.lib import cinema_home, widget_keep
+        with cinema_home.lifted():
+            widget_keep.boot()
     except Exception:
         _log('Widget backup crashed (ignored):\n%s' % traceback.format_exc(), xbmc.LOGERROR)
 
     # 3.2: hide menu items / widgets whose add-on is missing (and bring back
     # ones whose add-on was installed since). No network, content-compared.
     try:
-        from resources.lib import menu_reconcile
+        from resources.lib import cinema_home, menu_reconcile
         _log('Boot: menu reconcile...')
-        menu_reconcile.run(rebuild=True)
+        with cinema_home.lifted():
+            menu_reconcile.run(rebuild=True)
         _log('Boot: menu reconcile done.')
     except Exception:
         _log('Menu reconcile crashed (ignored):\n%s'

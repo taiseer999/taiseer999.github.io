@@ -5764,3 +5764,47 @@ msgctxt "#32980"
 msgid "Collections"
 msgstr ""
 
+msgctxt "#32981"
+msgid "AB Cinema Home"
+msgstr ""
+
+msgctxt "#32982"
+msgid "AB Cinema in place of all widgets"
+msgstr ""
+
+msgctxt "#32983"
+msgid "AB Cinema"
+msgstr ""
+
+msgctxt "#32984"
+msgid "No widgets; the menu keeps Add-ons and Skin settings"
+msgstr ""
+
+msgctxt "#32985"
+msgid "My widgets"
+msgstr ""
+
+msgctxt "#32986"
+msgid "AB Cinema is not installed. Install it now?"
+msgstr ""
+
+msgctxt "#32987"
+msgid "AB Cinema %s or newer is needed. Update it first."
+msgstr ""
+
+msgctxt "#32988"
+msgid "The menu and all widgets as they were"
+msgstr ""
+
+msgctxt "#32989"
+msgid "AB Cinema is now your home. The menu is being built"
+msgstr ""
+
+msgctxt "#32990"
+msgid "The menu of Arctic Fuse 3 could not be changed."
+msgstr ""
+
+msgctxt "#32991"
+msgid "Your widgets are back. The menu is being built"
+msgstr ""
+

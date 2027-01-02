@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.4.0",
+      "en": [
+        "New on the Home screen page: AB Cinema Home - AB Cinema takes the place of all widgets. The menu keeps Add-ons and Skin settings. Switch back at any time: your widgets return exactly as they were."
+      ],
+      "ar": [
+        "جديد في صفحة الشاشة الرئيسية: «الرئيسية: AB Cinema»، وبها تحل AB Cinema محل كل الودجات، ويبقى في القائمة الإضافات وإعدادات السكن. يمكنك الرجوع في أي وقت، فتعود ودجاتك كما كانت تمامًا."
+      ]
+    },
+    {
       "v": "5.3.6",
       "en": [
         "Statistics Window (Player page): the Hades PPI choice is removed. Hades PPI keeps its own button in the Glass Player."

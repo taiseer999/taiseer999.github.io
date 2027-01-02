@@ -95,6 +95,8 @@ ACTION_MODES = {'skin_switch', 'settings_view', 'first_run', 'abukarimwizard',
                 'ready_libs',
                 # 5.2.96: hide the build's own shortcuts (dialogs only)
                 'hide_shortcuts',
+                # 5.4.0: AB Cinema Home (dialogs only)
+                'cinema_home',
                 # 5.3.0: Keep My Widgets (dialogs only)
                 'widget_keep',
                 # 4.6.8: AF3 Lucent Look (Off / Glass / AMOLED picker)
@@ -519,6 +521,10 @@ def router():
     elif mode == 'ready_libs':
         from resources.lib import ready_libs
         ready_libs.run()
+    elif mode == 'cinema_home':                     # 5.4.0
+        _end_directory()
+        from resources.lib import cinema_home
+        cinema_home.run()
     elif mode == 'hide_shortcuts':
         from resources.lib import hide_shortcuts
         hide_shortcuts.run()
@@ -872,4 +878,10 @@ _REQ = _script_request()
 if _REQ:
     _run_script(*_REQ)
 else:
-    router()
+    _mode = dict(parse_qsl(sys.argv[2][1:] if len(sys.argv) > 2 else '')).get('mode')
+    from resources.lib import cinema_home
+    if _mode in cinema_home.TOUCH:          # 5.4.0: these work on the user's own menus
+        with cinema_home.lifted():
+            router()
+    else:
+        router()

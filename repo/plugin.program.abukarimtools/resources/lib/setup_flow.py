@@ -911,8 +911,9 @@ def _skip_from_phone(st):
 
 def apply_all(ctx, monitor, st):
     """Phase B. Runs every unfinished step; returns the state."""
-    from resources.lib import skin_rebuild
+    from resources.lib import cinema_home, skin_rebuild
     skin_rebuild.setup_hold()
+    cinema_home.begin_setup()              # 5.4.0
     try:
         if skin_rebuild.busy():
             # one that started before the hold ends in a skin reload, which tears down

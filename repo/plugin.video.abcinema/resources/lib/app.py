@@ -1463,7 +1463,10 @@ class App(xbmcgui.WindowXML):
 
     # ---- settings
 
-    SECTIONS = (('rows', 'dashboard'), ('look', 'palette'), ('play', 'play_arrow'), ('tabs', 'widgets'), ('about', 'info'))
+    SECTIONS = (('rows', 'dashboard'), ('look', 'palette'), ('play', 'play_arrow'), ('tabs', 'widgets'), ('system', 'extension'), ('about', 'info'))
+    SYSTEM = {'y_video': 'ActivateWindow(Videos,addons://sources/video/,return)', 'y_programs': 'ActivateWindow(Programs,addons://sources/executable/,return)',
+              'y_manage': 'ActivateWindow(AddonBrowser)', 'y_skin': 'ActivateWindow(SkinSettings)', 'y_kodi': 'ActivateWindow(Settings)',
+              'y_tools': 'ActivateWindow(Programs,plugin://%s/,return)' % TOOLS, 'y_power': 'ActivateWindow(ShutdownMenu)'}
 
     def load_settings(self):
         self.sec_now = ''
@@ -1510,6 +1513,12 @@ class App(xbmcgui.WindowXML):
             switch('calendar', T('calendar'), T('calendar2'))
             switch('af3', T('af3'), T('af32'), af3_hub.active())
             value('wait', T('wait'), T('wait2'), T('secs', p['wait']))
+            if af3_hub.is_home():
+                switch('start', T('start'), T('start2'))
+        elif name == 'system':
+            for k in self.SYSTEM:
+                if k != 'y_tools' or c.has(TOOLS):
+                    value(k, 'AB Tools' if k == 'y_tools' else T(k), '', '')
         else:
             value('', T('a_version'), '', '%s  %s' % (c.NAME, c.version()), False)
             for addon, label in ((data.HELPER, 'TMDb Helper'), (TOOLS, 'AB Tools'), (LIVE, 'AB Live'), (TUBE, 'YouTube')):
@@ -1529,7 +1538,7 @@ class App(xbmcgui.WindowXML):
             hidden = [x for x in p['hidden'] if x != k['id']]
             c.save_pref('hidden', hidden if k['off'] else hidden + [k['id']])
             self.shown.pop('home', None)
-        elif k in ('tint', 'motion', 'trailers', 'ratings', 'live', 'youtube', 'calendar'):
+        elif k in ('tint', 'motion', 'trailers', 'start', 'ratings', 'live', 'youtube', 'calendar'):
             c.save_pref(k, not p[k])
             if k == 'motion':
                 self.put(motion='' if p[k] else 1, h_in='', b_in='')
@@ -1539,6 +1548,8 @@ class App(xbmcgui.WindowXML):
                 self.put(**{'t_' + k: 1 if not p[k] and (k not in OUT or c.has(OUT[k])) else ''})
         elif k == 'af3':
             af3_hub.remove() if af3_hub.active() else af3_hub.install()
+        elif k in self.SYSTEM:
+            return self.run(self.SYSTEM[k])
         elif k == 'shape':
             c.save_pref('shape', 'poster' if p['shape'] == 'wide' else 'wide')
             self.tab, self.again = 'settings', True

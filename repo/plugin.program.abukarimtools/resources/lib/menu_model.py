@@ -88,7 +88,8 @@ GROUPS = {
                                    ('xray_setup', 32674)]),                      # 5.1.2: Kodi X-Ray
     # 4.12.113: the home-screen setups (widgets layout, my lists, streaming
     # services) moved here from Setup & Install, beside the tabs
-    'grp_home':    (32465, 32466, [('af3_shortcuts', 30630), ('af3_hubside', 32621),
+    'grp_home':    (32465, 32466, [('cinema_home', 32981),                       # 5.4.0
+                                   ('af3_shortcuts', 30630), ('af3_hubside', 32621),
                                    ('af3_mwhubs', 32873),                        # 5.2.81   # 4.12.168
                                    ('trakt_hubs', 30660), ('ready_libs', 32900),     # 5.2.95
                                    ('hide_shortcuts', 32918),                    # 5.2.96
@@ -221,6 +222,7 @@ ICON_FILES = {
     'streaming_rows': 'resources/icons/streaming_rows.png',
     'ready_libs':     'resources/icons/ready_libs.png',      # 5.2.95
     'hide_shortcuts': 'resources/icons/hide_shortcuts.png',  # 5.2.96
+    'cinema_home':    'resources/icons/cinema_home.png',     # 5.4.0
     'widget_keep':    'resources/icons/widget_keep.png',     # 5.3.0
     'phone_setup':    'resources/icons/phone_setup.png',
     'bootstrap':      'resources/icons/bootstrap.png',
@@ -283,6 +285,7 @@ DESC = {
     'xray_setup': 32675,                    # 5.1.2
     'ready_libs': 32915,                    # 5.2.95
     'hide_shortcuts': 32919,                # 5.2.96
+    'cinema_home': 32982,                   # 5.4.0
     'widget_keep': 32939,                   # 5.3.0
     'yt_look': 32729,                       # 5.2.4
     'net_boost': 32840,                     # 5.2.40
@@ -347,6 +350,13 @@ def visible(mode):
 def switch_state(mode):
     """True/False for entries that are an on/off switch, None otherwise."""
     try:
+        if mode == 'cinema_home':                   # 5.4.0
+            from resources.lib import cinema_home
+            return cinema_home.is_on()
+        if mode in ('arabic_hub', 'dplex_toggle', 'korean_toggle', 'dexhub_dexworld'):
+            from resources.lib import cinema_home
+            if cinema_home.is_on():                 # the menus in use are not the ones these are about
+                return None
         if mode == 'ab_glass':
             from resources.lib import glass_look
             return glass_look.is_on()
