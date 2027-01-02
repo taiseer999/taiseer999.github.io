@@ -1,3 +1,10 @@
+v5.4.1  (2027-01-02)
+- A skin reload still owed when Kodi was closed is dropped at the next start:
+  Kodi has loaded the finished files by then. It used to fire later on, e.g.
+  when the add-on browser was opened from AB Cinema, and the place was lost.
+- No skin reload while AB Cinema is open, also underneath another window. It
+  comes once AB Cinema is closed.
+
 v5.4.0  (2027-01-02)
 - Home screen: new "AB Cinema Home" (cinema_home.py). AB Cinema takes the
   place of every widget of Arctic Fuse 3; the menu holds Add-ons (as Home), AB Cinema

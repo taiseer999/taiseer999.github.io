@@ -2,6 +2,15 @@
   "_doc": "What's New screen (whats_new.py). Newest first. One entry per release, or per run of releases that made ONE result ('from' = first version of the run). Write the final result the user gets, never the in-between steps or fixes of the run. Every release must be covered (tools/selftest.py checks addon.xml's version).",
   "entries": [
     {
+      "v": "5.4.1",
+      "en": [
+        "Fixed: the skin could reload while you were in the add-on browser or another window opened from AB Cinema."
+      ],
+      "ar": [
+        "إصلاح: كان السكن قد يُعاد تحميله وأنت في متصفح الإضافات أو في نافذة أخرى فتحتها من AB Cinema."
+      ]
+    },
+    {
       "v": "5.4.0",
       "en": [
         "New on the Home screen page: AB Cinema Home - AB Cinema takes the place of all widgets. The menu keeps Add-ons and Skin settings. Switch back at any time: your widgets return exactly as they were."

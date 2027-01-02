@@ -149,6 +149,10 @@ def remember(**values):
         _log('remember failed: %s' % e, xbmc.LOGWARNING)
 
 
+def colors_pending():
+    return bool(_load().get('pending_colors'))
+
+
 def take_pending_colors():
     """The colour theme queued by reconcile(), or None. Cleared on read."""
     state = _load()

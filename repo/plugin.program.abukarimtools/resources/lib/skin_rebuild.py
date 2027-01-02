@@ -222,6 +222,24 @@ def _owe_reload():
         _log('could not note owed reload: %s' % e, xbmc.LOGWARNING)
 
 
+def new_session():
+    """5.4.1, service start: a reload noted in an earlier Kodi session is not owed any more - this Kodi has just
+    loaded the skin from the finished files. It used to fire later on, in the middle of something else."""
+    try:
+        home = xbmcgui.Window(10000)
+        if home.getProperty('abk.session'):
+            return                                   # the service alone was started again (an update)
+        home.setProperty('abk.session', '1')
+        from resources.lib import lucent_keep, patcher
+        if os.path.exists(RELOAD_OWED) and last_generated_write() >= os.path.getmtime(RELOAD_OWED):
+            os.remove(RELOAD_OWED)
+        if os.path.exists(patcher._SKIN_RELOAD_MARKER) and not lucent_keep.colors_pending():
+            os.remove(patcher._SKIN_RELOAD_MARKER)
+            _log('a skin reload left from the last session - not needed any more')
+    except Exception as e:
+        _log('session check failed: %s' % e, xbmc.LOGWARNING)
+
+
 def reload_owed():
     """Watchdog poll: once a no-reload build has written its files, hand the
     reload to the patcher's guarded one. True if handed over. Never raises."""
@@ -256,6 +274,10 @@ def addon_window_open():
     YouTube TV, source lists, AB Tools pages) is on screen. ReloadSkin() under
     one rebuilds it while its script keeps the old controls - Kodi crashes."""
     try:
+        # 5.4.1: AB Cinema stays alive under the windows opened from it (add-on
+        # browser, video add-ons): a reload there lost the user's place in both.
+        if xbmcgui.Window(10000).getProperty('ABCinema.App'):
+            return True
         for wid in (xbmcgui.getCurrentWindowId(), xbmcgui.getCurrentWindowDialogId()):
             if 13000 <= wid <= 13099:
                 return True

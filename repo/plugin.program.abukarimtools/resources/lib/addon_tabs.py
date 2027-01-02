@@ -954,7 +954,7 @@ def start(monitor):
     th.daemon = True
     _WORKER['thread'] = th
     th.start()
-    cfg = load_config()
+    cfg = _engine_config()
     _log('engine started (%s)' % (', '.join(a for a in ORDER + HUB_ORDER if cfg[a]) or 'off'))
 
     def _boot():

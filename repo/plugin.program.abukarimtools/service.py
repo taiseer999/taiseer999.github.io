@@ -1375,6 +1375,12 @@ def main():
     xbmc.log('[AbukarimTools Service] started v%s (%s)' % (ver, started_by),
              xbmc.LOGINFO)
 
+    try:
+        from resources.lib import skin_rebuild
+        skin_rebuild.new_session()                   # 5.4.1
+    except Exception:
+        _log('Session check failed (ignored):\n%s' % traceback.format_exc(), xbmc.LOGERROR)
+
     # 5.2.79: a setup that will be resumed below holds the skin's own menu build from
     # here on - else it starts now and reloads the skin in the middle of the steps.
     try:
