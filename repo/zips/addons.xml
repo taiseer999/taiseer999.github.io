@@ -695,6 +695,39 @@ updated YouTube addon URL
             <screenshot>resources/screenshot-03.jpg</screenshot>
         </assets>
     </extension>
+</addon><addon id="plugin.video.abcinema" name="AB Cinema" version="1.2.2" provider-name="Taiseer">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1" />
+        <import addon="plugin.video.themoviedb.helper" version="6.0.0" optional="true" />
+        <import addon="script.module.pil" version="5.1.0" optional="true" />
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.python.script" library="start.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py" />
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_gb">Your build's films and series as one full-screen page, with a tab in Arctic Fuse 3</summary>
+        <summary lang="ar_sa">أفلام البيلد ومسلسلاته في صفحة واحدة بملء الشاشة، مع قسم في Arctic Fuse 3</summary>
+        <description lang="en_gb">A full-screen home for the build: rows taken from your Arctic Fuse 3 widgets, Continue Watching, search, library, calendar and a page for every title. Lists and details come from TMDb Helper, playback goes to AB Tools' Search All or TMDb Helper, live TV to AB Live. It has no catalogues, sources or accounts of its own.[CR]Design after Nuvio KE by Arshad Kamal, a fork of NuvioMedia's Nuvio (GPL-3.0). Not affiliated with either.</description>
+        <description lang="ar_sa">صفحة رئيسية للبيلد بملء الشاشة: صفوف مأخوذة من ودجات Arctic Fuse 3 لديك، ومتابعة المشاهدة، والبحث، والمكتبة، والتقويم، وصفحة لكل عمل. تأتي القوائم والتفاصيل من TMDb Helper، ويتولى التشغيل «كل المصادر» في AB Tools أو TMDb Helper، والبث المباشر AB Live. لا تحتوي الإضافة على قوائم أو مصادر أو حسابات خاصة بها.[CR]التصميم على نهج Nuvio KE من Arshad Kamal، وهو مبني على Nuvio من NuvioMedia (GPL-3.0). لا علاقة لهما بهذه الإضافة.</description>
+        <news>1.2.2: صور الشبكات والأصناف والدول تظهر ببطاقاتها الصحيحة كاملة، وخلفية كل قسم من محتواه.
+1.2.1: تظهر جميع ودجات Arctic Fuse 3 في الرئيسية، ومعها الصفوف التابعة (Stacked Folder)؛ قائمة الصفوف تبيّن سبب غياب أي صف.
+1.2.0: التريلر يعمل خلف الصفحة بعد 4 ثوانٍ من الوقوف على العمل، مع خيار لإيقافه؛ البث المباشر ويوتيوب يفتحان بعد 4 ثوانٍ.
+1.1.1: إصلاح رسالة الخطأ التي كانت تظهر مع أعمال بلا معرّف TMDb؛ صارت الإضافة تتعرف عليها من الاسم والسنة.
+1.1.0: شكل جديد كليًا: شعار ذهبي وشريط زجاجي وإضاءة بلون العمل وحركة سينمائية؛ ترتيب جديد للأقسام مع يوتيوب؛ البث المباشر ويوتيوب يفتحان مباشرة؛ جميع تقييمات Arctic Fuse 3.
+1.0.0: الإصدار الأول.</news>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <source>https://github.com/Arshad-Kamal/Nuvio-KE</source>
+        <reuselanguageinvoker>false</reuselanguageinvoker>
+        <assets>
+            <icon>resources/media/icon.png</icon>
+            <fanart>resources/media/fanart.jpg</fanart>
+        </assets>
+    </extension>
 </addon><addon id="plugin.video.ablive" name="AB Live" version="2.2.3" provider-name="Taiseer">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />

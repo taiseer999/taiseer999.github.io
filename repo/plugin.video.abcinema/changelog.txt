@@ -1,0 +1,37 @@
+1.2.2 (2027-01-02)
+- Folders (networks, genres, countries, lists) show their own cards of the build, whole and wide, also where titles are posters. Before, all had the general picture of TMDb Helper.
+- The picture behind a folder is from what is in it.
+- The cards of Arctic Fuse 3 are found under another skin as well.
+
+1.2.1 (2027-01-02)
+- Home shows every widget of Arctic Fuse 3, not the first 23 only; rows are read as you come near them.
+- Stacked Folder rows are there too, and follow what the highlight is on in the row above.
+- "Shows in progress" is a row of its own again.
+- The defaults of Arctic Fuse 3 are read under another skin as well, and so are its rating icons.
+- Settings > Home rows tells which rows are empty or could not be loaded.
+
+1.2.0 (2027-01-02)
+- Trailers: after 4 seconds on a title its trailer plays behind the page, and ends as soon as you move. Settings > Playback turns it off.
+- Live TV and YouTube open after 4 seconds on their tab; OK opens them at once.
+
+1.1.1 (2027-01-02)
+- Fixed: the TMDb Helper error that came up on titles without a TMDb number. They are now looked up by name and year.
+- A film that belongs to no collection no longer causes a failed request.
+- The window is let go of completely when the app closes.
+
+1.1.0 (2027-01-02)
+- New look: a golden AB mark, a floating glass bar, light in the colour of the title on every page, a slow camera move over the picture, texts that glide in, cards that step back around the one you are on, and a short opening.
+- Tabs: Home, Library, Calendar, Live TV, YouTube, Search, Settings.
+- Live TV and YouTube open at once when the highlight rests on them, and closing them leads back to the page you were on.
+- All the ratings of Arctic Fuse 3, with its icons and in the order of its ratings menu, on every page.
+- Motion can be turned off in Settings > Look.
+
+1.0.1 (2027-01-02)
+- The bar at the top has one mark only, and the page follows the tab you are on. The same in Library.
+- Live TV has a page of its own with a button that opens AB Live.
+- Smaller AB Cinema name; no cut-off line under the story.
+
+1.0.0 (2027-01-02)
+- First version: Home, Search, Library, Calendar, Settings and a page for every title, in the design of Nuvio KE.
+- Rows come from the widgets of Arctic Fuse 3; lists and details from TMDb Helper; playback through AB Tools' Search All or TMDb Helper; Live TV opens AB Live.
+- A tab in Arctic Fuse 3 that opens the app.
