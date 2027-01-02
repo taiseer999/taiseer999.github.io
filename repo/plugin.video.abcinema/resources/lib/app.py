@@ -79,6 +79,8 @@ class Pump(xbmc.Monitor):
 
     def onNotification(self, sender, method, _data):
         if sender == c.ID and self.app:
+            if method.endswith('.close'):
+                return self.app.quit()
             self.app.drain()
 
 
@@ -310,6 +312,7 @@ class App(xbmcgui.WindowXML):
         self.soon('ready', lambda: self.put(ready=1), 1.15 if self.intro else 0)
         self.cinema = trailers.Director(lambda on: self.post(lambda: self.put(trailer=on and 1)))
         self.cinema.window = xbmcgui.getCurrentWindowId()
+        c.home().setProperty(c.WINDOW, str(self.cinema.window))
         data.remember()
         self.go(self.tab, True)
         if self.first_title:
@@ -1599,7 +1602,11 @@ class App(xbmcgui.WindowXML):
 
 def run(tab='home', tmdb_type=None, tmdb_id=None):
     home = c.home()
-    if home.getProperty(c.OPEN):
+    if home.getProperty(c.OPEN):                # it is open: to the front with it, when something lies on top
+        mine = home.getProperty(c.WINDOW)
+        if mine.isdigit() and int(mine) != xbmcgui.getCurrentWindowId():
+            c.log('already open underneath: to the front')
+            xbmc.executebuiltin('ActivateWindow(%s)' % mine)
         return
     home.setProperty(c.OPEN, 'app')
     try:
@@ -1613,12 +1620,14 @@ def run(tab='home', tmdb_type=None, tmdb_id=None):
             w.intro, intro = intro, False
             w.doModal()
             w.leaving = True
+            home.clearProperty(c.WINDOW)
             w.clear_up()
             tab, title = (w.tab if not w.page or w.tab == 'settings' else w.page if w.page in L.TABS else 'home') if w.again else '', None
             del w
             gc.collect()
         data.store()
     finally:
+        home.clearProperty(c.WINDOW)
         home.clearProperty(c.OPEN)
     offer_tab()
 

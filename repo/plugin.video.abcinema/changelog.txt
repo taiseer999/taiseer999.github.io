@@ -1,3 +1,8 @@
+1.3.1 (2027-01-02)
+- Opens by itself once AB Cinema Home has been switched on in AB Tools and the skin has its new menu; closes when it is switched off.
+- Waits until Arctic Fuse 3 has finished loading its hubs. Opened in the middle of that, it was left behind Home and could not be opened again.
+- Opened again while it lies under another window, it comes to the front.
+
 1.3.0 (2027-01-02)
 - Can stand in for all widgets of Arctic Fuse 3: AB Tools > Home screen > AB Cinema Home. The rows still come from your own widgets, which are kept there, and it opens with Kodi (can be turned off).
 - Settings > System: add-ons, skin settings, Kodi settings, AB Tools and power.

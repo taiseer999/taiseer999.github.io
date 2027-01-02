@@ -15,6 +15,7 @@ from resources.lib.strings import TEXT
 
 ID = 'plugin.video.abcinema'
 NAME = 'AB Cinema'
+WINDOW = 'ABCinema.Window'                 # ... and the id of its window
 OPEN = 'ABCinema.App'                       # home window: 'app' while the app is open
 
 

@@ -54,6 +54,19 @@ def _kept():
     return os.path.join(root, 'off') if state.get('place') != 'off' else folder()
 
 
+def loading():
+    """The skin was (re)loaded a moment ago: Arctic Fuse 3 walks through its hubs then and ends on Home. A window
+    opened meanwhile would be left behind underneath."""
+    return xbmc.getSkinDir() == SKIN and xbmc.getCondVisibility(
+        '!String.IsEmpty(Window(1198).Property(SplashIsVisible)) | !String.IsEmpty(Window(Home).Property(ABK.ShortcutsBuilding))')
+
+
+def to_come():
+    """AB Tools still has a build of the menus or a reload of the skin to do."""
+    root = xbmcvfs.translatePath('special://profile/addon_data/plugin.program.abukarimtools/')
+    return any(os.path.exists(root + n) for n in ('skin_reload.pending', 'skinvariables_build.reload'))     # a build it only holds for later changes nothing
+
+
 def is_home():
     """AB Cinema stands in for all widgets of the skin."""
     return bool(_kept())
@@ -274,7 +287,7 @@ class Tab(threading.Thread):
         here, app = xbmcgui.getCurrentWindowId(), c.home().getProperty('ABCinema.App')
         python = 13000 <= here < 13100
         if here == self.ours:
-            quiet = not xbmc.getCondVisibility('System.HasModalDialog | Window.IsActive(busydialog) | Window.IsActive(busydialognocancel)')
+            quiet = not xbmc.getCondVisibility('System.HasModalDialog | Window.IsActive(busydialog) | Window.IsActive(busydialognocancel)') and not loading()
             if self.opened:
                 if app or not quiet:
                     self.away = 0
