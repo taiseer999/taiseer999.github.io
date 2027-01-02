@@ -82,7 +82,7 @@ def write_json(name, data):
         os.replace(part, target)
 
 
-PREFS = {'shape': 'wide', 'player': 'search', 'tint': True, 'ratings': True, 'live': True, 'youtube': True, 'motion': True, 'start': True, 'trailers': True, 'calendar': True,
+PREFS = {'shape': 'wide', 'player': 'search', 'tint': True, 'ratings': True, 'live': True, 'youtube': True, 'motion': True, 'start': True, 'trailers': True, 'calendar': True, 'weather': True,
          'af3': True, 'wait': 1, 'hidden': [], 'order': [], 'searches': []}
 
 

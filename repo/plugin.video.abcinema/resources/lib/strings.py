@@ -133,6 +133,8 @@ TEXT = {
     'tint': ("The title's own colour", 'لون العمل نفسه'),
     'tint2': ('The glow, progress and small headings take a colour from its picture', 'يأخذ التوهج وشريط التقدم والعناوين الصغيرة لونًا من صورته'),
     'ratings': ('Ratings', 'التقييمات'),
+    'weather': ('Weather beside the clock', 'الطقس بجانب الساعة'),
+    'weather2': ('Temperature and symbol, from the weather set in Kodi', 'درجة الحرارة ورمز الطقس، من خدمة الطقس المحددة في Kodi'),
     'ratings2': ('All the ratings of Arctic Fuse 3, in its order and with its icons', 'جميع تقييمات Arctic Fuse 3 بترتيبها وأيقوناتها'),
     'player': ('Play with', 'التشغيل بواسطة'),
     'player2': ('Search All shows one list of sources from every add-on of the build', 'تعرض «كل المصادر» قائمة واحدة من جميع إضافات البيلد'),

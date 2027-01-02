@@ -161,10 +161,10 @@ class Page:
     def close(self):
         self.raw('</control>')
 
-    def stack(self, x, y, w, h, gap, bottom=False, id_='', vis='', extra='', across=False):
+    def stack(self, x, y, w, h, gap, bottom=False, id_='', vis='', extra='', across=False, right=False):
         """Things one after another, whatever of them is there."""
         self.open(x, y, w, h, id_, vis, '<orientation>%s</orientation><itemgap>%s</itemgap><usecontrolcoords>true</usecontrolcoords><align>%s</align>%s' % (
-            'horizontal' if across else 'vertical', gap, 'bottom' if bottom else 'left', extra), 'grouplist')
+            'horizontal' if across else 'vertical', gap, 'bottom' if bottom else 'right' if right else 'left', extra), 'grouplist')
 
     def list(self, x, y, w, h, id_, draw, size, kind='list', across=True, move='', vis='', fixed=None, preload=2, scroll=200, extra='', other=None):
         """other: (condition, draw, size) of the items while that condition holds."""
@@ -345,6 +345,9 @@ def message(p, vis, name='n'):
 
 # ---- the parts of the window ---------------------------------------------------------
 
+WHITE_ICONS = 'resource.images.weathericons.white'
+
+
 def top_bar(p):
     main = '[' + ' | '.join(on('page', x) for x in TABS) + ']'
     p.open(0, 0, 1920, 200, vis=main, extra=FADE)
@@ -359,7 +362,14 @@ def top_bar(p):
         p.button(TAB + i, 0, 0, 'auto', 72, 'tab_on', '', '30,0,30,0', label=c.T(name), ink='im3', vis=show + '![' + here + ']')
         p.button(TAB + 50 + i, 0, 0, 'auto', 72, 'tab_line', 'tab_line', '30,0,30,0', label=c.T(name), ink_on='white', vis=show + here)
     p.close()
-    p.lab(1500, 50, 236, 60, '$INFO[System.Time]', 'tab', 'im2', align='right')
+    # the weather stands right before the clock, however wide that is; Weather.IsFetched also makes Kodi fetch it
+    p.stack(1336, 50, 400, 60, 12, across=True, right=True)
+    there = on('weather') + ' + Weather.IsFetched + !String.IsEmpty(Weather.Temperature)'
+    p.img(0, 8, 44, 44, '$INFO[Weather.FanartCode,resource://%s/,.png]' % WHITE_ICONS if c.has(WHITE_ICONS) else '$INFO[Weather.ConditionsIcon]', aspect='keep', vis=there)
+    p.lab(0, 0, 'auto', 60, '$INFO[Weather.Temperature]', 'tab', 'im2', vis=there)
+    p.img(0, 18, 2, 24, 'white', 'im3', vis=there)
+    p.lab(0, 0, 'auto', 60, '$INFO[System.Time]', 'tab', 'im2')
+    p.close()
     p.img(1764, 50, 60, 60, 'circle', 'glass')
     p.img(1776, 62, 36, 36, 'i_person', 'im2')
     p.img(1764, 50, 60, 60, '$INFO[System.ProfileThumb]', diffuse='circle', aspect='scale')
@@ -697,7 +707,7 @@ def room(rows):
 def ready():
     """The folder to hand to xbmcgui.WindowXML, with the file in it up to date."""
     f, shape = fonts(), c.prefs()['shape']
-    stamp = hashlib.md5(repr((os.path.getsize(__file__), int(os.path.getmtime(__file__)), c.version(), c.arabic(), shape, HOME_ROWS, sorted(f.items()))).encode()).hexdigest()[:12]
+    stamp = hashlib.md5(repr((os.path.getsize(__file__), int(os.path.getmtime(__file__)), c.version(), c.arabic(), c.has(WHITE_ICONS), shape, HOME_ROWS, sorted(f.items()))).encode()).hexdigest()[:12]
     root = c.profile('ui')
     folder = os.path.join(root, 'resources', 'skins', 'Default', '1080i')
     mark = os.path.join(root, 'stamp')

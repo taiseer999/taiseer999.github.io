@@ -306,13 +306,12 @@ class App(xbmcgui.WindowXML):
         self.pump.app = self
         self.getControl(990).addItems([li('1')])
         p = c.prefs()
-        self.put(accent=palette.GOLD, t_live=p['live'] and c.has(LIVE) and 1, t_youtube=p['youtube'] and c.has(TUBE) and 1, t_calendar=p['calendar'] and 1, g_disc=T('discover'))
+        self.put(accent=palette.GOLD, t_live=p['live'] and c.has(LIVE) and 1, t_youtube=p['youtube'] and c.has(TUBE) and 1, t_calendar=p['calendar'] and 1, weather=p['weather'] and 1, g_disc=T('discover'))
         if p['motion']:
             self.put(motion=1)
         self.soon('ready', lambda: self.put(ready=1), 1.15 if self.intro else 0)
         self.cinema = trailers.Director(lambda on: self.post(lambda: self.put(trailer=on and 1)))
-        self.cinema.window = xbmcgui.getCurrentWindowId()
-        c.home().setProperty(c.WINDOW, str(self.cinema.window))
+        self.cinema.window = self.number
         data.remember()
         self.go(self.tab, True)
         if self.first_title:
@@ -330,9 +329,22 @@ class App(xbmcgui.WindowXML):
         if self.gone:                           # from the add-on of a tab: the highlight goes back to the page that is shown
             self.gone = ''
             self.to_tabs()
+        self.soon('regain', self.regain, .15)
         self.soon('going', lambda: self.work('cw', self.read_going), 3)
         if self.page == 'detail' and self.d and self.d['kind'] == 'tvshow':
             self.soon('next', lambda: self.fetch.ask('next', lambda d=self.d: self.read_next(d)), 4)
+
+    def regain(self, again=True):
+        """Brought to the front by its number the window has no highlight, and no key does anything then."""
+        if self.focused() not in (0, 196):
+            return
+        if again and self.held:
+            self.aim(self.held)
+            self.soon('regain', lambda: self.regain(False), .9)
+        elif self.page in L.TABS:
+            self.to_tabs()
+        else:
+            self.into_page()
 
     def quit(self):
         self.leaving = True
@@ -1507,6 +1519,7 @@ class App(xbmcgui.WindowXML):
             switch('tint', T('tint'), T('tint2'))
             switch('motion', T('motion'), T('motion2'))
             switch('ratings', T('ratings'), T('ratings2'))
+            switch('weather', T('weather'), T('weather2'))
         elif name == 'play':
             switch('trailers', T('auto'), T('auto2'))
             value('player', T('player'), T('player2'), T({'search': 'p_search', 'tmdbh': 'p_tmdbh', 'ask': 'p_ask'}[p['player']]))
@@ -1541,12 +1554,14 @@ class App(xbmcgui.WindowXML):
             hidden = [x for x in p['hidden'] if x != k['id']]
             c.save_pref('hidden', hidden if k['off'] else hidden + [k['id']])
             self.shown.pop('home', None)
-        elif k in ('tint', 'motion', 'trailers', 'start', 'ratings', 'live', 'youtube', 'calendar'):
+        elif k in ('tint', 'motion', 'trailers', 'start', 'ratings', 'live', 'youtube', 'calendar', 'weather'):
             c.save_pref(k, not p[k])
             if k == 'motion':
                 self.put(motion='' if p[k] else 1, h_in='', b_in='')
             if k == 'tint' and p[k]:
                 self.put(accent=palette.GOLD)
+            if k == 'weather':
+                self.put(weather='' if p[k] else 1)
             if k in ('live', 'youtube', 'calendar'):
                 self.put(**{'t_' + k: 1 if not p[k] and (k not in OUT or c.has(OUT[k])) else ''})
         elif k == 'af3':
@@ -1600,6 +1615,18 @@ class App(xbmcgui.WindowXML):
         self.panel(T('s_rows'), k['name'], [(T('up'), 'arrow_upward', 'up', False), (T('down'), 'arrow_downward', 'down', False), (T('first'), 'swap_vert', 'first', False)], done)
 
 
+def number():
+    """The id of the window just made: Kodi gives a window of an add-on the first free one, so ours is the last in
+    use before a gap, and it carries our mark."""
+    for n in range(13000, 13100):
+        try:
+            if xbmcgui.Window(n).getProperty('abcinema'):
+                return n
+        except Exception:                       # RuntimeError or ValueError, by Kodi's version: not in use
+            pass
+    return 0
+
+
 def run(tab='home', tmdb_type=None, tmdb_id=None):
     home = c.home()
     if home.getProperty(c.OPEN):                # it is open: to the front with it, when something lies on top
@@ -1617,6 +1644,11 @@ def run(tab='home', tmdb_type=None, tmdb_id=None):
         while tab:
             L.room(rows.every())
             w = App('abcinema-main.xml', L.ready(), 'Default', '1080i').setup(tab if tab in L.TABS and tab not in OUT else 'home', title)
+            # not asked for in onInit: another window can have come on top by then, and its id would be taken for ours
+            w.setProperty('abcinema', '1')
+            w.number = number()
+            if w.number:
+                home.setProperty(c.WINDOW, str(w.number))
             w.intro, intro = intro, False
             w.doModal()
             w.leaving = True
