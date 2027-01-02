@@ -1,3 +1,6 @@
+1.2.3 (2027-01-02)
+- A short new description.
+
 1.2.2 (2027-01-02)
 - Folders (networks, genres, countries, lists) show their own cards of the build, whole and wide, also where titles are posters. Before, all had the general picture of TMDb Helper.
 - The picture behind a folder is from what is in it.
@@ -32,6 +35,6 @@
 - Smaller AB Cinema name; no cut-off line under the story.
 
 1.0.0 (2027-01-02)
-- First version: Home, Search, Library, Calendar, Settings and a page for every title, in the design of Nuvio KE.
+- First version: Home, Search, Library, Calendar, Settings and a page for every title.
 - Rows come from the widgets of Arctic Fuse 3; lists and details from TMDb Helper; playback through AB Tools' Search All or TMDb Helper; Live TV opens AB Live.
 - A tab in Arctic Fuse 3 that opens the app.

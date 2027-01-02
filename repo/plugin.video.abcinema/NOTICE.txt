@@ -1,0 +1,6 @@
+AB Cinema is free software under the GNU General Public License, version 3 or later (see LICENSE.txt).
+
+Its measures, colours and arrangement are adapted from Nuvio KE by Arshad Kamal
+(https://github.com/Arshad-Kamal/Nuvio-KE), a fork of Nuvio by NuvioMedia, under GPL-3.0.
+Changed for Kodi and rewritten in Python and skin XML by Taiseer, January 2027. Not affiliated with either project.
+Icons in resources/ui: see ICONS-LICENSE.txt there.

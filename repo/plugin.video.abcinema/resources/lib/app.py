@@ -1512,7 +1512,6 @@ class App(xbmcgui.WindowXML):
             value('wait', T('wait'), T('wait2'), T('secs', p['wait']))
         else:
             value('', T('a_version'), '', '%s  %s' % (c.NAME, c.version()), False)
-            value('', T('a_design'), T('a_design2'), '', False)
             for addon, label in ((data.HELPER, 'TMDb Helper'), (TOOLS, 'AB Tools'), (LIVE, 'AB Live'), (TUBE, 'YouTube')):
                 value('', label, '', (xbmc.getInfoLabel('System.AddonVersion(%s)' % addon) or '✓') if c.has(addon) else T('a_missing'), False)
         box = self.getControl(8100)

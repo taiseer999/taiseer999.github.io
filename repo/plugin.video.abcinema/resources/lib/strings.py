@@ -127,7 +127,7 @@ TEXT = {
     's_about': ('About', 'حول'),
     's_about2': ('Version and sources', 'الإصدار والمصادر'),
     'shape': ('Card shape', 'شكل البطاقات'),
-    'shape2': ('Landscape as in Nuvio KE, or posters', 'عرضية كما في Nuvio KE، أو ملصقات'),
+    'shape2': ('Landscape or posters', 'عرضية أو ملصقات'),
     'wide': ('Landscape', 'عرضية'),
     'poster': ('Poster', 'ملصقات'),
     'tint': ("The title's own colour", 'لون العمل نفسه'),
@@ -158,8 +158,6 @@ TEXT = {
     'refresh': ('Refresh now', 'تحديث الآن'),
     'refresh2': ('Read the widgets and lists again', 'قراءة الودجات والقوائم من جديد'),
     'a_version': ('Version', 'الإصدار'),
-    'a_design': ('Design', 'التصميم'),
-    'a_design2': ('After Nuvio KE by Arshad Kamal and NuvioMedia, GPL-3.0. Not affiliated with them.', 'على نهج Nuvio KE من Arshad Kamal وNuvioMedia، برخصة GPL-3.0. لا علاقة لهما بهذه الإضافة.'),
     'a_parts': ('Parts of the build in use', 'أجزاء البيلد المستخدمة'),
     'a_missing': ('not installed', 'غير مثبّتة'),
     # AF3
