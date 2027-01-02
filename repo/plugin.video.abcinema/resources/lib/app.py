@@ -6,7 +6,9 @@ Only the window's own thread touches the window. Workers read lists and hand wha
 wakes that thread through a notification: a window that is changed from several threads at once can freeze Kodi."""
 import collections
 import gc
+import itertools
 import json
+import random
 import re
 import threading
 import time
@@ -17,7 +19,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from resources.lib import af3_hub, common as c, data, layout as L, palette, rows, trailers
+from resources.lib import af3_hub, common as c, data, layout as L, palette, rows, trailers, weather
 
 T = c.T
 LEFT, RIGHT, UP, DOWN, SELECT, INFO, MENU = 1, 2, 3, 4, 7, 11, 117
@@ -105,9 +107,14 @@ def joined(words):
     return ('، ' if any('\u0600' <= ch <= '\u06ff' for ch in ''.join(words)) else ', ').join(words)
 
 
+def turned(text):
+    """In a window that runs from the right its lines do too: the marks that keep a line's parts in order say so."""
+    return text.replace(LTR, '\u200f') if L.RTL else text
+
+
 def li(label, **props):
-    out = xbmcgui.ListItem(label, offscreen=True)
-    out.setProperties({k: str(v) for k, v in props.items() if v not in (None, '')})
+    out = xbmcgui.ListItem(turned(label), offscreen=True)
+    out.setProperties({k: turned(str(v)) for k, v in props.items() if v not in (None, '')})
     return out
 
 
@@ -138,6 +145,8 @@ def card(x, shape='wide', inside=False, **more):
         props['seen'] = 1
     if x['at'] and x['total']:
         props['bar'] = L.UI + 'bars/%d.png' % max(5, min(100, int(x['at'] / x['total'] * 20 + .5) * 5))
+    if not inside and x['kind'] in ('tvshow', 'episode') and c.prefs()['new'] and data.is_new(x):
+        props['new'] = 1
     props.update(more)
     props['acc'] = palette.known(x['fanart'] or x['card'] or x['poster'])
     if props.get('chip'):
@@ -213,9 +222,13 @@ class App(xbmcgui.WindowXML):
         self.intro, self.came, self.cinema, self.found = False, {}, None, {}
         self.lit, self.lit_in, self.tried = None, 'h', set()
         self.ltab, self.going, self.cal_start = 'all', {}, L.CAL
+        self.home, self.spots, self.spot_at, self.under = [], [], 0, 0
+        self.coloured = af3_hub.switched('Ratings.EnableColor')
         self.lwish = self.ltab
         self.held, self.sec_now, self.season_now = 0, '', None
         self.last_focus = {}
+        self.picked, self.pick_how = set(), ''
+        self.kept, self.hub_now = {}, ''
         return self
 
     # ---- the window's thread and the others
@@ -250,6 +263,9 @@ class App(xbmcgui.WindowXML):
         self.turn += 1
         self.more[self.turn % 2].ask(name, job)
 
+    def setProperty(self, key, value):
+        super().setProperty(key, turned(value))
+
     def put(self, **props):
         for k, v in props.items():
             self.setProperty(k, str(v) if v not in (None, False) else '')
@@ -274,25 +290,65 @@ class App(xbmcgui.WindowXML):
                     self.aim(cid, tries - 1) if tries else None
             self.soon('aim', again, .06)
 
+    # Lists that run from the right hold their items backwards (layout.from_right). Here an item's number is always
+    # its place in the order it was given; these know where in the list that is.
+
+    def lined(self, cid, cards):
+        how = L.LISTS.get(cid)
+        if not how:
+            return cards
+        if how['kind'] == 'row':
+            return cards[::-1]
+        n, out = how['n'], []
+        for i in range(0, len(cards), n):
+            line = cards[i:i + n]
+            out += [li('', pad=1) for _ in range(n - len(line))] + line[::-1]
+        return out
+
+    def place_of(self, cid, i, n):
+        how = L.LISTS.get(cid)
+        return i if not how else n - 1 - i if how['kind'] == 'row' else i - i % how['n'] + how['n'] - 1 - i % how['n']
+
+    def index(self, cid):
+        """The number of the item under the highlight, -1 for none."""
+        n = len(self.items.get(cid) or [])
+        if not n:
+            return -1
+        i = self.getControl(cid).getSelectedPosition()
+        i = self.place_of(cid, i, n) if i >= 0 else -1          # the way there and back is the same
+        return i if 0 <= i < n else -1
+
+    def select(self, cid, i):
+        self.getControl(cid).selectItem(self.place_of(cid, i, len(self.items[cid])))
+
     def at(self, cid):
         """The item under the highlight of a list."""
-        have = self.items.get(cid) or []
-        n = self.getControl(cid).getSelectedPosition() if have else -1
-        return have[n] if 0 <= n < len(have) else None
+        i = self.index(cid)
+        return self.items[cid][i] if i >= 0 else None
 
     def fill(self, cid, items, cards, keep=True):
         """New rows for a list, with the highlight where it was."""
         box = self.getControl(cid)
         old = self.at(cid) if keep else None
         mine = self.focused() == cid
+        how = L.LISTS.get(cid)
+        if how and 'x' in how:                  # a short list ends at the right edge as well
+            box.setPosition(how['x'] + max(0, how['n'] - len(cards)) * how['pitch'], how['y'])
         box.reset()
-        box.addItems(cards)
+        box.addItems(self.lined(cid, cards))
         self.items[cid] = items
         n = next((i for i, x in enumerate(items) if old and data.same(x) == data.same(old)), 0)
-        if n:
-            box.selectItem(n)
+        if items and (n or how):
+            self.select(cid, n)
         if mine:
             self.aim(cid)
+
+    def set_bar(self, bar, part):
+        """How much of a hero block's bar is filled."""
+        wide, box = max(6, int(L.BAR * min(1, part))), self.getControl(bar)
+        box.setWidth(wide)
+        if L.RTL:
+            box.setPosition(L.BAR_ROOM[bar] - wide, 12)
 
     # ---- opening and closing
 
@@ -306,7 +362,8 @@ class App(xbmcgui.WindowXML):
         self.pump.app = self
         self.getControl(990).addItems([li('1')])
         p = c.prefs()
-        self.put(accent=palette.GOLD, t_live=p['live'] and c.has(LIVE) and 1, t_youtube=p['youtube'] and c.has(TUBE) and 1, t_calendar=p['calendar'] and 1, weather=p['weather'] and 1, g_disc=T('discover'))
+        self.put(accent=palette.choose(p['colour']), t_live=p['live'] and c.has(LIVE) and 1, t_youtube=p['youtube'] and c.has(TUBE) and 1, t_calendar=p['calendar'] and 1, **{'t_' + k: p[k] and rows.section(k) and 1 for k in L.HUB_TABS})
+        self.put(weather=p['weather'] and 1, g_disc=T('discover'))
         if p['motion']:
             self.put(motion=1)
         self.soon('ready', lambda: self.put(ready=1), 1.15 if self.intro else 0)
@@ -374,11 +431,11 @@ class App(xbmcgui.WindowXML):
     def onAction(self, action):
         a, cid = action.getId(), self.focused()
         if self.getProperty('about'):
-            if a in BACK + (LEFT,):
+            if a in BACK + (RIGHT if L.RTL else LEFT,):
                 self.close_about()
             return
         if self.getProperty('panel'):
-            if a in BACK + (LEFT, MENU):
+            if a in BACK + (RIGHT if L.RTL else LEFT, MENU):
                 self.close_panel()
             return
         if a in BACK:
@@ -386,6 +443,8 @@ class App(xbmcgui.WindowXML):
         if a in (MENU, INFO):
             return self.options(cid, a == INFO)
         if a in (LEFT, RIGHT, UP, DOWN, PAGE_UP, PAGE_DOWN):
+            if L.LISTS.get(cid, {}).get('kind') == 'grid' and self.items.get(cid) and self.index(cid) < 0:
+                self.select(cid, len(self.items[cid]) - 1)          # past the end of the last line
             if cid in self.items or cid == 8000:
                 self.soon('look', self.look, .05)
             elif not cid:
@@ -415,9 +474,11 @@ class App(xbmcgui.WindowXML):
             return self.quit()
         if self.page == 'home' and cid > L.HOME and cid < L.HOME + L.HOME_ROWS:
             return self.aim(L.HOME)
+        if self.page in L.HUB_TABS and L.HUB < cid < L.HUB + L.HUB_ROWS:
+            return self.aim(next((i for i in range(L.HUB, cid) if self.items.get(i)), cid)) if any(self.items.get(i) for i in range(L.HUB, cid)) else self.to_tabs()
         if self.page == 'settings' and cid == 8100:
             return self.aim(8000)
-        if self.page == 'search' and cid not in (201, 202, 203) and self.query:
+        if self.page == 'search' and cid not in (201, 202, 203, 204) and self.query:
             return self.aim(203)
         if self.page == 'search' and cid == 203 and self.query:
             return self.clear_search()
@@ -454,6 +515,9 @@ class App(xbmcgui.WindowXML):
     def onFocus(self, cid):
         """The numbers below 200 only pass the highlight on to where it belongs at this moment."""
         if cid == 195:
+            if self.page == 'home' and self.spots and L.HOME <= self.held < L.HOME + L.HOME_ROWS:
+                self.spot_show()
+                return self.aim(L.SPOT)
             return self.to_tabs()
         if cid == 194:
             self.put(lbar=1)
@@ -477,6 +541,8 @@ class App(xbmcgui.WindowXML):
         if cid == 196:
             return None
         self.held = cid                         # what had it last, for the numbers above
+        if L.HOME <= cid < L.HOME + L.HOME_ROWS and self.getProperty('spot'):
+            self.put(spot='')                   # from here on the page shows what the highlight is on
         if cid not in self.items or self.page == 'detail':
             self.trailer(None)
         if L.TAB <= cid < L.TAB + len(L.TABS):
@@ -484,6 +550,8 @@ class App(xbmcgui.WindowXML):
             self.wish = L.TABS[cid - L.TAB]
             if self.wish != self.gone:
                 self.gone = ''
+            if self.wish == self.page == 'home' and self.spots and not self.getProperty('spot'):
+                self.soon('spot', self.spot_show, .2)           # two quick presses went past its buttons
             return self.soon('tab', self.tab_now, 4 if self.wish in OUT else .3)
         if L.LIB_TAB <= cid < L.LIB_TAB + len(L.LIB_TABS):
             self.put(bar='', lbar=1)
@@ -496,24 +564,26 @@ class App(xbmcgui.WindowXML):
                 i = cid - L.SEC_TAB
                 self.put(sec=L.SECTIONS[i])
                 return self.aim(cid + 50)
-            if cid in (7101, 7102, 7103, 7104, 7105):
-                self.put(d_hint='' if cid == 7101 else T({7102: 'sync', 7103: 'trailer', 7104: 'about', 7105: 'choose_player'}[cid]))
+            if 7101 <= cid <= 7106:
+                self.put(d_hint='' if cid == 7101 else T({7102: 'sync', 7103: 'trailer', 7104: 'about', 7105: 'choose_player', 7106: 'pick_again'}[cid]))
         if cid in self.items or 7300 <= cid < 7400:
             self.soon('look', self.look, .05)
 
     def into_page(self):
         """Down from the bar at the top."""
         cid = self.focused()
-        target = {'home': L.HOME, 'settings': 8000, 'calendar': self.cal_start, 'library': 194, 'search': 203,
+        if self.page == 'home' and self.getProperty('spot') and self.held not in L.SPOT_BUTTONS:
+            return self.aim(L.SPOT)
+        target = {'home': L.HOME, 'korean': L.HUB, 'arabic': L.HUB, 'settings': 8000, 'calendar': self.cal_start, 'weather': L.WX_HOURS if self.items.get(L.WX_HOURS) else L.WX_DAYS, 'library': 194, 'search': 203,
                   'detail': 193 if not self.getProperty('d_tv') else 7210}.get(self.page, 0)
         last = self.last_focus.get(self.page)
         if self.page == 'library' and self.held in range(L.LIB_TAB, L.LIB_TAB + 60):
             target = next((L.LIB + r for r in range(L.LIB_ROWS) if self.items.get(L.LIB + r) and self.getProperty('row%d' % (L.LIB + r))), 0)
-        elif self.page == 'search' and self.held in (201, 202, 203):
+        elif self.page == 'search' and self.held in (201, 202, 203, 204):
             target = next((L.FIND + r for r in range(L.FIND_ROWS) if self.items.get(L.FIND + r)), 0) if self.query else L.GRID_ID if self.items.get(L.GRID_ID) else 0
-        elif last and self.items.get(last) and self.page in ('home', 'calendar'):
+        elif last and self.items.get(last) and self.page in ('home', 'calendar') + L.HUB_TABS:
             target = last
-        if self.getProperty('n_title') and self.getProperty('n_retry') and self.page in ('home', 'calendar', 'library'):
+        if self.getProperty('n_title') and self.getProperty('n_retry') and self.page in ('home', 'calendar', 'library', 'weather') + L.HUB_TABS:
             target = 4001 if self.page != 'library' or self.held in range(L.LIB_TAB, L.LIB_TAB + 60) else target
         elif target in self.items and not self.items[target]:
             target = next((i for i in range(target, target + 24) if self.items.get(i)), 0)
@@ -529,7 +599,7 @@ class App(xbmcgui.WindowXML):
         if cid in (7200, 7210) or 7300 <= cid < 7500:
             return self.look_detail(cid)
         x = self.at(cid)
-        if not x:
+        if not x or self.page == 'weather':
             return
         self.last_focus[self.page] = cid
         if cid in (L.GRID_ID, L.FOUND_ID):
@@ -552,7 +622,7 @@ class App(xbmcgui.WindowXML):
 
     def trailer(self, x):
         """The title whose trailer may play; None: there is none to play, and one that plays ends."""
-        if x is None or self.page not in ('home', 'search', 'library', 'grid') or not c.prefs()['trailers'] or self.getProperty('panel'):
+        if x is None or self.page not in ('home', 'search', 'library', 'grid') + L.HUB_TABS or not c.prefs()['trailers'] or self.getProperty('panel'):
             x = None
         if not self.cinema:
             return
@@ -571,6 +641,11 @@ class App(xbmcgui.WindowXML):
             return self.leave_for(self.wish, True) if self.wish in OUT else self.onFocus(199)
         if L.LIB_TAB <= cid < L.LIB_TAB + 60:
             return self.onFocus(199)
+        if cid in (L.SPOT + 2, 204):
+            return self.pick_for_me()
+        if cid in (L.SPOT, L.SPOT + 1) and self.spots:
+            x = self.spots[self.spot_at]
+            return self.play(x) if cid == L.SPOT and x['kind'] == 'movie' else self.open_title(x)
         if cid == 4001:
             self.to_tabs()
             self.shown = {}
@@ -598,12 +673,14 @@ class App(xbmcgui.WindowXML):
             return self.about()
         if cid == 7105:
             return self.play_title(ask=True)
+        if cid == 7106:
+            return self.pick(self.pick_how, True)
         if cid == 7200:
             return self.aim(7210)
         if 7300 <= cid < 7400:
             return self.aim(self.section_list())
         x = self.at(cid)
-        if not x:
+        if not x or self.page == 'weather':
             return
         if cid == 7210:
             return self.play(x)
@@ -660,10 +737,14 @@ class App(xbmcgui.WindowXML):
         elif page == 'library':
             self.put(ltab=self.ltab)
             self.load_library(fresh)
+        elif page in L.HUB_TABS:
+            self.load_hub(page, fresh)
         elif page == 'calendar' and not fresh:
             self.load_calendar()
         elif page == 'settings':
             self.load_settings()
+        elif page == 'weather':
+            self.load_weather()
         self.shown[page] = self.shown.get(page, 0) if fresh else now
         if focus:
             self.to_tabs()
@@ -679,7 +760,7 @@ class App(xbmcgui.WindowXML):
             if movie not in self.order:
                 self.order[movie] = data.scores_order(movie)
             got = data.ratings(f, self.order[movie])
-        kind = 'color' if xbmc.getCondVisibility('Skin.HasSetting(Ratings.EnableColor)') else 'monochrome'      # as it is set in the skin
+        kind = 'color' if self.coloured else 'monochrome'      # as it is set in the skin
         if kind not in self.pics:
             where = ('special://skin/' if xbmc.getSkinDir() == af3_hub.SKIN else 'special://home/addons/%s/' % af3_hub.SKIN) + 'media/flags/%s/ratings/' % kind
             self.pics[kind] = where if xbmcvfs.exists(where + 'imdb.png') else ''
@@ -689,7 +770,7 @@ class App(xbmcgui.WindowXML):
             n = '%s_r%d' % (prefix, i)
             self.setProperty(n + 'i', pics + pic + '.png' if pics and pic else '')
             self.setProperty(n + 'w', '1' if k in ('imdb', 'mal') else '')
-            text = text and text + '\u00a0' * 3              # room before the end of its pill
+            text = text and ('\u00a0' * 3 + text if L.RTL else text + '\u00a0' * 3)              # room before the end of its pill
             self.setProperty(n, text if pics or not text else '[COLOR %s]%s[/COLOR]  %s' % (colour, name, text))
 
     def enter(self, prefix, what):
@@ -726,7 +807,7 @@ class App(xbmcgui.WindowXML):
         s(prefix + '_left', c.left(x['total'] - x['at']) if part else '')
         if part:
             for bar in L.BARS[prefix]:
-                self.getControl(bar).setWidth(max(6, int(L.BAR * min(1, part))))
+                self.set_bar(bar, part)
         self.scores(prefix, f)
         made = credit(f) if x['kind'] in ('movie', 'tvshow') and not part else ''
         s(prefix + '_plot', x['plot'] or f['plot'])
@@ -738,8 +819,6 @@ class App(xbmcgui.WindowXML):
         self.soon('accent', lambda: self.tint(f), .25)
 
     def tint(self, x):
-        if not c.prefs()['tint']:
-            return
         link = x['fanart'] or x['card'] or x['poster'] or (data.tile(x['icon'])[0] if x['dir'] else '')
 
         cid = self.focused()
@@ -776,8 +855,13 @@ class App(xbmcgui.WindowXML):
         for i in range(L.HOME_ROWS):
             self.put(**{'row%d' % (L.HOME + i): ''})
             self.items[L.HOME + i] = []
-        self.put(cw=1, h_wait=1)
+        self.spots = []
+        self.put(cw=1, h_wait=1, spot='')
         self.more_rows(0)
+        if c.prefs()['spot'] and c.has(data.HELPER):
+            self.work('spots', self.read_spots)
+        if c.prefs()['new']:
+            self.fetch.ask('fresh', self.read_fresh, 2)
 
     def more_rows(self, at):
         """Reads rows until there are some below this one: all at once would take long when there are many."""
@@ -826,12 +910,12 @@ class App(xbmcgui.WindowXML):
         self.work('row%d' % n, job) if path else show([])
 
     def read_going(self):
-        items = data.continue_watching(str(int(time.time())))
+        items = data.without_removed(data.continue_watching(str(int(time.time()))))
         self.post(lambda: self.got_going(items))
 
     def got_going(self, items):
         self.going = {data.same(x): x for x in items}
-        if self.home[0]['id'] == 'cw':
+        if self.home and self.home[0]['id'] == 'cw':
             self.show_row(0, self.home[0], items, True)
         if self.page == 'detail' and self.d and self.d['kind'] == 'movie':
             self.play_label()
@@ -887,10 +971,28 @@ class App(xbmcgui.WindowXML):
             kept = {k: v[:20] for k, v in self.kept.items() if any(h['id'] == k for h in self.home)}
             self.fetch.ask('keep', lambda: c.write_json('rows.json', kept))
 
+    def read_fresh(self):
+        data.read_fresh()
+        self.post(self.mark_fresh)
+
+    def mark_fresh(self):
+        """The mark of a new episode on the cards that are there already."""
+        on = c.prefs()['new']
+        for cid, items in self.items.items():
+            if not (L.HOME <= cid < L.HOME + L.HOME_ROWS or L.LIB <= cid < L.LIB + L.LIB_ROWS or L.HUB <= cid < L.HUB + L.HUB_ROWS):
+                continue
+            box = None
+            for i, x in enumerate(items):
+                if x['kind'] in ('tvshow', 'episode'):
+                    box = box or self.getControl(cid)
+                    box.getListItem(self.place_of(cid, i, len(items))).setProperty('new', '1' if on and data.is_new(x) else '')
+
     def look_first(self):
         """The page opens on the bar at the top: the first title shows behind it all the same."""
         if self.page != 'home' or self.at(self.focused()):
             return
+        if self.spots:
+            return self.spot_show()
         last = self.last_focus.get('home') or 0
         cid = last if self.items.get(last) else next((L.HOME + n for n in range(L.HOME_ROWS) if self.items.get(L.HOME + n)), 0)
         if cid:
@@ -898,6 +1000,113 @@ class App(xbmcgui.WindowXML):
             self.hero(x)
             if data.wants(x):
                 self.fetch.ask('details', lambda: data.details(x) and self.post(lambda: self.page == 'home' and self.hero(x)))
+
+    def read_spots(self):
+        """What is trending, films and series in turns, for the top of Home."""
+        lists = []
+        for kind in ('movie', 'tv'):
+            try:
+                lists.append([x for x in data.listing(data.helper('trending_week', tmdb_type=kind), 20)[0][:10] if x['fanart'] and data.key(x)])
+            except OSError as e:
+                c.log('spotlight: %s' % e)
+        for one in lists:
+            random.shuffle(one)
+        got = [x for pair in itertools.zip_longest(*lists) for x in pair if x][:L.SPOTS]
+        for x in got:
+            data.details(x)                     # its logo
+
+        def show():
+            self.spots, self.spot_at = got, 0
+            self.put(**{'spot_n%d' % n: 1 if n < len(got) else '' for n in range(L.SPOTS)})
+            self.look_first()
+        if got and c.prefs()['spot']:
+            self.post(show)
+
+    def spot_show(self, step=0):
+        """One of them, and after a while the next, for as long as the highlight is above the rows."""
+        if self.page != 'home' or not self.spots or self.items.get(self.focused()):
+            return
+        top = xbmcgui.getCurrentWindowId() == self.number and not self.getProperty('panel') and not xbmc.getCondVisibility('System.HasActiveModalDialog | System.ScreenSaverActive')
+        if top or not step:
+            self.spot_at = (self.spot_at + step) % len(self.spots)
+            self.put(spot=self.spot_at + 1)
+            self.hero(self.spots[self.spot_at])
+        self.soon('spot', lambda: self.spot_show(1), 9)
+
+    # ---- a suggestion
+
+    def pick_for_me(self):
+        i = 1 if c.arabic() else 0
+        choices = [(T('pick_any'), 'casino', 'any', False), (T('pick_list'), 'bookmark', 'list', False), (T('pick_short'), 'schedule', 'short', False), (T('pick_tv'), 'tv', 'tv', False)]
+        choices += [(GENRE_NAMES[g][i], 'movie', str(g), False) for g in (35, 28, 53, 27, 10751, 10749, 878, 80, 16, 18)]
+        self.panel(T('pick'), T('pick2'), choices, self.pick)
+
+    def pick(self, how, again=False):
+        """Opens a well rated title that was not seen, another one each time."""
+        under, self.pick_how = self.d, how
+        self.put(busy=1)
+
+        def job():
+            got = []
+            try:
+                got = self.candidates(how)
+            except OSError as e:
+                c.log('suggestion: %s' % e)
+            got = [x for x in got if data.key(x) and not x['seen']]
+            new = [x for x in got if data.key(x) not in self.picked] or got
+            self.post(lambda: show(random.choice(new) if new else None))
+
+        def show(x):
+            self.put(busy='')
+            if self.d is not under or self.getProperty('panel'):
+                return                          # gone elsewhere meanwhile
+            if not x:
+                return c.notify(T('pick_none'))
+            self.picked.add(data.key(x))
+            self.show_title(x) if again else self.open_title(x)
+            self.put(d_pick=1)
+            if again:
+                self.soon('again', lambda: self.aim(7106), .25)
+        self.work('pick', job)
+
+    @staticmethod
+    def candidates(how):
+        if how == 'list':
+            return [x for kind in ('movie', 'tv') for x in data.listing(data.helper('trakt_watchlist', tmdb_type=kind), 100)[0]]
+        kind = 'tv' if how == 'tv' or how == 'any' and random.random() < .4 else 'movie'
+        ask = {'sort_by': 'popularity.desc', 'vote_average.gte': 6.8, 'vote_count.gte': 150 if kind == 'tv' else 400, 'with_id': 'True'}
+        if how == 'short':
+            ask.update({'with_runtime.gte': 60, 'with_runtime.lte': 95})
+        elif how.isdigit():
+            ask['with_genres'] = how
+        for page in (random.randint(1, 15 if how in ('any', 'tv') else 8), 1):
+            got = data.listing(data.helper('discover', tmdb_type=kind, page=page, **ask))[0]
+            if got:
+                return got
+        return []
+
+    # ---- the weather
+
+    def load_weather(self, tries=12):
+        """Kodi fetches it when somebody asks; until then the page waits."""
+        if self.page != 'weather':
+            return
+        now = weather.read()
+        if not now:
+            if not xbmc.getInfoLabel('Weather.Plugin') or not tries:
+                self.put(w_wait='', w_temp='')
+                return self.say(T('w_none'), T('w_none2'), True)
+            self.put(w_wait=1 if not self.getProperty('w_temp') else '')
+            return self.soon('weather', lambda: self.load_weather(tries - 1), 1)
+        self.say()
+        self.put(w_wait='', w_icon=now['icon'], w_place=now['place'], w_temp=now['temp'], w_words=now['words'], w_feels=T('w_feels', now['feels']) if now['feels'] else '',
+                 w_hours=now['hours'] and 1, w_days=now['days'] and 1, accent=palette.fixed or now['light'])
+        for i in range(L.FACTS):
+            k, pic, v = now['facts'][i] if i < len(now['facts']) else ('', '', '')
+            self.put(**{'w_f%d' % i: v, 'w_f%dn' % i: k and T(k), 'w_f%di' % i: pic and ICON % pic})
+        for cid, got in ((L.WX_HOURS, now['hours']), (L.WX_DAYS, now['days'])):
+            self.fill(cid, got, [li(x['name'], icon=x['icon'], temp=x['temp'] if 'high' not in x else '%s [COLOR 80FFFFFF]%s[/COLOR]' % (x['high'], x['low']), rain=x.get('rain'), words=x.get('words')) for x in got], False)
+        self.soon('weather', self.load_weather, 600)
 
     # ---- search and looking around
 
@@ -978,7 +1187,7 @@ class App(xbmcgui.WindowXML):
             if not left[0]:
                 self.put(s_wait='')
                 top = next((L.FIND + n for n in range(L.FIND_ROWS) if self.items.get(L.FIND + n)), 0)
-                if top and self.page == 'search' and self.focused() in (0, 196, 202, 203):
+                if top and self.page == 'search' and self.focused() in (0, 196, 202, 203, 204):
                     self.aim(top)
                     self.soon('look', self.look, .2)
                 if self.page == 'search' and not any(self.items.get(L.FIND + n) for n in range(L.FIND_ROWS)):
@@ -1012,8 +1221,14 @@ class App(xbmcgui.WindowXML):
             return
         cards = [card(x, chip=None if x['kind'] != 'episode' else code(x)) for x in got]
         if more:
-            self.getControl(cid).addItems(cards)
-            self.items[cid] = self.items[cid] + got
+            have = self.items[cid]
+            if cid in L.LISTS and len(have) % L.LISTS[cid]['n']:        # its last line is not full: that one changes
+                was, have = self.index(cid), have + got
+                self.fill(cid, have, [card(x, chip=None if x['kind'] != 'episode' else code(x)) for x in have], False)
+                self.select(cid, max(0, was))
+            else:
+                self.getControl(cid).addItems(self.lined(cid, cards))
+                self.items[cid] = have + got
         else:
             self.fill(cid, got, cards, False)
             self.put(**{'s_wait' if cid == L.GRID_ID else 'g_wait': ''})
@@ -1030,15 +1245,17 @@ class App(xbmcgui.WindowXML):
     def grid_end(self, cid):
         """Two rows before the end the next page is read."""
         after = self.grid_more.get(cid)
-        if after and self.getControl(cid).getSelectedPosition() >= len(self.items[cid]) - 8:
+        if after and self.index(cid) >= len(self.items[cid]) - 8:
             self.grid_more[cid] = ''
             self.fetch.ask('more', lambda: self.read_grid(cid, after, True))
 
     def push(self):
         cid = self.focused()
-        frame = {'page': self.page, 'focus': cid, 'd': self.d, 'crumb': self.getProperty('crumb')}
+        if cid == 900:                          # opened from the sheet, which is closing: back to where that came from
+            cid = self.under
+        frame = {'page': self.page, 'focus': cid, 'd': self.d, 'crumb': self.getProperty('crumb'), 'pick': self.getProperty('d_pick')}
         if self.page == 'grid':
-            frame.update(items=self.items.get(L.FOUND_ID), place=self.getControl(L.FOUND_ID).getSelectedPosition(), more=self.grid_more.get(L.FOUND_ID))
+            frame.update(items=self.items.get(L.FOUND_ID), place=self.index(L.FOUND_ID), more=self.grid_more.get(L.FOUND_ID))
         self.stack.append(frame)
 
     def pop(self):
@@ -1047,19 +1264,22 @@ class App(xbmcgui.WindowXML):
         self.page = f['page']
         if f['page'] == 'detail':
             self.show_title(f['d'])
+            self.put(d_pick=f['pick'])
         else:
             self.d = None
             if f['page'] == 'grid':
                 self.put(crumb=f['crumb'], g_wait='')
                 self.fill(L.FOUND_ID, f['items'], [card(x) for x in f['items']], False)
                 self.grid_more[L.FOUND_ID] = self.grid_of[L.FOUND_ID] = f['more']
-                self.getControl(L.FOUND_ID).selectItem(max(0, f['place']))
+                self.select(L.FOUND_ID, max(0, f['place']))
             self.put(page=f['page'])
 
         def there():
             if f['focus'] < 200 and f['page'] != 'detail':
                 self.to_tabs()
                 return self.look_first()
+            if f['focus'] in L.SPOT_BUTTONS:
+                self.spot_show()
             self.aim(f['focus'] if f['page'] != 'detail' or f['focus'] < 7200 else 7101)
             self.soon('look', self.look, .1)
         self.soon('return', there, .03)
@@ -1115,6 +1335,55 @@ class App(xbmcgui.WindowXML):
         for r, (title, path) in enumerate(todo):
             self.work('lib%d' % r, lambda r=r, title=title, path=path: read(r, title, path))
 
+    # ---- the Korean and the Arabic section
+
+    def load_hub(self, name, fresh):
+        full = [L.HUB + r for r in range(L.HUB_ROWS) if self.items.get(L.HUB + r)]
+        if fresh and self.hub_now == name and full:
+            last = self.last_focus.get(name)
+            return self.hero(self.at(last if last in full else full[0]))
+        self.hub_now = name
+        self.last_focus.pop(name, None)
+        self.say()
+        self.put(k_wait=1, h_name='')
+        for r in range(L.HUB_ROWS):
+            self.put(**{'row%d' % (L.HUB + r): ''})
+            self.items[L.HUB + r] = []
+        todo = rows.section(name)[:L.HUB_ROWS]
+        left = [len(todo)]
+        kept = self.kept or c.read_json('rows.json', {})
+
+        def read(r, w):
+            got = []
+            try:
+                got = data.listing(w['path'], 30)[0]
+            except OSError as e:
+                c.warn('%s: %s' % (w['name'], e))
+            self.post(lambda: show(r, w, got, True))
+
+        def show(r, w, got, last):
+            if self.hub_now != name:
+                return
+            left[0] -= 1 if last else 0
+            cid = L.HUB + r
+            if got and got != self.items[cid]:
+                alone = self.getProperty('k_wait')
+                self.put(k_wait='', **{'row%d' % cid: titled(w['name'])})
+                self.fill(cid, got, [card(x, c.prefs()['shape']) for x in got])
+                if alone and self.page == name:
+                    self.hero(got[0])
+            if not left[0]:
+                self.put(k_wait='')
+                if self.page == name and not any(self.items.get(L.HUB + n) for n in range(L.HUB_ROWS)):
+                    self.put(bg='')
+                    self.say(T('home_empty'), T('hub_empty2'), True)
+        for r, w in enumerate(todo):
+            if kept.get(w['id']):                   # as it was in Home, until it is read anew
+                show(r, w, kept[w['id']], False)
+            self.work('hub%d' % r, lambda r=r, w=w: read(r, w))
+        if not todo:
+            show(0, {'name': '', 'id': ''}, [], False)
+
     # ---- calendar
 
     def load_calendar(self):
@@ -1125,14 +1394,7 @@ class App(xbmcgui.WindowXML):
         self.fetch.ask('calendar', self.read_calendar)
 
     def read_calendar(self):
-        got = []
-        for info in ('trakt_calendar', 'library_nextaired'):
-            try:
-                got = [x for x in data.listing(data.helper(info, tmdb_type='tv', startdate=-7, days=30))[0] if x['date']]
-            except OSError as e:
-                c.log('calendar: %s' % e)
-            if got:
-                break
+        got = data.coming(-7, 30)
         days = collections.OrderedDict()
         for x in sorted(got, key=lambda x: (x['date'], x['air'])):
             days.setdefault(x['date'], []).append(x)
@@ -1177,7 +1439,7 @@ class App(xbmcgui.WindowXML):
         for cid in (7200, 7210) + tuple(L.SEC + 10 * i for i in range(len(L.SECTIONS))):
             self.getControl(cid).reset()
             self.items[cid] = []
-        self.put(d_tv=tv and 1, sec='', d_trailer='', d_hint='', **{'has_' + s: '' for s in L.SECTIONS})
+        self.put(d_tv=tv and 1, d_pick='', sec='', d_trailer='', d_hint='', **{'has_' + s: '' for s in L.SECTIONS})
         self.title_block()
         self.play_label()
         self.put(page='detail')
@@ -1225,7 +1487,7 @@ class App(xbmcgui.WindowXML):
             want = self.want[0] if self.want else self.next['season'] if self.next else next((s['season'] for s in got if not s['seen']), got[0]['season'])
             n = next((i for i, s in enumerate(got) if s['season'] == want), 0)
             self.fill(7200, got, [li(T('season', s['season']) if s['season'] else T('specials')) for s in got], False)
-            self.getControl(7200).selectItem(n)
+            self.select(7200, n)
             self.season(got[n]['season'])
         self.post(show)
 
@@ -1265,7 +1527,7 @@ class App(xbmcgui.WindowXML):
                 if i is None:
                     i = next((i for i, e in enumerate(got) if not e['seen']), 0)
                 if i:
-                    self.getControl(7210).selectItem(i)
+                    self.select(7210, i)
                 if got and (self.want and self.want == (got[i]['season'], got[i]['episode']) or not self.next and n > 0):
                     self.next = got[i]
                     self.play_label()
@@ -1342,7 +1604,7 @@ class App(xbmcgui.WindowXML):
                      b_meta=LTR + DOT.join(side(p) if '[COLOR' not in p else p for p in (c.length(x['length']) if x['length'] else '', c.day(x['date'])) if p), b_left=c.left(x['total'] - x['at']) if part else '', b_plot=x['plot'], b_credit='')
             self.scores('b', x)
             if part:
-                self.getControl(L.BARS['b'][0]).setWidth(max(6, int(L.BAR * part)))
+                self.set_bar(L.BARS['b'][0], part)
             return
         if cid in (L.SEC + 10, L.SEC + 30) and x:
             self.hero(x, 'b')
@@ -1439,7 +1701,7 @@ class App(xbmcgui.WindowXML):
         self.trailer(None)
         box = self.getControl(900)
         box.reset()
-        box.addItems([li(label, icon=ICON % icon, on=1 if sel else '') for label, icon, _v, sel in choices])
+        box.addItems([li(label, icon=ICON % icon, tone=icon if re.fullmatch('FF[0-9A-F]{6}', icon) else '', on=1 if sel else '') for label, icon, _v, sel in choices])
         self.put(p_eye=eye.upper(), panel=title)
         self.soon('panel', lambda: self.aim(900), .05)
 
@@ -1456,7 +1718,9 @@ class App(xbmcgui.WindowXML):
         """Menu key, or OK held down, on a card."""
         if cid == 8100:
             return self.move_row()
-        x = self.d if 7100 <= cid < 7200 else self.at(cid)
+        if self.page == 'weather':
+            return
+        x = self.d if 7100 <= cid < 7200 else self.spots[self.spot_at] if cid in L.SPOT_BUTTONS and self.spots else self.at(cid)
         if not x or x['kind'] in ('folder', 'video', 'person', 'season'):
             return
         if info and self.page != 'detail':
@@ -1470,11 +1734,21 @@ class App(xbmcgui.WindowXML):
             choices.append((T('sync'), 'playlist_add', 'sync', False))
         if x['kind'] in ('movie', 'tvshow') and data.full(x).get('trailer'):
             choices.append((T('trailer'), 'movie', 'trailer', False))
+        if cid == L.HOME and self.getProperty('cw'):
+            choices.append((T('cw_off'), 'close', 'cw_off', False))
 
         def done(v):
-            {'play': lambda: self.play(x), 'ask': lambda: self.play(x, True), 'open': lambda: self.open_title(x), 'sync': lambda: self.sync(x), 'trailer': lambda: self.play_trailer(x)}[v]()
+            {'cw_off': lambda: self.drop(x), 'play': lambda: self.play(x), 'ask': lambda: self.play(x, True), 'open': lambda: self.open_title(x), 'sync': lambda: self.sync(x), 'trailer': lambda: self.play_trailer(x)}[v]()
         if choices:
             self.panel(x['show'] if x['kind'] == 'episode' and x['show'] else eyebrow(x), x['name'], choices, done)
+
+    def drop(self, x):
+        """Takes a title out of Continue Watching. It comes back once it is watched on."""
+        n = next((i for i, y in enumerate(self.items.get(L.HOME) or []) if data.same(y) == data.same(x)), 0)
+        data.remove(x)
+        self.got_going([y for y in self.going.values() if data.same(y) != data.same(x)])
+        if self.home and self.home[0]['id'] == 'cw' and self.items.get(L.HOME):
+            self.select(L.HOME, min(n, len(self.items[L.HOME]) - 1))        # the next title takes its place
 
     # ---- settings
 
@@ -1516,17 +1790,28 @@ class App(xbmcgui.WindowXML):
             value('reset', T('reset_rows'), T('reset_rows2'), '')
         elif name == 'look':
             value('shape', T('shape'), T('shape2'), T(p['shape']))
-            switch('tint', T('tint'), T('tint2'))
+            value('size', T('size'), T('size2'), T('z_' + p['size']))
+            value('colour', T('colour'), T('colour2'), T('c_' + p['colour']))
             switch('motion', T('motion'), T('motion2'))
             switch('ratings', T('ratings'), T('ratings2'))
             switch('weather', T('weather'), T('weather2'))
+            switch('spot', T('spot'), T('spot2'))
+            switch('new', T('new_set'), T('new_set2'))
+            if c.arabic():
+                switch('rtl', T('rtl'), T('rtl2'))
         elif name == 'play':
             switch('trailers', T('auto'), T('auto2'))
             value('player', T('player'), T('player2'), T({'search': 'p_search', 'tmdbh': 'p_tmdbh', 'ask': 'p_ask'}[p['player']]))
+            gone = len(c.read_json('removed.json', {}))
+            if gone:
+                value('cw_back', T('cw_back'), T('cw_back2', gone), '')
         elif name == 'tabs':
             switch('live', T('live'), T('live2') if c.has(LIVE) else 'AB Live: ' + T('a_missing'))
             switch('youtube', T('youtube'), T('youtube2') if c.has(TUBE) else 'YouTube: ' + T('a_missing'))
             switch('calendar', T('calendar'), T('calendar2'))
+            for k in L.HUB_TABS:
+                if rows.section(k):
+                    switch(k, T(k), T(k + '2'))
             switch('af3', T('af3'), T('af32'), af3_hub.active())
             value('wait', T('wait'), T('wait2'), T('secs', p['wait']))
             if af3_hub.is_home():
@@ -1554,29 +1839,36 @@ class App(xbmcgui.WindowXML):
             hidden = [x for x in p['hidden'] if x != k['id']]
             c.save_pref('hidden', hidden if k['off'] else hidden + [k['id']])
             self.shown.pop('home', None)
-        elif k in ('tint', 'motion', 'trailers', 'start', 'ratings', 'live', 'youtube', 'calendar', 'weather'):
+        elif k in ('new', 'motion', 'trailers', 'start', 'ratings', 'live', 'youtube', 'calendar', 'weather') + L.HUB_TABS:
             c.save_pref(k, not p[k])
             if k == 'motion':
                 self.put(motion='' if p[k] else 1, h_in='', b_in='')
-            if k == 'tint' and p[k]:
-                self.put(accent=palette.GOLD)
+            if k == 'new':
+                self.fetch.ask('fresh', self.read_fresh) if not p[k] else self.mark_fresh()
             if k == 'weather':
                 self.put(weather='' if p[k] else 1)
-            if k in ('live', 'youtube', 'calendar'):
+            if k in ('live', 'youtube', 'calendar') + L.HUB_TABS:
                 self.put(**{'t_' + k: 1 if not p[k] and (k not in OUT or c.has(OUT[k])) else ''})
         elif k == 'af3':
             af3_hub.remove() if af3_hub.active() else af3_hub.install()
         elif k in self.SYSTEM:
             return self.run(self.SYSTEM[k])
-        elif k == 'shape':
-            c.save_pref('shape', 'poster' if p['shape'] == 'wide' else 'wide')
+        elif k == 'spot':
+            c.save_pref('spot', not p['spot'])
+            self.shown.pop('home', None)
+        elif k in ('shape', 'rtl', 'size'):
+            c.save_pref(k, not p[k] if k == 'rtl' else {'wide': 'poster', 'poster': 'wide', 'normal': 'large', 'large': 'normal'}[p[k]])
             self.tab, self.again = 'settings', True
             return self.quit()
+        elif k == 'colour':
+            return self.choose('colour', T('colour'), [(T('c_title'), 'movie', 'title')] + [(T('c_' + n), v, n) for n, v in palette.READY], lambda v: (self.shown.clear(), self.put(accent=palette.choose(v))))
         elif k == 'player':
             return self.choose('player', T('player'), [(T('p_search'), 'search', 'search'), (T('p_tmdbh'), 'play_arrow', 'tmdbh'), (T('p_ask'), 'tune', 'ask')])
         elif k == 'wait':
             return self.choose('wait', T('wait'), [(T('secs', n), 'schedule', n) for n in (0, 1, 2, 3, 5)])
-        elif k in ('refresh', 'reset'):
+        elif k in ('refresh', 'reset', 'cw_back'):
+            if k == 'cw_back':
+                c.write_json('removed.json', {})
             if k == 'reset':
                 c.save_pref('hidden', [])
                 c.save_pref('order', [])
@@ -1588,11 +1880,13 @@ class App(xbmcgui.WindowXML):
         self.settings_rows(keep=True)
         self.aim(8100)
 
-    def choose(self, key, title, choices):
+    def choose(self, key, title, choices, then=None):
         now = c.prefs()[key]
 
         def done(v):
             c.save_pref(key, v)
+            if then:
+                then(v)
             self.settings_rows(keep=True)
             self.aim(8100)
         self.panel(T('settings'), title, [(a, b, v, v == now) for a, b, v in choices], done)
@@ -1643,6 +1937,7 @@ def run(tab='home', tmdb_type=None, tmdb_id=None):
         intro = True
         while tab:
             L.room(rows.every())
+            L.CROWD = not c.arabic() and any(c.prefs()[k] and rows.section(k) for k in L.HUB_TABS)
             w = App('abcinema-main.xml', L.ready(), 'Default', '1080i').setup(tab if tab in L.TABS and tab not in OUT else 'home', title)
             # not asked for in onInit: another window can have come on top by then, and its id would be taken for ours
             w.setProperty('abcinema', '1')

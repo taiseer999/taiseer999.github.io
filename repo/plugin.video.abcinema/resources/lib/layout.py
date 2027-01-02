@@ -7,10 +7,12 @@ Kodi only gives add-on windows the fonts of the running skin, so the file is wri
 own data folder, with that skin's font names in it."""
 import glob
 import hashlib
+import json
 import os
 import re
 from xml.sax.saxutils import escape
 
+import xbmc
 import xbmcvfs
 
 from resources.lib import common as c
@@ -26,25 +28,35 @@ FOLDER = (512, 288)                         # a folder's card in a row as high a
 HOME_ROWS, FIND_ROWS, LIB_ROWS, DAYS = 30, 3, 8, 24        # Home gets as many as there are widgets, see room()
 HOME, FIND, LIB, CAL = 5000, 5600, 5700, 5800        # first list of each page's rows
 GRID_ID, FOUND_ID = 6501, 6502
-TABS = ('home', 'library', 'calendar', 'live', 'youtube', 'search', 'settings')
+HUB, HUB_ROWS = 5900, 24
+HUB_TABS = ('korean', 'arabic')               # the user's own sections; they share one page
+TABS = ('home', 'library', 'calendar', 'korean', 'arabic', 'live', 'youtube', 'search', 'settings', 'weather')        # the last one is the clock's place
 OUT_TABS = ('live', 'youtube')               # these open another add-on, they have no page here
 SLOTS = 13                                   # room for ratings in a line
 TAB, LIB_TAB, SEC_TAB = 101, 301, 7301      # 50 more for the one that is selected
 LIB_TABS = ('all', 'movies', 'tvshows', 'history')
 SECTIONS = ('cast', 'related', 'trailers', 'set')
 SEC = 7400                                  # lists of the sections, 10 apart
-BARS = {'h': (4101, 4102, 4103, 4104), 'b': (4105,)}        # the bars of the hero blocks; Python sets their length
+BARS = {'h': (4101, 4102, 4103, 4104, 4106), 'b': (4105,)}        # the bars of the hero blocks; Python sets their length
 BAR = 320
+SPOT, SPOTS = 4201, 5                       # the buttons of the spotlight (three), and how many titles it goes through
+SPOT_BUTTONS = (SPOT, SPOT + 1, SPOT + 2)
+WX_HOURS, WX_DAYS, FACTS = 8300, 8400, 6      # the weather page
 
 COL = {'white': 'FFFFFFFF', 'black': 'FF000000', 'im2': 'B8FFFFFF', 'im3': '80FFFFFF', 'body': 'D9FFFFFF', 'glass': '24FFFFFF', 'row': '0FFFFFFF',
        'track': '40FFFFFF', 'chip': '99000000', 'backing': 'FF1A1A1A', 'panel': 'F70E0E0E', 'skel': '0FFFFFFF', 'accent': '$INFO[Window.Property(accent)]', 'dark55': '8C000000'}
 
 # ---- the skin's fonts: the design's sizes, doubled -------------------------------
 
-AF3 = {'hero': 'font_title_huge', 'title': 'font_title_midi', 'head': 'font_title_main', 'row': 'font_main_bold', 'tab': 'font_main', 'body': 'font_main',
+AF3 = {'hero': 'font_title_huge', 'title': 'font_title_midi', 'head': 'font_title_main', 'row': 'font_main_bold', 'tab': 'font_main', 'bar': 'font_main', 'body': 'font_main',
        'meta': 'font_mini', 'card': 'font_mini_bold', 'button': 'font_main_bold', 'small': 'font_mini', 'eyebrow': 'font_tiny_bold', 'chip': 'font_tiny_bold', 'mark': 'font_main_bold'}
-SIZES = {'hero': (96, 1), 'title': (68, 1), 'head': (56, 1), 'row': (30, 1), 'tab': (28, 0), 'body': (28, 0), 'meta': (26, 0), 'card': (26, 1), 'button': (28, 1),
+AF3_LARGE = {'row': 'font_midi_bold', 'tab': 'font_midi', 'body': 'font_midi', 'meta': 'font_main', 'card': 'font_main_bold', 'button': 'font_midi_bold', 'small': 'font_main',
+             'eyebrow': 'font_mini_bold', 'chip': 'font_mini_bold', 'mark': 'font_midi_bold'}
+SIZES = {'hero': (96, 1), 'title': (68, 1), 'head': (56, 1), 'row': (30, 1), 'tab': (28, 0), 'bar': (28, 0), 'body': (28, 0), 'meta': (26, 0), 'card': (26, 1), 'button': (28, 1),
          'small': (24, 0), 'eyebrow': (22, 1), 'chip': (20, 1), 'mark': (30, 1)}
+
+
+BIG = False              # larger text; set by ready()
 
 
 def fonts():
@@ -56,7 +68,7 @@ def fonts():
             text += h.read()
     names = set(re.findall(r'<name>\s*([^<]+?)\s*</name>', text))
     if set(AF3.values()) <= names:
-        return dict(AF3)
+        return dict(AF3, **(AF3_LARGE if BIG else {}))
     have = []
     first = re.search(r'<fontset.*?</fontset>', text, re.S)
     for block in re.findall(r'<font>.*?</font>', first.group(0) if first else '', re.S):
@@ -66,7 +78,8 @@ def fonts():
         have.append((int(size.group(1)), 1 if re.search(r'bold|black', block, re.I) else 0, name.group(1)))
     if not have:
         return {k: 'font13' for k in SIZES}
-    return {k: min(have, key=lambda h: abs(h[0] - size) + (h[1] != bold) * 3)[2] for k, (size, bold) in SIZES.items()}
+    more = {k: 1.18 if BIG and k in AF3_LARGE else 1 for k in SIZES}
+    return {k: min(have, key=lambda h: abs(h[0] - size * more[k]) + (h[1] != bold) * 3)[2] for k, (size, bold) in SIZES.items()}
 
 
 # ---- small pieces -----------------------------------------------------------------
@@ -99,7 +112,17 @@ def focus(id_):
     return 'Control.HasFocus(%s)' % id_
 
 
+RTL = False              # the window runs from the right; set by ready()
+LISTS = {}               # lists that run from the right, for app.py: how their items are ordered and where they stand
+BAR_ROOM = {}            # the same for the bars of BARS: the width of what each stands in
+SWAP = {'left': 'right', 'right': 'left'}
+# pictures with a left and a right side
+SIDED = ('s_left', 'g_l', 'g_r', 'i_chevron_right')
+
+
 def nav(**kw):
+    if RTL:
+        kw = {SWAP.get(k, k): v for k, v in kw.items()}
     return ''.join('<on%s>%s</on%s>' % (k, v, k) for k, v in kw.items())
 
 
@@ -123,75 +146,133 @@ CAMERA = '<animation effect="zoom" start="100" end="110" center="1150,380" time=
 
 
 class Page:
+    """Writes the window's controls. Everything is given as it stands when the window runs from the left; from the
+    right, each thing takes the mirrored place in what it lies in, and things in a line are put in the other order."""
+
     def __init__(self, f):
-        self.f, self.out = f, []
+        self.f, self.frames = f, [{'w': 1920, 'out': []}]
 
     def raw(self, text):
-        self.out.append(text)
+        self.frames[-1]['out'].append(text)
+
+    def enter(self, w, head, across=False):
+        self.frames.append({'w': None if across else w, 'out': [], 'head': head, 'across': across})
+
+    def leave(self, tail):
+        f = self.frames.pop()
+        self.raw(f['head'] + '\n'.join(reversed(f['out']) if f['across'] and RTL else f['out']) + tail)
+
+    def flip(self, x, w):
+        room = self.frames[-1]['w']
+        return x if not RTL or room is None or w == 'auto' else room - x - w
+
+    def _pos(self, x, y, w, h, id_, vis):
+        return ' id="%s"' % id_ if id_ else '', '<left>%s</left><top>%s</top><width>%s</width><height>%s</height>%s' % (
+            self.flip(x, w), y, w, h, '<visible>%s</visible>' % escape(vis) if vis else '')
 
     @staticmethod
-    def _pos(x, y, w, h, id_, vis):
-        return ' id="%s"' % id_ if id_ else '', '<left>%s</left><top>%s</top><width>%s</width><height>%s</height>%s' % (
-            x, y, w, h, '<visible>%s</visible>' % escape(vis) if vis else '')
+    def _sides(name, border):
+        """(the border, the attribute) of a picture that is turned round when the window runs from the right."""
+        if RTL and border.count(',') == 3:
+            a, b, c_, d = border.split(',')
+            border = ','.join((c_, b, a, d))
+        return border, ' flipx="true"' if RTL and name.startswith(SIDED) else ''
 
-    def img(self, x, y, w, h, tex, color='', id_='', vis='', border='', diffuse='', aspect='', align='', extra='', valign=''):
+    def img(self, x, y, w, h, tex, color='', id_='', vis='', border='', diffuse='', aspect='', align='', extra='', valign='', turn=False):
         s, body = self._pos(x, y, w, h, id_, vis)
         plain = '/' not in tex and not tex.startswith('$') and tex
+        border, flip = self._sides(tex, border)
+        if turn and RTL:
+            flip = ' flipx="true"'
+        if RTL:
+            align = SWAP.get(align, align)
         attrs = ''.join(' %s="%s"' % kv for kv in (('border', border), ('diffuse', UI + diffuse + '.png' if diffuse else ''), ('colordiffuse', COL.get(color, color)),
-                                                   ('background', 'true' if tex.startswith('$') else '')) if kv[1])
+                                                   ('background', 'true' if tex.startswith('$') else '')) if kv[1]) + flip
         self.raw('<control type="image"%s>%s<texture%s>%s</texture>%s%s</control>' % (
             s, body, attrs, UI + tex + '.png' if plain else escape(tex),
             '<aspectratio%s%s%s>%s</aspectratio>' % (' scalediffuse="false"' if diffuse else '', ' align="%s"' % align if align else '', ' aligny="%s"' % valign if valign else '', aspect) if aspect else '', extra))
 
     def lab(self, x, y, w, h, text, font='body', color='white', id_='', vis='', align='left', scroll=False, extra='', valign='center', wrap=False):
         s, body = self._pos(x, y, w, h, id_, vis)
+        if RTL and w != 'auto':
+            align = SWAP.get(align, align)
         self.raw('<control type="label"%s>%s<label>%s</label><font>%s</font><textcolor>%s</textcolor><align>%s</align><aligny>%s</aligny>%s%s%s</control>' % (
             s, body, escape(text), self.f[font], COL.get(color, color), align, valign, '<scroll>true</scroll><scrollspeed>45</scrollspeed><pauseatend>1500</pauseatend>' if scroll else '',
             '<wrapmultiline>true</wrapmultiline>' if wrap else '', extra))
 
     def text(self, x, y, w, h, text, font='body', color='body', id_='', vis='', scroll=False, extra=''):
         s, body = self._pos(x, y, w, h, id_, vis)
-        self.raw('<control type="textbox"%s>%s<label>%s</label><font>%s</font><textcolor>%s</textcolor>%s%s</control>' % (
-            s, body, escape(text), self.f[font], COL.get(color, color), '<autoscroll delay="6000" time="2600" repeat="6000">true</autoscroll>' if scroll else '', extra))
+        self.raw('<control type="textbox"%s>%s<label>%s</label><font>%s</font><textcolor>%s</textcolor>%s%s%s</control>' % (
+            s, body, escape(text), self.f[font], COL.get(color, color), '<align>right</align>' if RTL else '', '<autoscroll delay="6000" time="2600" repeat="6000">true</autoscroll>' if scroll else '', extra))
 
-    def open(self, x=0, y=0, w=1920, h=1080, id_='', vis='', extra='', kind='group'):
+    def open(self, x=0, y=0, w=1920, h=1080, id_='', vis='', extra='', kind='group', across=False, room=None):
+        """room: the width by which what lies in it is placed, when that is not its own."""
         s, body = self._pos(x, y, w, h, id_, vis)
-        self.raw('<control type="%s"%s>%s%s' % (kind, s, body, extra))
+        self.enter(room or w, '<control type="%s"%s>%s%s' % (kind, s, body, extra), across)
 
     def close(self):
-        self.raw('</control>')
+        self.leave('</control>')
 
     def stack(self, x, y, w, h, gap, bottom=False, id_='', vis='', extra='', across=False, right=False):
         """Things one after another, whatever of them is there."""
+        side = 'bottom' if bottom else 'right' if right != (RTL and across) else 'left'
         self.open(x, y, w, h, id_, vis, '<orientation>%s</orientation><itemgap>%s</itemgap><usecontrolcoords>true</usecontrolcoords><align>%s</align>%s' % (
-            'horizontal' if across else 'vertical', gap, 'bottom' if bottom else 'right' if right else 'left', extra), 'grouplist')
+            'horizontal' if across else 'vertical', gap, side, extra), 'grouplist', across)
 
     def list(self, x, y, w, h, id_, draw, size, kind='list', across=True, move='', vis='', fixed=None, preload=2, scroll=200, extra='', other=None):
         """other: (condition, draw, size) of the items while that condition holds."""
-        s, body = self._pos(x, y, w, h, id_, vis)
-        self.raw('<control type="%s"%s>%s<orientation>%s</orientation><scrolltime tween="cubic" easing="out">%d</scrolltime><preloaditems>%d</preloaditems>%s%s%s' % (
+        layouts = ([other] if other else []) + [('', draw, size)]
+        if RTL and (across or kind == 'panel'):
+            x, w, fixed, extra = self.from_right(x, y, w, id_, draw, size[0], kind, fixed, extra, other)
+            s, body = ' id="%s"' % id_, '<left>%s</left><top>%s</top><width>%s</width><height>%s</height>%s' % (x, y, w, h, '<visible>%s</visible>' % escape(vis) if vis else '')
+        else:
+            s, body = self._pos(x, y, w, h, id_, vis)
+        self.enter(0, '<control type="%s"%s>%s<orientation>%s</orientation><scrolltime tween="cubic" easing="out">%d</scrolltime><preloaditems>%d</preloaditems>%s%s%s' % (
             kind, s, body, 'horizontal' if across else 'vertical', scroll, preload, '<focusposition>%s</focusposition>' % fixed if fixed is not None else '', move, extra))
-        for cond, one, (iw, ih) in ([other] if other else []) + [('', draw, size)]:
+        for cond, one, (iw, ih) in layouts:
             for focused in (False, True):
                 tag = 'focusedlayout' if focused else 'itemlayout'
-                self.raw('<%s width="%s" height="%s"%s>' % (tag, iw, ih, ' condition="%s"' % cond if cond else ''))
+                self.enter(getattr(one, 'room', iw), '<%s width="%s" height="%s"%s>' % (tag, iw, ih, ' condition="%s"' % cond if cond else ''))
                 one(focused)
-                self.raw('</%s>' % tag)
-        self.raw('</control>')
+                self.leave('</%s>' % tag)
+        self.leave('</control>')
+
+    def from_right(self, x, y, w, id_, draw, pitch, kind, fixed, extra, other):
+        """Kodi has no list that starts on the right: the items are put in backwards, and the list stands so that its
+        last place is where the first one is otherwise. (left, width, fixed place, what is added)"""
+        inner, room = getattr(draw, 'room', pitch), self.frames[-1]['w']
+        first = room - x - (fixed or 0) * pitch - inner                 # where the first item has to stand
+        if kind == 'panel':
+            LISTS[id_] = {'kind': 'grid', 'n': w // pitch}
+            return first - (w // pitch - 1) * pitch, w, fixed, extra
+        if kind == 'fixedlist':
+            n = -(-first // pitch)
+            LISTS[id_] = {'kind': 'row'}
+            left, wide = first - n * pitch, (n + 1 + (fixed or 0)) * pitch + max(0, inner - pitch)
+            if other:
+                cond, one, (pitch2, _h) = other
+                shift = room - x - (fixed or 0) * pitch - one.room - n * pitch2 - left
+                wide = max(wide, (n + 2) * pitch2)
+                extra = '<animation effect="slide" start="0,0" end="%d,0" time="0" condition="%s">Conditional</animation>' % (shift, cond)
+            return left, wide, n, extra
+        n = (first + P - 24) // pitch + 1                               # as many as are whole on the screen
+        LISTS[id_] = {'kind': 'row', 'n': n, 'x': first - (n - 1) * pitch, 'y': y, 'pitch': pitch}
+        return first - (n - 1) * pitch, (n - 1) * pitch + max(inner, pitch), fixed, extra
 
     def button(self, id_, x, y, w, h, tex_on='', tex_off='', border='', color_on='', color_off='', label='', font='tab', ink='white', ink_on='black', pad=28, move='', vis='', least=0, most=900):
         """A button as wide as its text when w is 'auto'."""
-        s = '<left>%s</left><top>%s</top>%s<height>%s</height>' % (x, y, '<width min="%d" max="%d">auto</width>' % (least, most) if w == 'auto' else '<width>%s</width>' % w, h)
+        s = '<left>%s</left><top>%s</top>%s<height>%s</height>' % (self.flip(x, w), y, '<width min="%d" max="%d">auto</width>' % (least, most) if w == 'auto' else '<width>%s</width>' % w, h)
 
         def tex(tag, name, color):
-            return '<%s%s%s>%s</%s>' % (tag, ' border="%s"' % border if border else '', ' colordiffuse="%s"' % COL.get(color, color) if color else '', UI + name + '.png', tag) if name else '<%s/>' % tag
+            edge, flip = self._sides(name, border)
+            return '<%s%s%s%s>%s</%s>' % (tag, flip, ' border="%s"' % edge if edge else '', ' colordiffuse="%s"' % COL.get(color, color) if color else '', UI + name + '.png', tag) if name else '<%s/>' % tag
         self.raw('<control type="button" id="%s">%s%s%s%s<label>%s</label><font>%s</font><textcolor>%s</textcolor><focusedcolor>%s</focusedcolor><align>%s</align><aligny>center</aligny>'
                  '<textoffsetx>%d</textoffsetx>%s</control>' % (id_, s, '<visible>%s</visible>' % escape(vis) if vis else '', tex('texturefocus', tex_on, color_on), tex('texturenofocus', tex_off, color_off),
                                                                  escape(label), self.f[font], COL.get(ink, ink), COL.get(ink_on, ink_on), 'center' if w != 'auto' else 'left', pad, move))
 
     def window(self, first):
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<window><defaultcontrol always="false">%s</defaultcontrol><coordinates><left>0</left><top>0</top></coordinates>'
-                '<controls>\n%s\n</controls></window>\n') % (first, '\n'.join(self.out))
+                '<controls>\n%s\n</controls></window>\n') % (first, '\n'.join(self.frames[0]['out']))
 
 
 # ---- a card ------------------------------------------------------------------------
@@ -199,6 +280,7 @@ class Page:
 def chip(p, x, y, name='chip'):
     """A small dark pill whose width goes by the length of its text."""
     for size, w in (('a', 58), ('b', 92), ('c', 128), ('d', 190)):
+        w = w * 6 // 5 if BIG else w
         vis = 'String.IsEqual(ListItem.Property(%sw),%s)' % (name, size)
         p.img(x, y, w, 34, 'r8', 'chip', border='8', vis=vis)
         p.lab(x, y, w, 34, it(name), 'chip', 'white', align='center', vis=vis)
@@ -211,7 +293,7 @@ def card(p, id_, w, h, mask='wide', dim=False):
         big = ''
         if focused:
             big = '<animation effect="zoom" start="100" end="106" center="%d,%d" time="180" tween="cubic" easing="out" condition="%s" reversible="true">Conditional</animation>' % (P + w // 2, P + h // 2, here)
-        p.open(0, 0, w + 2 * P, h + 2 * P, extra=big)
+        p.open(0, 0, w + 2 * P, h + 2 * P, vis=hasnt('pad') if RTL else '', extra=big)
         if focused:
             p.img(P - 40, P - 40, w + 80, h + 80, 'glow', it('acc'), border='80', vis=here)
         p.img(P, P, w, h, 'r24', 'backing', border='24')
@@ -223,6 +305,11 @@ def card(p, id_, w, h, mask='wide', dim=False):
 
         p.img(P, P, w, h, 'shade_' + mask, vis=hasnt('bare'))
         chip(p, P + 20, P + 20)
+        # a new episode: in the other corner, or under the number of the episode where the card is narrow
+        nw = (150 if c.arabic() else 176) * (6 if BIG else 5) // 5
+        for vis, nx, ny in ((has('new') + ' + ' + hasnt('chip'), P + 20, P + 20), (has('new') + ' + ' + has('chip'), P + w - 20 - nw if w > 400 else P + 20, P + 20 if w > 400 else P + 62)):
+            p.img(nx, ny, nw, 34, 'r8', it('acc'), border='8', vis=vis)
+            p.lab(nx, ny, nw, 34, c.T('new'), 'chip', 'black', align='center', vis=vis)
         p.img(P + w - 60, P + 20, 40, 40, 'circle', 'white', vis=has('seen'))
         p.img(P + w - 54, P + 26, 28, 28, 'i_check', 'black', vis=has('seen'))
         two = has('sub')
@@ -230,12 +317,13 @@ def card(p, id_, w, h, mask='wide', dim=False):
             p.lab(P + 24, P + top, w - 48, 36, '$INFO[ListItem.Label]', 'card', 'white', vis=vis, scroll=focused)
         p.lab(P + 24, P + h - 58, w - 48, 34, it('sub'), 'small', 'im2', vis=two)
         p.img(P + 24, P + h - 20, w - 48, 6, 'bar', 'track', border='3', vis=has('bar'))
-        p.img(P + 24, P + h - 20, w - 48, 6, it('bar'), it('acc'), vis=has('bar'))
+        p.img(P + 24, P + h - 20, w - 48, 6, it('bar'), it('acc'), vis=has('bar'), turn=True)
         if not focused:
             p.img(P, P, w, h, 'mask_' + mask, '66000000', vis=here, extra=FADE + OUT)
         if focused:
             p.img(P - 4, P - 4, w + 8, h + 8, 'ring', 'white', border='32', vis=here)
         p.close()
+    draw.room = w + 2 * P
     return draw
 
 
@@ -247,10 +335,12 @@ def band(p, first, n, top, size, up, mask, pinned=1, heading=True):
     area, head = 1080 - top, 64 if heading else 0
     pitch = head + h + 44
     room = 1920 + (FOLDER[0] - w if first == HOME and mask == 'poster' else 0)      # what is moved to the left is cut off by this width first
-    p.open(0, top, room, area, first + (590 if first == HOME else 90), extra='<orientation>vertical</orientation><itemgap>%d</itemgap><scrolltime tween="cubic" easing="out">260</scrolltime>' % (pitch - area), kind='grouplist')
+    if RTL:
+        room = 5600                             # wide folders are moved a long way to the left there
+    p.open(1920 - room if RTL else 0, top, room, area, first + (590 if first == HOME else 90), extra='<orientation>vertical</orientation><itemgap>%d</itemgap><scrolltime tween="cubic" easing="out">260</scrolltime>' % (pitch - area), kind='grouplist', room=room)
     for r in range(n):
         id_ = first + r
-        p.open(0, 0, room, area, id_=first + 1000 * 20 + r, vis=on('row%d' % id_))
+        p.open(0, 0, room, area, id_=first + 1000 * 20 + r, vis=on('row%d' % id_), room=1920)
         p.lab(SAFE, 0, 1600, 40, prop('row%d' % id_), 'row', 'white', vis=focus(id_))
         p.lab(SAFE, 0, 1600, 40, prop('row%d' % id_), 'row', 'im2', vis='!' + focus(id_))
         more = {}
@@ -284,13 +374,14 @@ def bar(p, id_, w):
     """A bar in the title's colour; Python sets how long its second part is."""
     p.img(0, 12, w, 6, 'bar', '38FFFFFF', border='3')
     p.img(0, 12, 6, 6, 'bar', 'accent', id_=id_, border='3')
+    BAR_ROOM[id_] = p.frames[-1]['w']
 
 
 def story(p, x, w, lines, name):
     """So many lines of a text and no more. Kodi shows as many as it takes to fill the label's height, by a line height
     that differs from font to font and screen to screen: the label is low, and a group around it holds the room."""
-    p.open(x, 0, w, 38 * lines + 4, vis=on(name))
-    p.lab(0, 0, w, {1: 18, 2: 44, 3: 78}[lines], prop(name), color='body', wrap=True, valign='top')
+    p.open(x, 0, w, (50 if BIG else 38) * lines + 4, vis=on(name))
+    p.lab(0, 0, w, ({1: 20, 2: 54, 3: 96} if BIG else {1: 18, 2: 44, 3: 78})[lines], prop(name), color='body', wrap=True, valign='top')
     p.close()
 
 
@@ -314,12 +405,17 @@ def ratings(p, x, prefix):
     p.close()
 
 
-def hero(p, bottom, vis, title='hero', width=920, top=130, prefix='h', lines=2, bar_id=4101, logo=190, credits=True):
+def hero(p, bottom, vis, title='hero', width=920, top=130, prefix='h', lines=2, bar_id=4101, logo=190, credits=True, spot=0):
     """Small heading, logo or name, facts, what is left, two lines of the story; it stands on the row below it."""
+    if BIG:                                     # its lines need the room
+        logo, spot = logo - 26, spot and spot - 26
     p.open(vis=vis, extra=ENTER % {'in': prefix + '_in'})
     p.stack(SAFE, top, 1724, bottom - top + 10, 14, bottom=True, vis=on(prefix + '_name'), extra='<scrolltime>0</scrolltime>')
-    p.lab(0, 0, width, 30, prop(prefix + '_eye'), 'eyebrow', 'accent', vis=on(prefix + '_eye'))
-    p.img(0, 0, 600, logo, prop(prefix + '_logo'), aspect='keep', align='left', valign='bottom', vis=on(prefix + '_logo'), extra='<fadetime>200</fadetime>')
+    # with the buttons of the spotlight under it the block has less room; spot is how high a logo may be then
+    plain = ' + ' + no('spot') if spot else ''
+    p.lab(0, 0, width, 30, prop(prefix + '_eye'), 'eyebrow', 'accent', vis=on(prefix + '_eye') + (plain if spot and logo < 150 else ''))
+    for high, when in ((logo, plain), (spot, ' + ' + on('spot'))) if spot else ((logo, ''),):
+        p.img(0, 0, 600, high, prop(prefix + '_logo'), aspect='keep', align='left', valign='bottom', vis=on(prefix + '_logo') + when, extra='<fadetime>200</fadetime>')
     p.lab(0, 0, width, 104, prop(prefix + '_name'), title, vis=no(prefix + '_logo'), scroll=True)
     p.lab(0, 0, width, 36, prop(prefix + '_meta'), 'meta', 'im2', vis=on(prefix + '_meta'), scroll=True)
     ratings(p, 0, prefix)
@@ -329,7 +425,10 @@ def hero(p, bottom, vis, title='hero', width=920, top=130, prefix='h', lines=2, 
     p.close()
     story(p, 0, width - 80, lines, prefix + '_plot')
     if credits:
-        p.lab(0, 0, width - 80, 36, prop(prefix + '_credit'), 'meta', 'im3', vis=on(prefix + '_credit'))
+        p.lab(0, 0, width - 80, 36, prop(prefix + '_credit'), 'meta', 'im3', vis=on(prefix + '_credit') + plain)
+    if spot:
+        p.open(0, 0, width, 80, vis=on('spot'))             # room for the buttons: these stand still while the block changes
+        p.close()
     p.close()
     p.close()
 
@@ -339,13 +438,18 @@ def message(p, vis, name='n'):
     p.open(SAFE, 352, 1040, 420, vis=vis + ' + ' + on(name + '_title'), extra=RISE)
     p.lab(0, 0, 1040, 84, prop(name + '_title'), 'title')
     p.text(0, 100, 880, 150, prop(name + '_body'), 'body', 'im2')
-    p.button(4001, 0, 280, 'auto', 72, 'tab_on', 'chip_sel', '30,0,30,0', label=c.T('retry'), vis=on(name + '_retry'), move=nav(up=TAB, down=4001))
+    p.stack(0, 280, 1040, 72, 0, across=True, id_=4000)
+    p.button(4001, 0, 0, 'auto', 72, 'tab_on', 'chip_sel', '30,0,30,0', label=c.T('retry'), vis=on(name + '_retry'), move=nav(up=TAB, down=4001))
+    p.close()
     p.close()
 
 
 # ---- the parts of the window ---------------------------------------------------------
 
 WHITE_ICONS = 'resource.images.weathericons.white'
+CLOCK = TAB + len(TABS) - 1                  # the button behind the clock and the weather
+HOUR12 = False                               # the clock has AM and PM; set by ready()
+CROWD = False                                # so many long words in the bar that they have to be smaller; set by app.run()
 
 
 def top_bar(p):
@@ -354,21 +458,26 @@ def top_bar(p):
     p.img(0, 0, 1920, 192, 's_top')
     p.img(60, 36, 1800, 88, 'g_bar', border='46,0,46,0')
     p.img(SAFE, 57, 86, 46, 'logo', aspect='keep', align='left')
-    p.stack(206, 44, 1270, 72, -6, across=True, id_=100, extra=nav(down=199))
-    for i, name in enumerate(TABS):
-        show = on('t_' + name) + ' + ' if name in ('live', 'youtube', 'calendar') else ''
+    p.stack(206, 44, 1270, 72, -6, across=True, id_=100, extra=nav(down=199, left=CLOCK, right=CLOCK))
+    for i, name in enumerate(TABS[:-1]):
+        show = on('t_' + name) + ' + ' if name in ('live', 'youtube', 'calendar') + HUB_TABS else ''
         # while the highlight is in the bar it alone says where you are; the line comes back when it has gone down
         here = on('page', name) + ' + ' + no('bar')
-        p.button(TAB + i, 0, 0, 'auto', 72, 'tab_on', '', '30,0,30,0', label=c.T(name), ink='im3', vis=show + '![' + here + ']')
-        p.button(TAB + 50 + i, 0, 0, 'auto', 72, 'tab_line', 'tab_line', '30,0,30,0', label=c.T(name), ink_on='white', vis=show + here)
+        p.button(TAB + i, 0, 0, 'auto', 72, 'tab_on', '', '30,0,30,0', label=c.T(name), font='meta' if CROWD else 'bar', pad=20 if CROWD else 28, ink='im3', vis=show + '![' + here + ']')
+        p.button(TAB + 50 + i, 0, 0, 'auto', 72, 'tab_line', 'tab_line', '30,0,30,0', label=c.T(name), font='meta' if CROWD else 'bar', pad=20 if CROWD else 28, ink_on='white', vis=show + here)
     p.close()
     # the weather stands right before the clock, however wide that is; Weather.IsFetched also makes Kodi fetch it
+    mine, there = focus(CLOCK), on('weather') + ' + Weather.IsFetched + !String.IsEmpty(Weather.Temperature)'
+    for vis, w in ((there, 356 if HOUR12 else 276), ('![' + there + ']', 190 if HOUR12 else 124)):
+        p.img(1752 - w, 44, w, 72, 'tab_on', border='30,0,30,0', vis=mine + ' + ' + vis)
+        p.img(1752 - w, 44, w, 72, 'tab_line', border='30,0,30,0', vis='!' + mine + ' + ' + on('page', 'weather') + ' + ' + no('bar') + ' + ' + vis)
+    p.button(CLOCK, 1476, 44, 276, 72, move=nav(left=TAB + len(TABS) - 2, right=TAB, down=199))
     p.stack(1336, 50, 400, 60, 12, across=True, right=True)
-    there = on('weather') + ' + Weather.IsFetched + !String.IsEmpty(Weather.Temperature)'
-    p.img(0, 8, 44, 44, '$INFO[Weather.FanartCode,resource://%s/,.png]' % WHITE_ICONS if c.has(WHITE_ICONS) else '$INFO[Weather.ConditionsIcon]', aspect='keep', vis=there)
-    p.lab(0, 0, 'auto', 60, '$INFO[Weather.Temperature]', 'tab', 'im2', vis=there)
-    p.img(0, 18, 2, 24, 'white', 'im3', vis=there)
-    p.lab(0, 0, 'auto', 60, '$INFO[System.Time]', 'tab', 'im2')
+    for vis, ink, pale in (('!' + mine, 'im2', 'im3'), (mine, 'black', 'dark55')):
+        p.img(0, 8, 44, 44, '$INFO[Weather.FanartCode,resource://%s/,.png]' % WHITE_ICONS if c.has(WHITE_ICONS) else '$INFO[Weather.ConditionsIcon]', 'black' if ink == 'black' and c.has(WHITE_ICONS) else '', aspect='keep', vis=there + ' + ' + vis)
+        p.lab(0, 0, 'auto', 60, '$INFO[Weather.Temperature]', 'bar', ink, vis=there + ' + ' + vis)
+        p.img(0, 18, 2, 24, 'white', pale, vis=there + ' + ' + vis)
+        p.lab(0, 0, 'auto', 60, '$INFO[System.Time]', 'bar', ink, vis=vis)
     p.close()
     p.img(1764, 50, 60, 60, 'circle', 'glass')
     p.img(1776, 62, 36, 36, 'i_person', 'im2')
@@ -381,10 +490,10 @@ def backdrop(p):
     p.raw('<control type="videowindow"><left>0</left><top>0</top><width>1920</width><height>1080</height><visible>%s</visible></control>' % on('trailer'))
     away = '<animation effect="fade" start="100" end="0" time="700" condition="!String.IsEmpty(Window.Property(trailer))" reversible="true">Conditional</animation>'
     p.img(0, 0, 1920, 1080, 'white', 'black', extra=away)
-    lit = '[%s]' % ' | '.join(on('page', x) for x in ('home', 'search', 'library', 'grid', 'detail'))
+    lit = '[%s]' % ' | '.join(on('page', x) for x in ('home', 'search', 'library', 'grid', 'detail') + HUB_TABS)
     p.open(vis=lit)
     p.open(extra=away)
-    p.img(0, 0, 1920, 1080, prop('bg'), aspect='scale', valign='top', extra='<fadetime>500</fadetime>' + CAMERA)
+    p.img(0, 0, 1920, 1080, prop('bg'), aspect='scale', valign='top', extra='<fadetime>500</fadetime>' + (CAMERA.replace('1150,380', '770,380') if RTL else CAMERA))
     p.close()
     for vis, suffix in (('!' + on('page', 'detail'), ''), (on('page', 'detail'), '_d')):
         p.img(0, 0, 1920, 1080, 's_left' + suffix, vis=vis)
@@ -400,7 +509,17 @@ def home_page(p, shape):
     top = 1080 - 92 - size[1] - 64
     here = on('page', 'home')
     p.open(vis=here, extra=FADE)
-    hero(p, top - 46, no('h_wait'), top=146, logo=190 if shape == 'wide' else 108)
+    hero(p, top - 46, no('h_wait'), top=146, logo=190 if shape == 'wide' else 108, spot=150 if shape == 'wide' else 108)
+    p.stack(SAFE, top - 46 + 10 - 72, 1400, 72, 16, across=True, id_=4200, vis=on('spot') + ' + ' + no('h_wait'), extra=nav(up=195, down=199) + '<scrolltime>0</scrolltime>')
+    for id_, name, icon in ((SPOT, 'play', 'i_play_arrow'), (SPOT + 1, 'details', 'i_info'), (SPOT + 2, 'pick', 'i_casino')):
+        p.button(id_, 0, 0, 'auto', 72, 'tab_on', 'chip_sel', '30,0,30,0', label=c.T(name), least=150, pad=34, move=nav(up=195, down=199))
+    p.open(0, 0, 14, 72)
+    p.close()
+    for n in range(SPOTS):
+        here = on('spot', n + 1)
+        p.img(0, 31, 34, 10, 'bar', 'accent', border='3', vis=on('spot_n%d' % n) + ' + ' + here)
+        p.img(0, 31, 10, 10, 'circle', 'im3', vis=on('spot_n%d' % n) + ' + !' + here)
+    p.close()
     band(p, HOME, HOME_ROWS, top, size, 195, mask)
     skeleton(p, top, size, on('h_wait'))
     message(p, here)
@@ -412,20 +531,20 @@ def search_page(p, shape):
     here = on('page', 'search')
     p.open(vis=here, extra=FADE)
     down = 199
-    for id_, x, icon in ((201, SAFE, 'explore'), (202, 208, 'history')):
+    for id_, x, icon in ((201, SAFE, 'explore'), (202, 208, 'history'), (204, 320, 'casino')):
         p.img(x, 144, 88, 88, 'circle', 'glass', vis='!' + focus(id_))
         p.img(x, 144, 88, 88, 'circle', 'white', vis=focus(id_))
         for vis, ink in (('!' + focus(id_), 'white'), (focus(id_), 'black')):
             p.img(x + 26, 170, 36, 36, 'i_' + icon, ink, vis=vis)
-        p.button(id_, x, 144, 88, 88, move=nav(up=195, down=down, left=id_ - 1 if id_ > 201 else 201, right=id_ + 1))
-    p.img(320, 144, 1504, 88, 'pill88', '14FFFFFF', border='44,0,44,0', vis='!' + focus(203))
-    p.img(320, 144, 1504, 88, 'pill88', '24FFFFFF', border='44,0,44,0', vis=focus(203))
-    p.img(320, 144, 1504, 88, 'edge44', '29FFFFFF', border='44', vis='!' + focus(203))
-    p.img(320, 144, 1504, 88, 'edge44', 'white', border='44', vis=focus(203))
-    p.img(352, 170, 36, 36, 'i_search', 'im2')
-    p.lab(408, 144, 1380, 88, prop('q'), 'row', 'white', vis=on('q'))
-    p.lab(408, 144, 1380, 88, c.T('search_hint'), 'row', 'im3', vis=no('q'))
-    p.button(203, 320, 144, 1504, 88, move=nav(up=195, down=down, left=202, right=203))
+        p.button(id_, x, 144, 88, 88, move=nav(up=195, down=down, left={201: 201, 202: 201, 204: 202}[id_], right={201: 202, 202: 204, 204: 203}[id_]))
+    p.img(432, 144, 1392, 88, 'pill88', '14FFFFFF', border='44,0,44,0', vis='!' + focus(203))
+    p.img(432, 144, 1392, 88, 'pill88', '24FFFFFF', border='44,0,44,0', vis=focus(203))
+    p.img(432, 144, 1392, 88, 'edge44', '29FFFFFF', border='44', vis='!' + focus(203))
+    p.img(432, 144, 1392, 88, 'edge44', 'white', border='44', vis=focus(203))
+    p.img(464, 170, 36, 36, 'i_search', 'im2')
+    p.lab(520, 144, 1268, 88, prop('q'), 'row', 'white', vis=on('q'))
+    p.lab(520, 144, 1268, 88, c.T('search_hint'), 'row', 'im3', vis=no('q'))
+    p.button(203, 432, 144, 1392, 88, move=nav(up=195, down=down, left=204, right=203))
     hero(p, 622, no('s_wait') + ' + ' + no('n_title'), 'title', 1120, 252, lines=1, bar_id=4102, logo=116)
     # what was found, or a grid to look around in
     p.open(vis=on('q'))
@@ -462,6 +581,18 @@ def library_page(p, shape):
     hero(p, top - 46, no('l_wait') + ' + ' + no('n_title'), 'title', top=254 if shape == 'wide' else 246, credits=False, bar_id=4103, logo=124 if shape == 'wide' else 84, lines=2 if shape == 'wide' else 1)
     band(p, LIB, LIB_ROWS, top, size, 194, mask)
     skeleton(p, top, size, on('l_wait'))
+    message(p, here)
+    p.close()
+
+
+def hub_page(p, shape):
+    size, mask = (WIDE, 'wide') if shape == 'wide' else (POSTER, 'poster')
+    here = '[%s]' % ' | '.join(on('page', x) for x in HUB_TABS)
+    top = 1080 - 92 - size[1] - 64
+    p.open(vis=here, extra=FADE)
+    hero(p, top - 46, no('k_wait') + ' + ' + no('n_title'), top=146, logo=190 if shape == 'wide' else 108, bar_id=4106)
+    band(p, HUB, HUB_ROWS, top, size, 195, mask)
+    skeleton(p, top, size, on('k_wait'))
     message(p, here)
     p.close()
 
@@ -530,6 +661,67 @@ def settings_page(p):
     p.close()
 
 
+def weather_page(p):
+    """Now, the next hours and the next days."""
+    here = on('page', 'weather')
+    p.open(vis=here, extra=FADE)
+    p.open(vis=on('w_temp'), extra=RISE)
+    p.img(SAFE - 10, 176, 270, 270, prop('w_icon'), aspect='keep', vis=on('w_icon'))
+    p.lab(394, 172, 600, 34, prop('w_place'), 'eyebrow', 'accent')
+    p.lab(394, 206, 600, 124, prop('w_temp'), 'hero')
+    p.lab(394, 330, 600, 60, prop('w_words'), 'row', scroll=True)
+    p.lab(394, 388, 600, 40, prop('w_feels'), 'meta', 'im2')
+    w, h, gap = 262, 124, 16
+    for i in range(FACTS):
+        p.open(1006 + (i % 3) * (w + gap), 176 + (i // 3) * (h + gap), w, h, vis=on('w_f%d' % i))
+        p.img(0, 0, w, h, 'r24', 'row', border='24')
+        p.img(22, 22, 34, 34, prop('w_f%di' % i), 'accent')
+        p.lab(68, 20, w - 84, 38, prop('w_f%dn' % i), 'small', 'im3', scroll=True)
+        p.lab(22, 66, w - 40, 44, prop('w_f%d' % i), 'row', scroll=True)
+        p.close()
+
+    def hour(focused):
+        mine = focus(WX_HOURS)
+        tile(150, 218, mine, focused)
+        p.lab(4, 14, 142, 34, '$INFO[ListItem.Label]', 'small', 'im2', align='center')
+        p.img(39, 52, 72, 72, it('icon'), aspect='keep')
+        p.lab(4, 128, 142, 42, it('temp'), 'row', align='center')
+        p.lab(4, 170, 142, 32, it('rain'), 'small', 'accent', align='center')
+
+    def tile(w, h, mine, focused):
+        p.img(0, 0, w, h, 'r24', 'row', border='24')
+        if focused:
+            p.img(0, 0, w, h, 'r24', '1FFFFFFF', border='24', vis=mine)
+            p.img(0, 0, w, h, 'ring_s', 'white', border='24', vis=mine)
+
+    def day(focused):
+        mine = focus(WX_DAYS)
+        tile(232, 232, mine, focused)
+        p.lab(14, 14, 204, 38, '$INFO[ListItem.Label]', 'tab', align='center', scroll=focused)
+        p.img(76, 54, 80, 80, it('icon'), aspect='keep')
+        p.lab(10, 138, 212, 42, it('temp'), 'row', align='center')
+        p.lab(14, 182, 204, 36, it('words'), 'small', 'im3', align='center', scroll=focused)
+    p.open(0, 486, 1920, 290, vis=on('w_hours'))
+    p.lab(SAFE, 0, 1000, 40, c.T('w_hours'), 'row', 'im2')
+    p.list(SAFE, 54, 1824 - SAFE + 96, 222, WX_HOURS, hour, (166, 222), move=nav(up=195, down=WX_DAYS, left=WX_HOURS, right=WX_HOURS))
+    p.close()
+    # without the hours the days move up into their place
+    p.open(0, 776, 1920, 310, vis=on('w_days'), extra=moves((no('w_hours'), 'slide', '0,-290', 0)))
+    p.lab(SAFE, 0, 1000, 40, c.T('w_days'), 'row', 'im2')
+    p.list(SAFE, 52, 1824 - SAFE + 96, 236, WX_DAYS, day, (248, 236), move='<onup condition="%s">%d</onup><onup condition="%s">195</onup>' % (escape(on('w_hours')), WX_HOURS, escape(no('w_hours'))) + nav(down=WX_DAYS, left=WX_DAYS, right=WX_DAYS))
+    p.close()
+    p.close()
+    p.open(SAFE, 176, 1728, 600, vis=on('w_wait'), extra=FADE)
+    p.img(0, 0, 250, 250, 'r24', 'skel', border='24')
+    p.img(298, 20, 380, 120, 'r16', 'skel', border='16')
+    p.img(298, 164, 280, 30, 'r8', 'skel', border='8')
+    for k in range(7):
+        p.img(k * 248, 364, 232, 218, 'r24', 'skel', border='24')
+    p.close()
+    message(p, here)
+    p.close()
+
+
 def grid_page(p):
     """See all, a folder of the build, or what a person was in."""
     p.open(vis=on('page', 'grid'), extra=FADE)
@@ -544,7 +736,7 @@ def grid_page(p):
     p.close()
 
 
-ACTIONS = ((7102, 'playlist_add'), (7103, 'movie'), (7104, 'info'), (7105, 'tune'))
+ACTIONS = ((7102, 'playlist_add'), (7103, 'movie'), (7104, 'info'), (7105, 'tune'), (7106, 'shuffle'))
 
 
 def detail_page(p):
@@ -563,15 +755,15 @@ def detail_page(p):
     p.lab(30, 0, 1000, 36, prop('d_credit'), 'meta', 'im3', vis=on('d_credit'))
     p.open(0, 0, 1758, 124)
     p.stack(12, 0, 1746, 124, 10, across=True, id_=7100, extra=nav(up=7100, down=199))
-    p.button(7101, 0, 8, 'auto', 108, 'pill96f', 'pill96f', '54,0,54,0', color_off='', label=prop('d_play'), font='button', ink='black', pad=54, move=nav(up=7101, right=7102), least=220)
+    p.button(7101, 0, 8, 'auto', 108, 'pill96f', 'pill96o', '54,0,54,0', color_off='D9FFFFFF', label=prop('d_play'), font='button', ink='black', pad=54, move=nav(up=7101, right=7102), least=220)
     for id_, icon in ACTIONS:
-        vis = {7103: on('d_trailer')}.get(id_, '')
+        vis = {7103: on('d_trailer'), 7106: on('d_pick')}.get(id_, '')
         p.open(0, 18, 100, 88, id_ + 50, vis=vis)       # the row sends the highlight to this number, it hands it to its button
         p.img(0, 0, 88, 88, 'circle', 'glass', vis='!' + focus(id_))
         p.img(0, 0, 88, 88, 'circle', 'white', vis=focus(id_))
         for v, ink in (('!' + focus(id_), 'white'), (focus(id_), 'black')):
             p.img(26, 26, 36, 36, 'i_' + icon, ink, vis=v)
-        p.button(id_, 0, 0, 88, 88, move=nav(up=id_, down=199, left=id_ - 1, right=min(7105, id_ + 1)))
+        p.button(id_, 0, 0, 88, 88, move=nav(up=id_, down=199, left=id_ - 1, right=min(7106, id_ + 1)))
         p.close()
     p.lab(0, 18, 420, 88, prop('d_hint'), 'small', 'im2')
     p.close()
@@ -595,6 +787,7 @@ def detail_page(p):
             p.lab(0, 0, 212, 72, '$INFO[ListItem.Label]', 'tab', 'white', align='center', vis='!' + mine)
         else:
             p.lab(0, 0, 212, 72, '$INFO[ListItem.Label]', 'tab', 'im3', align='center')
+    season.room = 212
     p.list(SAFE, 668, 1800, 72, 7200, season, (220, 72), move=nav(up=192, down=7210))
     p.list(SAFE - P - w - GAP, 760 - P, 1920 + P + w + GAP, h + 2 * P, 7210, card(p, 7210, w, h), (w + GAP, h + 2 * P), kind='fixedlist', fixed=1,
            move=nav(up=7200, down=193), preload=3)
@@ -616,6 +809,7 @@ def detail_page(p):
         p.img(P, P, 160, 160, '$INFO[ListItem.Art(thumb)]', diffuse='circle', aspect='scale', valign='top')
         p.lab(P - 22, P + 170, 204, 34, '$INFO[ListItem.Label]', 'small', 'white', align='center', scroll=focused)
         p.lab(P - 22, P + 202, 204, 32, it('sub'), 'chip', 'im3', align='center', scroll=focused)
+    person.room = 160 + 2 * P
     p.list(SAFE - P, 1108 - P, 1920 - SAFE + P, 244 + 2 * P, SEC, person, (228, 244 + 2 * P), move=nav(up=193, down=SEC, left=SEC, right=SEC), vis=on('sec', 'cast'))
     for i, name in enumerate(SECTIONS[1:], 1):
         id_ = SEC + 10 * i
@@ -645,7 +839,7 @@ def panel(p):
     p.open(vis=on('panel'), extra=FADE)
     p.img(0, 0, 1920, 1080, 'white', '8C000000')
     p.close()
-    p.open(1268, 48, 604, 984, vis=on('panel'), extra='<animation type="Visible"><effect type="fade" start="0" end="100" time="180"/><effect type="slide" start="60,0" end="0,0" time="220" tween="cubic" easing="out"/></animation>')
+    p.open(1268, 48, 604, 984, vis=on('panel'), extra='<animation type="Visible"><effect type="fade" start="0" end="100" time="180"/><effect type="slide" start="%d,0" end="0,0" time="220" tween="cubic" easing="out"/></animation>' % (-60 if RTL else 60))
     p.img(0, 0, 604, 984, 'r40', 'panel', border='40')
     p.lab(40, 34, 524, 30, prop('p_eye'), 'eyebrow', 'accent')
     p.lab(40, 66, 524, 46, prop('panel'), 'row', scroll=True)
@@ -655,9 +849,10 @@ def panel(p):
         if focused:
             p.img(0, 4, 540, 84, 'r24', 'white', border='24', vis=mine)
         for vis, ink, dim in (((mine, 'black', 'dark55'), ('!' + mine, 'white', 'im3')) if focused else (('', 'white', 'im3'),)):
-            p.img(26, 28, 36, 36, it('icon'), ink, vis=vis)
-            p.lab(84, 0, 400, 92, '$INFO[ListItem.Label]', 'tab', ink, vis=vis, scroll=focused)
+            p.img(26, 28, 36, 36, it('icon'), ink, vis=(vis + ' + ' if vis else '') + hasnt('tone'))
+            p.lab(84, 0, 400, 92, '$INFO[ListItem.Label]', 'bar', ink, vis=vis, scroll=focused)
             p.img(490, 30, 32, 32, 'i_check', ink, vis=(vis + ' + ' if vis else '') + has('on'))
+        p.img(26, 28, 36, 36, 'circle', it('tone'), vis=has('tone'))
     p.list(32, 132, 540, 828, 900, choice, (540, 92), across=False, move=nav(up=900, down=900, left=900, right=900))
     p.close()
 
@@ -669,8 +864,10 @@ def main_window(p, shape):
     home_page(p, shape)
     search_page(p, shape)
     library_page(p, shape)
+    hub_page(p, shape)
     calendar_page(p)
     settings_page(p)
+    weather_page(p)
     top_bar(p)
     grid_page(p)
     detail_page(p)
@@ -706,21 +903,31 @@ def room(rows):
 
 def ready():
     """The folder to hand to xbmcgui.WindowXML, with the file in it up to date."""
+    global RTL, BIG, HOUR12
+    RTL, BIG, HOUR12 = c.rtl(), c.prefs()['size'] == 'large', '%p' in xbmc.getRegion('time')
     f, shape = fonts(), c.prefs()['shape']
-    stamp = hashlib.md5(repr((os.path.getsize(__file__), int(os.path.getmtime(__file__)), c.version(), c.arabic(), c.has(WHITE_ICONS), shape, HOME_ROWS, sorted(f.items()))).encode()).hexdigest()[:12]
+    stamp = hashlib.md5(repr((os.path.getsize(__file__), int(os.path.getmtime(__file__)), c.version(), c.arabic(), RTL, BIG, HOUR12, CROWD, c.has(WHITE_ICONS), shape, HOME_ROWS, sorted(f.items()))).encode()).hexdigest()[:12]
     root = c.profile('ui')
     folder = os.path.join(root, 'resources', 'skins', 'Default', '1080i')
     mark = os.path.join(root, 'stamp')
     try:
         with open(mark, encoding='utf-8') as h:
             if h.read() == stamp:
+                with open(os.path.join(root, 'lists.json'), encoding='utf-8') as k:
+                    got = json.load(k)
+                for into, have in ((LISTS, got['lists']), (BAR_ROOM, got['bars'])):
+                    into.clear()
+                    into.update((int(n), v) for n, v in have.items())
                 return root
-    except OSError:
+    except (OSError, ValueError, KeyError):
         pass
+    LISTS.clear()
     os.makedirs(folder, exist_ok=True)
     os.makedirs(os.path.join(root, 'resources', 'skins', 'Default', 'media'), exist_ok=True)
     with open(os.path.join(folder, 'abcinema-main.xml'), 'w', encoding='utf-8') as h:
         h.write(main_window(Page(f), shape))
+    with open(os.path.join(root, 'lists.json'), 'w', encoding='utf-8') as h:
+        json.dump({'lists': LISTS, 'bars': BAR_ROOM}, h)
     with open(mark, 'w', encoding='utf-8') as h:
         h.write(stamp)
     return root

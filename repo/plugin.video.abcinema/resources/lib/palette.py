@@ -13,6 +13,15 @@ from resources.lib import common as c
 
 GOLD = 'FFDDB45F'
 _MADE = {}
+# what can be chosen in place of the title's own colour
+READY = (('gold', GOLD), ('blue', 'FF6FB1FF'), ('turquoise', 'FF55D0CE'), ('green', 'FF62D28F'), ('orange', 'FFFFA25C'), ('red', 'FFFF6B70'), ('pink', 'FFFF8CC6'), ('purple', 'FFB58CFF'), ('silver', 'FFD5DBE6'))
+fixed = ''                                  # the colour that was chosen, '' for the title's own
+
+
+def choose(name):
+    global fixed
+    fixed = dict(READY).get(name, '')
+    return fixed or GOLD
 
 
 def _bytes(link):
@@ -29,8 +38,8 @@ def _bytes(link):
 
 def accent(link):
     """'FFRRGGBB' for a picture, gold when it has no colour to speak of or cannot be read."""
-    if not link:
-        return GOLD
+    if fixed or not link:
+        return fixed or GOLD
     if link in _MADE:
         return _MADE[link]
     color = GOLD
@@ -59,4 +68,4 @@ def accent(link):
 
 
 def known(link):
-    return _MADE.get(link, GOLD)
+    return fixed or _MADE.get(link, GOLD)

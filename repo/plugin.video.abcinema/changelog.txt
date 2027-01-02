@@ -1,3 +1,18 @@
+1.5.0 (2027-01-02)
+- Korean and Arabic tabs with the widgets of your own sections in Arctic Fuse 3 (Settings > Tabs).
+- Pick for me: suggests a well rated title you have not seen, by mood, from your watchlist, a short movie or a series; "Another one" on its page goes on. In the spotlight and on the search page.
+- New episode mark on series you follow, for a week (Settings > Look).
+- A weather page behind the clock: now, the next hours and the next days.
+- Settings > Look: nine ready colours, and larger text.
+- The Retry button stands on the right side in Arabic.
+
+1.4.0 (2027-01-02)
+- In Arabic the whole interface runs from right to left (Settings > Look > Right to left turns it off).
+- Spotlight at the top of Home: five titles in turns, with Play and Details (Settings > Look turns it off).
+- Hold OK on a title in Continue Watching to take it out. This hides it here only and it returns once it is watched on; Settings > Playback brings all of them back.
+- Back from a page opened through the side sheet has its highlight again.
+- The rating icons keep the colour setting of the skin after the skin was reloaded.
+
 1.3.2 (2027-01-02)
 - Temperature and weather symbol beside the clock, from the weather set in Kodi (Settings > Look turns them off).
 - A window that came up at the very moment the app opened left it underneath for good: fixed.

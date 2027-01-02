@@ -368,3 +368,53 @@ def continue_watching(stamp=''):
     if len(dated) == len(out):
         out.sort(key=lambda x: x['played'], reverse=True)
     return out[:30]
+
+
+FRESH = {}                                  # series the user follows: the episodes of the last week that are still to be seen
+
+
+def coming(start, days):
+    """The episodes of the user's series from so many days on: Trakt's calendar, or the Kodi library's."""
+    for info in ('trakt_calendar', 'library_nextaired'):
+        try:
+            got = [x for x in listing(helper(info, tmdb_type='tv', startdate=start, days=days))[0] if x['date']]
+        except OSError as e:
+            c.log('calendar: %s' % e)
+            continue
+        if got:
+            return got
+    return []
+
+
+def read_fresh():
+    now, got = c.today(), {}
+    for x in coming(-7, 8):
+        if number(x['tmdb']) and x['date'] <= now and not x['seen']:
+            got.setdefault(x['tmdb'], set()).add((x['season'], x['episode']))
+    FRESH.clear()
+    FRESH.update(got)
+
+
+def is_new(it):
+    """A series with an episode of the last week that was not seen yet, or that episode."""
+    have = FRESH.get(it['tmdb'])
+    if not have or it['seen'] or it['kind'] not in ('tvshow', 'episode'):
+        return False
+    return it['kind'] == 'tvshow' or (it['season'], it['episode']) in have
+
+
+def _mark(it):
+    """How far a title was watched, in hundredths: what has changed when somebody went on with it."""
+    return int(it['at'] * 100 / it['total']) if it['at'] and it['total'] else 0
+
+
+def remove(it):
+    gone = c.read_json('removed.json', {})
+    gone[repr(same(it))] = [_mark(it), int(time.time())]
+    c.write_json('removed.json', dict(sorted(gone.items(), key=lambda kv: -kv[1][1])[:200]))
+
+
+def without_removed(items):
+    """Those that were not taken out of Continue Watching, or were watched on since. Trakt and Kodi keep their progress."""
+    gone = c.read_json('removed.json', {})
+    return [x for x in items if repr(same(x)) not in gone or abs(_mark(x) - gone[repr(same(x))][0]) > 2]

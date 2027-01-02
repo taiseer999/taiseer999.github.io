@@ -69,6 +69,23 @@ def from_skin():
     return out
 
 
+SECTIONS = {'korean': re.compile('كوري|korea', re.I), 'arabic': re.compile('عرب|arab', re.I)}
+
+
+def section(name):
+    """The widgets of the user's own Korean or Arabic hub in Arctic Fuse 3, whether Home shows them as well or not."""
+    out, seen = [], set()
+    for h in af3_hub.read(af3_hub.HUBS, True)[0] or []:
+        if not isinstance(h, dict) or af3_hub.off(h) or not SECTIONS[name].search(label(h.get('label') or '')):
+            continue
+        for w in af3_hub.read('skinvariables-shortcut-%swidgets.json' % h.get('window'), True)[0] or []:
+            path = _filled(clean(str(w.get('path') or ''))) if isinstance(w, dict) and str(w.get('disabled', '')).lower() != 'true' else ''
+            if path and c.ID not in path and not path.startswith('Stacked_') and _usable(path) and path not in seen:
+                seen.add(path)
+                out.append({'id': row_id(path), 'name': label(str(w.get('label') or '')), 'path': path})
+    return out
+
+
 def defaults():
     h = data.helper
     made = (('row_trend_m', h('trending_week', tmdb_type='movie')), ('row_trend_t', h('trending_week', tmdb_type='tv')), ('row_new', h('now_playing', tmdb_type='movie')),

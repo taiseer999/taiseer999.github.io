@@ -11,6 +11,7 @@ import os
 import threading
 import time
 import uuid
+import xml.etree.ElementTree as ElementTree
 
 import xbmc
 import xbmcgui
@@ -35,8 +36,26 @@ def _guid():
     return 'guid-' + uuid.uuid4().hex[:8]
 
 
+def stored(key):
+    """A setting of the skin from its file. Asked for by its name, Kodi can answer with another one's value once the
+    skin was reloaded: it remembers the settings by their place. None when the file does not have it."""
+    try:
+        root = ElementTree.parse(xbmcvfs.translatePath('special://profile/addon_data/%s/settings.xml' % SKIN)).getroot()
+    except (OSError, ElementTree.ParseError):
+        return None
+    have = {x.get('id') or '': x.text or '' for x in root.iter('setting')}
+    return have.get(key, next((v for k, v in have.items() if k.lower() == key.lower()), None))
+
+
+def switched(key):
+    got = stored(key)
+    return got == 'true' if got is not None else xbmc.getCondVisibility('Skin.HasSetting(%s)' % key)
+
+
 def folder():
-    user = xbmc.getInfoLabel('Skin.String(SkinVariables.SkinUser)')
+    user = stored('SkinVariables.SkinUser')
+    if user is None:
+        user = xbmc.getInfoLabel('Skin.String(SkinVariables.SkinUser)')
     return xbmcvfs.translatePath('special://profile/addon_data/%s/nodes/%s%s/' % (SKINVARS, SKIN, '-' + user if user else ''))
 
 

@@ -46,6 +46,11 @@ def arabic():
     return xbmc.getLanguage(xbmc.ISO_639_1).lower().startswith('ar')
 
 
+def rtl():
+    """The window runs from the right."""
+    return arabic() and bool(prefs()['rtl'])
+
+
 def T(key, *args):
     text = TEXT[key][1 if arabic() else 0]
     return text % args if args else text
@@ -82,13 +87,16 @@ def write_json(name, data):
         os.replace(part, target)
 
 
-PREFS = {'shape': 'wide', 'player': 'search', 'tint': True, 'ratings': True, 'live': True, 'youtube': True, 'motion': True, 'start': True, 'trailers': True, 'calendar': True, 'weather': True,
+PREFS = {'shape': 'wide', 'player': 'search', 'colour': 'title', 'size': 'normal', 'new': True, 'ratings': True, 'live': True, 'youtube': True, 'motion': True, 'start': True, 'trailers': True, 'calendar': True, 'korean': True, 'arabic': True, 'weather': True, 'rtl': True, 'spot': True,
          'af3': True, 'wait': 1, 'hidden': [], 'order': [], 'searches': []}
 
 
 def prefs():
     out = dict(PREFS)
-    out.update(read_json('prefs.json', {}))
+    have = read_json('prefs.json', {})
+    if have.pop('tint', True) is False:         # up to 1.4
+        have.setdefault('colour', 'gold')
+    out.update(have)
     return out
 
 
